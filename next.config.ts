@@ -33,6 +33,12 @@ const nextConfig: NextConfig = {
           source: '/holding',
           destination: '/holding/index.html',
         },
+        // The Vault UI is already bundled in public/vault. Next.js serves files,
+        // but unlike the local Express master it does not serve directory indexes.
+        {
+          source: '/vault',
+          destination: '/vault/index.html',
+        },
       ],
       afterFiles: [
         {
@@ -45,6 +51,12 @@ const nextConfig: NextConfig = {
         },
       ],
       fallback: [
+        // Preserve existing assets and return the SPA entry only for UI routes.
+        // Missing scripts/styles must remain 404s, not receive HTML.
+        {
+          source: '/vault/:path((?!assets/|.*\\.).+)',
+          destination: '/vault/index.html',
+        },
         {
           source: '/holding/:path((?!assets/|.*\\.).*)',
           destination: '/holding/index.html',
