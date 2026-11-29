@@ -40,16 +40,7 @@ const nextConfig: NextConfig = {
           destination: '/vault/index.html',
         },
       ],
-      afterFiles: [
-        {
-          source: '/api/ai/:path*',
-          destination: 'http://127.0.0.1:3002/api/ai/:path*',
-        },
-        {
-          source: '/api/security/:path*',
-          destination: 'http://127.0.0.1:3002/api/security/:path*',
-        },
-      ],
+      afterFiles: [],
       fallback: [
         // Preserve existing assets and return the SPA entry only for UI routes.
         // Missing scripts/styles must remain 404s, not receive HTML.

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "prisma generate && next build",
+    "build": "npm run build:vault && prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
     "db:generate": "prisma generate",
@@ -13,7 +13,8 @@
     "db:studio": "prisma studio",
     "cli": "node scripts/bmclinics-cli.mjs",
     "build:offline": "node scripts/build-offline.mjs",
-    "verify:security": "node scripts/verify-all-security.mjs"
+    "verify:security": "node scripts/verify-all-security.mjs",
+    "build:vault": "vite build --config scripts/vault.vite.config.mjs"
   },
   "bin": {
     "bmclinics-cli": "./scripts/bmclinics-cli.mjs"
@@ -25,32 +26,43 @@
     "@auth/prisma-adapter": "^2.11.3",
     "@google-cloud/kms": "^5.7.0",
     "@prisma/client": "^6.19.3",
+    "ai": "^6.0.339",
+    "firebase": "^12.0.0",
+    "firebase-admin": "^13.4.0",
     "framer-motion": "^12.43.0",
     "googleapis": "^173.0.0",
     "gray-matter": "^4.0.3",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "lucide-react": "^1.28.0",
+    "motion": "^14.14.0",
     "next": "15.5.22",
     "next-auth": "^4.24.15",
     "next-mdx-remote": "^6.0.0",
     "nodemailer": "^7.0.13",
+    "pg": "^8.23.1",
     "puppeteer-core": "^23.11.1",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^20.19.43",
     "@types/nodemailer": "^8.0.1",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4.7.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.22",
+    "pg-mem": "^3.0.14",
     "prisma": "^6.19.3",
     "tailwindcss": "^4",
     "tsx": "^4.23.4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^6.4.6"
   }
 }
