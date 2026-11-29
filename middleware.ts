@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getToken } from 'next-auth/jwt';
 import { inspectSuperagentRules } from '@/lib/superagentEdgeGuard';
 
-const AUTH_SECRET =
-  process.env.NEXTAUTH_SECRET || 'bmclinics-live-cms-secret-2026-mlasers0110';
+const AUTH_SECRET = process.env.NEXTAUTH_SECRET;
 
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;

@@ -5,7 +5,7 @@ import { PrismaAdapter } from '@auth/prisma-adapter';
 import { prisma } from './prisma';
 
 export const AUTH_SECRET =
-  process.env.NEXTAUTH_SECRET || 'bmclinics-live-cms-secret-2026-mlasers0110';
+  process.env.NEXTAUTH_SECRET;
 
 const ADMIN_EMAILS = new Set([
   'mlasers0110@icloud.com',
@@ -28,6 +28,7 @@ export const authOptions: NextAuthOptions = {
         accessCode: { label: 'Kod dostępu (opcjonalnie)', type: 'password' },
       },
       async authorize(credentials) {
+        if (process.env.NODE_ENV === 'production' || process.env.VERCEL) return null;
         const rawEmail = (credentials?.email || 'mlasers0110@icloud.com').trim().toLowerCase();
         if (!rawEmail) return null;
 
@@ -89,7 +90,7 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         const customRole = (user as { role?: string }).role;
-        token.role = customRole ?? 'ADMIN';
+        token.role = customRole ?? 'PATIENT';
         token.userId = user.id;
         token.email = user.email;
         token.name = user.name;
@@ -98,7 +99,7 @@ export const authOptions: NextAuthOptions = {
     },
     async session({ session, token }) {
       if (session.user) {
-        session.user.role = (token.role as string) || 'ADMIN';
+        session.user.role = (token.role as string) || 'PATIENT';
         session.user.id = (token.userId as string) || 'usr-admin';
       }
       return session;

@@ -1,3 +1,4 @@
+import { cloudStorage as localStorage } from './lib/cloudFetch';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -565,6 +566,7 @@ export default function App() {
   const [taskKillSyncCount, setTaskKillSyncCount] = useState<number>(0);
 
   const pullTaskKillTasks = React.useCallback(async () => {
+    taskKillHydratedRef.current = false;
     try {
       const res = await fetch(`/api/tasks?map=${encodeURIComponent(activeMindMapId)}`, { cache: 'no-store' });
       if (!res.ok || res.status === 204) return;
@@ -906,7 +908,7 @@ export default function App() {
       }
       gdriveLastPulledAtRef.current = snap.savedAt;
       if (Array.isArray(snap.lists) && snap.lists.length > 0) setLists(snap.lists);
-      if (Array.isArray(snap.rawTasks) && snap.rawTasks.length > 0) setRawTasks(snap.rawTasks);
+      if (Array.isArray(snap.rawTasks)) setRawTasks(prev => [...prev.filter(t => t.listId === TASKKILL_LIST_ID), ...snap.rawTasks!.filter(t => t.listId !== TASKKILL_LIST_ID)]);
       if (Array.isArray(snap.clinicDevices) && snap.clinicDevices.length > 0)
         setClinicDevices(snap.clinicDevices);
       if (Array.isArray(snap.clinicTreatments) && snap.clinicTreatments.length > 0)
@@ -941,7 +943,7 @@ export default function App() {
     if (!gdriveHydratedRef.current) return;
     const bodyObj = {
       lists,
-      rawTasks,
+      rawTasks: rawTasks.filter(t => t.listId !== TASKKILL_LIST_ID),
       clinicDevices,
       clinicTreatments,
       seoAssets,
