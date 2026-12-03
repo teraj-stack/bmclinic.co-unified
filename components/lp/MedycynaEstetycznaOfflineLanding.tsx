@@ -1,8 +1,7 @@
 'use client';
 
-import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { Cormorant_Garamond, Jost } from 'next/font/google';
 
 const cormorant = Cormorant_Garamond({
@@ -249,35 +248,29 @@ const OTHER_LANDING_PAGES = [
   { href: '/lp/chirurgia-ogolna', label: '04 · Chirurgia Ogólna LP' },
 ];
 
-function InnerLanding() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+export default function MedycynaEstetycznaOfflineLanding() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-
-  const initialNeedParam = searchParams.get('need');
-  const parsedNeed =
-    initialNeedParam !== null && !Number.isNaN(Number(initialNeedParam))
-      ? Number(initialNeedParam)
-      : null;
-
   const [theme, setTheme] = useState<ThemeKey>('noir');
   const [lang, setLang] = useState<LangKey>('pl');
   const [selectedNum, setSelectedNum] = useState<string>('01.1');
-  const [activeNeed, setActiveNeed] = useState<number>(
-    parsedNeed !== null && NEED_GUIDANCE[parsedNeed] ? parsedNeed : 0
-  );
+  const [activeNeed, setActiveNeed] = useState<number>(0);
   const [navDimmed, setNavDimmed] = useState(false);
   const [navHovered, setNavHovered] = useState(false);
 
   const guidanceRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (parsedNeed !== null && NEED_GUIDANCE[parsedNeed]) {
-      setActiveNeed(parsedNeed);
-      const match = TILE_META.find((t) => t.need === parsedNeed);
-      if (match) setSelectedNum(match.num);
+    if (typeof window === 'undefined') return;
+    const rawNeed = new URLSearchParams(window.location.search).get('need');
+    if (rawNeed !== null && !Number.isNaN(Number(rawNeed))) {
+      const n = Number(rawNeed);
+      if (NEED_GUIDANCE[n]) {
+        setActiveNeed(n);
+        const match = TILE_META.find((t) => t.need === n);
+        if (match) setSelectedNum(match.num);
+      }
     }
-  }, [parsedNeed]);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setNavDimmed(window.scrollY > 60);
@@ -343,7 +336,7 @@ function InnerLanding() {
     } catch {
       // Ignore storage failures
     }
-    router.replace(`/lp/medycyna-estetyczna?need=${tile.need}`, { scroll: false });
+    if (typeof window !== 'undefined') window.history.replaceState(null, '', `/lp/medycyna-estetyczna?need=${tile.need}`);
     if (guidanceRef.current) {
       guidanceRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1471,10 +1464,4 @@ function InnerLanding() {
   );
 }
 
-export default function MedycynaEstetycznaOfflineLanding() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-[#1d1b16]" />}>
-      <InnerLanding />
-    </Suspense>
-  );
-}
+
