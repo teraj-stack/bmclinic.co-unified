@@ -21,38 +21,46 @@ interface BmClinicsAiHostClientProps {
   initialRoute?: string;
 }
 
-const FOUR_LANDING_PILLARS = [
+const CLINIC_SPECIALTY_SUBPAGES = [
   {
-    code: 'LP 01',
-    title: 'Medycyna Estetyczna',
-    desc: 'Diagnostyka skóry · 12 technologii (Virtue RF, HIFU, PicoKing, plazma)',
-    lpHref: '/lp/medycyna-estetyczna',
-    fullHref: '/medycyna-estetyczna',
-    accent: 'border-amber-400/40 bg-amber-400/10 text-amber-200 hover:border-amber-300/75',
+    code: '01 · Medycyna Estetyczna',
+    title: 'Medycyna Estetyczna (Landing Page + Pełny Portal)',
+    desc: 'Wejściowy Landing Page „Od czego chcesz zacząć?”, diagnostyka skóry i 12 technologii.',
+    primaryHref: '/lp/medycyna-estetyczna',
+    primaryLabel: 'Otwórz Landing Page →',
+    secondaryHref: '/medycyna-estetyczna',
+    secondaryLabel: 'Pełna podstrona',
+    accent: 'border-amber-400/45 bg-amber-400/10 text-amber-200 hover:border-amber-300/80',
   },
   {
-    code: 'LP 02',
-    title: 'Chirurgia Ogólna',
-    desc: 'Znamiona, wrastające paznokcie, leczenie ran, ginekomastia',
-    lpHref: '/lp/chirurgia-ogolna',
-    fullHref: '/uslugi/chirurgia-ogolna',
-    accent: 'border-sky-400/40 bg-sky-400/10 text-sky-200 hover:border-sky-300/75',
+    code: '02 · Proktologia',
+    title: 'Proktologia',
+    desc: 'Krwawienie, ból, świąd, pieczenie, guzek, wyciek · metody LHP / FiLaC.',
+    primaryHref: '/uslugi/proktologia',
+    primaryLabel: 'Pełna podstrona →',
+    secondaryHref: '/mcml/leczenie/proktologia',
+    secondaryLabel: 'Baza MCML',
+    accent: 'border-teal-400/40 bg-teal-400/10 text-teal-200 hover:border-teal-300/75',
   },
   {
-    code: 'LP 03',
+    code: '03 · Flebologia',
     title: 'Żylaki i Naczynka',
-    desc: 'Flebologia · USG Doppler, laser EVLT, CLaCS, skleroterapia',
-    lpHref: '/lp/zylaki-naczynka',
-    fullHref: '/uslugi/zylaki-naczynka',
+    desc: 'USG Doppler żył, laserowe zamykanie żylaków EVLT, CLaCS i skleroterapia.',
+    primaryHref: '/uslugi/zylaki-naczynka',
+    primaryLabel: 'Pełna podstrona →',
+    secondaryHref: '/mcml/leczenie/flebologia',
+    secondaryLabel: 'Baza MCML',
     accent: 'border-indigo-400/40 bg-indigo-400/10 text-indigo-200 hover:border-indigo-300/75',
   },
   {
-    code: 'LP 04',
-    title: 'Proktologia',
-    desc: 'Krwawienie, ból, świąd, pieczenie, guzek, wyciek · LHP / FiLaC',
-    lpHref: '/lp/proktologia',
-    fullHref: '/uslugi/proktologia',
-    accent: 'border-teal-400/45 bg-teal-400/10 text-teal-200 hover:border-teal-300/80',
+    code: '04 · Chirurgia Ogólna',
+    title: 'Chirurgia Ogólna',
+    desc: 'Znamiona, wrastające paznokcie, leczenie ran i korekcja ginekomastii.',
+    primaryHref: '/uslugi/chirurgia-ogolna',
+    primaryLabel: 'Pełna podstrona →',
+    secondaryHref: '/mcml/leczenie/ginekomastia',
+    secondaryLabel: 'Baza MCML',
+    accent: 'border-sky-400/40 bg-sky-400/10 text-sky-200 hover:border-sky-300/75',
   },
 ];
 
@@ -115,7 +123,7 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
         return;
       }
     } catch {
-      // Fallback below if frame isn't ready yet
+      // Fallback below
     }
     if (frame) {
       frame.src = `/bmclinics-ai/index.html#${route}`;
@@ -125,16 +133,15 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
   return (
     <div className="min-h-screen bg-[#070b0a] text-slate-100 px-3 py-4 sm:px-6">
       <div className="mx-auto max-w-[1440px] space-y-4">
-        {/* 4 Dedicated Landing Pages Architecture inside BMClinics.ai */}
         <section className="rounded-2xl border border-amber-400/30 bg-gradient-to-br from-[#0b1518] via-[#091014] to-[#080c0f] p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-amber-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                Wyjściowa Platforma BMClinics.ai · 4 Landing Page&apos;e → Sky Lobby → Pełne Podstrony
+                Platforma BMClinics.ai · Landing Page Medycyny Estetycznej → Sky Lobby → Podstrony
               </div>
               <h1 className="text-lg sm:text-2xl font-serif text-white">
-                BMClinics.ai — Hub Wejściowy 4 Specjalizacji &amp; Portal Medycyny Estetycznej (56 widoków)
+                BMClinics.ai — Portal Medycyny Estetycznej (56 widoków) &amp; Dostęp do Specjalizacji
               </h1>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -153,56 +160,53 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
                 Baza MCML (85 widoków)
               </Link>
               <Link
-                href="/lp"
+                href="/lp/medycyna-estetyczna"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-amber-300 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-200 transition"
               >
-                Wszystkie 4 LP
+                Landing Page
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
 
-          {/* 4 Landing Pages Grid */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {FOUR_LANDING_PILLARS.map((pillar) => (
+            {CLINIC_SPECIALTY_SUBPAGES.map((item) => (
               <div
-                key={pillar.code}
-                className={`rounded-xl border p-3.5 transition flex flex-col justify-between gap-2.5 ${pillar.accent}`}
+                key={item.code}
+                className={`rounded-xl border p-3.5 transition flex flex-col justify-between gap-2.5 ${item.accent}`}
               >
                 <div>
-                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider opacity-90">
-                    <span>{pillar.code}</span>
-                    <span>Landing Page</span>
+                  <div className="text-[10px] font-bold uppercase tracking-wider opacity-90">
+                    {item.code}
                   </div>
-                  <div className="mt-1 text-sm font-bold text-white">{pillar.title}</div>
+                  <div className="mt-1 text-sm font-bold text-white">{item.title}</div>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-200/85">
-                    {pillar.desc}
+                    {item.desc}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
                   <Link
-                    href={pillar.lpHref}
+                    href={item.primaryHref}
                     className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-slate-950 hover:bg-slate-200 transition"
                   >
-                    Landing Page →
+                    {item.primaryLabel}
                   </Link>
                   <Link
-                    href={pillar.fullHref}
+                    href={item.secondaryHref}
                     className="rounded-lg border border-white/25 bg-black/25 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-black/45 transition"
                   >
-                    Pełna podstrona
+                    {item.secondaryLabel}
                   </Link>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* BMClinics.ai vs MCML concise note */}
           <div className="rounded-xl border border-white/10 bg-black/30 px-4 py-2.5 text-[11px] text-slate-300 flex flex-wrap items-center justify-between gap-2">
             <span>
               <strong className="text-amber-200">Różnica względem Bazy MCML:</strong>{' '}
-              <em>BMClinics.ai</em> obejmuje Medycynę Estetyczną i Diagnostykę Skóry (56 tras), natomiast{' '}
-              <em>Baza MCML</em> (/mcml/dla-pacjenta, 85 tras) skupia Proktologię (LHP, FiLaC), Flebologię (EVLT, CLaCS) i Chirurgię (Ginekomastia).
+              <em>BMClinics.ai</em> skupia Medycynę Estetyczną i Diagnostykę Skóry (56 tras), natomiast{' '}
+              <em>Baza MCML</em> (/mcml/dla-pacjenta, 85 tras) zawiera Proktologię (LHP, FiLaC), Flebologię (EVLT, CLaCS) i Chirurgię (Ginekomastia).
             </span>
             <a
               href={currentExternalHref}
@@ -216,7 +220,6 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
           </div>
         </section>
 
-        {/* Quick Route Switcher inside BMClinics.ai */}
         <section className="rounded-2xl border border-white/10 bg-[#0b1314] p-3">
           <div className="flex flex-wrap gap-1.5">
             {QUICK_ROUTES.map((item) => {
@@ -242,7 +245,6 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
           </div>
         </section>
 
-        {/* Complete Self-Contained SPA Frame (hash updated in place to avoid 13 MB reloads) */}
         <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#faf8f4] shadow-2xl">
           <iframe
             ref={iframeRef}

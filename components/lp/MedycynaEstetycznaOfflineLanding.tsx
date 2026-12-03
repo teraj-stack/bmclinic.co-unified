@@ -99,7 +99,7 @@ const NEED_GUIDANCE: Record<number, NeedGuidance> = {
     technologies: 'CLaCS · Skleroterapia · IPL BM14 · RenaSculpt',
     targetHref: '/uslugi/zylaki-naczynka',
     targetLabel: 'Pełna strefa: Żylaki i Naczynka',
-    aiRouteHref: '/lp/zylaki-naczynka',
+    aiRouteHref: '/mcml/leczenie/flebologia',
   },
   5: {
     id: 5,
@@ -240,12 +240,6 @@ const GROUP_DEFS: Array<[string, string, string]> = [
   ['Przebarwienia i naczynka · Problem', 'Pigment & Vascular · Concern', '05.'],
   ['Szyja i biust · Problem', 'Neck & Bust · Concern', '06.'],
   ['Nogi i Pośladki · Problem', 'Legs & Glutes · Concern', '07.'],
-];
-
-const OTHER_LANDING_PAGES = [
-  { href: '/lp/proktologia', label: '02 · Proktologia LP' },
-  { href: '/lp/zylaki-naczynka', label: '03 · Żylaki i Naczynka LP' },
-  { href: '/lp/chirurgia-ogolna', label: '04 · Chirurgia Ogólna LP' },
 ];
 
 export default function MedycynaEstetycznaOfflineLanding() {
@@ -885,25 +879,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
             >
               ← {lang === 'en' ? 'Back to Sky Lobby (Main)' : 'Sky Lobby · Strona główna'}
             </Link>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {OTHER_LANDING_PAGES.map((lp) => (
-                <Link
-                  key={lp.href}
-                  href={lp.href}
-                  style={{
-                    textDecoration: 'none',
-                    fontSize: 11,
-                    letterSpacing: '0.1em',
-                    padding: '5px 11px',
-                    border: '1px solid var(--line-strong)',
-                    color: 'var(--ink2)',
-                    background: 'var(--bg-alt)',
-                  }}
-                >
-                  {lp.label}
-                </Link>
-              ))}
-            </div>
+
           </div>
 
           <div
@@ -1370,8 +1346,8 @@ export default function MedycynaEstetycznaOfflineLanding() {
                 <Link href="/medycyna-estetyczna" style={{ textDecoration: 'none', color: 'var(--ondark2)' }}>
                   Pełna podstrona: Medycyna Estetyczna
                 </Link>
-                <Link href="/lp" style={{ textDecoration: 'none', color: 'var(--ondark2)' }}>
-                  Wszystkie 4 Landing Page&apos;e
+                <Link href="/bmclinics-ai" style={{ textDecoration: 'none', color: 'var(--ondark2)' }}>
+                  BMClinics.ai (56 widoków)
                 </Link>
               </div>
             </div>
