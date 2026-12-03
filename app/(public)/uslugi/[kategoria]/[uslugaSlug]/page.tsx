@@ -33,6 +33,7 @@ export default async function UslugaPage({ params }: Props) {
   const theme = getCategoryTheme(kategoria);
 
   if (!service || !theme || service.categorySlug !== kategoria) notFound();
+  const isProk = kategoria === 'proktologia';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -45,7 +46,7 @@ export default async function UslugaPage({ params }: Props) {
 
   return (
     <article
-      className="glass-card mx-auto max-w-2xl p-6 md:p-10 space-y-6"
+      className={`${isProk ? "prok-tactile-shell rounded-[28px]" : "glass-card"} mx-auto max-w-2xl p-6 md:p-10 space-y-6`}
       style={{
         background: 'var(--cat-card-bg)',
         borderColor: 'var(--cat-card-border)',
@@ -96,7 +97,7 @@ export default async function UslugaPage({ params }: Props) {
       >
         <Link
           href={`/rezerwacja?serviceId=${service.id}`}
-          className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-center text-xs sm:text-sm font-semibold transition hover:opacity-95"
+          className={isProk ? "prok-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-center text-xs sm:text-sm font-semibold transition hover:opacity-95"}
           style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
         >
           <Calendar className="h-4 w-4" />

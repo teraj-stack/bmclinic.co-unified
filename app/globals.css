@@ -179,24 +179,140 @@
   --foreground: var(--text-primary);
 }
 
-/* Proktologia — Ciemna Zieleń & Grafit (wg wzorca mobilnego) */
+/* Proktologia — Holograficzna Zieleń & Cyjanowe Szkło Dotykowe (wg wzorca graficznego) */
 [data-category='proktologia'] {
-  --cat-accent: #2ee6b5;
-  --cat-accent-dark: #065f46;
-  --cat-accent-light: rgba(46, 230, 181, 0.16);
+  --cat-accent: #5ef2df;
+  --cat-accent-dark: #0d5b5e;
+  --cat-accent-light: rgba(94, 242, 223, 0.15);
   --cat-bg:
-    radial-gradient(960px 560px at 82% 2%, rgba(20, 110, 96, 0.34), transparent 62%),
-    radial-gradient(760px 520px at 14% 86%, rgba(16, 78, 72, 0.25), transparent 60%),
-    linear-gradient(180deg, #041312 0%, #071b19 52%, #0a1416 100%);
-  --cat-card-bg: rgba(11, 31, 29, 0.9);
-  --cat-card-border: rgba(46, 230, 181, 0.24);
-  --cat-text: #ecfdf8;
-  --cat-muted: #a6c4bd;
-  --cat-cta-bg: linear-gradient(135deg, #0f766e 0%, #059669 100%);
-  --cat-cta-text: #ffffff;
-  --cat-secondary-bg: rgba(16, 44, 41, 0.85);
-  --cat-secondary-border: rgba(46, 230, 181, 0.32);
-  --cat-secondary-text: #d1fae5;
+    radial-gradient(960px 560px at 72% 8%, rgba(46, 212, 198, 0.22), transparent 60%),
+    radial-gradient(760px 520px at 16% 86%, rgba(16, 84, 88, 0.28), transparent 60%),
+    linear-gradient(180deg, #030f13 0%, #061b21 52%, #071920 100%);
+  --cat-card-bg: linear-gradient(155deg, rgba(16, 46, 54, 0.84), rgba(6, 22, 28, 0.92));
+  --cat-card-border: rgba(94, 242, 223, 0.28);
+  --cat-text: #f2f8f7;
+  --cat-muted: #a3c6c3;
+  --cat-cta-bg: linear-gradient(135deg, rgba(35, 128, 122, 0.92) 0%, rgba(15, 73, 78, 0.96) 100%);
+  --cat-cta-text: #f2f8f7;
+  --cat-secondary-bg: rgba(12, 39, 46, 0.82);
+  --cat-secondary-border: rgba(94, 242, 223, 0.4);
+  --cat-secondary-text: #d9faf5;
+}
+
+.prok-tactile-shell {
+  background:
+    radial-gradient(640px 420px at 70% 18%, rgba(45, 222, 206, 0.22), transparent 62%),
+    linear-gradient(165deg, #041217 0%, #071d24 52%, #041318 100%);
+  border: 1px solid rgba(94, 242, 223, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(145, 250, 238, 0.28),
+    0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.prok-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(94, 242, 223, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 242, 223, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 70% at 62% 32%, #000 30%, transparent 90%);
+}
+
+.prok-glass-btn,
+.prok-stack-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 16px;
+  text-align: left;
+  background: linear-gradient(155deg, rgba(18, 52, 60, 0.78) 0%, rgba(7, 24, 30, 0.90) 100%);
+  border: 1px solid rgba(94, 242, 223, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(162, 252, 240, 0.42),
+    inset 0 -1px 0 rgba(94, 242, 223, 0.16),
+    0 10px 26px rgba(2, 12, 16, 0.55);
+  backdrop-filter: blur(14px);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  cursor: pointer;
+}
+
+.prok-glass-btn::before,
+.prok-stack-btn::before {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: -1px;
+  height: 2px;
+  background: radial-gradient(ellipse at center, rgba(135, 252, 240, 0.95) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.prok-glass-btn:hover,
+.prok-stack-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(110, 248, 232, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 255, 247, 0.65),
+    0 12px 30px rgba(32, 204, 188, 0.22);
+}
+
+.prok-glass-btn.is-active {
+  background: linear-gradient(135deg, rgba(36, 128, 122, 0.72) 0%, rgba(13, 56, 61, 0.90) 100%);
+  border-color: rgba(120, 250, 236, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(205, 255, 248, 0.78),
+    0 0 28px rgba(62, 229, 210, 0.28);
+}
+
+.prok-detail-panel {
+  background: linear-gradient(155deg, rgba(12, 42, 49, 0.84) 0%, rgba(6, 22, 28, 0.94) 100%);
+  border: 1px solid rgba(94, 242, 223, 0.34);
+  box-shadow: inset 0 1px 0 rgba(145, 250, 238, 0.32);
+}
+
+.prok-urgent-card {
+  background:
+    radial-gradient(280px 180px at 88% 58%, rgba(255, 138, 92, 0.28), transparent 70%),
+    radial-gradient(360px 220px at 78% 45%, rgba(64, 212, 220, 0.24), transparent 72%),
+    linear-gradient(155deg, rgba(16, 48, 56, 0.82) 0%, rgba(7, 24, 30, 0.94) 100%);
+  border: 1px solid rgba(94, 242, 223, 0.34);
+  box-shadow: inset 0 1px 0 rgba(156, 250, 240, 0.36);
+}
+
+.prok-glow-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ebfaf7;
+  background: linear-gradient(155deg, rgba(20, 64, 72, 0.86) 0%, rgba(8, 28, 34, 0.94) 100%);
+  border: 1px solid rgba(94, 242, 223, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(168, 252, 242, 0.52),
+    0 0 18px rgba(45, 212, 191, 0.22);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prok-glow-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(142, 255, 242, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(205, 255, 248, 0.72),
+    0 0 24px rgba(62, 229, 210, 0.38);
+}
+
+.prok-glow-pill.is-primary {
+  background: linear-gradient(135deg, rgba(35, 134, 126, 0.92) 0%, rgba(14, 72, 76, 0.96) 100%);
+  border-color: rgba(118, 250, 236, 0.78);
 }
 
 /* Flebologia (domyślnie Profil Kobiety) — Lawendowo-Niebieska */

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getCategoryTheme } from '@/lib/categoryThemes';
 import { getServicesByCategory } from '@/lib/servicesCatalog';
 import AddToCartButton from '@/components/cart/AddToCartButton';
+import ProktologiaSymptomExperience from '@/components/proktologia/ProktologiaSymptomExperience';
 import {
   Calendar,
   Clock,
@@ -282,12 +283,13 @@ export default async function KategoriaPage({ params }: Props) {
 
   const services = await getServicesByCategory(kategoria);
   const flow = CATEGORY_FLOWS[kategoria] ?? null;
+  const isProk = kategoria === 'proktologia';
 
   return (
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-8">
       {/* Hero */}
       <section
-        className="glass-card relative overflow-hidden p-6 sm:p-10 space-y-5"
+        className={`${isProk ? "prok-tactile-shell rounded-[28px]" : "glass-card"} relative overflow-hidden p-6 sm:p-10 space-y-5`}
         style={{ background: 'var(--cat-card-bg)' }}
       >
         <div className="flex flex-wrap items-center gap-2">
@@ -329,7 +331,7 @@ export default async function KategoriaPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href={`/rezerwacja?serviceId=${flow.bookingServiceId}`}
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition hover:opacity-95"
+              className={isProk ? "prok-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition hover:opacity-95"}
               style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
             >
               <Calendar className="h-4 w-4" />
@@ -337,7 +339,7 @@ export default async function KategoriaPage({ params }: Props) {
             </Link>
             <a
               href="tel:+48510432361"
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"
+              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
               style={{
                 background: 'var(--cat-secondary-bg)',
                 border: '1px solid var(--cat-secondary-border)',
@@ -382,6 +384,8 @@ export default async function KategoriaPage({ params }: Props) {
         )}
       </section>
 
+      {isProk && <ProktologiaSymptomExperience />}
+
       {/* Objawy -> Rozwiązanie */}
       {flow && (
         <section className="space-y-4">
@@ -400,7 +404,7 @@ export default async function KategoriaPage({ params }: Props) {
             {flow.problems.map((item) => (
               <div
                 key={item.title}
-                className="glass-card p-5 space-y-2.5 flex flex-col justify-between"
+                className={`${isProk ? "prok-detail-panel rounded-2xl" : "glass-card"} p-5 space-y-2.5 flex flex-col justify-between`}
                 style={{
                   background: 'var(--cat-card-bg)',
                   borderColor: 'var(--cat-card-border)',
@@ -457,7 +461,7 @@ export default async function KategoriaPage({ params }: Props) {
           {services.map((s) => (
             <div
               key={s.id}
-              className="glass-card flex flex-col justify-between p-6 transition"
+              className={`${isProk ? "prok-detail-panel rounded-2xl" : "glass-card"} flex flex-col justify-between p-6 transition`}
               style={{
                 background: 'var(--cat-card-bg)',
                 borderColor: 'var(--cat-card-border)',
@@ -506,7 +510,7 @@ export default async function KategoriaPage({ params }: Props) {
               >
                 <Link
                   href={`/rezerwacja?serviceId=${s.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition hover:opacity-90"
+                  className={isProk ? "prok-glow-pill is-primary" : "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition hover:opacity-90"}
                   style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
                 >
                   <Calendar className="h-3.5 w-3.5" />
@@ -528,7 +532,7 @@ export default async function KategoriaPage({ params }: Props) {
 
       {/* Jak wygląda pierwsza wizyta */}
       {flow && (
-        <section className="space-y-4">
+        <section id="przebieg-wizyty" className="space-y-4">
           <h2
             className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold"
             style={{ color: 'var(--cat-text)' }}
@@ -619,7 +623,7 @@ export default async function KategoriaPage({ params }: Props) {
             </Link>
             <a
               href="tel:+48510432361"
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"
+              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
               style={{
                 background: 'var(--cat-secondary-bg)',
                 border: '1px solid var(--cat-secondary-border)',
