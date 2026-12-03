@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
         { source: '/parallax-3d', destination: '/parallax-3d/index.html' },
         { source: '/cml-wilanow', destination: '/cml-wilanow/index.html' },
         { source: '/ruta', destination: '/ruta/index.html' },
+        { source: '/bioelektryczna', destination: '/bioelektryczna/index.html' },
       ],
       afterFiles: [],
       fallback: [

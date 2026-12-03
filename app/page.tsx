@@ -92,6 +92,16 @@ const SEPARATED_MODULES = [
     description:
       'Panel publikacji SEO/AEO, telemetria CPU/RAM, łączniki GitHub oraz skaner integralności i bezpieczeństwa.',
   },
+  {
+    id: 'bioelektryczna',
+    num: '10',
+    kicker: 'THREE.JS 3D · OFFLINE STANDALONE',
+    title: 'Aplikacja Bioelektryczna (Offline)',
+    path: '/bioelektryczna/index.html',
+    image: '/assets/hd_091.webp',
+    description:
+      'Samodzielny interaktywny symulator bioelektryczny 3D (Stres / Spokój / Sen) wyodrębniony z sekcji Estetyki.',
+  },
 ];
 
 export default function StudioVaultHubPage() {
