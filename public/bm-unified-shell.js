@@ -158,7 +158,7 @@
           if (showDesignStudioLink) {
             var dsLink = document.createElement('a');
             dsLink.id = 'bm-design-studio-shortcut';
-            dsLink.href = '/design-studio';
+            dsLink.href = 'http://localhost:3022/design-studio';
             dsLink.textContent = '🎨 Motywy & Studio ↗';
             dsLink.title = 'Otwórz Design Studio (/design-studio) z motywami UI, wycinaniem bez klucza i wariantami';
             dsLink.style.cssText =
@@ -224,10 +224,10 @@
         '    <button type="button" id="bm-wcag-motion-btn" class="bm-skin-option" style="justify-content:center;padding:5px;margin:0;font-size:10px;">Bez animacji</button>' +
         '  </div>' +
         '  <div class="bm-skin-footer">' +
-        '    <a href="/design-studio">Motywy &amp; Studio ↗</a>' +
+        '    <a href="http://localhost:3022/design-studio">Motywy &amp; Studio ↗</a>' +
         '    <a href="/sklep">Sklep ↗</a>' +
         '    <a href="/magazyn">Magazyn ↗</a>' +
-        '    <a href="/spatial-3d/">Spatial 3D ↗</a>' +
+        '    <a href="http://localhost:3022/spatial-3d/">Spatial 3D ↗</a>' +
         '  </div>' +
         '</div>' +
         '<button type="button" id="bm-skin-toggle" class="bm-unified-pill bm-skin-btn" title="Zmień wspólną skórkę BM Clinic">' +

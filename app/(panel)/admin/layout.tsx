@@ -17,7 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/lekarze">Lekarze</Link>
           <Link href="/admin/zamowienia">Zamówienia</Link>
           <Link href="/admin/bezpieczenstwo">2FA &amp; Raporty</Link>
-          <Link href="/admin/chronos">Chronos (Kalendarz / PDF / AI)</Link>
+          <Link href="http://localhost:3022/vault/">Chronos (Kalendarz / PDF / AI)</Link>
         </nav>
       </aside>
       <main className="flex-1 p-6">{children}</main>

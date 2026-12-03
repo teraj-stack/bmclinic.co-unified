@@ -9,8 +9,8 @@ const execFileAsync = promisify(execFile);
 
 const OLLAMA_BASE_URL = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
 const VOICE_BUILDER_MODEL = 'bm-voice-builder:latest';
-const TASKS_FILE = path.join(process.cwd(), 'taskkill-assets', 'tasks.json');
-const VOICE_LOG_FILE = path.join(process.cwd(), 'taskkill-assets', 'mindmaps', 'voice-builder-log.json');
+const TASKS_FILE = path.join(process.env.STUDIO_VAULT_DIR || path.resolve(process.cwd(), '..', 'bmclinic-studio-vault'), 'taskkill-assets', 'tasks.json');
+const VOICE_LOG_FILE = path.join(process.env.STUDIO_VAULT_DIR || path.resolve(process.cwd(), '..', 'bmclinic-studio-vault'), 'taskkill-assets', 'mindmaps', 'voice-builder-log.json');
 
 export type VoiceBuildIntent =
   | 'check_services'
@@ -106,13 +106,13 @@ const SAFE_OPEN_ROUTES: Record<string, string> = {
   guard: '/superagent',
   vibekit: 'http://localhost:3019',
   dashboard: 'http://localhost:3019',
-  vault: '/vault/',
-  chronos: '/vault/',
-  taskkill: '/taskkill/',
-  zadania: '/taskkill/',
-  aether: '/aether/',
-  spatial: '/spatial-3d/',
-  parallax: '/parallax-3d/',
+  vault: 'http://localhost:3022/vault/',
+  chronos: 'http://localhost:3022/vault/',
+  taskkill: 'http://localhost:3022/taskkill/?map=scalenie-3016',
+  zadania: 'http://localhost:3022/taskkill/?map=scalenie-3016',
+  aether: 'http://localhost:3022/aether/',
+  spatial: 'http://localhost:3022/spatial-3d/',
+  parallax: 'http://localhost:3022/parallax-3d/',
   chomik: 'http://localhost:3018',
   home: '/',
   glowna: '/',

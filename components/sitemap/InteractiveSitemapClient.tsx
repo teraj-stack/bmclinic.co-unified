@@ -154,7 +154,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-chronos',
     title: 'Pełny Chronos Vault (Kanban + 3D + Głos + Google Sync)',
     subtitle: 'Centralny vault połączony na :3016: zadania, mapa 3D/Gantt, kalendarz, nagrania i sync z Dyskiem Google.',
-    href: '/vault/',
+    href: 'http://localhost:3022/vault/',
     thumb: '/assets/hd_039.webp',
     badge: '/vault/',
     spec: 'Chronos Core',
@@ -165,7 +165,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-chronos',
     title: 'Chronos Lite — Admin (Kalendarz / PDF / AI)',
     subtitle: 'Zintegrowany kokpit Chronos dla zarządu: synchronizacja kalendarza, notatki głosowe i raporty PDF.',
-    href: '/admin/chronos',
+    href: 'http://localhost:3022/vault/',
     thumb: '/assets/hd_040.webp',
     badge: '/admin/chronos',
     spec: 'Synchronizacja + PDF',
@@ -176,7 +176,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-chronos',
     title: 'Chronos Lite — Lekarz + Kalendarz',
     subtitle: 'Grafik lekarski, notatki głosowe z dyktowaniem pl-PL i szybkie przejście do zadań klinicznych.',
-    href: '/lekarz/chronos',
+    href: 'http://localhost:3022/vault/',
     thumb: '/assets/hd_036.webp',
     badge: '/lekarz/chronos',
     spec: 'Panel Lekarza',
@@ -413,7 +413,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-design-3d',
     title: 'Design Studio × Aether (:3017 + :3016)',
     subtitle: 'Galeria modelowa + upload obrazów z automatycznym kodem 6-plikowych projektów, automatyzacje, Web-Kit/Mobile-Kit, sterowniki i Vercel.',
-    href: '/design-studio',
+    href: 'http://localhost:3022/design-studio',
     thumb: '/assets/aistudio/stwo_rz_front_aplikacji_w_tonacji_e7b9c384_2a0b46d0.jpg',
     badge: '/design-studio · /desingstudio',
     spec: 'Auto-Codegen + Kits',
@@ -424,7 +424,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-design-3d',
     title: 'Aether Tactile Studio — Haptyka & CNC',
     subtitle: 'Symulator 120T CNC pokrętła, 14 profili dźwiękowych, kalibracja sterowników i shaderów na :3016.',
-    href: '/aether/',
+    href: 'http://localhost:3022/aether/',
     thumb: '/assets/aistudio/real-metal-volume-button-free-vector_f64353d6.jpg',
     badge: '/aether/',
     spec: 'Bridge :3017',
@@ -435,7 +435,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-design-3d',
     title: 'Spatial 3D & Studio Skalowania UI',
     subtitle: 'Warstwy CSS 3D, WebBuilder, Companion i podgląd skalowania interfejsu przestrzennego.',
-    href: '/spatial-3d/',
+    href: 'http://localhost:3022/spatial-3d/',
     thumb: '/assets/aistudio/1_5aae773b.png',
     badge: '/spatial-3d/',
     spec: 'Przestrzenny UI',
@@ -446,7 +446,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-design-3d',
     title: 'Parallax 3D — Mapy Głębi Three.js',
     subtitle: 'Konwersja zdjęć kliniki do przestrzennych scen 3D napędzanych mapą głębi w czasie rzeczywistym.',
-    href: '/parallax-3d/',
+    href: 'http://localhost:3022/parallax-3d/',
     thumb: '/assets/hd_029.webp',
     badge: '/parallax-3d/',
     spec: 'Three.js Depth',
@@ -457,7 +457,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-design-3d',
     title: 'CML Proktologia Wilanów 3D',
     subtitle: 'Dedykowana trójwymiarowa prezentacja ścieżki leczenia proktologicznego w Wilanowie.',
-    href: '/cml-wilanow/',
+    href: 'http://localhost:3022/cml-wilanow/',
     thumb: '/assets/hd_033.webp',
     badge: '/cml-wilanow/',
     spec: 'Proktologia 3D',
@@ -468,7 +468,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-design-3d',
     title: 'BM Clinic — RUTA Interactive',
     subtitle: 'Interaktywny podgląd koncepcyjny RUTA osadzony pod ścieżką /ruta/.',
-    href: '/ruta/',
+    href: 'http://localhost:3022/ruta/',
     thumb: '/assets/hd_034.webp',
     badge: '/ruta/',
     spec: 'Prezentacja Interactive',
@@ -481,7 +481,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-ai-holding',
     title: 'BM Holding — SEO/AEO, GitHub, Google Drive & Skaner',
     subtitle: 'Telemetria CPU, skaner plików i integralności, konfiguracja SEO/AEO oraz integracja z dyskiem.',
-    href: '/holding',
+    href: 'http://localhost:3022/holding',
     thumb: '/assets/hd_041.webp',
     badge: '/holding',
     spec: 'Security & SEO',
@@ -503,7 +503,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-ai-holding',
     title: 'Drzewo Zadań & Raport Wdrożeniowy',
     subtitle: 'Wizualna mapa zadań scalenia :3016 oraz statusy wykonania zsynchronizowane z Chronos Vault.',
-    href: '/taskkill/?map=scalenie-3016',
+    href: 'http://localhost:3022/taskkill/?map=scalenie-3016',
     thumb: '/assets/hd_042.webp',
     badge: '/taskkill/',
     spec: 'MindMap + Tasks',
@@ -643,13 +643,13 @@ export default function InteractiveSitemapClient() {
                 ← Wróć do Sky Lobby
               </Link>
               <Link
-                href="/vault/"
+                href="http://localhost:3022/vault/"
                 className="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-bold text-emerald-200 hover:bg-emerald-500/25 transition"
               >
                 Otwórz Chronos Vault ↗
               </Link>
               <Link
-                href="/design-studio"
+                href="http://localhost:3022/design-studio"
                 className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white hover:border-amber-300/60 transition"
               >
                 Design Studio ↗

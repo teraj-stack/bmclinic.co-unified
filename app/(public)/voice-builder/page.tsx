@@ -272,7 +272,7 @@ export default function VoiceBuilderPage() {
                 Superagent Guard
               </Link>
               <Link
-                href="/taskkill/"
+                href="http://localhost:3022/taskkill/?map=scalenie-3016"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#e9dccb] px-4 py-2 text-xs font-semibold text-[#131c23] transition hover:bg-[#dfc6a7]"
               >
                 <ListTodo className="h-3.5 w-3.5" />

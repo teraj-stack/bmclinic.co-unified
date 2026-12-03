@@ -67,19 +67,19 @@ export default async function AdminDashboard() {
             Otwórz Szufladę CMS & CLI
           </Link>
           <a
-            href="/holding"
+            href="http://localhost:3022/holding"
             className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
           >
             Panel Holding (SEO / AEO / Skaner) ↗
           </a>
           <a
-            href="/vault/"
+            href="http://localhost:3022/vault/"
             className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
           >
             Pełny Chronos Vault (/vault/) ↗
           </a>
           <a
-            href="/taskkill/?map=scalenie-3016"
+            href="http://localhost:3022/taskkill/?map=scalenie-3016"
             className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
           >
             Drzewo Raportu Wdrożenia ↗
@@ -91,19 +91,19 @@ export default async function AdminDashboard() {
             Superagent AI Safety ↗
           </a>
           <a
-            href="/aether/"
+            href="http://localhost:3022/aether/"
             className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
           >
             Aether Haptyka (/aether/) ↗
           </a>
           <a
-            href="/spatial-3d/"
+            href="http://localhost:3022/spatial-3d/"
             className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
           >
             Spatial 3D Studio (/spatial-3d/) ↗
           </a>
           <a
-            href="/parallax-3d/"
+            href="http://localhost:3022/parallax-3d/"
             className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
           >
             Parallax 3D Zdjęcia (/parallax-3d/) ↗
@@ -121,7 +121,7 @@ export default async function AdminDashboard() {
             2FA &amp; Raporty Kliniki ↗
           </Link>
           <a
-            href="/cml-wilanow/"
+            href="http://localhost:3022/cml-wilanow/"
             className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
           >
             Proktologia 3D (/cml-wilanow/) ↗
