@@ -4,6 +4,7 @@ import { getCategoryTheme } from '@/lib/categoryThemes';
 import { getServicesByCategory } from '@/lib/servicesCatalog';
 import AddToCartButton from '@/components/cart/AddToCartButton';
 import ProktologiaSymptomExperience from '@/components/proktologia/ProktologiaSymptomExperience';
+import ProktologiaMcmlShowcase from '@/components/proktologia/ProktologiaMcmlShowcase';
 import FlebologiaMcmlShowcase from '@/components/flebologia/FlebologiaMcmlShowcase';
 import {
   Calendar,
@@ -289,6 +290,34 @@ export default async function KategoriaPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-8">
+      {isProk && (
+        <section className="relative overflow-hidden rounded-3xl bg-[#1c2930] text-[#f4f3ef] shadow-2xl min-h-[320px] flex items-end">
+          <img
+            src="/assets/img_002_1c4787d0222d.webp"
+            alt="Dyskretna poczekalnia strefy Proktologii BM Clinic"
+            className="absolute inset-0 h-full w-full object-cover opacity-75"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(0deg, rgba(12,26,30,0.92) 0%, rgba(12,26,30,0.45) 55%, rgba(12,26,30,0.22) 100%)',
+            }}
+          />
+          <div className="relative z-10 p-6 sm:p-10 space-y-3 max-w-2xl">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e9d2b5]">
+              01 / PROKTOLOGIA · STREFA PRYWATNOŚCI
+            </span>
+            <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-normal text-white leading-tight">
+              Dyskrecja.{' '}
+              <em className="not-italic text-[#e9d2b5]">Bez pośpiechu.</em>
+            </h2>
+            <p className="text-sm text-[#dce3e3] leading-relaxed">
+              Zacznij spokojnie od strefy ciszy poczekalni. Poniżej znajdziesz objawy oraz wszystkie procedury proktologiczne zaadoptowane z Bazy MCML (szczelina, FiLaC, SiLaC, anusitis, fałdy i spazm).
+            </p>
+          </div>
+        </section>
+      )}
       {isFleb && (
         <section className="relative overflow-hidden rounded-3xl bg-[#1c2930] text-[#f4f3ef] shadow-2xl min-h-[340px] flex items-end">
           <img
@@ -415,6 +444,7 @@ export default async function KategoriaPage({ params }: Props) {
       </section>
 
       {isProk && <ProktologiaSymptomExperience />}
+      {isProk && <ProktologiaMcmlShowcase />}
       {isFleb && <FlebologiaMcmlShowcase />}
 
       {/* Objawy -> Rozwiązanie */}
