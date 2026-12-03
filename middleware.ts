@@ -3,6 +3,49 @@ import { getToken } from 'next-auth/jwt';
 import { inspectSuperagentRules } from '@/lib/superagentEdgeGuard';
 
 const AUTH_SECRET = process.env.NEXTAUTH_SECRET;
+const PATIENT_COOKIE_NAME = 'bm_patient_session';
+
+function getPatientSecret(): string {
+  return (
+    process.env.NEXTAUTH_SECRET ||
+    process.env.PATIENT_SESSION_SECRET ||
+    'bm-clinic-local-patient-session-secret'
+  );
+}
+
+function base64UrlToUint8Array(b64u: string): Uint8Array {
+  const pad = '='.repeat((4 - (b64u.length % 4)) % 4);
+  const b64 = (b64u + pad).replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function hasValidPatientCookie(req: NextRequest): Promise<boolean> {
+  const raw = req.cookies.get(PATIENT_COOKIE_NAME)?.value;
+  if (!raw || !raw.includes('.')) return false;
+  const [payload, sig] = raw.split('.');
+  if (!payload || !sig) return false;
+  try {
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+      'raw',
+      enc.encode(getPatientSecret()),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['verify']
+    );
+    return await crypto.subtle.verify(
+      'HMAC',
+      key,
+      base64UrlToUint8Array(sig) as BufferSource,
+      enc.encode(payload)
+    );
+  } catch {
+    return false;
+  }
+}
 
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
@@ -48,8 +91,11 @@ export async function middleware(req: NextRequest) {
     ) {
       return NextResponse.redirect(new URL('/logowanie', req.url));
     }
-    if (pathname.startsWith('/pacjent') && !token) {
-      return NextResponse.redirect(new URL('/logowanie', req.url));
+    if (pathname.startsWith('/pacjent')) {
+      const patientCookieOk = token ? true : await hasValidPatientCookie(req);
+      if (!patientCookieOk) {
+        return NextResponse.redirect(new URL('/strefa-pacjenta', req.url));
+      }
     }
   }
 
