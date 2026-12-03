@@ -17,6 +17,7 @@ const CATEGORIES = [
   { id: 'post_op', label: 'Po Zabiegach' },
   { id: 'hygiene', label: 'Higiena' },
   { id: 'supplements', label: 'Suplementy & Błonnik' },
+  { id: 'skincare', label: 'Dermokosmetyki' },
 ];
 
 export default function ShopCmlCatalogClient({ initialProducts }: Props) {

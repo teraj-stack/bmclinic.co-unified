@@ -29,6 +29,9 @@ export async function POST(req: NextRequest) {
       price?: number;
       originalPrice?: number;
       stock?: number;
+      minStock?: number;
+      location?: string;
+      supplier?: string;
       description?: string;
       medicalNote?: string;
       badge?: string;
@@ -59,6 +62,9 @@ export async function POST(req: NextRequest) {
       price: Number(body.price || 0),
       originalPrice: body.originalPrice ? Number(body.originalPrice) : undefined,
       stock: Number(body.stock ?? 10),
+      minStock: body.minStock !== undefined ? Number(body.minStock) : 10,
+      location: body.location ? String(body.location) : undefined,
+      supplier: body.supplier ? String(body.supplier) : undefined,
       description: String(body.description || ''),
       medicalNote: String(body.medicalNote || ''),
       badge: body.badge ? String(body.badge) : undefined,

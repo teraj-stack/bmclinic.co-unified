@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Magazyn & Sklep CML · BM Clinic',
-  description: 'Zarządzanie stanem magazynowym SKU, zestawami pooperacyjnymi i cennikiem CML.',
+  description: 'Zarządzanie stanem magazynowym SKU, zestawami pooperacyjnymi, estetyką i cennikiem BM Clinic.',
 };
 
 export default function PublicInventoryPage() {
@@ -13,8 +13,16 @@ export default function PublicInventoryPage() {
   const summary = summarizeInventory(products);
 
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-4 py-10 text-[#f5f4f1] sm:px-8">
-      <InventoryManagerClient initialProducts={products} initialSummary={summary} />
-    </main>
+    <div
+      className="min-h-screen bg-[#0a0908] text-[#f5f4f1]"
+      style={{
+        backgroundImage:
+          'radial-gradient(900px 420px at 18% 0%, rgba(196, 168, 116, 0.12), transparent 62%), radial-gradient(760px 420px at 88% 8%, rgba(45, 212, 191, 0.08), transparent 60%)',
+      }}
+    >
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
+        <InventoryManagerClient initialProducts={products} initialSummary={summary} />
+      </main>
+    </div>
   );
 }
