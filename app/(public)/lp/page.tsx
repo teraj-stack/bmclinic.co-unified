@@ -18,7 +18,7 @@ const LANDING_PAGES = [
     portalLabel: 'BMClinics.ai (56 widoków)',
     border: 'border-amber-400/35 hover:border-amber-300/70',
     badge: 'bg-amber-400/15 text-amber-200 border-amber-400/40',
-    note: 'Miejsce przygotowane pod docelowy lekki Landing Page Medycyny Estetycznej (czekamy na załączenie docelowego pliku HTML do audytu i kompresji grafik).',
+    note: 'Refaktoryzowany ze źródła „BM Clinic - Twoj problem”: 28 bezstratnych ikon WebP poza pamięcią HTML, naprawione linki, 4 palety Quiet Luxury oraz interaktywny wybór problemu (?need=0..13).',
   },
   {
     code: 'LP 02',

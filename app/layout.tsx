@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
+import SiteFooterSlot from '@/components/layout/SiteFooterSlot';
 import AuthProvider from '@/components/auth/AuthProvider';
 import { CartProvider } from '@/components/cart/CartProvider';
 import KillNextPortal from '@/components/dev/KillNextPortal';
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <CartProvider>
             <SiteHeader />
             <div className="flex-1">{children}</div>
-            <SiteFooter />
+            <SiteFooterSlot><SiteFooter /></SiteFooterSlot>
             <LiveEditorToolbar />
           </CartProvider>
         </AuthProvider>
