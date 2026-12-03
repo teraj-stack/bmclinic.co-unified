@@ -1,5 +1,4 @@
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/authOptions';
+import { getPatientSession } from '@/lib/patientSession';
 import { prisma } from '@/lib/prisma';
 import { getPatientByUserId } from '@/lib/patients';
 import { getCmsState } from '@/lib/cmsStore';
@@ -8,7 +7,7 @@ import { cancelVisit } from './actions';
 export const dynamic = 'force-dynamic';
 
 export default async function PacjentDashboard() {
-  const session = await getServerSession(authOptions);
+  const patientSession = await getPatientSession();
   const cms = getCmsState();
 
   let visits: {
@@ -25,9 +24,9 @@ export default async function PacjentDashboard() {
     service: { name: v.serviceName },
   }));
 
-  if (session?.user?.id && process.env.DATABASE_URL) {
+  if (patientSession?.id && process.env.DATABASE_URL) {
     try {
-      const patient = await getPatientByUserId(session.user.id);
+      const patient = await getPatientByUserId(patientSession.id);
       const dbVisits = await prisma.visit.findMany({
         where: { patientId: patient.id },
         include: { doctor: { include: { user: true } }, service: true },

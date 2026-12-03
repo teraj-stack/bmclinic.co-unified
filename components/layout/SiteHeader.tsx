@@ -99,7 +99,7 @@ export default function SiteHeader() {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
-              href="/logowanie"
+              href="/strefa-pacjenta"
               className="inline-flex items-center gap-1 text-[11px] font-medium tracking-[-0.01em] text-[var(--metal-steel)] transition hover:text-[var(--metal-chrome)] sm:gap-1.5 sm:text-[12px]"
               aria-label="Strefa Pacjenta"
             >
@@ -170,7 +170,7 @@ export default function SiteHeader() {
                 Zadzwoń: +48 510 432 361
               </a>
               <Link
-                href="/logowanie"
+                href="/strefa-pacjenta"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-2 rounded-lg py-2 text-center text-[13px] font-medium text-[var(--metal-steel)] transition hover:bg-white/5"
               >

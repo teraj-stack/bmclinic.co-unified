@@ -1,5 +1,4 @@
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/authOptions';
+import { getPatientSession } from '@/lib/patientSession';
 import { prisma } from '@/lib/prisma';
 import { getPatientByUserId } from '@/lib/patients';
 import { updateProfile } from '../actions';
@@ -7,15 +6,15 @@ import { updateProfile } from '../actions';
 export const dynamic = 'force-dynamic';
 
 export default async function PacjentProfilPage() {
-  const session = await getServerSession(authOptions);
-  let name = session?.user?.name ?? '';
-  let phone = '';
+  const session = await getPatientSession();
+  let name = session?.name ?? '';
+  let phone = session?.phone ?? '';
 
-  if (session?.user?.id && process.env.DATABASE_URL) {
+  if (session?.id && process.env.DATABASE_URL) {
     try {
       const [patient, user] = await Promise.all([
-        getPatientByUserId(session.user.id),
-        prisma.user.findUniqueOrThrow({ where: { id: session.user.id } }),
+        getPatientByUserId(session.id),
+        prisma.user.findUniqueOrThrow({ where: { id: session.id } }),
       ]);
       name = user.name ?? '';
       phone = patient.phone ?? '';
