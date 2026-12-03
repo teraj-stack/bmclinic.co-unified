@@ -4,6 +4,7 @@ import { getCategoryTheme } from '@/lib/categoryThemes';
 import { getServicesByCategory } from '@/lib/servicesCatalog';
 import AddToCartButton from '@/components/cart/AddToCartButton';
 import ProktologiaSymptomExperience from '@/components/proktologia/ProktologiaSymptomExperience';
+import FlebologiaMcmlShowcase from '@/components/flebologia/FlebologiaMcmlShowcase';
 import {
   Calendar,
   Clock,
@@ -284,9 +285,38 @@ export default async function KategoriaPage({ params }: Props) {
   const services = await getServicesByCategory(kategoria);
   const flow = CATEGORY_FLOWS[kategoria] ?? null;
   const isProk = kategoria === 'proktologia';
+  const isFleb = kategoria === 'zylaki-naczynka';
 
   return (
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-8">
+      {isFleb && (
+        <section className="relative overflow-hidden rounded-3xl bg-[#1c2930] text-[#f4f3ef] shadow-2xl min-h-[340px] flex items-end">
+          <img
+            src="/assets/img_005_ef500f7cd8d3.webp"
+            alt="Spokojna poczekalnia strefy Flebologii BM Clinic"
+            className="absolute inset-0 h-full w-full object-cover opacity-75"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(0deg, rgba(16,30,38,0.92) 0%, rgba(16,30,38,0.45) 55%, rgba(16,30,38,0.25) 100%)',
+            }}
+          />
+          <div className="relative z-10 p-6 sm:p-10 space-y-3 max-w-2xl">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e9d2b5]">
+              02 / FLEBOLOGIA · STREFA ŚWIATŁA
+            </span>
+            <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-normal text-white leading-tight">
+              Lżejszy krok.{' '}
+              <em className="not-italic text-[#e9d2b5]">Spokojna decyzja.</em>
+            </h2>
+            <p className="text-sm text-[#dce3e3] leading-relaxed">
+              Zanim wybierzesz zabieg poniżej, poświęć chwilę na oddech w naszej strefie ciszy. Wszystko zaczynamy od rozmowy i badania USG Doppler.
+            </p>
+          </div>
+        </section>
+      )}
       {/* Hero */}
       <section
         className={`${isProk ? "prok-tactile-shell rounded-[28px]" : "glass-card"} relative overflow-hidden p-6 sm:p-10 space-y-5`}
@@ -385,6 +415,7 @@ export default async function KategoriaPage({ params }: Props) {
       </section>
 
       {isProk && <ProktologiaSymptomExperience />}
+      {isFleb && <FlebologiaMcmlShowcase />}
 
       {/* Objawy -> Rozwiązanie */}
       {flow && (

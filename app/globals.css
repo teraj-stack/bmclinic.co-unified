@@ -317,22 +317,19 @@
 
 /* Flebologia (domyślnie Profil Kobiety) — Lawendowo-Niebieska */
 [data-category='zylaki-naczynka'] {
-  --cat-accent: #4f46e5;
-  --cat-accent-dark: #3730a3;
-  --cat-accent-light: rgba(99, 102, 241, 0.16);
-  --cat-bg:
-    radial-gradient(920px 580px at 84% 4%, rgba(165, 180, 252, 0.45), transparent 60%),
-    radial-gradient(780px 500px at 12% 88%, rgba(196, 181, 253, 0.36), transparent 60%),
-    linear-gradient(180deg, #f6f4ff 0%, #eef2ff 52%, #e6f0ff 100%);
-  --cat-card-bg: rgba(255, 255, 255, 0.9);
-  --cat-card-border: rgba(99, 102, 241, 0.28);
-  --cat-text: #1b1b42;
-  --cat-muted: #475569;
-  --cat-cta-bg: linear-gradient(135deg, #6366f1 0%, #2563eb 100%);
-  --cat-cta-text: #ffffff;
-  --cat-secondary-bg: rgba(238, 242, 255, 0.92);
-  --cat-secondary-border: rgba(99, 102, 241, 0.36);
-  --cat-secondary-text: #312e81;
+  --cat-accent: #96794e;
+  --cat-accent-dark: #1c2930;
+  --cat-accent-light: rgba(150, 121, 78, 0.14);
+  --cat-bg: linear-gradient(180deg, #f4f3ef 0%, #efede7 60%, #e9e6de 100%);
+  --cat-card-bg: rgba(255, 255, 255, 0.94);
+  --cat-card-border: rgba(28, 41, 48, 0.14);
+  --cat-text: #17232a;
+  --cat-muted: #4c5a62;
+  --cat-cta-bg: #1c2930;
+  --cat-cta-text: #f4f3ef;
+  --cat-secondary-bg: rgba(233, 210, 181, 0.22);
+  --cat-secondary-border: rgba(150, 121, 78, 0.38);
+  --cat-secondary-text: #1c2930;
 }
 
 /* Flebologia (Profil Mężczyźni) — Zielono-Turkusowo-Niebieska */

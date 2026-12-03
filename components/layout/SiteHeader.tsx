@@ -28,6 +28,7 @@ const links = [
   { href: '/uslugi/proktologia', label: 'Proktologia', metal: 'bg-[var(--metal-gold)]' },
   { href: '/uslugi/zylaki-naczynka', label: 'Żylaki i naczynka', metal: 'led-dot-navy' },
   { href: '/uslugi/chirurgia-ogolna', label: 'Chirurgia Ogólna', metal: 'led-dot-lavender' },
+  { href: '/wiedza', label: 'Wiedza' },
   { href: '/cennik', label: 'Cennik' },
   { href: '/sklep', label: 'Sklep zabiegowy' },
   { href: '/o-nas', label: 'O nas' },
