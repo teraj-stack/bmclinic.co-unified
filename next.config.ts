@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
       { source: '/lekarz/chronos', destination: `${STUDIO_URL}/vault/`, permanent: false },
       { source: '/holding', destination: `${STUDIO_URL}/holding`, permanent: false },
       { source: '/holding/:path*', destination: `${STUDIO_URL}/holding/:path*`, permanent: false },
+      { source: '/estetyka/aplikacja-bioelektryczna.html', destination: `${STUDIO_URL}/bioelektryczna/index.html`, permanent: false },
+      { source: '/bioelektryczna', destination: `${STUDIO_URL}/bioelektryczna/index.html`, permanent: false },
     ];
   },
 
