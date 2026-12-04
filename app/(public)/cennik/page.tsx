@@ -1,19 +1,35 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { getServicesCatalog } from '@/lib/servicesCatalog';
+import { getShopInventory } from '@/lib/shopInventoryStore';
 import { CATEGORY_THEMES } from '@/lib/categoryThemes';
 import AddToCartButton from '@/components/cart/AddToCartButton';
-import { Calendar, Clock, Shield, ArrowRight } from 'lucide-react';
+import BookingDepositBanner from '@/components/cart/BookingDepositBanner';
+import ShopCmlCatalogClient from '@/components/shop/ShopCmlCatalogClient';
+import {
+  Calendar,
+  Clock,
+  Shield,
+  ArrowRight,
+  CreditCard,
+  ShieldCheck,
+  Sparkles,
+  ShoppingBag,
+} from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Cennik Zabiegów i Konsultacji',
+  title: 'Zapłać online — Cennik Zabiegów i Konsultacji',
   description:
-    'Aktualny cennik zabiegów BM Clinics — proktologia, żylaki i naczynka, chirurgia ogólna. Sprawdź ceny, czas trwania i umów wizytę online lub opłać zabieg z góry.',
+    'Jeden cennik zabiegów i płatności online BM Clinic — proktologia, żylaki i naczynka, chirurgia ogólna oraz zestawy pozabiegowe CML. Rezerwuj termin lub kup online przez Przelewy24.',
 };
 
 export default async function CennikPage() {
-  const services = await getServicesCatalog();
+  const [services, cmlInventory] = await Promise.all([
+    getServicesCatalog(),
+    Promise.resolve(getShopInventory()),
+  ]);
 
   const categories = Object.keys(CATEGORY_THEMES).map((slug) => ({
     theme: CATEGORY_THEMES[slug],
@@ -24,18 +40,57 @@ export default async function CennikPage() {
     <main className="min-h-screen bg-slate-50 dark:bg-[#0b1324] py-12 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl space-y-10">
         {/* Header Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-[#0f172a] to-[#1e293b] p-8 sm:p-12 text-white shadow-xl border border-slate-800 relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] p-8 sm:p-12 text-white shadow-xl border border-slate-800 relative overflow-hidden">
           <div className="absolute top-0 right-0 h-64 w-64 translate-x-16 -translate-y-16 rounded-full bg-amber-500/10 blur-3xl" />
-          <div className="relative z-10 max-w-2xl">
-            <span className="text-xs font-bold tracking-widest text-amber-400 uppercase">
-              Przejrzysta Oferta & Bez Ukrytych Kosztów
-            </span>
-            <h1 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl">
-              Cennik Zabiegów i Konsultacji
-            </h1>
-            <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-              Podane kwoty stanowią ceny orientacyjne. Wybierz zabieg, aby natychmiast zarezerwować termin u specjalisty lub kupić zabieg online w naszym sklepie.
-            </p>
+          <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold tracking-widest text-amber-400 uppercase">
+                Cennik · Rezerwacja · Płatności Przelewy24
+              </span>
+              <h1 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl">
+                Zapłać online &amp; Cennik Zabiegów
+              </h1>
+              <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                Jeden aktualny cennik dla całej kliniki. Wybierz zabieg, aby od razu zarezerwować termin u specjalisty albo dodać usługę lub zestaw pozabiegowy do koszyka i opłacić online.
+              </p>
+            </div>
+            <Link
+              href="/sklep/koszyk"
+              className="btn-gold shrink-0 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span>Przejdź do koszyka</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        <Suspense fallback={null}>
+          <BookingDepositBanner />
+        </Suspense>
+
+        {/* Benefits bar */}
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <CreditCard className="h-6 w-6 text-amber-500 shrink-0" />
+            <div>
+              <h4 className="text-xs font-bold text-slate-900 dark:text-white">Płatności Przelewy24</h4>
+              <p className="text-[11px] text-slate-500">BLIK, karty, szybki przelew online</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <ShieldCheck className="h-6 w-6 text-emerald-500 shrink-0" />
+            <div>
+              <h4 className="text-xs font-bold text-slate-900 dark:text-white">Ważność przez 12 miesięcy</h4>
+              <p className="text-[11px] text-slate-500">Zrealizuj zabieg w dogodnym czasie</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <Sparkles className="h-6 w-6 text-sky-500 shrink-0" />
+            <div>
+              <h4 className="text-xs font-bold text-slate-900 dark:text-white">Rezerwacja lub zakup</h4>
+              <p className="text-[11px] text-slate-500">Umów wizytę albo opłać z góry jako E-Voucher</p>
+            </div>
           </div>
         </div>
 
@@ -123,6 +178,9 @@ export default async function CennikPage() {
             </section>
           ))}
         </div>
+
+        {/* CML Kits & Products from Inventory */}
+        <ShopCmlCatalogClient initialProducts={cmlInventory} />
 
         {/* Bottom Booking Guarantee Pill */}
         <div className="rounded-2xl bg-amber-500/10 p-6 border border-amber-500/20 text-center sm:flex sm:items-center sm:justify-between">

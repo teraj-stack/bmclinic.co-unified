@@ -1,48 +1,59 @@
 import { getPatientSession } from '@/lib/patientSession';
-import { prisma } from '@/lib/prisma';
-import { getPatientByUserId } from '@/lib/patients';
+import { ensurePatientAccountForSession } from '@/lib/patientZoneStore';
 import { updateProfile } from '../actions';
 
 export const dynamic = 'force-dynamic';
 
 export default async function PacjentProfilPage() {
   const session = await getPatientSession();
-  let name = session?.name ?? '';
-  let phone = session?.phone ?? '';
-
-  if (session?.id && process.env.DATABASE_URL) {
-    try {
-      const [patient, user] = await Promise.all([
-        getPatientByUserId(session.id),
-        prisma.user.findUniqueOrThrow({ where: { id: session.id } }),
-      ]);
-      name = user.name ?? '';
-      phone = patient.phone ?? '';
-    } catch {
-      // Fallback when DB is unreachable
-    }
-  }
+  const account = session ? ensurePatientAccountForSession(session) : null;
+  const login = account?.login ?? session?.login ?? session?.name ?? '';
+  const phone = account?.phone ?? session?.phone ?? '';
+  const email = account?.email ?? session?.email ?? '';
 
   return (
     <div className="max-w-md space-y-4">
-      <h1 className="text-xl font-semibold">Twój profil</h1>
+      <h1 className="text-xl font-semibold">Twój login i dane kontaktowe</h1>
+      <p className="text-sm opacity-75">
+        Dane służą wyłącznie do uproszczonego logowania oraz kontaktu z kliniki.
+      </p>
       <form action={updateProfile} className="space-y-3">
-        <input
-          name="name"
-          defaultValue={name}
-          placeholder="Imię i nazwisko"
-          className="w-full rounded border p-2"
-          style={{ borderColor: 'var(--border-color)' }}
-        />
-        <input
-          name="phone"
-          defaultValue={phone}
-          placeholder="Telefon"
-          className="w-full rounded border p-2"
-          style={{ borderColor: 'var(--border-color)' }}
-        />
-        <button type="submit" className="rounded bg-[var(--text-primary)] px-4 py-2 text-[var(--bg-primary)]">
-          Zapisz
+        <div>
+          <label className="mb-1 block text-xs font-medium opacity-75">Pseudonim / login</label>
+          <input
+            name="login"
+            defaultValue={login}
+            placeholder="Twój login lub pseudonim"
+            className="w-full rounded border p-2"
+            style={{ borderColor: 'var(--border-color)' }}
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-medium opacity-75">Telefon kontaktowy</label>
+          <input
+            name="phone"
+            defaultValue={phone}
+            placeholder="+48 500 000 000"
+            className="w-full rounded border p-2"
+            style={{ borderColor: 'var(--border-color)' }}
+          />
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-medium opacity-75">Adres e-mail</label>
+          <input
+            name="email"
+            type="email"
+            defaultValue={email}
+            placeholder="twoj@email.pl"
+            className="w-full rounded border p-2"
+            style={{ borderColor: 'var(--border-color)' }}
+          />
+        </div>
+        <button
+          type="submit"
+          className="rounded bg-[var(--text-primary)] px-4 py-2 text-[var(--bg-primary)] cursor-pointer"
+        >
+          Zapisz kontakt
         </button>
       </form>
     </div>

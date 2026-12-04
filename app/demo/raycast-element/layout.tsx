@@ -1,21 +1,14 @@
-import { Inter, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-raycast-sans',
-  display: 'swap',
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-raycast-mono',
-  display: 'swap',
-});
 
 export default function RaycastDemoLayout({ children }: { children: ReactNode }) {
   return (
-    <div className={`${inter.variable} ${jetbrains.variable} min-h-screen bg-[#0a0a0a] text-white`}>
+    <div
+      className="min-h-screen bg-[#0a0a0a] text-white"
+      style={{
+        ['--font-raycast-sans' as string]: "'BM Sans', system-ui, sans-serif",
+        ['--font-raycast-mono' as string]: "ui-monospace, SFMono-Regular, Menlo, monospace",
+      }}
+    >
       {children}
     </div>
   );

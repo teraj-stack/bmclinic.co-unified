@@ -7,6 +7,7 @@ export const PATIENT_COOKIE_NAME = 'bm_patient_session';
 
 export interface PatientSessionUser {
   id: string;
+  login: string;
   name: string;
   email: string;
   phone: string;
@@ -37,12 +38,19 @@ export function verifyPatientSessionToken(raw: string | undefined): PatientSessi
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
   try {
     const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
-    if (!parsed || typeof parsed.email !== 'string') return null;
+    if (!parsed || typeof parsed !== 'object') return null;
+
+    const login = String(parsed.login || parsed.name || parsed.email || parsed.phone || '').trim();
+    const email = String(parsed.email || '').trim();
+    const phone = String(parsed.phone || '').trim();
+    if (!login && !email && !phone) return null;
+
     return {
-      id: String(parsed.id || `pat-${parsed.email}`),
-      name: String(parsed.name || ''),
-      email: String(parsed.email),
-      phone: String(parsed.phone || ''),
+      id: String(parsed.id || `pat-${login || email || phone}`),
+      login: login || email || phone,
+      name: String(parsed.name || login || ''),
+      email,
+      phone,
       role: 'PATIENT',
     };
   } catch {
@@ -59,10 +67,13 @@ export async function getPatientSession(): Promise<PatientSessionUser | null> {
   try {
     const nextAuthSession = await getServerSession(authOptions);
     if (nextAuthSession?.user?.email && nextAuthSession.user.role === 'PATIENT') {
+      const email = nextAuthSession.user.email;
+      const name = nextAuthSession.user.name || email.split('@')[0];
       return {
-        id: nextAuthSession.user.id || `pat-${nextAuthSession.user.email}`,
-        name: nextAuthSession.user.name || '',
-        email: nextAuthSession.user.email,
+        id: nextAuthSession.user.id || `pat-${email}`,
+        login: name,
+        name,
+        email,
         phone: '',
         role: 'PATIENT',
       };

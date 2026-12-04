@@ -268,8 +268,8 @@ export default function ProktologiaMcmlShowcase() {
             <div className="text-sm text-[#c7e6e2]">
               Dodatkowe artykuły i materiały PDF czekają także w głównym centrum wiedzy BM Clinic.
             </div>
-            <Link href="/wiedza" className="prok-glow-pill is-primary">
-              <span>Otwórz centrum Wiedza →</span>
+            <Link href="/strefa-pacjenta" className="prok-glow-pill is-primary">
+              <span>Otwórz Strefę Pacjenta (Wiedza) →</span>
             </Link>
           </div>
         </div>

@@ -1,0 +1,699 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  CheckCircle2,
+  ClipboardList,
+  Download,
+  Edit3,
+  LogOut,
+  Mail,
+  MessageSquarePlus,
+  Phone,
+  PhoneCall,
+  Search,
+  Sparkles,
+  Trash2,
+  UserCheck,
+} from 'lucide-react';
+import type { PatientSessionUser } from '@/lib/patientSession';
+import type { PatientZoneAccount } from '@/lib/patientZoneStore';
+import {
+  MATERIAL_CATEGORIES,
+  PATIENT_MATERIALS,
+  type PatientMaterialCategory,
+} from '@/lib/patientMaterials';
+
+interface Props {
+  patient: PatientSessionUser;
+  initialAccount: PatientZoneAccount;
+  onLogout?: () => void;
+  showPanelShortcut?: boolean;
+}
+
+const NOTE_CATEGORIES = [
+  'Pytanie do lekarza',
+  'Objawy i obserwacje',
+  'Leki i przygotowanie',
+  'Notatka po zabiegu',
+];
+
+export default function PatientMaterialsWorkspace({
+  patient,
+  initialAccount,
+  onLogout,
+  showPanelShortcut = true,
+}: Props) {
+  const [account, setAccount] = useState<PatientZoneAccount>(initialAccount);
+  const [activeTab, setActiveTab] = useState<'materials' | 'journal'>('materials');
+  const [category, setCategory] = useState<PatientMaterialCategory>('all');
+  const [query, setQuery] = useState('');
+  const [selectedId, setSelectedId] = useState<string>(() => {
+    const preferred = PATIENT_MATERIALS.find((m) => m.category === initialAccount.interest);
+    return preferred?.id || PATIENT_MATERIALS[0].id;
+  });
+
+  // Journal state
+  const [noteText, setNoteText] = useState('');
+  const [noteCategory, setNoteCategory] = useState(NOTE_CATEGORIES[0]);
+  const [savingNote, setSavingNote] = useState(false);
+
+  // Contact edit & callback state
+  const [editingContact, setEditingContact] = useState(false);
+  const [editLogin, setEditLogin] = useState(account.login);
+  const [editEmail, setEditEmail] = useState(account.email);
+  const [editPhone, setEditPhone] = useState(account.phone);
+  const [contactMsg, setContactMsg] = useState('');
+  const [callbackStatus, setCallbackStatus] = useState<'idle' | 'sending' | 'sent'>(
+    account.callbackRequestedAt ? 'sent' : 'idle'
+  );
+  const [busy, setBusy] = useState(false);
+
+  const filteredMaterials = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return PATIENT_MATERIALS.filter((item) => {
+      if (category !== 'all' && item.category !== category) return false;
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.summary.toLowerCase().includes(q) ||
+        item.badge.toLowerCase().includes(q)
+      );
+    });
+  }, [category, query]);
+
+  const activeMaterial = useMemo(() => {
+    return (
+      PATIENT_MATERIALS.find((m) => m.id === selectedId) ||
+      filteredMaterials[0] ||
+      PATIENT_MATERIALS[0]
+    );
+  }, [selectedId, filteredMaterials]);
+
+  const totalChecklistCount = useMemo(
+    () => PATIENT_MATERIALS.reduce((sum, m) => sum + m.checklist.length, 0),
+    []
+  );
+
+  async function patchWorkspace(payload: Record<string, unknown>) {
+    const res = await fetch('/api/pacjent/workspace', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (res.ok && data?.account) {
+      setAccount(data.account);
+    }
+    return { ok: res.ok, data };
+  }
+
+  async function handleSelectMaterial(materialId: string) {
+    setSelectedId(materialId);
+    if (!account.viewedMaterials.includes(materialId)) {
+      await patchWorkspace({ action: 'view_material', materialId });
+    }
+  }
+
+  async function handleToggleChecklist(itemId: string) {
+    await patchWorkspace({ action: 'toggle_checklist', itemId });
+  }
+
+  async function handleAddNote(e: React.FormEvent) {
+    e.preventDefault();
+    if (noteText.trim().length < 2) return;
+    setSavingNote(true);
+    try {
+      const { ok } = await patchWorkspace({
+        action: 'add_note',
+        text: noteText.trim(),
+        category: noteCategory,
+      });
+      if (ok) setNoteText('');
+    } finally {
+      setSavingNote(false);
+    }
+  }
+
+  async function handleDeleteNote(noteId: string) {
+    await patchWorkspace({ action: 'delete_note', noteId });
+  }
+
+  async function handleSaveContact(e: React.FormEvent) {
+    e.preventDefault();
+    setContactMsg('');
+    setBusy(true);
+    try {
+      const { ok, data } = await patchWorkspace({
+        action: 'update_contact',
+        login: editLogin,
+        email: editEmail,
+        phone: editPhone,
+      });
+      if (!ok) {
+        setContactMsg(data?.error || 'Nie udało się zaktualizować kontaktu.');
+        return;
+      }
+      setEditingContact(false);
+      setContactMsg('Dane kontaktowe zaktualizowane.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleRequestCallback() {
+    setCallbackStatus('sending');
+    try {
+      const { ok } = await patchWorkspace({
+        action: 'request_callback',
+        topic: `Prośba o kontakt (przeglądany materiał: ${activeMaterial.title})`,
+      });
+      setCallbackStatus(ok ? 'sent' : 'idle');
+    } catch {
+      setCallbackStatus('idle');
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Logged-in Patient Identity & Contact Bar */}
+      <section className="rounded-3xl border border-[#1c2930]/15 bg-white p-5 sm:p-7 shadow-lg space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200">
+                <UserCheck className="h-3.5 w-3.5" />
+                Zalogowano jako pacjent
+              </span>
+              <span className="text-xs text-slate-500">
+                Lekki dostęp bez ciężkiej bazy — zapisano Twój kontakt
+              </span>
+            </div>
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-normal text-[#17232a]">
+              Witaj, {account.login || patient.login}
+            </h2>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+              {account.phone && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="h-3.5 w-3.5 text-[#96794e]" />
+                  {account.phone}
+                </span>
+              )}
+              {account.email && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Mail className="h-3.5 w-3.5 text-[#96794e]" />
+                  {account.email}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingContact((v) => !v);
+                  setContactMsg('');
+                }}
+                className="inline-flex items-center gap-1 font-semibold text-[#1c2930] hover:underline cursor-pointer"
+              >
+                <Edit3 className="h-3 w-3" />
+                Zmień login / kontakt
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleRequestCallback}
+              disabled={callbackStatus === 'sending'}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                callbackStatus === 'sent'
+                  ? 'border border-emerald-200 bg-emerald-50 text-emerald-800'
+                  : 'bg-[#1c2930] text-[#f4f3ef] hover:bg-[#273842]'
+              }`}
+            >
+              <PhoneCall className="h-3.5 w-3.5 text-[#e9d2b5]" />
+              {callbackStatus === 'sent'
+                ? 'Prośba o kontakt zapisana ✓'
+                : callbackStatus === 'sending'
+                  ? 'Zapisywanie...'
+                  : 'Poproś o kontakt z kliniki'}
+            </button>
+
+            {showPanelShortcut && (
+              <Link
+                href="/pacjent"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
+              >
+                <Calendar className="h-3.5 w-3.5 text-[#96794e]" />
+                Moje wizyty
+              </Link>
+            )}
+
+            {onLogout && (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Wyloguj
+              </button>
+            )}
+          </div>
+        </div>
+
+        {contactMsg && !editingContact && (
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs text-emerald-800">
+            {contactMsg}
+          </div>
+        )}
+
+        {editingContact && (
+          <form
+            onSubmit={handleSaveContact}
+            className="grid gap-3 rounded-2xl border border-slate-200 bg-[#faf9f6] p-4 sm:grid-cols-3"
+          >
+            <div>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                Login / pseudonim
+              </label>
+              <input
+                type="text"
+                required
+                value={editLogin}
+                onChange={(e) => setEditLogin(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-[#17232a]"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                Telefon kontaktowy
+              </label>
+              <input
+                type="tel"
+                value={editPhone}
+                onChange={(e) => setEditPhone(e.target.value)}
+                placeholder="+48 500 000 000"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-[#17232a]"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                Adres e-mail
+              </label>
+              <input
+                type="email"
+                value={editEmail}
+                onChange={(e) => setEditEmail(e.target.value)}
+                placeholder="twoj@email.pl"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-[#17232a]"
+              />
+            </div>
+            <div className="sm:col-span-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-red-600">{contactMsg}</span>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setEditingContact(false)}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 cursor-pointer"
+                >
+                  Anuluj
+                </button>
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="rounded-lg bg-[#1c2930] px-4 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-60"
+                >
+                  Zapisz kontakt
+                </button>
+              </div>
+            </div>
+          </form>
+        )}
+
+        {/* Quick progress stats + workspace tabs */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('materials')}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                activeTab === 'materials'
+                  ? 'bg-[#1c2930] text-white'
+                  : 'border border-slate-300 text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              Materiały dla pacjenta ({PATIENT_MATERIALS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('journal')}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                activeTab === 'journal'
+                  ? 'bg-[#1c2930] text-white'
+                  : 'border border-slate-300 text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              <ClipboardList className="h-3.5 w-3.5" />
+              Mój dziennik i pytania ({account.notes.length})
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+            <span>
+              Przeczytane: <strong className="text-[#17232a]">{account.viewedMaterials.length}</strong> /{' '}
+              {PATIENT_MATERIALS.length}
+            </span>
+            <span>
+              Checklista: <strong className="text-[#17232a]">{account.checklistDone.length}</strong> /{' '}
+              {totalChecklistCount}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {activeTab === 'materials' ? (
+        <section className="grid gap-6 lg:grid-cols-[340px_1fr] items-start">
+          {/* Material selector sidebar */}
+          <div className="rounded-3xl border border-[#1c2930]/15 bg-white p-5 shadow-md space-y-4">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Szukaj w materiałach..."
+                className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] py-2.5 pl-9 pr-3 text-xs text-[#17232a] focus:border-[#96794e] focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {MATERIAL_CATEGORIES.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setCategory(cat.id)}
+                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                    category === cat.id
+                      ? 'bg-[#1c2930] text-[#e9d2b5]'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
+              {filteredMaterials.length === 0 ? (
+                <p className="text-xs text-slate-500 py-4 text-center">
+                  Brak materiałów pasujących do wyszukiwania.
+                </p>
+              ) : (
+                filteredMaterials.map((item) => {
+                  const isActive = activeMaterial.id === item.id;
+                  const isRead = account.viewedMaterials.includes(item.id);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleSelectMaterial(item.id)}
+                      className={`w-full text-left rounded-2xl border p-3.5 transition cursor-pointer ${
+                        isActive
+                          ? 'border-[#1c2930] bg-[#1c2930] text-white shadow-sm'
+                          : 'border-slate-200 bg-[#faf9f6] text-[#17232a] hover:border-[#96794e]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-wider">
+                        <span className={isActive ? 'text-[#e9d2b5]' : 'text-[#96794e]'}>
+                          {item.badge}
+                        </span>
+                        {isRead && (
+                          <span
+                            className={`inline-flex items-center gap-1 ${
+                              isActive ? 'text-emerald-300' : 'text-emerald-700'
+                            }`}
+                          >
+                            <CheckCircle2 className="h-3 w-3" />
+                            Otwarte
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-1 text-xs font-semibold leading-snug">{item.title}</div>
+                      <div
+                        className={`mt-1 text-[11px] ${
+                          isActive ? 'text-[#c6d1d1]' : 'text-slate-500'
+                        }`}
+                      >
+                        {item.readingTime}
+                      </div>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </div>
+
+          {/* Full readable material view */}
+          <article className="rounded-3xl border border-[#1c2930]/15 bg-white p-6 sm:p-8 shadow-md space-y-6">
+            <div className="space-y-3 border-b border-slate-200 pb-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f0e6] px-3 py-1 text-[11px] font-semibold text-[#7d623c]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {activeMaterial.badge}
+                </span>
+                <span className="text-xs text-slate-500">{activeMaterial.readingTime}</span>
+              </div>
+
+              <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-normal text-[#17232a] leading-snug">
+                {activeMaterial.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-slate-600">{activeMaterial.summary}</p>
+            </div>
+
+            <div className="space-y-6">
+              {activeMaterial.sections.map((section) => (
+                <div key={section.heading} className="space-y-2.5">
+                  <h4 className="text-base font-semibold text-[#17232a]">{section.heading}</h4>
+                  <p className="text-sm leading-relaxed text-slate-700">{section.body}</p>
+                  {section.bullets && section.bullets.length > 0 && (
+                    <ul className="space-y-2 pt-1">
+                      {section.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700"
+                        >
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#96794e]" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Interactive Checklist */}
+            {activeMaterial.checklist.length > 0 && (
+              <div className="rounded-2xl border border-[#1c2930]/15 bg-[#f9f8f5] p-5 space-y-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#1c2930]">
+                  Twoja checklista do odhaczenia
+                </div>
+                <div className="space-y-2">
+                  {activeMaterial.checklist.map((item) => {
+                    const checked = account.checklistDone.includes(item.id);
+                    return (
+                      <label
+                        key={item.id}
+                        className="flex items-start gap-3 rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 text-sm text-[#17232a] cursor-pointer hover:border-[#96794e] transition"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => handleToggleChecklist(item.id)}
+                          className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#1c2930]"
+                        />
+                        <span className={checked ? 'line-through text-slate-400' : ''}>
+                          {item.label}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Red flags */}
+            {activeMaterial.redFlags.length > 0 && (
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
+                  <AlertTriangle className="h-4 w-4 text-amber-700" />
+                  Kiedy skontaktować się z kliniką (+48 510 432 361)
+                </div>
+                <ul className="space-y-1 text-xs text-amber-950">
+                  {activeMaterial.redFlags.map((flag) => (
+                    <li key={flag}>• {flag}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* PDF Downloads & Specialty CTA */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
+              <div className="flex flex-wrap gap-2">
+                {activeMaterial.pdfHref && (
+                  <a
+                    href={activeMaterial.pdfHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#1c2930] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#273842] transition"
+                  >
+                    <Download className="h-3.5 w-3.5 text-[#e9d2b5]" />
+                    {activeMaterial.pdfLabel || 'Pobierz materiał PDF'}
+                  </a>
+                )}
+                {activeMaterial.secondaryPdfHref && (
+                  <a
+                    href={activeMaterial.secondaryPdfHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold text-[#17232a] hover:bg-slate-100 transition"
+                  >
+                    <Download className="h-3.5 w-3.5 text-[#96794e]" />
+                    {activeMaterial.secondaryPdfLabel || 'Dodatkowy PDF'}
+                  </a>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={activeMaterial.relatedHref}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1c2930] hover:underline"
+                >
+                  {activeMaterial.relatedLabel}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/rezerwacja"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#96794e]/50 bg-[#faf6ee] px-3.5 py-2 text-xs font-semibold text-[#7d623c] hover:bg-[#f2ead9] transition"
+                >
+                  Umów konsultację
+                </Link>
+              </div>
+            </div>
+          </article>
+        </section>
+      ) : (
+        /* Patient Journal / Notes Tab */
+        <section className="grid gap-6 lg:grid-cols-[1fr_1.15fr] items-start">
+          <form
+            onSubmit={handleAddNote}
+            className="rounded-3xl border border-[#1c2930]/15 bg-white p-6 shadow-md space-y-4"
+          >
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#17232a]">
+              <MessageSquarePlus className="h-4 w-4 text-[#96794e]" />
+              Prowadź swój notatnik pacjenta
+            </div>
+            <p className="text-xs leading-relaxed text-slate-600">
+              Zapisuj pytania do lekarza przed konsultacją, obserwacje objawów albo listę leków.
+              Wszystko przypisujemy lekko do Twojego loginu <strong>{account.login}</strong>.
+            </p>
+
+            <div>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                Kategoria wpisu
+              </label>
+              <select
+                value={noteCategory}
+                onChange={(e) => setNoteCategory(e.target.value)}
+                className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] px-3.5 py-2.5 text-xs text-[#17232a]"
+              >
+                {NOTE_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                Treść notatki lub pytania
+              </label>
+              <textarea
+                rows={5}
+                required
+                value={noteText}
+                onChange={(e) => setNoteText(e.target.value)}
+                placeholder="np. Zapytać dr. Bujoka czy przed EVLT muszę odstawić aspirynę..."
+                className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] p-3.5 text-sm text-[#17232a] focus:border-[#96794e] focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={savingNote || noteText.trim().length < 2}
+              className="inline-flex items-center gap-2 rounded-full bg-[#1c2930] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#273842] transition cursor-pointer disabled:opacity-60"
+            >
+              {savingNote ? 'Zapisywanie...' : 'Dodaj do mojego dziennika'}
+            </button>
+          </form>
+
+          <div className="rounded-3xl border border-[#1c2930]/15 bg-white p-6 shadow-md space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-base font-semibold text-[#17232a]">
+                Zapisane wpisy ({account.notes.length})
+              </h3>
+              <span className="text-xs text-slate-500">Widoczne po zalogowaniu Twoim loginem</span>
+            </div>
+
+            {account.notes.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-[#faf9f6] p-8 text-center text-xs text-slate-500">
+                Nie masz jeszcze żadnych wpisów. Dodaj pierwsze pytanie lub notatkę po lewej stronie.
+              </div>
+            ) : (
+              <ul className="space-y-3">
+                {account.notes.map((note) => (
+                  <li
+                    key={note.id}
+                    className="rounded-2xl border border-slate-200 bg-[#faf9f6] p-4 space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-[#f5f0e6] px-2.5 py-0.5 text-[10px] font-semibold text-[#7d623c]">
+                        {note.category}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] text-slate-400">
+                          {new Date(note.createdAt).toLocaleString('pl-PL', {
+                            dateStyle: 'short',
+                            timeStyle: 'short',
+                          })}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteNote(note.id)}
+                          className="text-slate-400 hover:text-red-600 transition cursor-pointer"
+                          title="Usuń notatkę"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#17232a] whitespace-pre-wrap">
+                      {note.text}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

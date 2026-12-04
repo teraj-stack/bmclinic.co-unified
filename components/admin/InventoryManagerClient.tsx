@@ -205,16 +205,16 @@ export default function InventoryManagerClient({ initialProducts, initialSummary
             Magazyn Kliniczny &amp; Stany SKU
           </h1>
           <p className="mt-1 text-sm text-slate-300">
-            Zsynchronizowany katalog preparatów, pakietów zabiegowych, materiałów sterylnych i dermokosmetyków dla sklepu <code className="text-amber-300">/sklep</code>.
+            Zsynchronizowany katalog preparatów, pakietów zabiegowych, materiałów sterylnych i dermokosmetyków dla sklepu <code className="text-amber-300">/cennik</code>.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           <Link
-            href="/sklep"
+            href="/cennik"
             className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-100 transition hover:border-amber-400/50 hover:bg-white/10"
           >
-            Podgląd sklepu (/sklep) ↗
+            Podgląd Zapłać online (/cennik) ↗
           </Link>
           <button
             type="button"

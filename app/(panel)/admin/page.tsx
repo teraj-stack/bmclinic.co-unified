@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { getCmsState } from '@/lib/cmsStore';
+import { listPatientLeads } from '@/lib/patientZoneStore';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,11 +15,12 @@ function startOfWeek() {
 
 export default async function AdminDashboard() {
   const cms = getCmsState();
+  const patientLeads = listPatientLeads(10);
   let visitsThisWeek = cms.visits.filter((v) => v.status !== 'CANCELLED').length;
   let paidGrosze = cms.orders
     .filter((o) => o.status === 'PAID')
     .reduce((acc, o) => acc + o.amountGrosze, 0);
-  let patientsCount = 3;
+  let patientsCount = patientLeads.length || 3;
   let pendingOrders = cms.orders.filter((o) => o.status === 'PENDING').length;
 
   if (process.env.DATABASE_URL) {
@@ -34,7 +36,7 @@ export default async function AdminDashboard() {
       if (dbVisits > 0 || dbPatients > 0) {
         visitsThisWeek = dbVisits;
         paidGrosze = dbRevenue._sum.amountGrosze ?? 0;
-        patientsCount = dbPatients;
+        patientsCount = Math.max(dbPatients, patientLeads.length);
         pendingOrders = dbPending;
       }
     } catch {
@@ -135,12 +137,62 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard label="Wizyty w tym tygodniu" value={visitsThisWeek} />
         <StatCard label="Przychód (opłacone)" value={`${revenueZl} zł`} />
         <StatCard label="Liczba usług w katalogu" value={cms.services.length} />
         <StatCard label="Oczekujące płatności" value={pendingOrders} />
+        <StatCard label="Kontakty ze Strefy Pacjenta" value={patientsCount} />
       </div>
+
+      <section className="glass-card p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-semibold">Ostatnie kontakty ze Strefy Pacjenta</h2>
+            <p className="text-xs opacity-70">
+              Lekki rejestr loginów i kontaktów pozostawionych przy odblokowaniu materiałów.
+            </p>
+          </div>
+          <Link href="/strefa-pacjenta" className="text-xs font-semibold underline">
+            Otwórz Strefę Pacjenta ↗
+          </Link>
+        </div>
+        {patientLeads.length === 0 ? (
+          <p className="text-sm opacity-70">
+            Brak zapisanych kontaktów — pojawią się tutaj po pierwszym wejściu pacjenta.
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-white/10 opacity-70">
+                <tr>
+                  <th className="py-2 pr-4">Login / pseudonim</th>
+                  <th className="py-2 pr-4">Telefon</th>
+                  <th className="py-2 pr-4">E-mail</th>
+                  <th className="py-2 pr-4">Przeczytane materiały</th>
+                  <th className="py-2">Ostatnia aktywność</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {patientLeads.map((lead) => (
+                  <tr key={lead.id}>
+                    <td className="py-2 pr-4 font-semibold">{lead.login}</td>
+                    <td className="py-2 pr-4">{lead.phone || '—'}</td>
+                    <td className="py-2 pr-4">{lead.email || '—'}</td>
+                    <td className="py-2 pr-4">{lead.viewedMaterials.length}</td>
+                    <td className="py-2 opacity-75">
+                      {new Date(lead.lastLoginAt).toLocaleString('pl-PL', {
+                        dateStyle: 'short',
+                        timeStyle: 'short',
+                      })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

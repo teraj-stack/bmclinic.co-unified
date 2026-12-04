@@ -20,8 +20,16 @@ export async function POST(req: NextRequest) {
   }
 
   const sessionId = randomUUID();
+  const hasDepositOnly = items.some((i: { serviceId?: string }) =>
+    String(i?.serviceId || '').startsWith('deposit-')
+  );
 
-  if (process.env.DATABASE_URL && process.env.P24_MERCHANT_ID && process.env.P24_API_KEY) {
+  if (
+    process.env.DATABASE_URL &&
+    process.env.P24_MERCHANT_ID &&
+    process.env.P24_API_KEY &&
+    !hasDepositOnly
+  ) {
     try {
       const order = await createPendingOrder({ sessionId, items, email });
 
@@ -35,6 +43,25 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ paymentUrl });
     } catch {
       return NextResponse.json({ error: 'Nie udało się utworzyć płatności' }, { status: 502 });
+    }
+  }
+
+  if (process.env.P24_MERCHANT_ID && process.env.P24_API_KEY && hasDepositOnly) {
+    try {
+      const amountGrosze = items.reduce(
+        (sum: number, item: { priceGrosze?: number; quantity?: number }) =>
+          sum + Math.max(0, Number(item?.priceGrosze || 5000)) * Math.max(1, Number(item?.quantity || 1)),
+        0
+      );
+      const { paymentUrl } = await registerTransaction({
+        sessionId,
+        amountGrosze,
+        description: `Przedpłata za rezerwację wizyty — BM Clinics`,
+        email,
+      });
+      return NextResponse.json({ paymentUrl });
+    } catch {
+      // Fallback to summary demo flow if P24 sandbox isn't reachable locally
     }
   }
 

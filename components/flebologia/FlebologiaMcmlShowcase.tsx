@@ -10,11 +10,11 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Download,
-  FileText,
   HeartPulse,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
 
 interface FleboMethod {
   id: string;
@@ -42,8 +42,10 @@ const FLEBO_METHODS: FleboMethod[] = [
       'Znieczulenie miejscowe tumescencyjne zamiast hospitalizacji i narkozy',
       'Natychmiastowy powrót do chodzenia tego samego dnia',
     ],
-    indication: 'Niewydolność pnia żyły odpiszczelowej lub odstrzałkowej oraz objawowe żylaki kończyn dolnych (skala CEAP).',
-    recovery: 'Spacer od razu po zabiegu, pończocha uciskowa według zaleceń i szybki powrót do lekkiej aktywności.',
+    indication:
+      'Niewydolność pnia żyły odpiszczelowej lub odstrzałkowej oraz objawowe żylaki kończyn dolnych (skala CEAP).',
+    recovery:
+      'Spacer od razu po zabiegu, pończocha uciskowa według zaleceń i szybki powrót do lekkiej aktywności.',
     mcmlMethodHref: '/mcml/leczenie/evlt',
     prepHref: '/mcml/dla-pacjenta/przygotowanie-evlt',
     postHref: '/mcml/dla-pacjenta/zalecenia-po-evlt',
@@ -60,8 +62,10 @@ const FLEBO_METHODS: FleboMethod[] = [
       'Kriochłodzenie minimalizujące odczucia bez znieczulenia ogólnego',
       'Brak konieczności noszenia pończochy uciskowej po zabiegu CLaCS',
     ],
-    indication: 'Estetyczne pajączki i drobne naczynka na nogach po wykluczeniu refluksu pniowego w USG.',
-    recovery: 'Ochrona przeciwsłoneczna skóry, unikanie gorących kąpieli w pierwszych dniach i codzienne spacery.',
+    indication:
+      'Estetyczne pajączki i drobne naczynka na nogach po wykluczeniu refluksu pniowego w USG.',
+    recovery:
+      'Ochrona przeciwsłoneczna skóry, unikanie gorących kąpieli w pierwszych dniach i codzienne spacery.',
     mcmlMethodHref: '/mcml/leczenie/clacs',
     prepHref: '/mcml/dla-pacjenta/przygotowanie-clacs',
     postHref: '/mcml/dla-pacjenta/zalecenia-po-clacs',
@@ -155,7 +159,7 @@ const FLEBO_WIEDZA_ITEMS = [
     tag: 'Pobierz PDF',
     title: 'EVLT & CLaCS & Ćwiczenia (Zestaw PDF)',
     desc: 'Infografika EVLT, przewodnik CLaCS oraz karta ćwiczeń profilaktycznych gotowe do zapisania.',
-    href: '/wiedza',
+    href: '/strefa-pacjenta',
   },
 ];
 
@@ -167,17 +171,17 @@ export default function FlebologiaMcmlShowcase() {
   return (
     <section
       id="metody-flebologii"
-      className="rounded-3xl border border-[#e9d2b5]/25 bg-[#1c2930] p-6 sm:p-9 text-[#f4f3ef] shadow-2xl space-y-7"
+      className="flebo-glass-shell rounded-[30px] p-6 sm:p-9 text-[#1b1d42] space-y-7"
     >
-      {/* Top Bar + Two Specialty Tabs matching Main Page palette */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-5">
+      {/* Top Bar + Rounded Pill Tabs matching Pearl-Lavender Mockups */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-indigo-950/10 pb-5">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e9d2b5]">
-            <HeartPulse className="h-4 w-4" />
-            Flebologia &amp; Wiedza (z Bazy MCML)
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/75 border border-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2d3069] shadow-sm">
+            <HeartPulse className="h-3.5 w-3.5 text-indigo-600" />
+            Flebologia · Zdrowe i Lekkie Nogi
           </div>
-          <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-normal text-white">
-            Metody leczenia żylaków i zakładka Wiedzy pacjenta
+          <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-normal text-[#1b1d42]">
+            Metody leczenia żylaków i wiedza pacjenta
           </h2>
         </div>
 
@@ -185,28 +189,23 @@ export default function FlebologiaMcmlShowcase() {
           <button
             type="button"
             onClick={() => setSectionTab('metody')}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
-              sectionTab === 'metody'
-                ? 'bg-[#e9d2b5] text-[#17232a]'
-                : 'border border-white/25 bg-white/5 text-[#f4f3ef] hover:bg-white/10'
-            }`}
+            className={`flebo-pill-btn ${sectionTab === 'metody' ? 'is-primary' : ''}`}
           >
             Flebologia — Zabiegi (EVLT, CLaCS)
           </button>
           <button
             type="button"
             onClick={() => setSectionTab('wiedza')}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
-              sectionTab === 'wiedza'
-                ? 'bg-[#e9d2b5] text-[#17232a]'
-                : 'border border-white/25 bg-white/5 text-[#f4f3ef] hover:bg-white/10'
-            }`}
+            className={`flebo-pill-btn ${sectionTab === 'wiedza' ? 'is-primary' : ''}`}
           >
             <BookOpen className="h-3.5 w-3.5" />
             Wiedza &amp; Przygotowanie (MCML)
           </button>
         </div>
       </div>
+
+      {/* Shield of Good Result (Tarcza Bezpieczeństwa po konsultacji) */}
+      <SafetyClearanceShield specialty="flebologia" compact />
 
       {sectionTab === 'wiedza' ? (
         <div className="space-y-6">
@@ -215,40 +214,37 @@ export default function FlebologiaMcmlShowcase() {
               <Link
                 key={item.title}
                 href={item.href}
-                className="group rounded-2xl border border-[#e9d2b5]/25 bg-white/[0.04] p-5 flex flex-col justify-between gap-3 hover:border-[#e9d2b5] hover:bg-white/[0.08] transition"
+                className="flebo-glass-card group rounded-3xl p-5 flex flex-col justify-between gap-3 transition hover:-translate-y-0.5"
               >
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e9d2b5]">
+                  <span className="inline-block rounded-full bg-indigo-950/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#2d3069]">
                     {item.tag}
                   </span>
-                  <h3 className="text-lg font-medium text-white group-hover:text-[#e9d2b5] transition">
+                  <h3 className="text-base font-semibold text-[#1b1d42] group-hover:text-indigo-700 transition">
                     {item.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#c6d1d1]">{item.desc}</p>
+                  <p className="text-xs leading-relaxed text-[#52577a]">{item.desc}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#e9d2b5]">
-                  Otwórz materiał <ArrowRight className="h-3.5 w-3.5" />
+                <span className="flebo-pill-btn is-primary w-fit !py-2 !px-4 !text-[11px]">
+                  Otwórz materiał <ArrowRight className="h-3 w-3" />
                 </span>
               </Link>
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/20 p-5">
-            <div className="text-sm text-[#dce3e3]">
+          <div className="flebo-glass-card flex flex-wrap items-center justify-between gap-3 rounded-3xl p-5">
+            <div className="text-sm text-[#32365e]">
               Chcesz zobaczyć pełną Bazę Wiedzy z artykułami, quizami i wszystkimi plikami PDF do pobrania?
             </div>
-            <Link
-              href="/wiedza"
-              className="inline-flex items-center gap-2 rounded-full bg-[#e9d2b5] px-5 py-2.5 text-xs font-bold text-[#17232a] hover:bg-[#f2dfc4] transition"
-            >
-              Przejdź do sekcji Wiedza →
+            <Link href="/strefa-pacjenta" className="flebo-pill-btn is-primary">
+              Przejdź do Strefy Pacjenta (Wiedza) →
             </Link>
           </div>
         </div>
       ) : (
         <>
-          {/* Method Selector Buttons */}
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {/* Pill Method Selector */}
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {FLEBO_METHODS.map((m) => {
               const isSelected = m.id === activeId;
               return (
@@ -256,19 +252,29 @@ export default function FlebologiaMcmlShowcase() {
                   key={m.id}
                   type="button"
                   onClick={() => setActiveId(m.id)}
-                  className={`rounded-2xl border p-3.5 text-left transition cursor-pointer ${
+                  className={`rounded-[22px] p-4 text-left transition cursor-pointer ${
                     isSelected
-                      ? 'border-[#e9d2b5] bg-[#e9d2b5]/15 shadow-lg'
-                      : 'border-white/15 bg-white/[0.04] hover:bg-white/[0.08]'
+                      ? 'bg-gradient-to-b from-[#2d3069] to-[#1c1e4a] text-white shadow-[0_14px_30px_rgba(28,30,74,0.28)] border border-white/25'
+                      : 'flebo-glass-card text-[#1b1d42] hover:bg-white/85'
                   }`}
                 >
-                  <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#e9d2b5]">
+                  <div
+                    className={`text-[10px] font-bold uppercase tracking-[0.16em] ${
+                      isSelected ? 'text-indigo-200' : 'text-indigo-600'
+                    }`}
+                  >
                     {m.id.toUpperCase()}
                   </div>
-                  <div className="mt-1 text-sm font-semibold text-white leading-snug">
+                  <div className="mt-1 text-sm font-semibold leading-snug">
                     {m.name.split(' — ')[0]}
                   </div>
-                  <div className="mt-1 text-[11px] text-[#b9c5c5] line-clamp-1">{m.badge}</div>
+                  <div
+                    className={`mt-1 text-[11px] line-clamp-1 ${
+                      isSelected ? 'text-indigo-100/80' : 'text-[#52577a]'
+                    }`}
+                  >
+                    {m.badge}
+                  </div>
                 </button>
               );
             })}
@@ -276,63 +282,58 @@ export default function FlebologiaMcmlShowcase() {
 
           <div className="grid gap-6 lg:grid-cols-12 items-start">
             {/* Active Method Details */}
-            <div className="lg:col-span-7 rounded-2xl border border-white/15 bg-black/20 p-6 space-y-5">
+            <div className="lg:col-span-7 flebo-glass-card rounded-[26px] p-6 space-y-5">
               <div className="space-y-2">
-                <span className="inline-block rounded-full border border-[#e9d2b5]/40 bg-[#e9d2b5]/15 px-3 py-0.5 text-[11px] font-semibold text-[#e9d2b5]">
+                <span className="inline-block rounded-full bg-indigo-950/10 px-3 py-1 text-[11px] font-bold text-[#2d3069]">
                   {active.badge}
                 </span>
-                <h3 className="font-[family-name:var(--font-fraunces)] text-2xl font-normal text-white">
+                <h3 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#1b1d42]">
                   {active.name}
                 </h3>
-                <p className="text-sm text-[#dce3e3]">{active.tagline}</p>
+                <p className="text-sm text-[#43486b]">{active.tagline}</p>
               </div>
 
-              <ul className="space-y-2.5 text-sm text-[#f4f3ef]">
+              <ul className="space-y-2.5 text-sm text-[#1b1d42]">
                 {active.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#e9d2b5]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
                     <span>{h}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="grid gap-3 sm:grid-cols-2 border-t border-white/15 pt-4 text-xs">
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 space-y-1">
-                  <div className="font-semibold uppercase tracking-wider text-[#e9d2b5]">Kiedy stosujemy?</div>
-                  <p className="text-[#c6d1d1] leading-relaxed">{active.indication}</p>
+              <div className="grid gap-3 sm:grid-cols-2 border-t border-indigo-950/10 pt-4 text-xs">
+                <div className="rounded-2xl bg-white/75 border border-white p-3.5 space-y-1">
+                  <div className="font-bold uppercase tracking-wider text-[#2d3069]">
+                    Kiedy stosujemy?
+                  </div>
+                  <p className="text-[#52577a] leading-relaxed">{active.indication}</p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 space-y-1">
-                  <div className="font-semibold uppercase tracking-wider text-[#e9d2b5]">Po zabiegu</div>
-                  <p className="text-[#c6d1d1] leading-relaxed">{active.recovery}</p>
+                <div className="rounded-2xl bg-white/75 border border-white p-3.5 space-y-1">
+                  <div className="font-bold uppercase tracking-wider text-[#2d3069]">
+                    Po zabiegu
+                  </div>
+                  <p className="text-[#52577a] leading-relaxed">{active.recovery}</p>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <Link
                   href="/rezerwacja?serviceId=srv-konsultacja-flebologiczna"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#e9d2b5] px-4 py-2.5 text-xs font-bold text-[#17232a] hover:bg-[#f2dfc4] transition"
+                  className="flebo-pill-btn is-primary"
                 >
                   <Calendar className="h-3.5 w-3.5" />
                   Umów USG Doppler
                 </Link>
-                <a
-                  href={active.mcmlMethodHref}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-white/10 transition"
-                >
+                <a href={active.mcmlMethodHref} className="flebo-pill-btn">
                   Pełny opis metody <ArrowRight className="h-3.5 w-3.5" />
                 </a>
-                <a
-                  href={active.prepHref}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e9d2b5]/35 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-[#e9d2b5] hover:bg-white/10 transition"
-                >
-                  <ClipboardCheck className="h-3.5 w-3.5" />
+                <a href={active.prepHref} className="flebo-pill-btn">
+                  <ClipboardCheck className="h-3.5 w-3.5 text-indigo-600" />
                   Przygotowanie
                 </a>
-                <a
-                  href={active.postHref}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-[#dce3e3] hover:bg-white/10 transition"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5" />
+                <a href={active.postHref} className="flebo-pill-btn">
+                  <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" />
                   Zalecenia po
                 </a>
                 {active.pdfHref && active.pdfLabel && (
@@ -340,66 +341,100 @@ export default function FlebologiaMcmlShowcase() {
                     href={active.pdfHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3.5 py-2.5 text-xs font-semibold text-[#dce3e3] hover:bg-black/50 transition"
+                    className="flebo-pill-btn"
                   >
-                    <Download className="h-3.5 w-3.5" />
+                    <Download className="h-3.5 w-3.5 text-indigo-600" />
                     {active.pdfLabel}
                   </a>
                 )}
               </div>
             </div>
 
-            {/* Valve Mechanics Visual Card matching Warm-Slate Palette */}
-            <div className="lg:col-span-5 rounded-2xl border border-white/15 bg-black/25 p-6 space-y-5">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#e9d2b5]">
-                <Activity className="h-4 w-4" />
+            {/* Valve Mechanics Visual Card in Pearl-Lavender Glass */}
+            <div className="lg:col-span-5 flebo-glass-card rounded-[26px] p-6 space-y-5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#2d3069]">
+                <Activity className="h-4 w-4 text-indigo-600" />
                 Mechanika żylaków — zastawka vs przepływ
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-white/15 bg-white/[0.04] p-3.5 text-center space-y-2">
+                <div className="rounded-2xl border border-white bg-white/75 p-3.5 text-center space-y-2 shadow-sm">
                   <svg viewBox="0 0 100 130" className="mx-auto h-28 w-20" aria-hidden="true">
-                    <rect x="28" y="8" width="44" height="114" rx="18" fill="none" stroke="#e9d2b5" strokeWidth="2.8" />
-                    <path d="M30 66 Q50 48 50 64 Q50 48 70 66" fill="none" stroke="#a7f3d0" strokeWidth="2.8" strokeLinecap="round" />
-                    <path d="M50 105 V22 M43 30 L50 20 L57 30" fill="none" stroke="#a7f3d0" strokeWidth="2.5" strokeLinecap="round" />
+                    <rect
+                      x="28"
+                      y="8"
+                      width="44"
+                      height="114"
+                      rx="18"
+                      fill="rgba(224,231,255,0.45)"
+                      stroke="#4f46e5"
+                      strokeWidth="2.8"
+                    />
+                    <path
+                      d="M30 66 Q50 48 50 64 Q50 48 70 66"
+                      fill="none"
+                      stroke="#059669"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M50 105 V22 M43 30 L50 20 L57 30"
+                      fill="none"
+                      stroke="#059669"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
                   </svg>
-                  <div className="text-xs font-bold text-white">Zdrowa żyła</div>
-                  <p className="text-[11px] leading-snug text-[#c6d1d1]">
+                  <div className="text-xs font-bold text-[#1b1d42]">Zdrowa żyła</div>
+                  <p className="text-[11px] leading-snug text-[#52577a]">
                     Zastawki domykają się szczelnie — krew wraca w górę ku sercu.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#e9d2b5]/30 bg-white/[0.04] p-3.5 text-center space-y-2">
+                <div className="rounded-2xl border border-rose-200 bg-rose-50/75 p-3.5 text-center space-y-2 shadow-sm">
                   <svg viewBox="0 0 100 130" className="mx-auto h-28 w-20" aria-hidden="true">
                     <path
                       d="M28 10 C18 42, 20 88, 28 120 M72 10 C84 42, 82 88, 72 120"
                       fill="none"
-                      stroke="#fb7185"
+                      stroke="#e11d48"
                       strokeWidth="2.8"
                       strokeLinecap="round"
                     />
-                    <path d="M26 62 L42 74 M74 62 L58 74" fill="none" stroke="#fda4af" strokeWidth="2.8" strokeLinecap="round" />
-                    <path d="M50 32 V102 M43 92 L50 104 L57 92" fill="none" stroke="#fecdd3" strokeWidth="2.5" strokeLinecap="round" />
+                    <path
+                      d="M26 62 L42 74 M74 62 L58 74"
+                      fill="none"
+                      stroke="#f43f5e"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M50 32 V102 M43 92 L50 104 L57 92"
+                      fill="none"
+                      stroke="#e11d48"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
                   </svg>
-                  <div className="text-xs font-bold text-[#e9d2b5]">Niewydolna zastawka</div>
-                  <p className="text-[11px] leading-snug text-[#c6d1d1]">
+                  <div className="text-xs font-bold text-rose-900">Niewydolna zastawka</div>
+                  <p className="text-[11px] leading-snug text-rose-800/80">
                     Krew cofa się w dół (refluks), poszerzając naczynie pod skórą.
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#e9d2b5]">
-                  <Sparkles className="h-3.5 w-3.5" />
+              <div className="rounded-2xl border border-white bg-white/75 p-4 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#2d3069]">
+                  <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
                   Wiedza pacjenta przed zabiegiem
                 </div>
-                <p className="text-xs leading-relaxed text-[#c6d1d1]">
-                  Pajączki na skórze bywają zasilane przez żyłę siatkowatą głębiej. Dlatego przed zabiegiem estetycznym wykonujemy USG Doppler.
+                <p className="text-xs leading-relaxed text-[#52577a]">
+                  Pajączki na skórze bywają zasilane przez żyłę siatkowatą głębiej. Dlatego przed
+                  zabiegiem estetycznym wykonujemy USG Doppler.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSectionTab('wiedza')}
-                  className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#e9d2b5] hover:underline cursor-pointer"
+                  className="flebo-pill-btn !py-1.5 !px-3.5 !text-[11px]"
                 >
                   Przejdź do zakładki Wiedza (MCML) →
                 </button>

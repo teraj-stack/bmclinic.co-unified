@@ -33,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </CartProvider>
         </AuthProvider>
         <Script src="/bm-unified-shell.js" strategy="afterInteractive" />
+        <Script src="/bm-haptic-sound.js" strategy="afterInteractive" />
       </body>
     </html>
   );

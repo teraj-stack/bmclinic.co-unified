@@ -5,6 +5,7 @@ import { prisma } from '@/lib/prisma';
 import { getPatientByUserId } from '@/lib/patients';
 import { getCmsState, saveCmsState } from '@/lib/cmsStore';
 import { getPatientSession, PATIENT_COOKIE_NAME, signPatientSession } from '@/lib/patientSession';
+import { ensurePatientAccountForSession, updatePatientWorkspace } from '@/lib/patientZoneStore';
 import { revalidatePath } from 'next/cache';
 
 export async function cancelVisit(visitId: string) {
@@ -36,10 +37,22 @@ export async function updateProfile(formData: FormData) {
   const patientSession = await getPatientSession();
   if (!patientSession) throw new Error('Brak uprawnień');
 
-  const nextName = String(formData.get('name') ?? '').trim() || patientSession.name;
+  const nextLogin =
+    String(formData.get('login') ?? formData.get('name') ?? '').trim() ||
+    patientSession.login ||
+    patientSession.name;
   const nextPhone = String(formData.get('phone') ?? '').trim();
+  const nextEmail = String(formData.get('email') ?? patientSession.email ?? '').trim().toLowerCase();
 
-  if (process.env.DATABASE_URL) {
+  const currentAccount = ensurePatientAccountForSession(patientSession);
+  updatePatientWorkspace(currentAccount.id, {
+    type: 'update_contact',
+    login: nextLogin,
+    phone: nextPhone,
+    email: nextEmail,
+  });
+
+  if (process.env.DATABASE_URL && nextEmail) {
     try {
       const patient = await getPatientByUserId(patientSession.id);
       await prisma.patient.update({
@@ -48,10 +61,10 @@ export async function updateProfile(formData: FormData) {
       });
       await prisma.user.update({
         where: { id: patientSession.id },
-        data: { name: nextName },
+        data: { name: nextLogin },
       });
     } catch {
-      // Stateless fallback
+      // Lightweight JSON store fallback
     }
   }
 
@@ -60,12 +73,15 @@ export async function updateProfile(formData: FormData) {
     PATIENT_COOKIE_NAME,
     signPatientSession({
       ...patientSession,
-      name: nextName,
+      login: nextLogin,
+      name: nextLogin,
+      email: nextEmail,
       phone: nextPhone,
     }),
     { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 30 }
   );
 
   revalidatePath('/pacjent/profil');
+  revalidatePath('/pacjent/materialy');
   revalidatePath('/strefa-pacjenta');
 }

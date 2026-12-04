@@ -2,22 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Cormorant_Garamond, Jost } from 'next/font/google';
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['300', '400', '500', '600'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-lp-serif',
-});
-
-const jost = Jost({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['300', '400', '500'],
-  display: 'swap',
-  variable: '--font-lp-sans',
-});
+const cormorant = { variable: '' };
+const jost = { variable: '' };
 
 type ThemeKey = 'klasyk' | 'grafit' | 'noir' | 'myskincode';
 type LangKey = 'pl' | 'en';
@@ -376,7 +362,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
           --btn-hover: #96794e;
           --pattern: none;
           --dark-sheen: none;
-          font-family: var(--font-lp-sans), 'Jost', sans-serif;
+          font-family: 'BM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
           color: var(--ink);
           background-color: var(--bg);
           background-image: var(--pattern);
@@ -539,7 +525,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
           pointer-events: none;
         }
         .bm-lp-serif {
-          font-family: var(--font-lp-serif), 'Cormorant Garamond', Georgia, serif;
+          font-family: 'BM Serif', 'Cormorant Garamond', Georgia, serif;
         }
         @keyframes bmFade {
           from {
@@ -611,10 +597,10 @@ export default function MedycynaEstetycznaOfflineLanding() {
           height: 84px;
           object-fit: cover;
           display: block;
-          transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+          transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
         }
         .bm-lp-kafel:hover .bm-lp-icon-img {
-          transform: scale(1.09);
+          transform: scale(1.07);
         }
         .bm-lp-cta-btn {
           background: var(--btn-bg);
@@ -1170,7 +1156,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
                           style={{
                             width: 84,
                             height: 84,
-                            borderRadius: '50%',
+                            borderRadius: 0,
                             background: '#ffffff',
                             border: '1px solid var(--line)',
                             overflow: 'hidden',

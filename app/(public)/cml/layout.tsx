@@ -1,12 +1,4 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond } from 'next/font/google';
-
-const display = Cormorant_Garamond({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['300', '400', '500'],
-  variable: '--font-cml-display',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'Spokojna wizyta proktologiczna',
@@ -15,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function CmlLayout({ children }: { children: React.ReactNode }) {
-  return <div className={display.variable}>{children}</div>;
+  return <div style={{ ['--font-cml-display' as string]: "'BM Serif', 'Cormorant Garamond', Georgia, serif" }}>{children}</div>;
 }

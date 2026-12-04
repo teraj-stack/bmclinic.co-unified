@@ -9,6 +9,8 @@ import { savePendingVisit } from '@/lib/visits';
 import { getServiceById } from '@/lib/servicesCatalog';
 import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
 
+const BOOKING_DEPOSIT_GROSZE = 5000; // Obowiązkowa przedpłata 50 zł
+
 async function persistBookingLocally(record: Record<string, unknown>) {
   try {
     const dir = path.join(process.cwd(), 'data');
@@ -48,11 +50,12 @@ async function sendBookingEmailIfConfigured(params: {
       from,
       to: clinicTo,
       replyTo: params.patientEmail,
-      subject: `[BM Clinic] Nowa rezerwacja: ${params.serviceName} (${startFormatted})`,
+      subject: `[BM Clinic] Nowa rezerwacja (przedpłata 50 zł): ${params.serviceName} (${startFormatted})`,
       text: [
         `ID rezerwacji: ${params.visitId}`,
         `Usługa: ${params.serviceName}`,
         `Termin: ${startFormatted}`,
+        `Przedpłata wymagana: 50,00 zł`,
         `Pacjent: ${params.patientName || '(nie podano)'}`,
         `Telefon: ${params.patientPhone || '(nie podano)'}`,
         `E-mail: ${params.patientEmail}`,
@@ -82,7 +85,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Brak wymaganych danych rezerwacji' }, { status: 400 });
     }
 
-    const safety = assertSuperagentSafePayload({ doctorId, serviceId, patientEmail, patientPhone, patientName });
+    const safety = assertSuperagentSafePayload({
+      doctorId,
+      serviceId,
+      patientEmail,
+      patientPhone,
+      patientName,
+    });
     if (!safety.allowed) {
       return NextResponse.json(
         { error: safety.verdict.reasoning, cwe_codes: safety.verdict.cwe_codes },
@@ -103,7 +112,7 @@ export async function POST(req: NextRequest) {
         const { refreshToken, calendarId } = await getDoctorCalendarCreds(doctorId);
 
         const event = await createCalendarEvent(refreshToken, calendarId, {
-          summary: `${service.name}${patientName ? ` — ${patientName}` : ''}`,
+          summary: `${service.name}${patientName ? ` — ${patientName}` : ''} [Przedpłata 50 zł]`,
           start,
           end,
           attendeeEmail: patientEmail,
@@ -136,6 +145,8 @@ export async function POST(req: NextRequest) {
       patientEmail: String(patientEmail).trim(),
       start,
       end,
+      depositRequiredGrosze: BOOKING_DEPOSIT_GROSZE,
+      depositStatus: 'PENDING_DEPOSIT',
       storedInDb,
     };
 
@@ -153,6 +164,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       status: 'ok',
       visitId,
+      depositRequiredGrosze: BOOKING_DEPOSIT_GROSZE,
+      depositStatus: 'PENDING_DEPOSIT',
       storedInDb,
       savedLocally: true,
       emailSent,

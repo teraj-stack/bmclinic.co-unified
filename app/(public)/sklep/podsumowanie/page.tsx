@@ -33,13 +33,13 @@ export default async function PodsumowaniePage({
             Nie znaleziono zamówienia
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            Sprawdź link w wiadomości e-mail lub przejdź do sklepu zabiegowego.
+            Sprawdź link w wiadomości e-mail lub przejdź do sekcji Zapłać online.
           </p>
           <Link
-            href="/sklep"
+            href="/cennik"
             className="btn-gold inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold"
           >
-            Wróć do sklepu
+            Wróć do Zapłać online
           </Link>
         </div>
       </main>
@@ -78,10 +78,10 @@ export default async function PodsumowaniePage({
             <span>Umów termin zabiegu</span>
           </Link>
           <Link
-            href="/sklep"
+            href="/cennik"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-5 py-3 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           >
-            <span>Wróć do sklepu</span>
+            <span>Wróć do Zapłać online</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

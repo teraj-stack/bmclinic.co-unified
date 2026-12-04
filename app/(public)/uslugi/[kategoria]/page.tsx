@@ -6,6 +6,8 @@ import AddToCartButton from '@/components/cart/AddToCartButton';
 import ProktologiaSymptomExperience from '@/components/proktologia/ProktologiaSymptomExperience';
 import ProktologiaMcmlShowcase from '@/components/proktologia/ProktologiaMcmlShowcase';
 import FlebologiaMcmlShowcase from '@/components/flebologia/FlebologiaMcmlShowcase';
+import ChirurgiaShowcase from '@/components/chirurgia/ChirurgiaShowcase';
+import SafetyClearanceShield, { type ShieldSpecialty } from '@/components/shared/SafetyClearanceShield';
 import {
   Calendar,
   Clock,
@@ -287,6 +289,7 @@ export default async function KategoriaPage({ params }: Props) {
   const flow = CATEGORY_FLOWS[kategoria] ?? null;
   const isProk = kategoria === 'proktologia';
   const isFleb = kategoria === 'zylaki-naczynka';
+  const isChir = kategoria === 'chirurgia-ogolna';
 
   return (
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-8">
@@ -346,9 +349,38 @@ export default async function KategoriaPage({ params }: Props) {
           </div>
         </section>
       )}
+      {isChir && (
+        <section className="relative overflow-hidden rounded-3xl bg-[#1c2930] text-[#f4f3ef] shadow-2xl min-h-[320px] flex items-end">
+          <img
+            src="/assets/img_006_92a33585a99d.webp"
+            alt="Spokojna poczekalnia strefy Chirurgii Ogólnej BM Clinic"
+            className="absolute inset-0 h-full w-full object-cover opacity-75"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(0deg, rgba(15,23,42,0.90) 0%, rgba(15,23,42,0.42) 55%, rgba(15,23,42,0.22) 100%)',
+            }}
+          />
+          <div className="relative z-10 p-6 sm:p-10 space-y-3 max-w-2xl">
+            <span className="liquid-chrome-chip uppercase tracking-[0.18em]">
+              <span className="liquid-chrome-dot" />
+              03 / CHIRURGIA AMBULATORYJNA · LIQUID CHROME
+            </span>
+            <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-normal text-white leading-tight">
+              Małe zabiegi.{' '}
+              <em className="not-italic text-slate-200">Duża uważność.</em>
+            </h2>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              Znamiona z oceną histopatologiczną, tłuszczaki, torbiele i wrastające paznokcie w znieczuleniu miejscowym — z powrotem do domu tego samego dnia.
+            </p>
+          </div>
+        </section>
+      )}
       {/* Hero */}
       <section
-        className={`${isProk ? "prok-tactile-shell rounded-[28px]" : "glass-card"} relative overflow-hidden p-6 sm:p-10 space-y-5`}
+        className={`${isProk ? "prok-tactile-shell rounded-[28px]" : isFleb ? "flebo-glass-card rounded-[28px]" : isChir ? "chir-glass-sheet" : "glass-card"} relative overflow-hidden p-6 sm:p-10 space-y-5`}
         style={{ background: 'var(--cat-card-bg)' }}
       >
         <div className="flex flex-wrap items-center gap-2">
@@ -390,7 +422,7 @@ export default async function KategoriaPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href={`/rezerwacja?serviceId=${flow.bookingServiceId}`}
-              className={isProk ? "prok-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition hover:opacity-95"}
+              className={isProk ? "prok-glow-pill is-primary !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn is-primary !px-5 !py-3 !text-sm" : isChir ? "chir-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition hover:opacity-95"}
               style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
             >
               <Calendar className="h-4 w-4" />
@@ -398,7 +430,7 @@ export default async function KategoriaPage({ params }: Props) {
             </Link>
             <a
               href="tel:+48510432361"
-              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
+              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn !px-5 !py-3 !text-sm" : isChir ? "chir-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
               style={{
                 background: 'var(--cat-secondary-bg)',
                 border: '1px solid var(--cat-secondary-border)',
@@ -427,15 +459,15 @@ export default async function KategoriaPage({ params }: Props) {
               color: 'var(--cat-muted)',
             }}
           >
-            <div className="flex items-center gap-2">
+            <div className={isChir ? "chir-glass-inset px-3.5 py-2.5 flex items-center gap-2" : "flex items-center gap-2"}>
               <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--cat-accent)' }} />
               <span>{flow.trustPills[0]}</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className={isChir ? "chir-glass-inset px-3.5 py-2.5 flex items-center gap-2" : "flex items-center gap-2"}>
               <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--cat-accent)' }} />
               <span>{flow.trustPills[1]}</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className={isChir ? "chir-glass-inset px-3.5 py-2.5 flex items-center gap-2" : "flex items-center gap-2"}>
               <Clock className="h-4 w-4 shrink-0" style={{ color: 'var(--cat-accent)' }} />
               <span>{flow.trustPills[2]}</span>
             </div>
@@ -446,7 +478,12 @@ export default async function KategoriaPage({ params }: Props) {
       {isProk && <ProktologiaSymptomExperience />}
       {isProk && <ProktologiaMcmlShowcase />}
       {isFleb && <FlebologiaMcmlShowcase />}
+      {isChir && <ChirurgiaShowcase />}
+      {!isFleb && (kategoria === 'proktologia' || kategoria === 'chirurgia-ogolna') && (
+        <SafetyClearanceShield specialty={kategoria as ShieldSpecialty} />
+      )}
 
+      <div className={isChir ? "chir-glass-sheet space-y-10" : "space-y-10"}>
       {/* Objawy -> Rozwiązanie */}
       {flow && (
         <section className="space-y-4">
@@ -465,7 +502,7 @@ export default async function KategoriaPage({ params }: Props) {
             {flow.problems.map((item) => (
               <div
                 key={item.title}
-                className={`${isProk ? "prok-detail-panel rounded-2xl" : "glass-card"} p-5 space-y-2.5 flex flex-col justify-between`}
+                className={`${isProk ? "prok-detail-panel rounded-2xl" : isFleb ? "flebo-glass-card rounded-3xl" : isChir ? "chir-steel-panel rounded-2xl" : "glass-card"} p-5 space-y-2.5 flex flex-col justify-between`}
                 style={{
                   background: 'var(--cat-card-bg)',
                   borderColor: 'var(--cat-card-border)',
@@ -522,7 +559,7 @@ export default async function KategoriaPage({ params }: Props) {
           {services.map((s) => (
             <div
               key={s.id}
-              className={`${isProk ? "prok-detail-panel rounded-2xl" : "glass-card"} flex flex-col justify-between p-6 transition`}
+              className={`${isProk ? "prok-detail-panel rounded-2xl" : isFleb ? "flebo-glass-card rounded-3xl" : isChir ? "chir-steel-panel rounded-2xl" : "glass-card"} flex flex-col justify-between p-6 transition`}
               style={{
                 background: 'var(--cat-card-bg)',
                 borderColor: 'var(--cat-card-border)',
@@ -538,9 +575,10 @@ export default async function KategoriaPage({ params }: Props) {
                     {s.name}
                   </Link>
                   <span
-                    className="shrink-0 rounded-full px-3 py-1 text-xs font-bold"
-                    style={{ background: 'var(--cat-accent-light)', color: 'var(--cat-accent)' }}
+                    className={isChir ? "liquid-chrome-chip shrink-0" : "shrink-0 rounded-full px-3 py-1 text-xs font-bold"}
+                    style={isChir ? undefined : { background: 'var(--cat-accent-light)', color: 'var(--cat-accent)' }}
                   >
+                    {isChir && <span className="liquid-chrome-dot" />}
                     od {(s.priceGrosze / 100).toFixed(0)} zł
                   </span>
                 </div>
@@ -571,7 +609,7 @@ export default async function KategoriaPage({ params }: Props) {
               >
                 <Link
                   href={`/rezerwacja?serviceId=${s.id}`}
-                  className={isProk ? "prok-glow-pill is-primary" : "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition hover:opacity-90"}
+                  className={isProk ? "prok-glow-pill is-primary" : isFleb ? "flebo-pill-btn is-primary" : isChir ? "chir-glow-pill is-primary" : "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition hover:opacity-90"}
                   style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
                 >
                   <Calendar className="h-3.5 w-3.5" />
@@ -579,6 +617,7 @@ export default async function KategoriaPage({ params }: Props) {
                 </Link>
 
                 <AddToCartButton
+                  className={isFleb ? "flebo-pill-btn" : isChir ? "chir-glow-pill" : undefined}
                   service={{
                     serviceId: s.id,
                     name: s.name,
@@ -604,14 +643,18 @@ export default async function KategoriaPage({ params }: Props) {
             {flow.firstVisitSteps.map((item) => (
               <div
                 key={item.step}
-                className="glass-card p-5 space-y-2"
+                className={isChir ? "chir-steel-panel rounded-2xl p-5 space-y-2" : "glass-card p-5 space-y-2"}
                 style={{
                   background: 'var(--cat-card-bg)',
                   borderColor: 'var(--cat-card-border)',
                   color: 'var(--cat-text)',
                 }}
               >
-                <span className="text-xs font-bold tracking-widest" style={{ color: 'var(--cat-accent)' }}>
+                <span
+                  className={isChir ? "liquid-chrome-chip" : "text-xs font-bold tracking-widest"}
+                  style={isChir ? undefined : { color: 'var(--cat-accent)' }}
+                >
+                  {isChir && <span className="liquid-chrome-dot" />}
                   KROK {item.step}
                 </span>
                 <h3 className="font-semibold text-base">{item.title}</h3>
@@ -638,7 +681,7 @@ export default async function KategoriaPage({ params }: Props) {
             {flow.faq.map((item) => (
               <div
                 key={item.q}
-                className="glass-card p-5 space-y-2"
+                className={isChir ? "chir-steel-panel rounded-2xl p-5 space-y-2" : "glass-card p-5 space-y-2"}
                 style={{
                   background: 'var(--cat-card-bg)',
                   borderColor: 'var(--cat-card-border)',
@@ -655,10 +698,12 @@ export default async function KategoriaPage({ params }: Props) {
         </section>
       )}
 
+      </div>
+
       {/* Bottom Conversion CTA */}
       {flow && (
         <section
-          className="glass-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
+          className={isChir ? "chir-glass-sheet p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6" : "glass-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"}
           style={{
             background: 'var(--cat-card-bg)',
             borderColor: 'var(--cat-card-border)',
@@ -676,7 +721,7 @@ export default async function KategoriaPage({ params }: Props) {
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href={`/rezerwacja?serviceId=${flow.bookingServiceId}`}
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-95"
+              className={isFleb ? "flebo-pill-btn is-primary !px-5 !py-3 !text-sm" : isChir ? "chir-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-95"}
               style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
             >
               <Calendar className="h-4 w-4" />
@@ -684,7 +729,7 @@ export default async function KategoriaPage({ params }: Props) {
             </Link>
             <a
               href="tel:+48510432361"
-              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
+              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn !px-5 !py-3 !text-sm" : isChir ? "chir-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
               style={{
                 background: 'var(--cat-secondary-bg)',
                 border: '1px solid var(--cat-secondary-border)',

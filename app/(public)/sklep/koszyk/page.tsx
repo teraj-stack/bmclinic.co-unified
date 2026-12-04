@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/components/cart/CartProvider';
 import { Trash2, Plus, Minus, ShieldCheck, CreditCard, ArrowLeft } from 'lucide-react';
@@ -9,6 +9,15 @@ export default function KoszykPage() {
   const { items, removeItem, updateQuantity, clear, totalGrosze } = useCart();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('bm_last_booking_email');
+      if (saved && !email) setEmail(saved);
+    } catch {
+      // Ignore storage read errors
+    }
+  }, [email]);
 
   async function checkout() {
     if (!email || items.length === 0) return;
@@ -19,7 +28,7 @@ export default function KoszykPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          items: items.map((i) => ({ serviceId: i.serviceId, quantity: i.quantity })),
+          items: items.map((i) => ({ serviceId: i.serviceId, quantity: i.quantity, priceGrosze: i.priceGrosze })),
           email,
         }),
       });
@@ -81,11 +90,11 @@ export default function KoszykPage() {
 
             <div className="mt-7">
               <Link
-                href="/sklep"
+                href="/cennik"
                 className="btn-gold inline-flex items-center gap-2 rounded-xl px-6 py-3 text-xs sm:text-sm font-semibold"
               >
                 <ArrowLeft className="h-4 w-4" />
-                <span>Wróć do sklepu zabiegowego</span>
+                <span>Wróć do Zapłać online (Cennik)</span>
               </Link>
             </div>
           </div>
@@ -100,14 +109,14 @@ export default function KoszykPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
-              Sklep Zabiegowy BM Clinics
+              Zapłać online · BM Clinics
             </span>
             <h1 className="mt-1 font-[family-name:var(--font-fraunces)] text-3xl font-bold text-slate-900 dark:text-white">
               Twój Koszyk ({items.reduce((sum, i) => sum + i.quantity, 0)})
             </h1>
           </div>
           <Link
-            href="/sklep"
+            href="/cennik"
             className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />

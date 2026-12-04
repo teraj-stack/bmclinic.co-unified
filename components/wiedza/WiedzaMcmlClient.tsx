@@ -387,6 +387,45 @@ export default function WiedzaMcmlClient() {
         </div>
       </section>
 
+      {/* Grafika Mikrobiomu Jelita — przygotowanie do artykułu */}
+      <section className="overflow-hidden rounded-2xl border border-teal-400/25 bg-gradient-to-br from-[#0b181c] via-[#0c1d22] to-[#081216] p-6 sm:p-7 text-slate-100 shadow-xl">
+        <div className="grid items-center gap-6 md:grid-cols-12">
+          <div className="md:col-span-4 flex items-center justify-center rounded-xl border border-teal-300/20 bg-white/95 p-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/mikrobiom-jelito.jpg"
+              alt="Przekrój jelita grubego z mikrobiomem jelitowym — BM Clinic Wiedza"
+              className="max-h-60 w-auto object-contain"
+            />
+          </div>
+          <div className="md:col-span-8 space-y-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal-300/35 bg-teal-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-teal-200">
+              Proktologia &amp; Mikrobiom · W przygotowaniu na jutro
+            </span>
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-white">
+              Mikrobiom jelita grubego a przewlekłe dolegliwości proktologiczne
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-300">
+              Przekrój anatomiczny okrężnicy z florą bakteryjną przygotowany jako ilustracja przewodnia nowego artykułu edukacyjnego w dziale Wiedza (wpływ mikrobioty na barierę śluzówkową, rytm wypróżnień i gojenie).
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/uslugi/proktologia"
+                className="inline-flex items-center gap-2 rounded-lg bg-teal-300 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-teal-200 transition"
+              >
+                Strefa Proktologii →
+              </Link>
+              <Link
+                href="/mcml/dla-pacjenta/ebm-hemoroidy"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-100 hover:bg-white/10 transition"
+              >
+                Kompendium EBM →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Filter Tabs */}
       <div className="flex flex-wrap gap-2">
         {FILTER_TABS.map((t) => {

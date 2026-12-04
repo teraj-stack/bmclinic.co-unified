@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Rezerwacja wizyty online',
   description:
-    'Zarezerwuj wizytę online — wybierz usługę i dogodny termin u chirurga Jana Bujoka. Dostępność aktualizowana w czasie rzeczywistym z kalendarza.',
+    'Zarezerwuj wizytę online — wybierz usługę i dogodny termin u chirurga Jana Bujoka z obowiązkową przedpłatą potwierdzającą 50 zł.',
 };
 
 export default async function RezerwacjaPage() {
@@ -31,7 +31,7 @@ export default async function RezerwacjaPage() {
               Zarezerwuj Wizytę w BM Clinics
             </h1>
             <p className="mt-3 text-slate-300 text-sm max-w-xl leading-relaxed">
-              Wybierz zabieg oraz odpowiadający Ci termin u Jana Bujoka. Wizyta zostanie od razu zarezerwowana w grafiku kliniki.
+              Wybierz zabieg oraz termin u Jana Bujoka. Po zatwierdzeniu terminu przejdziesz automatycznie do sekcji Zapłać online, aby opłacić obowiązkową przedpłatę potwierdzającą (50 zł).
             </p>
           </div>
         </div>
@@ -57,16 +57,16 @@ export default async function RezerwacjaPage() {
             <div className="glass-card p-6 space-y-4">
               <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-emerald-500" />
-                Gwarancja Opieki
+                Zasady rezerwacji
               </h3>
               <ul className="space-y-3 text-xs text-slate-600 dark:text-slate-400">
                 <li className="flex items-start gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                  Brak konieczności zakładania konta przed rezerwacją.
+                  Obowiązkowa przedpłata 50 zł potwierdza termin i jest odliczana na miejscu.
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                  Potwierdzenie e-mail oraz przypomnienie SMS.
+                  Po wyborze terminu przechodzisz automatycznie do Zapłać online.
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />

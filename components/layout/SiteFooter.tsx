@@ -127,12 +127,7 @@ export default function SiteFooter() {
                   </li>
                   <li>
                     <Link href="/cennik" className="site-footer-link transition">
-                      Pełny cennik zabiegów
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/sklep" className="site-footer-link transition">
-                      Sklep zabiegowy online
+                      Zapłać online (Cennik zabiegów)
                     </Link>
                   </li>
                 </ul>

@@ -225,7 +225,7 @@
         '  </div>' +
         '  <div class="bm-skin-footer">' +
         '    <a href="http://localhost:3022/design-studio">Motywy &amp; Studio ↗</a>' +
-        '    <a href="/sklep">Sklep ↗</a>' +
+        '    <a href="/cennik">Zapłać online ↗</a>' +
         '    <a href="/magazyn">Magazyn ↗</a>' +
         '    <a href="http://localhost:3022/spatial-3d/">Spatial 3D ↗</a>' +
         '  </div>' +

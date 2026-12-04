@@ -1,12 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
-import {
-  User,
-  CheckCircle2,
-  ShieldCheck,
-} from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { User, CreditCard, ShieldCheck, ArrowRight } from 'lucide-react';
+import { useCart } from '@/components/cart/CartProvider';
 
 interface Service {
   id: string;
@@ -25,6 +22,8 @@ interface Slot {
   end: string;
 }
 
+const BOOKING_DEPOSIT_GROSZE = 5000;
+
 export default function BookingForm({
   services,
   doctors,
@@ -32,7 +31,9 @@ export default function BookingForm({
   services: Service[];
   doctors: Doctor[];
 }) {
+  const router = useRouter();
   const searchParams = useSearchParams();
+  const { addItem } = useCart();
   const preselectedServiceId = searchParams.get('serviceId') || '';
 
   const [serviceId, setServiceId] = useState(preselectedServiceId || services[0]?.id || '');
@@ -47,7 +48,7 @@ export default function BookingForm({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'redirecting' | 'error'>('idle');
 
   // Load available slots whenever serviceId, doctorId, or date changes
   useEffect(() => {
@@ -81,6 +82,8 @@ export default function BookingForm({
     };
   }, [serviceId, doctorId, date]);
 
+  const selectedServiceObj = services.find((s) => s.id === serviceId);
+
   async function submitBooking() {
     if (!selectedSlot || !email) return;
     setStatus('loading');
@@ -98,61 +101,42 @@ export default function BookingForm({
           end: selectedSlot.end,
         }),
       });
-      setStatus(res.ok ? 'done' : 'error');
+
+      if (!res.ok) {
+        setStatus('error');
+        return;
+      }
+
+      const data = await res.json();
+      const visitId = String(data?.visitId || `bm-${Date.now()}`);
+      const slotFormatted = new Date(selectedSlot.start).toLocaleString('pl-PL', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      });
+      const serviceLabel = selectedServiceObj?.name || 'Konsultacja lekarska';
+
+      addItem({
+        serviceId: `deposit-${visitId}`,
+        name: `Przedpłata za rezerwację: ${serviceLabel} (${slotFormatted})`,
+        priceGrosze: BOOKING_DEPOSIT_GROSZE,
+      });
+
+      try {
+        localStorage.setItem('bm_last_booking_email', email.trim());
+      } catch {
+        // Ignore storage errors
+      }
+
+      setStatus('redirecting');
+      const params = new URLSearchParams({
+        rezerwacja: visitId,
+        usluga: serviceLabel,
+        termin: selectedSlot.start,
+      });
+      router.push(`/cennik?${params.toString()}`);
     } catch {
       setStatus('error');
     }
-  }
-
-  const selectedServiceObj = services.find((s) => s.id === serviceId);
-  const selectedDoctorObj = doctors.find((d) => d.id === doctorId);
-
-  if (status === 'done') {
-    return (
-      <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-4">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-slate-950 font-bold">
-          <CheckCircle2 className="h-10 w-10 text-white" />
-        </div>
-        <h2 className="font-[family-name:var(--font-fraunces)] text-3xl font-bold text-slate-900 dark:text-white">
-          Wizyta Zarezerwowana!
-        </h2>
-        <p className="text-slate-600 dark:text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
-          Potwierdzenie rezerwacji oraz szczegóły dojazdu wysłaliśmy na adres e-mail:{' '}
-          <strong className="text-slate-900 dark:text-white">{email}</strong>.
-        </p>
-
-        <div className="mx-auto max-w-sm rounded-2xl bg-white p-5 text-left text-xs space-y-2 shadow-sm dark:bg-slate-900 dark:border dark:border-slate-800">
-          <div className="flex justify-between border-b pb-2 dark:border-slate-800">
-            <span className="text-slate-500">Usługa:</span>
-            <span className="font-semibold text-slate-900 dark:text-white">{selectedServiceObj?.name}</span>
-          </div>
-          <div className="flex justify-between border-b pb-2 dark:border-slate-800">
-            <span className="text-slate-500">Chirurg:</span>
-            <span className="font-semibold text-slate-900 dark:text-white">{selectedDoctorObj?.name}</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-slate-500">Termin:</span>
-            <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-              {selectedSlot &&
-                new Date(selectedSlot.start).toLocaleString('pl-PL', {
-                  dateStyle: 'medium',
-                  timeStyle: 'short',
-                })}
-            </span>
-          </div>
-        </div>
-
-        <div className="pt-4">
-          <button
-            type="button"
-            onClick={() => setStatus('idle')}
-            className="rounded-xl bg-slate-900 px-6 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-slate-800"
-          >
-            Zarezerwuj kolejną wizytę
-          </button>
-        </div>
-      </div>
-    );
   }
 
   return (
@@ -197,7 +181,7 @@ export default function BookingForm({
                 type="button"
                 key={d.id}
                 onClick={() => setDoctorId(d.id)}
-                className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
+                className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition cursor-pointer ${
                   isSelected
                     ? 'border-amber-500 bg-amber-500/10 dark:bg-amber-500/15 shadow-sm'
                     : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
@@ -248,11 +232,12 @@ export default function BookingForm({
                 <button
                   type="button"
                   key={slot.start}
+                  data-bm-haptic="time-slot"
                   onClick={() => setSelectedSlot(slot)}
-                  className={`rounded-xl border p-3 text-center text-xs font-semibold transition ${
+                  className={`bm-time-slot rounded-xl border p-3 text-center text-xs font-semibold transition cursor-pointer ${
                     isSelected
-                      ? 'border-emerald-500 bg-emerald-600 text-white shadow-md'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
+                      ? 'border-sky-400 bg-emerald-600 text-white shadow-md'
+                      : 'border-slate-200/90 bg-white/90 text-slate-800 hover:border-sky-300 dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-200'
                   }`}
                 >
                   {new Date(slot.start).toLocaleTimeString('pl-PL', {
@@ -273,13 +258,28 @@ export default function BookingForm({
         )}
       </div>
 
-      {/* STEP 4: Patient Info & Confirmation */}
+      {/* STEP 4: Patient Info & Mandatory 50 PLN Deposit */}
       {selectedSlot && (
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6 space-y-4 dark:bg-amber-500/10">
-          <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-amber-500" />
-            Dane pacjenta do potwierdzenia wizyty
-          </h3>
+        <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-6 space-y-4 dark:bg-amber-500/10">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-amber-500" />
+              Potwierdzenie terminu i obowiązkowa przedpłata
+            </h3>
+            <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300">
+              Przedpłata: 50,00 zł
+            </span>
+          </div>
+
+          <div className="rounded-xl border border-amber-500/25 bg-white/80 dark:bg-slate-900/70 p-3.5 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5 leading-relaxed">
+            <CreditCard className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+            <span>
+              Aby termin został trwale zapisany i zarezerwowany, wymagana jest{' '}
+              <strong>przedpłata 50,00 zł</strong> (zaliczana na poczet wizyty). Po kliknięciu
+              przycisku automatycznie przejdziesz do zakładki <strong>Zapłać online</strong>, gdzie
+              przedpłata będzie gotowa w koszyku.
+            </span>
+          </div>
 
           <div className="space-y-3">
             <input
@@ -291,7 +291,8 @@ export default function BookingForm({
             />
             <input
               type="email"
-              placeholder="Adres e-mail (potwierdzenie)"
+              required
+              placeholder="Adres e-mail (potwierdzenie rezerwacji) *"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-white"
@@ -308,10 +309,17 @@ export default function BookingForm({
           <button
             type="button"
             onClick={submitBooking}
-            disabled={!email || status === 'loading'}
-            className="btn-gold w-full py-3.5 rounded-xl text-sm shadow-md transition disabled:opacity-40"
+            disabled={!email || status === 'loading' || status === 'redirecting'}
+            className="btn-gold deposit-sheen-btn w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm shadow-md transition disabled:opacity-40 cursor-pointer"
           >
-            {status === 'loading' ? 'Rezerwowanie...' : 'Potwierdzam Rezerwację Wizyty'}
+            <span>
+              {status === 'loading'
+                ? 'Zapisywanie terminu...'
+                : status === 'redirecting'
+                  ? 'Przekierowywanie do Zapłać online...'
+                  : 'Zarezerwuj termin i przejdź do Zapłać online (50 zł)'}
+            </span>
+            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       )}
