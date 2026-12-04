@@ -30,6 +30,21 @@
     "url": "http://localhost:3000/bmclinics-ai"
   },
   {
+    "id": 13,
+    "title": "🩺 Landing Page Proktologia (Łatwiej zacząć rozmowę)",
+    "body": "Dedykowany, spokojny landing page Proktologii (/lp/proktologia): 6 objawów, ścieżka objawowa, laserowe leczenie przyczyn, Znieczulenie wiedzą, FAQ i poufny formularz — w oryginalnych przyciskach BM Clinic bez animacji paralaksy.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "1. Landingi"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/lp/proktologia"
+  },
+  {
     "id": 14,
     "title": "💎 Strefa Pacjenta (Wiedza, Edukacja & Mikrobiom)",
     "body": "Jedyna bramka materiałów dla pacjentów (/strefa-pacjenta): cała podstrona Wiedza, mikrobiom jelita, zgody i portal pacjenta.",
