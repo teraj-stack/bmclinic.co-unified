@@ -128,58 +128,13 @@
       var inIframe = false;
       try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
 
-      if (!inIframe) {
-        var rightBack = document.getElementById('bm-back-to-menu');
-        if (rightBack) {
-          rightBack.style.display = 'none';
-        }
-        if (!document.getElementById('bm-top-left-nav')) {
-          var topNav = document.createElement('div');
-          topNav.id = 'bm-top-left-nav';
-          topNav.style.cssText =
-            'position:fixed;top:12px;left:12px;z-index:99999;display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
-
-          var backFixed = document.createElement('a');
-          backFixed.id = 'bm-back-to-menu-fixed';
-          backFixed.href = '/';
-          backFixed.textContent = '← Wróć';
-          backFixed.title = 'Wróć do głównego menu BM Clinic';
-          backFixed.style.cssText =
-            'display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Plus Jakarta Sans",sans-serif;text-decoration:none;background:rgba(10,16,24,0.88);color:#f5ebd6;border:1px solid rgba(223,198,167,0.55);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,0.35);';
-          topNav.appendChild(backFixed);
-
-          var pathLower = (window.location.pathname || '').toLowerCase();
-          var showDesignStudioLink =
-            pathLower.indexOf('/aether') === 0 ||
-            pathLower.indexOf('/parallax-3d') === 0 ||
-            pathLower.indexOf('/spatial-3d') === 0 ||
-            pathLower.indexOf('/chomik') === 0 ||
-            pathLower.indexOf('/taskkill') === 0;
-          if (showDesignStudioLink) {
-            var dsLink = document.createElement('a');
-            dsLink.id = 'bm-design-studio-shortcut';
-            dsLink.href = 'http://localhost:3022/design-studio';
-            dsLink.textContent = '🎨 Motywy & Studio ↗';
-            dsLink.title = 'Otwórz Design Studio (/design-studio) z motywami UI, wycinaniem bez klucza i wariantami';
-            dsLink.style.cssText =
-              'display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"Plus Jakarta Sans",sans-serif;text-decoration:none;background:linear-gradient(135deg,#34d399,#dfc6a7);color:#061210;border:1px solid rgba(255,255,255,0.45);box-shadow:0 8px 24px rgba(16,185,129,0.28);';
-            topNav.appendChild(dsLink);
-          }
-
-          document.body.appendChild(topNav);
-
-          if (!document.getElementById('bm-top-left-nav-style')) {
-            var navStyle = document.createElement('style');
-            navStyle.id = 'bm-top-left-nav-style';
-            var padLeft = showDesignStudioLink ? '265px' : '104px';
-            navStyle.textContent =
-              '@media (min-width: 768px) { ' +
-              '  body header:first-of-type, body .topbar:first-of-type { padding-left: ' + padLeft + ' !important; }' +
-              '}';
-            document.head.appendChild(navStyle);
-          }
-        }
-      }
+      // Keep back navigation inside the native header bar so zero fixed overlays cover top buttons
+      var staleNav = document.getElementById('bm-top-left-nav');
+      if (staleNav) staleNav.remove();
+      var staleStyle = document.getElementById('bm-top-left-nav-style');
+      if (staleStyle) staleStyle.remove();
+      var rightBack = document.getElementById('bm-back-to-menu');
+      if (rightBack) rightBack.style.display = '';
     }
 
     var isInsideIframe = false;
@@ -224,6 +179,7 @@
         '    <button type="button" id="bm-wcag-motion-btn" class="bm-skin-option" style="justify-content:center;padding:5px;margin:0;font-size:10px;">Bez animacji</button>' +
         '  </div>' +
         '  <div class="bm-skin-footer">' +
+        '    <a href="/ikony">Ikony 8 stylów ↗</a>' +
         '    <a href="http://localhost:3022/design-studio">Motywy &amp; Studio ↗</a>' +
         '    <a href="/cennik">Zapłać online ↗</a>' +
         '    <a href="/magazyn">Magazyn ↗</a>' +
@@ -300,9 +256,55 @@
     }
   }
 
+  function initPortalScrollParallax() {
+    if (window.__bmScrollParallaxInit) return;
+    window.__bmScrollParallaxInit = true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var rafId = 0;
+    function syncParallax() {
+      rafId = 0;
+      if (document.documentElement.classList.contains('bm-wcag-reduced-motion')) return;
+      var y = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.style.setProperty('--bm-scroll-y', y.toFixed(1) + 'px');
+
+      if (isFirstPageHome()) return;
+
+      var vh = window.innerHeight || 800;
+      var imgs = document.querySelectorAll(
+        '[data-parallax-bg] img, section img[src*="/brand/hero-"], section img[src*="/assets/"], section img[src*="/mcml/images/"]'
+      );
+      for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        if (!img || img.closest('#bm-unified-dock') || img.closest('#hero')) continue;
+        var box = img.parentElement;
+        if (!box) continue;
+        var br = box.getBoundingClientRect();
+        if (br.width < 180 || br.height < 140) continue;
+        if (br.bottom < -80 || br.top > vh + 80) continue;
+        var style = window.getComputedStyle(box);
+        if (style.overflow !== 'hidden' && style.overflowY !== 'hidden') continue;
+        if (img.dataset.bmManualParallax === '1') continue;
+        var ratio = (br.top + br.height / 2 - vh / 2) / vh;
+        var shift = Math.max(-28, Math.min(28, -ratio * 34));
+        img.style.willChange = 'transform';
+        img.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0) scale(1.10)';
+      }
+    }
+
+    function onScroll() {
+      if (!rafId) rafId = window.requestAnimationFrame(syncParallax);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.requestAnimationFrame(syncParallax);
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mountUnifiedShell);
   } else {
     mountUnifiedShell();
+      initPortalScrollParallax();
   }
 })();

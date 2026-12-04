@@ -427,8 +427,8 @@
     } catch (e) {}
   }
 
-  var BTN_SELECTOR = 'button:not(#bmHapticWidget *), a[href]:not(#bmHapticWidget *), [role="button"]:not(#bmHapticWidget *), .nav-item, .gallery-nav-btn, .specialty-card-link, .hero-gallery-btn, .ghost-action, .story-branch, .chir-glow-pill, .chir-glass-btn, .prok-glow-pill, .prok-glass-btn, .flebo-pill-btn, .btn-gold, .btn-navy, .deposit-sheen-btn, .symptom-choice, .flebo-mcml-btn, .chir-pill-cta, .flebo-pill-cta, .primary-cta, .consent-all, .bm-time-slot, [data-bm-haptic]';
-  var BTN_ACTIVE_SELECTOR = 'button:not(#bmHapticWidget *):not(:disabled):active, a[href]:not(#bmHapticWidget *):active, [role="button"]:not(#bmHapticWidget *):active, .nav-item:active, .gallery-nav-btn:active, .specialty-card-link:active, .hero-gallery-btn:active, .ghost-action:active, .story-branch:active, .chir-glow-pill:active, .chir-glass-btn:active, .prok-glow-pill:active, .prok-glass-btn:active, .flebo-pill-btn:active, .btn-gold:active, .btn-navy:active, .deposit-sheen-btn:active, .symptom-choice:active, .flebo-mcml-btn:active, .chir-pill-cta:active, .flebo-pill-cta:active, .primary-cta:active, .consent-all:active, .bm-time-slot:active, [data-bm-haptic]:active';
+  var BTN_SELECTOR = 'button:not(#bmHapticWidget *), a[href]:not(#bmHapticWidget *), [role="button"]:not(#bmHapticWidget *), [role="tab"]:not(#bmHapticWidget *), summary:not(#bmHapticWidget *), .nav-item, .gallery-nav-btn, .specialty-card-link, .hero-gallery-btn, .ghost-action, .story-branch, .chir-glow-pill, .chir-glass-btn, .prok-glow-pill, .prok-glass-btn, .flebo-pill-btn,.flebo-pay-cta, .btn-gold, .btn-navy, .deposit-sheen-btn, .symptom-choice, .flebo-mcml-btn, .chir-pill-cta, .flebo-pill-cta, .primary-cta, .consent-all, .bm-time-slot, [data-bm-haptic]';
+  var BTN_ACTIVE_SELECTOR = 'button:not(#bmHapticWidget *):not(:disabled):active, a[href]:not(#bmHapticWidget *):active, [role="button"]:not(#bmHapticWidget *):active, .nav-item:active, .gallery-nav-btn:active, .specialty-card-link:active, .hero-gallery-btn:active, .ghost-action:active, .story-branch:active, .chir-glow-pill:active, .chir-glass-btn:active, .prok-glow-pill:active, .prok-glass-btn:active, .flebo-pill-btn:active,.flebo-pay-cta:active, .btn-gold:active, .btn-navy:active, .deposit-sheen-btn:active, .symptom-choice:active, .flebo-mcml-btn:active, .chir-pill-cta:active, .flebo-pill-cta:active, .primary-cta:active, .consent-all:active, .bm-time-slot:active, [data-bm-haptic]:active';
 
   function applyGlobalAppearanceCss(dampId) {
     var d = DAMPING[dampId || getDampId()] || DAMPING['2'];
@@ -452,7 +452,7 @@
           'border-radius:20px;' +
           'box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.82),inset 0 -2px 0 rgba(96,165,250,0.68),0 6px 20px -6px rgba(96,165,250,0.24);' +
           '}' +
-          '.chir-glow-pill,.chir-glass-btn,.prok-glow-pill,.prok-glass-btn,.flebo-pill-btn,.btn-gold,.btn-navy,.deposit-sheen-btn,.chir-pill-cta,.flebo-pill-cta,.primary-cta{' +
+          '.chir-glow-pill,.chir-glass-btn,.prok-glow-pill,.prok-glass-btn,.flebo-pill-btn,.flebo-pay-cta,.btn-gold,.btn-navy,.deposit-sheen-btn,.chir-pill-cta,.flebo-pill-cta,.primary-cta{' +
           'box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.88),inset 0 -2.5px 0 rgba(96,165,250,0.72),0 8px 22px -6px rgba(96,165,250,0.28);' +
           '}'
         )
@@ -472,15 +472,11 @@
   var activeSlotDown = false;
 
   document.addEventListener('pointerdown', function (e) {
-    var target = e.target && e.target.closest ? e.target.closest('button, a[href], [role="button"], .nav-item, .gallery-nav-btn, .specialty-card-link, .hero-gallery-btn, .ghost-action, .story-branch, .chir-glow-pill, .chir-glass-btn, .prok-glow-pill, .prok-glass-btn, .flebo-pill-btn, .btn-gold, .btn-navy, .deposit-sheen-btn, .symptom-choice, .flebo-mcml-btn, .chir-pill-cta, .flebo-pill-cta, .primary-cta, .consent-all, .bm-time-slot, [data-bm-haptic]') : null;
+    var target = e.target && e.target.closest ? e.target.closest('button, a[href], [role="button"], [role="tab"], summary, .nav-item, .gallery-nav-btn, .specialty-card-link, .hero-gallery-btn, .ghost-action, .story-branch, .chir-glow-pill, .chir-glass-btn, .prok-glow-pill, .prok-glass-btn, .flebo-pill-btn,.flebo-pay-cta, .btn-gold, .btn-navy, .deposit-sheen-btn, .symptom-choice, .flebo-mcml-btn, .chir-pill-cta, .flebo-pill-cta, .primary-cta, .consent-all, .bm-time-slot, [data-bm-haptic]') : null;
     if (!target || target.closest('#bmHapticWidget') || target.disabled) return;
     activeBtnDown = target;
-    activeSlotDown = !!(window.location.pathname.indexOf('/rezerwacja') === 0 || target.matches('[data-bm-haptic="time-slot"], .bm-time-slot') || target.closest('[data-bm-haptic="time-slot"], .bm-time-slot'));
-    if (activeSlotDown) {
-      playTimeSlotStroke('down');
-    } else {
-      playStroke('down');
-    }
+    activeSlotDown = false;
+    playStroke('down');
   }, { passive: true });
 
   document.addEventListener('pointerup', function () {
@@ -488,11 +484,7 @@
     var wasSlot = activeSlotDown;
     activeBtnDown = null;
     activeSlotDown = false;
-    if (wasSlot) {
-      playTimeSlotStroke('up');
-    } else {
-      playStroke('up');
-    }
+    playStroke('up');
   }, { passive: true });
 
   function mountWidget() {
@@ -531,7 +523,7 @@
     panel.appendChild(soundRow);
 
     var slotLabel = document.createElement('div');
-    slotLabel.textContent = 'Dźwięk w procesie rezerwacji (/rezerwacja):';
+    slotLabel.textContent = 'Wszystkie kliknięcia ujednolicone (profil główny):';
     slotLabel.style.cssText = 'color:#93c5fd;font-size:10px;font-weight:600;margin-top:2px;';
     panel.appendChild(slotLabel);
 
@@ -657,8 +649,8 @@
     qrToggle.type = 'button';
     qrToggle.textContent = '📱 Podgląd QR';
     qrToggle.style.cssText = 'padding:7px 12px;border-radius:9999px;border:1px solid rgba(147,197,253,0.45);background:rgba(15,23,42,0.84);backdrop-filter:blur(12px);color:#e0f2fe;font-size:11px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.65),0 8px 20px rgba(15,23,42,0.32);';
-    qrToggle.onpointerdown = function () { playTimeSlotStroke('down'); };
-    qrToggle.onpointerup = function () { playTimeSlotStroke('up'); };
+    qrToggle.onpointerdown = function () { playStroke('down'); };
+    qrToggle.onpointerup = function () { playStroke('up'); };
     qrToggle.onclick = function () {
       panel.style.display = 'none';
       var show = qrPanel.style.display === 'none';

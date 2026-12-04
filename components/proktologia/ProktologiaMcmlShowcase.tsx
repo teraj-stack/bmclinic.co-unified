@@ -178,15 +178,15 @@ const PROK_WIEDZA_ITEMS = [
     href: '/mcml/dla-pacjenta/dziennik-hemoroidy',
   },
   {
-    tag: 'Kompendium EBM',
-    title: 'Profilaktyka, ergonomia i dieta (EBM)',
+    tag: 'Profilaktyka i dieta',
+    title: 'Nawyki w toalecie i dieta — jak unikać nawrotów',
     desc: 'Dowody naukowe na temat pracy jelit, nawyków w toalecie i profilaktyki nawrotów.',
     href: '/mcml/dla-pacjenta/ebm-hemoroidy',
   },
   {
     tag: 'Infografiki PDF',
     title: 'FiLaC Infografika & FAQ (PDF)',
-    desc: 'Gotowe materiały edukacyjne z Bazy MCML do pobrania lub obejrzenia offline.',
+    desc: 'Praktyczne poradniki i infografiki do pobrania lub przeczytania w domu.',
     href: '/mcml/ebooks/FiLaC-Infografika.pdf',
   },
 ];
@@ -201,37 +201,29 @@ export default function ProktologiaMcmlShowcase() {
       id="metody-proktologii-mcml"
       className="prok-tactile-shell relative overflow-hidden rounded-[28px] p-6 sm:p-9 text-[#f2f8f7] space-y-7"
     >
-      <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 border-b border-[#5ef2df]/20 pb-5">
+      <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 border-b border-[#b4ebe6]/20 pb-5">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5ef2df]">
+          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#9be4de]">
             <Activity className="h-4 w-4" />
-            Zaadoptowano z Bazy MCML · Proktologia (Szczelina, FiLaC, SiLaC, Anusitis, Fałdy, Spazm)
+            Proktologia laserowa i zachowawcza · Hemoroidy, szczelina, przetoki, torbiel
           </div>
           <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-normal text-white">
             Wszystkie schorzenia i procedury proktologiczne
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="tablist">
+        <div className="flex flex-wrap gap-3" role="tablist">
           <button
             type="button"
             onClick={() => setSectionTab('metody')}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
-              sectionTab === 'metody'
-                ? 'bg-[#5ef2df] text-[#041d22]'
-                : 'border border-[#5ef2df]/35 bg-[#092b32]/60 text-[#d8f7f3] hover:bg-[#0e3c45]'
-            }`}
+            className={`prok-glow-pill ${sectionTab === 'metody' ? 'is-primary' : ''}`}
           >
             Schorzenia i Metody (8)
           </button>
           <button
             type="button"
             onClick={() => setSectionTab('wiedza')}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
-              sectionTab === 'wiedza'
-                ? 'bg-[#5ef2df] text-[#041d22]'
-                : 'border border-[#5ef2df]/35 bg-[#092b32]/60 text-[#d8f7f3] hover:bg-[#0e3c45]'
-            }`}
+            className={`prok-glow-pill ${sectionTab === 'wiedza' ? 'is-primary' : ''}`}
           >
             <BookOpen className="h-3.5 w-3.5" />
             Wiedza, Przygotowanie &amp; PDF
@@ -249,15 +241,15 @@ export default function ProktologiaMcmlShowcase() {
                 className="prok-detail-panel group rounded-2xl p-5 flex flex-col justify-between gap-3 transition hover:border-[#5ef2df]"
               >
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#5ef2df]">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9be4de]">
                     {item.tag}
                   </span>
-                  <h3 className="text-lg font-medium text-white group-hover:text-[#5ef2df] transition">
+                  <h3 className="text-lg font-medium text-white group-hover:text-[#9be4de] transition">
                     {item.title}
                   </h3>
                   <p className="text-xs leading-relaxed text-[#a8ceca]">{item.desc}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5ef2df]">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#9be4de]">
                   Otwórz w MCML <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </a>
@@ -286,7 +278,7 @@ export default function ProktologiaMcmlShowcase() {
                   className={`prok-glass-btn !p-3.5 ${isSelected ? 'is-active' : ''}`}
                 >
                   <div className="text-left">
-                    <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5ef2df]">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9be4de]">
                       {m.id.toUpperCase()}
                     </div>
                     <div className="mt-0.5 text-sm font-medium text-white leading-snug">
@@ -301,7 +293,7 @@ export default function ProktologiaMcmlShowcase() {
 
           <div className="prok-detail-panel rounded-2xl p-6 space-y-5">
             <div className="space-y-2">
-              <span className="inline-block rounded-full border border-[#5ef2df]/35 bg-[#5ef2df]/10 px-3 py-0.5 text-[11px] font-semibold text-[#5ef2df]">
+              <span className="inline-block rounded-full border border-[#5ef2df]/35 bg-[#5ef2df]/10 px-3 py-0.5 text-[11px] font-semibold text-[#9be4de]">
                 {active.badge}
               </span>
               <h3 className="font-[family-name:var(--font-fraunces)] text-2xl font-normal text-white">
@@ -313,19 +305,19 @@ export default function ProktologiaMcmlShowcase() {
             <ul className="space-y-2 text-sm text-[#eefaf8]">
               {active.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5ef2df]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#9be4de]" />
                   <span>{h}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="grid gap-3 sm:grid-cols-2 border-t border-[#5ef2df]/20 pt-4 text-xs">
+            <div className="grid gap-3 sm:grid-cols-2 border-t border-[#b4ebe6]/20 pt-4 text-xs">
               <div className="rounded-xl border border-white/10 bg-black/25 p-3.5 space-y-1">
-                <div className="font-semibold uppercase tracking-wider text-[#5ef2df]">Kiedy się zgłosić?</div>
+                <div className="font-semibold uppercase tracking-wider text-[#9be4de]">Kiedy się zgłosić?</div>
                 <p className="text-[#b5d6d2] leading-relaxed">{active.indication}</p>
               </div>
               <div className="rounded-xl border border-white/10 bg-black/25 p-3.5 space-y-1">
-                <div className="font-semibold uppercase tracking-wider text-[#5ef2df]">Rekonwalescencja</div>
+                <div className="font-semibold uppercase tracking-wider text-[#9be4de]">Rekonwalescencja</div>
                 <p className="text-[#b5d6d2] leading-relaxed">{active.recovery}</p>
               </div>
             </div>
@@ -361,7 +353,7 @@ export default function ProktologiaMcmlShowcase() {
           </div>
 
           <div className="flex items-center gap-2 text-xs text-[#9ec4bf]">
-            <Sparkles className="h-4 w-4 text-[#5ef2df]" />
+            <Sparkles className="h-4 w-4 text-[#9be4de]" />
             <span>Szczegółowa tematyka hemoroidów pozostała wyłączona z tego widoku zgodnie z Twoją dyspozycją.</span>
           </div>
         </div>

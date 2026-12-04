@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import SocialAppIconsBar from '@/components/social/SocialAppIconsBar';
 import { Phone, Mail, MapPin, Clock, ShieldCheck, HeartPulse, ChevronRight } from 'lucide-react';
 
 export default function SiteFooter() {
@@ -75,9 +77,7 @@ export default function SiteFooter() {
           <div className="site-footer-metal__content px-3 py-4 sm:px-4 sm:py-5 lg:px-5 lg:py-5">
             <div className="site-footer-grid">
               <div className="site-footer-cell space-y-4">
-                <span className="site-footer-brand font-[family-name:var(--font-fraunces)] text-2xl font-normal tracking-[-0.03em]">
-                  BMClinic
-                </span>
+                <BujokMonogramLogo variant="dark" size="lg" showWordmark={true} />
                 <p className="site-footer-desc text-sm font-light leading-relaxed">
                   Specjalistyczna klinika chirurgii precyzyjnej. Proktologia, żylaki i naczynka oraz
                   chirurgia ogólna — Jan Bujok.
@@ -126,6 +126,15 @@ export default function SiteFooter() {
                     </Link>
                   </li>
                   <li>
+                    <Link
+                      href="/medycyna-estetyczna"
+                      className="site-footer-link flex items-center gap-2 transition"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--metal-champagne)]" />
+                      Medycyna Estetyczna
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/cennik" className="site-footer-link transition">
                       Zapłać online (Cennik zabiegów)
                     </Link>
@@ -138,11 +147,6 @@ export default function SiteFooter() {
                   Klinika
                 </h3>
                 <ul className="space-y-2.5 text-sm font-light">
-                  <li>
-                    <Link href="/o-nas" className="site-footer-link transition">
-                      O nas
-                    </Link>
-                  </li>
                   <li>
                     <Link href="/kontakt" className="site-footer-link transition">
                       Kontakt i dojazd
@@ -209,7 +213,14 @@ export default function SiteFooter() {
               </div>
             </div>
 
-            <hr className="metal-divider mt-6 border-0" />
+            <div className="mt-6 border-t border-white/10 pt-5">
+              <p className="text-brushed-gold mb-3 text-[11px] font-medium uppercase tracking-[0.18em]">
+                Kanały i aplikacje BM Clinic
+              </p>
+              <SocialAppIconsBar />
+            </div>
+
+            <hr className="metal-divider mt-5 border-0" />
             <div className="site-footer-legal mt-4 flex flex-col items-center justify-between gap-3 text-xs font-light sm:flex-row">
               <p>© {new Date().getFullYear()} BM Clinics. Wszelkie prawa zastrzeżone.</p>
               <div className="flex flex-wrap justify-center gap-5">
@@ -221,6 +232,9 @@ export default function SiteFooter() {
                 </Link>
                 <Link href="/lekarz" className="site-footer-legal__link transition">
                   Panel Lekarza
+                </Link>
+                <Link href="/ikony" className="site-footer-legal__link transition">
+                  Ikony &amp; Kanały
                 </Link>
                 <Link href="/admin" className="site-footer-legal__link transition">
                   Panel Admina

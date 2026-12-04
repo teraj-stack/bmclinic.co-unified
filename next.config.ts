@@ -1,13 +1,11 @@
 import type { NextConfig } from 'next';
 
-const STUDIO_URL = process.env.NEXT_PUBLIC_STUDIO_URL || 'http://localhost:3022';
-
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
   devIndicators: false,
-  allowedDevOrigins: ['127.0.0.1', 'localhost'],
+  allowedDevOrigins: ['127.0.0.1', 'localhost', '10.241.18.12', '172.20.10.13', '*.local', '*.trycloudflare.com'],
 
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -19,37 +17,16 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
   },
 
-  async redirects() {
-    return [
-      { source: '/design-studio', destination: `${STUDIO_URL}/design-studio`, permanent: false },
-      { source: '/desingstudio', destination: `${STUDIO_URL}/design-studio`, permanent: false },
-      { source: '/aether', destination: `${STUDIO_URL}/aether/`, permanent: false },
-      { source: '/aether/:path*', destination: `${STUDIO_URL}/aether/:path*`, permanent: false },
-      { source: '/spatial-3d', destination: `${STUDIO_URL}/spatial-3d/`, permanent: false },
-      { source: '/spatial-3d/:path*', destination: `${STUDIO_URL}/spatial-3d/:path*`, permanent: false },
-      { source: '/parallax-3d', destination: `${STUDIO_URL}/parallax-3d/`, permanent: false },
-      { source: '/parallax-3d/:path*', destination: `${STUDIO_URL}/parallax-3d/:path*`, permanent: false },
-      { source: '/cml-wilanow', destination: `${STUDIO_URL}/cml-wilanow/`, permanent: false },
-      { source: '/cml-wilanow/:path*', destination: `${STUDIO_URL}/cml-wilanow/:path*`, permanent: false },
-      { source: '/ruta', destination: `${STUDIO_URL}/ruta/`, permanent: false },
-      { source: '/ruta/:path*', destination: `${STUDIO_URL}/ruta/:path*`, permanent: false },
-      { source: '/taskkill', destination: `${STUDIO_URL}/taskkill/?map=scalenie-3016`, permanent: false },
-      { source: '/taskkill/:path*', destination: `${STUDIO_URL}/taskkill/:path*`, permanent: false },
-      { source: '/vault', destination: `${STUDIO_URL}/vault/`, permanent: false },
-      { source: '/vault/:path*', destination: `${STUDIO_URL}/vault/:path*`, permanent: false },
-      { source: '/admin/chronos', destination: `${STUDIO_URL}/vault/`, permanent: false },
-      { source: '/lekarz/chronos', destination: `${STUDIO_URL}/vault/`, permanent: false },
-      { source: '/holding', destination: `${STUDIO_URL}/holding`, permanent: false },
-      { source: '/holding/:path*', destination: `${STUDIO_URL}/holding/:path*`, permanent: false },
-      { source: '/estetyka/aplikacja-bioelektryczna.html', destination: `${STUDIO_URL}/bioelektryczna/index.html`, permanent: false },
-      { source: '/bioelektryczna', destination: `${STUDIO_URL}/bioelektryczna/index.html`, permanent: false },
-    ];
-  },
-
+  // Studio redirects (:3022) are handled dynamically in middleware.ts to preserve LAN/team hostnames
   async rewrites() {
     return {
       beforeFiles: [
         { source: '/', destination: '/bmclinic-home.html' },
+        { source: '/ikonki', destination: '/ikony' },
+        { source: '/ikona', destination: '/ikony' },
+        { source: '/icons', destination: '/ikony' },
+        { source: '/ikony-spolecznosciowe', destination: '/ikony' },
+        { source: '/uslugi/medycyna-estetyczna', destination: '/medycyna-estetyczna' },
         { source: '/myskincode-ai', destination: '/myskincode-ai/index.html' },
         { source: '/ai-studio-app', destination: '/ai-studio-app/index.html' },
         { source: '/chomik', destination: '/chomik/index.html' },
@@ -84,7 +61,7 @@ const nextConfig: NextConfig = {
           {
             key: 'Content-Security-Policy',
             value:
-              "frame-ancestors 'self' http://localhost:3000 http://127.0.0.1:3000 http://localhost:3022 http://127.0.0.1:3022 http://localhost:3500 http://127.0.0.1:3500",
+              "frame-ancestors 'self' http://localhost:3000 http://127.0.0.1:3000 http://localhost:3022 http://127.0.0.1:3022 http://localhost:3500 http://127.0.0.1:3500 http://10.241.18.12:3000 http://10.241.18.12:3022 http://10.241.18.12:3030 http://172.20.10.13:3000 http://172.20.10.13:3022 https://*.trycloudflare.com",
           },
         ],
       },

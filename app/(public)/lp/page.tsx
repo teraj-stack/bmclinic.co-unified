@@ -1,5 +1,109 @@
-import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 
-export default function LandingIndexRedirect() {
-  redirect('/lp/medycyna-estetyczna');
+export const metadata = {
+  title: 'Landing Page — 4 Specjalizacje | Bujok Medical · BM Clinic',
+  description:
+    'Wybierz swój gabinet i poznaj objawy, badania oraz proste przygotowanie do wizyty w każdej ze specjalizacji.',
+};
+
+const LANDINGS = [
+  {
+    num: '01',
+    title: 'Gabinet 01 · Proktologia',
+    desc: 'Matowy petrolowy jedwab, spokojna ścieżka 6 objawów i dyskretny kontakt.',
+    href: '/lp/proktologia',
+    serviceHref: '/uslugi/proktologia',
+    cardClass: 'bg-gradient-to-br from-[#0d2b34] to-[#081d24] text-[#eef6f6] border-[#7fd4cd]/30',
+    accent: 'text-[#7fd4cd]',
+  },
+  {
+    num: '02',
+    title: 'Gabinet 02 · Flebologia',
+    desc: 'Żylaki EVLT, pajączki CLaCS, obrazy naczyń kończyn i badanie USG Doppler.',
+    href: '/lp/flebologia',
+    serviceHref: '/uslugi/zylaki-naczynka',
+    cardClass: 'bg-gradient-to-br from-[#ece8ff] via-[#e1eeff] to-[#fbe3ee] text-[#1c1b3a] border-white',
+    accent: 'text-[#4338ca]',
+  },
+  {
+    num: '03',
+    title: 'Gabinet 03 · Chirurgia Jednego Dnia',
+    desc: 'Ciepłe szkło brzoskwiniowe — znamiona, kaszaki, tłuszczaki i paznokcie w 1 dzień.',
+    href: '/lp/chirurgia-ogolna',
+    serviceHref: '/uslugi/chirurgia-ogolna',
+    cardClass: 'bg-gradient-to-br from-[#fff9f5] via-[#fdede2] to-[#f9dcd0] text-[#2a1d24] border-white',
+    accent: 'text-[#b85b3a]',
+  },
+  {
+    num: '04',
+    title: 'Gabinet 04 · Medycyna Estetyczna',
+    desc: 'Alabaster & szampańskie złoto — diagnostyka skóry, 7 stref i 11 technologii laserowych.',
+    href: '/lp/medycyna-estetyczna',
+    serviceHref: '/medycyna-estetyczna',
+    cardClass: 'bg-gradient-to-br from-[#fbf9f3] to-[#eae4d8] text-[#23201a] border-[#c4a874]/40',
+    accent: 'text-[#96794e]',
+  },
+];
+
+export default function LandingHubPage() {
+  return (
+    <main className="min-h-screen bg-[#0e1116] text-white px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-5xl space-y-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+          <BujokMonogramLogo variant="dark" size="md" />
+          <Link href="/" className="shop-alu-btn rounded-xl px-4 py-2 text-xs font-semibold">
+            ← Powrót na stronę główną
+          </Link>
+        </div>
+
+        <div className="space-y-2">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#e7c667]">
+            Strony Docelowe · 4 Specjalizacje
+          </span>
+          <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-semibold">
+            Landing Page BM Clinic &amp; Bujok Medical
+          </h1>
+          <p className="text-sm text-slate-300 max-w-2xl">
+            Każda ze ścieżek docelowych wykorzystuje spójny deseń, paletę i grafiki swojej specjalizacji głównej.
+          </p>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          {LANDINGS.map((lp) => (
+            <div
+              key={lp.href}
+              className={`rounded-[28px] border p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-2xl ${lp.cardClass}`}
+            >
+              <div className="space-y-2">
+                <span className={`text-[11px] font-bold uppercase tracking-[0.2em] ${lp.accent}`}>
+                  Landing Page {lp.num}
+                </span>
+                <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold">
+                  {lp.title}
+                </h2>
+                <p className="text-xs leading-relaxed opacity-85">{lp.desc}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={lp.href}
+                  className="inline-flex items-center gap-2 rounded-xl bg-black/80 px-4 py-2.5 text-xs font-bold text-white hover:bg-black transition"
+                >
+                  <span>Otwórz Landing Page</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href={lp.serviceHref}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-current/25 px-3.5 py-2.5 text-xs font-semibold hover:opacity-80 transition"
+                >
+                  Pełna podstrona ↗
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
 }

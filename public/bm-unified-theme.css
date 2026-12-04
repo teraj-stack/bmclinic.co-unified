@@ -139,13 +139,14 @@ body.bm-dark-surface #bm-unified-backdrop {
 #bm-unified-backdrop::before {
   content: '';
   position: absolute;
-  inset: -2%;
+  inset: -14% -4%;
   background-image: var(--bm-hero-photo, url('/assets/hd_091.webp'));
   background-position: center 45%;
   background-size: cover;
   filter: blur(4px) saturate(0.88) contrast(1.04);
   opacity: 0.24;
-  transform: scale(1.03);
+  will-change: transform;
+  transform: translate3d(0, clamp(-200px, calc(var(--bm-scroll-y, 0px) * -0.18), 0px), 0) scale(1.08);
   transition: background-image 0.35s ease, opacity 0.3s ease;
 }
 

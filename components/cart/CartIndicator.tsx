@@ -17,7 +17,8 @@ export default function CartIndicator() {
   return (
     <Link
       href="/sklep/koszyk"
-      className="relative flex items-center gap-2 rounded-xl border border-white/25 bg-black/35 px-3 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-md transition hover:border-amber-400/60 hover:bg-black/50"
+      aria-label="Koszyk"
+      className="relative inline-flex min-h-[42px] min-w-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-black/35 px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm backdrop-blur-md transition hover:border-amber-400/60 hover:bg-black/50"
     >
       <picture className="shrink-0">
         <source srcSet="/brand/icon-koszyk-health.webp" type="image/webp" />
@@ -31,7 +32,7 @@ export default function CartIndicator() {
       </picture>
       <span className="hidden sm:inline">Koszyk</span>
       {count > 0 && (
-        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1 text-[11px] font-bold text-slate-950">
+        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-slate-950">
           {count}
         </span>
       )}

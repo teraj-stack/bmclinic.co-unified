@@ -3,9 +3,12 @@ import { notFound } from 'next/navigation';
 import { getCategoryTheme } from '@/lib/categoryThemes';
 import { getServicesByCategory } from '@/lib/servicesCatalog';
 import AddToCartButton from '@/components/cart/AddToCartButton';
+import MobileCartPreview from '@/components/cart/MobileCartPreview';
 import ProktologiaSymptomExperience from '@/components/proktologia/ProktologiaSymptomExperience';
 import ProktologiaMcmlShowcase from '@/components/proktologia/ProktologiaMcmlShowcase';
 import FlebologiaMcmlShowcase from '@/components/flebologia/FlebologiaMcmlShowcase';
+import FlebologiaServiceShowcase from '@/components/flebologia/FlebologiaServiceShowcase';
+import CategoryParallaxPhoto from '@/components/shared/CategoryParallaxPhoto';
 import ChirurgiaShowcase from '@/components/chirurgia/ChirurgiaShowcase';
 import SafetyClearanceShield, { type ShieldSpecialty } from '@/components/shared/SafetyClearanceShield';
 import {
@@ -99,23 +102,31 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
       },
     ],
     faq: [
-      {
-        q: 'Czy pierwsza wizyta i badanie proktologiczne bolą?',
-        a: 'Badanie jest krótkie, delikatne i wykonywane w komfortowej pozycji bocznej. W przypadku ostrego bólu (np. szczeliny) lekarz stosuje żel znieczulający i dobiera zakres badania tak, aby uniknąć dyskomfortu.',
-      },
-      {
-        q: 'Jak przygotować się do konsultacji proktologicznej?',
-        a: 'Do standardowej konsultacji i anoskopii wystarczy zwykła higiena miejscowa oraz naturalne wypróżnienie przed wizytą. Specjalne przygotowanie dotyczy jedynie rektoskopii — pełną instrukcję otrzymasz przy zapisie.',
-      },
-      {
-        q: 'Czy potrzebuję skierowania od lekarza rodzinnego?',
-        a: 'Nie. Wizyty i zabiegi w BM Clinics odbywają się bez skierowania — możesz umówić termin bezpośrednio online lub telefonicznie.',
-      },
-      {
-        q: 'Kiedy wrócę do pracy po zabiegu ambulatoryjnym?',
-        a: 'Większość małoinwazyjnych procedur ambulatoryjnych pozwala wrócić do domu tego samego dnia, a do lekkich codziennych aktywności w ciągu 1–2 dni.',
-      },
-    ],
+        {
+          q: "Czy przed pierwszą wizytą u proktologa trzeba robić lewatywę?",
+          a: "W większości przypadków nie. Przed konsultacją wystarczy zwykła higiena ciepłą wodą i naturalne wypróżnienie, a jeśli się nie uda — nie trzeba odwoływać wizyty. Przy silnym bólu lub podejrzeniu szczeliny odbytu samodzielne wlewki są wręcz niewskazane. Specjalne przygotowanie dotyczy wyłącznie planowanej rektoskopii.",
+        },
+        {
+          q: "Czy badanie u proktologa boli i jak wygląda w gabinecie?",
+          a: "Badanie palcem (per rectum) oraz krótkie wziernikowanie (anoskopia) trwają kilkadziesiąt sekund i wywołują głównie lekki ucisk. Badanie odbywa się w komfortowej pozycji na boku, w jednorazowej spódniczce ochronnej i z dużą ilością żelu znieczulającego. Przy ostrym bólu lekarz ogranicza badanie do niezbędnego minimum.",
+        },
+        {
+          q: "Jak przygotować się do konsultacji proktologicznej (dieta, depilacja, leki)?",
+          a: "Na 1–2 dni przed wizytą unikaj ciężkostrawnych, wzdymających potraw oraz ostrych przypraw i pij dużo wody. Wystarczy zwykłe podmycie delikatnym środkiem — depilacja nie jest wymagana. Zabierz ze sobą wyniki wcześniejszych badań oraz listę przyjmowanych leków, zwłaszcza przeciwzakrzepowych.",
+        },
+        {
+          q: "Czym różnią się hemoroidy od szczeliny odbytu?",
+          a: "Hemoroidy dają najczęściej bezbolesne krwawienie jasnoczerwoną krwią, świąd lub wypadanie guzków, a ostry ból pojawia się dopiero przy zakrzepie brzeżnym. Szczelina odbytu to bolesne pęknięcie błony śluzowej, które wywołuje silny, piekący ból w trakcie wypróżnienia i przez kilka godzin po wyjściu z toalety. Dokładną przyczynę objawów lekarz ustala podczas krótkiego badania.",
+        },
+        {
+          q: "Kiedy objawy proktologiczne wymagają pilnej konsultacji lekarskiej?",
+          a: "Pilnej oceny wymaga nagły, silny ból z wyczuwalnym twardym guzkiem przy odbycie. Zgłoś się niezwłocznie także przy nawracających krwawieniach, wycieku ropnym, bolesnym obrzęku z gorączką lub gdy ból nie mija mimo leków z apteki. Szybka wizyta pozwala od razu wdrożyć leczenie dające ulgę.",
+        },
+        {
+          q: "Czy laserowe leczenie (LHP, FiLaC, SiLaC) wymaga szpitala i kiedy wraca się do pracy?",
+          a: "Małoinwazyjne zabiegi laserowe na hemoroidy, przetoki czy torbiel pilonidalną wykonuje się w znieczuleniu miejscowym bez pobytu w szpitalu. Pacjent wraca do domu tego samego dnia po krótkiej obserwacji. Większość osób podejmuje pracę biurową i lekkie obowiązki już po 1–2 dniach.",
+        },
+      ],
     bottomCtaTitle: 'Gotowy na spokojną konsultację?',
   },
   'zylaki-naczynka': {
@@ -179,29 +190,37 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
       },
     ],
     faq: [
-      {
-        q: 'Czy do konsultacji flebologicznej potrzebuję wcześniej zrobionego USG Doppler?',
-        a: 'Nie. Badanie USG Doppler żył kończyn dolnych możesz wykonać bezpośrednio u nas w klinice podczas wizyty diagnostycznej.',
-      },
-      {
-        q: 'Jak przygotować się do wizyty flebologicznej i USG żył?',
-        a: 'Wystarczy wygodne ubranie umożliwiające swobodne odsłonięcie nóg. W dniu wizyty unikaj nakładania tłustych kremów lub balsamów na skórę kończyn.',
-      },
-      {
-        q: 'Czy po skleroterapii lub laserowym zamykaniu naczynek wrócę od razu do domu?',
-        a: 'Tak. Wszystkie procedury odbywają się ambulatoryjnie — bezpośrednio po zabiegu wracasz do domu, a spacer jest wręcz zalecany.',
-      },
-      {
-        q: 'Czy potrzebuję skierowania na konsultację lub zabieg?',
-        a: 'Nie. Wszystkie konsultacje, badania USG Doppler oraz zabiegi w BM Clinics realizujemy prywatnie bez skierowania.',
-      },
-    ],
+        {
+          q: "Czy przed wizytą lub usuwaniem pajączków potrzebne jest badanie USG Doppler?",
+          a: "Tak, ocena wydolności zastawek i sprawdzenie, czy krew nie cofa się w żyłach, to podstawa bezpiecznego leczenia żylaków i pajączków. Badanie USG Doppler jest całkowicie bezbolesne i trwa kilkanaście minut. Nie wymaga bycia na czczo i można je wykonać od razu na pierwszej wizycie.",
+        },
+        {
+          q: "Czym różnią się skleroterapia i CLaCS od laserowego leczenia żylaków (EVLT)?",
+          a: "Laser EVLT zamyka od wewnątrz główne chore pnie żylne w znieczuleniu miejscowym. Skleroterapia (piankowa lub płynowa) oraz metoda CLaCS (chłodzenie skóry, laser i skleroterapia) służą do zamykania mniejszych dopływów, żył siatkowatych i pajączków. Dobór metody zależy od wyniku badania USG Doppler.",
+        },
+        {
+          q: "Jak długo trzeba nosić pończochę uciskową po zabiegu na żylaki?",
+          a: "Po skleroterapii pończochę uciskową nosi się zwykle od kilku dni do 2–3 tygodni, początkowo w dzień i w nocy, a potem tylko w dzień. Po zabiegu laserowym EVLT czas noszenia wynosi przeważnie 2–4 tygodnie. Przy zamykaniu drobnych pajączków metodą CLaCS pończocha najczęściej nie jest potrzebna.",
+        },
+        {
+          q: "Kiedy po zabiegu można wrócić do pracy, na siłownię i basen?",
+          a: "Spacery są wskazane bezpośrednio po wyjściu z gabinetu, ponieważ pobudzają krążenie w nogach. Do pracy siedzącej lub biurowej pacjenci wracają zwykle już następnego dnia. Z intensywnym treningiem siłowym, bieganiem, sauną i basenem należy wstrzymać się około 2–4 tygodni.",
+        },
+        {
+          q: "Czy po laserowym usunięciu żylaków lub skleroterapii można lecieć samolotem?",
+          a: "Ze względu na długie siedzenie i większe ryzyko zakrzepicy dalekie loty najlepiej odłożyć o 2–4 tygodnie, aż do kontroli lekarskiej. Jeśli wcześniejsza podróż jest konieczna, lekarz dobiera indywidualną ochronę: pończochę uciskową, ćwiczenia stóp w trakcie lotu oraz ewentualne leki przeciwzakrzepowe. Zawsze poinformuj lekarza o planowanym wylocie już podczas kwalifikacji.",
+        },
+        {
+          q: "Czy zabiegi wykonuje się latem i kiedy po nich można się opalać?",
+          a: "Zabiegi na żylaki i pajączki są bezpieczne przez cały rok, także w cieplejszych miesiącach. Po skleroterapii i laserze należy jednak chronić skórę przed słońcem i solarium przez 4–6 tygodni. Podczas wchłaniania drobnych zasinień promieniowanie UV sprzyja powstawaniu trudnych do usunięcia przebarwień.",
+        },
+      ],
     bottomCtaTitle: 'Gotowy na diagnostykę żył i lekkie nogi?',
   },
   'chirurgia-ogolna': {
     heroTitle: 'Chirurgia jednego dnia — szybkie i bezpieczne zabiegi ambulatoryjne',
     heroSubtitle:
-      'Konsultacje chirurgiczne, usuwanie znamion z histopatologią, tłuszczaków, torbieli oraz leczenie wrastających paznokci przez chirurga Jana Bujoka. Znieczulenie miejscowe i powrót do domu tego samego dnia.',
+      'Konsultacje chirurgiczne, usuwanie znamion z badaniem wycinka, tłuszczaków i leczenie wrastających paznokci u lek. Jana Bujoka. Wracasz do domu tego samego dnia.',
     bookingServiceId: 'srv-konsultacja-chirurgiczna',
     trustPills: [
       'Zabiegi 1-dnia w znieczuleniu miejscowym',
@@ -236,7 +255,7 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
         title: 'Wrastający paznokieć i drobne zabiegi',
         symptoms: 'Ból wału paznokciowego, obrzęk, stan zapalny utrudniający chodzenie',
         solution:
-          'Skuteczny zabieg ambulatoryjny w znieczuleniu miejscowym przynoszący szybką ulgę w bólu oraz pełna instrukcja pielęgnacji.',
+          'Krótki zabieg w znieczuleniu miejscowym dający szybką ulgę w bólu oraz proste zalecenia pielęgnacji.',
         href: '/uslugi/chirurgia-ogolna/leczenie-wrastajacego-paznokcia',
       },
     ],
@@ -259,23 +278,31 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
       },
     ],
     faq: [
-      {
-        q: 'Czy drobne zabiegi chirurgiczne są bolesne?',
-        a: 'Zabiegi wykonujemy w skutecznym znieczuleniu miejscowym, dzięki czemu sama procedura jest bezbolesna i nie wymaga narkozy ani hospitalizacji.',
-      },
-      {
-        q: 'Czy usunięte znamię lub guzek można wysłać na badanie histopatologiczne?',
-        a: 'Tak. Materiał po chirurgicznym usunięciu znamienia lub zmiany skórnej kierujemy do badania histopatologicznego, a wynik omawiamy na wizycie kontrolnej.',
-      },
-      {
-        q: 'Kiedy wrócę do domu i codziennych obowiązków po zabiegu?',
-        a: 'Do domu wracasz bezpośrednio po zabiegu tego samego dnia. Do większości codziennych zajęć można wrócić już następnego dnia, zgodnie z zaleceniami lekarza.',
-      },
-      {
-        q: 'Czy potrzebuję skierowania na konsultację chirurgiczną?',
-        a: 'Nie. Wizyty i zabiegi chirurgii jednego dnia odbywają się bez skierowania — termin zarezerwujesz online lub telefonicznie.',
-      },
-    ],
+        {
+          q: "Czy chirurgiczne usunięcie znamienia, tłuszczaka lub wrastającego paznokcia boli?",
+          a: "Sam zabieg jest bezbolesny dzięki znieczuleniu miejscowemu — odczuwalne bywa tylko krótkie ukłucie na początku i delikatny dotyk. Po ustąpieniu znieczulenia przez pierwsze 24–48 godzin może pojawić się łagodna tkliwość rany. Z łatwością łagodzą ją standardowe leki przeciwbólowe dostępne bez recepty.",
+        },
+        {
+          q: "Kiedy po wycięciu zmiany można myć i moczyć zszytą ranę?",
+          a: "Świeżo zszytej rany nie należy moczyć przez pierwsze 5–7 dni, aż naskórek szczelnie zasklepi linię cięcia. Pod prysznicem ranę zabezpiecz jałowym opatrunkiem wodoszczelnym. Jeśli opatrunek się zamoczy, od razu zmień go na suchy i zdezynfekuj okolicę szwów.",
+        },
+        {
+          q: "Po ilu dniach zdejmuje się szwy i czy zostaje duża blizna?",
+          a: "Szwy na twarzy i szyi zdejmuje się zwykle po 4–7 dniach, na tułowiu i kończynach po 7–14 dniach, a przy wrastającym paznokciu po 7–14 dniach (o ile nie użyto szwów rozpuszczalnych). Świeża blizna jest początkowo różowa, ale w ciągu kilku miesięcy wyraźnie blednie i mięknie. Po zagojeniu warto stosować żele silikonowe i krem z filtrem UV.",
+        },
+        {
+          q: "Jak długo czeka się na wynik badania histopatologicznego po usunięciu znamienia?",
+          a: "Każde wycięte chirurgicznie znamię skórne lub niepokojąca zmiana trafia rutynowo do badania histopatologicznego, aby potwierdzić jej łagodny charakter. Na gotowy wynik czeka się zazwyczaj od 2 do 3 tygodni. Po otrzymaniu opisu lekarz omawia go z pacjentem.",
+        },
+        {
+          q: "Kiedy trzeba zbadać lub wyciąć pieprzyk (zasada ABCDE)?",
+          a: "Pilnej oceny dermatoskopowej i ewentualnego wycięcia wymagają znamiona wykazujące cechy ABCDE: asymetrię, nierówne lub poszarpane brzegi oraz niejednolity kolor. Niepokój powinny wzbudzić też średnica powyżej 6 mm i szybka zmiana wyglądu, swędzenie lub krwawienie. Takie pieprzyki najlepiej zbadać u lekarza bez zwłoki.",
+        },
+        {
+          q: "Tłuszczak czy kaszak — kiedy wskazane jest usunięcie zmiany podskórnej?",
+          a: "Zmianę podskórną warto usunąć chirurgicznie, gdy wyraźnie się powiększa lub powoduje ucisk i dyskomfort pod ubraniem. Wskazaniem są również nawracające stany zapalne, częste przy kaszakach, oraz wszelkie wątpliwości diagnostyczne. Zabieg trwa kilkanaście minut w znieczuleniu miejscowym.",
+        },
+      ],
     bottomCtaTitle: 'Gotowy na konsultację chirurgiczną?',
   },
 };
@@ -295,7 +322,7 @@ export default async function KategoriaPage({ params }: Props) {
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-8">
       {isProk && (
         <section className="relative overflow-hidden rounded-3xl bg-[#1c2930] text-[#f4f3ef] shadow-2xl min-h-[320px] flex items-end">
-          <img
+          <CategoryParallaxPhoto
             src="/assets/img_002_1c4787d0222d.webp"
             alt="Dyskretna poczekalnia strefy Proktologii BM Clinic"
             className="absolute inset-0 h-full w-full object-cover opacity-75"
@@ -316,42 +343,59 @@ export default async function KategoriaPage({ params }: Props) {
               <em className="not-italic text-[#e9d2b5]">Bez pośpiechu.</em>
             </h2>
             <p className="text-sm text-[#dce3e3] leading-relaxed">
-              Zacznij spokojnie od strefy ciszy poczekalni. Poniżej znajdziesz objawy oraz wszystkie procedury proktologiczne zaadoptowane z Bazy MCML (szczelina, FiLaC, SiLaC, anusitis, fałdy i spazm).
+              Zacznij spokojnie, bez pośpiechu. Poniżej opisujemy najczęstsze objawy oraz nowoczesne metody leczenia — od pierwszej wizyty po zabiegi laserowe.
             </p>
           </div>
         </section>
       )}
       {isFleb && (
-        <section className="relative overflow-hidden rounded-3xl bg-[#1c2930] text-[#f4f3ef] shadow-2xl min-h-[340px] flex items-end">
-          <img
+        <section className="flebo-photo-frame relative overflow-hidden rounded-[32px] min-h-[340px] flex items-end text-white">
+          <CategoryParallaxPhoto
             src="/assets/img_005_ef500f7cd8d3.webp"
             alt="Spokojna poczekalnia strefy Flebologii BM Clinic"
-            className="absolute inset-0 h-full w-full object-cover opacity-75"
+            className="absolute inset-0 h-full w-full object-cover opacity-90 contrast-[1.07] saturate-[1.08]"
           />
           <div
-            className="absolute inset-0"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'linear-gradient(0deg, rgba(16,30,38,0.92) 0%, rgba(16,30,38,0.45) 55%, rgba(16,30,38,0.25) 100%)',
+                'radial-gradient(ellipse at 72% 28%, rgba(167,139,250,0.18) 0%, rgba(18,16,52,0.52) 68%, rgba(12,11,38,0.84) 100%), linear-gradient(112deg, rgba(16,15,48,0.92) 0%, rgba(35,33,69,0.68) 46%, rgba(67,56,202,0.22) 78%, rgba(16,15,48,0.48) 100%)',
             }}
           />
-          <div className="relative z-10 p-6 sm:p-10 space-y-3 max-w-2xl">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e9d2b5]">
-              02 / FLEBOLOGIA · STREFA ŚWIATŁA
-            </span>
-            <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-normal text-white leading-tight">
-              Lżejszy krok.{' '}
-              <em className="not-italic text-[#e9d2b5]">Spokojna decyzja.</em>
-            </h2>
-            <p className="text-sm text-[#dce3e3] leading-relaxed">
-              Zanim wybierzesz zabieg poniżej, poświęć chwilę na oddech w naszej strefie ciszy. Wszystko zaczynamy od rozmowy i badania USG Doppler.
-            </p>
+          <div className="relative z-10 w-full p-6 sm:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-xl">
+              <span className="inline-flex items-center gap-2 rounded-[12px] border border-white/30 bg-white/12 backdrop-blur-md px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-100 shadow-lg">
+                <span className="h-1.5 w-1.5 rounded-full bg-indigo-200" />
+                02 / FLEBOLOGIA · ŻYLAKI I NACZYNKA
+              </span>
+              <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-normal text-white leading-tight drop-shadow-md">
+                Twoje nogi{' '}
+                <em className="not-italic text-indigo-200">zasługują na lekkość.</em>
+              </h2>
+              <p className="text-sm text-indigo-100/90 leading-relaxed max-w-xl">
+                Badanie USG żył nóg, laserowe leczenie żylaków i zamykanie pajączków w jednym miejscu — bez pobytu w szpitalu.
+              </p>
+            </div>
+
+            {/* Subtle highlighted lower-limb vascular visual card */}
+            <div className="hidden md:block shrink-0 flebo-photo-frame w-44 h-44 rounded-[22px] rotate-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/mcml/images/pajaczki-anatomia-pelna.webp"
+                alt="Anatomia żył kończyn dolnych i pajączków naczyniowych"
+                className="h-full w-full object-cover contrast-[1.08] saturate-[1.12]"
+              />
+              <span className="pointer-events-none absolute bottom-2 left-2 right-2 z-10 text-center rounded-[10px] bg-[#19183e]/75 backdrop-blur-sm px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-indigo-100">
+                Obrazowanie żył
+              </span>
+            </div>
           </div>
         </section>
       )}
       {isChir && (
         <section className="relative overflow-hidden rounded-3xl bg-[#1c2930] text-[#f4f3ef] shadow-2xl min-h-[320px] flex items-end">
-          <img
+          <CategoryParallaxPhoto
             src="/assets/img_006_92a33585a99d.webp"
             alt="Spokojna poczekalnia strefy Chirurgii Ogólnej BM Clinic"
             className="absolute inset-0 h-full w-full object-cover opacity-75"
@@ -366,7 +410,7 @@ export default async function KategoriaPage({ params }: Props) {
           <div className="relative z-10 p-6 sm:p-10 space-y-3 max-w-2xl">
             <span className="liquid-chrome-chip uppercase tracking-[0.18em]">
               <span className="liquid-chrome-dot" />
-              03 / CHIRURGIA AMBULATORYJNA · LIQUID CHROME
+              03 / CHIRURGIA JEDNEGO DNIA
             </span>
             <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-normal text-white leading-tight">
               Małe zabiegi.{' '}
@@ -381,11 +425,11 @@ export default async function KategoriaPage({ params }: Props) {
       {/* Hero */}
       <section
         className={`${isProk ? "prok-tactile-shell rounded-[28px]" : isFleb ? "flebo-glass-card rounded-[28px]" : isChir ? "chir-glass-sheet" : "glass-card"} relative overflow-hidden p-6 sm:p-10 space-y-5`}
-        style={{ background: 'var(--cat-card-bg)' }}
+        style={isFleb ? undefined : { background: 'var(--cat-card-bg)' }}
       >
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest"
+            className={`inline-flex items-center gap-1.5 ${isFleb ? "rounded-[12px]" : "rounded-full"} px-3 py-1 text-[11px] font-bold uppercase tracking-widest`}
             style={{ background: 'var(--cat-accent-light)', color: 'var(--cat-accent)' }}
           >
             <Sparkles className="h-3.5 w-3.5" />
@@ -393,7 +437,7 @@ export default async function KategoriaPage({ params }: Props) {
           </span>
           {flow && (
             <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium"
+              className={`inline-flex items-center gap-1.5 ${isFleb ? "rounded-[12px]" : "rounded-full"} px-3 py-1 text-[11px] font-medium`}
               style={{
                 background: 'var(--cat-secondary-bg)',
                 border: '1px solid var(--cat-secondary-border)',
@@ -419,7 +463,7 @@ export default async function KategoriaPage({ params }: Props) {
         </div>
 
         {flow && (
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href={`/rezerwacja?serviceId=${flow.bookingServiceId}`}
               className={isProk ? "prok-glow-pill is-primary !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn is-primary !px-5 !py-3 !text-sm" : isChir ? "chir-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition hover:opacity-95"}
@@ -533,102 +577,113 @@ export default async function KategoriaPage({ params }: Props) {
       )}
 
       {/* Services & Prices Grid */}
-      <section className="space-y-4" id="zabiegi">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2
-              className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold"
-              style={{ color: 'var(--cat-text)' }}
-            >
-              {flow ? flow.servicesHeading : 'Dostępne zabiegi i konsultacje'}
-            </h2>
-            <p className="text-sm" style={{ color: 'var(--cat-muted)' }}>
-              Wybierz usługę, sprawdź cenę i zarezerwuj termin bezpośrednio online.
-            </p>
-          </div>
-          <Link
-            href="/cennik"
-            className="text-xs font-semibold hover:underline inline-flex items-center gap-1"
-            style={{ color: 'var(--cat-accent)' }}
-          >
-            Pełny cennik kliniki <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          {services.map((s) => (
-            <div
-              key={s.id}
-              className={`${isProk ? "prok-detail-panel rounded-2xl" : isFleb ? "flebo-glass-card rounded-3xl" : isChir ? "chir-steel-panel rounded-2xl" : "glass-card"} flex flex-col justify-between p-6 transition`}
-              style={{
-                background: 'var(--cat-card-bg)',
-                borderColor: 'var(--cat-card-border)',
-                color: 'var(--cat-text)',
-              }}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <Link
-                    href={`/uslugi/${kategoria}/${s.slug}`}
-                    className="font-semibold text-lg hover:underline"
-                  >
-                    {s.name}
-                  </Link>
-                  <span
-                    className={isChir ? "liquid-chrome-chip shrink-0" : "shrink-0 rounded-full px-3 py-1 text-xs font-bold"}
-                    style={isChir ? undefined : { background: 'var(--cat-accent-light)', color: 'var(--cat-accent)' }}
-                  >
-                    {isChir && <span className="liquid-chrome-dot" />}
-                    od {(s.priceGrosze / 100).toFixed(0)} zł
-                  </span>
-                </div>
-
-                <p className="mt-2 text-xs leading-relaxed line-clamp-3" style={{ color: 'var(--cat-muted)' }}>
-                  {s.seoSummary}
-                </p>
-
-                <div className="mt-4 flex items-center gap-4 text-xs" style={{ color: 'var(--cat-muted)' }}>
-                  <span className="flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" />
-                    {s.durationMin} min
-                  </span>
-                  <Link
-                    href={`/uslugi/${kategoria}/${s.slug}`}
-                    className="inline-flex items-center gap-1 font-medium hover:underline ml-auto"
-                    style={{ color: 'var(--cat-accent)' }}
-                  >
-                    Opis zabiegu
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-
-              <div
-                className="mt-6 pt-4 flex items-center justify-between gap-2"
-                style={{ borderTop: '1px solid var(--cat-card-border)' }}
+      {isFleb ? (
+        <FlebologiaServiceShowcase services={services} />
+      ) : (
+        <section className="space-y-4" id="zabiegi">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2
+                className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold"
+                style={{ color: 'var(--cat-text)' }}
               >
-                <Link
-                  href={`/rezerwacja?serviceId=${s.id}`}
-                  className={isProk ? "prok-glow-pill is-primary" : isFleb ? "flebo-pill-btn is-primary" : isChir ? "chir-glow-pill is-primary" : "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition hover:opacity-90"}
-                  style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
-                >
-                  <Calendar className="h-3.5 w-3.5" />
-                  <span>Rezerwuj</span>
-                </Link>
-
-                <AddToCartButton
-                  className={isFleb ? "flebo-pill-btn" : isChir ? "chir-glow-pill" : undefined}
-                  service={{
-                    serviceId: s.id,
-                    name: s.name,
-                    priceGrosze: s.priceGrosze,
-                  }}
-                />
-              </div>
+                {flow ? flow.servicesHeading : 'Dostępne zabiegi i konsultacje'}
+              </h2>
+              <p className="text-sm" style={{ color: 'var(--cat-muted)' }}>
+                Wybierz usługę, sprawdź cenę i zarezerwuj termin bezpośrednio online.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+            <Link
+              href="/cennik"
+              className="text-xs font-semibold hover:underline inline-flex items-center gap-1"
+              style={{ color: 'var(--cat-accent)' }}
+            >
+              Pełny cennik kliniki <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+  
+          <div className="grid gap-4 sm:grid-cols-2">
+            {services.map((s) => (
+              <div
+                key={s.id}
+                className={`${isProk ? "prok-detail-panel rounded-2xl" : isFleb ? "flebo-glass-card rounded-3xl" : isChir ? "chir-steel-panel rounded-2xl" : "glass-card"} flex flex-col justify-between p-6 transition`}
+                style={{
+                  background: 'var(--cat-card-bg)',
+                  borderColor: 'var(--cat-card-border)',
+                  color: 'var(--cat-text)',
+                }}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <Link
+                      href={`/uslugi/${kategoria}/${s.slug}`}
+                      className="font-semibold text-lg hover:underline"
+                    >
+                      {s.name}
+                    </Link>
+                    <span
+                      className={isChir ? "liquid-chrome-chip shrink-0" : "shrink-0 rounded-full px-3 py-1 text-xs font-bold"}
+                      style={isChir ? undefined : { background: 'var(--cat-accent-light)', color: 'var(--cat-accent)' }}
+                    >
+                      {isChir && <span className="liquid-chrome-dot" />}
+                      od {(s.priceGrosze / 100).toFixed(0)} zł
+                    </span>
+                  </div>
+  
+                  <p className="mt-2 text-xs leading-relaxed line-clamp-3" style={{ color: 'var(--cat-muted)' }}>
+                    {s.seoSummary}
+                  </p>
+  
+                  <div className="mt-4 flex items-center gap-4 text-xs" style={{ color: 'var(--cat-muted)' }}>
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5" />
+                      {s.durationMin} min
+                    </span>
+                    <Link
+                      href={`/uslugi/${kategoria}/${s.slug}`}
+                      className="inline-flex items-center gap-1 font-medium hover:underline ml-auto"
+                      style={{ color: 'var(--cat-accent)' }}
+                    >
+                      Opis zabiegu
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
+                </div>
+  
+                <div
+                  className="mt-6 pt-4 flex flex-wrap items-center justify-between gap-3.5"
+                  style={{ borderTop: '1px solid var(--cat-card-border)' }}
+                >
+                  <Link
+                    href={`/rezerwacja?serviceId=${s.id}`}
+                    className={isProk ? "prok-glow-pill is-primary" : isFleb ? "flebo-pill-btn is-primary" : isChir ? "chir-glow-pill is-primary" : "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition hover:opacity-90"}
+                    style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
+                  >
+                    <Calendar className="h-3.5 w-3.5" />
+                    <span>Rezerwuj</span>
+                  </Link>
+  
+                  <AddToCartButton
+                    className={isFleb ? "flebo-pill-btn" : isChir ? "chir-glow-pill" : undefined}
+                    service={{
+                      serviceId: s.id,
+                      name: s.name,
+                      priceGrosze: s.priceGrosze,
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+  
+  
+      )}
+
+      <MobileCartPreview
+        variant={isProk ? 'prok' : isFleb ? 'fleb' : isChir ? 'chir' : 'default'}
+        specialtyLabel={theme.label}
+      />
 
       {/* Jak wygląda pierwsza wizyta */}
       {flow && (
@@ -643,7 +698,7 @@ export default async function KategoriaPage({ params }: Props) {
             {flow.firstVisitSteps.map((item) => (
               <div
                 key={item.step}
-                className={isChir ? "chir-steel-panel rounded-2xl p-5 space-y-2" : "glass-card p-5 space-y-2"}
+                className={isFleb ? "flebo-glass-card rounded-3xl p-5 space-y-2" : isChir ? "chir-steel-panel rounded-2xl p-5 space-y-2" : "glass-card p-5 space-y-2"}
                 style={{
                   background: 'var(--cat-card-bg)',
                   borderColor: 'var(--cat-card-border)',
@@ -670,13 +725,22 @@ export default async function KategoriaPage({ params }: Props) {
       {/* FAQ */}
       {flow && (
         <section className="space-y-4">
-          <h2
-            className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold flex items-center gap-2"
-            style={{ color: 'var(--cat-text)' }}
-          >
-            <HelpCircle className="h-6 w-6" style={{ color: 'var(--cat-accent)' }} />
-            Najczęstsze pytania pacjentów
-          </h2>
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2
+              className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold flex items-center gap-2"
+              style={{ color: 'var(--cat-text)' }}
+            >
+              <HelpCircle className="h-6 w-6" style={{ color: 'var(--cat-accent)' }} />
+              Najczęstsze pytania pacjentów (FAQ)
+            </h2>
+            <Link
+              href={isProk ? '/faq?dziedzina=proktologia' : isFleb ? '/faq?dziedzina=flebologia' : isChir ? '/faq?dziedzina=chirurgia' : '/faq'}
+              className="text-xs font-semibold hover:underline inline-flex items-center gap-1"
+              style={{ color: 'var(--cat-accent)' }}
+            >
+              Pytania: {theme.label} (FAQ) <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {flow.faq.map((item) => (
               <div

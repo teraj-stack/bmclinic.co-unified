@@ -1,12 +1,14 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { getServicesCatalog, getDoctorsCatalog } from '@/lib/servicesCatalog';
 import BookingForm from '@/components/booking/BookingForm';
-import { ShieldCheck, PhoneCall } from 'lucide-react';
+import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import { ShieldCheck, PhoneCall, ShoppingBag, ArrowRight } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Rezerwacja wizyty online',
+  title: 'Rezerwacja wizyty online · Sklep & Płatności | Bujok Medical',
   description:
     'Zarezerwuj wizytę online — wybierz usługę i dogodny termin u chirurga Jana Bujoka z obowiązkową przedpłatą potwierdzającą 50 zł.',
 };
@@ -18,31 +20,62 @@ export default async function RezerwacjaPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-[#0b1324] py-12 px-4 sm:px-6">
-      <div className="mx-auto max-w-4xl space-y-8">
-        {/* Banner Header */}
-        <div className="rounded-3xl bg-gradient-to-r from-[#0f172a] to-[#1e293b] p-8 sm:p-10 text-white shadow-xl border border-slate-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 h-64 w-64 translate-x-16 -translate-y-16 rounded-full bg-amber-500/10 blur-3xl" />
-          <div className="relative z-10">
-            <span className="text-xs font-bold tracking-widest text-amber-400 uppercase">
-              System Rezerwacji Online 24/7
-            </span>
-            <h1 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl">
-              Zarezerwuj Wizytę w BM Clinics
-            </h1>
-            <p className="mt-3 text-slate-300 text-sm max-w-xl leading-relaxed">
-              Wybierz zabieg oraz termin u Jana Bujoka. Po zatwierdzeniu terminu przejdziesz automatycznie do sekcji Zapłać online, aby opłacić obowiązkową przedpłatę potwierdzającą (50 zł).
-            </p>
+    <main className="shop-graphite-canvas min-h-screen py-10 px-4 sm:px-6 text-white">
+      <div className="mx-auto max-w-5xl space-y-8">
+        {/* Graphite & CNC Gold Header matching /cennik & /sklep/koszyk */}
+        <div className="shop-alu-card rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 h-64 w-64 translate-x-16 -translate-y-16 rounded-full bg-[#d4af37]/12 blur-3xl pointer-events-none" />
+          <div aria-hidden="true" className="hidden sm:flex shop-dial-badge absolute right-8 top-8 h-16 w-16 items-center justify-center opacity-85">
+            <span className="h-6 w-6 rounded-full bg-[#171a1e] border border-white/25" />
+            <span className="absolute top-1.5 h-2.5 w-1 rounded-full bg-[#e7c667]" />
+          </div>
+
+          <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-3 max-w-2xl">
+              <BujokMonogramLogo variant="dark" size="sm" />
+              <span className="block text-xs font-bold tracking-[0.18em] text-[#e7c667] uppercase">
+                System Rezerwacji Online 24/7 · Przedpłata w Koszyku
+              </span>
+              <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl text-white">
+                Umów Wizytę w Bujok Medical
+              </h1>
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Wybierz zabieg i termin u dr. Jana Bujoka. Po zatwierdzeniu terminu przedpłata 50 zł trafi od razu do Twojego koszyka w sklepie online.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href="/cennik"
+                className="shop-alu-btn inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition"
+              >
+                <span>Cennik &amp; Sklep</span>
+              </Link>
+              <Link
+                href="/sklep/koszyk"
+                className="shop-gold-cta inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold transition"
+              >
+                <ShoppingBag className="h-4 w-4" />
+                <span>Koszyk</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
 
         {/* Content Container */}
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Main Booking Form */}
-          <div className="lg:col-span-2 glass-card p-6 sm:p-8">
-            <Suspense fallback={<div className="p-8 text-center text-sm">Ładowanie formularza...</div>}>
+          <div className="lg:col-span-2 shop-alu-card rounded-3xl p-6 sm:p-8">
+            <Suspense fallback={<div className="p-8 text-center text-sm text-slate-300">Ładowanie kalendarza terminów...</div>}>
               <BookingForm
-                services={services.map((s) => ({ id: s.id, name: s.name, durationMin: s.durationMin }))}
+                services={services.map((s) => ({
+                  id: s.id,
+                  name: s.name,
+                  durationMin: s.durationMin,
+                  categorySlug: s.categorySlug,
+                  priceGrosze: s.priceGrosze,
+                }))}
                 doctors={doctors.map((d) => ({
                   id: d.id,
                   name: d.name,
@@ -52,40 +85,40 @@ export default async function RezerwacjaPage() {
             </Suspense>
           </div>
 
-          {/* Sidebar Info */}
+          {/* Sidebar Info matching Graphite & Brushed Aluminum cards */}
           <div className="space-y-6">
-            <div className="glass-card p-6 space-y-4">
-              <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-emerald-500" />
-                Zasady rezerwacji
+            <div className="shop-alu-card rounded-2xl p-6 space-y-4">
+              <h3 className="font-bold text-sm text-white flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-[#e7c667]" />
+                Zasady rezerwacji i płatności
               </h3>
-              <ul className="space-y-3 text-xs text-slate-600 dark:text-slate-400">
-                <li className="flex items-start gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                  Obowiązkowa przedpłata 50 zł potwierdza termin i jest odliczana na miejscu.
+              <ul className="space-y-3 text-xs text-slate-300 leading-relaxed">
+                <li className="flex items-start gap-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#e7c667] mt-1.5 shrink-0" />
+                  Obowiązkowa przedpłata 50 zł potwierdza termin i jest w całości odliczana od kosztu wizyty.
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                  Po wyborze terminu przechodzisz automatycznie do Zapłać online.
+                <li className="flex items-start gap-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#e7c667] mt-1.5 shrink-0" />
+                  Po wyborze godziny przechodzisz prosto do wspólnego koszyka Przelewy24 / BLIK.
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                  Zabiegi 1-Dnia z natychmiastowym powrotem do domu.
+                <li className="flex items-start gap-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#e7c667] mt-1.5 shrink-0" />
+                  Zabiegi 1-Dnia w znieczuleniu miejscowym z powrotem do domu tego samego dnia.
                 </li>
               </ul>
             </div>
 
-            <div className="glass-card p-6 space-y-4">
-              <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                <PhoneCall className="h-4 w-4 text-amber-500" />
+            <div className="shop-alu-card rounded-2xl p-6 space-y-4">
+              <h3 className="font-bold text-sm text-white flex items-center gap-2">
+                <PhoneCall className="h-4 w-4 text-[#e7c667]" />
                 Wolisz rezerwację telefoniczną?
               </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Rejestracja pomoże dobrać termin od poniedziałku do piątku w godzinach 8:00 - 20:00.
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Rejestracja kliniki pomoże dobrać dogodny termin od poniedziałku do piątku w godzinach 8:00 – 20:00.
               </p>
               <a
                 href="tel:+48510432361"
-                className="block text-center rounded-xl bg-slate-900 py-3 text-xs font-bold text-amber-400 hover:bg-slate-800 transition dark:bg-slate-800"
+                className="shop-alu-btn block text-center rounded-xl py-3 px-4 text-xs font-bold transition"
               >
                 Zadzwoń: +48 510 432 361
               </a>

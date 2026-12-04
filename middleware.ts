@@ -47,6 +47,42 @@ async function hasValidPatientCookie(req: NextRequest): Promise<boolean> {
   }
 }
 
+
+function resolveStudioRedirect(req: NextRequest, pathname: string): string | null {
+  const exactMap: Record<string, string> = {
+    '/design-studio': '/design-studio',
+    '/desingstudio': '/design-studio',
+    '/aether': '/aether/',
+    '/spatial-3d': '/spatial-3d/',
+    '/parallax-3d': '/parallax-3d/',
+    '/cml-wilanow': '/cml-wilanow/',
+    '/ruta': '/ruta/',
+    '/taskkill': '/taskkill/?map=scalenie-3016',
+    '/vault': '/vault/',
+    '/admin/chronos': '/vault/',
+    '/lekarz/chronos': '/vault/',
+    '/holding': '/holding',
+    '/estetyka/aplikacja-bioelektryczna.html': '/bioelektryczna/index.html',
+    '/bioelektryczna': '/bioelektryczna/index.html',
+  };
+  let targetPath = exactMap[pathname];
+  if (!targetPath) {
+    const prefixes = ['/aether/', '/spatial-3d/', '/parallax-3d/', '/cml-wilanow/', '/ruta/', '/taskkill/', '/vault/', '/holding/'];
+    const matched = prefixes.find((p) => pathname.startsWith(p));
+    if (matched) targetPath = pathname + req.nextUrl.search;
+  }
+  if (!targetPath) return null;
+
+  const incomingHostHeader = req.headers.get('host') || 'localhost:3000';
+  const hostname = incomingHostHeader.split(':')[0] || 'localhost';
+  const configuredStudio = process.env.NEXT_PUBLIC_STUDIO_URL;
+  const studioOrigin =
+    configuredStudio && hostname === 'localhost'
+      ? configuredStudio.replace(/\/+$/, '')
+      : `http://${hostname}:3022`;
+  return `${studioOrigin}${targetPath}`;
+}
+
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
 
@@ -73,6 +109,11 @@ export async function middleware(req: NextRequest) {
         }
       );
     }
+  }
+
+  const studioRedirectUrl = resolveStudioRedirect(req, pathname);
+  if (studioRedirectUrl) {
+    return NextResponse.redirect(studioRedirectUrl, 307);
   }
 
   if (

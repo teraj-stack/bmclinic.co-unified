@@ -3,7 +3,7 @@ import MedycynaEstetycznaOfflineLanding from '@/components/lp/MedycynaEstetyczna
 export const metadata = {
   title: 'Landing Page: Medycyna Estetyczna — Od czego chcesz zacząć? | BM Clinic',
   description:
-    'Refaktoryzowany, lekki Landing Page Medycyny Estetycznej BM Clinic: 7 stref problemów, 4 palety Quiet Luxury, konwertowane bezstratne ikony WebP oraz ścieżka do Sky Lobby.',
+    'Medycyna Estetyczna w BM Clinic: wybierz obszar skóry, poznaj bezpieczne zabiegi laserowe i umów konsultację u lek. Haliny Gabary.',
 };
 
 export default function LpMedycynaEstetycznaPage() {

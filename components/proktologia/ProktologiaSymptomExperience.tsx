@@ -97,7 +97,7 @@ const SYMPTOMS: SymptomItem[] = [
 ];
 
 function SymptomIcon({ kind }: { kind: SymptomItem['icon'] }) {
-  const cls = 'h-5 w-5 text-[#5ef2df] drop-shadow-[0_0_8px_rgba(94,242,223,0.65)]';
+  const cls = 'h-5 w-5 text-[#9be4de]';
   switch (kind) {
     case 'droplet':
       return <Droplet className={cls} />;
@@ -158,7 +158,7 @@ export default function ProktologiaSymptomExperience() {
 
       <div className="relative z-10 space-y-6">
         <div className="max-w-2xl space-y-2">
-          <p className="text-[11px] font-bold tracking-[0.26em] text-[#58e8d6] uppercase">
+          <p className="text-[11px] font-bold tracking-[0.26em] text-[#9fd9d3] uppercase">
             PROKTOLOGIA
           </p>
           <h2 className="font-[family-name:var(--font-fraunces)] text-3xl font-normal tracking-tight text-[#f2f8f7] sm:text-5xl">
@@ -170,7 +170,7 @@ export default function ProktologiaSymptomExperience() {
         </div>
 
         {/* 6 tactile glass symptom buttons matching the uploaded graphic */}
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {SYMPTOMS.map((item) => {
             const isSelected = item.id === activeId;
             return (
@@ -181,7 +181,7 @@ export default function ProktologiaSymptomExperience() {
                 className={`prok-glass-btn ${isSelected ? 'is-active' : ''}`}
               >
                 <span className="flex items-center gap-3.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0e3940]/70 ring-1 ring-[#5ef2df]/30">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#12454e]/75 ring-1 ring-[#b4ebe6]/25">
                     <SymptomIcon kind={item.icon} />
                   </span>
                   <span className="text-base font-medium tracking-tight text-[#f2f8f7]">
@@ -198,7 +198,7 @@ export default function ProktologiaSymptomExperience() {
         <div className="prok-detail-panel rounded-2xl p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#5ef2df] uppercase">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#9be4de] uppercase">
                 <SymptomIcon kind={active.icon} />
                 <span>Objaw: {active.label}</span>
               </div>
@@ -206,7 +206,7 @@ export default function ProktologiaSymptomExperience() {
               <p className="text-xs text-[#9ec4bf]">{active.causes}</p>
               <p className="text-xs text-[#7edbd0]">Krok w gabinecie: {active.nextStep}</p>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-2.5">
+            <div className="flex shrink-0 flex-wrap gap-3.5">
               <Link href={active.treatmentHref} className="prok-glow-pill">
                 <span>{active.treatmentLabel}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -223,11 +223,11 @@ export default function ProktologiaSymptomExperience() {
         </div>
 
         {/* Stacked full-width action rows matching screenshot */}
-        <div className="space-y-3">
+        <div className="space-y-4">
           <a href="#przebieg-wizyty" className="prok-stack-btn">
             <span className="flex items-center gap-4">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0e3940]/70 ring-1 ring-[#5ef2df]/30">
-                <FileText className="h-5 w-5 text-[#5ef2df]" />
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#12454e]/75 ring-1 ring-[#b4ebe6]/25">
+                <FileText className="h-5 w-5 text-[#9be4de]" />
               </span>
               <span>
                 <strong className="block text-base font-medium text-[#f2f8f7]">
@@ -241,8 +241,8 @@ export default function ProktologiaSymptomExperience() {
 
           <a href="#zabiegi" className="prok-stack-btn">
             <span className="flex items-center gap-4">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0e3940]/70 ring-1 ring-[#5ef2df]/30">
-                <Sparkles className="h-5 w-5 text-[#5ef2df]" />
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#12454e]/75 ring-1 ring-[#b4ebe6]/25">
+                <Sparkles className="h-5 w-5 text-[#9be4de]" />
               </span>
               <span>
                 <strong className="block text-base font-medium text-[#f2f8f7]">

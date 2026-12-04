@@ -139,11 +139,11 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
   {
     id: 'o-nas-kontakt',
     defaultSegmentId: 'seg-klinika',
-    title: 'O nas & Kontakt (ul. Branickiego 10)',
+    title: 'Kontakt i dojazd (ul. Branickiego 10)',
     subtitle: 'Zespół lekarski, dojazd do kliniki w Wilanowie i formularz z trwałym zapisem zapytań.',
     href: '/kontakt',
     thumb: '/assets/hd_006.webp',
-    badge: '/kontakt · /o-nas',
+    badge: '/kontakt',
     spec: 'Wilanów',
     connections: ['Rezerwacja', 'Lekarze'],
   },

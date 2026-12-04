@@ -1,0 +1,44 @@
+{
+  "updatedAt": "2026-12-04T13:38:12.279Z",
+  "accounts": [
+    {
+      "id": "pat-f7c4f1bb",
+      "login": "Milena",
+      "loginKey": "milena",
+      "email": "",
+      "phone": "510432361",
+      "interest": "flebologia",
+      "createdAt": "2026-12-04T13:38:12.279Z",
+      "lastLoginAt": "2026-12-04T13:38:12.279Z",
+      "viewedMaterials": [],
+      "checklistDone": [],
+      "notes": []
+    },
+    {
+      "id": "pat-36025db9",
+      "login": "audit_final",
+      "loginKey": "audit_final",
+      "email": "",
+      "phone": "500111222",
+      "interest": "ogolne",
+      "createdAt": "2026-12-04T12:43:35.712Z",
+      "lastLoginAt": "2026-12-04T12:43:35.712Z",
+      "viewedMaterials": [],
+      "checklistDone": [],
+      "notes": []
+    },
+    {
+      "id": "pat-d83a7ced",
+      "login": "test_pacjent_audit",
+      "loginKey": "test_pacjent_audit",
+      "email": "",
+      "phone": "500123456",
+      "interest": "ogolne",
+      "createdAt": "2026-12-04T12:35:33.460Z",
+      "lastLoginAt": "2026-12-04T12:35:33.460Z",
+      "viewedMaterials": [],
+      "checklistDone": [],
+      "notes": []
+    }
+  ]
+}

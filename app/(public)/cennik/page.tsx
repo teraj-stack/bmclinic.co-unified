@@ -6,6 +6,8 @@ import { CATEGORY_THEMES } from '@/lib/categoryThemes';
 import AddToCartButton from '@/components/cart/AddToCartButton';
 import BookingDepositBanner from '@/components/cart/BookingDepositBanner';
 import ShopCmlCatalogClient from '@/components/shop/ShopCmlCatalogClient';
+import ShopPlaqueCarousel3D from '@/components/shop/ShopPlaqueCarousel3D';
+import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import {
   Calendar,
   Clock,
@@ -37,31 +39,56 @@ export default async function CennikPage() {
   }));
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-[#0b1324] py-12 px-4 sm:px-6">
-      <div className="mx-auto max-w-5xl space-y-10">
-        {/* Header Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-[#0f172a] via-[#1e293b] to-[#0f172a] p-8 sm:p-12 text-white shadow-xl border border-slate-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 h-64 w-64 translate-x-16 -translate-y-16 rounded-full bg-amber-500/10 blur-3xl" />
-          <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold tracking-widest text-amber-400 uppercase">
-                Cennik · Rezerwacja · Płatności Przelewy24
-              </span>
-              <h1 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl">
-                Zapłać online &amp; Cennik Zabiegów
-              </h1>
-              <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-                Jeden aktualny cennik dla całej kliniki. Wybierz zabieg, aby od razu zarezerwować termin u specjalisty albo dodać usługę lub zestaw pozabiegowy do koszyka i opłacić online.
-              </p>
+    <main className="shop-graphite-canvas min-h-screen py-12 px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl space-y-10">
+        {/* Header Banner + Uploaded Bujok Medical Visual Showcase */}
+        <div className="shop-alu-card rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden">
+          <div className="absolute top-0 right-0 h-64 w-64 translate-x-16 -translate-y-16 rounded-full bg-[#d4af37]/12 blur-3xl" />
+          <div className="relative z-10 grid items-center gap-8 md:grid-cols-[1fr_210px] lg:grid-cols-[1fr_230px]">
+            <div className="space-y-5">
+              <div>
+                <div className="mb-3"><BujokMonogramLogo variant="dark" size="sm" /></div>
+                <span className="text-xs font-bold tracking-widest text-[#d4af37] uppercase">
+                  Sklep &amp; Cennik · Rezerwacja · Płatności Przelewy24
+                </span>
+                <h1 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl">
+                  Zapłać online &amp; Cennik Zabiegów
+                </h1>
+                <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed">
+                  Jeden aktualny cennik dla całej kliniki. Wybierz zabieg na karuzeli poniżej, aby od razu zarezerwować termin u specjalisty albo dodać usługę lub zestaw pozabiegowy do koszyka i opłacić online.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/rezerwacja"
+                  className="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold transition"
+                >
+                  <Calendar className="h-4 w-4" />
+                  <span>Umów wizytę</span>
+                </Link>
+                <Link
+                  href="/sklep/koszyk"
+                  className="shop-alu-btn inline-flex min-h-[44px] items-center gap-2 rounded-xl border-[#d4af37]/40 px-4 py-2.5 text-xs font-semibold text-[#f3e6cf] transition"
+                >
+                  <ShoppingBag className="h-4 w-4 text-[#e7c667]" />
+                  <span>Koszyk</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#e7c667]" />
+                </Link>
+              </div>
             </div>
-            <Link
-              href="/sklep/koszyk"
-              className="btn-gold shrink-0 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold"
+
+            <a
+              href="#kolekcja-karuzela"
+              aria-label="Przejdź do kolekcji zabiegów"
+              className="group mx-auto block w-[180px] sm:w-[205px] lg:w-[225px] overflow-hidden rounded-2xl border border-[#d4af37]/45 bg-[#07080b] shadow-[0_24px_48px_-14px_rgba(0,0,0,0.9)] transition hover:border-[#e7c667]"
             >
-              <ShoppingBag className="h-4 w-4" />
-              <span>Przejdź do koszyka</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/shop/bujok-prestige-reception.webp"
+                alt="Bujok Medical — Prestige Clinical Care"
+                className="w-full h-auto object-contain transition duration-500 group-hover:scale-[1.02]"
+              />
+            </a>
           </div>
         </div>
 
@@ -71,34 +98,37 @@ export default async function CennikPage() {
 
         {/* Benefits bar */}
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="shop-alu-card flex items-center gap-3 rounded-2xl p-4">
             <CreditCard className="h-6 w-6 text-amber-500 shrink-0" />
             <div>
-              <h4 className="text-xs font-bold text-slate-900 dark:text-white">Płatności Przelewy24</h4>
-              <p className="text-[11px] text-slate-500">BLIK, karty, szybki przelew online</p>
+              <h4 className="text-xs font-bold text-white">Płatności Przelewy24</h4>
+              <p className="text-[11px] text-slate-400">BLIK, karty, szybki przelew online</p>
             </div>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="shop-alu-card flex items-center gap-3 rounded-2xl p-4">
             <ShieldCheck className="h-6 w-6 text-emerald-500 shrink-0" />
             <div>
-              <h4 className="text-xs font-bold text-slate-900 dark:text-white">Ważność przez 12 miesięcy</h4>
-              <p className="text-[11px] text-slate-500">Zrealizuj zabieg w dogodnym czasie</p>
+              <h4 className="text-xs font-bold text-white">Ważność przez 12 miesięcy</h4>
+              <p className="text-[11px] text-slate-400">Zrealizuj zabieg w dogodnym czasie</p>
             </div>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="shop-alu-card flex items-center gap-3 rounded-2xl p-4">
             <Sparkles className="h-6 w-6 text-sky-500 shrink-0" />
             <div>
-              <h4 className="text-xs font-bold text-slate-900 dark:text-white">Rezerwacja lub zakup</h4>
-              <p className="text-[11px] text-slate-500">Umów wizytę albo opłać z góry jako E-Voucher</p>
+              <h4 className="text-xs font-bold text-white">Rezerwacja lub zakup</h4>
+              <p className="text-[11px] text-slate-400">Umów wizytę albo opłać z góry jako E-Voucher</p>
             </div>
           </div>
         </div>
 
+        {/* Interaktywna karuzela 3D z kryształowymi plakietkami */}
+        <div id="kolekcja-karuzela"><ShopPlaqueCarousel3D services={services} cmlInventory={cmlInventory} /></div>
+
         {/* Categories Sections */}
-        <div className="space-y-12">
+        <div id="pelny-cennik" className="space-y-12 pt-4">
           {categories.map(({ theme, items }) => (
-            <section key={theme.slug} className="space-y-4">
-              <div className="flex items-center gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
+            <section key={theme.slug} id={`cat-${theme.slug}`} className="space-y-4">
+              <div className="flex items-center gap-3 border-b border-white/10 pb-3">
                 <span
                   className="h-3.5 w-3.5 rounded-full shadow-sm"
                   style={{ backgroundColor: theme.accent }}
@@ -123,22 +153,22 @@ export default async function CennikPage() {
                   {items.map((s) => (
                     <div
                       key={s.id}
-                      className="glass-card flex flex-col justify-between p-6 transition hover:border-amber-500/40"
+                      className="shop-alu-card flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#d4af37]/45"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3">
                           <Link
                             href={`/uslugi/${s.categorySlug}/${s.slug}`}
-                            className="font-bold text-lg text-slate-900 dark:text-white hover:text-amber-600 transition"
+                            className="font-bold text-lg text-white hover:text-[#f0cf7b] transition"
                           >
                             {s.name}
                           </Link>
-                          <span className="shrink-0 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-400">
+                          <span className="shrink-0 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/15 px-3 py-1 text-xs font-bold text-[#f0cf7b]">
                             od {(s.priceGrosze / 100).toFixed(2)} zł
                           </span>
                         </div>
 
-                        <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                        <p className="mt-2 text-xs text-slate-300 line-clamp-2 leading-relaxed">
                           {s.seoSummary}
                         </p>
 
@@ -154,13 +184,13 @@ export default async function CennikPage() {
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                      <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3.5">
                         <Link
                           href={`/rezerwacja?serviceId=${s.id}`}
-                          className="flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition dark:bg-slate-800 dark:hover:bg-slate-700"
+                          className="btn-gold inline-flex items-center gap-2 min-h-[44px] rounded-xl px-4 py-2.5 text-xs font-semibold transition"
                         >
-                          <Calendar className="h-3.5 w-3.5 text-amber-400" />
-                          <span>Rezerwuj</span>
+                          <Calendar className="h-3.5 w-3.5" />
+                          <span>Umów wizytę</span>
                         </Link>
 
                         <AddToCartButton
@@ -183,16 +213,16 @@ export default async function CennikPage() {
         <ShopCmlCatalogClient initialProducts={cmlInventory} />
 
         {/* Bottom Booking Guarantee Pill */}
-        <div className="rounded-2xl bg-amber-500/10 p-6 border border-amber-500/20 text-center sm:flex sm:items-center sm:justify-between">
+        <div className="shop-alu-card rounded-2xl border border-[#d4af37]/30 p-6 text-center sm:flex sm:items-center sm:justify-between">
           <div className="text-left">
-            <h4 className="font-semibold text-slate-900 dark:text-white">Masz pytania co do wyceny zabiegu?</h4>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+            <h4 className="font-semibold text-white">Masz pytania co do wyceny zabiegu?</h4>
+            <p className="text-xs text-slate-300 mt-1">
               Podczas pierwszej konsultacji lekarz określi dokładny zakres leczenia.
             </p>
           </div>
           <Link
             href="/kontakt"
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white sm:mt-0 transition hover:bg-slate-800"
+            className="shop-gold-cta mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold sm:mt-0 transition"
           >
             Skontaktuj się z rejestracją
             <ArrowRight className="h-4 w-4" />

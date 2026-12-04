@@ -51,10 +51,23 @@ export default function LiveEditorToolbar() {
       if (!res.ok) return;
       const data = (await res.json()) as CmsState;
 
-      let localOverrides: Record<string, string> = {};
+      const localOverrides: Record<string, string> = {};
       try {
         const raw = localStorage.getItem(STORAGE_OVERRIDES_KEY);
-        if (raw) localOverrides = JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Record<string, string>;
+          let pruned = false;
+          for (const [k, v] of Object.entries(parsed)) {
+            if (k.startsWith('/faq::')) {
+              pruned = true;
+            } else {
+              localOverrides[k] = v;
+            }
+          }
+          if (pruned) {
+            localStorage.setItem(STORAGE_OVERRIDES_KEY, JSON.stringify(localOverrides));
+          }
+        }
       } catch {
         // ignore
       }

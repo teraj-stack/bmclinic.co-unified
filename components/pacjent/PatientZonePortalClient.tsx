@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
@@ -10,7 +11,6 @@ import {
   LogIn,
   Mail,
   Phone,
-  ShieldCheck,
   ShoppingBag,
   Sparkles,
   User,
@@ -24,9 +24,10 @@ import PatientMaterialsWorkspace from './PatientMaterialsWorkspace';
 interface Props {
   initialPatient: PatientSessionUser | null;
   initialAccount: PatientZoneAccount | null;
+  embedded?: boolean;
 }
 
-export default function PatientZonePortalClient({ initialPatient, initialAccount }: Props) {
+export default function PatientZonePortalClient({ initialPatient, initialAccount, embedded = false }: Props) {
   const router = useRouter();
   const [patient, setPatient] = useState<PatientSessionUser | null>(initialPatient);
   const [account, setAccount] = useState<PatientZoneAccount | null>(initialAccount);
@@ -102,26 +103,33 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
   }
 
   return (
-    <main className="min-h-screen bg-[#f4f3ef] text-[#17232a] px-4 py-8 sm:px-6 lg:py-12">
-      <div className="mx-auto max-w-6xl space-y-8">
-        {/* Intro */}
-        <section className="rounded-3xl bg-[#1c2930] p-7 sm:p-10 text-[#f4f3ef] shadow-2xl space-y-4">
+    <main className={embedded ? 'text-[#0c1324]' : 'strefa-pearl-canvas min-h-screen px-4 py-8 sm:px-6 lg:py-12'}>
+      <div className={embedded ? 'space-y-8' : 'mx-auto max-w-6xl space-y-8'}>
+        {/* Intro Card with Tactile Pearl Emblem */}
+        <section className="strefa-pearl-card rounded-[28px] p-7 sm:p-10 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e9d2b5]/35 bg-[#e9d2b5]/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#e9d2b5]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Strefa Pacjenta · BM Clinic
-            </span>
-            <Link href="/" className="text-xs font-semibold text-[#e9d2b5] hover:underline">
+            <div className="flex items-center gap-3.5">
+              <BujokMonogramLogo variant="light" size="lg" showWordmark={false} />
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-blue-50/90 border border-blue-200/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                  Strefa Pacjenta · BM Clinic
+                </span>
+                <p className="mt-1 text-[11px] font-medium tracking-[0.14em] uppercase text-[#5b6987]">
+                  Dostęp · Wiedza · Dziennik
+                </p>
+              </div>
+            </div>
+            <Link href="/" className="strefa-pearl-pill rounded-[15px] px-4 py-2 text-xs font-semibold transition">
               ← Wróć do strony głównej
             </Link>
           </div>
 
-          <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-normal text-white leading-tight">
+          <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl font-semibold text-[#0c1324] leading-tight">
             {patient
               ? 'Twoje materiały przedzabiegowe, checklisty i dziennik.'
-              : 'Materiały dla pacjentów — wejście jak na forum, bez hasła.'}
-          </h1>
-          <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#c6d1d1]">
+              : 'Materiały dla pacjentów — szybkie wejście bez hasła.'}
+          </h2>
+          <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#46536e]">
             {patient
               ? 'Przeglądaj instrukcje krok po kroku, pobieraj materiały PDF, odhaczaj przygotowanie przed zabiegiem i zapisuj pytania do lekarza pod swoim loginem.'
               : 'Nie tworzymy ciężkiego konta medycznego ani haseł. Podaj dowolny pseudonim lub login oraz telefon lub e-mail do kontaktu, aby od razu odblokować całą bibliotekę materiałów i własny notatnik pacjenta.'}
@@ -136,9 +144,9 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
           />
         ) : (
           <>
-            {/* Simple Forum-Style Login / Signup */}
-            <section className="rounded-3xl border border-[#1c2930]/15 bg-white p-7 sm:p-9 shadow-lg space-y-6">
-              <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+            {/* Neumorphic Frosted Login / Signup */}
+            <section className="strefa-pearl-card rounded-[28px] p-7 sm:p-9 space-y-6">
+              <div className="flex flex-wrap gap-2.5 border-b border-[#c5d4ee]/60 pb-5">
                 <button
                   type="button"
                   onClick={() => {
@@ -147,8 +155,8 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                   }}
                   className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition cursor-pointer ${
                     mode === 'register'
-                      ? 'bg-[#1c2930] text-white'
-                      : 'border border-slate-300 bg-transparent text-slate-700 hover:bg-slate-100'
+                      ? 'strefa-cobalt-cta'
+                      : 'strefa-pearl-pill'
                   }`}
                 >
                   <UserPlus className="h-3.5 w-3.5" />
@@ -162,8 +170,8 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                   }}
                   className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition cursor-pointer ${
                     mode === 'login'
-                      ? 'bg-[#1c2930] text-white'
-                      : 'border border-slate-300 bg-transparent text-slate-700 hover:bg-slate-100'
+                      ? 'strefa-cobalt-cta'
+                      : 'strefa-pearl-pill'
                   }`}
                 >
                   <LogIn className="h-3.5 w-3.5" />
@@ -176,11 +184,11 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                   {mode === 'register' ? (
                     <>
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#46536e] mb-1.5">
                           Pseudonim lub dowolny login *
                         </label>
                         <div className="relative">
-                          <User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                          <User className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748b]" />
                           <input
                             type="text"
                             required
@@ -188,7 +196,7 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                             value={login}
                             onChange={(e) => setLogin(e.target.value)}
                             placeholder="np. kasia_88, Marek_Waw lub Twoje imię"
-                            className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] py-3 pl-10 pr-4 text-sm text-[#17232a] focus:border-[#96794e] focus:outline-none"
+                            className="strefa-pearl-input w-full rounded-2xl py-3.5 pl-11 pr-4 text-sm placeholder:text-[#64748b] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -196,58 +204,58 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                       {!showBothContacts ? (
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-1.5">
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#46536e]">
                               Telefon lub e-mail do kontaktu *
                             </label>
                             <button
                               type="button"
                               onClick={() => setShowBothContacts(true)}
-                              className="text-[11px] font-semibold text-[#96794e] hover:underline cursor-pointer"
+                              className="text-[11px] font-semibold text-[#2563eb] hover:underline cursor-pointer"
                             >
                               + Podaj osobno telefon i e-mail
                             </button>
                           </div>
                           <div className="relative">
-                            <Phone className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                            <Phone className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748b]" />
                             <input
                               type="text"
                               required
                               value={contact}
                               onChange={(e) => setContact(e.target.value)}
                               placeholder="np. 500 123 456 lub twoj@email.pl"
-                              className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] py-3 pl-10 pr-4 text-sm text-[#17232a] focus:border-[#96794e] focus:outline-none"
+                              className="strefa-pearl-input w-full rounded-2xl py-3.5 pl-11 pr-4 text-sm placeholder:text-[#64748b] focus:outline-none"
                             />
                           </div>
                         </div>
                       ) : (
                         <div className="grid gap-3 sm:grid-cols-2">
                           <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#46536e] mb-1.5">
                               Telefon kontaktowy
                             </label>
                             <div className="relative">
-                              <Phone className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                              <Phone className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748b]" />
                               <input
                                 type="tel"
                                 value={extraPhone}
                                 onChange={(e) => setExtraPhone(e.target.value)}
                                 placeholder="+48 500 000 000"
-                                className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] py-3 pl-10 pr-4 text-sm text-[#17232a] focus:border-[#96794e] focus:outline-none"
+                                className="strefa-pearl-input w-full rounded-2xl py-3.5 pl-11 pr-4 text-sm placeholder:text-[#64748b] focus:outline-none"
                               />
                             </div>
                           </div>
                           <div>
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#46536e] mb-1.5">
                               Adres e-mail
                             </label>
                             <div className="relative">
-                              <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                              <Mail className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748b]" />
                               <input
                                 type="email"
                                 value={extraEmail}
                                 onChange={(e) => setExtraEmail(e.target.value)}
                                 placeholder="twoj@email.pl"
-                                className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] py-3 pl-10 pr-4 text-sm text-[#17232a] focus:border-[#96794e] focus:outline-none"
+                                className="strefa-pearl-input w-full rounded-2xl py-3.5 pl-11 pr-4 text-sm placeholder:text-[#64748b] focus:outline-none"
                               />
                             </div>
                           </div>
@@ -255,13 +263,13 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                       )}
 
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-[#46536e] mb-1.5">
                           Jakie materiały Cię interesują? (opcjonalnie)
                         </label>
                         <select
                           value={interest}
                           onChange={(e) => setInterest(e.target.value)}
-                          className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] px-3.5 py-3 text-sm text-[#17232a] focus:border-[#96794e] focus:outline-none"
+                          className="strefa-pearl-input w-full rounded-2xl px-4 py-3.5 text-sm focus:outline-none"
                         >
                           <option value="ogolne">Wszystkie materiały BM Clinic</option>
                           {MATERIAL_CATEGORIES.filter((c) => c.id !== 'all').map((c) => (
@@ -272,12 +280,12 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                         </select>
                       </div>
 
-                      <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer pt-1">
+                      <label className="flex items-start gap-2.5 text-xs text-[#46536e] cursor-pointer pt-1">
                         <input
                           type="checkbox"
                           checked={acceptedContact}
                           onChange={(e) => setAcceptedContact(e.target.checked)}
-                          className="mt-0.5 rounded border-slate-300"
+                          className="mt-0.5 rounded border-blue-300 text-[#2563eb] accent-[#2563eb]"
                         />
                         <span>
                           Zostawiam swój kontakt w zamian za pełny dostęp do materiałów pacjenta i
@@ -287,28 +295,28 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                     </>
                   ) : (
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#46536e] mb-1.5">
                         Twój login / pseudonim, telefon lub e-mail *
                       </label>
                       <div className="relative">
-                        <LogIn className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <LogIn className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748b]" />
                         <input
                           type="text"
                           required
                           value={identifier}
                           onChange={(e) => setIdentifier(e.target.value)}
                           placeholder="np. kasia_88 lub 500 123 456"
-                          className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] py-3 pl-10 pr-4 text-sm text-[#17232a] focus:border-[#96794e] focus:outline-none"
+                          className="strefa-pearl-input w-full rounded-2xl py-3.5 pl-11 pr-4 text-sm placeholder:text-[#64748b] focus:outline-none"
                         />
                       </div>
-                      <p className="mt-2 text-xs text-slate-500">
+                      <p className="mt-2 text-xs text-[#5b6987]">
                         Bez hasła i kodów — wpisz login albo kontakt podany przy pierwszym wejściu.
                       </p>
                     </div>
                   )}
 
                   {error && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-700">
+                    <div className="rounded-2xl border border-red-200 bg-red-50/90 px-4 py-2.5 text-xs text-red-700">
                       {error}
                     </div>
                   )}
@@ -316,7 +324,7 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                   <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#1c2930] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#f4f3ef] hover:bg-[#273842] transition cursor-pointer disabled:opacity-60"
+                    className="strefa-cobalt-cta w-full sm:w-auto inline-flex items-center justify-between gap-4 rounded-[15px] pl-6 pr-2.5 py-2.5 text-xs sm:text-sm font-bold tracking-wide transition cursor-pointer disabled:opacity-60"
                   >
                     <span>
                       {loading
@@ -325,17 +333,19 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                           ? 'Odblokuj materiały jako pacjent'
                           : 'Wejdź do Strefy Pacjenta'}
                     </span>
-                    <ArrowRight className="h-4 w-4 text-[#e9d2b5]" />
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
+                      <ArrowRight className="h-4 w-4 text-white" />
+                    </span>
                   </button>
                 </form>
 
                 {/* Why this works this way */}
-                <div className="rounded-2xl border border-[#1c2930]/10 bg-[#f9f8f5] p-5 space-y-4">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#96794e]">
+                <div className="strefa-pearl-subcard rounded-2xl p-6 space-y-4">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2563eb]">
                     <Sparkles className="h-3.5 w-3.5" />
                     Co zyskujesz po wejściu
                   </div>
-                  <ul className="space-y-2.5 text-xs leading-relaxed text-slate-700">
+                  <ul className="space-y-2.5 text-xs leading-relaxed text-[#334155]">
                     <li>
                       • <strong>Zero haseł i wrażliwych formularzy</strong> — logujesz się prosto
                       pseudonimem lub dowolnym loginem.
@@ -357,19 +367,19 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
               </div>
 
               {/* Guest shopping / booking note */}
-              <div className="rounded-2xl border border-[#e9d2b5]/60 bg-[#f9f7f2] p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-700">
+              <div className="strefa-pearl-subcard rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#334155]">
                 <div className="flex items-center gap-2.5">
-                  <ShoppingBag className="h-4 w-4 text-[#96794e] shrink-0" />
+                  <ShoppingBag className="h-4 w-4 text-[#2563eb] shrink-0" />
                   <span>
                     <strong>Zakupy w sklepie i rezerwacja wizyty działają także bez logowania</strong>{' '}
                     (jako gość).
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <Link href="/cennik" className="font-semibold text-[#1c2930] hover:underline">
+                  <Link href="/cennik" className="font-semibold text-[#2563eb] hover:underline">
                     Zapłać online →
                   </Link>
-                  <Link href="/rezerwacja" className="font-semibold text-[#1c2930] hover:underline">
+                  <Link href="/rezerwacja" className="font-semibold text-[#2563eb] hover:underline">
                     Rezerwacja wizyty →
                   </Link>
                 </div>
@@ -379,13 +389,15 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
             {/* Locked Preview of Available Materials */}
             <section className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="h-5 w-5 text-[#96794e]" />
-                  <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-normal text-[#17232a]">
+                <div className="flex items-center gap-2.5">
+                  <div className="strefa-pearl-emblem flex h-9 w-9 items-center justify-center rounded-xl">
+                    <BookOpen className="h-4 w-4 text-[#2563eb]" />
+                  </div>
+                  <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
                     Podgląd materiałów dostępnych po zalogowaniu ({PATIENT_MATERIALS.length})
                   </h2>
                 </div>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-[#46536e]">
                   Odblokuj powyżej podając pseudonim i telefon lub e-mail
                 </span>
               </div>
@@ -394,21 +406,21 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                 {PATIENT_MATERIALS.map((mat) => (
                   <div
                     key={mat.id}
-                    className="rounded-2xl border border-[#1c2930]/12 bg-white p-5 shadow-sm flex flex-col justify-between gap-3"
+                    className="strefa-pearl-card rounded-[22px] p-5 flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-[#96794e]">
+                      <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-[#2563eb]">
                         <span className="truncate">{mat.badge}</span>
-                        <Lock className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                        <Lock className="h-3.5 w-3.5 shrink-0 text-[#64748b]" />
                       </div>
-                      <h3 className="text-sm font-semibold text-[#17232a] leading-snug">
+                      <h3 className="text-sm font-semibold text-[#0c1324] leading-snug">
                         {mat.title}
                       </h3>
-                      <p className="text-xs leading-relaxed text-slate-600 line-clamp-3">
+                      <p className="text-xs leading-relaxed text-[#46536e] line-clamp-3">
                         {mat.summary}
                       </p>
                     </div>
-                    <div className="border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 flex items-center justify-between">
+                    <div className="border-t border-[#c5d4ee]/60 pt-2.5 text-[11px] text-[#5b6987] flex items-center justify-between">
                       <span>{mat.readingTime}</span>
                       <span>{mat.checklist.length} pkt checklisty</span>
                     </div>

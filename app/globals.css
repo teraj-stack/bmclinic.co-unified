@@ -179,42 +179,56 @@
   --foreground: var(--text-primary);
 }
 
-/* Proktologia — Holograficzna Zieleń & Cyjanowe Szkło Dotykowe (wg wzorca graficznego) */
+/* Proktologia — SILK · Głęboki Matowy Jedwab Petrolowy & Odseparowane Przyciski */
 [data-category='proktologia'] {
-  --cat-accent: #5ef2df;
-  --cat-accent-dark: #0d5b5e;
-  --cat-accent-light: rgba(94, 242, 223, 0.15);
+  --cat-accent: #7fd4cd;
+  --cat-accent-dark: #0c353d;
+  --cat-accent-light: rgba(127, 212, 205, 0.14);
   --cat-bg:
-    radial-gradient(960px 560px at 72% 8%, rgba(46, 212, 198, 0.22), transparent 60%),
-    radial-gradient(760px 520px at 16% 86%, rgba(16, 84, 88, 0.28), transparent 60%),
-    linear-gradient(180deg, #030f13 0%, #061b21 52%, #071920 100%);
-  --cat-card-bg: linear-gradient(155deg, rgba(16, 46, 54, 0.84), rgba(6, 22, 28, 0.92));
-  --cat-card-border: rgba(94, 242, 223, 0.28);
-  --cat-text: #f2f8f7;
-  --cat-muted: #a3c6c3;
-  --cat-cta-bg: linear-gradient(135deg, rgba(35, 128, 122, 0.92) 0%, rgba(15, 73, 78, 0.96) 100%);
-  --cat-cta-text: #f2f8f7;
-  --cat-secondary-bg: rgba(12, 39, 46, 0.82);
-  --cat-secondary-border: rgba(94, 242, 223, 0.4);
-  --cat-secondary-text: #d9faf5;
+    radial-gradient(940px 560px at 78% 12%, rgba(36, 102, 114, 0.28), transparent 60%),
+    radial-gradient(760px 520px at 14% 86%, rgba(12, 52, 62, 0.34), transparent 62%),
+    linear-gradient(168deg, #092027 0%, #0d2b34 52%, #071b21 100%);
+  --cat-card-bg: linear-gradient(155deg, rgba(19, 58, 68, 0.78) 0%, rgba(10, 35, 42, 0.90) 100%);
+  --cat-card-border: rgba(186, 232, 228, 0.22);
+  --cat-text: #eef6f6;
+  --cat-muted: #9ec0c1;
+  --cat-cta-bg: linear-gradient(160deg, rgba(31, 88, 98, 0.94) 0%, rgba(16, 52, 60, 0.98) 100%);
+  --cat-cta-text: #f3f9f9;
+  --cat-secondary-bg: rgba(15, 48, 56, 0.84);
+  --cat-secondary-border: rgba(186, 232, 228, 0.28);
+  --cat-secondary-text: #e2f1f1;
 }
 
 .prok-tactile-shell {
+  position: relative;
   background:
-    radial-gradient(640px 420px at 70% 18%, rgba(45, 222, 206, 0.22), transparent 62%),
-    linear-gradient(165deg, #041217 0%, #071d24 52%, #041318 100%);
-  border: 1px solid rgba(94, 242, 223, 0.28);
+    radial-gradient(640px 420px at 78% 16%, rgba(56, 134, 146, 0.22), transparent 62%),
+    radial-gradient(520px 380px at 16% 88%, rgba(14, 56, 66, 0.32), transparent 62%),
+    linear-gradient(165deg, #0b262e 0%, #0f323c 52%, #092027 100%);
+  border: 1px solid rgba(196, 234, 232, 0.24);
   box-shadow:
-    inset 0 1px 0 rgba(145, 250, 238, 0.28),
-    0 24px 64px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(226, 248, 246, 0.22),
+    inset 0 -18px 40px -24px rgba(3, 15, 19, 0.65),
+    0 24px 60px rgba(3, 14, 18, 0.56);
 }
 
 .prok-grid-bg {
+  opacity: 0.42;
   background-image:
-    linear-gradient(to right, rgba(94, 242, 223, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(94, 242, 223, 0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 80% 70% at 62% 32%, #000 30%, transparent 90%);
+    repeating-linear-gradient(
+      0deg,
+      rgba(220, 244, 242, 0.03) 0px,
+      rgba(220, 244, 242, 0.03) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(220, 244, 242, 0.025) 0px,
+      rgba(220, 244, 242, 0.025) 1px,
+      transparent 1px,
+      transparent 5px
+    );
 }
 
 .prok-glass-btn,
@@ -223,64 +237,62 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   width: 100%;
-  padding: 15px 18px;
-  border-radius: 16px;
+  min-height: 58px;
+  padding: 16px 20px;
+  border-radius: 18px;
   text-align: left;
-  background: linear-gradient(155deg, rgba(18, 52, 60, 0.78) 0%, rgba(7, 24, 30, 0.90) 100%);
-  border: 1px solid rgba(94, 242, 223, 0.30);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.10) 0%, rgba(16, 52, 61, 0.72) 48%, rgba(10, 35, 42, 0.88) 100%);
+  border: 1px solid rgba(206, 238, 236, 0.22);
   box-shadow:
-    inset 0 1px 0 rgba(162, 252, 240, 0.42),
-    inset 0 -1px 0 rgba(94, 242, 223, 0.16),
-    0 10px 26px rgba(2, 12, 16, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 4px rgba(4, 18, 22, 0.45),
+    0 12px 24px -8px rgba(3, 14, 18, 0.52);
   backdrop-filter: blur(14px);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  transition: transform 160ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
   cursor: pointer;
-}
-
-.prok-glass-btn::before,
-.prok-stack-btn::before {
-  content: '';
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  top: -1px;
-  height: 2px;
-  background: radial-gradient(ellipse at center, rgba(135, 252, 240, 0.95) 0%, transparent 72%);
-  pointer-events: none;
 }
 
 .prok-glass-btn:hover,
 .prok-stack-btn:hover {
-  transform: none;
-  border-color: rgba(110, 248, 232, 0.68);
+  transform: translateY(-1.5px);
+  border-color: rgba(206, 238, 236, 0.48);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(22, 66, 77, 0.78) 52%, rgba(12, 42, 50, 0.92) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(186, 255, 247, 0.65),
-    0 12px 30px rgba(32, 204, 188, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 14px 28px -8px rgba(3, 14, 18, 0.58);
+}
+
+.prok-glass-btn:active,
+.prok-stack-btn:active {
+  transform: translateY(1.5px) scale(0.988);
 }
 
 .prok-glass-btn.is-active {
-  background: linear-gradient(135deg, rgba(36, 128, 122, 0.72) 0%, rgba(13, 56, 61, 0.90) 100%);
-  border-color: rgba(120, 250, 236, 0.82);
+  background: linear-gradient(155deg, rgba(46, 114, 124, 0.76) 0%, rgba(18, 62, 71, 0.92) 100%);
+  border-color: rgba(154, 232, 226, 0.62);
   box-shadow:
-    inset 0 1px 0 rgba(205, 255, 248, 0.78),
-    0 0 28px rgba(62, 229, 210, 0.28);
+    inset 0 1px 0 rgba(232, 252, 250, 0.42),
+    0 12px 26px -6px rgba(10, 38, 44, 0.65);
 }
 
 .prok-detail-panel {
-  background: linear-gradient(155deg, rgba(12, 42, 49, 0.84) 0%, rgba(6, 22, 28, 0.94) 100%);
-  border: 1px solid rgba(94, 242, 223, 0.34);
-  box-shadow: inset 0 1px 0 rgba(145, 250, 238, 0.32);
+  background: linear-gradient(160deg, rgba(20, 60, 70, 0.80) 0%, rgba(9, 32, 39, 0.92) 100%);
+  border: 1px solid rgba(196, 234, 232, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 248, 246, 0.24),
+    0 16px 34px -10px rgba(3, 14, 18, 0.52);
+  backdrop-filter: blur(16px);
 }
 
 .prok-urgent-card {
   background:
-    radial-gradient(280px 180px at 88% 58%, rgba(255, 138, 92, 0.28), transparent 70%),
-    radial-gradient(360px 220px at 78% 45%, rgba(64, 212, 220, 0.24), transparent 72%),
-    linear-gradient(155deg, rgba(16, 48, 56, 0.82) 0%, rgba(7, 24, 30, 0.94) 100%);
-  border: 1px solid rgba(94, 242, 223, 0.34);
-  box-shadow: inset 0 1px 0 rgba(156, 250, 240, 0.36);
+    radial-gradient(280px 180px at 88% 58%, rgba(235, 148, 114, 0.22), transparent 70%),
+    radial-gradient(360px 220px at 78% 45%, rgba(86, 174, 184, 0.22), transparent 72%),
+    linear-gradient(160deg, rgba(19, 58, 68, 0.82) 0%, rgba(9, 32, 39, 0.94) 100%);
+  border: 1px solid rgba(196, 234, 232, 0.24);
+  box-shadow: inset 0 1px 0 rgba(226, 248, 246, 0.26);
 }
 
 .prok-glow-pill {
@@ -289,124 +301,271 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
-  border-radius: 999px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 9999px;
   font-size: 12px;
   font-weight: 600;
-  color: #ebfaf7;
-  background: linear-gradient(155deg, rgba(20, 64, 72, 0.86) 0%, rgba(8, 28, 34, 0.94) 100%);
-  border: 1px solid rgba(94, 242, 223, 0.52);
+  color: #edf7f7;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(17, 56, 66, 0.86) 52%, rgba(10, 35, 42, 0.94) 100%);
+  border: 1px solid rgba(198, 236, 234, 0.30);
   box-shadow:
-    inset 0 1px 0 rgba(168, 252, 242, 0.52),
-    0 0 18px rgba(45, 212, 191, 0.22);
-  transition: box-shadow 0.34s ease, border-color 0.34s ease, background 0.34s ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 2px rgba(4, 18, 22, 0.45),
+    0 10px 20px -6px rgba(2, 12, 16, 0.48);
+  transition: transform 160ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+  cursor: pointer;
 }
 
 .prok-glow-pill:hover {
-  transform: none;
-  border-color: rgba(142, 255, 242, 0.9);
+  transform: translateY(-1.5px);
+  border-color: rgba(212, 244, 242, 0.62);
   box-shadow:
-    inset 0 1px 0 rgba(205, 255, 248, 0.72),
-    0 0 24px rgba(62, 229, 210, 0.38);
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 12px 24px -6px rgba(3, 14, 18, 0.56);
+}
+
+.prok-glow-pill:active {
+  transform: translateY(1.5px) scale(0.985);
 }
 
 .prok-glow-pill.is-primary {
-  background: linear-gradient(135deg, rgba(35, 134, 126, 0.92) 0%, rgba(14, 72, 76, 0.96) 100%);
-  border-color: rgba(118, 250, 236, 0.78);
+  background: linear-gradient(160deg, rgba(48, 120, 130, 0.94) 0%, rgba(20, 68, 76, 0.98) 100%);
+  border-color: rgba(186, 238, 234, 0.52);
 }
 
-/* Flebologia (domyślnie Profil Kobiety) — Perłowa Lawenda, Chłodny Błękit & Pudrowy Róż */
+/* Flebologia — Spokojna Perłowa Lawenda & Głęboki Kobalt (bez zieleni i akcentów proktologicznych) */
 [data-category='zylaki-naczynka'] {
   --cat-accent: #2d3069;
-  --cat-accent-dark: #1c1e4a;
-  --cat-accent-light: rgba(124, 114, 232, 0.14);
+  --cat-accent-dark: #181a44;
+  --cat-accent-light: rgba(79, 70, 229, 0.12);
   --cat-bg:
-    radial-gradient(980px 580px at 14% 6%, rgba(196, 181, 253, 0.42), transparent 60%),
-    radial-gradient(880px 540px at 88% 18%, rgba(147, 197, 253, 0.38), transparent 60%),
-    radial-gradient(840px 520px at 52% 94%, rgba(251, 207, 232, 0.4), transparent 62%),
-    linear-gradient(150deg, #ede9fe 0%, #e1eeff 52%, #fce7f3 100%);
-  --cat-card-bg: rgba(255, 255, 255, 0.50);
-  --cat-card-border: rgba(255, 255, 255, 0.88);
-  --cat-text: #1b1d42;
-  --cat-muted: #52577a;
-  --cat-cta-bg: linear-gradient(180deg, #2d3069 0%, #1c1e4a 100%);
+    radial-gradient(960px 580px at 14% 8%, rgba(196, 181, 253, 0.24), transparent 60%),
+    radial-gradient(880px 560px at 86% 20%, rgba(191, 219, 254, 0.22), transparent 60%),
+    linear-gradient(152deg, #f3f0ff 0%, #eaeeff 52%, #f4effa 100%);
+  --cat-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(242, 240, 255, 0.72) 100%);
+  --cat-card-border: rgba(255, 255, 255, 0.95);
+  --cat-text: #19183e;
+  --cat-muted: #52567a;
+  --cat-cta-bg: linear-gradient(180deg, #323474 0%, #1d1e4c 100%);
   --cat-cta-text: #ffffff;
-  --cat-secondary-bg: rgba(255, 255, 255, 0.68);
-  --cat-secondary-border: rgba(255, 255, 255, 0.92);
-  --cat-secondary-text: #232557;
+  --cat-secondary-bg: rgba(255, 255, 255, 0.86);
+  --cat-secondary-border: rgba(212, 215, 248, 0.92);
+  --cat-secondary-text: #232145;
 }
 
 .flebo-glass-shell {
+  position: relative;
   background:
-    radial-gradient(circle at 14% 10%, rgba(196, 181, 253, 0.45), transparent 52%),
-    radial-gradient(circle at 86% 18%, rgba(147, 197, 253, 0.38), transparent 50%),
-    radial-gradient(circle at 50% 92%, rgba(251, 207, 232, 0.42), transparent 56%),
-    linear-gradient(145deg, #ece8ff 0%, #deecff 52%, #fbe3ee 100%);
-  border: 1px solid rgba(255, 255, 255, 0.88);
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.76), transparent 44%),
+    radial-gradient(circle at 86% 14%, rgba(129, 140, 248, 0.30), transparent 48%),
+    radial-gradient(circle at 80% 90%, rgba(244, 180, 216, 0.34), transparent 52%),
+    radial-gradient(circle at 16% 86%, rgba(49, 46, 129, 0.14), transparent 52%),
+    linear-gradient(142deg, #eae4ff 0%, #dbeafe 46%, #f5e1f0 84%, #e3e0fc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 24px 60px rgba(79, 70, 229, 0.14);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -22px 44px -26px rgba(35, 33, 82, 0.20),
+    0 28px 64px -14px rgba(42, 38, 108, 0.22);
+}
+
+.flebo-glass-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(67, 56, 202, 0.13) 1px, transparent 0),
+    repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.18) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  background-size: 20px 20px, 28px 28px;
 }
 
 .flebo-glass-card {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(245, 243, 255, 0.42) 55%, rgba(255, 255, 255, 0.54) 100%);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  position: relative;
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.80) 0%,
+    rgba(241, 238, 255, 0.56) 52%,
+    rgba(232, 240, 255, 0.66) 100%
+  );
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 12px 32px rgba(79, 70, 229, 0.08);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -16px 32px -24px rgba(35, 33, 82, 0.18),
+    0 18px 38px -12px rgba(42, 38, 108, 0.15);
+}
+
+.flebo-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  background: linear-gradient(160deg, #1d1c48 0%, #2f2e6c 54%, #18173c 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -18px 36px rgba(17, 15, 50, 0.42),
+    0 20px 42px -14px rgba(26, 24, 72, 0.34);
+}
+
+.flebo-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 34%, transparent 32%, rgba(20, 18, 58, 0.42) 100%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.02) 34%,
+      rgba(26, 23, 72, 0.18) 68%,
+      rgba(17, 15, 52, 0.64) 100%
+    );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 0 26px rgba(24, 21, 66, 0.30);
+}
+
+.flebo-thumb-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(155deg, #27255c 0%, #3d3b84 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    0 10px 22px -8px rgba(26, 24, 72, 0.30);
+}
+
+.flebo-thumb-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 46% 36%, transparent 36%, rgba(19, 17, 56, 0.36) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%, rgba(19, 17, 56, 0.38) 100%);
+}
+
+.flebo-droplet {
+  position: relative;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(235, 240, 255, 0.52) 34%, rgba(167, 139, 250, 0.24) 72%, rgba(45, 48, 105, 0.16) 100%);
+  box-shadow:
+    inset 2px 3px 8px rgba(255, 255, 255, 0.92),
+    inset -3px -4px 10px rgba(45, 48, 105, 0.18),
+    0 14px 28px -10px rgba(45, 48, 105, 0.22);
 }
 
 .flebo-pill-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 9999px;
-  padding: 10px 18px;
+  min-height: 46px;
+  border-radius: 14px;
+  padding: 11px 18px;
   font-size: 12px;
   font-weight: 600;
-  color: #232557;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  color: #232145;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 240, 255, 0.80) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(129, 140, 248, 0.22),
-    0 12px 24px -6px rgba(30, 27, 75, 0.22),
-    0 4px 10px -2px rgba(79, 70, 229, 0.14);
-  transition: box-shadow 0.34s ease, border-color 0.34s ease, background 0.34s ease;
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(129, 140, 248, 0.28),
+    0 10px 22px -6px rgba(30, 27, 75, 0.18),
+    0 4px 10px -2px rgba(79, 70, 229, 0.12);
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, border-color 140ms ease, background 140ms ease;
   cursor: pointer;
 }
 
+.flebo-pill-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 54% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flebo-pill-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
 .flebo-pill-btn:hover {
-  transform: none;
-  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-1.5px);
+  background: linear-gradient(180deg, #ffffff 0%, #eef1ff 100%);
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 10px 24px rgba(79, 70, 229, 0.14);
+    inset 0 1.5px 0 #ffffff,
+    inset 0 -2px 0 rgba(99, 102, 241, 0.34),
+    0 14px 26px -6px rgba(45, 48, 105, 0.24);
+}
+
+.flebo-pill-btn:active {
+  transform: translateY(2px) scale(0.975) !important;
+  box-shadow:
+    inset 0 3px 6px rgba(45, 48, 105, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7),
+    0 3px 8px -2px rgba(45, 48, 105, 0.16) !important;
+  transition-duration: 50ms !important;
 }
 
 .flebo-pill-btn.is-primary {
   color: #ffffff;
-  background: linear-gradient(180deg, #2d3069 0%, #1c1e4a 100%);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(180deg, #373a82 0%, #232559 54%, #181a44 100%);
+  border-color: rgba(255, 255, 255, 0.36);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    inset 0 -2px 0 rgba(15, 17, 46, 0.45),
-    0 16px 32px -6px rgba(20, 22, 62, 0.44),
-    0 6px 14px -3px rgba(28, 30, 74, 0.28);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -2.5px 0 rgba(10, 12, 34, 0.62),
+    0 14px 28px -6px rgba(20, 22, 62, 0.36),
+    0 6px 14px -3px rgba(28, 30, 74, 0.22);
+}
+
+.flebo-pill-btn.is-primary::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.02));
 }
 
 .flebo-pill-btn.is-primary:hover {
-  background: linear-gradient(180deg, #373a7d 0%, #23265c 100%);
+  transform: translateY(-1.5px);
+  background: linear-gradient(180deg, #434696 0%, #2a2d6b 55%, #1d1f50 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 12px 28px rgba(28, 30, 74, 0.36);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
+    inset 0 -2px 0 rgba(10, 12, 34, 0.65),
+    0 16px 30px -6px rgba(20, 22, 62, 0.42);
 }
 
+.flebo-pill-btn.is-primary:active {
+  transform: translateY(2.5px) scale(0.972) !important;
+  box-shadow:
+    inset 0 3px 8px rgba(7, 8, 26, 0.72),
+    0 4px 10px -3px rgba(20, 22, 62, 0.28) !important;
+  transition-duration: 50ms !important;
+}
 
+/* Żadnych błysków i migotań w obrębie Flebologii */
+[data-category='zylaki-naczynka'] .deposit-sheen-btn,
+[data-category='zylaki-naczynka'] .animate-shimmer,
+[data-category='zylaki-naczynka'] .animate-prism-sweep {
+  animation: none !important;
+}
+[data-category='zylaki-naczynka'] .deposit-sheen-btn::after {
+  display: none !important;
+}
 
 /* Liquid Chrome Metallic Details (mirror-steel highlights, pins, chips, soft sheen) */
 .liquid-chrome-dot {
@@ -487,63 +646,43 @@
     0 8px 16px -5px rgba(15, 23, 42, 0.32);
 }
 
-/* Flebologia (Profil Mężczyźni) — Zielono-Turkusowo-Niebieska */
-[data-category='zylaki-naczynka'][data-subtheme='male'] {
-  --cat-accent: #2dd4bf;
-  --cat-accent-dark: #0e7490;
-  --cat-accent-light: rgba(45, 212, 191, 0.18);
-  --cat-bg:
-    radial-gradient(960px 600px at 85% 4%, rgba(20, 184, 166, 0.28), transparent 62%),
-    radial-gradient(780px 520px at 10% 88%, rgba(14, 165, 233, 0.24), transparent 60%),
-    linear-gradient(180deg, #041820 0%, #07262e 55%, #071e2b 100%);
-  --cat-card-bg: rgba(9, 38, 46, 0.9);
-  --cat-card-border: rgba(45, 212, 191, 0.28);
-  --cat-text: #ecfeff;
-  --cat-muted: #9ad1db;
-  --cat-cta-bg: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
-  --cat-cta-text: #ffffff;
-  --cat-secondary-bg: rgba(11, 52, 62, 0.88);
-  --cat-secondary-border: rgba(56, 189, 248, 0.34);
-  --cat-secondary-text: #cffafe;
-}
 
-/* Chirurgia Ogólna — Pastelowa Pistacja, Jednolita Tafla Szkła & Liquid Chrome */
+
+/* Chirurgia Ogólna — Ciepłe Szkło Brzoskwiniowo-Szampańskie (tylko kolorystyka) */
 [data-category='chirurgia-ogolna'] {
-  --cat-accent: #1f4739;
-  --cat-accent-dark: #102a21;
-  --cat-accent-light: rgba(167, 214, 152, 0.34);
+  --cat-accent: #9a4a2b;
+  --cat-accent-dark: #6b2d17;
+  --cat-accent-light: rgba(240, 173, 138, 0.28);
   --cat-bg:
-    radial-gradient(980px 580px at 12% 8%, rgba(203, 235, 188, 0.68), transparent 58%),
-    radial-gradient(860px 520px at 88% 16%, rgba(190, 224, 206, 0.62), transparent 58%),
-    radial-gradient(820px 540px at 50% 92%, rgba(226, 242, 216, 0.78), transparent 60%),
-    linear-gradient(155deg, #f3faf0 0%, #e4f2de 50%, #edf4ec 100%);
-  --cat-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 246, 231, 0.54) 100%);
-  --cat-card-border: rgba(255, 255, 255, 0.92);
-  --cat-text: #122921;
-  --cat-muted: #3c594e;
-  --cat-cta-bg: linear-gradient(180deg, #2d5546 0%, #173329 100%);
+    radial-gradient(980px 580px at 14% 8%, rgba(254, 221, 200, 0.72), transparent 58%),
+    radial-gradient(860px 540px at 88% 18%, rgba(246, 198, 178, 0.62), transparent 58%),
+    radial-gradient(820px 540px at 50% 92%, rgba(253, 232, 220, 0.78), transparent 60%),
+    linear-gradient(155deg, #fff9f5 0%, #fdede2 50%, #f9e3d8 100%);
+  --cat-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 240, 231, 0.60) 100%);
+  --cat-card-border: rgba(255, 255, 255, 0.94);
+  --cat-text: #2a1d24;
+  --cat-muted: #6c535f;
+  --cat-cta-bg: linear-gradient(135deg, #f1b697 0%, #e08b67 100%);
   --cat-cta-text: #ffffff;
-  --cat-secondary-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 239, 223, 0.82) 100%);
-  --cat-secondary-border: rgba(148, 163, 184, 0.58);
-  --cat-secondary-text: #163228;
+  --cat-secondary-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 236, 226, 0.84) 100%);
+  --cat-secondary-border: rgba(226, 182, 160, 0.56);
+  --cat-secondary-text: #4a281d;
 }
 
 .chir-glass-sheet {
   position: relative;
   border-radius: 32px;
   padding: 20px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.60) 0%, rgba(226, 242, 221, 0.42) 52%, rgba(241, 247, 243, 0.56) 100%);
-  backdrop-filter: blur(24px) saturate(145%);
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(254, 235, 224, 0.50) 52%, rgba(255, 247, 242, 0.64) 100%);
   backdrop-filter: blur(26px) saturate(148%);
   -webkit-backdrop-filter: blur(26px) saturate(148%);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(148, 163, 184, 0.48),
-    inset 0 0 0 8px rgba(255, 255, 255, 0.18),
-    0 28px 64px -16px rgba(15, 23, 42, 0.2),
-    0 8px 20px -4px rgba(100, 116, 139, 0.14);
+    inset 0 -1px 0 rgba(224, 165, 138, 0.36),
+    inset 0 0 0 8px rgba(255, 255, 255, 0.22),
+    0 28px 64px -16px rgba(105, 55, 38, 0.16),
+    0 8px 20px -4px rgba(154, 74, 43, 0.10);
 }
 
 .chir-glass-sheet::before {
@@ -552,7 +691,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(203, 213, 225, 0.14) 72%, rgba(255, 255, 255, 0.34) 100%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(246, 198, 174, 0.16) 72%, rgba(255, 255, 255, 0.38) 100%);
 }
 
 .chir-glass-sheet > * {
@@ -562,26 +701,25 @@
 
 .chir-steel-panel {
   position: relative;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(234, 245, 230, 0.64) 55%, rgba(226, 236, 234, 0.72) 100%) !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 241, 232, 0.68) 55%, rgba(252, 232, 222, 0.74) 100%) !important;
   backdrop-filter: blur(18px) saturate(135%);
   -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(148, 163, 184, 0.42),
-    0 14px 32px -10px rgba(15, 23, 42, 0.16),
-    0 4px 10px -2px rgba(71, 85, 105, 0.1);
-  transition: box-shadow 0.34s ease, border-color 0.34s ease, background 0.34s ease;
+    inset 0 -1px 0 rgba(218, 164, 138, 0.36),
+    0 14px 32px -10px rgba(105, 55, 38, 0.14),
+    0 4px 10px -2px rgba(154, 74, 43, 0.08);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
 .chir-steel-panel:hover {
-  transform: none;
-  border-color: rgba(148, 163, 184, 0.85) !important;
+  border-color: rgba(228, 164, 134, 0.85) !important;
   box-shadow:
     inset 0 1.5px 0 #ffffff,
-    inset 0 -1px 0 rgba(100, 116, 139, 0.5),
-    0 20px 38px -10px rgba(15, 23, 42, 0.22),
-    0 8px 16px -4px rgba(71, 85, 105, 0.14);
+    inset 0 -1px 0 rgba(210, 146, 118, 0.45),
+    0 20px 38px -10px rgba(105, 55, 38, 0.18),
+    0 8px 16px -4px rgba(154, 74, 43, 0.12);
 }
 
 .chir-glass-btn {
@@ -592,17 +730,17 @@
   border-radius: 18px;
   padding: 14px 16px;
   text-align: left;
-  color: #0f172a;
-  background: linear-gradient(170deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 244, 228, 0.84) 55%, rgba(215, 230, 222, 0.88) 100%);
-  border: 1px solid rgba(203, 213, 225, 0.9);
+  color: #2a1d24;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 240, 230, 0.86) 55%, rgba(250, 225, 211, 0.90) 100%);
+  border: 1px solid rgba(235, 198, 180, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -2px 0 rgba(148, 163, 184, 0.45),
-    0 12px 24px -6px rgba(15, 23, 42, 0.2),
-    0 5px 10px -3px rgba(51, 65, 85, 0.14);
-  transition: box-shadow 0.34s ease, border-color 0.34s ease, background 0.34s ease, filter 0.34s ease;
+    inset 0 -2px 0 rgba(218, 164, 138, 0.38),
+    0 12px 24px -6px rgba(105, 55, 38, 0.16),
+    0 5px 10px -3px rgba(154, 74, 43, 0.10);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
   cursor: pointer;
 }
 
@@ -618,25 +756,22 @@
 }
 
 .chir-glass-btn:hover {
-  transform: none;
-  border-color: rgba(100, 116, 139, 0.9);
-  background: linear-gradient(170deg, #ffffff 0%, #e7f3e3 52%, #c9ddd1 100%);
+  border-color: rgba(218, 148, 114, 0.85);
+  background: linear-gradient(170deg, #ffffff 0%, #fff0e6 52%, #f8d4c1 100%);
   box-shadow:
     inset 0 2px 0 #ffffff,
-    inset 0 -2px 0 rgba(100, 116, 139, 0.55),
-    0 18px 32px -6px rgba(15, 23, 42, 0.28),
-    0 8px 16px -4px rgba(51, 65, 85, 0.18);
+    inset 0 -2px 0 rgba(208, 140, 108, 0.48),
+    0 16px 30px -6px rgba(105, 55, 38, 0.22);
 }
 
 .chir-glass-btn.is-active {
-  color: #f8fafc;
-  background: linear-gradient(165deg, #2d5546 0%, #1d3c30 54%, #10241c 100%);
-  border-color: rgba(226, 232, 240, 0.72);
+  color: #ffffff;
+  background: linear-gradient(155deg, #eead8e 0%, #dc835f 56%, #b85b3a 100%);
+  border-color: rgba(255, 240, 232, 0.82);
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(2, 6, 23, 0.65),
-    0 16px 32px -6px rgba(15, 23, 42, 0.42),
-    0 6px 14px -3px rgba(15, 23, 42, 0.28);
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(124, 45, 24, 0.45),
+    0 16px 30px -6px rgba(184, 91, 58, 0.36);
 }
 
 .chir-glow-pill {
@@ -645,81 +780,61 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
+  min-height: 44px;
+  padding: 10px 20px;
   border-radius: 9999px;
   font-size: 12px;
   font-weight: 600;
-  color: #1e293b;
-  background: linear-gradient(175deg, #ffffff 0%, #ebf5e7 52%, #d3e3d7 100%);
-  border: 1px solid rgba(148, 163, 184, 0.78);
+  color: #4a281d;
+  background: linear-gradient(175deg, #ffffff 0%, #fff1e8 52%, #f8d9c8 100%);
+  border: 1px solid rgba(226, 178, 155, 0.82);
   backdrop-filter: blur(12px);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -2px 0 rgba(148, 163, 184, 0.5),
-    0 12px 22px -6px rgba(15, 23, 42, 0.24),
-    0 5px 10px -3px rgba(51, 65, 85, 0.16);
-  transition: box-shadow 0.34s ease, border-color 0.34s ease, background 0.34s ease, filter 0.34s ease;
+    inset 0 -2px 0 rgba(212, 154, 126, 0.40),
+    0 12px 22px -6px rgba(105, 55, 38, 0.18);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
   cursor: pointer;
 }
 
 .chir-glow-pill:hover {
-  transform: none;
-  border-color: rgba(71, 85, 105, 0.92);
-  background: linear-gradient(175deg, #ffffff 0%, #eef7eb 48%, #c7dcd0 100%);
+  border-color: rgba(208, 134, 98, 0.92);
+  background: linear-gradient(175deg, #ffffff 0%, #ffeee3 48%, #f6cbb4 100%);
   box-shadow:
     inset 0 2px 0 #ffffff,
-    inset 0 -2px 0 rgba(100, 116, 139, 0.65),
-    0 18px 30px -6px rgba(15, 23, 42, 0.34),
-    0 8px 16px -4px rgba(51, 65, 85, 0.22);
+    0 16px 28px -6px rgba(154, 74, 43, 0.26);
 }
 
 .chir-glow-pill.is-primary {
   color: #ffffff;
-  background: linear-gradient(175deg, #32604f 0%, #204236 52%, #11261e 100%);
-  border-color: rgba(226, 232, 240, 0.68);
+  background: linear-gradient(135deg, #f0b191 0%, #dd8560 55%, #bf603d 100%);
+  border-color: rgba(255, 240, 232, 0.72);
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -2px 0 rgba(2, 6, 23, 0.68),
-    0 14px 28px -6px rgba(15, 23, 42, 0.46),
-    0 6px 14px -3px rgba(15, 23, 42, 0.3);
+    inset 0 2px 0 rgba(255, 255, 255, 0.50),
+    inset 0 -2px 0 rgba(124, 45, 24, 0.45),
+    0 14px 28px -6px rgba(184, 91, 58, 0.36);
 }
 
 .chir-glow-pill.is-primary:hover {
-  transform: none;
-  background: linear-gradient(175deg, #3c705d 0%, #275041 50%, #163127 100%);
+  background: linear-gradient(135deg, #f4bc9f 0%, #e5906c 52%, #cb6b46 100%);
   border-color: #ffffff;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -2px 0 rgba(2, 6, 23, 0.72),
-    0 20px 36px -6px rgba(15, 23, 42, 0.56),
-    0 8px 18px -4px rgba(15, 23, 42, 0.36);
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    0 18px 34px -6px rgba(184, 91, 58, 0.44);
 }
 
 .chir-glass-inset {
   position: relative;
   overflow: hidden;
   border-radius: 16px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(238, 248, 234, 0.62) 55%, rgba(255, 255, 255, 0.74) 100%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 242, 234, 0.68) 55%, rgba(255, 255, 255, 0.78) 100%);
   backdrop-filter: blur(18px) saturate(145%);
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(148, 163, 184, 0.34),
-    0 10px 22px -8px rgba(15, 23, 42, 0.14),
-    0 3px 8px -2px rgba(71, 85, 105, 0.08);
-  transition: box-shadow 0.34s ease, border-color 0.34s ease, background 0.34s ease;
-}
-
-.chir-glass-inset::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.98), transparent);
-  pointer-events: none;
+    inset 0 -1px 0 rgba(224, 168, 140, 0.34),
+    0 10px 22px -8px rgba(105, 55, 38, 0.12);
 }
 
 @keyframes depositSheenSweep {
@@ -1378,7 +1493,7 @@ body {
 
 /* Header CTAs stay compact — kill the global btn-gold hover lift in the bar */
 .site-header-glass .btn-gold {
-  min-height: 0;
+  min-height: 42px;
   line-height: 1.2;
   box-shadow:
     0 2px 10px rgba(196, 168, 116, 0.22),
@@ -2099,4 +2214,233 @@ a[class*="cta"] {
   a[class*="cta"] {
     white-space: normal;
   }
+}
+
+/* ============================================================
+   Strefa Pacjenta — Pearl-Ice Neumorphism & Cobalt Tactile UI
+   ============================================================ */
+.strefa-pearl-canvas {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.94), transparent 46%),
+    radial-gradient(circle at 88% 16%, rgba(162, 192, 255, 0.34), transparent 44%),
+    radial-gradient(circle at 85% 88%, rgba(186, 208, 255, 0.36), transparent 46%),
+    linear-gradient(155deg, #f3f7fe 0%, #e7eefb 54%, #dce6f8 100%);
+  color: #0c1324;
+}
+
+.strefa-pearl-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(238, 244, 253, 0.84) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    -10px -10px 26px rgba(255, 255, 255, 0.94),
+    12px 16px 32px rgba(132, 154, 198, 0.25);
+  backdrop-filter: blur(18px);
+}
+
+.strefa-pearl-subcard {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(233, 240, 252, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    -6px -6px 14px rgba(255, 255, 255, 0.88),
+    8px 10px 20px rgba(136, 158, 202, 0.20);
+}
+
+.strefa-pearl-input {
+  background: linear-gradient(180deg, rgba(246, 249, 255, 0.96) 0%, rgba(255, 255, 255, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 2px 3px 7px rgba(138, 158, 198, 0.20),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.94),
+    0 6px 14px rgba(138, 158, 198, 0.14);
+  color: #0c1324;
+}
+
+.strefa-pearl-input:focus {
+  border-color: rgba(59, 130, 246, 0.65);
+  box-shadow:
+    inset 2px 3px 7px rgba(138, 158, 198, 0.18),
+    0 0 0 3px rgba(59, 130, 246, 0.16);
+}
+
+.strefa-pearl-pill {
+  border-radius: 15px !important;
+  min-height: 54px;
+  padding: 14px 22px;
+  font-size: 0.9rem;
+  background: linear-gradient(155deg, #ffffff 0%, #e9f0fc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    -5px -5px 12px rgba(255, 255, 255, 0.90),
+    6px 6px 14px rgba(133, 154, 198, 0.24);
+  color: #1e293b;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, border-color 160ms ease, color 160ms ease, background 160ms ease;
+  cursor: pointer;
+}
+
+.strefa-pearl-pill:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(147, 197, 253, 0.92);
+  color: #1d4ed8;
+  box-shadow:
+    -6px -6px 14px rgba(255, 255, 255, 0.96),
+    8px 10px 20px rgba(96, 128, 194, 0.28);
+}
+
+.strefa-pearl-pill:active {
+  transform: translateY(1.5px) scale(0.985);
+  box-shadow:
+    inset 2px 3px 6px rgba(120, 145, 190, 0.28),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.90),
+    0 2px 6px rgba(133, 154, 198, 0.16);
+}
+
+.strefa-cobalt-cta {
+  border-radius: 15px !important;
+  min-height: 54px;
+  padding: 14px 24px;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #4f46e5 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 14px 28px -6px rgba(37, 99, 235, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, filter 160ms ease;
+  cursor: pointer;
+}
+
+.strefa-cobalt-cta:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 18px 34px -6px rgba(37, 99, 235, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+.strefa-cobalt-cta:active {
+  transform: translateY(1.5px) scale(0.985);
+  filter: brightness(0.97);
+  box-shadow:
+    inset 0 2px 7px rgba(15, 23, 42, 0.36),
+    0 6px 14px -4px rgba(37, 99, 235, 0.40);
+}
+
+.strefa-pearl-prose h2,
+.strefa-pearl-prose h3,
+.strefa-pearl-prose h4 {
+  color: #0c1324;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.strefa-pearl-prose p,
+.strefa-pearl-prose li {
+  color: #334155;
+  line-height: 1.75;
+}
+
+.strefa-pearl-prose a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.strefa-pearl-prose strong {
+  color: #0c1324;
+}
+
+.strefa-pearl-emblem {
+  background: linear-gradient(145deg, #ffffff 0%, #e6eefc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    -8px -8px 18px rgba(255, 255, 255, 0.92),
+    8px 10px 22px rgba(130, 152, 196, 0.30);
+}
+
+/* ============================================================
+   Sklep BM Clinic — Matte Graphite + Brushed Aluminum + Gold
+   ============================================================ */
+.shop-graphite-canvas {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08), transparent 46%),
+    linear-gradient(180deg, #121417 0%, #171a1e 52%, #101215 100%);
+  color: #f1f3f5;
+}
+
+.shop-alu-card {
+  background: linear-gradient(160deg, #1e2126 0%, #16181c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 18px 38px -12px rgba(0, 0, 0, 0.72);
+}
+
+.shop-alu-inset {
+  background: linear-gradient(180deg, #111316 0%, #171a1e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.shop-dial-badge {
+  position: relative;
+  border-radius: 9999px;
+  background: conic-gradient(from 40deg, #3c4147, #9fa6b0, #2c3035, #c8cfd6, #35393f, #8f96a0, #3c4147);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.45),
+    0 10px 22px rgba(0, 0, 0, 0.65);
+}
+
+.shop-gold-cta {
+  background: linear-gradient(180deg, #e7c667 0%, #c89f37 55%, #a98221 100%);
+  color: #14120d;
+  border: 1px solid rgba(255, 236, 173, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 12px 24px -6px rgba(212, 175, 55, 0.42);
+}
+
+.shop-gold-cta:hover {
+  filter: brightness(1.06);
+}
+
+.shop-alu-btn {
+  background: linear-gradient(180deg, #272b30 0%, #1c1f23 100%);
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.shop-alu-btn:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #f0cf7b;
+}
+
+.shop-stage-bg {
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 42%, rgba(212, 175, 55, 0.09), transparent 72%),
+    linear-gradient(180deg, #0b0c10 0%, #12141a 55%, #090a0d 100%);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 32px 64px -20px rgba(0, 0, 0, 0.85);
+}
+
+.shop-obsidian-card {
+  background: linear-gradient(180deg, #07080b 0%, #111318 62%, #090a0e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 26px 52px -14px rgba(0, 0, 0, 0.92);
+}
+
+.shop-obsidian-card-active {
+  background: linear-gradient(180deg, #08090c 0%, #15171e 60%, #090a0d 100%);
+  border-color: rgba(231, 198, 103, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 190, 0.22),
+    0 28px 60px -12px rgba(0, 0, 0, 0.95),
+    0 0 36px -10px rgba(212, 175, 55, 0.28);
 }

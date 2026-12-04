@@ -1,3 +1,4 @@
+import { UserCheck } from 'lucide-react';
 import { getPatientSession } from '@/lib/patientSession';
 import { ensurePatientAccountForSession } from '@/lib/patientZoneStore';
 import { updateProfile } from '../actions';
@@ -12,50 +13,63 @@ export default async function PacjentProfilPage() {
   const email = account?.email ?? session?.email ?? '';
 
   return (
-    <div className="max-w-md space-y-4">
-      <h1 className="text-xl font-semibold">Twój login i dane kontaktowe</h1>
-      <p className="text-sm opacity-75">
-        Dane służą wyłącznie do uproszczonego logowania oraz kontaktu z kliniki.
-      </p>
-      <form action={updateProfile} className="space-y-3">
+    <section className="strefa-pearl-card max-w-xl rounded-[26px] p-6 sm:p-8 space-y-5">
+      <div className="flex items-center gap-3">
+        <div className="strefa-pearl-emblem flex h-10 w-10 items-center justify-center rounded-xl">
+          <UserCheck className="h-5 w-5 text-[#2563eb]" />
+        </div>
         <div>
-          <label className="mb-1 block text-xs font-medium opacity-75">Pseudonim / login</label>
+          <h1 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
+            Twój login i dane kontaktowe
+          </h1>
+          <p className="text-xs text-[#5b6987]">
+            Dane służą wyłącznie do uproszczonego logowania oraz kontaktu z kliniki.
+          </p>
+        </div>
+      </div>
+
+      <form action={updateProfile} className="space-y-4">
+        <div>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#46536e]">
+            Pseudonim / login
+          </label>
           <input
             name="login"
             defaultValue={login}
             placeholder="Twój login lub pseudonim"
-            className="w-full rounded border p-2"
-            style={{ borderColor: 'var(--border-color)' }}
+            className="strefa-pearl-input w-full rounded-2xl px-4 py-3 text-sm focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium opacity-75">Telefon kontaktowy</label>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#46536e]">
+            Telefon kontaktowy
+          </label>
           <input
             name="phone"
             defaultValue={phone}
             placeholder="+48 500 000 000"
-            className="w-full rounded border p-2"
-            style={{ borderColor: 'var(--border-color)' }}
+            className="strefa-pearl-input w-full rounded-2xl px-4 py-3 text-sm focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium opacity-75">Adres e-mail</label>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#46536e]">
+            Adres e-mail
+          </label>
           <input
             name="email"
             type="email"
             defaultValue={email}
             placeholder="twoj@email.pl"
-            className="w-full rounded border p-2"
-            style={{ borderColor: 'var(--border-color)' }}
+            className="strefa-pearl-input w-full rounded-2xl px-4 py-3 text-sm focus:outline-none"
           />
         </div>
         <button
           type="submit"
-          className="rounded bg-[var(--text-primary)] px-4 py-2 text-[var(--bg-primary)] cursor-pointer"
+          className="strefa-cobalt-cta rounded-full px-6 py-2.5 text-xs font-bold"
         >
           Zapisz kontakt
         </button>
       </form>
-    </div>
+    </section>
   );
 }

@@ -10,14 +10,13 @@
       default-src 'self';
       script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com;
       style-src 'self' 'unsafe-inline';
-      font-src 'self';
+      font-src 'self' data:;
       img-src 'self' data: blob: https: http:;
       connect-src 'self' https://jowtjcyevactqmhqrytz.supabase.co https://*.supabase.co https://challenges.cloudflare.com;
       frame-src 'self' https://accounts.google.com https://challenges.cloudflare.com;
       object-src 'none';
       base-uri 'self';
       form-action 'self';
-      upgrade-insecure-requests;
     " />
     <link rel="icon" type="image/png" href="/mcml/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/mcml/favicon-16x16.png" />
@@ -88,9 +87,11 @@
 (function(){
   function resolveZone(path){
     var p = (path || location.pathname || '').toLowerCase();
+    var q = (location.search || '').toLowerCase();
+    if (q.indexOf('strefa=pacjent') !== -1 || /\/dla-pacjenta|\/wiedza/.test(p)) return 'strefa-pacjenta';
     if (/(proktolog|szczelin|filac|silac|anusitis|faldy|spazm|hemoroid|lhp|odbyt)/.test(p)) return 'proktologia';
     if (/(flebolog|evlt|clacs|skleroterap|mikroflebektom|pajaczk|zylak|nog|doppler|ceap)/.test(p)) return 'flebologia';
-    return 'default';
+    return 'strefa-pacjenta';
   }
   function updateMcmlZone(){
     var z = resolveZone(location.pathname);
@@ -113,10 +114,10 @@
         if (floatBack) floatBack.href = '/uslugi/zylaki-naczynka';
       } else {
         backBtn.href = '/strefa-pacjenta';
-        backBtn.textContent = '← Strefa Pacjenta';
+        backBtn.textContent = '← Strefa Pacjenta (BM Clinic)';
         ctaBtn.href = '/rezerwacja';
         ctaBtn.textContent = 'Umów wizytę ↗';
-        if (floatBack) floatBack.href = '/';
+        if (floatBack) floatBack.href = '/strefa-pacjenta';
       }
     }
   }

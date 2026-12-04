@@ -7,6 +7,7 @@ import AuthProvider from '@/components/auth/AuthProvider';
 import { CartProvider } from '@/components/cart/CartProvider';
 import KillNextPortal from '@/components/dev/KillNextPortal';
 import LiveEditorToolbar from '@/components/cms/LiveEditorToolbar';
+import GlobalParallelogramParallax from '@/components/shared/GlobalParallelogramParallax';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pl">
       <body className="flex min-h-screen flex-col antialiased">
+        <GlobalParallelogramParallax />
         <KillNextPortal />
         <AuthProvider>
           <CartProvider>

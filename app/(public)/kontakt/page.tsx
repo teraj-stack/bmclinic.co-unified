@@ -1,4 +1,5 @@
 import ContactForm from '@/components/contact/ContactForm';
+import SocialAppIconsBar from '@/components/social/SocialAppIconsBar';
 import { Phone, Mail, MapPin, Clock, Car } from 'lucide-react';
 
 export const metadata = {
@@ -103,6 +104,19 @@ export default function KontaktPage() {
             <ContactForm />
           </div>
         </div>
+
+        {/* Kanały i aplikacje połączone ze stroną */}
+        <section id="kanaly" className="glass-card p-6 sm:p-8 space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-bold text-slate-900 dark:text-white">
+              Kanały i aplikacje BM Clinic
+            </h2>
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              TikTok · Instagram · Facebook · Pinterest · YouTube · WhatsApp · Asystent AI
+            </span>
+          </div>
+          <SocialAppIconsBar />
+        </section>
       </div>
     </main>
   );

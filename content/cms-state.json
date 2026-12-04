@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T11:09:33.440Z",
+  "updatedAt": "2026-12-04T14:50:30.192Z",
   "siteConfig": {
     "clinicName": "BM Clinics — Klinika Chirurgiczna",
     "doctorName": "Jan Bujok",
@@ -8,33 +8,33 @@
     "addressLine1": "Warszawa Wilanów",
     "addressLine2": "ul. Branickiego 10/U6",
     "heroEyebrow": "Zakres opieki",
-    "heroTitle": "Trzy ścieżki kliniczne",
+    "heroTitle": "W czym możemy pomóc",
     "standardEyebrow": "Standard BMClinic",
-    "standardTitle": "Zabiegi ambulatoryjne bez długiej hospitalizacji",
-    "standardBody": "Jan Bujok łączy doświadczenie kliniczne z wygodą rezerwacji online. Procedury w znieczuleniu miejscowym — powrót do domu tego samego dnia.",
+    "standardTitle": "Zabiegi jednego dnia — bez pobytu w szpitalu",
+    "standardBody": "Lek. Jan Bujok łączy doświadczenie chirurgiczne z szybką rezerwacją online. Zabiegi wykonujemy w znieczuleniu miejscowym — tego samego dnia wracasz do domu.",
     "consultTitle": "Konsultacja z chirurgiem",
-    "consultBody": "Jan Bujok odpowiada w sprawie kwalifikacji do zabiegów i przygotowania do badań.",
+    "consultBody": "Lek. Jan Bujok odpowiada w sprawie kwalifikacji do zabiegów i przygotowania przed wizytą.",
     "ctaTitle": "Gotowy na wizytę?",
-    "ctaSubtitle": "Wybierz usługę, sprawdź terminy i umów wizytę w kilka minut.",
+    "ctaSubtitle": "Wybierz usługę, sprawdź wolne terminy i zarezerwuj konsultację w kilka minut.",
     "specialties": [
       {
         "href": "/uslugi/proktologia",
         "title": "Proktologia",
-        "blurb": "Diagnostyka i małoinwazyjne leczenie chorób odbytu i odbytnicy. Hemoroidy, szczeliny, anoskopia.",
+        "blurb": "Hemoroidy, szczelina odbytu, przetoki. Dyskretna wizyta i leczenie bez szpitala.",
         "price": "od 200 zł",
         "tone": "proktologia"
       },
       {
         "href": "/uslugi/zylaki-naczynka",
         "title": "Żylaki i naczynka",
-        "blurb": "Flebologia: USG Doppler, laserowe zamykanie naczynek oraz skleroterapia żylaków.",
+        "blurb": "USG Doppler żył, laserowe leczenie żylaków i zamykanie pajączków na nogach.",
         "price": "od 180 zł",
         "tone": "zylaki"
       },
       {
         "href": "/uslugi/chirurgia-ogolna",
         "title": "Chirurgia ogólna",
-        "blurb": "Znamiona, tłuszczaki, torbiele oraz wrastające paznokcie — z oceną histopatologiczną.",
+        "blurb": "Znamiona z badaniem histopatologicznym, tłuszczaki, torbiele i wrastające paznokcie.",
         "price": "od 180 zł",
         "tone": "chirurgia"
       }
@@ -48,8 +48,8 @@
       "name": "Konsultacja proktologiczna",
       "priceGrosze": 35000,
       "durationMin": 30,
-      "seoSummary": "Konsultacja proktologiczna z badaniem i omówieniem planu leczenia – szybka diagnostyka dolegliwości odbytu i odbytnicy w komfortowych warunkach kliniki.",
-      "fullDescription": "Wizyta obejmuje wywiad, badanie oraz omówienie dalszej diagnostyki lub leczenia. Lekarz wyjaśnia przebieg ewentualnych zabiegów i przygotowanie do nich."
+      "seoSummary": "Rozmowa z lekarzem, delikatne badanie i jasny plan dalszego leczenia w dyskretnych warunkach.",
+      "fullDescription": "Wizyta obejmuje wywiad, badanie oraz omówienie leczenia. Lekarz wyjaśnia każdy krok badania i ewentualnego zabiegu."
     },
     {
       "id": "srv-anoskopia",
@@ -58,8 +58,8 @@
       "name": "Anoskopia",
       "priceGrosze": 40000,
       "durationMin": 20,
-      "seoSummary": "Anoskopia to badanie końcowego odcinka kanału odbytu umożliwiające ocenę hemoroidów, szczelin i zmian zapalnych – wykonywane ambulatoryjnie, zwykle bez znieczulenia.",
-      "fullDescription": "Badanie wykonywane krótkim anoskopem pozwala ocenić kanał odbytu i dolną część odbytnicy. Trwa kilka–kilkanaście minut i najczęściej nie wymaga specjalnego przygotowania poza higieną miejscową."
+      "seoSummary": "Krótkie wziernikowanie końcowego odcinka odbytu — pozwala dokładnie ocenić hemoroidy, szczelinę lub stan zapalny.",
+      "fullDescription": "Delikatne badanie trwające kilka minut w znieczulającym żelu. Nie wymaga lewatywy — wystarczy zwykła higiena przed wizytą."
     },
     {
       "id": "srv-rektoskopia",
@@ -68,8 +68,8 @@
       "name": "Rektoskopia",
       "priceGrosze": 45000,
       "durationMin": 30,
-      "seoSummary": "Rektoskopia pozwala ocenić odbytnicę i dolną część esicy – diagnostyka krwawień, polipów i zmian zapalnych w warunkach ambulatoryjnych kliniki.",
-      "fullDescription": "Badanie endoskopowe dolnego odcinka jelita grubego. Przed wizytą pacjent otrzymuje instrukcję przygotowania (oczyszczenie). Wynik i zalecenia omawiane są bezpośrednio po badaniu."
+      "seoSummary": "Dokładne badanie dolnego odcinka jelita pozwalające znaleźć przyczynę krwawień, polipów lub przewlekłych zmian.",
+      "fullDescription": "Krótkie badanie endoskopowe z natychmiastowym omówieniem wyniku. Przed wizytą otrzymujesz prostą instrukcję przygotowania."
     },
     {
       "id": "srv-leczenie-hemoroidow-ambulatoryjne",
@@ -78,8 +78,8 @@
       "name": "Leczenie hemoroidów (metody ambulatoryjne)",
       "priceGrosze": 80000,
       "durationMin": 45,
-      "seoSummary": "Ambulatoryjne leczenie hemoroidów metodami małoinwazyjnymi – skrócony czas rekonwalescencji i indywidualny dobór techniki do stopnia zaawansowania choroby.",
-      "fullDescription": "Zabieg dobierany indywidualnie (m.in. ligacja, skleroterapia lub inne metody ambulatoryjne). Pacjent zwykle wraca do codziennych aktywności w ciągu 1–2 dni, zgodnie z zaleceniami lekarza."
+      "seoSummary": "Małoinwazyjne leczenie hemoroidów bez pobytu w szpitalu i z szybkim powrotem do codziennych zajęć.",
+      "fullDescription": "Metodę (np. laser, podwiązanie lub skleroterapię) dobieramy do stopnia zaawansowania zmian. Większość pacjentów wraca do pracy po 1–2 dniach."
     },
     {
       "id": "srv-leczenie-szczeliny-odbytu",
@@ -88,8 +88,8 @@
       "name": "Leczenie szczeliny odbytu",
       "priceGrosze": 70000,
       "durationMin": 40,
-      "seoSummary": "Leczenie szczeliny odbytu – od terapii zachowawczej po zabiegi ambulatoryjne – z naciskiem na złagodzenie bólu i bezpieczne gojenie w opiece specjalistycznej.",
-      "fullDescription": "Plan leczenia obejmuje ocenę przyczyny szczeliny, leczenie farmakologiczne lub zabiegowe oraz wskazówki dotyczące diety i higieny, które wspierają gojenie i zmniejszają ryzyko nawrotu."
+      "seoSummary": "Skuteczne leczenie szczeliny odbytu — szybka ulga w bólu, wygojenie rany i zapobieganie nawrotom.",
+      "fullDescription": "Leczenie łączące maści rozluźniające, wskazówki dietetyczne oraz nowoczesne zabiegi jednego dnia, gdy leki nie wystarczą."
     },
     {
       "id": "srv-usuwanie-brodawek-okolicy-odbytu",
@@ -98,8 +98,8 @@
       "name": "Usuwanie brodawek okolicy odbytu",
       "priceGrosze": 60000,
       "durationMin": 40,
-      "seoSummary": "Usuwanie brodawek okolicy odbytu w znieczuleniu miejscowym – precyzyjna procedura ambulatoryjna z instrukcją pielęgnacji po zabiegu i kontrolą gojenia.",
-      "fullDescription": "Zmiany usuwane są w znieczuleniu miejscowym. Po zabiegu pacjent otrzymuje zalecenia pielęgnacyjne i termin kontroli. Zakres i cena zależą od liczby oraz lokalizacji zmian."
+      "seoSummary": "Bezbolesne usunięcie zmian skórnych okolicy odbytu w znieczuleniu miejscowym i bez pobytu w szpitalu.",
+      "fullDescription": "Zmiany usuwamy w znieczuleniu miejscowym podczas jednej wizyty. Po zabiegu otrzymujesz proste zasady pielęgnacji i termin kontroli."
     },
     {
       "id": "srv-kontrola-po-zabiegu-proktologicznym",
@@ -108,8 +108,8 @@
       "name": "Kontrola po zabiegu proktologicznym",
       "priceGrosze": 20000,
       "durationMin": 20,
-      "seoSummary": "Wizyta kontrolna po zabiegu proktologicznym – ocena gojenia, omówienie dolegliwości i dalszych zaleceń, aby bezpiecznie wrócić do codziennej aktywności.",
-      "fullDescription": "Lekarz ocenia przebieg gojenia, odpowiada na pytania dotyczące dolegliwości i ewentualnie modyfikuje zalecenia. Warto zabrać dokumentację z poprzedniej wizyty lub zabiegu."
+      "seoSummary": "Wizyta kontrolna po zabiegu — sprawdzenie gojenia i omówienie dalszych zaleceń.",
+      "fullDescription": "Lekarz ocenia gojenie rany i odpowiada na pytania po zabiegu. Zabierz ze sobą kartę informacyjną z poprzedniej wizyty."
     },
     {
       "id": "srv-konsultacja-flebologiczna",
@@ -118,8 +118,8 @@
       "name": "Konsultacja flebologiczna",
       "priceGrosze": 35000,
       "durationMin": 30,
-      "seoSummary": "Konsultacja flebologiczna z oceną żylaków i teleangiektazji – omówienie diagnostyki USG oraz planu leczenia małoinwazyjnego dopasowanego do pacjenta.",
-      "fullDescription": "Wizyta obejmuje ocenę kliniczną kończyn, omówienie objawów i wskazanie dalszej diagnostyki (np. USG Doppler). Na jej podstawie ustalany jest plan leczenia zachowawczego lub zabiegowego."
+      "seoSummary": "Konsultacja lekarska z oceną żylaków i pajączków oraz dobraniem badania USG Doppler i planu leczenia.",
+      "fullDescription": "Lekarz bada nogi, ocenia objawy i kwalifikuje do odpowiedniego leczenia żylaków lub zamykania pajączków."
     },
     {
       "id": "srv-usg-doppler-zyl-konczyn",
@@ -128,8 +128,8 @@
       "name": "USG Doppler żył kończyn dolnych",
       "priceGrosze": 40000,
       "durationMin": 40,
-      "seoSummary": "USG Doppler żył kończyn dolnych ocenia drożność i wydolność zastawek – kluczowe badanie przed leczeniem żylaków i planowaniem skleroterapii lub laseroterapii.",
-      "fullDescription": "Badanie ultrasonograficzne z oceną przepływu w układzie żylnym. Wynik omawiany jest z pacjentem i służy do kwalifikacji do dalszego leczenia. Zalecane wygodne ubranie umożliwiające odsłonięcie nóg."
+      "seoSummary": "Bezbolesne badanie USG żył nóg, które sprawdza pracę zastawek przed leczeniem żylaków i pajączków.",
+      "fullDescription": "Badanie trwa kilkanaście minut i nie wymaga bycia na czczo. Wynik otrzymujesz i omawiasz od razu z lekarzem."
     },
     {
       "id": "srv-zamykanie-naczynek-nog",
@@ -138,8 +138,8 @@
       "name": "Zamykanie naczynek na nogach",
       "priceGrosze": 42000,
       "durationMin": 30,
-      "seoSummary": "Zamykanie pękniętych naczynek na nogach laserem lub skleroterapią – zabieg ambulatoryjny, widoczna poprawa już po sesji, krótka rekonwalescencja.",
-      "fullDescription": "Zabieg polega na precyzyjnym zamknięciu widocznych naczynek laserem naczyniowym lub iniekcjami obliterującymi, dobieranymi do rodzaju i głębokości zmian. Często potrzebna jest seria zabiegów."
+      "seoSummary": "Zamykanie drobnych pajączków na nogach laserem lub cienką igłą — szybko i bez pobytu w szpitalu.",
+      "fullDescription": "Zabieg zamyka widoczne naczynka laserem lub metodą skleroterapii. Zależnie od liczby pajączków potrzebna bywa krótka seria."
     },
     {
       "id": "srv-zamykanie-naczynek-twarz",
@@ -148,8 +148,8 @@
       "name": "Zamykanie naczynek na twarzy",
       "priceGrosze": 45000,
       "durationMin": 30,
-      "seoSummary": "Laserowe zamykanie naczynek na twarzy – redukcja rumienia i teleangiektazji z krótkim czasem rekonwalescencji i indywidualnym doborem parametrów zabiegu.",
-      "fullDescription": "Procedura skierowana na widoczne naczynka i rumień. Przed zabiegiem oceniana jest fototyp skóry i przeciwwskazania. Po zabiegu zalecana jest ochrona przeciwsłoneczna i delikatna pielęgnacja."
+      "seoSummary": "Laserowe zamykanie pękniętych naczynek i zaczerwienień na twarzy dopasowane do typu skóry.",
+      "fullDescription": "Przed zabiegiem sprawdzamy rodzaj skóry i wykluczamy świeżą opaleniznę. Po wizycie obowiązuje krem z filtrem UV."
     },
     {
       "id": "srv-skleroterapia-zylakow",
@@ -158,8 +158,8 @@
       "name": "Skleroterapia żylaków",
       "priceGrosze": 45000,
       "durationMin": 45,
-      "seoSummary": "Skleroterapia żylaków to małoinwazyjne zamykanie niewydolnych żył iniekcją – ambulatoryjnie, zwykle bez hospitalizacji, z szybkim powrotem do aktywności.",
-      "fullDescription": "Do światła żylaka podawany jest środek obliterujący, który zamyka niewydolne naczynie. Po zabiegu często zalecane jest noszenie pończoch uciskowych zgodnie z indywidualnymi wskazaniami lekarza."
+      "seoSummary": "Zamykanie chorych żył i żylaków cienką igłą bez operacji i z szybkim powrotem do chodzenia.",
+      "fullDescription": "Do wnętrza chorego naczynia podajemy bezpieczny preparat zamykający żyłę. Po zabiegu zalecamy spacer oraz dobraną pończochę uciskową."
     },
     {
       "id": "srv-laseroterapia-naczyniowa",
@@ -168,8 +168,8 @@
       "name": "Laseroterapia naczyniowa",
       "priceGrosze": 40000,
       "durationMin": 40,
-      "seoSummary": "Laseroterapia naczyniowa zamyka drobne naczynka i poprawia wygląd skóry – zabieg ambulatoryjny z doborem energii do lokalizacji zmian i typu skóry.",
-      "fullDescription": "Energia lasera jest absorbowana przez hemoglobinę w naczyniach, co prowadzi do ich zamknięcia. Liczba sesji zależy od rozległości zmian. Po zabiegu możliwy jest krótkotrwały rumień lub obrzęk."
+      "seoSummary": "Nowoczesne zamykanie drobnych naczynek światłem lasera bez nacięć skóry.",
+      "fullDescription": "Światło lasera zamyka poszerzone naczynko w trakcie krótkiej wizyty. Bezpośrednio po zabiegu skóra może być lekko zaróżowiona."
     },
     {
       "id": "srv-kontrola-po-zabiegu-naczyniowym",
@@ -178,8 +178,8 @@
       "name": "Kontrola po zabiegu naczyniowym",
       "priceGrosze": 18000,
       "durationMin": 20,
-      "seoSummary": "Kontrola po skleroterapii lub laseroterapii naczyniowej – ocena efektów, gojenia i decyzji o kolejnej sesji leczenia żylaków lub naczynek.",
-      "fullDescription": "Lekarz ocenia efekty dotychczasowego leczenia, odpowiada na pytania o dolegliwości i ustala, czy wskazana jest kolejna sesja lub zmiana zaleceń uciskowych i pielęgnacyjnych."
+      "seoSummary": "Sprawdzenie efektów po zabiegu na żylaki lub pajączki oraz ustalenie dalszej pielęgnacji.",
+      "fullDescription": "Lekarz ocenia zamknięte naczynia, sprawdza postęp gojenia i informuje, jak długo jeszcze stosować pończochę uciskową."
     },
     {
       "id": "srv-konsultacja-chirurgiczna",
@@ -188,8 +188,8 @@
       "name": "Konsultacja chirurgiczna",
       "priceGrosze": 27000,
       "durationMin": 30,
-      "seoSummary": "Konsultacja z chirurgiem ogólnym – ocena wskazań do zabiegu, omówienie ryzyka i przygotowania oraz planu opieki przed- i pooperacyjnej w klinice.",
-      "fullDescription": "Wizyta obejmuje wywiad, badanie i omówienie dostępnych opcji leczenia. W razie potrzeby lekarz zleca badania dodatkowe i przedstawia zakres ewentualnego zabiegu oraz rekonwalescencji."
+      "seoSummary": "Konsultacja chirurgiczna z oceną zmiany skórnej lub podskórnej i zaplanowaniem zabiegu.",
+      "fullDescription": "Lekarz bada zmianę, omawia sposób usunięcia w znieczuleniu miejscowym i odpowiada na pytania o bliznę oraz gojenie."
     },
     {
       "id": "srv-usuwanie-znamion-chirurgiczne",
@@ -198,8 +198,8 @@
       "name": "Chirurgiczne usuwanie znamion",
       "priceGrosze": 50000,
       "durationMin": 40,
-      "seoSummary": "Chirurgiczne usunięcie znamienia w znieczuleniu miejscowym – bezpieczna procedura ambulatoryjna z możliwością badania histopatologicznego usuniętej zmiany.",
-      "fullDescription": "Zmiana usuwana jest w znieczuleniu miejscowym z zachowaniem marginesów zgodnych ze wskazaniami klinicznymi. Materiał może być kierowany do badania histopatologicznego. Szwy zdejmowane są na wizycie kontrolnej."
+      "seoSummary": "Bezpieczne wycięcie znamienia w znieczuleniu miejscowym wraz z oceną mikroskopową wycinka.",
+      "fullDescription": "Znamię wycinamy delikatnie w znieczuleniu miejscowym. Wycinek wysyłamy do badania histopatologicznego, a szwy zdejmujemy na kontroli."
     },
     {
       "id": "srv-usuwanie-tluszczaka",
@@ -208,8 +208,8 @@
       "name": "Usuwanie tłuszczaka",
       "priceGrosze": 70000,
       "durationMin": 45,
-      "seoSummary": "Usuwanie tłuszczaka w znieczuleniu miejscowym – ambulatoryjna procedura chirurgiczna z krótką rekonwalescencją i instrukcją pielęgnacji rany po zabiegu.",
-      "fullDescription": "Tłuszczak usuwany jest przez niewielkie nacięcie skóry. Czas zabiegu zależy od lokalizacji i wielkości zmiany. Pacjent otrzymuje zalecenia dotyczące opatrunków i ograniczeń aktywności."
+      "seoSummary": "Usunięcie tłuszczaka przez małe nacięcie skóry w znieczuleniu miejscowym i powrót do domu tego samego dnia.",
+      "fullDescription": "Guzek podskórny usuwamy w całości podczas krótkiej wizyty. Otrzymujesz proste instrukcje opatrunków i termin zdjęcia szwów."
     },
     {
       "id": "srv-usuwanie-torbieli",
@@ -218,8 +218,8 @@
       "name": "Usuwanie torbieli skórnych",
       "priceGrosze": 65000,
       "durationMin": 45,
-      "seoSummary": "Chirurgiczne usunięcie torbieli skórnych w warunkach ambulatoryjnych – znieczulenie miejscowe, kontrola gojenia i zalecenia zmniejszające ryzyko nawrotu.",
-      "fullDescription": "Zabieg polega na usunięciu torbieli wraz z torebką, o ile jest to możliwe technicznie. Po procedurze zakładany jest opatrunek, a pacjent otrzymuje termin kontroli i zasady pielęgnacji rany."
+      "seoSummary": "Chirurgiczne wycięcie kaszaka lub torbieli z torebką w znieczuleniu miejscowym, aby uniknąć nawrotu.",
+      "fullDescription": "Usuwamy zmianę wraz z jej torebką w warunkach sali zabiegowej. Po zabiegu zakładamy opatrunek i umawiamy kontrolę gojenia."
     },
     {
       "id": "srv-leczenie-wrastajacego-paznokcia",
@@ -228,8 +228,8 @@
       "name": "Leczenie wrastającego paznokcia",
       "priceGrosze": 45000,
       "durationMin": 35,
-      "seoSummary": "Leczenie wrastającego paznokcia metodą chirurgiczną ambulatoryjną – ulga w bólu, zmniejszenie stanu zapalnego i instrukcja dalszej pielęgnacji paznokcia.",
-      "fullDescription": "Zabieg wykonywany w znieczuleniu miejscowym. Zakres zależy od stopnia wrastania i stanu zapalnego. Po zabiegu ważna jest higiena, odpowiednie obuwie i wizyty kontrolne według zaleceń."
+      "seoSummary": "Zabieg przynoszący szybką ulgę w bólu i stanie zapalnym przy wrastającym paznokciu.",
+      "fullDescription": "Wykonujemy korektę brzegu paznokcia w znieczuleniu miejscowym. Po zabiegu wracasz do domu z jasną instrukcją pielęgnacji stopy."
     },
     {
       "id": "srv-drobne-zabiegi-chirurgiczne",
@@ -238,8 +238,8 @@
       "name": "Drobne zabiegi chirurgiczne ambulatoryjne",
       "priceGrosze": 55000,
       "durationMin": 40,
-      "seoSummary": "Drobne zabiegi chirurgii ogólnej wykonywane ambulatoryjnie – indywidualna wycena po konsultacji, bezpieczne warunki i opieka pozabiegowa w klinice.",
-      "fullDescription": "Kategoria obejmuje wybrane procedury kwalifikowane do leczenia ambulatoryjnego. Ostateczny zakres, czas i cena ustalane są po konsultacji chirurgicznej oraz ocenie wskazań i przeciwwskazań."
+      "seoSummary": "Drobne zabiegi jednego dnia w znieczuleniu miejscowym — bezpieczne warunki i szybki powrót do domu.",
+      "fullDescription": "Zakres, przebieg i dokładną cenę zabiegu lekarz ustala z Tobą podczas wcześniejszej konsultacji."
     },
     {
       "id": "srv-kontrola-po-zabiegu-chirurgicznym",
@@ -248,8 +248,8 @@
       "name": "Kontrola po zabiegu chirurgicznym",
       "priceGrosze": 18000,
       "durationMin": 20,
-      "seoSummary": "Wizyta kontrolna po drobnym zabiegu chirurgicznym – ocena gojenia rany, zdjęcie szwów jeśli wskazane oraz omówienie dalszej aktywności i pielęgnacji.",
-      "fullDescription": "Lekarz ocenia ranę, w razie potrzeby zdejmuje szwy i aktualizuje zalecenia. Pacjent powinien zgłosić dolegliwości takie jak narastający ból, obrzęk, wyciek lub gorączka."
+      "seoSummary": "Sprawdzenie gojenia rany po zabiegu oraz bezpieczne zdjęcie szwów.",
+      "fullDescription": "Lekarz ogląda gojącą się skórę, zdejmuje szwy i sprawdza wynik badania wycinka. Zgłoś się wcześniej, jeśli pojawi się ból lub obrzęk."
     }
   ],
   "doctors": [
@@ -337,5 +337,7 @@
       ]
     }
   ],
-  "inlineOverrides": {}
+  "inlineOverrides": {
+    "/uslugi/chirurgia-ogolna::p::148": "Pilnej oceny dermatoskopowej i ewentualnego wycięcia wymagają znamiona wykazujące cechy ABCDE: asymetrię, nierówne lub poszarpane brzegi oraz niejednolity kolor. Niepokój powinny wzbudzić też średnica powyżej 6 mm i szybka zmiana wyglądu, swędzenie lub krwawienie. Takie pieprzyki najlepiej zbadać."
+  }
 }

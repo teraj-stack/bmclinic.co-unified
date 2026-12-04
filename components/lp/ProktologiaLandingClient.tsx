@@ -21,6 +21,7 @@ import {
   Lock,
 } from 'lucide-react';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
+import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 
 interface SymptomItem {
   id: string;
@@ -154,25 +155,29 @@ const VISIT_STEPS = [
 
 const FAQ_ITEMS = [
   {
-    question: 'Czy badanie proktologiczne boli?',
-    answer:
-      'Najczęściej trwa kilka minut i powoduje jedynie niewielki dyskomfort. Lekarz wyjaśnia każdy etap, a w razie bólu dostosowuje sposób badania.',
+    "question": "Czy przed pierwszą wizytą u proktologa trzeba robić lewatywę?",
+    "answer": "W większości przypadków nie. Przed konsultacją wystarczy zwykła higiena ciepłą wodą i naturalne wypróżnienie, a jeśli się nie uda — nie trzeba odwoływać wizyty. Przy silnym bólu lub podejrzeniu szczeliny odbytu samodzielne wlewki są wręcz niewskazane. Specjalne przygotowanie dotyczy wyłącznie planowanej rektoskopii."
   },
   {
-    question: 'Jak przygotować się do pierwszej wizyty?',
-    answer:
-      'Na pierwszą konsultację wystarczy podstawowa higiena i zabranie posiadanych wyników badań. Nie jest wymagane skomplikowane przygotowanie ani głodówka.',
+    "question": "Czy badanie u proktologa boli i jak wygląda w gabinecie?",
+    "answer": "Badanie palcem (per rectum) oraz krótkie wziernikowanie (anoskopia) trwają kilkadziesiąt sekund i wywołują głównie lekki ucisk. Badanie odbywa się w komfortowej pozycji na boku, w jednorazowej spódniczce ochronnej i z dużą ilością żelu znieczulającego. Przy ostrym bólu lekarz ogranicza badanie do niezbędnego minimum."
   },
   {
-    question: 'Czy zabieg laserowy wymaga pobytu w szpitalu?',
-    answer:
-      'Większość małoinwazyjnych zabiegów laserowych wykonujemy ambulatoryjnie. Pacjent wraca do domu tego samego dnia po krótkiej obserwacji.',
+    "question": "Jak przygotować się do konsultacji proktologicznej (dieta, depilacja, leki)?",
+    "answer": "Na 1–2 dni przed wizytą unikaj ciężkostrawnych, wzdymających potraw oraz ostrych przypraw i pij dużo wody. Wystarczy zwykłe podmycie delikatnym środkiem — depilacja nie jest wymagana. Zabierz ze sobą wyniki wcześniejszych badań oraz listę przyjmowanych leków, zwłaszcza przeciwzakrzepowych."
   },
   {
-    question: 'Jak długo czeka się na powrót do aktywności?',
-    answer:
-      'Dzięki precyzyjnej energii lasera bez rozległego cięcia rekonwalescencja jest wyraźnie łagodniejsza — dokładne zalecenia otrzymujesz od lekarza po wizycie.',
+    "question": "Czym różnią się hemoroidy od szczeliny odbytu?",
+    "answer": "Hemoroidy dają najczęściej bezbolesne krwawienie jasnoczerwoną krwią, świąd lub wypadanie guzków, a ostry ból pojawia się dopiero przy zakrzepie brzeżnym. Szczelina odbytu to bolesne pęknięcie błony śluzowej, które wywołuje silny, piekący ból w trakcie wypróżnienia i przez kilka godzin po wyjściu z toalety. Dokładną przyczynę objawów lekarz ustala podczas krótkiego badania."
   },
+  {
+    "question": "Kiedy objawy proktologiczne wymagają pilnej konsultacji lekarskiej?",
+    "answer": "Pilnej oceny wymaga nagły, silny ból z wyczuwalnym twardym guzkiem przy odbycie. Zgłoś się niezwłocznie także przy nawracających krwawieniach, wycieku ropnym, bolesnym obrzęku z gorączką lub gdy ból nie mija mimo leków z apteki. Szybka wizyta pozwala od razu wdrożyć leczenie dające ulgę."
+  },
+  {
+    "question": "Czy laserowe leczenie (LHP, FiLaC, SiLaC) wymaga szpitala i kiedy wraca się do pracy?",
+    "answer": "Małoinwazyjne zabiegi laserowe na hemoroidy, przetoki czy torbiel pilonidalną wykonuje się w znieczuleniu miejscowym bez pobytu w szpitalu. Pacjent wraca do domu tego samego dnia po krótkiej obserwacji. Większość osób podejmuje pracę biurową i lekkie obowiązki już po 1–2 dniach."
+  }
 ];
 
 function SymptomIcon({ type }: { type: SymptomItem['icon'] }) {
@@ -278,43 +283,36 @@ export default function ProktologiaLandingClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#06181c] text-[#f2f8f7] antialiased">
+    <div className="min-h-screen bg-[#092027] text-[#f2f8f7] antialiased">
       {/* Spokojny pasek nawigacji Landing Page */}
-      <header className="sticky top-0 z-50 border-b border-[#5ef2df]/20 bg-[#051418]/92 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-[#9be4de]/20 bg-[#092027]/94 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="prok-glow-pill !px-3.5 !py-1.5 !text-xs"
+              className="prok-glow-pill !min-h-[42px] !px-4 !py-2 !text-[13px] whitespace-nowrap shrink-0"
               title="Wróć do strony głównej BM Clinic"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Sky Lobby</span>
+              <span>Strona główna</span>
             </Link>
-            <div className="hidden sm:block leading-tight">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#ebfaf7]">
-                MCML · BM CLINIC
-              </p>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-[#8eeae0]/75">
-                Proktologia Laserowa
-              </p>
-            </div>
+            <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} />
           </div>
 
           <nav
             aria-label="Nawigacja sekcji proktologii"
             className="hidden items-center gap-6 text-xs font-medium text-[#cbece7]/85 md:flex"
           >
-            <a href="#sciezka-objawowa" className="transition hover:text-white">
+            <a href="#sciezka-objawowa" className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
               Objawy
             </a>
-            <a href="#leczenie" className="transition hover:text-white">
+            <a href="#leczenie" className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
               Leczenie
             </a>
-            <a href="#znieczulenie-wiedza" className="transition hover:text-white">
+            <a href="#znieczulenie-wiedza" className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
               Jak wygląda wizyta
             </a>
-            <a href="#pytania" className="transition hover:text-white">
+            <a href="#pytania" className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
               Pytania
             </a>
           </nav>
@@ -324,12 +322,12 @@ export default function ProktologiaLandingClient() {
               href="tel:+48510432361"
               className="hidden items-center gap-1.5 text-xs font-medium text-[#cbece7] transition hover:text-white lg:inline-flex"
             >
-              <Phone className="h-3.5 w-3.5 text-[#5ef2df]" />
+              <Phone className="h-3.5 w-3.5 text-[#7fd4cd]" />
               <span>+48 510 432 361</span>
             </a>
             <a
               href="#umow-konsultacje"
-              className="prok-glow-pill is-primary !px-4 !py-2 !text-xs"
+              className="prok-glow-pill is-primary !min-h-[42px] !px-5 !py-2 !text-[13px] whitespace-nowrap shrink-0"
             >
               <span>Umów konsultację</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -339,13 +337,13 @@ export default function ProktologiaLandingClient() {
       </header>
 
       {/* 1. HERO — Spokojna treść i wybór objawu bez animacji paralaksy */}
-      <section className="relative border-b border-[#5ef2df]/15 bg-[#06181c] py-12 sm:py-16 lg:py-20">
+      <section className="relative border-b border-[#9be4de]/15 bg-[#092027] py-12 sm:py-16 lg:py-20">
         <div className="prok-grid-bg pointer-events-none absolute inset-0 opacity-65" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="space-y-6 lg:col-span-7">
               <div className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#98efe4]">
-                <span className="h-px w-8 bg-[#5ef2df]/60" aria-hidden />
+                <span className="h-px w-8 bg-[#7fd4cd]/55" aria-hidden />
                 <span>PROKTOLOGIA / MCML</span>
               </div>
 
@@ -359,7 +357,7 @@ export default function ProktologiaLandingClient() {
               </p>
 
               {/* 6 przycisków objawów w oryginalnym stylu BM Clinic Proktologia */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                 {SYMPTOMS.map((item) => {
                   const isActive = item.id === selectedId;
                   return (
@@ -409,11 +407,11 @@ export default function ProktologiaLandingClient() {
             {/* Prawa karta merytoryczna (spokojna, bez ciężkich grafik 3D ani paralaksy) */}
             <div className="lg:col-span-5">
               <div className="prok-detail-panel rounded-2xl p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between border-b border-[#5ef2df]/20 pb-4">
+                <div className="flex items-center justify-between border-b border-[#9be4de]/20 pb-4">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8eeae0]">
                     WYBRANY OBJAW / {activeSymptom.num}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5ef2df]/35 bg-[#09292e] px-3 py-1 text-[11px] font-medium text-[#b5f8ef]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#9be4de]/35 bg-[#09292e] px-3 py-1 text-[11px] font-medium text-[#b5f8ef]">
                     <Stethoscope className="h-3.5 w-3.5" />
                     {activeSymptom.label}
                   </span>
@@ -428,7 +426,7 @@ export default function ProktologiaLandingClient() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#5ef2df]/20 bg-[#05161a]/75 p-4 space-y-1.5">
+                <div className="rounded-xl border border-[#9be4de]/20 bg-[#05161a]/75 p-4 space-y-1.5">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8eeae0]">
                     ZNIECZULENIE WIEDZĄ
                   </p>
@@ -457,17 +455,17 @@ export default function ProktologiaLandingClient() {
           </div>
 
           {/* Dolny pasek zapewnień */}
-          <div className="mt-10 grid grid-cols-1 gap-4 border-t border-[#5ef2df]/15 pt-6 text-xs uppercase tracking-[0.18em] text-[#b4ded8]/80 sm:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 border-t border-[#9be4de]/15 pt-6 text-xs uppercase tracking-[0.18em] text-[#b4ded8]/80 sm:grid-cols-3">
             <div className="flex items-center gap-2.5">
-              <Lock className="h-4 w-4 text-[#5ef2df]" />
+              <Lock className="h-4 w-4 text-[#7fd4cd]" />
               <span>Pełna dyskrecja</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <Clock className="h-4 w-4 text-[#5ef2df]" />
+              <Clock className="h-4 w-4 text-[#7fd4cd]" />
               <span>Krótkie terminy</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-4 w-4 text-[#5ef2df]" />
+              <ShieldCheck className="h-4 w-4 text-[#7fd4cd]" />
               <span>Doświadczeni specjaliści</span>
             </div>
           </div>
@@ -657,13 +655,13 @@ export default function ProktologiaLandingClient() {
       {/* 4. ZNIECZULENIE WIEDZĄ — Jak wygląda wizyta */}
       <section
         id="znieczulenie-wiedza"
-        className="border-y border-[#5ef2df]/15 bg-[#071a19] py-16 text-[#f2f8f7] sm:py-20"
+        className="border-y border-[#9be4de]/15 bg-[#071a19] py-16 text-[#f2f8f7] sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <div className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#98efe4]">
-                <span className="h-px w-8 bg-[#5ef2df]/60" aria-hidden />
+                <span className="h-px w-8 bg-[#7fd4cd]/55" aria-hidden />
                 <span>ZNIECZULENIE WIEDZĄ</span>
               </div>
               <h2 className="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
@@ -751,14 +749,14 @@ export default function ProktologiaLandingClient() {
       {/* 6. UMÓW KONSULTACJĘ — Spokojny, poufny formularz */}
       <section
         id="umow-konsultacje"
-        className="bg-[#06181c] py-16 text-[#f2f8f7] sm:py-20"
+        className="bg-[#092027] py-16 text-[#f2f8f7] sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="flex flex-col justify-between space-y-8 lg:col-span-5">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#98efe4]">
-                  <span className="h-px w-8 bg-[#5ef2df]/60" aria-hidden />
+                  <span className="h-px w-8 bg-[#7fd4cd]/55" aria-hidden />
                   <span>UMÓW KONSULTACJĘ</span>
                 </div>
                 <h2 className="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
@@ -770,7 +768,7 @@ export default function ProktologiaLandingClient() {
                 </p>
               </div>
 
-              <div className="space-y-4 border-t border-[#5ef2df]/20 pt-6">
+              <div className="space-y-4 border-t border-[#9be4de]/20 pt-6">
                 <p className="text-xs uppercase tracking-[0.14em] text-[#8eeae0]/80">
                   Wolisz zadzwonić?
                 </p>
@@ -854,7 +852,7 @@ export default function ProktologiaLandingClient() {
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-[#5ef2df]/50 bg-[#051418] text-[#5ef2df] focus:ring-[#5ef2df]"
+                      className="mt-0.5 h-4 w-4 rounded border-[#5ef2df]/50 bg-[#051418] text-[#7fd4cd] focus:ring-[#5ef2df]"
                     />
                     <span>
                       Zgadzam się na kontakt telefoniczny w celu umówienia konsultacji.
@@ -878,7 +876,7 @@ export default function ProktologiaLandingClient() {
                           : 'border-rose-400/50 bg-rose-950/60 text-rose-100'
                       }`}
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#5ef2df]" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#7fd4cd]" />
                       <span>{submitMessage}</span>
                     </div>
                   )}
@@ -901,7 +899,7 @@ export default function ProktologiaLandingClient() {
       </section>
 
       {/* Pojedyncza stopka Landing Page */}
-      <footer className="border-t border-[#5ef2df]/15 bg-[#041114] py-6 text-[11px] uppercase tracking-[0.16em] text-[#83ada7]">
+      <footer className="border-t border-[#9be4de]/15 bg-[#041114] py-6 text-[11px] uppercase tracking-[0.16em] text-[#83ada7]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
           <p>© 2026 BM CLINIC · MAZOWIECKIE CENTRUM MEDYCYNY LASEROWEJ</p>
           <div className="flex flex-wrap items-center gap-6">

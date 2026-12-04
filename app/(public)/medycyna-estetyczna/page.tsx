@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Calendar, Compass, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowRight, Calendar, CheckCircle2, Clock, Compass, CreditCard, ExternalLink, MapPin, Phone, ShieldCheck, Sparkles } from 'lucide-react';
 import technologiesData from '@/lib/lovable/aestheticTechnologies.json';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
 import AestheticTechnologiesClient, {
@@ -9,7 +9,7 @@ import AestheticTechnologiesClient, {
 export const metadata = {
   title: 'Medycyna Estetyczna i Technologie Laserowe | BMClinics.ai · BM Clinic',
   description:
-    'Katalog 11 certyfikowanych technologii medycyny estetycznej i laserowej (Virtue RF, laser tulowy 1927 nm, zimna plazma, HIFU, IPL, LED PBM) spójny z landing page BMClinics.ai.',
+    'Certyfikowane zabiegi medycyny estetycznej i laserowej w BM Clinic: laser na przebarwienia, zamykanie naczynek, ujędrnianie skóry i opieka lekarza.',
 };
 
 const AESTHETIC_AREAS: Array<{
@@ -23,7 +23,7 @@ const AESTHETIC_AREAS: Array<{
     href: '/diagnostyka-skory-warszawa',
     code: '01 · Diagnostyka',
     title: 'Analiza & Jakość Skóry',
-    subtitle: 'Wielospektralna ocena nawilżenia, porów i bariery skóry przed doborem terapii.',
+    subtitle: 'Dokładna ocena nawilżenia, porów i kondycji skóry przed dobraniem zabiegu.',
     imageSrc: '/lp-assets/medycyna-estetyczna/ikona-skora.webp',
   },
   {
@@ -37,28 +37,28 @@ const AESTHETIC_AREAS: Array<{
     href: '/wskazania/przebarwienia-warszawa',
     code: '03 · Koloryt',
     title: 'Przebarwienia & Fototyp',
-    subtitle: 'Precyzyjne protokoły PicoKing, lasera tulowego 1927 nm i IPL BM14.',
+    subtitle: 'Bezpieczne rozjaśnianie przebarwień laserem PicoKing, laserem tulowym i IPL.',
     imageSrc: '/lp-assets/medycyna-estetyczna/ikona-przebarwienia.webp',
   },
   {
     href: '/wskazania/naczynka-rumien-warszawa',
     code: '04 · Naczynka',
     title: 'Rumień & Cera Naczynkowa',
-    subtitle: 'Wyciszenie nadreaktywności naczyniowej, teleangiektazji i zaczerwienień twarzy.',
+    subtitle: 'Wyciszenie rumienia, zaczerwienień i popękanych naczynek na twarzy.',
     imageSrc: '/lp-assets/medycyna-estetyczna/ikona-rumien.webp',
   },
   {
     href: '/wskazania/wiotkosc-owalu-twarzy-warszawa',
     code: '05 · Lifting',
     title: 'Owal Twarzy & Napięcie',
-    subtitle: 'Stymulacja głębokich warstw skóry (Virtue RF, HIFU, wolumetria biostymulująca).',
+    subtitle: 'Poprawa napięcia skóry i owalu twarzy bez operacji (Virtue RF, HIFU, stymulatory).',
     imageSrc: '/lp-assets/medycyna-estetyczna/ikona-kontur.webp',
   },
   {
     href: '/technologie',
     code: '06 · Szyja & Dekolt',
     title: 'Szyja, Linia Żuchwy & Zmarszczki',
-    subtitle: 'Wygładzanie obręczy Venus, odnowa kolagenowa i poprawa gęstości skóry szyi.',
+    subtitle: 'Wygładzenie zmarszczek na szyi i poprawa jędrności skóry.',
     imageSrc: '/lp-assets/medycyna-estetyczna/ikona-szyja-zmarszczki.webp',
   },
   {
@@ -72,7 +72,7 @@ const AESTHETIC_AREAS: Array<{
     href: '/bezpieczenstwo-zabiegow-laserowych',
     code: '08 · Bezpieczeństwo',
     title: 'Standard Laserów & Gojenie',
-    subtitle: 'Kwalifikacja medyczna dr Haliny Gabary, fotoprotekcja i protokoły bezpieczeństwa.',
+    subtitle: 'Kwalifikacja lekarska dr Haliny Gabary, ochrona przed słońcem i bezpieczne gojenie.',
     imageSrc: '/lp-assets/medycyna-estetyczna/ikona-bezpieczenstwo.webp',
   },
 ];
@@ -88,7 +88,7 @@ export default function MedycynaEstetycznaPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/" className="inline-flex items-center gap-1.5 hover:text-[#1d1b18]">
               <Compass className="h-3.5 w-3.5 text-[#9f825e]" />
-              <span>Sky Lobby (Strona główna)</span>
+              <span>Strona główna</span>
             </Link>
             <span className="text-[#cbb79b]">/</span>
             <span className="font-semibold text-[#1d1b18]">Medycyna Estetyczna · BMClinics.ai</span>
@@ -106,18 +106,24 @@ export default function MedycynaEstetycznaPage() {
           </div>
         </div>
 
-        {/* Hero unified with BMClinics.ai Landing Page */}
-        <section className="overflow-hidden rounded-none border border-[#dfd3c3] bg-gradient-to-br from-[#ffffff] via-[#faf6ef] to-[#f1e9dc] shadow-[0_18px_50px_rgba(29,27,24,0.06)]">
+        {/* Hero unified with BMClinics.ai & BM Clinic Specialty Theme */}
+        <section className="overflow-hidden rounded-2xl border border-[#dfd3c3] bg-gradient-to-br from-[#ffffff] via-[#faf6ef] to-[#f1e9dc] shadow-[0_18px_50px_rgba(29,27,24,0.06)]">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="space-y-5 p-6 sm:p-10 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-none border border-[#d6c4ac] bg-[#f7f2ea] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7c6142]">
-                <Sparkles className="h-3.5 w-3.5 text-[#9f825e]" />
-                <span>BMClinics.ai · Medycyna Estetyczna i Lasery</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6c4ac] bg-[#f7f2ea] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#7c6142]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#9f825e]" />
+                  Specjalizacja Kliniczna · Medycyna Estetyczna
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e3d9ca] bg-white px-3 py-1 text-[11px] font-medium text-[#524c44]">
+                  <MapPin className="h-3 w-3 text-[#9f825e]" />
+                  Warszawa Wilanów · bezpłatny parking
+                </span>
               </div>
 
-              <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-normal leading-[1.1] tracking-tight text-[#1d1b18] sm:text-5xl">
-                Harmonijne piękno.{' '}
-                <span className="italic text-[#8d6e49]">Precyzja medycyny estetycznej.</span>
+              <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-semibold leading-tight tracking-tight text-[#1d1b18] sm:text-5xl">
+                Medycyna Estetyczna i Lasery —{' '}
+                <span className="italic font-normal text-[#8d6e49]">harmonijne odmładzanie pod opieką lekarza.</span>
               </h1>
 
               <p className="max-w-2xl text-sm leading-relaxed text-[#524c44] sm:text-base">
@@ -129,24 +135,54 @@ export default function MedycynaEstetycznaPage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/rezerwacja"
-                  className="inline-flex items-center gap-2 rounded-none bg-[#1d1b18] px-5 py-3 text-xs font-semibold text-[#faf8f4] transition hover:bg-[#332e28] sm:text-sm"
+                  className="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-3 text-xs font-semibold shadow-md transition sm:text-sm"
                 >
-                  <Calendar className="h-4 w-4 text-[#dfc6a7]" />
-                  <span>Umów konsultację estetyczną</span>
+                  <Calendar className="h-4 w-4" />
+                  <span>Umów wizytę</span>
+                </Link>
+                <a
+                  href="tel:+48510432361"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#cbb79b] bg-white px-5 py-3 text-xs font-semibold text-[#1d1b18] transition hover:bg-[#f5efe5] sm:text-sm"
+                >
+                  <Phone className="h-4 w-4 text-[#8d6e49]" />
+                  <span>Zadzwoń: +48 510 432 361</span>
+                </a>
+                <Link
+                  href="/cennik"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#e3d9ca] bg-[#f7f2ea] px-4 py-3 text-xs font-semibold text-[#1d1b18] transition hover:bg-[#ede4d6]"
+                >
+                  <CreditCard className="h-4 w-4 text-[#8d6e49]" />
+                  <span>Cennik i płatność online</span>
                 </Link>
                 <Link
                   href="/bmclinics-ai"
-                  className="inline-flex items-center gap-2 rounded-none border border-[#cbb79b] bg-white px-5 py-3 text-xs font-semibold text-[#1d1b18] transition hover:bg-[#f5efe5] sm:text-sm"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e3d9ca] bg-white px-4 py-3 text-xs font-semibold text-[#7c6142] transition hover:border-[#9f825e] hover:text-[#1d1b18]"
                 >
-                  <span>Otwórz pełny portal BMClinics.ai</span>
-                  <ArrowRight className="h-4 w-4 text-[#8d6e49]" />
+                  <span>Portal BMClinics.ai</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
-                  href="/lp/medycyna-estetyczna"
-                  className="inline-flex items-center gap-2 rounded-none border border-[#e3d9ca] bg-[#f7f2ea] px-4 py-3 text-xs font-semibold text-[#6b5d4d] transition hover:bg-[#ede4d6] hover:text-[#1d1b18]"
+                  href="#zgody-estetyka"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e3d9ca] bg-white px-4 py-3 text-xs font-semibold text-[#7c6142] transition hover:border-[#9f825e] hover:text-[#1d1b18]"
                 >
-                  <span>Landing Page „Od czego zacząć?”</span>
+                  <span>Zgody Przedzabiegowe (DOCX)</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
+              </div>
+
+              <div className="grid gap-3 border-t border-[#e4dacb] pt-4 text-xs text-[#524c44] sm:grid-cols-3">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#8d6e49]" />
+                  <span>Kwalifikacja lekarska przed zabiegiem</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8d6e49]" />
+                  <span>11 certyfikowanych laserów i RF</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Clock className="h-4 w-4 shrink-0 text-[#8d6e49]" />
+                  <span>Szybki powrót do aktywności</span>
+                </div>
               </div>
             </div>
 
@@ -182,7 +218,7 @@ export default function MedycynaEstetycznaPage() {
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8d6e49]">
                 Obszary Estetyczne · Spójna Kolekcja BMClinics.ai
               </span>
-              <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-normal text-[#1d1b18] sm:text-3xl">
+              <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#1d1b18] sm:text-3xl">
                 Wybierz wskazanie, aby przejść do dedykowanej ścieżki
               </h2>
             </div>
@@ -238,12 +274,47 @@ export default function MedycynaEstetycznaPage() {
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8d6e49]">
               Technologie Zabiegowe · Kwalifikacja Lekarska
             </span>
-            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-normal text-[#1d1b18] sm:text-3xl">
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#1d1b18] sm:text-3xl">
               Urządzenia i protokoły medycyny estetycznej
             </h2>
           </div>
 
           <AestheticTechnologiesClient technologies={technologies} />
+        </section>
+
+        {/* Najczęstsze pytania pacjentów (FAQ) */}
+        <section id="pytania" className="space-y-4 border-t border-[#e4dacb] pt-8">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8d6e49]">
+                Najczęstsze pytania pacjentów (FAQ)
+              </span>
+              <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#1d1b18] sm:text-3xl">
+                Pytania przed konsultacją estetyczną i laserową
+              </h2>
+            </div>
+            <Link href="/faq?dziedzina=medycyna-estetyczna" className="inline-flex items-center gap-1 text-xs font-semibold text-[#7c6142] hover:underline">
+              Pytania: Medycyna estetyczna (FAQ) <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              ["Czy po toksynie botulinowej twarz staje się sztuczną „maską” bez mimiki?", "Nie — przy dobrze dobranej dawce toksyna wycisza jedynie nadmierną pracę wybranych mięśni i zachowuje naturalną mimikę twarzy. Sam zabieg trwa kilka minut. Cienkie igły dają krótkie odczucie zbliżone do ukłucia komara."],
+              ["Czy zabiegi laserowe można wykonywać latem i co z opalaniem?", "Świeża opalenizna wyklucza większość zabiegów laserowych na przebarwienia, naczynka i odmładzanie, ponieważ zwiększa ryzyko poparzeń i przebarwień. Mocniejsze lasery planuje się zwykle od jesieni do wiosny. Po zabiegu obowiązuje ścisła ochrona skóry kremem SPF 50+."],
+              ["Ile trwa rekonwalescencja i kiedy wrócę do pracy po laserze lub radiofrekwencji mikroigłowej?", "Po łagodnych zabiegach zaczerwienienie skóry znika zwykle w ciągu kilku godzin. Po głębszym laserze lub radiofrekwencji mikroigłowej skóra goi się średnio przez 3–7 dni i może się lekko łuszczyć. Przez 24–48 godzin po zabiegach iniekcyjnych unikaj sauny, basenu i wysiłku fizycznego."],
+              ["Mam skłonność do opryszczki (HSV) — czy mogę wykonać zabieg na twarz lub okolice ust?", "Aktywna opryszczka wyklucza wykonanie zabiegu aż do całkowitego wygojenia skóry. U osób z nawracającym wirusem HSV ukłucie lub laser mogą wywołać wysyp pęcherzyków. Lekarz zaleca wtedy profilaktyczny lek przeciwwirusowy na kilka dni przed i po wizycie."],
+              ["Dlaczego ciąża i karmienie piersią wykluczają zabiegi laserowe i iniekcyjne?", "Ze względów etycznych nie prowadzi się badań klinicznych nad takimi zabiegami u kobiet w ciąży. Dodatkowo zmiany hormonalne w czasie ciąży i laktacji zwiększają ryzyko podrażnień oraz nieprzewidzianych przebarwień skóry. Terapie laserowe, botoks i wypełniacze przekłada się na czas po zakończeniu karmienia."],
+              ["Czy zabiegi medycyny estetycznej są bolesne?", "Większość pacjentów ocenia odczucia podczas zabiegów jako niewielkie lub umiarkowane. Przed procedurami laserowymi, radiofrekwencją czy stymulatorami standardowo nakłada się silny krem znieczulający. Dodatkowo podczas pracy stosuje się systemy chłodzenia skóry."],
+            ].map(([q, a]) => (
+              <details key={q} className="group rounded-none border border-[#e4dacb] bg-white p-5 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#1d1b18]">
+                  <span>{q}</span>
+                  <span className="text-xs font-bold text-[#8d6e49] group-open:rotate-180 transition">⌄</span>
+                </summary>
+                <p className="mt-2.5 border-t border-[#efe7db] pt-2.5 text-xs leading-relaxed text-[#524c44]">{a}</p>
+              </details>
+            ))}
+          </div>
         </section>
 
         {/* Interactive Aesthetic Modules */}
@@ -252,7 +323,7 @@ export default function MedycynaEstetycznaPage() {
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8d6e49]">
               Dodatkowe Materiały i Moduły
             </span>
-            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-normal text-[#1d1b18]">
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#1d1b18]">
               Dedykowane przewodniki interaktywne
             </h2>
           </div>
@@ -315,6 +386,79 @@ export default function MedycynaEstetycznaPage() {
                 </div>
               </div>
               <ExternalLink className="h-4 w-4 shrink-0 text-[#8d6e49] transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </section>
+
+
+        {/* Świadome Zgody Przedzabiegowe — Medycyna Estetyczna (E01–E06) */}
+        <section id="zgody-estetyka" className="rounded-2xl border border-[#dfd3c3] bg-white p-6 shadow-sm sm:p-8 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#8d6e49]">
+                Dokumentacja Pacjenta · DOCX
+              </span>
+              <h2 className="mt-1 font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#1d1b18]">
+                Świadome zgody przedzabiegowe — Medycyna Estetyczna
+              </h2>
+            </div>
+            <a
+              href="/dokumenty/zgody/BM_Clinic_Zgody_komplet.docx"
+              download="BM_Clinic_Zgody_komplet.docx"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#cbb79b] bg-[#f7f2ea] px-4 py-2 text-xs font-semibold text-[#1d1b18] transition hover:bg-[#efe5d5]"
+            >
+              Pobierz pełny komplet 22 zgód ↓
+            </a>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { code: 'E01', title: 'Laseroterapia skóry (Tulowy / PicoKing / Nd:YAG / Carbon Peel)', href: '/dokumenty/zgody/E01_zgoda_BM_Clinic.docx' },
+              { code: 'E02', title: 'Radiofrekwencja mikroigłowa (Virtue RF) i lifting HIFU (SMAS)', href: '/dokumenty/zgody/E02_zgoda_BM_Clinic.docx' },
+              { code: 'E03', title: 'Terapia IPL, fotobiomodulacja LED i Zimna Plazma (Fusion Plasma CAP)', href: '/dokumenty/zgody/E03_zgoda_BM_Clinic.docx' },
+              { code: 'E04', title: 'Neuromodulacja toksyną botulinową (mimika / bruksizm / nadpotliwość)', href: '/dokumenty/zgody/E04_zgoda_BM_Clinic.docx' },
+              { code: 'E05', title: 'Mezoterapia igłowa, biostymulatory i wypełniacze (kwas hialuronowy)', href: '/dokumenty/zgody/E05_zgoda_BM_Clinic.docx' },
+              { code: 'E06', title: 'Modelowanie sylwetki HIFEM + EMS + RF (RenaSculpt)', href: '/dokumenty/zgody/E06_zgoda_BM_Clinic.docx' },
+            ].map((item) => (
+              <a
+                key={item.code}
+                href={item.href}
+                download
+                className="flex items-center justify-between gap-3 rounded-xl border border-[#e3d9ca] bg-[#faf8f4] p-4 transition hover:border-[#9f825e] hover:bg-[#f5efe5]"
+              >
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#8d6e49]">{item.code} · Świadoma zgoda</div>
+                  <div className="mt-1 text-xs font-semibold text-[#1d1b18] leading-snug">{item.title}</div>
+                </div>
+                <span className="shrink-0 text-xs font-bold text-[#8d6e49]">DOCX ↓</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* Bottom Conversion CTA — consistent with Proktologia, Flebologia, Chirurgia */}
+        <section className="flex flex-col justify-between gap-6 rounded-2xl border border-[#dfd3c3] bg-gradient-to-r from-[#ffffff] to-[#f7f2ea] p-6 shadow-sm sm:flex-row sm:items-center sm:p-8">
+          <div className="max-w-xl space-y-1.5">
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#1d1b18]">
+              Umów konsultację medycyny estetycznej w Warszawie
+            </h2>
+            <p className="text-xs text-[#524c44] sm:text-sm">
+              ul. Branickiego 10/U6, Warszawa Wilanów · Pon–Pt 8:00–20:00 · Bezpłatny parking pod kliniką.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link
+              href="/rezerwacja"
+              className="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition"
+            >
+              <Calendar className="h-4 w-4" />
+              <span>Umów wizytę</span>
+            </Link>
+            <a
+              href="tel:+48510432361"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#cbb79b] bg-white px-5 py-3 text-sm font-semibold text-[#1d1b18] transition hover:bg-[#f5efe5]"
+            >
+              <Phone className="h-4 w-4 text-[#8d6e49]" />
+              <span>+48 510 432 361</span>
             </a>
           </div>
         </section>

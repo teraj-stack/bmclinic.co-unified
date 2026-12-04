@@ -33,28 +33,12 @@ export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
   'zylaki-naczynka': {
     slug: 'zylaki-naczynka',
     label: 'Żylaki i naczynka',
-    paletteTitle: 'Kobiety (Lawenda-Błękit) / Mężczyźni (Zieleń-Turkus-Błękit)',
-    accent: '#4f46e5',
-    background: '#eef2ff',
+    paletteTitle: 'Perłowo-Lawendowe Szkło & Głęboki Kobalt',
+    accent: '#2d3069',
+    background: '#efecff',
     motionStyle: 'flow',
     seoSummary:
       'Zamykanie naczynek i leczenie żylaków nowoczesnymi metodami małoinwazyjnymi – szybki powrót do codziennych aktywności i widoczne efekty po zabiegu.',
-    subthemes: [
-      {
-        id: 'female',
-        label: 'Dla Kobiet',
-        paletteName: 'Lawendowo-Niebieska',
-        accent: '#4f46e5',
-        background: '#f3f1ff',
-      },
-      {
-        id: 'male',
-        label: 'Dla Mężczyzn',
-        paletteName: 'Zielono-Turkusowo-Niebieska',
-        accent: '#2dd4bf',
-        background: '#051c22',
-      },
-    ],
   },
   'chirurgia-ogolna': {
     slug: 'chirurgia-ogolna',

@@ -373,3 +373,139 @@ html[data-bm-mcml-zone='flebologia'] main img {
     padding: 8px 12px !important;
   }
 }
+
+
+/* =========================================================
+   ZONE 3: STREFA PACJENTA — PEARL-ICE NEUMORPHISM & COBALT (BIG ROUNDED-CORNER BUTTONS)
+   ========================================================= */
+html[data-bm-mcml-zone='strefa-pacjenta'] {
+  --background: 218 68% 96% !important;
+  --foreground: 222 50% 10% !important;
+  --card: 0 0% 100% !important;
+  --card-foreground: 222 50% 10% !important;
+  --popover: 0 0% 100% !important;
+  --popover-foreground: 222 50% 10% !important;
+  --primary: 221 83% 53% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --secondary: 218 60% 93% !important;
+  --secondary-foreground: 222 45% 18% !important;
+  --muted: 218 55% 94% !important;
+  --muted-foreground: 218 22% 40% !important;
+  --accent: 218 75% 92% !important;
+  --accent-foreground: 221 83% 44% !important;
+  --border: 218 45% 84% !important;
+  --input: 218 45% 84% !important;
+  --ring: 221 83% 53% !important;
+  --gold: 221 83% 53% !important;
+  --gold-foreground: 0 0% 100% !important;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] body {
+  background-color: #e7eefb !important;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.94), transparent 46%),
+    radial-gradient(circle at 88% 16%, rgba(162, 192, 255, 0.34), transparent 44%),
+    radial-gradient(circle at 85% 88%, rgba(186, 208, 255, 0.36), transparent 46%),
+    linear-gradient(155deg, #f3f7fe 0%, #e7eefb 54%, #dce6f8 100%) !important;
+  color: #0c1324 !important;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #bm-mcml-bridge {
+  background: rgba(243, 247, 254, 0.92);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.45);
+  color: #0c1324;
+  box-shadow: 0 6px 24px rgba(132, 154, 198, 0.22);
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #bm-mcml-bridge a.bm-bridge-back,
+html[data-bm-mcml-zone='strefa-pacjenta'] #bm-mcml-bridge a.bm-bridge-zone {
+  background: linear-gradient(155deg, #ffffff 0%, #e9f0fc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 9px 15px;
+  color: #1e293b;
+  box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.9), 4px 5px 12px rgba(133, 154, 198, 0.22);
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #bm-mcml-bridge a.bm-bridge-cta {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #4f46e5 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 9px 16px;
+  box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.46);
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #root,
+html[data-bm-mcml-zone='strefa-pacjenta'] main,
+html[data-bm-mcml-zone='strefa-pacjenta'] section,
+html[data-bm-mcml-zone='strefa-pacjenta'] footer {
+  background-color: transparent !important;
+  color: #0c1324 !important;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #root header {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.35) !important;
+  color: #0c1324 !important;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #root .bg-card,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root .bg-secondary,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root [class*='bg-black'],
+html[data-bm-mcml-zone='strefa-pacjenta'] #root [class*='bg-slate-9'],
+html[data-bm-mcml-zone='strefa-pacjenta'] #root [class*='bg-zinc-9'],
+html[data-bm-mcml-zone='strefa-pacjenta'] #root [class*='bg-background'] {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 244, 253, 0.88) 100%) !important;
+  color: #0c1324 !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    -8px -8px 20px rgba(255, 255, 255, 0.92),
+    10px 14px 28px rgba(132, 154, 198, 0.24) !important;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #root h1,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root h2,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root h3,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root h4,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root strong {
+  color: #0c1324 !important;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #root p,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root li,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root td,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root th,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root span:not(.bg-primary):not([class*='text-white']) {
+  color: #334155;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #root .text-gold,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root .text-primary,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root .text-amber-400,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root .text-amber-300 {
+  color: #2563eb !important;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #root button,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root a[class*='btn'],
+html[data-bm-mcml-zone='strefa-pacjenta'] #root a[class*='rounded'] {
+  border-radius: 14px !important;
+  min-height: 44px;
+  padding: 10px 18px;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] #root .bg-gold,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root .bg-gradient-gold,
+html[data-bm-mcml-zone='strefa-pacjenta'] #root .bg-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.45) !important;
+}
+
+html[data-bm-mcml-zone='strefa-pacjenta'] main img {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 14px 28px rgba(132, 154, 198, 0.24);
+}

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="goldRich" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f9e6b3"/>
+        <stop offset="22%" stop-color="#d8b263"/>
+        <stop offset="48%" stop-color="#fff1c4"/>
+        <stop offset="72%" stop-color="#9e742b"/>
+        <stop offset="100%" stop-color="#ebd08c"/>
+      </linearGradient>
+      <linearGradient id="goldSoft" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#fff3d2"/>
+        <stop offset="40%" stop-color="#dcb870"/>
+        <stop offset="80%" stop-color="#9c7330"/>
+        <stop offset="100%" stop-color="#f5df9f"/>
+      </linearGradient>
+      <linearGradient id="goldFrame" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#916823"/>
+        <stop offset="28%" stop-color="#f5df9f"/>
+        <stop offset="52%" stop-color="#c39747"/>
+        <stop offset="78%" stop-color="#fff4d6"/>
+        <stop offset="100%" stop-color="#875f1f"/>
+      </linearGradient>
+      <radialGradient id="obsidianBg" cx="35%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#2a2b2f"/>
+        <stop offset="58%" stop-color="#141518"/>
+        <stop offset="100%" stop-color="#090a0c"/>
+      </radialGradient>
+      <radialGradient id="burgundyBg" cx="50%" cy="38%" r="68%">
+        <stop offset="0%" stop-color="#4e0c17"/>
+        <stop offset="52%" stop-color="#28050b"/>
+        <stop offset="100%" stop-color="#120306"/>
+      </radialGradient>
+      <linearGradient id="ivoryBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#faf1e1"/>
+        <stop offset="52%" stop-color="#eeddc0"/>
+        <stop offset="100%" stop-color="#ddc29c"/>
+      </linearGradient>
+      <linearGradient id="bordeauxGlyph" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7c1622"/>
+        <stop offset="50%" stop-color="#4b0910"/>
+        <stop offset="100%" stop-color="#260307"/>
+      </linearGradient>
+      <linearGradient id="champagneBg" x1="10%" y1="0%" x2="90%" y2="100%">
+        <stop offset="0%" stop-color="#f5dfc3"/>
+        <stop offset="32%" stop-color="#dfbd96"/>
+        <stop offset="68%" stop-color="#c49b72"/>
+        <stop offset="100%" stop-color="#ebd1b2"/>
+      </linearGradient>
+      <linearGradient id="pearlLight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="55%" stop-color="#fff1df"/>
+        <stop offset="100%" stop-color="#f3d8b8"/>
+      </linearGradient>
+      <linearGradient id="porcelainBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="60%" stop-color="#f8f2e8"/>
+        <stop offset="100%" stop-color="#ede0cf"/>
+      </linearGradient>
+      <linearGradient id="rubyFacet1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#dc1430"/>
+        <stop offset="50%" stop-color="#8a0617"/>
+        <stop offset="100%" stop-color="#410108"/>
+      </linearGradient>
+      <linearGradient id="goldCoinBg" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#f4d88c"/>
+        <stop offset="35%" stop-color="#cda14f"/>
+        <stop offset="65%" stop-color="#ebd189"/>
+        <stop offset="100%" stop-color="#966c27"/>
+      </linearGradient>
+      <linearGradient id="glossSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+        <stop offset="42%" stop-color="#ffffff" stop-opacity="0.04"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="squircleClip">
+        <rect x="28" y="28" width="456" height="456" rx="108"/>
+      </clipPath>
+    </defs>
+  
+      <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#obsidianBg)" stroke="#2c2d31" stroke-width="3"/>
+      <rect x="38" y="38" width="436" height="436" rx="98" fill="none" stroke="url(#goldFrame)" stroke-width="2" opacity="0.28"/>
+      <g transform="translate(0, 7)" opacity="0.55"><path d="M188 144 C178 144 166 151 158 160 C148 172 142 190 148 218 C158 263 189 306 226 339 C264 371 306 390 340 389 C362 388 375 377 382 365 C388 355 388 341 378 334 L334 306 C324 299 314 302 307 310 L294 324 C288 330 279 331 271 327 C249 314 226 291 214 270 C210 262 211 253 218 247 L232 234 C240 227 242 216 236 206 L211 160 C205 150 197 144 188 144 Z" fill="#000000"/></g>
+      <path d="M188 144 C178 144 166 151 158 160 C148 172 142 190 148 218 C158 263 189 306 226 339 C264 371 306 390 340 389 C362 388 375 377 382 365 C388 355 388 341 378 334 L334 306 C324 299 314 302 307 310 L294 324 C288 330 279 331 271 327 C249 314 226 291 214 270 C210 262 211 253 218 247 L232 234 C240 227 242 216 236 206 L211 160 C205 150 197 144 188 144 Z" fill="url(#goldRich)"/>
+    </svg>

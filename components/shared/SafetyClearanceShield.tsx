@@ -172,7 +172,7 @@ export default function SafetyClearanceShield({ specialty, compact = false }: Pr
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center gap-1.5 ${isEst ? 'rounded-none' : 'rounded-full'} px-3 py-1 text-[11px] font-bold ${badgeClass}`}
+                className={`inline-flex items-center gap-1.5 ${isEst ? 'rounded-none' : isFlebo ? 'rounded-[12px]' : 'rounded-full'} px-3 py-1 text-[11px] font-bold ${badgeClass}`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 {cfg.resultBadge}

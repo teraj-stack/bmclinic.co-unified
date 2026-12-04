@@ -121,7 +121,7 @@ export const PATIENT_MATERIALS: PatientMaterial[] = [
       'Narastający obrzęk, ropna wydzielina z wysoką gorączką lub obfite krwawienie',
     ],
     pdfHref: '/mcml/downloads/checklista-profilaktyka-hemoroidow-CML.pdf',
-    pdfLabel: 'Checklista proktologiczna EBM (PDF)',
+    pdfLabel: 'Checklista przed wizytą (PDF)',
     secondaryPdfHref: '/mcml/ebooks/Powrot-do-Komfortu-Przewodnik.pdf',
     secondaryPdfLabel: 'Przewodnik „Powrót do Komfortu” (PDF)',
     relatedHref: '/uslugi/proktologia',
@@ -130,8 +130,8 @@ export const PATIENT_MATERIALS: PatientMaterial[] = [
   {
     id: 'proktologia-ebm-profilaktyka',
     category: 'proktologia',
-    badge: 'Proktologia · Kompendium EBM',
-    title: 'Profilaktyka nawrotów: nawyki jelitowe, pozycja i błonnik (EBM)',
+    badge: 'Proktologia · Profilaktyka',
+    title: 'Jak zapobiegać nawrotom: dieta, woda i nawyki w toalecie',
     readingTime: '4 min czytania',
     summary:
       'Zasady oparte na badaniach klinicznych (Evidence-Based Medicine), które chronią przed nawrotem dolegliwości proktologicznych na co dzień.',
@@ -154,7 +154,7 @@ export const PATIENT_MATERIALS: PatientMaterial[] = [
       'Zmiana rytmu wypróżnień trwająca powyżej 4 tygodni lub niezamierzona utrata masy ciała',
     ],
     pdfHref: '/mcml/downloads/zrodla-EBM-profilaktyka-hemoroidow-CML.pdf',
-    pdfLabel: 'Źródła naukowe EBM (PDF)',
+    pdfLabel: 'Poradnik profilaktyki (PDF)',
     secondaryPdfHref: '/mcml/ebooks/Hemoroidy-od-A-do-Z-Infografika.pdf',
     secondaryPdfLabel: 'Infografika od A do Z (PDF)',
     relatedHref: '/wiedza',

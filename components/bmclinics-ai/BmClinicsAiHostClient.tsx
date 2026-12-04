@@ -248,7 +248,7 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
                   className="inline-flex items-center gap-1.5 rounded-none border border-transparent px-4 py-3 text-xs font-semibold text-[#6b5d4d] hover:text-[#1d1b18]"
                 >
                   <Compass className="h-4 w-4" />
-                  <span>Sky Lobby</span>
+                  <span>Strona główna</span>
                 </Link>
               </div>
             </div>

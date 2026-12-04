@@ -1,34 +1,138 @@
-[
-  {
-    "question": "Czy zabiegi proktologiczne i naczyniowe są bolesne?",
-    "answer": "Większość procedur w BM Clinics wykonujemy w znieczuleniu miejscowym lub nasiękowym. Pacjent odczuwa jedynie lekkie rozpieranie lub ciepło. Dzięki małej inwazyjności ból pooperacyjny jest zminimalizowany."
+{
+  "proktologia": {
+    "id": "proktologia",
+    "label": "Proktologia",
+    "cabinetLabel": "Gabinet 01 · Proktologia",
+    "description": "Przygotowanie przed pierwszą wizytą, przebieg delikatnego badania oraz nowoczesne leczenie hemoroidów, szczeliny, przetoki i torbieli pilonidalnej.",
+    "cabinetHref": "/uslugi/proktologia",
+    "bookingHref": "/rezerwacja?serviceId=srv-konsultacja-proktologiczna",
+    "items": [
+      {
+        "question": "Czy przed pierwszą wizytą u proktologa trzeba robić lewatywę?",
+        "answer": "W większości przypadków nie. Przed konsultacją wystarczy zwykła higiena ciepłą wodą i naturalne wypróżnienie, a jeśli się nie uda — nie trzeba odwoływać wizyty. Przy silnym bólu lub podejrzeniu szczeliny odbytu samodzielne wlewki są wręcz niewskazane. Specjalne przygotowanie dotyczy wyłącznie planowanej rektoskopii."
+      },
+      {
+        "question": "Czy badanie u proktologa boli i jak wygląda w gabinecie?",
+        "answer": "Badanie palcem (per rectum) oraz krótkie wziernikowanie (anoskopia) trwają kilkadziesiąt sekund i wywołują głównie lekki ucisk. Badanie odbywa się w komfortowej pozycji na boku, w jednorazowej spódniczce ochronnej i z dużą ilością żelu znieczulającego. Przy ostrym bólu lekarz ogranicza badanie do niezbędnego minimum."
+      },
+      {
+        "question": "Jak przygotować się do konsultacji proktologicznej (dieta, depilacja, leki)?",
+        "answer": "Na 1–2 dni przed wizytą unikaj ciężkostrawnych, wzdymających potraw oraz ostrych przypraw i pij dużo wody. Wystarczy zwykłe podmycie delikatnym środkiem — depilacja nie jest wymagana. Zabierz ze sobą wyniki wcześniejszych badań oraz listę przyjmowanych leków, zwłaszcza przeciwzakrzepowych."
+      },
+      {
+        "question": "Czym różnią się hemoroidy od szczeliny odbytu?",
+        "answer": "Hemoroidy dają najczęściej bezbolesne krwawienie jasnoczerwoną krwią, świąd lub wypadanie guzków, a ostry ból pojawia się dopiero przy zakrzepie brzeżnym. Szczelina odbytu to bolesne pęknięcie błony śluzowej, które wywołuje silny, piekący ból w trakcie wypróżnienia i przez kilka godzin po wyjściu z toalety. Dokładną przyczynę objawów lekarz ustala podczas krótkiego badania."
+      },
+      {
+        "question": "Kiedy objawy proktologiczne wymagają pilnej konsultacji lekarskiej?",
+        "answer": "Pilnej oceny wymaga nagły, silny ból z wyczuwalnym twardym guzkiem przy odbycie. Zgłoś się niezwłocznie także przy nawracających krwawieniach, wycieku ropnym, bolesnym obrzęku z gorączką lub gdy ból nie mija mimo leków z apteki. Szybka wizyta pozwala od razu wdrożyć leczenie dające ulgę."
+      },
+      {
+        "question": "Czy laserowe leczenie (LHP, FiLaC, SiLaC) wymaga szpitala i kiedy wraca się do pracy?",
+        "answer": "Małoinwazyjne zabiegi laserowe na hemoroidy, przetoki czy torbiel pilonidalną wykonuje się w znieczuleniu miejscowym bez pobytu w szpitalu. Pacjent wraca do domu tego samego dnia po krótkiej obserwacji. Większość osób podejmuje pracę biurową i lekkie obowiązki już po 1–2 dniach."
+      }
+    ]
   },
-  {
-    "question": "Ile trwa powrót do zdrowia po zabiegu 1-Dnia?",
-    "answer": "W przypadku większości zabiegów ambulatoryjnych (np. skleroterapia, usuwanie znamion, leczenie hemoroidów metodami małoinwazyjnymi) pacjent opuszcza klinikę bezpośrednio po zabiegu i wraca do codziennych aktywności w ciągu 24–48 godzin."
+  "flebologia": {
+    "id": "flebologia",
+    "label": "Flebologia · Żylaki i naczynka",
+    "cabinetLabel": "Gabinet 02 · Flebologia",
+    "description": "Diagnostyka USG Doppler żył kończyn dolnych, wybór między skleroterapią, CLaCS a laserem EVLT oraz zalecenia po zabiegu (kompresja, sport, lot, słońce).",
+    "cabinetHref": "/uslugi/zylaki-naczynka",
+    "bookingHref": "/rezerwacja?serviceId=srv-konsultacja-flebologiczna",
+    "items": [
+      {
+        "question": "Czy przed wizytą lub usuwaniem pajączków potrzebne jest badanie USG Doppler?",
+        "answer": "Tak, ocena wydolności zastawek i sprawdzenie, czy krew nie cofa się w żyłach, to podstawa bezpiecznego leczenia żylaków i pajączków. Badanie USG Doppler jest całkowicie bezbolesne i trwa kilkanaście minut. Nie wymaga bycia na czczo i można je wykonać od razu na pierwszej wizycie."
+      },
+      {
+        "question": "Czym różnią się skleroterapia i CLaCS od laserowego leczenia żylaków (EVLT)?",
+        "answer": "Laser EVLT zamyka od wewnątrz główne chore pnie żylne w znieczuleniu miejscowym. Skleroterapia (piankowa lub płynowa) oraz metoda CLaCS (chłodzenie skóry, laser i skleroterapia) służą do zamykania mniejszych dopływów, żył siatkowatych i pajączków. Dobór metody zależy od wyniku badania USG Doppler."
+      },
+      {
+        "question": "Jak długo trzeba nosić pończochę uciskową po zabiegu na żylaki?",
+        "answer": "Po skleroterapii pończochę uciskową nosi się zwykle od kilku dni do 2–3 tygodni, początkowo w dzień i w nocy, a potem tylko w dzień. Po zabiegu laserowym EVLT czas noszenia wynosi przeważnie 2–4 tygodnie. Przy zamykaniu drobnych pajączków metodą CLaCS pończocha najczęściej nie jest potrzebna."
+      },
+      {
+        "question": "Kiedy po zabiegu można wrócić do pracy, na siłownię i basen?",
+        "answer": "Spacery są wskazane bezpośrednio po wyjściu z gabinetu, ponieważ pobudzają krążenie w nogach. Do pracy siedzącej lub biurowej pacjenci wracają zwykle już następnego dnia. Z intensywnym treningiem siłowym, bieganiem, sauną i basenem należy wstrzymać się około 2–4 tygodni."
+      },
+      {
+        "question": "Czy po laserowym usunięciu żylaków lub skleroterapii można lecieć samolotem?",
+        "answer": "Ze względu na długie siedzenie i większe ryzyko zakrzepicy dalekie loty najlepiej odłożyć o 2–4 tygodnie, aż do kontroli lekarskiej. Jeśli wcześniejsza podróż jest konieczna, lekarz dobiera indywidualną ochronę: pończochę uciskową, ćwiczenia stóp w trakcie lotu oraz ewentualne leki przeciwzakrzepowe. Zawsze poinformuj lekarza o planowanym wylocie już podczas kwalifikacji."
+      },
+      {
+        "question": "Czy zabiegi wykonuje się latem i kiedy po nich można się opalać?",
+        "answer": "Zabiegi na żylaki i pajączki są bezpieczne przez cały rok, także w cieplejszych miesiącach. Po skleroterapii i laserze należy jednak chronić skórę przed słońcem i solarium przez 4–6 tygodni. Podczas wchłaniania drobnych zasinień promieniowanie UV sprzyja powstawaniu trudnych do usunięcia przebarwień."
+      }
+    ]
   },
-  {
-    "question": "Jak przygotować się do pierwszej konsultacji proktologicznej?",
-    "answer": "Przed pierwszą konsultacją zalecamy higienę miejscową. W większości przypadków nie są wymagane skomplikowane wlewki czyszczące, chyba że lekarz zaleci inaczej podczas rejestracji."
+  "chirurgia": {
+    "id": "chirurgia",
+    "label": "Chirurgia ogólna",
+    "cabinetLabel": "Gabinet 03 · Chirurgia 1-Dnia",
+    "description": "Wycinanie znamion, tłuszczaków, kaszaków i plastyka wrastającego paznokcia: znieczulenie, pielęgnacja rany, zdjęcie szwów oraz wynik histopatologii.",
+    "cabinetHref": "/uslugi/chirurgia-ogolna",
+    "bookingHref": "/rezerwacja?serviceId=srv-konsultacja-chirurgiczna",
+    "items": [
+      {
+        "question": "Czy chirurgiczne usunięcie znamienia, tłuszczaka lub wrastającego paznokcia boli?",
+        "answer": "Sam zabieg jest bezbolesny dzięki znieczuleniu miejscowemu — odczuwalne bywa tylko krótkie ukłucie na początku i delikatny dotyk. Po ustąpieniu znieczulenia przez pierwsze 24–48 godzin może pojawić się łagodna tkliwość rany. Z łatwością łagodzą ją standardowe leki przeciwbólowe dostępne bez recepty."
+      },
+      {
+        "question": "Kiedy po wycięciu zmiany można myć i moczyć zszytą ranę?",
+        "answer": "Świeżo zszytej rany nie należy moczyć przez pierwsze 5–7 dni, aż naskórek szczelnie zasklepi linię cięcia. Pod prysznicem ranę zabezpiecz jałowym opatrunkiem wodoszczelnym. Jeśli opatrunek się zamoczy, od razu zmień go na suchy i zdezynfekuj okolicę szwów."
+      },
+      {
+        "question": "Po ilu dniach zdejmuje się szwy i czy zostaje duża blizna?",
+        "answer": "Szwy na twarzy i szyi zdejmuje się zwykle po 4–7 dniach, na tułowiu i kończynach po 7–14 dniach, a przy wrastającym paznokciu po 7–14 dniach (o ile nie użyto szwów rozpuszczalnych). Świeża blizna jest początkowo różowa, ale w ciągu kilku miesięcy wyraźnie blednie i mięknie. Po zagojeniu warto stosować żele silikonowe i krem z filtrem UV."
+      },
+      {
+        "question": "Jak długo czeka się na wynik badania histopatologicznego po usunięciu znamienia?",
+        "answer": "Każde wycięte chirurgicznie znamię skórne lub niepokojąca zmiana trafia rutynowo do badania histopatologicznego, aby potwierdzić jej łagodny charakter. Na gotowy wynik czeka się zazwyczaj od 2 do 3 tygodni. Po otrzymaniu opisu lekarz omawia go z pacjentem."
+      },
+      {
+        "question": "Kiedy trzeba zbadać lub wyciąć pieprzyk (zasada ABCDE)?",
+        "answer": "Pilnej oceny dermatoskopowej i ewentualnego wycięcia wymagają znamiona wykazujące cechy ABCDE: asymetrię, nierówne lub poszarpane brzegi oraz niejednolity kolor. Niepokój powinny wzbudzić też średnica powyżej 6 mm i szybka zmiana wyglądu, swędzenie lub krwawienie. Takie pieprzyki najlepiej zbadać u lekarza bez zwłoki."
+      },
+      {
+        "question": "Tłuszczak czy kaszak — kiedy wskazane jest usunięcie zmiany podskórnej?",
+        "answer": "Zmianę podskórną warto usunąć chirurgicznie, gdy wyraźnie się powiększa lub powoduje ucisk i dyskomfort pod ubraniem. Wskazaniem są również nawracające stany zapalne, częste przy kaszakach, oraz wszelkie wątpliwości diagnostyczne. Zabieg trwa kilkanaście minut w znieczuleniu miejscowym."
+      }
+    ]
   },
-  {
-    "question": "Czy po badaniu USG Doppler żył otrzymam wynik od razu?",
-    "answer": "Tak, badanie USG Doppler żył kończyn dolnych wykonywane jest w czasie rzeczywistym. Lekarz po badaniu omawia wynik i przedstawia indywidualny plan leczenia."
-  },
-  {
-    "question": "Czy wycięte znamiona skórne są przekazywane do badania histopatologicznego?",
-    "answer": "Tak, każda usunięta zmiana skórna o charakterze niepokojącym jest wysyłana do akredytowanego laboratorium histopatologicznego. Wynik dostępny jest w ciągu 10-14 dni."
-  },
-  {
-    "question": "Jak działa rezerwacja wizyt z kalendarzem lekarza?",
-    "answer": "Nasz system rezerwacji online łączy się bezpośrednio z grafikami przyjęć lekarzy. Po wyborze uslugi i terminu otrzymasz natychmiastowe potwierdzenie na adres e-mail."
-  },
-  {
-    "question": "Czy mogę opłacić zabieg online przez Przelewy24?",
-    "answer": "Tak, w naszym Sklepie Zabiegowym możesz wykupić voucher lub zabieg online i bezstresowo opłacić go kartą, BLIK-iem lub szybkim przelewem."
-  },
-  {
-    "question": "Gdzie znajduje się klinika i czy dostępny jest parking?",
-    "answer": "BM Clinics mieści się przy ul. Przykładowej 1 w Warszawie. Dla wszystkich pacjentów dostępny jest prywatny, bezpłatny parking pod wejściem."
+  "medycyna-estetyczna": {
+    "id": "medycyna-estetyczna",
+    "label": "Medycyna estetyczna i lasery",
+    "cabinetLabel": "Gabinet 04 · Medycyna Estetyczna",
+    "description": "Bezpieczna medycyna estetyczna: naturalny efekt po zabiegach, ochrona przed słońcem przy laserach, czas gojenia, opryszczka (HSV) i przeciwwskazania.",
+    "cabinetHref": "/medycyna-estetyczna",
+    "bookingHref": "/rezerwacja",
+    "items": [
+      {
+        "question": "Czy po toksynie botulinowej twarz staje się sztuczną „maską” bez mimiki?",
+        "answer": "Nie — przy dobrze dobranej dawce toksyna wycisza jedynie nadmierną pracę wybranych mięśni i zachowuje naturalną mimikę twarzy. Sam zabieg trwa kilka minut. Cienkie igły dają krótkie odczucie zbliżone do ukłucia komara."
+      },
+      {
+        "question": "Czy zabiegi laserowe można wykonywać latem i co z opalaniem?",
+        "answer": "Świeża opalenizna wyklucza większość zabiegów laserowych na przebarwienia, naczynka i odmładzanie, ponieważ zwiększa ryzyko poparzeń i przebarwień. Mocniejsze lasery planuje się zwykle od jesieni do wiosny. Po zabiegu obowiązuje ścisła ochrona skóry kremem SPF 50+."
+      },
+      {
+        "question": "Ile trwa rekonwalescencja i kiedy wrócę do pracy po laserze lub radiofrekwencji mikroigłowej?",
+        "answer": "Po łagodnych zabiegach zaczerwienienie skóry znika zwykle w ciągu kilku godzin. Po głębszym laserze lub radiofrekwencji mikroigłowej skóra goi się średnio przez 3–7 dni i może się lekko łuszczyć. Przez 24–48 godzin po zabiegach iniekcyjnych unikaj sauny, basenu i wysiłku fizycznego."
+      },
+      {
+        "question": "Mam skłonność do opryszczki (HSV) — czy mogę wykonać zabieg na twarz lub okolice ust?",
+        "answer": "Aktywna opryszczka wyklucza wykonanie zabiegu aż do całkowitego wygojenia skóry. U osób z nawracającym wirusem HSV ukłucie lub laser mogą wywołać wysyp pęcherzyków. Lekarz zaleca wtedy profilaktyczny lek przeciwwirusowy na kilka dni przed i po wizycie."
+      },
+      {
+        "question": "Dlaczego ciąża i karmienie piersią wykluczają zabiegi laserowe i iniekcyjne?",
+        "answer": "Ze względów etycznych nie prowadzi się badań klinicznych nad takimi zabiegami u kobiet w ciąży. Dodatkowo zmiany hormonalne w czasie ciąży i laktacji zwiększają ryzyko podrażnień oraz nieprzewidzianych przebarwień skóry. Terapie laserowe, botoks i wypełniacze przekłada się na czas po zakończeniu karmienia."
+      },
+      {
+        "question": "Czy zabiegi medycyny estetycznej są bolesne?",
+        "answer": "Większość pacjentów ocenia odczucia podczas zabiegów jako niewielkie lub umiarkowane. Przed procedurami laserowymi, radiofrekwencją czy stymulatorami standardowo nakłada się silny krem znieczulający. Dodatkowo podczas pracy stosuje się systemy chłodzenia skóry."
+      }
+    ]
   }
-]
+}

@@ -685,7 +685,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
             alignItems: 'center',
             gap: 14,
           }}
-          title="Sky Lobby — Strona główna BM Clinic"
+          title="Strona główna BM Clinic"
         >
           <img
             src="/lp-assets/medycyna-estetyczna/logo-bujok.webp"
@@ -780,7 +780,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
               textTransform: 'uppercase',
             }}
           >
-            Sky Lobby ↗
+            Strona główna ↗
           </Link>
         </nav>
 
@@ -863,7 +863,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
                 color: 'var(--soft)',
               }}
             >
-              ← {lang === 'en' ? 'Back to Sky Lobby (Main)' : 'Sky Lobby · Strona główna'}
+              ← {lang === 'en' ? 'Back to Home' : 'Strona główna'}
             </Link>
 
           </div>
@@ -918,8 +918,8 @@ export default function MedycynaEstetycznaOfflineLanding() {
                 }}
               >
                 {lang === 'en'
-                  ? 'Select an area below to reveal tailored diagnostics and technologies, step into Sky Lobby, or move directly to full subpages.'
-                  : 'Wybierz kierunek poniżej. Wskaż problem, a pokażemy dopasowane technologie oraz właściwe przejście do Sky Lobby i pełnych podstron kliniki.'}
+                  ? 'Select an area below to reveal tailored diagnostics and technologies, return to the home page, or browse full treatment guides.'
+                  : 'Wybierz kierunek poniżej. Wskaż problem, a pokażemy dopasowane technologie oraz właściwe przejście na stronę główną i do opisów zabiegów.'}
               </p>
             </div>
 
@@ -1074,7 +1074,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
                 background: 'transparent',
               }}
             >
-              Sky Lobby ↗
+              Strona główna ↗
             </Link>
           </div>
         </div>
@@ -1230,8 +1230,8 @@ export default function MedycynaEstetycznaOfflineLanding() {
               </div>
               <div className="bm-lp-serif" style={{ fontSize: 'clamp(22px, 2.2vw, 28px)', color: 'var(--ink)' }}>
                 {lang === 'en'
-                  ? 'Continue to Sky Lobby or browse full medical technology specs'
-                  : 'Przejdź do Sky Lobby lub pełnego katalogu 12 technologii'}
+                  ? 'Return home or browse all certified aesthetic technologies'
+                  : 'Wróć na stronę główną lub sprawdź pełny katalog 12 technologii'}
               </div>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -1247,7 +1247,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
                   borderRadius: 2,
                 }}
               >
-                Wejdź do Sky Lobby →
+                Strona główna →
               </Link>
               <Link
                 href="/bmclinics-ai"
@@ -1265,6 +1265,58 @@ export default function MedycynaEstetycznaOfflineLanding() {
                 BMClinics.ai (56 widoków) →
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FAQ · NAJCZĘSTSZE PYTANIA PACJENTÓW ===== */}
+      <section
+        id="pytania"
+        style={{
+          padding: 'clamp(48px, 6vw, 84px) clamp(20px, 4vw, 56px)',
+          backgroundColor: 'var(--bg-alt)',
+          borderTop: '1px solid var(--line)',
+        }}
+      >
+        <div style={{ maxWidth: 1180, margin: '0 auto' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, marginBottom: 28 }}>
+            <div>
+              <div style={{ fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 8 }}>
+                Najczęstsze pytania pacjentów (FAQ)
+              </div>
+              <h2 className="bm-lp-serif" style={{ fontSize: 'clamp(28px, 3vw, 42px)', fontWeight: 400, margin: 0, color: 'var(--ink)' }}>
+                Pytania przed pierwszą konsultacją estetyczną
+              </h2>
+            </div>
+            <Link href="/faq?dziedzina=medycyna-estetyczna" style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent)', textDecoration: 'none' }}>
+              Pytania: Medycyna estetyczna (FAQ) →
+            </Link>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
+            {[
+              ["Czy po toksynie botulinowej twarz staje się sztuczną „maską” bez mimiki?", "Nie — przy dobrze dobranej dawce toksyna wycisza jedynie nadmierną pracę wybranych mięśni i zachowuje naturalną mimikę twarzy. Sam zabieg trwa kilka minut. Cienkie igły dają krótkie odczucie zbliżone do ukłucia komara."],
+              ["Czy zabiegi laserowe można wykonywać latem i co z opalaniem?", "Świeża opalenizna wyklucza większość zabiegów laserowych na przebarwienia, naczynka i odmładzanie, ponieważ zwiększa ryzyko poparzeń i przebarwień. Mocniejsze lasery planuje się zwykle od jesieni do wiosny. Po zabiegu obowiązuje ścisła ochrona skóry kremem SPF 50+."],
+              ["Ile trwa rekonwalescencja i kiedy wrócę do pracy po laserze lub radiofrekwencji mikroigłowej?", "Po łagodnych zabiegach zaczerwienienie skóry znika zwykle w ciągu kilku godzin. Po głębszym laserze lub radiofrekwencji mikroigłowej skóra goi się średnio przez 3–7 dni i może się lekko łuszczyć. Przez 24–48 godzin po zabiegach iniekcyjnych unikaj sauny, basenu i wysiłku fizycznego."],
+              ["Mam skłonność do opryszczki (HSV) — czy mogę wykonać zabieg na twarz lub okolice ust?", "Aktywna opryszczka wyklucza wykonanie zabiegu aż do całkowitego wygojenia skóry. U osób z nawracającym wirusem HSV ukłucie lub laser mogą wywołać wysyp pęcherzyków. Lekarz zaleca wtedy profilaktyczny lek przeciwwirusowy na kilka dni przed i po wizycie."],
+              ["Dlaczego ciąża i karmienie piersią wykluczają zabiegi laserowe i iniekcyjne?", "Ze względów etycznych nie prowadzi się badań klinicznych nad takimi zabiegami u kobiet w ciąży. Dodatkowo zmiany hormonalne w czasie ciąży i laktacji zwiększają ryzyko podrażnień oraz nieprzewidzianych przebarwień skóry. Terapie laserowe, botoks i wypełniacze przekłada się na czas po zakończeniu karmienia."],
+              ["Czy zabiegi medycyny estetycznej są bolesne?", "Większość pacjentów ocenia odczucia podczas zabiegów jako niewielkie lub umiarkowane. Przed procedurami laserowymi, radiofrekwencją czy stymulatorami standardowo nakłada się silny krem znieczulający. Dodatkowo podczas pracy stosuje się systemy chłodzenia skóry."],
+            ].map(([q, a]) => (
+              <details
+                key={q}
+                style={{
+                  border: '1px solid var(--line)',
+                  background: 'var(--bg)',
+                  padding: '18px 20px',
+                }}
+              >
+                <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: 15, color: 'var(--ink)' }}>
+                  {q}
+                </summary>
+                <p style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--line)', fontSize: 13.5, lineHeight: 1.7, color: 'var(--muted, #5c544b)', marginBottom: 0 }}>
+                  {a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -1324,7 +1376,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
               </div>
               <div style={{ display: 'grid', gap: 10, fontSize: 15, fontWeight: 300 }}>
                 <Link href="/" style={{ textDecoration: 'none', color: 'var(--ondark2)' }}>
-                  Sky Lobby (Strona główna)
+                  Strona główna
                 </Link>
                 <a href="#kafle-problemow" style={{ textDecoration: 'none', color: 'var(--ondark2)' }}>
                   Twój problem

@@ -36,10 +36,10 @@ const FLEBO_METHODS: FleboMethod[] = [
     id: 'evlt',
     badge: '98% skuteczności · 0 mm blizny',
     name: 'EVLT — Laserowe leczenie żylaków',
-    tagline: 'Wewnątrznaczyniowa ablacja laserowa niewydolnych pni żylnych bez skalpela i narkozy.',
+    tagline: 'Zamknięcie chorej żyły laserem od wewnątrz — bez cięcia i bez narkozy ogólnej.',
     highlights: [
       'Precyzyjne mapowanie żył w USG Doppler bezpośrednio przed zabiegiem',
-      'Znieczulenie miejscowe tumescencyjne zamiast hospitalizacji i narkozy',
+      'Znieczulenie miejscowe zamiast pobytu w szpitalu i narkozy',
       'Natychmiastowy powrót do chodzenia tego samego dnia',
     ],
     indication:
@@ -58,7 +58,7 @@ const FLEBO_METHODS: FleboMethod[] = [
     name: 'CLaCS — Hybrydowe usuwanie pajączków',
     tagline: 'Potrójne działanie łączące kriochłodzenie skóry, laser przezskórny i skleroterapię.',
     highlights: [
-      'Rozwiązanie dla pajączków naczyniowych i żył siateczkowatych (wenulektazji)',
+      'Skuteczne na pajączki naczyniowe oraz drobne żyłki na nogach',
       'Kriochłodzenie minimalizujące odczucia bez znieczulenia ogólnego',
       'Brak konieczności noszenia pończochy uciskowej po zabiegu CLaCS',
     ],
@@ -83,7 +83,7 @@ const FLEBO_METHODS: FleboMethod[] = [
       'Precyzyjna dawka pianki dopasowana do średnicy naczynia',
     ],
     indication: 'Żylaki siatkowate, kręte dopływy, trudne perforatory i drobne pajączki.',
-    recovery: 'Spacer od razu po wyjściu z gabinetu, dopasowana kompresjoterapia i unikanie gorąca.',
+    recovery: 'Spacer od razu po wyjściu z gabinetu, dobrana pończocha uciskowa i unikanie gorąca.',
     mcmlMethodHref: '/mcml/leczenie/skleroterapia',
     prepHref: '/mcml/dla-pacjenta/przygotowanie-skleroterapia',
     postHref: '/mcml/dla-pacjenta/zalecenia-po-skleroterapii',
@@ -112,7 +112,7 @@ const FLEBO_METHODS: FleboMethod[] = [
     highlights: [
       'Ćwiczenia pompy mięśniowej łydki: wspięcia na palce, krążenia stóp, Nordic Walking',
       'Delikatne osuszanie, ochrona przed gorącem i wsparcie bariery skórnej po laserze',
-      'Integracja z autorskim programem profilaktyki żylaków z Bazy MCML',
+      'Indywidualny plan dbania o krążenie i zapobiegania nawrotom',
     ],
     indication: 'Rekonwalescencja po EVLT / CLaCS oraz przewlekłe uczucie ciężkich nóg.',
     recovery: 'Codzienna karta ćwiczeń (PDF) oraz kontrola USG Doppler według zaleceń lekarza.',
@@ -156,10 +156,10 @@ const FLEBO_WIEDZA_ITEMS = [
     href: '/mcml/dla-pacjenta/przygotowanie-evlt',
   },
   {
-    tag: 'Pobierz PDF',
-    title: 'EVLT & CLaCS & Ćwiczenia (Zestaw PDF)',
-    desc: 'Infografika EVLT, przewodnik CLaCS oraz karta ćwiczeń profilaktycznych gotowe do zapisania.',
-    href: '/strefa-pacjenta',
+    tag: 'Najczęstsze pytania (FAQ)',
+    title: 'Flebolog odpowiada — FAQ & Płatności',
+    desc: 'Odpowiedzi o USG Doppler, przygotowanie nóg przed wizytą, pończochy po EVLT/CLaCS i rezerwację online.',
+    href: '/faq?dziedzina=flebologia',
   },
 ];
 
@@ -171,13 +171,13 @@ export default function FlebologiaMcmlShowcase() {
   return (
     <section
       id="metody-flebologii"
-      className="flebo-glass-shell rounded-[30px] p-6 sm:p-9 text-[#1b1d42] space-y-7"
+      className="flebo-glass-shell overflow-hidden rounded-[30px] p-6 sm:p-9 text-[#1b1d42] space-y-7"
     >
       {/* Top Bar + Rounded Pill Tabs matching Pearl-Lavender Mockups */}
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-indigo-950/10 pb-5">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/75 border border-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2d3069] shadow-sm">
-            <HeartPulse className="h-3.5 w-3.5 text-indigo-600" />
+          <div className="inline-flex items-center gap-2 rounded-[12px] bg-white/75 border border-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2d3069] shadow-sm">
+            <HeartPulse className="h-3.5 w-3.5 text-[#2d3069]" />
             Flebologia · Zdrowe i Lekkie Nogi
           </div>
           <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-normal text-[#1b1d42]">
@@ -217,10 +217,10 @@ export default function FlebologiaMcmlShowcase() {
                 className="flebo-glass-card group rounded-3xl p-5 flex flex-col justify-between gap-3 transition hover:-translate-y-0.5"
               >
                 <div className="space-y-1.5">
-                  <span className="inline-block rounded-full bg-indigo-950/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#2d3069]">
+                  <span className="inline-block rounded-[12px] bg-indigo-950/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#2d3069]">
                     {item.tag}
                   </span>
-                  <h3 className="text-base font-semibold text-[#1b1d42] group-hover:text-indigo-700 transition">
+                  <h3 className="text-base font-semibold text-[#1b1d42] group-hover:text-[#2d3069] transition">
                     {item.title}
                   </h3>
                   <p className="text-xs leading-relaxed text-[#52577a]">{item.desc}</p>
@@ -260,7 +260,7 @@ export default function FlebologiaMcmlShowcase() {
                 >
                   <div
                     className={`text-[10px] font-bold uppercase tracking-[0.16em] ${
-                      isSelected ? 'text-indigo-200' : 'text-indigo-600'
+                      isSelected ? 'text-indigo-200' : 'text-[#2d3069]'
                     }`}
                   >
                     {m.id.toUpperCase()}
@@ -284,7 +284,7 @@ export default function FlebologiaMcmlShowcase() {
             {/* Active Method Details */}
             <div className="lg:col-span-7 flebo-glass-card rounded-[26px] p-6 space-y-5">
               <div className="space-y-2">
-                <span className="inline-block rounded-full bg-indigo-950/10 px-3 py-1 text-[11px] font-bold text-[#2d3069]">
+                <span className="inline-block rounded-[12px] bg-indigo-950/10 px-3 py-1 text-[11px] font-bold text-[#2d3069]">
                   {active.badge}
                 </span>
                 <h3 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#1b1d42]">
@@ -296,7 +296,7 @@ export default function FlebologiaMcmlShowcase() {
               <ul className="space-y-2.5 text-sm text-[#1b1d42]">
                 {active.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2d3069]" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -329,11 +329,11 @@ export default function FlebologiaMcmlShowcase() {
                   Pełny opis metody <ArrowRight className="h-3.5 w-3.5" />
                 </a>
                 <a href={active.prepHref} className="flebo-pill-btn">
-                  <ClipboardCheck className="h-3.5 w-3.5 text-indigo-600" />
+                  <ClipboardCheck className="h-3.5 w-3.5 text-[#2d3069]" />
                   Przygotowanie
                 </a>
                 <a href={active.postHref} className="flebo-pill-btn">
-                  <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#2d3069]" />
                   Zalecenia po
                 </a>
                 {active.pdfHref && active.pdfLabel && (
@@ -343,7 +343,7 @@ export default function FlebologiaMcmlShowcase() {
                     rel="noopener noreferrer"
                     className="flebo-pill-btn"
                   >
-                    <Download className="h-3.5 w-3.5 text-indigo-600" />
+                    <Download className="h-3.5 w-3.5 text-[#2d3069]" />
                     {active.pdfLabel}
                   </a>
                 )}
@@ -353,7 +353,7 @@ export default function FlebologiaMcmlShowcase() {
             {/* Valve Mechanics Visual Card in Pearl-Lavender Glass */}
             <div className="lg:col-span-5 flebo-glass-card rounded-[26px] p-6 space-y-5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#2d3069]">
-                <Activity className="h-4 w-4 text-indigo-600" />
+                <Activity className="h-4 w-4 text-[#2d3069]" />
                 Mechanika żylaków — zastawka vs przepływ
               </div>
 
@@ -373,14 +373,14 @@ export default function FlebologiaMcmlShowcase() {
                     <path
                       d="M30 66 Q50 48 50 64 Q50 48 70 66"
                       fill="none"
-                      stroke="#059669"
+                      stroke="#4f46e5"
                       strokeWidth="2.8"
                       strokeLinecap="round"
                     />
                     <path
                       d="M50 105 V22 M43 30 L50 20 L57 30"
                       fill="none"
-                      stroke="#059669"
+                      stroke="#4f46e5"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                     />
@@ -424,7 +424,7 @@ export default function FlebologiaMcmlShowcase() {
 
               <div className="rounded-2xl border border-white bg-white/75 p-4 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#2d3069]">
-                  <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#2d3069]" />
                   Wiedza pacjenta przed zabiegiem
                 </div>
                 <p className="text-xs leading-relaxed text-[#52577a]">

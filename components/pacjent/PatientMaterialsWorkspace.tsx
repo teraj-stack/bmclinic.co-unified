@@ -182,7 +182,7 @@ export default function PatientMaterialsWorkspace({
   return (
     <div className="space-y-6">
       {/* Logged-in Patient Identity & Contact Bar */}
-      <section className="rounded-3xl border border-[#1c2930]/15 bg-white p-5 sm:p-7 shadow-lg space-y-5">
+      <section className="strefa-pearl-card rounded-[26px] p-5 sm:p-7 shadow-lg space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -194,19 +194,19 @@ export default function PatientMaterialsWorkspace({
                 Lekki dostęp bez ciężkiej bazy — zapisano Twój kontakt
               </span>
             </div>
-            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-normal text-[#17232a]">
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-normal text-[#0c1324]">
               Witaj, {account.login || patient.login}
             </h2>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
               {account.phone && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-[#96794e]" />
+                  <Phone className="h-3.5 w-3.5 text-[#2563eb]" />
                   {account.phone}
                 </span>
               )}
               {account.email && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-[#96794e]" />
+                  <Mail className="h-3.5 w-3.5 text-[#2563eb]" />
                   {account.email}
                 </span>
               )}
@@ -216,7 +216,7 @@ export default function PatientMaterialsWorkspace({
                   setEditingContact((v) => !v);
                   setContactMsg('');
                 }}
-                className="inline-flex items-center gap-1 font-semibold text-[#1c2930] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 font-semibold text-[#1d4ed8] hover:underline cursor-pointer"
               >
                 <Edit3 className="h-3 w-3" />
                 Zmień login / kontakt
@@ -229,13 +229,13 @@ export default function PatientMaterialsWorkspace({
               type="button"
               onClick={handleRequestCallback}
               disabled={callbackStatus === 'sending'}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-xs font-semibold transition cursor-pointer ${
                 callbackStatus === 'sent'
                   ? 'border border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'bg-[#1c2930] text-[#f4f3ef] hover:bg-[#273842]'
+                  : 'strefa-cobalt-cta'
               }`}
             >
-              <PhoneCall className="h-3.5 w-3.5 text-[#e9d2b5]" />
+              <PhoneCall className="h-3.5 w-3.5 text-white" />
               {callbackStatus === 'sent'
                 ? 'Prośba o kontakt zapisana ✓'
                 : callbackStatus === 'sending'
@@ -246,9 +246,9 @@ export default function PatientMaterialsWorkspace({
             {showPanelShortcut && (
               <Link
                 href="/pacjent"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
+                className="inline-flex items-center gap-1.5 rounded-xl strefa-pearl-pill px-5 py-3 text-xs font-semibold transition"
               >
-                <Calendar className="h-3.5 w-3.5 text-[#96794e]" />
+                <Calendar className="h-3.5 w-3.5 text-[#2563eb]" />
                 Moje wizyty
               </Link>
             )}
@@ -257,7 +257,7 @@ export default function PatientMaterialsWorkspace({
               <button
                 type="button"
                 onClick={onLogout}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl strefa-pearl-pill px-5 py-3 text-xs font-semibold transition cursor-pointer"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Wyloguj
@@ -275,7 +275,7 @@ export default function PatientMaterialsWorkspace({
         {editingContact && (
           <form
             onSubmit={handleSaveContact}
-            className="grid gap-3 rounded-2xl border border-slate-200 bg-[#faf9f6] p-4 sm:grid-cols-3"
+            className="grid gap-3 rounded-2xl border border-slate-200 bg-white/75 p-4 sm:grid-cols-3"
           >
             <div>
               <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
@@ -286,7 +286,7 @@ export default function PatientMaterialsWorkspace({
                 required
                 value={editLogin}
                 onChange={(e) => setEditLogin(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-[#17232a]"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-[#0c1324]"
               />
             </div>
             <div>
@@ -298,7 +298,7 @@ export default function PatientMaterialsWorkspace({
                 value={editPhone}
                 onChange={(e) => setEditPhone(e.target.value)}
                 placeholder="+48 500 000 000"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-[#17232a]"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-[#0c1324]"
               />
             </div>
             <div>
@@ -310,7 +310,7 @@ export default function PatientMaterialsWorkspace({
                 value={editEmail}
                 onChange={(e) => setEditEmail(e.target.value)}
                 placeholder="twoj@email.pl"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-[#17232a]"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-[#0c1324]"
               />
             </div>
             <div className="sm:col-span-3 flex flex-wrap items-center justify-between gap-2">
@@ -326,7 +326,7 @@ export default function PatientMaterialsWorkspace({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="rounded-lg bg-[#1c2930] px-4 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-60"
+                  className="rounded-lg strefa-cobalt-cta px-4 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-60"
                 >
                   Zapisz kontakt
                 </button>
@@ -343,8 +343,8 @@ export default function PatientMaterialsWorkspace({
               onClick={() => setActiveTab('materials')}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                 activeTab === 'materials'
-                  ? 'bg-[#1c2930] text-white'
-                  : 'border border-slate-300 text-slate-700 hover:bg-slate-100'
+                  ? 'strefa-cobalt-cta'
+                  : 'strefa-pearl-pill'
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" />
@@ -355,8 +355,8 @@ export default function PatientMaterialsWorkspace({
               onClick={() => setActiveTab('journal')}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                 activeTab === 'journal'
-                  ? 'bg-[#1c2930] text-white'
-                  : 'border border-slate-300 text-slate-700 hover:bg-slate-100'
+                  ? 'strefa-cobalt-cta'
+                  : 'strefa-pearl-pill'
               }`}
             >
               <ClipboardList className="h-3.5 w-3.5" />
@@ -366,11 +366,11 @@ export default function PatientMaterialsWorkspace({
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
             <span>
-              Przeczytane: <strong className="text-[#17232a]">{account.viewedMaterials.length}</strong> /{' '}
+              Przeczytane: <strong className="text-[#0c1324]">{account.viewedMaterials.length}</strong> /{' '}
               {PATIENT_MATERIALS.length}
             </span>
             <span>
-              Checklista: <strong className="text-[#17232a]">{account.checklistDone.length}</strong> /{' '}
+              Checklista: <strong className="text-[#0c1324]">{account.checklistDone.length}</strong> /{' '}
               {totalChecklistCount}
             </span>
           </div>
@@ -380,7 +380,7 @@ export default function PatientMaterialsWorkspace({
       {activeTab === 'materials' ? (
         <section className="grid gap-6 lg:grid-cols-[340px_1fr] items-start">
           {/* Material selector sidebar */}
-          <div className="rounded-3xl border border-[#1c2930]/15 bg-white p-5 shadow-md space-y-4">
+          <div className="strefa-pearl-card rounded-[26px] p-5 shadow-md space-y-4">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
               <input
@@ -388,7 +388,7 @@ export default function PatientMaterialsWorkspace({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Szukaj w materiałach..."
-                className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] py-2.5 pl-9 pr-3 text-xs text-[#17232a] focus:border-[#96794e] focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-white/75 py-2.5 pl-9 pr-3 text-xs text-[#0c1324] focus:border-blue-300 focus:outline-none"
               />
             </div>
 
@@ -400,8 +400,8 @@ export default function PatientMaterialsWorkspace({
                   onClick={() => setCategory(cat.id)}
                   className={`rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
                     category === cat.id
-                      ? 'bg-[#1c2930] text-[#e9d2b5]'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      ? 'strefa-cobalt-cta text-white'
+                      : 'strefa-pearl-pill'
                   }`}
                 >
                   {cat.label}
@@ -425,12 +425,12 @@ export default function PatientMaterialsWorkspace({
                       onClick={() => handleSelectMaterial(item.id)}
                       className={`w-full text-left rounded-2xl border p-3.5 transition cursor-pointer ${
                         isActive
-                          ? 'border-[#1c2930] bg-[#1c2930] text-white shadow-sm'
-                          : 'border-slate-200 bg-[#faf9f6] text-[#17232a] hover:border-[#96794e]'
+                          ? 'border-blue-500/40 strefa-cobalt-cta shadow-sm'
+                          : 'border-slate-200 bg-white/75 text-[#0c1324] hover:border-blue-300'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-wider">
-                        <span className={isActive ? 'text-[#e9d2b5]' : 'text-[#96794e]'}>
+                        <span className={isActive ? 'text-white' : 'text-[#2563eb]'}>
                           {item.badge}
                         </span>
                         {isRead && (
@@ -460,17 +460,17 @@ export default function PatientMaterialsWorkspace({
           </div>
 
           {/* Full readable material view */}
-          <article className="rounded-3xl border border-[#1c2930]/15 bg-white p-6 sm:p-8 shadow-md space-y-6">
+          <article className="strefa-pearl-card rounded-[26px] p-6 sm:p-8 shadow-md space-y-6">
             <div className="space-y-3 border-b border-slate-200 pb-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f0e6] px-3 py-1 text-[11px] font-semibold text-[#7d623c]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 px-3 py-1 text-[11px] font-semibold text-[#1d4ed8]">
                   <Sparkles className="h-3.5 w-3.5" />
                   {activeMaterial.badge}
                 </span>
                 <span className="text-xs text-slate-500">{activeMaterial.readingTime}</span>
               </div>
 
-              <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-normal text-[#17232a] leading-snug">
+              <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-normal text-[#0c1324] leading-snug">
                 {activeMaterial.title}
               </h3>
               <p className="text-sm leading-relaxed text-slate-600">{activeMaterial.summary}</p>
@@ -479,7 +479,7 @@ export default function PatientMaterialsWorkspace({
             <div className="space-y-6">
               {activeMaterial.sections.map((section) => (
                 <div key={section.heading} className="space-y-2.5">
-                  <h4 className="text-base font-semibold text-[#17232a]">{section.heading}</h4>
+                  <h4 className="text-base font-semibold text-[#0c1324]">{section.heading}</h4>
                   <p className="text-sm leading-relaxed text-slate-700">{section.body}</p>
                   {section.bullets && section.bullets.length > 0 && (
                     <ul className="space-y-2 pt-1">
@@ -500,8 +500,8 @@ export default function PatientMaterialsWorkspace({
 
             {/* Interactive Checklist */}
             {activeMaterial.checklist.length > 0 && (
-              <div className="rounded-2xl border border-[#1c2930]/15 bg-[#f9f8f5] p-5 space-y-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#1c2930]">
+              <div className="rounded-2xl border border-[#c5d4ee]/80 strefa-pearl-subcard p-5 space-y-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
                   Twoja checklista do odhaczenia
                 </div>
                 <div className="space-y-2">
@@ -510,13 +510,13 @@ export default function PatientMaterialsWorkspace({
                     return (
                       <label
                         key={item.id}
-                        className="flex items-start gap-3 rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 text-sm text-[#17232a] cursor-pointer hover:border-[#96794e] transition"
+                        className="flex items-start gap-3 rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 text-sm text-[#0c1324] cursor-pointer hover:border-blue-300 transition"
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => handleToggleChecklist(item.id)}
-                          className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#1c2930]"
+                          className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#2563eb]"
                         />
                         <span className={checked ? 'line-through text-slate-400' : ''}>
                           {item.label}
@@ -530,12 +530,12 @@ export default function PatientMaterialsWorkspace({
 
             {/* Red flags */}
             {activeMaterial.redFlags.length > 0 && (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
-                  <AlertTriangle className="h-4 w-4 text-amber-700" />
+              <div className="strefa-pearl-subcard rounded-2xl border-blue-200/90 p-4 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
+                  <AlertTriangle className="h-4 w-4 text-[#2563eb]" />
                   Kiedy skontaktować się z kliniką (+48 510 432 361)
                 </div>
-                <ul className="space-y-1 text-xs text-amber-950">
+                <ul className="space-y-1 text-xs text-[#334155]">
                   {activeMaterial.redFlags.map((flag) => (
                     <li key={flag}>• {flag}</li>
                   ))}
@@ -551,9 +551,9 @@ export default function PatientMaterialsWorkspace({
                     href={activeMaterial.pdfHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#1c2930] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#273842] transition"
+                    className="inline-flex items-center gap-2 rounded-xl strefa-cobalt-cta px-4 py-2.5 text-xs font-semibold text-white  transition"
                   >
-                    <Download className="h-3.5 w-3.5 text-[#e9d2b5]" />
+                    <Download className="h-3.5 w-3.5 text-white" />
                     {activeMaterial.pdfLabel || 'Pobierz materiał PDF'}
                   </a>
                 )}
@@ -562,9 +562,9 @@ export default function PatientMaterialsWorkspace({
                     href={activeMaterial.secondaryPdfHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold text-[#17232a] hover:bg-slate-100 transition"
+                    className="inline-flex items-center gap-2 rounded-xl strefa-pearl-pill px-4 py-2.5 text-xs font-semibold transition"
                   >
-                    <Download className="h-3.5 w-3.5 text-[#96794e]" />
+                    <Download className="h-3.5 w-3.5 text-[#2563eb]" />
                     {activeMaterial.secondaryPdfLabel || 'Dodatkowy PDF'}
                   </a>
                 )}
@@ -573,14 +573,14 @@ export default function PatientMaterialsWorkspace({
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href={activeMaterial.relatedHref}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1c2930] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d4ed8] hover:underline"
                 >
                   {activeMaterial.relatedLabel}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
                   href="/rezerwacja"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#96794e]/50 bg-[#faf6ee] px-3.5 py-2 text-xs font-semibold text-[#7d623c] hover:bg-[#f2ead9] transition"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/95 strefa-pearl-pill px-5 py-3 text-xs font-semibold text-[#1d4ed8]  transition"
                 >
                   Umów konsultację
                 </Link>
@@ -593,10 +593,10 @@ export default function PatientMaterialsWorkspace({
         <section className="grid gap-6 lg:grid-cols-[1fr_1.15fr] items-start">
           <form
             onSubmit={handleAddNote}
-            className="rounded-3xl border border-[#1c2930]/15 bg-white p-6 shadow-md space-y-4"
+            className="strefa-pearl-card rounded-[26px] p-6 shadow-md space-y-4"
           >
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#17232a]">
-              <MessageSquarePlus className="h-4 w-4 text-[#96794e]" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#0c1324]">
+              <MessageSquarePlus className="h-4 w-4 text-[#2563eb]" />
               Prowadź swój notatnik pacjenta
             </div>
             <p className="text-xs leading-relaxed text-slate-600">
@@ -611,7 +611,7 @@ export default function PatientMaterialsWorkspace({
               <select
                 value={noteCategory}
                 onChange={(e) => setNoteCategory(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] px-3.5 py-2.5 text-xs text-[#17232a]"
+                className="w-full rounded-xl border border-slate-300 bg-white/75 px-3.5 py-2.5 text-xs text-[#0c1324]"
               >
                 {NOTE_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -631,29 +631,29 @@ export default function PatientMaterialsWorkspace({
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}
                 placeholder="np. Zapytać dr. Bujoka czy przed EVLT muszę odstawić aspirynę..."
-                className="w-full rounded-xl border border-slate-300 bg-[#faf9f6] p-3.5 text-sm text-[#17232a] focus:border-[#96794e] focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-white/75 p-3.5 text-sm text-[#0c1324] focus:border-blue-300 focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingNote || noteText.trim().length < 2}
-              className="inline-flex items-center gap-2 rounded-full bg-[#1c2930] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#273842] transition cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full strefa-cobalt-cta px-5 py-2.5 text-xs font-semibold text-white  transition cursor-pointer disabled:opacity-60"
             >
               {savingNote ? 'Zapisywanie...' : 'Dodaj do mojego dziennika'}
             </button>
           </form>
 
-          <div className="rounded-3xl border border-[#1c2930]/15 bg-white p-6 shadow-md space-y-4">
+          <div className="strefa-pearl-card rounded-[26px] p-6 shadow-md space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-base font-semibold text-[#17232a]">
+              <h3 className="text-base font-semibold text-[#0c1324]">
                 Zapisane wpisy ({account.notes.length})
               </h3>
               <span className="text-xs text-slate-500">Widoczne po zalogowaniu Twoim loginem</span>
             </div>
 
             {account.notes.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-[#faf9f6] p-8 text-center text-xs text-slate-500">
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-white/75 p-8 text-center text-xs text-slate-500">
                 Nie masz jeszcze żadnych wpisów. Dodaj pierwsze pytanie lub notatkę po lewej stronie.
               </div>
             ) : (
@@ -661,10 +661,10 @@ export default function PatientMaterialsWorkspace({
                 {account.notes.map((note) => (
                   <li
                     key={note.id}
-                    className="rounded-2xl border border-slate-200 bg-[#faf9f6] p-4 space-y-2"
+                    className="rounded-2xl border border-slate-200 bg-white/75 p-4 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-[#f5f0e6] px-2.5 py-0.5 text-[10px] font-semibold text-[#7d623c]">
+                      <span className="rounded-full bg-blue-50/90 border border-blue-200/80 px-2.5 py-0.5 text-[10px] font-semibold text-[#1d4ed8]">
                         {note.category}
                       </span>
                       <div className="flex items-center gap-2">
@@ -684,7 +684,7 @@ export default function PatientMaterialsWorkspace({
                         </button>
                       </div>
                     </div>
-                    <p className="text-sm leading-relaxed text-[#17232a] whitespace-pre-wrap">
+                    <p className="text-sm leading-relaxed text-[#0c1324] whitespace-pre-wrap">
                       {note.text}
                     </p>
                   </li>

@@ -25,8 +25,8 @@ export default function AddToCartButton({ service, className }: Props) {
       onClick={handleClick}
       className={
         className ||
-        `inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-          added ? 'bg-emerald-600 text-white' : 'btn-gold shadow-sm'
+        `inline-flex items-center justify-center gap-2 min-h-[44px] rounded-[14px] px-4 py-2.5 text-xs font-semibold transition cursor-pointer ${
+          added ? 'bg-[#2d3069] text-white shadow-sm' : 'shop-gold-cta font-bold'
         }`
       }
     >

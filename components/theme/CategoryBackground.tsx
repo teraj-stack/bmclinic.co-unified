@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useEffect, useState } from 'react';
 import { usePerformanceTier } from '@/lib/usePerformanceTier';
 import type { MotionStyle } from '@/lib/categoryThemes';
 
@@ -15,8 +16,13 @@ interface Props {
 
 export default function CategoryBackground({ motionStyle }: Props) {
   const tier = usePerformanceTier();
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-  if (tier === 'low') {
+  useEffect(() => {
+    setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+
+  if (reducedMotion) {
     return (
       <div
         aria-hidden
