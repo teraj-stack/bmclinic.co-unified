@@ -1,0 +1,375 @@
+/* Unified BM Clinic Skin & Mobile Adaptation for /mcml/* (Proktologia + Flebologia) */
+@layer base, components, utilities;
+
+html,
+body {
+  overflow-x: clip !important;
+  max-width: 100vw !important;
+  font-family: 'BM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  max-width: 100vw !important;
+  overflow-x: clip !important;
+}
+
+/* Sticky top BM Clinic bridge bar */
+#bm-mcml-bridge {
+  position: sticky;
+  top: 0;
+  z-index: 9998;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px clamp(14px, 4vw, 32px);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  font-family: 'BM Sans', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+}
+
+#bm-mcml-bridge .bm-bridge-left,
+#bm-mcml-bridge .bm-bridge-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#bm-mcml-bridge a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.25;
+  white-space: normal;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+/* =========================================================
+   ZONE 1: PROKTOLOGIA — DARK PETROL & TURQUOISE GLASS
+   ========================================================= */
+html[data-bm-mcml-zone='proktologia'] {
+  --background: 190 74% 6% !important;
+  --foreground: 180 100% 96% !important;
+  --card: 189 60% 10% !important;
+  --card-foreground: 180 100% 96% !important;
+  --popover: 189 60% 10% !important;
+  --popover-foreground: 180 100% 96% !important;
+  --primary: 168 78% 55% !important;
+  --primary-foreground: 190 80% 6% !important;
+  --secondary: 189 52% 14% !important;
+  --secondary-foreground: 180 85% 92% !important;
+  --muted: 189 48% 13% !important;
+  --muted-foreground: 182 32% 72% !important;
+  --accent: 188 70% 18% !important;
+  --accent-foreground: 185 95% 74% !important;
+  --border: 185 52% 24% !important;
+  --input: 185 52% 24% !important;
+  --ring: 168 78% 55% !important;
+  --gold: 168 78% 55% !important;
+  --gold-foreground: 190 80% 6% !important;
+  --gradient-primary: linear-gradient(135deg, #5eead4 0%, #2dd4bf 55%, #0d9488 100%) !important;
+  --gradient-hero: linear-gradient(160deg, #04181c 0%, #07252b 50%, #051c21 100%) !important;
+  --gradient-warm: linear-gradient(135deg, #07252b 0%, #0a2e36 100%) !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] body {
+  background-color: #04181c !important;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(45, 212, 191, 0.16), transparent 44%),
+    radial-gradient(circle at 82% 18%, rgba(103, 232, 249, 0.12), transparent 40%),
+    linear-gradient(165deg, #04181c 0%, #07252b 54%, #031317 100%) !important;
+  color: #ecfeff !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('/assets/img_002_1c4787d0222d.webp') center/cover no-repeat;
+  opacity: 0.12;
+  filter: blur(4px) saturate(0.85);
+}
+
+html[data-bm-mcml-zone='proktologia'] #bm-mcml-bridge {
+  background: rgba(4, 24, 28, 0.92);
+  border-bottom: 1px solid rgba(103, 232, 249, 0.25);
+  color: #ecfeff;
+}
+
+html[data-bm-mcml-zone='proktologia'] #bm-mcml-bridge a.bm-bridge-back {
+  background: rgba(14, 116, 144, 0.28);
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  color: #67e8f9;
+}
+
+html[data-bm-mcml-zone='proktologia'] #bm-mcml-bridge a.bm-bridge-cta {
+  background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 100%);
+  color: #04181c;
+}
+
+html[data-bm-mcml-zone='proktologia'] #bm-mcml-bridge a.bm-bridge-zone {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+}
+
+html[data-bm-mcml-zone='proktologia'] .text-gold,
+html[data-bm-mcml-zone='proktologia'] .text-amber-400,
+html[data-bm-mcml-zone='proktologia'] .text-amber-300 {
+  color: #67e8f9 !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] .bg-gold,
+html[data-bm-mcml-zone='proktologia'] .bg-gradient-gold {
+  background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 55%, #0d9488 100%) !important;
+  color: #04181c !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] .border-gold,
+html[data-bm-mcml-zone='proktologia'] [class*='border-gold'] {
+  border-color: rgba(103, 232, 249, 0.35) !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] section,
+html[data-bm-mcml-zone='proktologia'] header {
+  background-color: transparent !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] main [class*='rounded-'],
+html[data-bm-mcml-zone='proktologia'] main [class*='border'] {
+  border-color: rgba(103, 232, 249, 0.24) !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] main img {
+  border-radius: 14px;
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  filter: saturate(0.9) contrast(1.04);
+}
+
+/* =========================================================
+   ZONE 2: FLEBOLOGIA — PERŁA / ŚWIATŁO / INDIGO GLASS
+   ========================================================= */
+html[data-bm-mcml-zone='flebologia'] {
+  --background: 234 100% 97% !important;
+  --foreground: 236 44% 18% !important;
+  --card: 0 0% 100% !important;
+  --card-foreground: 236 44% 18% !important;
+  --popover: 0 0% 100% !important;
+  --popover-foreground: 236 44% 18% !important;
+  --primary: 243 75% 55% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --secondary: 234 72% 93% !important;
+  --secondary-foreground: 236 44% 22% !important;
+  --muted: 234 65% 94% !important;
+  --muted-foreground: 235 20% 42% !important;
+  --accent: 236 85% 92% !important;
+  --accent-foreground: 243 75% 42% !important;
+  --border: 234 45% 84% !important;
+  --input: 234 45% 84% !important;
+  --ring: 243 75% 55% !important;
+  --gold: 243 75% 55% !important;
+  --gold-foreground: 0 0% 100% !important;
+  --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%) !important;
+  --gradient-hero: linear-gradient(160deg, #f4f5ff 0%, #eaeefe 50%, #e1e5fc 100%) !important;
+  --gradient-warm: linear-gradient(135deg, #ffffff 0%, #f1f3ff 100%) !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] body {
+  background-color: #eef0ff !important;
+  background-image:
+    radial-gradient(circle at 14% 10%, rgba(165, 180, 252, 0.35), transparent 45%),
+    radial-gradient(circle at 86% 20%, rgba(196, 181, 253, 0.28), transparent 45%),
+    linear-gradient(165deg, #f7f8ff 0%, #ecefff 55%, #e4e8fd 100%) !important;
+  color: #1b1d42 !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('/assets/img_005_ef500f7cd8d3.webp') center/cover no-repeat;
+  opacity: 0.14;
+  filter: blur(5px) saturate(0.8) brightness(1.06);
+}
+
+html[data-bm-mcml-zone='flebologia'] #bm-mcml-bridge {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.25);
+  color: #1b1d42;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.08);
+}
+
+html[data-bm-mcml-zone='flebologia'] #bm-mcml-bridge a.bm-bridge-back {
+  background: #eef0ff;
+  border: 1px solid rgba(79, 70, 229, 0.32);
+  color: #312e81;
+}
+
+html[data-bm-mcml-zone='flebologia'] #bm-mcml-bridge a.bm-bridge-cta {
+  background: linear-gradient(135deg, #4338ca 0%, #312e81 100%);
+  color: #ffffff;
+}
+
+html[data-bm-mcml-zone='flebologia'] #bm-mcml-bridge a.bm-bridge-zone {
+  border: 1px solid rgba(79, 70, 229, 0.22);
+  color: #374151;
+}
+
+html[data-bm-mcml-zone='flebologia'] .text-gold,
+html[data-bm-mcml-zone='flebologia'] .text-amber-400,
+html[data-bm-mcml-zone='flebologia'] .text-amber-300 {
+  color: #4338ca !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] .bg-gold,
+html[data-bm-mcml-zone='flebologia'] .bg-gradient-gold {
+  background: linear-gradient(135deg, #4338ca 0%, #312e81 100%) !important;
+  color: #ffffff !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] .border-gold,
+html[data-bm-mcml-zone='flebologia'] [class*='border-gold'] {
+  border-color: rgba(79, 70, 229, 0.28) !important;
+}
+
+/* Re-theme dark sections/cards/text-white inside legacy MCML Flebologia pages onto light Pearl surface */
+html[data-bm-mcml-zone='flebologia'] #root,
+html[data-bm-mcml-zone='flebologia'] main,
+html[data-bm-mcml-zone='flebologia'] section,
+html[data-bm-mcml-zone='flebologia'] footer {
+  background-color: transparent !important;
+  color: #1b1d42;
+}
+
+html[data-bm-mcml-zone='flebologia'] #root header {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 1px solid rgba(79, 70, 229, 0.16) !important;
+  color: #1b1d42 !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] #root .bg-card,
+html[data-bm-mcml-zone='flebologia'] #root .bg-secondary,
+html[data-bm-mcml-zone='flebologia'] #root [class*='bg-black'],
+html[data-bm-mcml-zone='flebologia'] #root [class*='bg-slate-9'],
+html[data-bm-mcml-zone='flebologia'] #root [class*='bg-zinc-9'] {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #1b1d42 !important;
+  border-color: rgba(79, 70, 229, 0.2) !important;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.08);
+}
+
+html[data-bm-mcml-zone='flebologia'] #root h1,
+html[data-bm-mcml-zone='flebologia'] #root h2,
+html[data-bm-mcml-zone='flebologia'] #root h3,
+html[data-bm-mcml-zone='flebologia'] #root h4,
+html[data-bm-mcml-zone='flebologia'] #root strong {
+  color: #1b1d42 !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] #root p,
+html[data-bm-mcml-zone='flebologia'] #root li,
+html[data-bm-mcml-zone='flebologia'] #root td,
+html[data-bm-mcml-zone='flebologia'] #root th,
+html[data-bm-mcml-zone='flebologia'] #root .text-white:not(.bg-primary):not(.bg-gold):not(.bg-gradient-gold):not(button[class*='bg-primary']) {
+  color: #272b59 !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] main img {
+  border-radius: 14px;
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.1);
+}
+
+/* =========================================================
+   MOBILE ADAPTATION FOR ALL MCML SUBPAGES
+   ========================================================= */
+#root h1,
+#root h2,
+#root h3 {
+  font-family: 'BM Serif', 'Cormorant Garamond', Georgia, serif;
+}
+
+#root table {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  #bm-mcml-bridge {
+    padding: 8px 12px;
+  }
+  #bm-mcml-bridge a {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  #root main,
+  #root section,
+  #root footer {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    max-width: 100vw !important;
+  }
+  #root .container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    max-width: 100% !important;
+  }
+  #root h1 {
+    font-size: clamp(1.65rem, 6.8vw, 2.35rem) !important;
+    line-height: 1.15 !important;
+  }
+  #root h2 {
+    font-size: clamp(1.35rem, 5.2vw, 1.9rem) !important;
+    line-height: 1.2 !important;
+  }
+  #root [class*='grid-cols-2'],
+  #root [class*='grid-cols-3'],
+  #root [class*='grid-cols-4'],
+  #root [class*='md:grid-cols-'],
+  #root [class*='lg:grid-cols-'] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #root [class*='flex'] {
+    flex-wrap: wrap !important;
+  }
+  #root table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #root img,
+  #root svg,
+  #root video {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  #root button,
+  #root a[class*='btn'],
+  #root a[class*='rounded'] {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    min-height: 44px;
+    height: auto !important;
+    text-align: center;
+  }
+  #bm-back-to-menu {
+    bottom: 10px !important;
+    left: 10px !important;
+    font-size: 11px !important;
+    padding: 8px 12px !important;
+  }
+}

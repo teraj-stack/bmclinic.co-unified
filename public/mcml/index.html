@@ -83,7 +83,61 @@
   <link rel="modulepreload" crossorigin href="/mcml/assets/vendor-radix-DktCFuo6.js">
   <link rel="modulepreload" crossorigin href="/mcml/assets/vendor-motion-VgHN8kwl.js">
   <link rel="stylesheet" crossorigin href="/mcml/assets/index-reXySDo7.css">
-<link rel="manifest" href="/mcml/manifest.webmanifest"><link rel="stylesheet" href="/bm-unified-theme.css" /><script src="/bm-unified-shell.js" defer></script></head>
+<link rel="manifest" href="/mcml/manifest.webmanifest"><link rel="stylesheet" href="/bm-unified-theme.css" /><link rel="stylesheet" href="/mcml-unified-skin.css" />
+<script>
+(function(){
+  function resolveZone(path){
+    var p = (path || location.pathname || '').toLowerCase();
+    if (/(proktolog|szczelin|filac|silac|anusitis|faldy|spazm|hemoroid|lhp|odbyt)/.test(p)) return 'proktologia';
+    if (/(flebolog|evlt|clacs|skleroterap|mikroflebektom|pajaczk|zylak|nog|doppler|ceap)/.test(p)) return 'flebologia';
+    return 'default';
+  }
+  function updateMcmlZone(){
+    var z = resolveZone(location.pathname);
+    document.documentElement.setAttribute('data-bm-mcml-zone', z);
+    var backBtn = document.getElementById('bm-mcml-back-zone');
+    var ctaBtn = document.getElementById('bm-mcml-cta-zone');
+    var floatBack = document.getElementById('bm-back-to-menu');
+    if (backBtn && ctaBtn) {
+      if (z === 'proktologia') {
+        backBtn.href = '/uslugi/proktologia';
+        backBtn.textContent = '← Proktologia (BM Clinic)';
+        ctaBtn.href = '/rezerwacja?serviceId=srv-konsultacja-proktologiczna';
+        ctaBtn.textContent = 'Umów konsultację proktologiczną ↗';
+        if (floatBack) floatBack.href = '/uslugi/proktologia';
+      } else if (z === 'flebologia') {
+        backBtn.href = '/uslugi/zylaki-naczynka';
+        backBtn.textContent = '← Flebologia (BM Clinic)';
+        ctaBtn.href = '/rezerwacja?serviceId=srv-konsultacja-flebologiczna';
+        ctaBtn.textContent = 'Umów konsultację flebologiczną ↗';
+        if (floatBack) floatBack.href = '/uslugi/zylaki-naczynka';
+      } else {
+        backBtn.href = '/strefa-pacjenta';
+        backBtn.textContent = '← Strefa Pacjenta';
+        ctaBtn.href = '/rezerwacja';
+        ctaBtn.textContent = 'Umów wizytę ↗';
+        if (floatBack) floatBack.href = '/';
+      }
+    }
+  }
+  updateMcmlZone();
+  var origPush = history.pushState;
+  var origReplace = history.replaceState;
+  history.pushState = function(){ origPush.apply(this, arguments); setTimeout(updateMcmlZone, 0); };
+  history.replaceState = function(){ origReplace.apply(this, arguments); setTimeout(updateMcmlZone, 0); };
+  window.addEventListener('popstate', updateMcmlZone);
+  window.addEventListener('hashchange', updateMcmlZone);
+  document.addEventListener('DOMContentLoaded', function(){
+    if (!document.getElementById('bm-mcml-bridge') && document.body) {
+      var bar = document.createElement('div');
+      bar.id = 'bm-mcml-bridge';
+      bar.innerHTML = '<div class="bm-bridge-left"><a id="bm-mcml-back-zone" class="bm-bridge-back" href="/">← BM Clinic</a><a class="bm-bridge-zone" href="/strefa-pacjenta">Strefa Pacjenta</a></div><div class="bm-bridge-right"><a id="bm-mcml-cta-zone" class="bm-bridge-cta" href="/rezerwacja">Umów wizytę ↗</a></div>';
+      document.body.insertBefore(bar, document.body.firstChild);
+      updateMcmlZone();
+    }
+  });
+})();
+</script><script src="/bm-unified-shell.js" defer></script><script src="/bm-haptic-sound.js" defer></script></head>
   <body>
     <a
       id="bm-back-to-menu"
