@@ -38,7 +38,7 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  if (pathname?.startsWith('/cml') || pathname?.startsWith('/lp/medycyna-estetyczna')) return null;
+  if (pathname?.startsWith('/cml') || pathname?.startsWith('/lp/medycyna-estetyczna') || pathname?.startsWith('/lp/proktologia')) return null;
 
   return (
     <header className="sticky top-0 z-50 w-full">
