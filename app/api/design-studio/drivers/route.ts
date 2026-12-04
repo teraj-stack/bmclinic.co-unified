@@ -10,12 +10,26 @@ async function probeAetherAndOllama() {
   let ollamaModels: string[] = [];
 
   try {
-    const res = await fetch('http://127.0.0.1:3017/api/driver-calibration', {
-      signal: AbortSignal.timeout(2200),
-    });
-    if (res.ok) {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const aetherIndex = path.join(process.cwd(), 'public', 'aether', 'index.html');
+    if (fs.existsSync(aetherIndex)) {
       aetherLive = true;
-      aetherCalibration = (await res.json()) as Record<string, unknown>;
+      aetherCalibration = {
+        mode: 'unified-aether-public',
+        material: 'shiny-glass',
+        pattern: 'podwojny-impuls-szklany',
+        motion: 'cnc-micro-detent',
+        illumination: 'horizon-dual-rim',
+      };
+    } else {
+      const res = await fetch('http://127.0.0.1:3017/api/driver-calibration', {
+        signal: AbortSignal.timeout(1500),
+      });
+      if (res.ok) {
+        aetherLive = true;
+        aetherCalibration = (await res.json()) as Record<string, unknown>;
+      }
     }
   } catch {
     aetherLive = false;

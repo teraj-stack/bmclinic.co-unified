@@ -21,7 +21,9 @@ export async function GET() {
 }
 
 interface CreateProjectPayload {
-  action?: 'create' | 'regenerate-all' | 'run-automation';
+  action?: 'create' | 'regenerate-all' | 'run-automation' | 'enrich' | 'clone-variant';
+  hapticProfile?: string;
+  viscosityMs?: number;
   id?: string;
   title?: string;
   subtitle?: string;
@@ -50,6 +52,112 @@ export async function POST(req: NextRequest) {
       );
     }
     const current = readProjects();
+
+    if (body.action === 'enrich' && body.id) {
+      let updatedItem: DesignGalleryItem | null = null;
+      const updated = current.map((item) => {
+        if (item.id !== body.id) return item;
+        const nextPalette: GalleryProjectPalette = {
+          bg: body.palette?.bg || item.palette.bg,
+          surface: body.palette?.surface || item.palette.surface,
+          accent: body.palette?.accent || item.palette.accent,
+          text: body.palette?.text || item.palette.text,
+          muted: body.palette?.muted || item.palette.muted,
+        };
+        const nextAnim = body.animationMode || item.animationMode;
+        const nextBtn = body.buttonStyle || item.buttonStyle;
+        const nextKit = body.kitTarget || item.kitTarget;
+        const nextHaptic = body.hapticProfile || item.hapticProfile || 'crystal-glass-tap-9ms';
+        const nextVisc = typeof body.viscosityMs === 'number' ? body.viscosityMs : (item.viscosityMs || 340);
+        const codeBundle = buildCompleteFrontendBundle({
+          id: item.id,
+          title: body.title || item.title,
+          subtitle: body.subtitle || item.subtitle,
+          imageUrl: item.imageUrl,
+          animationMode: nextAnim,
+          kitTarget: nextKit,
+          buttonStyle: nextBtn,
+          palette: nextPalette,
+          hapticProfile: nextHaptic,
+          viscosityMs: nextVisc,
+        });
+        updatedItem = {
+          ...item,
+          title: body.title || item.title,
+          subtitle: body.subtitle || item.subtitle,
+          animationMode: nextAnim,
+          buttonStyle: nextBtn,
+          kitTarget: nextKit,
+          palette: nextPalette,
+          hapticProfile: nextHaptic,
+          viscosityMs: nextVisc,
+          codeBundle,
+          automationLog: [
+            ...item.automationLog.slice(-3),
+            `[WZBOGACONO ${new Date().toLocaleTimeString('pl-PL')}] ${nextPalette.accent} · ${nextAnim} · ${nextHaptic} · ${nextVisc}ms`,
+          ],
+        };
+        return updatedItem;
+      });
+      if (!updatedItem) {
+        return NextResponse.json({ ok: false, error: 'Nie znaleziono projektu do wzbogacenia.' }, { status: 404 });
+      }
+      writeProjects(updated);
+      return NextResponse.json({ ok: true, item: updatedItem, count: updated.length, projects: updated });
+    }
+
+    if (body.action === 'clone-variant' && body.id) {
+      const source = current.find((item) => item.id === body.id);
+      if (!source) {
+        return NextResponse.json({ ok: false, error: 'Nie znaleziono wzorca bazowego.' }, { status: 404 });
+      }
+      const newId = `variant-${Date.now()}`;
+      const nextPalette: GalleryProjectPalette = {
+        bg: body.palette?.bg || source.palette.bg,
+        surface: body.palette?.surface || source.palette.surface,
+        accent: body.palette?.accent || source.palette.accent,
+        text: body.palette?.text || source.palette.text,
+        muted: body.palette?.muted || source.palette.muted,
+      };
+      const nextAnim = body.animationMode || source.animationMode;
+      const nextBtn = body.buttonStyle || source.buttonStyle;
+      const nextKit = body.kitTarget || source.kitTarget;
+      const nextHaptic = body.hapticProfile || source.hapticProfile || 'crystal-glass-tap-9ms';
+      const nextVisc = typeof body.viscosityMs === 'number' ? body.viscosityMs : (source.viscosityMs || 340);
+      const nextTitle = (body.title || `${source.title} (Wariant ${nextAnim})`).trim();
+      const cloned: DesignGalleryItem = {
+        ...source,
+        id: newId,
+        category: 'uploaded',
+        title: nextTitle,
+        subtitle: body.subtitle || source.subtitle,
+        animationMode: nextAnim,
+        buttonStyle: nextBtn,
+        kitTarget: nextKit,
+        palette: nextPalette,
+        hapticProfile: nextHaptic,
+        viscosityMs: nextVisc,
+        createdAt: new Date().toISOString(),
+        automationLog: [
+          `[WARIANT ${new Date().toLocaleTimeString('pl-PL')}] Sklonowano z ${source.id} → ${nextHaptic} (${nextVisc}ms)`,
+        ],
+        codeBundle: buildCompleteFrontendBundle({
+          id: newId,
+          title: nextTitle,
+          subtitle: body.subtitle || source.subtitle,
+          imageUrl: source.imageUrl,
+          animationMode: nextAnim,
+          kitTarget: nextKit,
+          buttonStyle: nextBtn,
+          palette: nextPalette,
+          hapticProfile: nextHaptic,
+          viscosityMs: nextVisc,
+        }),
+      };
+      const next = [cloned, ...current];
+      writeProjects(next);
+      return NextResponse.json({ ok: true, item: cloned, count: next.length, projects: next }, { status: 201 });
+    }
 
     if (body.action === 'regenerate-all') {
       const updated = current.map((item) => {

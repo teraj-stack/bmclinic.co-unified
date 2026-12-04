@@ -37,6 +37,8 @@ export interface DesignGalleryItem {
   buttonStyle: 'cnc-3d-tactile' | 'pill-primary' | 'ghost-glass' | 'split-badge';
   palette: GalleryProjectPalette;
   wcagContrast: string;
+  hapticProfile?: string;
+  viscosityMs?: number;
   createdAt: string;
   automationLog: string[];
   codeBundle: GeneratedCodeBundle;
@@ -73,6 +75,8 @@ export function buildCompleteFrontendBundle(input: {
   kitTarget: 'web-kit' | 'mobile-kit' | 'hybrid';
   buttonStyle: 'cnc-3d-tactile' | 'pill-primary' | 'ghost-glass' | 'split-badge';
   palette: GalleryProjectPalette;
+  hapticProfile?: string;
+  viscosityMs?: number;
 }): GeneratedCodeBundle {
   const safeSlug =
     input.title
@@ -286,9 +290,10 @@ export default function App() {
       background: linear-gradient(135deg, ${input.palette.accent}, #f4e6cf);
       color: ${input.palette.bg};
       box-shadow: ${buttonShadow};
-      transition: transform .18s ease, filter .18s ease;
+      transition: box-shadow ${input.viscosityMs || 340}ms ease, filter ${input.viscosityMs || 340}ms ease, transform 95ms ease;
     }
-    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary:hover { transform: none; filter: brightness(1.06); }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.985); }
     .btn-secondary {
       border: 1px solid rgba(255,255,255,0.22); cursor: pointer; font-weight: 600; font-size: 13px;
       padding: 14px 22px; border-radius: 14px; background: rgba(255,255,255,0.06); color: ${input.palette.text};
@@ -332,9 +337,33 @@ export default function App() {
     <section class="grid3">
       <div class="card"><small>Pakiet docelowy</small><strong>${input.kitTarget}</strong></div>
       <div class="card"><small>Silnik animacji :3017</small><strong>${input.animationMode}</strong></div>
-      <div class="card"><small>Wariant przycisku</small><strong>${input.buttonStyle}</strong></div>
+      <div class="card"><small>Haptyka &amp; Lepkość</small><strong>${input.hapticProfile || 'crystal-glass-tap-9ms'} · ${input.viscosityMs || 340} ms</strong></div>
     </section>
   </div>
+  <script>
+    (function(){
+      var profile = '${input.hapticProfile || 'crystal-glass-tap-9ms'}';
+      var freqs = {'crystal-glass-tap-9ms':[108,64,9,0.28],'velvet-clinic-chime-15ms':[64,46,15,0.08],'titanium-whisper-7ms':[74,41,7,0.11],'anodized-relay-9ms':[68,38,9,0.19],'deep-sub-pulse-16ms':[52,28,16,0.06],'hifi-steel-86hz':[86,36,11,0.32]};
+      var ac = null;
+      function ping(){
+        try{ if(navigator.vibrate) navigator.vibrate(7); }catch(e){}
+        try{
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if(!AudioCtx) return;
+          if(!ac) ac = new AudioCtx();
+          if(ac.state === 'suspended') ac.resume();
+          var sp = freqs[profile] || freqs['crystal-glass-tap-9ms'];
+          var now = ac.currentTime, dur = sp[2]/1000 + 0.008;
+          var o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+          o.type = 'sine'; o.frequency.setValueAtTime(sp[0], now); o.frequency.exponentialRampToValueAtTime(sp[1], now + dur);
+          lp.type = 'lowpass'; lp.frequency.setValueAtTime(240, now);
+          g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.4, now + 0.001); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + dur + 0.004);
+        }catch(e){}
+      }
+      document.querySelectorAll('button').forEach(function(b){ b.addEventListener('pointerdown', ping); });
+    })();
+  </script>
 </body>
 </html>`;
 
@@ -390,9 +419,96 @@ function createInitialProjects(): DesignGalleryItem[] {
     animationMode: AetherAnimationMode;
     kitTarget: 'web-kit' | 'mobile-kit' | 'hybrid';
     buttonStyle: 'cnc-3d-tactile' | 'pill-primary' | 'ghost-glass' | 'split-badge';
+    hapticProfile?: string;
+    viscosityMs?: number;
     palette: GalleryProjectPalette;
     wcagContrast: string;
   }> = [
+    {
+      id: 'bm-dept-chirurgia',
+      title: '01 · Chirurgia Ogólna — Pistacja, Tafla Szkła & Liquid Chrome',
+      subtitle:
+        'Zatwierdzony motyw Chirurgii Ogólnej (/uslugi/chirurgia-ogolna): pastelowa pistacja, ciągła tafla mrożonego szkła, detale Liquid Chrome i wypukłe przyciski 3D.',
+      imageUrl: '/assets/departments/img_006_92a33585a99d.webp',
+      aspectRatio: '16:9',
+      animationMode: 'border-beam',
+      kitTarget: 'hybrid',
+      buttonStyle: 'split-badge',
+      hapticProfile: 'crystal-glass-tap-9ms',
+      viscosityMs: 340,
+      palette: {
+        bg: '#edf4ec',
+        surface: '#f3faf0',
+        accent: '#204236',
+        text: '#122921',
+        muted: '#3c594e',
+      },
+      wcagContrast: '12.6:1 (WCAG AAA)',
+    },
+    {
+      id: 'bm-dept-proktologia',
+      title: '02 · Proktologia — Emerald Hologram & Obsidian Glass',
+      subtitle:
+        'Dyskretny motyw Proktologii (/uslugi/proktologia): szmaragdowo-turkusowa tafla o łagodnym kontraście i wysokim komforcie wizyty.',
+      imageUrl: '/assets/departments/img_002_1c4787d0222d.webp',
+      aspectRatio: '16:9',
+      animationMode: 'etch-breathe',
+      kitTarget: 'hybrid',
+      buttonStyle: 'ghost-glass',
+      hapticProfile: 'velvet-clinic-chime-15ms',
+      viscosityMs: 340,
+      palette: {
+        bg: '#04181e',
+        surface: '#0b2831',
+        accent: '#20ccbc',
+        text: '#ebfaf7',
+        muted: '#9fd0ca',
+      },
+      wcagContrast: '13.2:1 (WCAG AAA)',
+    },
+    {
+      id: 'bm-dept-flebologia',
+      title: '03 · Flebologia — Perłowa Lawenda & Pudrowy Róż',
+      subtitle:
+        'Jasny perłowo-lawendowy interfejs (/uslugi/zylaki-naczynka) pod USG Doppler, EVLT i zabiegi na pajączki naczyniowe.',
+      imageUrl: '/assets/departments/img_005_ef500f7cd8d3.webp',
+      aspectRatio: '16:9',
+      animationMode: 'shimmer-glass',
+      kitTarget: 'hybrid',
+      buttonStyle: 'pill-primary',
+      hapticProfile: 'titanium-whisper-7ms',
+      viscosityMs: 280,
+      palette: {
+        bg: '#ede9fe',
+        surface: '#ffffff',
+        accent: '#2d3069',
+        text: '#1b1d42',
+        muted: '#52577a',
+      },
+      wcagContrast: '11.9:1 (WCAG AAA)',
+    },
+    {
+      id: 'bm-dept-estetyka',
+      title: '04 · Medycyna Estetyczna — Obsidian Gold & Zimna Plazma',
+      subtitle:
+        'Strefa laserowa (/medycyna-estetyczna): głęboki obsydian, złoto szampańskie oraz akcenty zimnej plazmy dla 11 technologii.',
+      imageUrl: '/assets/departments/hd_007.webp',
+      aspectRatio: '16:9',
+      animationMode: 'prism-sweep',
+      kitTarget: 'hybrid',
+      buttonStyle: 'cnc-3d-tactile',
+      hapticProfile: 'crystal-glass-tap-9ms',
+      viscosityMs: 340,
+      palette: {
+        bg: '#090d16',
+        surface: '#111827',
+        accent: '#fcd34d',
+        text: '#f8fafc',
+        muted: '#cbd5e1',
+      },
+      wcagContrast: '13.8:1 (WCAG AAA)',
+    },
+
     {
       id: 'model-aether-cockpit',
       title: 'Aether Cockpit — Dark Emerald & Gold',
@@ -587,7 +703,16 @@ export function readProjects(): DesignGalleryItem[] {
     const raw = fs.readFileSync(PROJECTS_FILE, 'utf8');
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed as DesignGalleryItem[];
+      const existing = parsed as DesignGalleryItem[];
+      const existingIds = new Set(existing.map((item) => item.id));
+      const seeded = createInitialProjects();
+      const missingSeeds = seeded.filter((item) => !existingIds.has(item.id));
+      if (missingSeeds.length > 0) {
+        const merged = [...missingSeeds, ...existing];
+        fs.writeFileSync(PROJECTS_FILE, JSON.stringify(merged, null, 2), 'utf8');
+        return merged;
+      }
+      return existing;
     }
   } catch {
     // Re-seed if corrupted

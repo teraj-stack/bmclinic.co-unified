@@ -454,7 +454,7 @@
         background-image: radial-gradient(circle at 50% 45%, #0c1222 0%, #03050a 72%) !important;
       }
       .mn-node-root {
-        padding: 32px 44px !important;
+        padding: 40px 58px !important;
         min-width: 420px !important;
         border-radius: 26px !important;
         border: 3px solid #020617 !important;
@@ -472,7 +472,7 @@
       }
       .mn-node-root .mn-root-title,
       .mn-node-root .mn-title {
-        font-size: 58px !important;
+        font-size: 76px !important;
         font-weight: 900 !important;
         line-height: 1.08 !important;
         letter-spacing: -0.015em;
@@ -480,15 +480,15 @@
       }
       .mn-node-root .mn-root-sub,
       .mn-node-root .mn-subtitle {
-        font-size: 24px !important;
+        font-size: 32px !important;
         font-weight: 700 !important;
         opacity: 0.94 !important;
       }
       .mn-node-branch {
-        padding: 24px 32px !important;
+        padding: 28px 40px !important;
         border-radius: 22px !important;
         border: 2.5px solid #020617 !important;
-        font-size: 46px !important;
+        font-size: 62px !important;
         font-weight: 900 !important;
         line-height: 1.12 !important;
         box-shadow:
@@ -504,19 +504,19 @@
         transform: translateY(2px) scale(0.98) !important;
       }
       .mn-node-branch .mn-branch-title {
-        font-size: 46px !important;
+        font-size: 62px !important;
         font-weight: 900 !important;
         line-height: 1.12 !important;
         text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.3);
       }
       .mn-node-branch .mn-branch-count {
-        font-size: 20px !important;
+        font-size: 26px !important;
         font-weight: 800 !important;
         padding: 3px 9px !important;
         border-radius: 999px !important;
       }
       .mn-node-task {
-        padding: 22px 26px !important;
+        padding: 26px 34px !important;
         border-radius: 18px !important;
         border: 2.5px solid #020617 !important;
         box-shadow:
@@ -532,7 +532,7 @@
         transform: translateY(2px) scale(0.985) !important;
       }
       .mn-task-title {
-        font-size: 38px !important;
+        font-size: 52px !important;
         font-weight: 900 !important;
         line-height: 1.14 !important;
         letter-spacing: -0.02em !important;
@@ -543,24 +543,24 @@
         overflow: hidden !important;
       }
       .mn-task-meta {
-        font-size: 14px !important;
+        font-size: 18px !important;
         font-weight: 600 !important;
         margin-top: 5px !important;
         gap: 6px !important;
         opacity: 0.95 !important;
       }
       .mn-check {
-        width: 22px !important;
-        height: 22px !important;
-        min-width: 22px !important;
-        font-size: 13px !important;
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        font-size: 16px !important;
       }
       .mn-preview-pill {
-        font-size: 12px !important;
-        padding: 2px 8px !important;
+        font-size: 15px !important;
+        padding: 4px 12px !important;
       }
       .mn-open-link {
-        font-size: 12px !important;
+        font-size: 15px !important;
       }
       .mindmap-edges path.mindmap-edge {
         vector-effect: non-scaling-stroke;
@@ -900,6 +900,10 @@
 
   function openFullscreenPreview(task) {
     if (!task || !task.url) return;
+    if (/\/(taskkill|vault)(\/|\?|$)/.test(task.url)) {
+      window.open(task.url, "_blank", "noopener");
+      return;
+    }
     const existing = document.getElementById("mm-fullscreen-modal");
     if (existing) existing.remove();
     const modal = document.createElement("div");
@@ -2374,16 +2378,30 @@
       walkBranch(activeBranchNode);
     }
 
-    const allPreviewTasks = list.filter((t) => t.url);
+    const inferPreviewUrl = (task) => {
+      if (!task) return "http://localhost:3000/";
+      if (task.url) return task.url;
+      const hay = ((task.title || "") + " " + (task.body || "") + " " + (task.labels || []).join(" ")).toLowerCase();
+      if (hay.includes("rezerw") || hay.includes("kalendarz") || hay.includes("termin")) return "http://localhost:3000/rezerwacja";
+      if (hay.includes("proktolog")) return "http://localhost:3000/uslugi/proktologia";
+      if (hay.includes("flebolog") || hay.includes("żylak")) return "http://localhost:3000/uslugi/zylaki-naczynka";
+      if (hay.includes("chirurg")) return "http://localhost:3000/uslugi/chirurgia-ogolna";
+      if (hay.includes("estetycz") || hay.includes("bmclinics.ai")) return "http://localhost:3000/bmclinics-ai";
+      if (hay.includes("aether") || hay.includes("hapty")) return "http://localhost:3022/aether/";
+      if (hay.includes("design studio")) return "http://localhost:3022/design-studio";
+      if (hay.includes("cennik") || hay.includes("zapłać")) return "http://localhost:3000/cennik";
+      return "http://localhost:3000/";
+    };
+    const allPreviewTasks = list.map((t) => (t.url ? t : { ...t, url: inferPreviewUrl(t) }));
     const previewTasks =
       mindmapFocusOnly && activeBranchTaskIds.size
-        ? allPreviewTasks.filter((t) => activeBranchTaskIds.has(t.id))
+        ? allPreviewTasks.filter((t) => activeBranchTaskIds.has(t.id) || t.id === mindmapPreviewTaskId)
         : allPreviewTasks;
     if (!mindmapPreviewTaskId && previewTasks.length) {
       mindmapPreviewTaskId = previewTasks[0].id;
     }
     const activePreviewTask =
-      previewTasks.find((t) => t.id === mindmapPreviewTaskId && t.url) || previewTasks[0] || null;
+      allPreviewTasks.find((t) => t.id === mindmapPreviewTaskId) || previewTasks[0] || null;
     if (activePreviewTask) {
       mindmapPreviewTaskId = activePreviewTask.id;
     }
@@ -2447,7 +2465,8 @@
             <span class="mindmap-zoom-pct" id="mm-zoom-pct">${Math.round(mindmapTransform.scale * 100)}%</span>
             <button type="button" id="mm-zoom-in" title="Powiększ">+</button>
           </div>
-          <button type="button" id="mm-fit" class="btn btn-secondary" title="Dopasuj mapę do ekranu">Dopasuj</button>
+          <button type="button" id="mm-fit" class="btn btn-secondary" title="Dopasuj całą mapę do ekranu">Dopasuj całość</button>
+          <a href="/taskkill/index.html?map=${encodeURIComponent(ACTIVE_MAP_ID)}" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration:none" title="Otwórz samo drzewo bez menu w osobnym oknie">↗ Nowe okno</a>
           <button type="button" id="mm-export-svg" class="btn btn-secondary" title="Pobierz wektorowy plik SVG">Eksport SVG</button>
         </div>
       </div>
@@ -2480,6 +2499,13 @@
                   <a href="${escapeHtml(activePreviewTask.url)}" target="_blank" rel="noopener" title="Otwórz w nowej karcie">↗</a>
                 </div>
               </div>
+              ${/\/(taskkill|vault)(\/|\?|$)/.test(activePreviewTask.url || "") ? `
+                <div style="padding:18px;border:1px dashed rgba(255,255,255,0.22);border-radius:10px;background:rgba(15,23,42,0.55);font-size:12px;line-height:1.55;color:#cbd5e1">
+                  <strong>Podgląd chroniony przed zapętleniem</strong>
+                  <p style="margin:6px 0 12px">Ten moduł (${escapeHtml(activePreviewTask.url)}) nie jest zagnieżdżany wewnątrz samego siebie, aby uniknąć wielokrotnego menu i pomniejszania.</p>
+                  <a href="${escapeHtml(activePreviewTask.url)}" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-flex;text-decoration:none">↗ Otwórz bezpośrednio w nowej karcie</a>
+                </div>
+              ` : `
               <div class="mm-preview-dual">
                 <div class="mm-preview-frame-wrap" id="mm-prev-frame-wrap" title="Desktop — pinch = zoom, 2 palce = przesuwanie, klik = pełny ekran">
                   <iframe id="mm-prev-iframe" src="${escapeHtml(activePreviewTask.url)}${mindmapPreviewReloadNonce ? (activePreviewTask.url.includes("?") ? "&" : "?") + "_r=" + mindmapPreviewReloadNonce : ""}"></iframe>
@@ -2489,7 +2515,7 @@
                   <div class="mm-preview-phone-notch"></div>
                   <iframe id="mm-prev-phone-iframe" src="${escapeHtml(activePreviewTask.url)}${mindmapPreviewReloadNonce ? (activePreviewTask.url.includes("?") ? "&" : "?") + "_r=" + mindmapPreviewReloadNonce : ""}"></iframe>
                 </div>
-              </div>
+              </div>`}
             </div>
             ${activePreviewTask.body ? `<div class="mm-preview-desc">${escapeHtml(activePreviewTask.body)}</div>` : ""}
           ` : ""}
@@ -3009,13 +3035,9 @@
         el.addEventListener("click", (ev) => {
           ev.stopPropagation();
           if (suppressNextClick) { suppressNextClick = false; return; }
-          if (t.url) {
-            mindmapPreviewTaskId = t.id;
-            mindmapPreviewOpen = true;
-            render();
-          } else {
-            openFocusDrawer(t);
-          }
+          mindmapPreviewTaskId = t.id;
+          mindmapPreviewOpen = true;
+          render();
         });
         el.addEventListener("dblclick", (ev) => {
           ev.stopPropagation();
@@ -3219,7 +3241,7 @@
       return true;
     }
 
-    const MIN_SCALE = 0.15;
+    const MIN_SCALE = 0.06;
     const MAX_SCALE = 3.0;
 
     function zoomAtPoint(clientX, clientY, factor) {

@@ -1,6 +1,345 @@
 {
-  "positions": {},
-  "media": {},
+  "positions": {
+    "label:balanced": {
+      "root": {
+        "x": 0,
+        "y": 0
+      },
+      "branch-label-1. Landingi": {
+        "x": 767,
+        "y": -6045
+      },
+      "task-11": {
+        "x": 3173,
+        "y": -7801
+      },
+      "task-12": {
+        "x": 3949,
+        "y": -7063
+      },
+      "task-13": {
+        "x": 4324,
+        "y": -6222
+      },
+      "task-14": {
+        "x": 4176,
+        "y": -5270
+      },
+      "branch-label-5. Zakup Wizyty": {
+        "x": 2402,
+        "y": -3718
+      },
+      "task-51": {
+        "x": 3412,
+        "y": -3718
+      },
+      "branch-label-Klinika — Gotowe": {
+        "x": 3623,
+        "y": -2578
+      },
+      "task-101": {
+        "x": 4654,
+        "y": -3628
+      },
+      "task-102": {
+        "x": 4634,
+        "y": -3188
+      },
+      "task-103": {
+        "x": 5359,
+        "y": -2955
+      },
+      "task-104": {
+        "x": 4634,
+        "y": -2369
+      },
+      "task-105": {
+        "x": 4634,
+        "y": -1952
+      },
+      "task-106": {
+        "x": 4614,
+        "y": -1520
+      },
+      "branch-label-Narzędzia i Ochrona": {
+        "x": -4196,
+        "y": 1586
+      },
+      "task-401": {
+        "x": -5290,
+        "y": 916
+      },
+      "task-402": {
+        "x": -5270,
+        "y": 1201
+      },
+      "task-403": {
+        "x": -5270,
+        "y": 1478
+      },
+      "task-404": {
+        "x": -5270,
+        "y": 1740
+      },
+      "task-405": {
+        "x": -5270,
+        "y": 2002
+      },
+      "task-406": {
+        "x": -5270,
+        "y": 2264
+      },
+      "branch-label-CRM i Marketing": {
+        "x": -4254,
+        "y": 3288
+      },
+      "task-61": {
+        "x": -5264,
+        "y": 3157
+      },
+      "task-62": {
+        "x": -5244,
+        "y": 3427
+      },
+      "branch-label-Kreator i RODO": {
+        "x": -3420,
+        "y": 4514
+      },
+      "task-71": {
+        "x": -4389,
+        "y": 4221
+      },
+      "task-72": {
+        "x": -4409,
+        "y": 4506
+      },
+      "task-73": {
+        "x": -4409,
+        "y": 4799
+      },
+      "branch-label-2. Kontakt i Sklep": {
+        "x": -1658,
+        "y": -3918
+      },
+      "task-21": {
+        "x": -2731,
+        "y": -3918
+      },
+      "branch-label-3. Strona Główna": {
+        "x": -1616,
+        "y": -3341
+      },
+      "task-31": {
+        "x": -2647,
+        "y": -3341
+      },
+      "branch-label-4. Specjalizacje": {
+        "x": -5450,
+        "y": -1927
+      },
+      "task-41": {
+        "x": -6481,
+        "y": -3031
+      },
+      "task-42": {
+        "x": -6481,
+        "y": -2583
+      },
+      "task-43": {
+        "x": -6461,
+        "y": -2143
+      },
+      "task-44": {
+        "x": -6481,
+        "y": -1703
+      },
+      "task-45": {
+        "x": -6481,
+        "y": -1255
+      },
+      "branch-label-Holding — Gotowe": {
+        "x": 8674,
+        "y": 6025
+      },
+      "task-201": {
+        "x": 7643,
+        "y": 5763
+      },
+      "task-202": {
+        "x": 7663,
+        "y": 6033
+      },
+      "task-203": {
+        "x": 7683,
+        "y": 6295
+      },
+      "branch-label-Chronos — Gotowe": {
+        "x": 6586,
+        "y": -525
+      },
+      "task-301": {
+        "x": 7617,
+        "y": -1087
+      },
+      "task-302": {
+        "x": 7617,
+        "y": -794
+      },
+      "task-303": {
+        "x": 7597,
+        "y": -509
+      },
+      "task-304": {
+        "x": 7577,
+        "y": -232
+      },
+      "task-503": {
+        "x": 7597,
+        "y": 45
+      },
+      "branch-label-Do Uzupełnienia": {
+        "x": -5653,
+        "y": -411
+      },
+      "task-501": {
+        "x": -4625,
+        "y": -1272
+      },
+      "task-502": {
+        "x": -4645,
+        "y": -987
+      },
+      "task-504": {
+        "x": -4665,
+        "y": -695
+      },
+      "task-505": {
+        "x": -4665,
+        "y": -403
+      },
+      "task-506": {
+        "x": -4645,
+        "y": -126
+      },
+      "task-507": {
+        "x": -4645,
+        "y": 151
+      },
+      "task-508": {
+        "x": -4665,
+        "y": 443
+      },
+      "branch-label-✂️ SEPARACJA MODUŁÓW (:3022)": {
+        "x": 3074,
+        "y": 5814
+      },
+      "task-800": {
+        "x": 4357,
+        "y": 5814
+      },
+      "task-801": {
+        "x": 5212,
+        "y": 4726
+      },
+      "task-802": {
+        "x": 5212,
+        "y": 5004
+      },
+      "task-803": {
+        "x": 5192,
+        "y": 5274
+      },
+      "task-804": {
+        "x": 5192,
+        "y": 5536
+      },
+      "task-805": {
+        "x": 5212,
+        "y": 5806
+      },
+      "task-806": {
+        "x": 5192,
+        "y": 6076
+      },
+      "task-807": {
+        "x": 5212,
+        "y": 6346
+      },
+      "task-808": {
+        "x": 5212,
+        "y": 6624
+      },
+      "task-809": {
+        "x": 5212,
+        "y": 6902
+      }
+    }
+  },
+  "media": {
+    "root": {
+      "image": "/preview-thumbs/hd_091.webp"
+    },
+    "branch-label-3. Strona Główna": {
+      "image": "/preview-thumbs/hd_091.webp"
+    },
+    "branch-label-4. Specjalizacje": {
+      "image": "/preview-thumbs/hero-clinic-lobby.webp"
+    },
+    "branch-label-Klinika — Gotowe": {
+      "image": "/preview-thumbs/tarcza-dobry-wynik.jpg"
+    },
+    "branch-label-Do Uzupełnienia": {
+      "emoji": "🛠️"
+    },
+    "task-31": {
+      "image": "/preview-thumbs/hd_091.webp"
+    },
+    "task-101": {
+      "image": "/preview-thumbs/hd_091.webp"
+    },
+    "task-41": {
+      "image": "/preview-thumbs/img_002_1c4787d0222d.webp"
+    },
+    "task-42": {
+      "image": "/preview-thumbs/img_005_ef500f7cd8d3.webp"
+    },
+    "task-43": {
+      "image": "/preview-thumbs/img_006_92a33585a99d.webp"
+    },
+    "task-44": {
+      "image": "/preview-thumbs/hero-clinic-lobby.webp"
+    },
+    "task-45": {
+      "image": "/preview-thumbs/ikona-skora.webp"
+    },
+    "task-102": {
+      "image": "/preview-thumbs/ikona-bezpieczenstwo.webp"
+    },
+    "task-103": {
+      "image": "/preview-thumbs/tarcza-dobry-wynik.jpg"
+    },
+    "task-104": {
+      "image": "/preview-thumbs/ikona-kontur.webp"
+    },
+    "task-105": {
+      "image": "/preview-thumbs/tarcza-dobry-wynik.jpg"
+    },
+    "task-106": {
+      "image": "/preview-thumbs/ikona-bezpieczenstwo.webp"
+    },
+    "task-11": {
+      "image": "/preview-thumbs/ikona-przebarwienia.webp"
+    },
+    "task-12": {
+      "image": "/preview-thumbs/ikona-skora.webp"
+    },
+    "task-13": {
+      "image": "/preview-thumbs/tarcza-dobry-wynik.jpg"
+    },
+    "task-14": {
+      "image": "/preview-thumbs/ikona-bezpieczenstwo.webp"
+    }
+  },
   "bg": "dark",
-  "updatedAt": 1796316112593
+  "updatedAt": 1796350369331
 }

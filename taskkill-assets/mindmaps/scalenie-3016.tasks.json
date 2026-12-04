@@ -1,63 +1,48 @@
 [
   {
     "id": 11,
-    "title": "🌐 Twój Problem",
-    "body": "Zewnętrzny segment naprowadzający pacjentów z wyszukiwań objawowych bezpośrednio w kierunku Sky Lobby i bramki rezerwacji.",
+    "title": "✨ Landing Page Estetyka (Od czego zacząć)",
+    "body": "Aktywny minimalistyczny landing page Medycyny Estetycznej (/lp/medycyna-estetyczna) prowadzący do konsultacji i Sky Lobby.",
     "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
     "labels": [
       "1. Landingi"
     ],
-    "assignee": "Janek + Milenka",
-    "startDate": "2026-11-27",
-    "endDate": "2026-11-27",
-    "url": "http://localhost:3000/twoj-problem"
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/lp/medycyna-estetyczna"
   },
   {
     "id": 12,
-    "title": "🌐 Promedion",
-    "body": "Zewnętrzny segment kliniczny kierujący ruch pacjentów w stronę głównego wejścia Sky Lobby.",
+    "title": "🪞 BMClinics.ai (55 Widoków AI)",
+    "body": "Zintegrowany portal diagnostyki skóry i 12 technologii laserowych spójny z estetyką BM Clinic.",
     "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
     "labels": [
       "1. Landingi"
     ],
-    "assignee": "Janek + Milenka",
-    "startDate": "2026-11-27",
-    "endDate": "2026-11-27",
-    "url": "http://localhost:3000/promedion"
-  },
-  {
-    "id": 13,
-    "title": "🌐 BM Solutions",
-    "body": "Zewnętrzny segment technologiczny/biznesowy przekierowujący do głównej platformy BM Clinic.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "1. Landingi"
-    ],
-    "assignee": "Janek + Milenka",
-    "startDate": "2026-11-27",
-    "endDate": "2026-11-27",
-    "url": "http://localhost:3000/bmsolutions"
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/bmclinics-ai"
   },
   {
     "id": 14,
-    "title": "💐 Laurka",
-    "body": "Czwarty osobny segment wejściowy przekierowujący ruch do głównego Sky Lobby.",
+    "title": "💎 Strefa Pacjenta (Wiedza, Edukacja & Mikrobiom)",
+    "body": "Jedyna bramka materiałów dla pacjentów (/strefa-pacjenta): cała podstrona Wiedza, mikrobiom jelita, zgody i portal pacjenta.",
     "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
     "labels": [
       "1. Landingi"
     ],
-    "assignee": "Milenka",
-    "startDate": "2026-11-27",
-    "endDate": "2026-11-27",
-    "url": "http://localhost:3000/laurka"
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/strefa-pacjenta"
   },
   {
     "id": 21,
@@ -76,8 +61,8 @@
   },
   {
     "id": 31,
-    "title": "🏛️ Strona Główna",
-    "body": "Centralne lobby rozprowadzające ruch z Landingów do 4 poczekalni specjalizacji (Proktologia, Flebologia, Chirurgia, Strefa Pacjenta).",
+    "title": "🏛️ Strona Główna (Sky Lobby · 4 Filary)",
+    "body": "Główne lobby (bmclinic-home.html): 91 grafik wnętrz, 4 odgałęzienia w Mapie Doświadczenia, matowe przyciski bez obcinania napisów i haptyka Satin Tick.",
     "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
@@ -91,8 +76,8 @@
   },
   {
     "id": 41,
-    "title": "🩺 Proktologia",
-    "body": "Pogłębiona strona docelowa chorób proktologicznych (/uslugi/proktologia + /proktologia) prowadząca z poczekalni do gabinetu.",
+    "title": "🩺 Proktologia (LHP / FiLaC / SiLaC)",
+    "body": "Pełna podstrona Proktologii z bazą MCML i Tarczą Dobrego Wyniku.",
     "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
@@ -106,8 +91,8 @@
   },
   {
     "id": 42,
-    "title": "🩵 Flebologia",
-    "body": "Strona docelowa chorób żył (/uslugi/zylaki-naczynka + alias /flebologia) z podziałem na wariant kobiecy i męski.",
+    "title": "🩵 Flebologia (EVLT / CLaCS / Doppler)",
+    "body": "Podstrona Flebologii, przewodniki PDF MCML oraz Tarcza USG Doppler.",
     "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
@@ -121,8 +106,8 @@
   },
   {
     "id": 43,
-    "title": "🩺 Chirurgia",
-    "body": "Strona docelowa chirurgii 1-dnia (/uslugi/chirurgia-ogolna + alias /chirurgia) kierująca do kwalifikacji zabiegowej.",
+    "title": "⚕️ Chirurgia Ogólna",
+    "body": "Drobne zabiegi ambulatoryjne 1-dnia, znamiona i kontrola gojenia.",
     "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
@@ -151,8 +136,8 @@
   },
   {
     "id": 101,
-    "title": "🏛️ Galeria 91 Grafik",
-    "body": "Główna strona BM Clinic (/): Sky Lobby, galeria 91 grafik, karty specjalizacji, kalkulator objawów, mapa kliniki, sklep i połączona górna nawigacja.",
+    "title": "🏛️ Galeria 91 Grafik & Tło Warszawy",
+    "body": "Interaktywna biblioteka 91 wnętrz z domyślnym widokiem Warszawy (hd_091.webp).",
     "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
@@ -166,8 +151,8 @@
   },
   {
     "id": 102,
-    "title": "📅 Rezerwacja i Cennik",
-    "body": "Pełne podstrony Next.js: /rezerwacja, /cennik, /uslugi/[kategoria]/[uslugaSlug], /sklep, /sklep/koszyk, /logowanie, /pacjent, /lekarz, /admin.",
+    "title": "📅 Rezerwacja Online + Zamsz (Haptic)",
+    "body": "Proces rezerwacji z dedykowanym miękkim profilem zamszowym i walidacją terminów.",
     "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
@@ -177,7 +162,7 @@
     "assignee": "Janek",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/cennik"
+    "url": "http://localhost:3000/rezerwacja"
   },
   {
     "id": 103,
@@ -466,8 +451,8 @@
   },
   {
     "id": 505,
-    "title": "⚠️ Rewizja Cennika",
-    "body": "Część zabiegów flebologicznych/proktologicznych została zaktualizowana, ale pełny cennik (21 usług) pozostaje oznaczony do końcowej akceptacji.",
+    "title": "⚠️ Cennik Zabiegów (Rewizja Cen)",
+    "body": "Do zrobienia: finalna weryfikacja stawek i opisów procedur w servicesCatalog.ts.",
     "status": "In Progress",
     "priority": "Średni",
     "type": "Task",
@@ -728,5 +713,95 @@
     "startDate": "2026-12-03",
     "endDate": "2026-12-03",
     "url": "http://localhost:3022/holding"
+  },
+  {
+    "id": 44,
+    "title": "✨ Medycyna Estetyczna (11 Technologii)",
+    "body": "Zunifikowana alabastrowo-szampańska podstrona z ostrymi kątami, 8 obszarami estetycznymi i katalogiem 11 technologii laserowych/RF.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "4. Specjalizacje"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/medycyna-estetyczna"
+  },
+  {
+    "id": 45,
+    "title": "🪞 Portal BMClinics.ai (55 Widoków)",
+    "body": "Pełny portal diagnostyki skóry AI, wskazania kliniczne, zespół dr Haliny Gabary i spójna oprawa alabaster/szampan.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "4. Specjalizacje"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/bmclinics-ai"
+  },
+  {
+    "id": 105,
+    "title": "🛡️ Tarcza Dobrego Wyniku & Zgody DOCX",
+    "body": "Odznaka spokoju po badaniu + sekcja 05 zgód przedzabiegowych w 4 specjalizacjach.",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Klinika — Gotowe"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/strefa-pacjenta"
+  },
+  {
+    "id": 106,
+    "title": "🔊 Haptyka Globalna (Satin Tick 4ms)",
+    "body": "Globalny profil 112→64 Hz poza rezerwacją oraz miękki zamsz wyłącznie w /rezerwacja.",
+    "status": "Done",
+    "priority": "Średni",
+    "type": "Feature",
+    "labels": [
+      "Klinika — Gotowe"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/"
+  },
+  {
+    "id": 507,
+    "title": "⚠️ Audyt napisów w przyciskach i RWD",
+    "body": "Do weryfikacji na żywo: czy żadne napisy nie wystają poza przyciski na ekranach 390px, 1024px i 1440px (szczególnie sekcja 04).",
+    "status": "In Progress",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "Do Uzupełnienia"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-05",
+    "url": "http://localhost:3000/"
+  },
+  {
+    "id": 508,
+    "title": "🎨 Finalny odbiór zdjęć i opisów lekarzy",
+    "body": "Nad czym pracujemy: końcowe zatwierdzenie bio lekarskich, sesji gabinetowych oraz tekstów O nas / FAQ.",
+    "status": "Backlog",
+    "priority": "Średni",
+    "type": "Task",
+    "labels": [
+      "Do Uzupełnienia"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-06",
+    "url": "http://localhost:3000/o-nas"
   }
 ]

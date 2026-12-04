@@ -871,7 +871,7 @@ tr:hover td {
 }
 
 .mn-root-title {
-  font-size: 52px;
+  font-size: 72px;
   font-weight: 900;
   letter-spacing: -0.025em;
   line-height: 1.1;
@@ -879,7 +879,7 @@ tr:hover td {
 }
 
 .mn-root-sub {
-  font-size: 24px;
+  font-size: 32px;
   font-weight: 700;
   opacity: 0.95;
   white-space: nowrap;
@@ -941,7 +941,7 @@ tr:hover td {
 }
 
 .mn-branch-title {
-  font-size: 46px;
+  font-size: 62px;
   font-weight: 900;
   letter-spacing: -0.025em;
   line-height: 1.12;
@@ -1008,7 +1008,7 @@ tr:hover td {
 
 /* Far-zoom organizational overview: maximize legibility of main segment names */
 .mindmap-viewport.is-far-zoom .mn-branch-title {
-  font-size: 54px;
+  font-size: 72px;
 }
 
 .mindmap-viewport.is-far-zoom .mn-branch-expand-hint,
@@ -1084,7 +1084,7 @@ tr:hover td {
 }
 
 .mn-task-title {
-  font-size: 38px;
+  font-size: 52px;
   font-weight: 900;
   line-height: 1.14;
   display: -webkit-box;

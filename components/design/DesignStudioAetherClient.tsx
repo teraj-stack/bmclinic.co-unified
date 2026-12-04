@@ -26,10 +26,12 @@ import {
   Sparkles,
   Trash2,
   Upload,
+  Volume2,
   Wand2,
   Zap,
 } from 'lucide-react';
 import MobileDesignStudioClient from '@/components/design/MobileDesignStudioClient';
+import { UI_LIBRARIES } from '@/lib/designLibraryData';
 import type {
   AetherAnimationMode,
   DesignGalleryItem,
@@ -94,7 +96,7 @@ const ANIMATION_MODES: Array<{
 }> = [
   {
     id: 'border-beam',
-    label: 'Border Beam (:3017)',
+    label: 'Border Beam (Aether)',
     desc: 'Kinetyczny obrotowy promień obrysu z Aether Studio.',
     cssClass: 'animate-border-beam',
   },
@@ -123,6 +125,21 @@ const ANIMATION_MODES: Array<{
     cssClass: 'animate-active-halo',
   },
 ];
+
+const HAPTIC_SOUND_OPTIONS = [
+  { id: 'crystal-glass-tap-9ms', label: '09. Kryształowy Impuls Szkła (108→64 Hz · Domyślny)', hz: 108, drop: 64, ms: 9 },
+  { id: 'velvet-clinic-chime-15ms', label: '11. Aksamitny Rezonans (64→46 Hz · 15 ms)', hz: 64, drop: 46, ms: 15 },
+  { id: 'titanium-whisper-7ms', label: '08. Tytanowy Klik Liquid Chrome (74→41 Hz)', hz: 74, drop: 41, ms: 7 },
+  { id: 'anodized-relay-9ms', label: '06. Anodowany Przekaźnik (68→38 Hz)', hz: 68, drop: 38, ms: 9 },
+  { id: 'deep-sub-pulse-16ms', label: '14. Sub-Bass 52 Hz (52→28 Hz)', hz: 52, drop: 28, ms: 16 },
+  { id: 'hifi-steel-86hz', label: 'Stal Hi-Fi Break-Over (86→36 Hz)', hz: 86, drop: 36, ms: 11 },
+] as const;
+
+const VISCOSITY_OPTIONS = [
+  { ms: 200, label: '200 ms · Szkło (szybka reakcja)' },
+  { ms: 340, label: '340 ms · Jedwab (płynny blask)' },
+  { ms: 520, label: '520 ms · Gęsty opór CNC (lepkość)' },
+] as const;
 
 const CODE_FILE_TABS: Array<{ key: CodeFileKey; filename: string }> = [
   { key: 'indexHtml', filename: 'index.html' },
@@ -446,6 +463,133 @@ export default function DesignStudioAetherClient() {
     [projects, selectedProjectId]
   );
 
+  const [remixLibId, setRemixLibId] = useState<string>('');
+  const [remixAnim, setRemixAnim] = useState<AetherAnimationMode>('border-beam');
+  const [remixBtn, setRemixBtn] = useState<'cnc-3d-tactile' | 'pill-primary' | 'ghost-glass' | 'split-badge'>('split-badge');
+  const [remixHaptic, setRemixHaptic] = useState<string>('crystal-glass-tap-9ms');
+  const [remixViscosity, setRemixViscosity] = useState<number>(340);
+  const [enriching, setEnriching] = useState(false);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    setRemixAnim(selectedProject.animationMode);
+    setRemixBtn(selectedProject.buttonStyle);
+    setRemixHaptic(selectedProject.hapticProfile || 'crystal-glass-tap-9ms');
+    setRemixViscosity(selectedProject.viscosityMs || 340);
+    setRemixLibId('');
+  }, [selectedProject?.id]);
+
+  const playTactileSoundPreview = useCallback((profileId: string) => {
+    const spec = HAPTIC_SOUND_OPTIONS.find((s) => s.id === profileId) || HAPTIC_SOUND_OPTIONS[0];
+    try {
+      if (navigator.vibrate) navigator.vibrate(profileId === 'deep-sub-pulse-16ms' ? 10 : 6);
+    } catch {
+      // ignore vibration unsupported
+    }
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return;
+      const ac = new AudioCtx();
+      const now = ac.currentTime;
+      const decay = 0.007;
+      // 1) Dry physical contact impulse (zero plastic pitch-drop)
+      const len = Math.floor(ac.sampleRate * 0.007);
+      const nBuf = ac.createBuffer(1, len, ac.sampleRate);
+      const ch = nBuf.getChannelData(0);
+      for (let i = 0; i < len; i += 1) {
+        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.0014));
+      }
+      const nSrc = ac.createBufferSource();
+      nSrc.buffer = nBuf;
+      const bp = ac.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(spec.id.includes('titanium') ? 1120 : 1340, now);
+      bp.Q.setValueAtTime(1.8, now);
+      const nGain = ac.createGain();
+      nGain.gain.setValueAtTime(0.34, now);
+      nSrc.connect(bp);
+      bp.connect(nGain);
+      nGain.connect(ac.destination);
+      nSrc.start(now);
+
+      // 2) Short damped crystal glass partial (no cymbal sustain)
+      const gOsc = ac.createOscillator();
+      gOsc.type = 'sine';
+      gOsc.frequency.setValueAtTime(spec.id.includes('titanium') ? 1120 : 1340, now);
+      const gGain = ac.createGain();
+      gGain.gain.setValueAtTime(0.0001, now);
+      gGain.gain.linearRampToValueAtTime(0.09, now + 0.0004);
+      gGain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+      gOsc.connect(gGain);
+      gGain.connect(ac.destination);
+      gOsc.start(now);
+      gOsc.stop(now + decay + 0.002);
+
+      // 3) Subtle rigid desk body thump (215 Hz fixed)
+      const bOsc = ac.createOscillator();
+      bOsc.type = 'sine';
+      bOsc.frequency.setValueAtTime(Math.max(155, spec.hz * 2), now);
+      const bGain = ac.createGain();
+      bGain.gain.setValueAtTime(0.0001, now);
+      bGain.gain.linearRampToValueAtTime(0.24, now + 0.0005);
+      bGain.gain.exponentialRampToValueAtTime(0.0001, now + decay + 0.002);
+      bOsc.connect(bGain);
+      bGain.connect(ac.destination);
+      bOsc.start(now);
+      bOsc.stop(now + decay + 0.003);
+    } catch {
+      // ignore AudioContext error
+    }
+  }, []);
+
+  const handleEnrichProject = async (action: 'enrich' | 'clone-variant') => {
+    if (!selectedProject) return;
+    setEnriching(true);
+    playTactileSoundPreview(remixHaptic);
+    try {
+      const chosenLib = UI_LIBRARIES.find((l) => l.id === remixLibId);
+      const palette = chosenLib
+        ? {
+            bg: chosenLib.palette.bg,
+            surface: chosenLib.palette.surface,
+            accent: chosenLib.palette.accent,
+            text: chosenLib.palette.text,
+            muted: chosenLib.palette.muted,
+          }
+        : selectedProject.palette;
+
+      const res = await fetch('/api/design-studio/projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action,
+          id: selectedProject.id,
+          title:
+            action === 'clone-variant'
+              ? `${selectedProject.title.split(' (')[0]} (${chosenLib ? chosenLib.name.split('·')[0].trim() : remixAnim})`
+              : selectedProject.title,
+          palette,
+          animationMode: remixAnim,
+          buttonStyle: remixBtn,
+          hapticProfile: remixHaptic,
+          viscosityMs: remixViscosity,
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; item?: DesignGalleryItem; projects?: DesignGalleryItem[] };
+      if (res.ok && data.ok && data.projects) {
+        setProjects(data.projects);
+        if (data.item) setSelectedProjectId(data.item.id);
+        setStatusMessage(
+          action === 'clone-variant'
+            ? `Utworzono nowy wariant na bazie ${selectedProject.title} z haptyką ${remixHaptic} (${remixViscosity} ms).`
+            : `Wzbogacono projekt ${selectedProject.title}: ${chosenLib ? chosenLib.name : remixAnim}, ${remixHaptic} (${remixViscosity} ms).`
+        );
+      }
+    } finally {
+      setEnriching(false);
+    }
+  };
+
   const copyText = async (id: string, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -576,7 +720,7 @@ export default function DesignStudioAetherClient() {
 
   const handleRunAutomationPipeline = async () => {
     setAutomationRunning(true);
-    setStatusMessage('Uruchomiono kompletny pipeline automatyzacji :3017 → :3016...');
+    setStatusMessage('Uruchomiono kompletny pipeline automatyzacji Aether → BM Clinic...');
     for (let i = 0; i < 5; i += 1) {
       setAutomationStepIdx(i);
       await new Promise((r) => setTimeout(r, 260));
@@ -604,7 +748,7 @@ export default function DesignStudioAetherClient() {
 
   const handleSyncAllDrivers = async () => {
     setSyncingDrivers(true);
-    setStatusMessage('Wgrywam i synchronizuję najnowsze sterowniki (:3017 CNC, Three.js 0.187, Ollama, MediaPipe)...');
+    setStatusMessage('Wgrywam i synchronizuję najnowsze sterowniki (Aether CNC, Three.js 0.187, Ollama, MediaPipe)...');
     try {
       const res = await fetch('/api/design-studio/drivers', {
         method: 'POST',
@@ -618,7 +762,7 @@ export default function DesignStudioAetherClient() {
         };
         if (data.drivers) setDrivers(data.drivers);
         if (data.telemetry) setTelemetry(data.telemetry);
-        setStatusMessage('Wszystkie sterowniki zostały wgrane i zweryfikowane na porcie :3016 + :3017.');
+        setStatusMessage('Wszystkie sterowniki zostały wgrane i zweryfikowane w Design Studio (:3022).');
       }
     } finally {
       setSyncingDrivers(false);
@@ -672,7 +816,7 @@ export default function DesignStudioAetherClient() {
               <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-bold uppercase tracking-widest">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-emerald-300">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Aether Tactile :3017 × BM Clinic :3016
+                  Aether Tactile Studio × BM Clinic (:3022)
                 </span>
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${
@@ -682,7 +826,7 @@ export default function DesignStudioAetherClient() {
                   }`}
                 >
                   <Activity className="h-3.5 w-3.5" />
-                  {telemetry.aetherLive ? 'Most :3017 Live Sync' : 'Tryb Wbudowany (/aether/)'}
+                  {telemetry.aetherLive ? 'Aether Studio Aktywne (/aether/)' : 'Tryb Wbudowany (/aether/)'}
                 </span>
                 <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-slate-300 font-mono">
                   /design-studio &amp; /desingstudio
@@ -698,7 +842,7 @@ export default function DesignStudioAetherClient() {
 
               <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
                 Frontend, palety szmaragdowo-złote, krawędzie Fresnel oraz kinetyczne shadery pobrane bezpośrednio z{' '}
-                <code className="text-emerald-300">localhost:3017</code>. Wgraj dowolny obraz do galerii, a studio
+                <code className="text-emerald-300">/aether/</code>. Wgraj dowolny obraz do galerii, a studio
                 automatycznie wygeneruje gotowy kod i kompletny wieloplikowy projekt frontendowy, przetestuje przyciski
                 Web-Kit / Mobile-Kit i zsynchronizuje najnowsze sterowniki.
               </p>
@@ -706,7 +850,7 @@ export default function DesignStudioAetherClient() {
               {/* Animation Switcher synced with :3017 */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-300/90 mr-1">
-                  Animacja :3017:
+                  Efekt Aether:
                 </span>
                 {ANIMATION_MODES.map((m) => (
                   <button
@@ -729,12 +873,12 @@ export default function DesignStudioAetherClient() {
             <div className="lg:col-span-4 rounded-2xl border border-emerald-400/30 bg-black/55 p-4 space-y-3 backdrop-blur-xl aether-fresnel-top">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold uppercase tracking-wider text-emerald-300">
-                  Silnik :3017 w :3016
+                  Silnik Aether (/aether/)
                 </span>
                 <span className="text-[11px] text-slate-400">{projects.length} projektów</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Osadzony widok aplikacji Aether (:3017) przez wbudowany most proxy <code className="text-amber-200">/aether/</code>.
+                Wbudowana aplikacja Aether Tactile Studio serwowana bezpośrednio pod <code className="text-amber-200">/aether/</code>.
               </p>
               <div className="grid grid-cols-2 gap-2">
                 <button
@@ -743,15 +887,15 @@ export default function DesignStudioAetherClient() {
                   className="rounded-xl bg-emerald-400 px-3 py-2.5 text-xs font-bold text-slate-950 hover:bg-emerald-300 transition cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Eye className="h-3.5 w-3.5" />
-                  {showLive3017 ? 'Ukryj kokpit :3017' : 'Pokaż kokpit :3017'}
+                  {showLive3017 ? 'Ukryj Aether' : 'Pokaż Aether'}
                 </button>
                 <a
-                  href="http://localhost:3017"
+                  href="/aether/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-xl border border-white/20 bg-white/5 px-3 py-2.5 text-xs font-semibold text-white hover:bg-white/10 transition flex items-center justify-center gap-1.5"
                 >
-                  Otwórz :3017
+                  Otwórz /aether/
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -762,7 +906,7 @@ export default function DesignStudioAetherClient() {
                 className="w-full rounded-xl border border-amber-400/40 bg-amber-400/15 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/25 transition cursor-pointer flex items-center justify-center gap-2"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${syncingDrivers ? 'animate-spin' : ''}`} />
-                {syncingDrivers ? 'Synchronizuję sterowniki...' : 'Wgraj najnowsze sterowniki (:3017 + M1)'}
+                {syncingDrivers ? 'Synchronizuję sterowniki...' : 'Synchronizuj sterowniki (Aether + M1)'}
               </button>
             </div>
           </div>
@@ -772,7 +916,7 @@ export default function DesignStudioAetherClient() {
             <div className="mt-6 rounded-2xl border border-emerald-400/35 bg-black overflow-hidden">
               <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-[#061513] text-xs">
                 <span className="font-semibold text-emerald-300">
-                  Live Aether Tactile Studio — /aether/ (proxy z localhost:3017)
+                  Live Aether Tactile Studio — /aether/ (lokalnie w :3022)
                 </span>
                 <button
                   type="button"
@@ -894,7 +1038,7 @@ export default function DesignStudioAetherClient() {
                       }
                       className="w-full rounded-xl border border-white/15 bg-black/70 px-3 py-2.5 text-xs text-white"
                     >
-                      <option value="cnc-3d-tactile">CNC 3D Tactile (:3017)</option>
+                      <option value="cnc-3d-tactile">CNC 3D Tactile (Aether)</option>
                       <option value="pill-primary">Pill Primary Emerald</option>
                       <option value="ghost-glass">Ghost Glass Fresnel</option>
                       <option value="split-badge">Split CTA + Badge</option>
@@ -1059,6 +1203,130 @@ export default function DesignStudioAetherClient() {
                       </div>
                     </div>
 
+                    <div className="border-b border-white/10 bg-[#05100e] px-5 py-4 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                          <Wand2 className="h-3.5 w-3.5" />
+                          Wzbogać / Przetestuj Wariant na tym obrazie · Haptyka &amp; Lepkość Przycisków
+                        </div>
+                        <a
+                          href="/aether/"
+                          className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-200 hover:bg-emerald-400/20"
+                        >
+                          Atelier Haptika (/aether/) <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+
+                      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                        <select
+                          aria-label="Biblioteka motywu"
+                          value={remixLibId}
+                          onChange={(e) => setRemixLibId(e.target.value)}
+                          className="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-[11px] text-white"
+                        >
+                          <option value="">Obecna paleta projektu ({selectedProject.palette.accent})</option>
+                          {UI_LIBRARIES.map((lib) => (
+                            <option key={lib.id} value={lib.id}>
+                              {lib.name}
+                            </option>
+                          ))}
+                        </select>
+
+                        <select
+                          aria-label="Animacja Aether"
+                          value={remixAnim}
+                          onChange={(e) => setRemixAnim(e.target.value as AetherAnimationMode)}
+                          className="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-[11px] text-white"
+                        >
+                          <option value="border-beam">Animacja: Border Beam</option>
+                          <option value="prism-sweep">Animacja: Prism Sweep</option>
+                          <option value="etch-breathe">Animacja: Etch Breathe</option>
+                          <option value="shimmer-glass">Animacja: Shimmer Glass</option>
+                          <option value="rotary-3d">Animacja: Rotary 3D Halo</option>
+                        </select>
+
+                        <select
+                          aria-label="Styl przycisku"
+                          value={remixBtn}
+                          onChange={(e) =>
+                            setRemixBtn(
+                              e.target.value as 'cnc-3d-tactile' | 'pill-primary' | 'ghost-glass' | 'split-badge'
+                            )
+                          }
+                          className="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-[11px] text-white"
+                        >
+                          <option value="split-badge">Przycisk: Glass / Chrome Pill</option>
+                          <option value="cnc-3d-tactile">Przycisk: CNC 3D Gold (Aether)</option>
+                          <option value="pill-primary">Przycisk: Pill Primary</option>
+                          <option value="ghost-glass">Przycisk: Ghost Fresnel Glass</option>
+                        </select>
+
+                        <select
+                          aria-label="Dźwięk kliknięcia WebAudio"
+                          value={remixHaptic}
+                          onChange={(e) => {
+                            setRemixHaptic(e.target.value);
+                            playTactileSoundPreview(e.target.value);
+                          }}
+                          className="rounded-xl border border-emerald-400/35 bg-black/70 px-3 py-2 text-[11px] text-emerald-100 sm:col-span-2"
+                        >
+                          {HAPTIC_SOUND_OPTIONS.map((opt) => (
+                            <option key={opt.id} value={opt.id}>
+                              🔊 {opt.label}
+                            </option>
+                          ))}
+                        </select>
+
+                        <select
+                          aria-label="Lepkość tłumienia przycisku"
+                          value={remixViscosity}
+                          onChange={(e) => setRemixViscosity(Number(e.target.value))}
+                          className="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-[11px] text-white"
+                        >
+                          {VISCOSITY_OPTIONS.map((v) => (
+                            <option key={v.ms} value={v.ms}>
+                              💧 {v.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                        <span className="text-[10px] text-slate-400">
+                          Przeglądarka steruje tłumieniem/lepkością kinetyczną i dźwiękiem WebAudio (szkło ekranu nie ma elektrostatyki).
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => playTactileSoundPreview(remixHaptic)}
+                            style={{ transitionDuration: `${remixViscosity}ms` }}
+                            className="rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-bold text-emerald-200 hover:bg-emerald-500/25 active:scale-[0.985] cursor-pointer flex items-center gap-1.5"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" />
+                            Testuj dźwięk &amp; lepkość
+                          </button>
+                          <button
+                            type="button"
+                            disabled={enriching}
+                            onClick={() => void handleEnrichProject('enrich')}
+                            style={{ transitionDuration: `${remixViscosity}ms` }}
+                            className="rounded-xl bg-amber-300 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:brightness-105 active:scale-[0.985] cursor-pointer"
+                          >
+                            {enriching ? 'Zapisuję...' : 'Zastosuj na projekcie'}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={enriching}
+                            onClick={() => void handleEnrichProject('clone-variant')}
+                            style={{ transitionDuration: `${remixViscosity}ms` }}
+                            className="rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-white/15 active:scale-[0.985] cursor-pointer"
+                          >
+                            + Klonuj jako wariant
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
                     {previewMode === 'live' ? (
                       <div className="p-4 bg-black/50 space-y-3">
                         <iframe
@@ -1133,7 +1401,7 @@ export default function DesignStudioAetherClient() {
                   Kompletne Automatyzacje Obraz → Kod → Wdrożenie
                 </div>
                 <h2 className="text-2xl font-serif text-white mt-1">
-                  Pipeline generowania pełnych projektów i synchronizacji :3017
+                  Pipeline generowania pełnych projektów i synchronizacji Aether
                 </h2>
               </div>
               <button
@@ -1153,7 +1421,7 @@ export default function DesignStudioAetherClient() {
               {[
                 { step: '01', title: 'Skan Obrazu & Paleta', desc: 'Ekstrakcja barw z Canvas RGB i wyliczenie tła obsidian/emerald.' },
                 { step: '02', title: 'Walidacja WCAG AAA', desc: 'Dobór kontrastu tekstu (>= 10:1) oraz bezpiecznych krawędzi kart.' },
-                { step: '03', title: 'Shadery :3017', desc: 'Podpięcie border-beam, prism-sweep, Fresnel top edge i haptyki.' },
+                { step: '03', title: 'Efekty i Fresnel', desc: 'Podpięcie Podwójnej Krawędzi Horyzontalnej, spowolnionych przejść i haptyki CNC.' },
                 { step: '04', title: 'Web-Kit + Mobile-Kit', desc: 'Złożenie przycisków 44px+, siatek Bento i paska dolnego.' },
                 { step: '05', title: 'Eksport 6 Plików', desc: 'Kompletny pakiet: index.html, App.tsx, HeroSection.tsx, CSS, JSON.' },
               ].map((s, idx) => {
@@ -1547,7 +1815,7 @@ export default function DesignStudioAetherClient() {
               <div>
                 <div className="text-xs font-bold uppercase tracking-widest text-amber-300 flex items-center gap-2">
                   <Sliders className="h-4 w-4" />
-                  Rejestr Najnowszych Sterowników &amp; Runtime (:3017 / WebGL / M1 / TTS)
+                  Rejestr Najnowszych Sterowników &amp; Runtime (Aether / WebGL / M1 / TTS)
                 </div>
                 <h2 className="text-2xl font-serif text-white mt-1">
                   Sterowniki sprzętowe, graficzne i AI zainstalowane w środowisku :3016

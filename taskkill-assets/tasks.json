@@ -1,5 +1,50 @@
 [
   {
+    "id": 11,
+    "title": "✨ Landing Page Estetyka (Od czego zacząć)",
+    "body": "Aktywny minimalistyczny landing page Medycyny Estetycznej (/lp/medycyna-estetyczna) prowadzący do konsultacji i Sky Lobby.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Strona Główna"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/lp/medycyna-estetyczna"
+  },
+  {
+    "id": 12,
+    "title": "🪞 BMClinics.ai (55 Widoków AI)",
+    "body": "Zintegrowany portal diagnostyki skóry i 12 technologii laserowych spójny z estetyką BM Clinic.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Strona Główna"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/bmclinics-ai"
+  },
+  {
+    "id": 14,
+    "title": "💎 Strefa Pacjenta (Wiedza, Edukacja & Mikrobiom)",
+    "body": "Jedyna bramka materiałów dla pacjentów (/strefa-pacjenta): cała podstrona Wiedza, mikrobiom jelita, zgody i portal pacjenta.",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Strona Główna"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/strefa-pacjenta"
+  },
+  {
     "id": 1,
     "title": "🏛️ Strona Główna",
     "body": "Frontend Milenki (bmclinic-home.html): Sky Lobby, 188 grafik, specjalizacje, mapa kliniki, sklep, zgody DOCX.",
@@ -148,66 +193,6 @@
     "startDate": "2026-11-23",
     "endDate": "2026-11-25",
     "url": "http://localhost:3000/mcml/ebook-pajaczki.html"
-  },
-  {
-    "id": 11,
-    "title": "🌐 Twój Problem",
-    "body": "Lista artykułów + /blog/jak-przygotowac-sie-do-zabiegu.",
-    "status": "Done",
-    "priority": "Średni",
-    "type": "Feature",
-    "labels": [
-      "1. Landingi"
-    ],
-    "assignee": "BM Clinic",
-    "startDate": "2026-11-23",
-    "endDate": "2026-11-25",
-    "url": "http://localhost:3000/blog"
-  },
-  {
-    "id": 12,
-    "title": "🌐 Promedion",
-    "body": "Baza najczęstszych pytań pacjentów.",
-    "status": "Done",
-    "priority": "Średni",
-    "type": "Feature",
-    "labels": [
-      "1. Landingi"
-    ],
-    "assignee": "BM Clinic",
-    "startDate": "2026-11-23",
-    "endDate": "2026-11-25",
-    "url": "http://localhost:3000/faq"
-  },
-  {
-    "id": 13,
-    "title": "🌐 BM Solutions",
-    "body": "Wybór usługi, lekarza i wolnego terminu.",
-    "status": "Done",
-    "priority": "Wysoki",
-    "type": "Feature",
-    "labels": [
-      "1. Landingi"
-    ],
-    "assignee": "BM Clinic",
-    "startDate": "2026-11-23",
-    "endDate": "2026-11-25",
-    "url": "http://localhost:3000/rezerwacja"
-  },
-  {
-    "id": 14,
-    "title": "💐 Laurka",
-    "body": "Sklep (/sklep), koszyk (/sklep/koszyk) i podsumowanie (/sklep/podsumowanie).",
-    "status": "Done",
-    "priority": "Wysoki",
-    "type": "Feature",
-    "labels": [
-      "1. Landingi"
-    ],
-    "assignee": "BM Clinic",
-    "startDate": "2026-11-23",
-    "endDate": "2026-11-25",
-    "url": "http://localhost:3000/sklep"
   },
   {
     "id": 15,
@@ -675,21 +660,6 @@
     "id": 45
   },
   {
-    "title": "🎛️ Aether Dźwięki",
-    "body": "Warsztat przycisków i efektów dźwiękowych na porcie 3007 — gotowe do eksportu i podpięcia pod CTA bmclinic.co.",
-    "status": "Done",
-    "priority": "Średni",
-    "type": "Feature",
-    "labels": [
-      "Narzędzia"
-    ],
-    "assignee": "BM Clinic",
-    "startDate": "2026-11-23",
-    "endDate": "2026-11-23",
-    "url": "http://localhost:3007/",
-    "id": 46
-  },
-  {
     "id": 47,
     "url": "http://localhost:3000/",
     "title": "💰 Cennik Proktologii",
@@ -1013,5 +983,65 @@
     "startDate": "2026-12-03",
     "endDate": "2026-12-03",
     "url": "http://localhost:3022/holding"
+  },
+  {
+    "id": 105,
+    "title": "🛡️ Tarcza Dobrego Wyniku & Zgody DOCX",
+    "body": "Odznaka spokoju po badaniu + sekcja 05 zgód przedzabiegowych w 4 specjalizacjach.",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Strona Główna"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/strefa-pacjenta"
+  },
+  {
+    "id": 106,
+    "title": "🔊 Haptyka Globalna (Satin Tick 4ms)",
+    "body": "Globalny profil 112→64 Hz poza rezerwacją oraz miękki zamsz wyłącznie w /rezerwacja.",
+    "status": "Done",
+    "priority": "Średni",
+    "type": "Feature",
+    "labels": [
+      "Strona Główna"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/"
+  },
+  {
+    "id": 507,
+    "title": "⚠️ Audyt napisów w przyciskach i RWD",
+    "body": "Do weryfikacji na żywo: czy żadne napisy nie wystają poza przyciski na ekranach 390px, 1024px i 1440px (szczególnie sekcja 04).",
+    "status": "In Progress",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "Do poprawy"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-05",
+    "url": "http://localhost:3000/"
+  },
+  {
+    "id": 508,
+    "title": "🎨 Finalny odbiór zdjęć i opisów lekarzy",
+    "body": "Nad czym pracujemy: końcowe zatwierdzenie bio lekarskich, sesji gabinetowych oraz tekstów O nas / FAQ.",
+    "status": "Todo",
+    "priority": "Średni",
+    "type": "Task",
+    "labels": [
+      "Do poprawy"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-06",
+    "url": "http://localhost:3000/o-nas"
   }
 ]
