@@ -1,0 +1,130 @@
+{
+  "updatedAt": "2026-12-04T20:04:23.925Z",
+  "otpChallenges": [
+    {
+      "id": "otp-65335af4",
+      "phone": "+48 500 111 222",
+      "phoneKey": "+48500111222",
+      "code": "440873",
+      "accountScope": "patient",
+      "interest": "estetyka",
+      "createdAt": "2026-12-04T20:04:20.539Z",
+      "expiresAt": "2026-12-04T20:14:20.539Z",
+      "verifiedAt": "2026-12-04T20:04:20.633Z"
+    }
+  ],
+  "funnelEvents": [
+    {
+      "id": "ev-b02fac0e",
+      "step": "view_portal",
+      "mode": "sms_otp",
+      "accountScope": "patient",
+      "createdAt": "2026-12-04T20:04:23.925Z"
+    },
+    {
+      "id": "ev-3962a791",
+      "step": "registered",
+      "mode": "test_email",
+      "accountScope": "patient",
+      "meta": "Test email (estetyka) -> queued_offline",
+      "createdAt": "2026-12-04T20:04:20.799Z"
+    },
+    {
+      "id": "ev-78e8bd16",
+      "step": "registered",
+      "mode": "test_email",
+      "accountScope": "patient",
+      "meta": "Test email (chirurgia) -> queued_offline",
+      "createdAt": "2026-12-04T20:04:20.750Z"
+    },
+    {
+      "id": "ev-7c4b5a16",
+      "step": "registered",
+      "mode": "test_email",
+      "accountScope": "patient",
+      "meta": "Test email (flebologia) -> queued_offline",
+      "createdAt": "2026-12-04T20:04:20.700Z"
+    },
+    {
+      "id": "ev-c4417a6e",
+      "step": "registered",
+      "mode": "test_email",
+      "accountScope": "patient",
+      "meta": "Test email (proktologia) -> queued_offline",
+      "createdAt": "2026-12-04T20:04:20.651Z"
+    },
+    {
+      "id": "ev-96b8e06f",
+      "step": "sms_verified",
+      "mode": "sms_otp",
+      "accountScope": "patient",
+      "meta": "Zweryfikowano 1-klik SMS (pat-fd0e22a8)",
+      "createdAt": "2026-12-04T20:04:20.634Z"
+    },
+    {
+      "id": "ev-fa23fca1",
+      "step": "sms_sent",
+      "mode": "sms_otp",
+      "accountScope": "patient",
+      "meta": "SMS WebOTP do  222",
+      "createdAt": "2026-12-04T20:04:20.540Z"
+    }
+  ],
+  "emailOutbox": [
+    {
+      "id": "mail-9d20cdd2",
+      "to": "test@example.com",
+      "recipientName": "Test",
+      "accountScope": "patient",
+      "subject": "BM Clinic — Witamy w Strefie Pacjenta, Test",
+      "previewText": "Twoje materiały przygotowawcze, checklisty i dziennik gojenia (Medycyna Estetyczna i Certyfikowane Lasery) są gotowe.",
+      "htmlBody": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head><meta charset=\"utf-8\" /></head>\n<body style=\"margin:0;padding:24px;background:#0e1116;font-family:Inter,Arial,sans-serif;color:#f3f4f6;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;margin:0 auto;background:#14171f;border:1px solid rgba(212,175,55,0.38);border-radius:18px;overflow:hidden;\">\n    <tr>\n      <td style=\"padding:28px 32px;background:linear-gradient(135deg,#0b0c10 0%,#1a1d26 100%);border-bottom:1px solid rgba(212,175,55,0.3);\">\n        <div style=\"font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#d4af37;font-weight:700;\">BUJOK MEDICAL · BM CLINIC WARSZAWA</div>\n        <h1 style=\"margin:10px 0 0;font-size:22px;line-height:1.35;color:#f6ecd7;font-family:Georgia,serif;\">\n          Dzień dobry, Test\n        </h1>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:28px 32px;font-size:14px;line-height:1.65;color:#d4d8e2;\">\n        <p style=\"margin:0 0 14px;\">Dziękujemy za skorzystanie ze Strefy Pacjenta BM Clinic.</p>\n        <p style=\"margin:0 0 14px;\">\n          Odblokowaliśmy dla Ciebie spersonalizowane poradniki, checklisty przygotowania do zabiegu oraz dziennik gojenia w zakresie: <strong>Medycyna Estetyczna i Certyfikowane Lasery</strong>.\n        </p>\n        <p style=\"margin:0 0 22px;\">\n          Przed wizytą możesz pobrać także komplet aktualnych zgód świadomych w formacie DOCX oraz zapisać pytania do lekarza.\n        </p>\n        <a href=\"https://bmclinic.net/strefa-pacjenta\" style=\"display:inline-block;padding:12px 22px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;\">\n          Otwórz swoją Strefę Pacjenta →\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;\">\n        ul. Branickiego 10/U6, Warszawa Wilanów · Rejestracja: +48 510 432 361<br />\n        Z wyrazami troski, Zespół BM Clinic (dr Jan Bujok)\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "status": "queued_offline",
+      "createdAt": "2026-12-04T20:04:20.799Z"
+    },
+    {
+      "id": "mail-5207adc1",
+      "to": "test@example.com",
+      "recipientName": "Test",
+      "accountScope": "patient",
+      "subject": "BM Clinic — Witamy w Strefie Pacjenta, Test",
+      "previewText": "Twoje materiały przygotowawcze, checklisty i dziennik gojenia (Chirurgia jednego dnia i opracowanie ran) są gotowe.",
+      "htmlBody": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head><meta charset=\"utf-8\" /></head>\n<body style=\"margin:0;padding:24px;background:#0e1116;font-family:Inter,Arial,sans-serif;color:#f3f4f6;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;margin:0 auto;background:#14171f;border:1px solid rgba(212,175,55,0.38);border-radius:18px;overflow:hidden;\">\n    <tr>\n      <td style=\"padding:28px 32px;background:linear-gradient(135deg,#0b0c10 0%,#1a1d26 100%);border-bottom:1px solid rgba(212,175,55,0.3);\">\n        <div style=\"font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#d4af37;font-weight:700;\">BUJOK MEDICAL · BM CLINIC WARSZAWA</div>\n        <h1 style=\"margin:10px 0 0;font-size:22px;line-height:1.35;color:#f6ecd7;font-family:Georgia,serif;\">\n          Dzień dobry, Test\n        </h1>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:28px 32px;font-size:14px;line-height:1.65;color:#d4d8e2;\">\n        <p style=\"margin:0 0 14px;\">Dziękujemy za skorzystanie ze Strefy Pacjenta BM Clinic.</p>\n        <p style=\"margin:0 0 14px;\">\n          Odblokowaliśmy dla Ciebie spersonalizowane poradniki, checklisty przygotowania do zabiegu oraz dziennik gojenia w zakresie: <strong>Chirurgia jednego dnia i opracowanie ran</strong>.\n        </p>\n        <p style=\"margin:0 0 22px;\">\n          Przed wizytą możesz pobrać także komplet aktualnych zgód świadomych w formacie DOCX oraz zapisać pytania do lekarza.\n        </p>\n        <a href=\"https://bmclinic.net/strefa-pacjenta\" style=\"display:inline-block;padding:12px 22px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;\">\n          Otwórz swoją Strefę Pacjenta →\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;\">\n        ul. Branickiego 10/U6, Warszawa Wilanów · Rejestracja: +48 510 432 361<br />\n        Z wyrazami troski, Zespół BM Clinic (dr Jan Bujok)\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "status": "queued_offline",
+      "createdAt": "2026-12-04T20:04:20.750Z"
+    },
+    {
+      "id": "mail-a6732274",
+      "to": "test@example.com",
+      "recipientName": "Test",
+      "accountScope": "patient",
+      "subject": "BM Clinic — Witamy w Strefie Pacjenta, Test",
+      "previewText": "Twoje materiały przygotowawcze, checklisty i dziennik gojenia (Flebologia i leczenie naczynek (USG Doppler / EVLT / CLaCS)) są gotowe.",
+      "htmlBody": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head><meta charset=\"utf-8\" /></head>\n<body style=\"margin:0;padding:24px;background:#0e1116;font-family:Inter,Arial,sans-serif;color:#f3f4f6;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;margin:0 auto;background:#14171f;border:1px solid rgba(212,175,55,0.38);border-radius:18px;overflow:hidden;\">\n    <tr>\n      <td style=\"padding:28px 32px;background:linear-gradient(135deg,#0b0c10 0%,#1a1d26 100%);border-bottom:1px solid rgba(212,175,55,0.3);\">\n        <div style=\"font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#d4af37;font-weight:700;\">BUJOK MEDICAL · BM CLINIC WARSZAWA</div>\n        <h1 style=\"margin:10px 0 0;font-size:22px;line-height:1.35;color:#f6ecd7;font-family:Georgia,serif;\">\n          Dzień dobry, Test\n        </h1>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:28px 32px;font-size:14px;line-height:1.65;color:#d4d8e2;\">\n        <p style=\"margin:0 0 14px;\">Dziękujemy za skorzystanie ze Strefy Pacjenta BM Clinic.</p>\n        <p style=\"margin:0 0 14px;\">\n          Odblokowaliśmy dla Ciebie spersonalizowane poradniki, checklisty przygotowania do zabiegu oraz dziennik gojenia w zakresie: <strong>Flebologia i leczenie naczynek (USG Doppler / EVLT / CLaCS)</strong>.\n        </p>\n        <p style=\"margin:0 0 22px;\">\n          Przed wizytą możesz pobrać także komplet aktualnych zgód świadomych w formacie DOCX oraz zapisać pytania do lekarza.\n        </p>\n        <a href=\"https://bmclinic.net/strefa-pacjenta\" style=\"display:inline-block;padding:12px 22px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;\">\n          Otwórz swoją Strefę Pacjenta →\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;\">\n        ul. Branickiego 10/U6, Warszawa Wilanów · Rejestracja: +48 510 432 361<br />\n        Z wyrazami troski, Zespół BM Clinic (dr Jan Bujok)\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "status": "queued_offline",
+      "createdAt": "2026-12-04T20:04:20.699Z"
+    },
+    {
+      "id": "mail-f096565f",
+      "to": "test@example.com",
+      "recipientName": "Test",
+      "accountScope": "patient",
+      "subject": "BM Clinic — Witamy w Strefie Pacjenta, Test",
+      "previewText": "Twoje materiały przygotowawcze, checklisty i dziennik gojenia (Proktologia bez bólu i skrępowania (LHP / FiLaC / diagnostyka)) są gotowe.",
+      "htmlBody": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head><meta charset=\"utf-8\" /></head>\n<body style=\"margin:0;padding:24px;background:#0e1116;font-family:Inter,Arial,sans-serif;color:#f3f4f6;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;margin:0 auto;background:#14171f;border:1px solid rgba(212,175,55,0.38);border-radius:18px;overflow:hidden;\">\n    <tr>\n      <td style=\"padding:28px 32px;background:linear-gradient(135deg,#0b0c10 0%,#1a1d26 100%);border-bottom:1px solid rgba(212,175,55,0.3);\">\n        <div style=\"font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#d4af37;font-weight:700;\">BUJOK MEDICAL · BM CLINIC WARSZAWA</div>\n        <h1 style=\"margin:10px 0 0;font-size:22px;line-height:1.35;color:#f6ecd7;font-family:Georgia,serif;\">\n          Dzień dobry, Test\n        </h1>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:28px 32px;font-size:14px;line-height:1.65;color:#d4d8e2;\">\n        <p style=\"margin:0 0 14px;\">Dziękujemy za skorzystanie ze Strefy Pacjenta BM Clinic.</p>\n        <p style=\"margin:0 0 14px;\">\n          Odblokowaliśmy dla Ciebie spersonalizowane poradniki, checklisty przygotowania do zabiegu oraz dziennik gojenia w zakresie: <strong>Proktologia bez bólu i skrępowania (LHP / FiLaC / diagnostyka)</strong>.\n        </p>\n        <p style=\"margin:0 0 22px;\">\n          Przed wizytą możesz pobrać także komplet aktualnych zgód świadomych w formacie DOCX oraz zapisać pytania do lekarza.\n        </p>\n        <a href=\"https://bmclinic.net/strefa-pacjenta\" style=\"display:inline-block;padding:12px 22px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;\">\n          Otwórz swoją Strefę Pacjenta →\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;\">\n        ul. Branickiego 10/U6, Warszawa Wilanów · Rejestracja: +48 510 432 361<br />\n        Z wyrazami troski, Zespół BM Clinic (dr Jan Bujok)\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "status": "queued_offline",
+      "createdAt": "2026-12-04T20:04:20.650Z"
+    },
+    {
+      "id": "mail-5953463e",
+      "to": "test-pacjent@example.com",
+      "recipientName": "Pacjent-1222",
+      "accountScope": "patient",
+      "subject": "BM Clinic — Witamy w Strefie Pacjenta, Pacjent-1222",
+      "previewText": "Twoje materiały przygotowawcze, checklisty i dziennik gojenia (Medycyna Estetyczna i Certyfikowane Lasery) są gotowe.",
+      "htmlBody": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head><meta charset=\"utf-8\" /></head>\n<body style=\"margin:0;padding:24px;background:#0e1116;font-family:Inter,Arial,sans-serif;color:#f3f4f6;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;margin:0 auto;background:#14171f;border:1px solid rgba(212,175,55,0.38);border-radius:18px;overflow:hidden;\">\n    <tr>\n      <td style=\"padding:28px 32px;background:linear-gradient(135deg,#0b0c10 0%,#1a1d26 100%);border-bottom:1px solid rgba(212,175,55,0.3);\">\n        <div style=\"font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#d4af37;font-weight:700;\">BUJOK MEDICAL · BM CLINIC WARSZAWA</div>\n        <h1 style=\"margin:10px 0 0;font-size:22px;line-height:1.35;color:#f6ecd7;font-family:Georgia,serif;\">\n          Dzień dobry, Pacjent-1222\n        </h1>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:28px 32px;font-size:14px;line-height:1.65;color:#d4d8e2;\">\n        <p style=\"margin:0 0 14px;\">Dziękujemy za skorzystanie ze Strefy Pacjenta BM Clinic.</p>\n        <p style=\"margin:0 0 14px;\">\n          Odblokowaliśmy dla Ciebie spersonalizowane poradniki, checklisty przygotowania do zabiegu oraz dziennik gojenia w zakresie: <strong>Medycyna Estetyczna i Certyfikowane Lasery</strong>.\n        </p>\n        <p style=\"margin:0 0 22px;\">\n          Przed wizytą możesz pobrać także komplet aktualnych zgód świadomych w formacie DOCX oraz zapisać pytania do lekarza.\n        </p>\n        <a href=\"https://bmclinic.net/strefa-pacjenta\" style=\"display:inline-block;padding:12px 22px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;\">\n          Otwórz swoją Strefę Pacjenta →\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;\">\n        ul. Branickiego 10/U6, Warszawa Wilanów · Rejestracja: +48 510 432 361<br />\n        Z wyrazami troski, Zespół BM Clinic (dr Jan Bujok)\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "status": "queued_offline",
+      "createdAt": "2026-12-04T20:04:20.635Z"
+    }
+  ]
+}

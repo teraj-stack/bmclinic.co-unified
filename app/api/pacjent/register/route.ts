@@ -17,6 +17,8 @@ import {
   type PatientZoneAccount,
 } from '@/lib/patientZoneStore';
 import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
+import { recordFunnelEvent, type AccountScope } from '@/lib/patientAutomationStore';
+import { dispatchWelcomeEmail } from '@/lib/patientEmailTemplates';
 
 function buildSessionUser(acc: PatientZoneAccount): PatientSessionUser {
   return {
@@ -114,6 +116,7 @@ export async function POST(req: NextRequest) {
     let email = String(body?.email ?? '').trim().toLowerCase();
     let phone = String(body?.phone ?? '').trim();
     const interest = String(body?.interest ?? 'ogolne').trim() || 'ogolne';
+    const accountScope: AccountScope = body?.accountScope === 'shop' ? 'shop' : 'patient';
 
     if (contactRaw) {
       if (looksLikeEmail(contactRaw) && !email) {
@@ -186,7 +189,17 @@ export async function POST(req: NextRequest) {
     }
 
     const sessionUser = buildSessionUser(account);
-    const res = NextResponse.json({ ok: true, patient: sessionUser, account });
+    recordFunnelEvent({ step: 'registered', mode: 'quick_start', accountScope, meta: account.id });
+    let welcomeEmail = null;
+    if (account.email) {
+      welcomeEmail = await dispatchWelcomeEmail({
+        to: account.email,
+        recipientName: account.login,
+        accountScope,
+        interest: account.interest,
+      });
+    }
+    const res = NextResponse.json({ ok: true, patient: sessionUser, account, accountScope, welcomeEmail });
     return attachPatientCookie(res, sessionUser);
   } catch {
     return NextResponse.json(
