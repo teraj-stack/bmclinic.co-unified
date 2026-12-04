@@ -2219,10 +2219,10 @@ a[class*="cta"] {
 .strefa-pearl-canvas {
   position: relative;
   background:
-    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.94), transparent 46%),
-    radial-gradient(circle at 88% 16%, rgba(162, 192, 255, 0.34), transparent 44%),
-    radial-gradient(circle at 85% 88%, rgba(186, 208, 255, 0.36), transparent 46%),
-    linear-gradient(155deg, #f3f7fe 0%, #e7eefb 54%, #dce6f8 100%);
+    radial-gradient(980px 580px at 14% 8%, rgba(254, 221, 200, 0.72), transparent 58%),
+    radial-gradient(860px 540px at 88% 18%, rgba(246, 198, 178, 0.62), transparent 58%),
+    radial-gradient(820px 540px at 50% 92%, rgba(253, 232, 220, 0.78), transparent 60%),
+    linear-gradient(155deg, #fff9f5 0%, #fdede2 50%, #f9e3d8 100%);
   color: #0c1324;
 }
 
@@ -2426,18 +2426,111 @@ a[class*="cta"] {
     0 32px 64px -20px rgba(0, 0, 0, 0.85);
 }
 
-.shop-obsidian-card {
-  background: linear-gradient(180deg, #07080b 0%, #111318 62%, #090a0e 100%);
+/* ── Sklep: grube gładkie szkło + 10% czarnego szkła ─────────────────
+   Korpus: gładkie, przezroczyste szkło (chłodny odcień + połysk).
+   ~10% powierzchni: czarne szkło (ukośny panel w prawym górnym rogu).
+   Grubość: fazowane krawędzie (inset) + widoczna krawędź boczna tafli (offset). */
+.shop-obsidian-card,
+.shop-obsidian-card-active {
+  position: absolute;
+  isolation: isolate;
+  background:
+    linear-gradient(155deg, rgba(190, 215, 235, 0.16) 0%, rgba(120, 150, 175, 0.07) 38%, rgba(20, 26, 34, 0.55) 100%),
+    linear-gradient(180deg, #0d1118 0%, #121821 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 26px 52px -14px rgba(0, 0, 0, 0.92);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 5px 0 -1px rgba(255, 255, 255, 0.34),
+    inset 5px 0 0 -1px rgba(255, 255, 255, 0.12),
+    inset 0 -6px 0 -1px rgba(0, 0, 0, 0.55),
+    inset -5px 0 0 -1px rgba(0, 0, 0, 0.35),
+    0 7px 0 -1px rgba(150, 190, 215, 0.30),
+    0 9px 0 -1px rgba(10, 14, 20, 0.85),
+    0 30px 52px -14px rgba(0, 0, 0, 0.92);
+}
+
+/* Gładki połysk szkła */
+.shop-obsidian-card::before,
+.shop-obsidian-card-active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 26%, transparent 46%);
+}
+
+/* 10% czarnego szkła: ukośny panel w rogu (~10% pola karty) */
+.shop-obsidian-card::after,
+.shop-obsidian-card-active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(225deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.94) 22%, transparent 22.4%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
 .shop-obsidian-card-active {
-  background: linear-gradient(180deg, #08090c 0%, #15171e 60%, #090a0d 100%);
-  border-color: rgba(231, 198, 103, 0.58);
+  border-color: rgba(231, 198, 103, 0.62);
   box-shadow:
-    inset 0 1px 0 rgba(255, 240, 190, 0.22),
-    0 28px 60px -12px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 240, 190, 0.34),
+    inset 0 5px 0 -1px rgba(255, 244, 205, 0.45),
+    inset 5px 0 0 -1px rgba(255, 255, 255, 0.14),
+    inset 0 -6px 0 -1px rgba(0, 0, 0, 0.55),
+    inset -5px 0 0 -1px rgba(0, 0, 0, 0.35),
+    0 7px 0 -1px rgba(212, 175, 55, 0.38),
+    0 9px 0 -1px rgba(10, 14, 20, 0.85),
+    0 30px 60px -12px rgba(0, 0, 0, 0.95),
     0 0 36px -10px rgba(212, 175, 55, 0.28);
+}
+
+/* ── JEDEN unikalny przycisk „Umów wizytę" — ŻYWY ZŁOTY ─────────────────
+   Dotyczy KAŻDEGO linku /rezerwacja* w całym serwisie (globalnie, spójnie).
+   Wyłączenia: linki tekstowe z [data-bm-plain] oraz kafel stopki. */
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.metal-titanium-edge) {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0px, rgba(255, 255, 255, 0.07) 1px, transparent 1px, transparent 3px),
+    linear-gradient(180deg, #f2d06b 0%, #e7c667 18%, #c89f37 58%, #a98221 100%) !important;
+  color: #14120d !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-shadow: 0 1px 0 rgba(255, 244, 205, 0.55) !important;
+  border: 1px solid rgba(255, 236, 173, 0.7) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 0 rgba(120, 88, 14, 0.45),
+    0 6px 18px rgba(212, 175, 55, 0.5) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease !important;
+}
+
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.metal-titanium-edge):hover,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.metal-titanium-edge):focus-visible {
+  filter: brightness(1.07) saturate(1.08);
+  transform: translateY(-1px);
+}
+
+/* Przyciski „Poprzedni" / „Następny" (karuzela sklepu) — szczotkowany BRĄZ */
+.bm-bronze-btn {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.10) 0px, rgba(255, 214, 160, 0.10) 1px, rgba(60, 28, 8, 0.10) 1px, rgba(60, 28, 8, 0.10) 3px),
+    linear-gradient(172deg, #d49a5a 0%, #a8662c 34%, #7a4219 66%, #a05f29 100%) !important;
+  color: #fff6e8 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 1px rgba(40, 16, 2, 0.65) !important;
+  border: 1px solid #e3ab6e !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 184, 0.65),
+    inset 0 -2px 0 rgba(52, 24, 6, 0.55),
+    0 4px 14px rgba(122, 66, 25, 0.45) !important;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.bm-bronze-btn:hover {
+  filter: brightness(1.14) saturate(1.05);
 }

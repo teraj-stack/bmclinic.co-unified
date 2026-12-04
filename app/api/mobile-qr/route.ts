@@ -4,17 +4,29 @@ import QRCode from 'qrcode';
 
 export const dynamic = 'force-dynamic';
 
+function isPrivateLan(ip: string): boolean {
+  if (ip.startsWith('192.168.') || ip.startsWith('10.')) return true;
+  const m = ip.match(/^172\.(\d+)\./);
+  return Boolean(m && Number(m[1]) >= 16 && Number(m[1]) <= 31);
+}
+
+// Wybiera adres Wi-Fi/Ethernet widoczny dla telefonu; pomija VPN/tunele (utun*, 100.64/10, link-local).
 function getLanIPv4(): string | null {
   const nets = os.networkInterfaces();
+  const candidates: { name: string; address: string }[] = [];
   for (const name of Object.keys(nets)) {
-    const entries = nets[name] || [];
-    for (const net of entries) {
-      if (net && net.family === 'IPv4' && !net.internal) {
-        return net.address;
+    if (/^(utun|tun|tap|ppp|ipsec|awdl|llw|bridge|vmnet|docker|veth)/i.test(name)) continue;
+    for (const net of nets[name] || []) {
+      if (net && net.family === 'IPv4' && !net.internal && !net.address.startsWith('169.254.')) {
+        candidates.push({ name, address: net.address });
       }
     }
   }
-  return null;
+  const preferred =
+    candidates.find((c) => /^en\d+$/.test(c.name) && isPrivateLan(c.address)) ||
+    candidates.find((c) => isPrivateLan(c.address)) ||
+    candidates[0];
+  return preferred ? preferred.address : null;
 }
 
 export async function GET(req: NextRequest) {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 interface PaletteSpec {
@@ -19,7 +19,7 @@ function resolveRoutePalette(pathname: string | null): PaletteSpec {
     path.startsWith('/lp/proktologia')
   ) {
     return {
-      stroke: 'rgba(46, 230, 181, 0.14)',
+      stroke: 'rgba(46, 230, 181, 0.22)',
       shadeDark: 'rgba(2, 16, 14, 0.24)',
       shadeMid: 'rgba(20, 72, 62, 0.10)',
       shadeLight: 'rgba(46, 230, 181, 0.08)',
@@ -28,7 +28,7 @@ function resolveRoutePalette(pathname: string | null): PaletteSpec {
   }
   if (path.startsWith('/uslugi/zylaki-naczynka') || path.startsWith('/lp/flebologia')) {
     return {
-      stroke: 'rgba(45, 48, 105, 0.11)',
+      stroke: 'rgba(45, 48, 105, 0.18)',
       shadeDark: 'rgba(45, 48, 105, 0.06)',
       shadeMid: 'rgba(118, 120, 185, 0.04)',
       shadeLight: 'rgba(255, 255, 255, 0.22)',
@@ -37,7 +37,7 @@ function resolveRoutePalette(pathname: string | null): PaletteSpec {
   }
   if (path.startsWith('/uslugi/chirurgia-ogolna') || path.startsWith('/lp/chirurgia-ogolna')) {
     return {
-      stroke: 'rgba(71, 85, 105, 0.12)',
+      stroke: 'rgba(71, 85, 105, 0.19)',
       shadeDark: 'rgba(51, 65, 85, 0.06)',
       shadeMid: 'rgba(100, 116, 139, 0.04)',
       shadeLight: 'rgba(255, 255, 255, 0.24)',
@@ -52,7 +52,7 @@ function resolveRoutePalette(pathname: string | null): PaletteSpec {
     path.startsWith('/lp/medycyna-estetyczna')
   ) {
     return {
-      stroke: 'rgba(159, 130, 94, 0.13)',
+      stroke: 'rgba(159, 130, 94, 0.22)',
       shadeDark: 'rgba(130, 104, 72, 0.06)',
       shadeMid: 'rgba(159, 130, 94, 0.04)',
       shadeLight: 'rgba(255, 255, 255, 0.22)',
@@ -61,7 +61,7 @@ function resolveRoutePalette(pathname: string | null): PaletteSpec {
   }
   if (path.startsWith('/kontakt')) {
     return {
-      stroke: 'rgba(148, 163, 184, 0.13)',
+      stroke: 'rgba(148, 163, 184, 0.22)',
       shadeDark: 'rgba(15, 23, 42, 0.05)',
       shadeMid: 'rgba(100, 116, 139, 0.04)',
       shadeLight: 'rgba(255, 255, 255, 0.20)',
@@ -70,7 +70,7 @@ function resolveRoutePalette(pathname: string | null): PaletteSpec {
   }
   // Obsidian & brushed champagne gold (Sklep / Cennik / Strona główna)
   return {
-    stroke: 'rgba(223, 198, 167, 0.12)',
+    stroke: 'rgba(223, 198, 167, 0.20)',
     shadeDark: 'rgba(0, 0, 0, 0.22)',
     shadeMid: 'rgba(42, 46, 58, 0.09)',
     shadeLight: 'rgba(231, 198, 103, 0.06)',
@@ -78,14 +78,31 @@ function resolveRoutePalette(pathname: string | null): PaletteSpec {
   };
 }
 
-const PATTERN_W = 260;
-const PATTERN_H = 180;
+const PATTERN_W = 420;
+const PATTERN_H = 320;
+// Tło przewija się wolniej niż treść i dogania scroll z opóźnieniem (wygładzanie niezależne od FPS).
+const PARALLAX_FACTOR = 0.18;
+// Sprężyna z pędem (bezwładność): tło "dopływa" po zatrzymaniu scrolla i zachowuje energię ruchu.
+const SPRING_K = 14; // sztywność — mniejsza = dłuższe, leniwsze doganianie
+const SPRING_DAMPING = 6.2; // tłumienie — mniejsze = dłuższy wybieg ruchu
+
+function buildTile(p: PaletteSpec): string {
+  const line = (pts: string, color: string, w: number) =>
+    `<polyline points='${pts}' fill='none' stroke='${color}' stroke-width='${w}' stroke-linecap='round' stroke-linejoin='round'/>`;
+  const svg =
+    `<svg xmlns='http://www.w3.org/2000/svg' width='${PATTERN_W}' height='${PATTERN_H}' viewBox='0 0 ${PATTERN_W} ${PATTERN_H}'>` +
+    line('30,80 190,48 262,118', p.stroke, 1) +
+    line('236,262 330,206 396,232', p.highlightEdge, 1) +
+    line('44,228 112,262 160,236', p.stroke, 0.8) +
+    '</svg>';
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
 
 export default function GlobalParallelogramParallax() {
   const pathname = usePathname();
   const layerRef = useRef<HTMLDivElement | null>(null);
-  const uid = useId().replace(/:/g, '');
   const palette = useMemo(() => resolveRoutePalette(pathname), [pathname]);
+  const tile = useMemo(() => buildTile(palette), [palette]);
 
   useEffect(() => {
     const el = layerRef.current;
@@ -96,28 +113,46 @@ export default function GlobalParallelogramParallax() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
+    const dpr = window.devicePixelRatio || 1;
     let rafId = 0;
-    const syncTransform = () => {
-      rafId = 0;
-      const shiftY = -((window.scrollY * 0.22) % PATTERN_H);
-      el.style.transform = `translate3d(0px, ${shiftY.toFixed(1)}px, 0px)`;
+    let last = 0;
+    let current = window.scrollY * PARALLAX_FACTOR;
+    let velocity = 0;
+
+    const tick = (now: number) => {
+      const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
+      last = now;
+      const target = window.scrollY * PARALLAX_FACTOR;
+      velocity += (target - current) * SPRING_K * dt;
+      velocity *= Math.exp(-SPRING_DAMPING * dt);
+      current += velocity * dt;
+      const settled = Math.abs(target - current) < 0.04 && Math.abs(velocity) < 0.08;
+      if (settled) {
+        current = target;
+        velocity = 0;
+      }
+      // przyciągnięcie do pikseli fizycznych — brak migotania cienkich linii
+      const shiftY = -Math.round((current % PATTERN_H) * dpr) / dpr;
+      el.style.transform = `translate3d(0, ${shiftY}px, 0)`;
+      if (settled) {
+        rafId = 0;
+        last = 0;
+      } else {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(syncTransform);
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
     };
 
-    syncTransform();
+    rafId = window.requestAnimationFrame(tick);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [pathname]);
-
-  const patternId = `bm-parallelogram-${uid}`;
-  const gradA = `bm-pgrad-a-${uid}`;
-  const gradB = `bm-pgrad-b-${uid}`;
 
   return (
     <div
@@ -128,60 +163,19 @@ export default function GlobalParallelogramParallax() {
     >
       <div
         ref={layerRef}
-        className="absolute inset-x-0 -top-[180px] h-[calc(100%+360px)] will-change-transform"
-      >
-        <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id={gradA} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={palette.shadeLight} />
-              <stop offset="52%" stopColor={palette.shadeMid} />
-              <stop offset="100%" stopColor={palette.shadeDark} />
-            </linearGradient>
-            <linearGradient id={gradB} x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor={palette.shadeLight} />
-              <stop offset="100%" stopColor={palette.shadeDark} />
-            </linearGradient>
-            <pattern
-              id={patternId}
-              width={PATTERN_W}
-              height={PATTERN_H}
-              patternUnits="userSpaceOnUse"
-            >
-              <polygon
-                points="0,28 130,0 190,62 60,90"
-                fill={`url(#${gradA})`}
-                stroke={palette.stroke}
-                strokeWidth="0.9"
-              />
-              <polygon
-                points="130,0 260,28 190,90 60,62"
-                fill={`url(#${gradB})`}
-                stroke={palette.stroke}
-                strokeWidth="0.8"
-              />
-              <polygon
-                points="60,90 190,62 260,118 130,148"
-                fill={`url(#${gradB})`}
-                stroke={palette.stroke}
-                strokeWidth="0.85"
-              />
-              <polygon
-                points="0,118 130,90 190,152 60,180"
-                fill={`url(#${gradA})`}
-                stroke={palette.stroke}
-                strokeWidth="0.8"
-              />
-              <polyline
-                points="174,18 238,34 214,76"
-                fill="none"
-                stroke={palette.highlightEdge}
-                strokeWidth="0.95"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-        </svg>
-      </div>
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: -PATTERN_H,
+          height: `calc(100% + ${PATTERN_H * 2}px)`,
+          backgroundImage: tile,
+          backgroundSize: `${PATTERN_W}px ${PATTERN_H}px`,
+          backgroundRepeat: 'repeat',
+          willChange: 'transform',
+          backfaceVisibility: 'hidden',
+        }}
+      />
     </div>
   );
 }

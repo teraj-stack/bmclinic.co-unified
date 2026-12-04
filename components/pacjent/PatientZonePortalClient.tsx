@@ -895,7 +895,7 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                 <Link href="/cennik" className="font-semibold text-[#2563eb] hover:underline">
                   Zapłać online →
                 </Link>
-                <Link href="/rezerwacja" className="font-semibold text-[#2563eb] hover:underline">
+                <Link data-bm-plain="true" href="/rezerwacja" className="font-semibold text-[#2563eb] hover:underline">
                   Rezerwacja wizyty →
                 </Link>
               </div>

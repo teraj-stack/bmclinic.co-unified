@@ -37,7 +37,7 @@ export default function RegulaminPage() {
               <h2 className="font-semibold text-base text-[#0c1324]">1. Rezerwacja wizyt i kwalifikacja</h2>
               <p>
                 Rezerwacja konsultacji i zabiegów możliwa jest online przez zakładkę{' '}
-                <Link href="/rezerwacja" className="font-semibold text-[#1d4ed8] hover:underline">Rezerwacja</Link>,
+                <Link data-bm-plain="true" href="/rezerwacja" className="font-semibold text-[#1d4ed8] hover:underline">Rezerwacja</Link>,
                 przez cennik zabiegowy oraz telefonicznie pod numerem{' '}
                 <a href="tel:+48510432361" className="font-semibold text-[#1d4ed8] hover:underline">+48 510 432 361</a>.
                 Ostateczną kwalifikację do procedury medycznej przeprowadza lekarz podczas konsultacji.

@@ -579,7 +579,7 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
             type="button"
             onClick={() => step(-1)}
             aria-label="Poprzedni kafel karuzeli"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[#e7c667]/80 bg-gradient-to-b from-[#2b2416] to-[#16130b] px-5 py-2 text-xs font-bold tracking-wide text-[#f6e5b5] shadow-[0_6px_22px_-4px_rgba(212,175,55,0.42)] transition hover:border-[#f8df93] hover:brightness-110 active:scale-95 cursor-pointer"
+            className="bm-bronze-btn inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-xs font-bold tracking-wide transition active:scale-95 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4 text-[#e7c667]" />
             <span>Poprzedni</span>
@@ -595,7 +595,7 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
             type="button"
             onClick={() => step(1)}
             aria-label="Następny kafel karuzeli"
-            className="shop-gold-cta inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-xs font-bold tracking-wide shadow-[0_8px_24px_-4px_rgba(212,175,55,0.5)] transition hover:brightness-105 active:scale-95 cursor-pointer"
+            className="bm-bronze-btn inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-xs font-bold tracking-wide transition active:scale-95 cursor-pointer"
           >
             <span>Następny</span>
             <ChevronRight className="h-4 w-4" />
