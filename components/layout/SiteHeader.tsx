@@ -58,14 +58,14 @@ export default function SiteHeader() {
               <Link
                 id="bm-back-to-menu"
                 href="/"
-                className="bm-unified-pill inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 py-1 text-[11px] font-semibold"
+                className="bm-unified-pill inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap px-2 sm:px-2.5 py-1 text-[11px] font-semibold"
                 title="Wróć do strony głównej BM Clinic"
               >
                 ← Menu
               </Link>
             )}
             <Link href="/" className="shrink-0" aria-label="Bujok Medical — strona główna">
-              <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} />
+              <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} className="[&_.bm-wordmark]:hidden sm:[&_.bm-wordmark]:flex" />
             </Link>
           </div>
 
@@ -96,7 +96,7 @@ export default function SiteHeader() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/strefa-pacjenta"
-              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-[12px] font-medium text-[var(--metal-steel)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--metal-chrome)]"
+              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.05] px-2 sm:px-2.5 py-1.5 text-[12px] font-medium text-[var(--metal-steel)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--metal-chrome)]"
               aria-label="Strefa Pacjenta"
             >
               <span className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]" aria-hidden>
@@ -109,7 +109,7 @@ export default function SiteHeader() {
 
             <Link
               href="/rezerwacja"
-              className="btn-gold inline-flex min-h-[38px] xl:min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-[12px] 2xl:px-4 2xl:text-[13px] font-semibold"
+              className="btn-gold inline-flex min-h-[36px] xl:min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 sm:px-3 py-1.5 text-[11.5px] sm:text-[12px] 2xl:px-4 2xl:text-[13px] font-semibold"
             >
               <Calendar className="h-4 w-4 shrink-0" />
               <span className="sm:hidden">Wizyta</span>

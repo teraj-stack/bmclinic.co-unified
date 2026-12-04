@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, HeartPulse, ShieldCheck } from 'lucide-react';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
+import CampaignConversionModule from '@/components/lp/CampaignConversionModule';
 
 export const metadata = {
   title: 'Landing Page: Flebologia · Żylaki, Pajączki & USG Doppler | Bujok Medical',
@@ -161,6 +162,14 @@ export default function LpFlebologiaPage() {
         </section>
 
         <SafetyClearanceShield specialty="flebologia" compact />
+
+        <CampaignConversionModule
+          specialty="flebologia"
+          serviceId="srv-konsultacja-flebologiczna"
+          serviceName="Konsultacja flebologiczna"
+          pricePln={350}
+          variant="light"
+        />
 
         <div className="flebo-glass-card rounded-[26px] p-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-sm text-[#1c1b3a]">

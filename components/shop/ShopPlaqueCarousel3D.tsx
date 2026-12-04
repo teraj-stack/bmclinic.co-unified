@@ -440,6 +440,7 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
         <div className="relative h-full w-full">
           {slides.map((slide, index) => {
             const diff = getWrappedOffset(index, safeActive, slides.length);
+            if (Math.abs(diff) > 3) return null;
             const isCenter = diff === 0;
             const style = getCardTransform(diff, compactViewport, dragDelta);
             const isAdded = addedId === slide.id;

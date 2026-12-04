@@ -5,138 +5,132 @@ import { Phone, Mail, MapPin, Clock, ShieldCheck, HeartPulse, ChevronRight } fro
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer border-t border-[var(--metal-aluminium-deep)]/30 bg-[#0a0908] text-[var(--metal-steel)] led-hairline-navy">
-      <div className="border-b border-white/6 bg-[#050504] py-8">
+    <footer className="site-footer border-t border-[var(--metal-gold)]/20 bg-[#0b0d11] text-[var(--metal-steel)]">
+      {/* Top 3 functional action cards */}
+      <div className="border-b border-white/10 bg-[#07090d] py-7">
         <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-3">
-          <div className="metal-gold-edge led-ambient-navy flex items-center gap-4 rounded-xl bg-white/[0.03] p-4 backdrop-blur-sm">
-            <div className="led-icon-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--metal-gold)]/12 text-[var(--metal-gold)]">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)]">
-                Zabiegi 1-Dnia
-              </h4>
-              <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
-                Szybki powrót do domu po procedurach ambulatoryjnych
-              </p>
-            </div>
-          </div>
-
-          <div
-            className="site-footer-chip site-footer-chip--jan metal-chrome-edge flex items-center gap-4 rounded-xl p-4 backdrop-blur-sm"
-            tabIndex={0}
+          <Link
+            href="/uslugi/chirurgia-ogolna"
+            className="metal-gold-edge group flex items-center justify-between gap-4 rounded-2xl bg-white/[0.03] p-4 transition hover:-translate-y-0.5 hover:bg-white/[0.06]"
           >
-            <div className="led-icon-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--metal-steel)]/15 text-[var(--metal-steel)]">
-              <HeartPulse className="h-5 w-5" />
+            <div className="flex items-center gap-4">
+              <div className="led-icon-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--metal-gold)]/12 text-[var(--metal-gold)]">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)] group-hover:text-[var(--metal-gold)] transition">
+                  Zabiegi 1-Dnia
+                </h4>
+                <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
+                  Szybki powrót do domu po procedurach ambulatoryjnych
+                </p>
+              </div>
             </div>
-            <div>
-              <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)]">
-                Jan Bujok
-              </h4>
-              <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
-                chirurg, flebolog, proktolog
-              </p>
-            </div>
-          </div>
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--metal-gold)] opacity-70 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+          </Link>
 
-          <div className="metal-titanium-edge flex items-center gap-4 rounded-xl bg-white/[0.03] p-4 backdrop-blur-sm">
-            <div className="led-icon-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--metal-champagne)]/12 text-[var(--metal-champagne)]">
-              <Clock className="h-5 w-5" />
+          <Link
+            href="/lekarze"
+            className="site-footer-chip site-footer-chip--jan metal-chrome-edge group flex items-center justify-between gap-4 rounded-2xl p-4 transition hover:-translate-y-0.5"
+          >
+            <div className="flex items-center gap-4">
+              <div className="led-icon-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--metal-steel)]/15 text-[var(--metal-steel)]">
+                <HeartPulse className="h-5 w-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)] group-hover:text-white transition">
+                  Jan Bujok · Zespół
+                </h4>
+                <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
+                  Chirurg, flebolog, proktolog · poznaj lekarzy
+                </p>
+              </div>
             </div>
-            <div>
-              <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)]">
-                Rezerwacja 24/7
-              </h4>
-              <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
-                Terminy online synchronizowane z kalendarzem
-              </p>
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--metal-chrome)] opacity-70 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+          </Link>
+
+          <Link
+            href="/rezerwacja"
+            className="metal-titanium-edge group flex items-center justify-between gap-4 rounded-2xl bg-white/[0.03] p-4 transition hover:-translate-y-0.5 hover:bg-white/[0.06]"
+          >
+            <div className="flex items-center gap-4">
+              <div className="led-icon-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--metal-champagne)]/12 text-[var(--metal-champagne)]">
+                <Clock className="h-5 w-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)] group-hover:text-[var(--metal-champagne)] transition">
+                  Rezerwacja 24/7
+                </h4>
+                <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
+                  Terminy online synchronizowane z kalendarzem
+                </p>
+              </div>
             </div>
-          </div>
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--metal-champagne)] opacity-70 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+          </Link>
         </div>
       </div>
 
-      {/* Four footer blocks on brushed metal plate — plate hugs content band */}
-      <div className="site-footer-metal-wrap mx-auto max-w-6xl px-4 py-5 sm:py-6">
+      {/* Unified architectural obsidian/champagne-gold navigation band */}
+      <div className="site-footer-metal-wrap mx-auto max-w-6xl px-4 py-6 sm:py-8">
         <div className="site-footer-metal">
-          <div className="site-footer-metal__plate" aria-hidden="true">
-            <picture>
-              <source srcSet="/brand/footer-metal-plate.webp" type="image/webp" />
-              <img
-                src="/brand/footer-metal-plate.jpg"
-                alt=""
-                className="site-footer-metal__texture"
-                width={900}
-                height={352}
-                decoding="async"
-                loading="eager"
-                fetchPriority="low"
-              />
-            </picture>
-          </div>
-
-          <div className="site-footer-metal__content px-3 py-4 sm:px-4 sm:py-5 lg:px-5 lg:py-5">
+          <div className="site-footer-metal__content px-4 py-5 sm:px-6 sm:py-6">
             <div className="site-footer-grid">
               <div className="site-footer-cell space-y-4">
                 <BujokMonogramLogo variant="dark" size="lg" showWordmark={true} />
                 <p className="site-footer-desc text-sm font-light leading-relaxed">
-                  Specjalistyczna klinika chirurgii precyzyjnej. Proktologia, żylaki i naczynka oraz
-                  chirurgia ogólna — Jan Bujok.
+                  Specjalistyczna klinika chirurgii precyzyjnej w Wilanowie. Proktologia, flebologia,
+                  chirurgia 1-dnia oraz medycyna estetyczna — lek. Jan Bujok &amp; Zespół.
                 </p>
-                <div className="pt-1">
+                <div className="flex flex-wrap gap-2.5 pt-1">
                   <Link
                     href="/rezerwacja"
-                    className="btn-gold inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm"
+                    className="btn-gold inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
                   >
                     Umów wizytę online
                     <ChevronRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="/cennik"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-[var(--metal-chrome)] transition hover:border-[var(--metal-gold)]/50 hover:text-white"
+                  >
+                    Cennik &amp; Płatność online
                   </Link>
                 </div>
               </div>
 
               <div className="site-footer-cell space-y-4">
                 <h3 className="text-brushed-gold text-[11px] font-medium uppercase tracking-[0.18em]">
-                  Specjalizacje
+                  Gabinety i Kampanie
                 </h3>
                 <ul className="space-y-2.5 text-sm font-light">
                   <li>
-                    <Link
-                      href="/uslugi/proktologia"
-                      className="site-footer-link flex items-center gap-2 transition"
-                    >
+                    <Link href="/uslugi/proktologia" className="site-footer-link flex items-center gap-2 transition">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--metal-gold)]" />
                       Proktologia
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href="/uslugi/zylaki-naczynka"
-                      className="site-footer-link flex items-center gap-2 transition"
-                    >
+                    <Link href="/uslugi/zylaki-naczynka" className="site-footer-link flex items-center gap-2 transition">
                       <span className="led-dot-navy h-1.5 w-1.5 rounded-full" />
-                      Żylaki i naczynka
+                      Żylaki i naczynka (Flebologia)
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href="/uslugi/chirurgia-ogolna"
-                      className="site-footer-link flex items-center gap-2 transition"
-                    >
+                    <Link href="/uslugi/chirurgia-ogolna" className="site-footer-link flex items-center gap-2 transition">
                       <span className="led-dot-lavender h-1.5 w-1.5 rounded-full" />
-                      Chirurgia Ogólna
+                      Chirurgia Ogólna 1-Dnia
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href="/medycyna-estetyczna"
-                      className="site-footer-link flex items-center gap-2 transition"
-                    >
+                    <Link href="/medycyna-estetyczna" className="site-footer-link flex items-center gap-2 transition">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--metal-champagne)]" />
-                      Medycyna Estetyczna
+                      Medycyna Estetyczna &amp; 3D
                     </Link>
                   </li>
                   <li>
-                    <Link href="/cennik" className="site-footer-link transition">
-                      Zapłać online (Cennik zabiegów)
+                    <Link href="/lp" className="site-footer-link transition">
+                      Strony Kampanii (/lp · 4 bazy)
                     </Link>
                   </li>
                 </ul>
@@ -144,48 +138,50 @@ export default function SiteFooter() {
 
               <div className="site-footer-cell space-y-4">
                 <h3 className="text-brushed-gold text-[11px] font-medium uppercase tracking-[0.18em]">
-                  Klinika
+                  Dla Pacjenta
                 </h3>
                 <ul className="space-y-2.5 text-sm font-light">
+                  <li>
+                    <Link href="/strefa-pacjenta" className="site-footer-link transition">
+                      Strefa Pacjenta &amp; 22 Zgody
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/faq" className="site-footer-link transition">
+                      FAQ — Pytania pacjentów
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/blog" className="site-footer-link transition">
+                      Blog i wiedza medyczna
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/technologie" className="site-footer-link transition">
+                      Technologie i lasery
+                    </Link>
+                  </li>
                   <li>
                     <Link href="/kontakt" className="site-footer-link transition">
                       Kontakt i dojazd
                     </Link>
                   </li>
-                  <li>
-                    <Link href="/faq" className="site-footer-link transition">
-                      FAQ
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog" className="site-footer-link transition">
-                      Blog medyczny
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/logowanie"
-                      className="site-footer-link site-footer-link--quiet transition"
-                    >
-                      Strefa Pacjenta
-                    </Link>
-                  </li>
                 </ul>
               </div>
 
               <div className="site-footer-cell space-y-4">
                 <h3 className="text-brushed-gold text-[11px] font-medium uppercase tracking-[0.18em]">
-                  Kontakt & godziny
+                  Kontakt &amp; Godziny
                 </h3>
                 <div className="space-y-2.5 text-sm font-light">
-                  <div className="flex items-start gap-2.5">
-                    <MapPin className="h-4 w-4 shrink-0 text-[var(--metal-gold)]" />
-                    <span className="site-footer-link">
+                  <Link href="/kontakt" className="site-footer-link flex items-start gap-2.5 transition">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--metal-gold)]" />
+                    <span>
                       ul. Branickiego 10/U6
                       <br />
                       Warszawa Wilanów
                     </span>
-                  </div>
+                  </Link>
                   <div className="flex items-center gap-2.5">
                     <Phone className="h-4 w-4 shrink-0 text-[var(--metal-gold)]" />
                     <a
@@ -197,17 +193,14 @@ export default function SiteFooter() {
                   </div>
                   <div className="flex items-center gap-2.5">
                     <Mail className="h-4 w-4 shrink-0 text-[var(--metal-gold)]" />
-                    <a
-                      href="mailto:kontakt@bujokmedical.pl"
-                      className="site-footer-link transition"
-                    >
+                    <a href="mailto:kontakt@bujokmedical.pl" className="site-footer-link transition">
                       kontakt@bujokmedical.pl
                     </a>
                   </div>
                   <div className="site-footer-hours pt-1 text-xs">
                     <p className="font-medium text-[#f0f2f5]">Godziny przyjęć</p>
                     <p>Poniedziałek – Piątek: 08:00 – 20:00</p>
-                    <p>Sobota: Zamknięte</p>
+                    <p>Sobota – Niedziela: Zamknięte</p>
                   </div>
                 </div>
               </div>
@@ -222,22 +215,25 @@ export default function SiteFooter() {
 
             <hr className="metal-divider mt-5 border-0" />
             <div className="site-footer-legal mt-4 flex flex-col items-center justify-between gap-3 text-xs font-light sm:flex-row">
-              <p>© {new Date().getFullYear()} BM Clinics. Wszelkie prawa zastrzeżone.</p>
+              <p>© {new Date().getFullYear()} BM Clinic · Bujok Medical. Wszelkie prawa zastrzeżone.</p>
               <div className="flex flex-wrap justify-center gap-5">
                 <Link href="/polityka" className="site-footer-legal__link transition">
-                  Prywatność & RODO
+                  Prywatność &amp; RODO
                 </Link>
                 <Link href="/regulamin" className="site-footer-legal__link transition">
                   Regulamin
                 </Link>
-                <Link href="/lekarz" className="site-footer-legal__link transition">
-                  Panel Lekarza
+                <Link href="/szablony" className="site-footer-legal__link transition">
+                  Szablony E-mail
                 </Link>
                 <Link href="/ikony" className="site-footer-legal__link transition">
                   Ikony &amp; Kanały
                 </Link>
-                <Link href="/admin" className="site-footer-legal__link transition">
-                  Panel Admina
+                <Link href="/mapa-strony" className="site-footer-legal__link transition">
+                  Mapa strony
+                </Link>
+                <Link href="/logowanie" className="site-footer-legal__link transition opacity-80">
+                  Logowanie personelu
                 </Link>
               </div>
             </div>

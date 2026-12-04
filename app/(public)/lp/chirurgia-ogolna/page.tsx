@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, Scissors, ShieldCheck } from 'lucide-react';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
+import CampaignConversionModule from '@/components/lp/CampaignConversionModule';
 
 export const metadata = {
   title: 'Landing Page: Chirurgia Ogólna 1-Dnia · Znamiona, Rany, Paznokcie | Bujok Medical',
@@ -153,6 +154,14 @@ export default function LpChirurgiaOgolnaPage() {
         </section>
 
         <SafetyClearanceShield specialty="chirurgia-ogolna" compact />
+
+        <CampaignConversionModule
+          specialty="chirurgia"
+          serviceId="srv-konsultacja-chirurgiczna"
+          serviceName="Konsultacja chirurgiczna"
+          pricePln={270}
+          variant="light"
+        />
 
         <div className="chir-glass-sheet p-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-sm text-[#2a1d24]">

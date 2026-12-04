@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import CampaignConversionModule from '@/components/lp/CampaignConversionModule';
 const cormorant = { variable: '' };
 const jost = { variable: '' };
 
@@ -632,6 +633,11 @@ export default function MedycynaEstetycznaOfflineLanding() {
         .bm-lp-nav-link:hover::after {
           transform: scaleX(1);
         }
+        @media (max-width: 540px) {
+          .bm-lp-header { padding: 12px 14px !important; gap: 8px !important; }
+          .bm-lp-brand-sub { display: none !important; }
+          .bm-lp-cta-btn { padding: 9px 11px !important; font-size: 10px !important; letter-spacing: 0.1em !important; }
+        }
         @media (max-width: 900px) {
           .bm-lp-hero-grid {
             grid-template-columns: 1fr !important;
@@ -657,6 +663,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
 
       {/* ===== HEADER ===== */}
       <header
+        className="bm-lp-header"
         onMouseEnter={() => setNavHovered(true)}
         onMouseLeave={() => setNavHovered(false)}
         style={{
@@ -700,6 +707,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
               BM
             </span>
             <span
+              className="bm-lp-brand-sub"
               style={{
                 fontSize: 11,
                 letterSpacing: '0.34em',
@@ -1318,6 +1326,18 @@ export default function MedycynaEstetycznaOfflineLanding() {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section style={{ padding: '0 clamp(20px, 4vw, 56px) clamp(48px, 6vw, 80px)' }}>
+        <div style={{ maxWidth: 1180, margin: '0 auto' }}>
+          <CampaignConversionModule
+            specialty="estetyka"
+            serviceId="konsultacja-estetyczna-3d"
+            serviceName="Konsultacja Estetyczna z Cyfrową Analizą Skóry 3D"
+            pricePln={300}
+            variant="light"
+          />
         </div>
       </section>
 

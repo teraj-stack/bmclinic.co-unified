@@ -9,7 +9,6 @@ interface PaletteSpec {
   shadeMid: string;
   shadeLight: string;
   highlightEdge: string;
-  isLightSurface: boolean;
 }
 
 function resolveRoutePalette(pathname: string | null): PaletteSpec {
@@ -20,32 +19,29 @@ function resolveRoutePalette(pathname: string | null): PaletteSpec {
     path.startsWith('/lp/proktologia')
   ) {
     return {
-      stroke: 'rgba(46, 230, 181, 0.24)',
-      shadeDark: 'rgba(0, 0, 0, 0.36)',
-      shadeMid: 'rgba(20, 72, 62, 0.16)',
-      shadeLight: 'rgba(46, 230, 181, 0.14)',
-      highlightEdge: 'rgba(223, 198, 167, 0.20)',
-      isLightSurface: false,
+      stroke: 'rgba(46, 230, 181, 0.14)',
+      shadeDark: 'rgba(2, 16, 14, 0.24)',
+      shadeMid: 'rgba(20, 72, 62, 0.10)',
+      shadeLight: 'rgba(46, 230, 181, 0.08)',
+      highlightEdge: 'rgba(223, 198, 167, 0.14)',
     };
   }
   if (path.startsWith('/uslugi/zylaki-naczynka') || path.startsWith('/lp/flebologia')) {
     return {
-      stroke: 'rgba(45, 48, 105, 0.20)',
-      shadeDark: 'rgba(45, 48, 105, 0.10)',
-      shadeMid: 'rgba(118, 120, 185, 0.07)',
-      shadeLight: 'rgba(255, 255, 255, 0.42)',
-      highlightEdge: 'rgba(45, 48, 105, 0.24)',
-      isLightSurface: true,
+      stroke: 'rgba(45, 48, 105, 0.11)',
+      shadeDark: 'rgba(45, 48, 105, 0.06)',
+      shadeMid: 'rgba(118, 120, 185, 0.04)',
+      shadeLight: 'rgba(255, 255, 255, 0.22)',
+      highlightEdge: 'rgba(45, 48, 105, 0.14)',
     };
   }
   if (path.startsWith('/uslugi/chirurgia-ogolna') || path.startsWith('/lp/chirurgia-ogolna')) {
     return {
-      stroke: 'rgba(71, 85, 105, 0.22)',
-      shadeDark: 'rgba(51, 65, 85, 0.10)',
-      shadeMid: 'rgba(100, 116, 139, 0.06)',
-      shadeLight: 'rgba(255, 255, 255, 0.48)',
-      highlightEdge: 'rgba(71, 85, 105, 0.24)',
-      isLightSurface: true,
+      stroke: 'rgba(71, 85, 105, 0.12)',
+      shadeDark: 'rgba(51, 65, 85, 0.06)',
+      shadeMid: 'rgba(100, 116, 139, 0.04)',
+      shadeLight: 'rgba(255, 255, 255, 0.24)',
+      highlightEdge: 'rgba(71, 85, 105, 0.14)',
     };
   }
   if (
@@ -56,32 +52,29 @@ function resolveRoutePalette(pathname: string | null): PaletteSpec {
     path.startsWith('/lp/medycyna-estetyczna')
   ) {
     return {
-      stroke: 'rgba(159, 130, 94, 0.22)',
-      shadeDark: 'rgba(130, 104, 72, 0.10)',
-      shadeMid: 'rgba(159, 130, 94, 0.06)',
-      shadeLight: 'rgba(255, 255, 255, 0.44)',
-      highlightEdge: 'rgba(186, 152, 108, 0.28)',
-      isLightSurface: true,
+      stroke: 'rgba(159, 130, 94, 0.13)',
+      shadeDark: 'rgba(130, 104, 72, 0.06)',
+      shadeMid: 'rgba(159, 130, 94, 0.04)',
+      shadeLight: 'rgba(255, 255, 255, 0.22)',
+      highlightEdge: 'rgba(186, 152, 108, 0.16)',
     };
   }
   if (path.startsWith('/kontakt')) {
     return {
-      stroke: 'rgba(148, 163, 184, 0.22)',
-      shadeDark: 'rgba(15, 23, 42, 0.09)',
-      shadeMid: 'rgba(100, 116, 139, 0.06)',
-      shadeLight: 'rgba(255, 255, 255, 0.42)',
-      highlightEdge: 'rgba(212, 175, 55, 0.22)',
-      isLightSurface: true,
+      stroke: 'rgba(148, 163, 184, 0.13)',
+      shadeDark: 'rgba(15, 23, 42, 0.05)',
+      shadeMid: 'rgba(100, 116, 139, 0.04)',
+      shadeLight: 'rgba(255, 255, 255, 0.20)',
+      highlightEdge: 'rgba(212, 175, 55, 0.13)',
     };
   }
-  // Obsidian & champagne gold (Sklep / Cennik / Główna / Pozostałe ciemne widoki)
+  // Obsidian & brushed champagne gold (Sklep / Cennik / Strona główna)
   return {
-    stroke: 'rgba(223, 198, 167, 0.22)',
-    shadeDark: 'rgba(0, 0, 0, 0.34)',
-    shadeMid: 'rgba(42, 46, 58, 0.16)',
-    shadeLight: 'rgba(231, 198, 103, 0.13)',
-    highlightEdge: 'rgba(231, 198, 103, 0.26)',
-    isLightSurface: false,
+    stroke: 'rgba(223, 198, 167, 0.12)',
+    shadeDark: 'rgba(0, 0, 0, 0.22)',
+    shadeMid: 'rgba(42, 46, 58, 0.09)',
+    shadeLight: 'rgba(231, 198, 103, 0.06)',
+    highlightEdge: 'rgba(231, 198, 103, 0.16)',
   };
 }
 
@@ -106,9 +99,8 @@ export default function GlobalParallelogramParallax() {
     let rafId = 0;
     const syncTransform = () => {
       rafId = 0;
-      // Moves vertically at 0.22x scroll speed for smooth foreground/background parallax depth
       const shiftY = -((window.scrollY * 0.22) % PATTERN_H);
-      el.style.transform = `translate3d(0px, ${shiftY.toFixed(2)}px, 0px)`;
+      el.style.transform = `translate3d(0px, ${shiftY.toFixed(1)}px, 0px)`;
     };
 
     const onScroll = () => {
@@ -131,8 +123,8 @@ export default function GlobalParallelogramParallax() {
     <div
       aria-hidden="true"
       data-bm-parallax-bg="true"
-      style={{ mixBlendMode: palette.isLightSurface ? 'multiply' : 'soft-light' }}
-      className="pointer-events-none fixed inset-0 z-[12] overflow-hidden opacity-75"
+      style={{ contain: 'strict' }}
+      className="pointer-events-none fixed inset-0 z-[2] overflow-hidden"
     >
       <div
         ref={layerRef}
@@ -155,43 +147,35 @@ export default function GlobalParallelogramParallax() {
               height={PATTERN_H}
               patternUnits="userSpaceOnUse"
             >
-              {/* Shaded architectural parallelogram facets matching reference background */}
               <polygon
                 points="0,28 130,0 190,62 60,90"
                 fill={`url(#${gradA})`}
                 stroke={palette.stroke}
-                strokeWidth="0.95"
+                strokeWidth="0.9"
               />
               <polygon
                 points="130,0 260,28 190,90 60,62"
                 fill={`url(#${gradB})`}
                 stroke={palette.stroke}
-                strokeWidth="0.85"
+                strokeWidth="0.8"
               />
               <polygon
                 points="60,90 190,62 260,118 130,148"
                 fill={`url(#${gradB})`}
                 stroke={palette.stroke}
-                strokeWidth="0.9"
+                strokeWidth="0.85"
               />
               <polygon
                 points="0,118 130,90 190,152 60,180"
                 fill={`url(#${gradA})`}
                 stroke={palette.stroke}
-                strokeWidth="0.85"
+                strokeWidth="0.8"
               />
-              {/* Subtle glowing beveled edge accents */}
               <polyline
                 points="174,18 238,34 214,76"
                 fill="none"
                 stroke={palette.highlightEdge}
-                strokeWidth="1.05"
-              />
-              <polyline
-                points="28,112 96,96 122,124"
-                fill="none"
-                stroke={palette.highlightEdge}
-                strokeWidth="0.9"
+                strokeWidth="0.95"
               />
             </pattern>
           </defs>

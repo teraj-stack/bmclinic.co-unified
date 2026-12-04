@@ -786,9 +786,9 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
               </div>
             </div>
             {summary && (
-              <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-semibold text-[#1d4ed8]">
+              <div className="flex flex-wrap items-center gap-2"><Link href="/szablony" className="strefa-pearl-pill rounded-full px-3.5 py-1 text-xs font-bold text-[#1d4ed8]">Pełny podgląd wszystkich 5 szablonów (/szablony) →</Link><span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-semibold text-[#1d4ed8]">
                 Skuteczność wejść: {summary.completionRatePct}% · Wysłane/kolejkowane maile: {summary.outboxCount}
-              </span>
+              </span></div>
             )}
           </div>
 

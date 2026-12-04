@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T14:50:30.192Z",
+  "updatedAt": "2026-12-04T20:41:53.739Z",
   "siteConfig": {
     "clinicName": "BM Clinics — Klinika Chirurgiczna",
     "doctorName": "Jan Bujok",
@@ -8,33 +8,33 @@
     "addressLine1": "Warszawa Wilanów",
     "addressLine2": "ul. Branickiego 10/U6",
     "heroEyebrow": "Zakres opieki",
-    "heroTitle": "W czym możemy pomóc",
+    "heroTitle": "Trzy ścieżki kliniczne",
     "standardEyebrow": "Standard BMClinic",
-    "standardTitle": "Zabiegi jednego dnia — bez pobytu w szpitalu",
-    "standardBody": "Lek. Jan Bujok łączy doświadczenie chirurgiczne z szybką rezerwacją online. Zabiegi wykonujemy w znieczuleniu miejscowym — tego samego dnia wracasz do domu.",
+    "standardTitle": "Zabiegi ambulatoryjne bez długiej hospitalizacji",
+    "standardBody": "Jan Bujok łączy doświadczenie kliniczne z wygodą rezerwacji online. Procedury w znieczuleniu miejscowym — powrót do domu tego samego dnia.",
     "consultTitle": "Konsultacja z chirurgiem",
-    "consultBody": "Lek. Jan Bujok odpowiada w sprawie kwalifikacji do zabiegów i przygotowania przed wizytą.",
+    "consultBody": "Jan Bujok odpowiada w sprawie kwalifikacji do zabiegów i przygotowania do badań.",
     "ctaTitle": "Gotowy na wizytę?",
-    "ctaSubtitle": "Wybierz usługę, sprawdź wolne terminy i zarezerwuj konsultację w kilka minut.",
+    "ctaSubtitle": "Wybierz usługę, sprawdź terminy i umów wizytę w kilka minut.",
     "specialties": [
       {
         "href": "/uslugi/proktologia",
         "title": "Proktologia",
-        "blurb": "Hemoroidy, szczelina odbytu, przetoki. Dyskretna wizyta i leczenie bez szpitala.",
+        "blurb": "Diagnostyka i małoinwazyjne leczenie chorób odbytu i odbytnicy. Hemoroidy, szczeliny, anoskopia.",
         "price": "od 200 zł",
         "tone": "proktologia"
       },
       {
         "href": "/uslugi/zylaki-naczynka",
         "title": "Żylaki i naczynka",
-        "blurb": "USG Doppler żył, laserowe leczenie żylaków i zamykanie pajączków na nogach.",
+        "blurb": "Flebologia: USG Doppler, laserowe zamykanie naczynek oraz skleroterapia żylaków.",
         "price": "od 180 zł",
         "tone": "zylaki"
       },
       {
         "href": "/uslugi/chirurgia-ogolna",
         "title": "Chirurgia ogólna",
-        "blurb": "Znamiona z badaniem histopatologicznym, tłuszczaki, torbiele i wrastające paznokcie.",
+        "blurb": "Znamiona, tłuszczaki, torbiele oraz wrastające paznokcie — z oceną histopatologiczną.",
         "price": "od 180 zł",
         "tone": "chirurgia"
       }
@@ -338,6 +338,7 @@
     }
   ],
   "inlineOverrides": {
-    "/uslugi/chirurgia-ogolna::p::148": "Pilnej oceny dermatoskopowej i ewentualnego wycięcia wymagają znamiona wykazujące cechy ABCDE: asymetrię, nierówne lub poszarpane brzegi oraz niejednolity kolor. Niepokój powinny wzbudzić też średnica powyżej 6 mm i szybka zmiana wyglądu, swędzenie lub krwawienie. Takie pieprzyki najlepiej zbadać."
+    "/uslugi/chirurgia-ogolna::p::148": "Pilnej oceny dermatoskopowej i ewentualnego wycięcia wymagają znamiona wykazujące cechy ABCDE: asymetrię, nierówne lub poszarpane brzegi oraz niejednolity kolor. Niepokój powinny wzbudzić też średnica powyżej 6 mm i szybka zmiana wyglądu, swędzenie lub krwawienie. Takie pieprzyki najlepiej zbadać.",
+    "/cennik::p::403": "Bezbolesne usunięcie zmian skórnych okolicy odbytu w znieczuleniu miejscowym bez pobytu w szpitalu."
   }
 }

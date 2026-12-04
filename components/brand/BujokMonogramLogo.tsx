@@ -29,7 +29,7 @@ export default function BujokMonogramLogo({
           />
         </span>
         {showWordmark && (
-          <span className="flex flex-col leading-none">
+          <span className="bm-wordmark flex flex-col leading-none">
             <span
               className={`font-semibold tracking-[0.22em] text-[#e7c592] uppercase ${wordSize}`}
             >
@@ -58,7 +58,7 @@ export default function BujokMonogramLogo({
         />
       </span>
       {showWordmark && (
-        <span className="flex flex-col leading-none">
+        <span className="bm-wordmark flex flex-col leading-none">
           <span className={`font-semibold tracking-[0.2em] text-[#1c1b3a] uppercase ${wordSize}`}>
             BUJOK MEDICAL
           </span>

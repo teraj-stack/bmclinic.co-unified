@@ -18,7 +18,7 @@ export default function CartIndicator() {
     <Link
       href="/sklep/koszyk"
       aria-label="Koszyk"
-      className="relative inline-flex min-h-[42px] min-w-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-black/35 px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm backdrop-blur-md transition hover:border-amber-400/60 hover:bg-black/50"
+      className="relative inline-flex min-h-[36px] sm:min-h-[40px] min-w-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/25 bg-black/35 px-2 sm:px-3 py-1.5 text-[13px] font-semibold text-white shadow-sm backdrop-blur-md transition hover:border-amber-400/60 hover:bg-black/50"
     >
       <picture className="shrink-0">
         <source srcSet="/brand/icon-koszyk-health.webp" type="image/webp" />

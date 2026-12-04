@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import CampaignConversionModule from '@/components/lp/CampaignConversionModule';
 
 interface SymptomItem {
   id: string;
@@ -290,13 +291,13 @@ export default function ProktologiaLandingClient() {
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="prok-glow-pill !min-h-[42px] !px-4 !py-2 !text-[13px] whitespace-nowrap shrink-0"
+              className="prok-glow-pill !min-h-[38px] !px-2.5 sm:!px-4 !py-1.5 text-xs sm:!text-[13px] whitespace-nowrap shrink-0"
               title="Wróć do strony głównej BM Clinic"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Strona główna</span>
             </Link>
-            <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} />
+            <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} className="[&_.bm-wordmark]:hidden sm:[&_.bm-wordmark]:flex" />
           </div>
 
           <nav
@@ -327,7 +328,7 @@ export default function ProktologiaLandingClient() {
             </a>
             <a
               href="#umow-konsultacje"
-              className="prok-glow-pill is-primary !min-h-[42px] !px-5 !py-2 !text-[13px] whitespace-nowrap shrink-0"
+              className="prok-glow-pill is-primary !min-h-[38px] !px-3 sm:!px-5 !py-1.5 text-xs sm:!text-[13px] whitespace-nowrap shrink-0"
             >
               <span>Umów konsultację</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -897,6 +898,16 @@ export default function ProktologiaLandingClient() {
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+        <CampaignConversionModule
+          specialty="proktologia"
+          serviceId="srv-konsultacja-proktologiczna"
+          serviceName="Konsultacja proktologiczna"
+          pricePln={350}
+          variant="dark"
+        />
+      </div>
 
       {/* Pojedyncza stopka Landing Page */}
       <footer className="border-t border-[#9be4de]/15 bg-[#041114] py-6 text-[11px] uppercase tracking-[0.16em] text-[#83ada7]">

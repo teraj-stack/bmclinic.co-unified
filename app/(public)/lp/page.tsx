@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import { getCampaignSummary } from '@/lib/campaignTracker';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Landing Page — 4 Specjalizacje | Bujok Medical · BM Clinic',
@@ -47,7 +50,16 @@ const LANDINGS = [
   },
 ];
 
+const SPECIALTY_LABELS: Record<string, { label: string; utmHref: string }> = {
+  proktologia: { label: '01 · Proktologia', utmHref: '/lp/proktologia?utm_source=meta&utm_campaign=proktologia_2026' },
+  flebologia: { label: '02 · Flebologia', utmHref: '/lp/flebologia?utm_source=meta&utm_campaign=flebologia_2026' },
+  chirurgia: { label: '03 · Chirurgia', utmHref: '/lp/chirurgia-ogolna?utm_source=meta&utm_campaign=chirurgia_2026' },
+  estetyka: { label: '04 · Estetyka', utmHref: '/lp/medycyna-estetyczna?utm_source=meta&utm_campaign=estetyka_2026' },
+};
+
 export default function LandingHubPage() {
+  const summary = getCampaignSummary();
+
   return (
     <main className="min-h-screen bg-[#0e1116] text-white px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-5xl space-y-8">
@@ -103,6 +115,58 @@ export default function LandingHubPage() {
             </div>
           ))}
         </div>
+
+        <section className="rounded-[26px] border border-white/10 bg-white/[0.04] p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e7c667]">
+                4 odseparowane bazy konwersji kampanii
+              </p>
+              <h2 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold text-white">
+                Telemetria UTM i wyzwalaczy decyzji (na żywo)
+              </h2>
+            </div>
+            <Link
+              href="/api/campaign/track"
+              className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition"
+            >
+              Podgląd API JSON ↗
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {summary.bases.map((base) => {
+              const meta = SPECIALTY_LABELS[base.specialty] ?? { label: base.specialty, utmHref: '/lp' };
+              return (
+                <div key={base.specialty} className="rounded-2xl border border-white/10 bg-[#141922] p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-white">
+                      {meta.label}
+                    </span>
+                    <span className="rounded-full bg-[#e7c667]/20 px-2 py-0.5 text-[10px] font-bold text-[#e7c667]">
+                      {base.conversionRatePct}% CR
+                    </span>
+                  </div>
+                  <p className="text-[11px] font-mono text-white/55 break-all">{base.dbFile}</p>
+                  <div className="grid grid-cols-2 gap-1.5 text-xs text-white/80">
+                    <div>Wejścia: <strong>{base.views}</strong></div>
+                    <div>Wyzw.: <strong>{base.triggerClicks}</strong></div>
+                    <div>Koszyk: <strong>{base.cartAdds}</strong></div>
+                    <div>Wizyty: <strong>{base.bookings}</strong></div>
+                  </div>
+                  <p className="text-[11px] text-white/65 truncate" title={base.topTrigger}>
+                    Top wyzwalacz: <strong className="text-white">{base.topTrigger}</strong>
+                  </p>
+                  <Link
+                    href={meta.utmHref}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#e7c667] hover:underline"
+                  >
+                    Testuj z UTM →
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </main>
   );
