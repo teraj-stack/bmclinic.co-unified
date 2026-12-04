@@ -6,6 +6,48 @@
   const API_TASKS_URL = `/api/tasks?map=${encodeURIComponent(ACTIVE_MAP_ID)}`;
   const API_LAYOUT_URL = `/api/layout?map=${encodeURIComponent(ACTIVE_MAP_ID)}`;
 
+  let TEAM_TUNNELS = {};
+  if (location.protocol.startsWith("http") && location.hostname.endsWith(".trycloudflare.com")) {
+    fetch("/taskkill/tunnels.json?ts=" + Date.now(), { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && typeof data === "object") {
+          TEAM_TUNNELS = data;
+          if (typeof render === "function") render({ preserveScroll: true, gentle: true });
+        }
+      })
+      .catch(() => {});
+  }
+
+  function resolveTeamUrl(rawUrl) {
+    const value = String(rawUrl || "").trim();
+    if (!value) return "";
+    try {
+      const parsed = new URL(value, window.location.origin);
+      const isLoopback = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
+      const viewerHost = window.location.hostname;
+      if (isLoopback && viewerHost && viewerHost !== "localhost" && viewerHost !== "127.0.0.1") {
+        const portKey = parsed.port || (parsed.protocol === "https:" ? "443" : "80");
+        const mappedTunnel = TEAM_TUNNELS[portKey];
+        if (mappedTunnel) {
+          const tUrl = new URL(mappedTunnel);
+          parsed.protocol = tUrl.protocol;
+          parsed.hostname = tUrl.hostname;
+          parsed.port = tUrl.port || "";
+          return parsed.toString();
+        }
+        parsed.hostname = viewerHost;
+        if (window.location.protocol === "https:" && parsed.port === "3030") {
+          parsed.protocol = "https:";
+          parsed.port = "3443";
+        }
+      }
+      return parsed.toString();
+    } catch {
+      return value;
+    }
+  }
+
   const STORAGE_KEY = `managing_work_offline_tasks_v2${MAP_SUFFIX}`;
   const THEME_KEY = "managing_work_offline_theme";
   const PROJECT_TITLE_KEY = `managing_work_project_title_v1${MAP_SUFFIX}`;
@@ -753,7 +795,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           <button type="button" id="bm-focus-save" class="btn btn-primary">Zapisz opis</button>
           <button type="button" id="bm-focus-edit" class="btn btn-secondary">Pełna edycja</button>
-          ${task.url ? `<button type="button" id="bm-focus-preview" class="btn btn-secondary">👁️ Podgląd strony</button><a href="${escapeHtml(task.url)}" target="_blank" rel="noopener" class="btn btn-ghost">↗ Otwórz w karcie</a>` : ""}
+          ${task.url ? `<button type="button" id="bm-focus-preview" class="btn btn-secondary">👁️ Podgląd strony</button><a href="${escapeHtml(resolveTeamUrl(task.url))}" target="_blank" rel="noopener" class="btn btn-ghost">↗ Otwórz w karcie</a>` : ""}
         </div>
 
         <details class="bm-bezier-box" id="bm-bezier-details">
@@ -2379,8 +2421,8 @@
     }
 
     const inferPreviewUrl = (task) => {
-      if (!task) return "http://localhost:3000/";
-      if (task.url) return task.url;
+      if (!task) return resolveTeamUrl("http://localhost:3000/");
+      if (task.url) return resolveTeamUrl(task.url);
       const hay = ((task.title || "") + " " + (task.body || "") + " " + (task.labels || []).join(" ")).toLowerCase();
       if (hay.includes("rezerw") || hay.includes("kalendarz") || hay.includes("termin")) return "http://localhost:3000/rezerwacja";
       if (hay.includes("proktolog")) return "http://localhost:3000/uslugi/proktologia";
@@ -2389,10 +2431,11 @@
       if (hay.includes("estetycz") || hay.includes("bmclinics.ai")) return "http://localhost:3000/bmclinics-ai";
       if (hay.includes("aether") || hay.includes("hapty")) return "http://localhost:3022/aether/";
       if (hay.includes("design studio")) return "http://localhost:3022/design-studio";
-      if (hay.includes("cennik") || hay.includes("zapłać")) return "http://localhost:3000/cennik";
-      return "http://localhost:3000/";
+      if (hay.includes("myskincode") && (hay.includes("3030") || hay.includes("stref"))) return resolveTeamUrl("http://localhost:3030/myskincode-tool");
+      if (hay.includes("cennik") || hay.includes("zapłać")) return resolveTeamUrl("http://localhost:3000/cennik");
+      return resolveTeamUrl("http://localhost:3000/");
     };
-    const allPreviewTasks = list.map((t) => (t.url ? t : { ...t, url: inferPreviewUrl(t) }));
+    const allPreviewTasks = list.map((t) => ({ ...t, url: resolveTeamUrl(t.url || inferPreviewUrl(t)) }));
     const previewTasks =
       mindmapFocusOnly && activeBranchTaskIds.size
         ? allPreviewTasks.filter((t) => activeBranchTaskIds.has(t.id) || t.id === mindmapPreviewTaskId)
@@ -3785,7 +3828,7 @@
   }
   syncLayoutFromServer();
 
-  // Płynna synchronizacja między komputerami co 15 sekund (tylko gdy modal zamknięty i użytkownik nie pisze)
+  // Płynna synchronizacja między komputerami co 5 sekund (tylko gdy modal zamknięty i użytkownik nie pisze)
   setInterval(() => {
     if (document.visibilityState !== "visible") return;
     if (document.querySelector("input:focus, textarea:focus, select:focus, [contenteditable='true']:focus")) return;
@@ -3793,7 +3836,7 @@
     if (modalOpen) return;
     syncFromDiskIfAvailable({ silent: true });
     syncLayoutFromServer();
-  }, 15000);
+  }, 5000);
 
   // Łagodna synchronizacja co 5 minut bez przerywania pracy użytkownika i bez skoków obrazu
   window.addEventListener("taskkill:soft-sync", () => {

@@ -32,7 +32,7 @@
   {
     "id": 13,
     "title": "🩺 Landing Page Proktologia (Łatwiej zacząć rozmowę)",
-    "body": "Dedykowany, spokojny landing page Proktologii (/lp/proktologia): 6 objawów, ścieżka objawowa, laserowe leczenie przyczyn, Znieczulenie wiedzą, FAQ i poufny formularz — w oryginalnych przyciskach BM Clinic bez animacji paralaksy.",
+    "body": "Proktologia (/uslugi/proktologia) — głęboki matowy petrolowy jedwab (SILK) z fakturą tkaniny, proste wyraźnie odseparowane przyciski dla wygody na telefonie oraz mobilny podgląd koszyka.",
     "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
@@ -46,8 +46,8 @@
   },
   {
     "id": 14,
-    "title": "💎 Strefa Pacjenta (Wiedza, Edukacja & Mikrobiom)",
-    "body": "Jedyna bramka materiałów dla pacjentów (/strefa-pacjenta): cała podstrona Wiedza, mikrobiom jelita, zgody i portal pacjenta.",
+    "title": "💎 Strefa Pacjenta — 4 Strefy Tematyczne, Artykuły & Spójne Przyciski",
+    "body": "Podział Strefy Pacjenta (/strefa-pacjenta) oraz sekcji Dokumenty/Zgody na stronie głównej (Sky Lobby) na 4 strefy tematyczne w stylu Pearl-Ice + Kobalt; większe, kwadratowe przyciski z zaokrąglonymi samymi rogami (54px, radius 15px, wzór jak Proktologia), spójne /mcml/* (bez błędów CSP/HTTP/sw.js), /blog/*, /faq i /akceleracja-gojenia.",
     "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
@@ -152,7 +152,7 @@
   {
     "id": 7,
     "title": "🩵 Żylaki i Naczynka",
-    "body": "Podstrona prezentacyjna CML.",
+    "body": "Flebologia (/uslugi/zylaki-naczynka, /flebologia) w nowym perłowo-lawendowym stylu Glassmorphism z ciemnogranatowymi pigułkami (#232145), wyszukiwarką, podglądem szczegółów USG Doppler / EVLT / CLaCS oraz koszykiem.",
     "status": "Done",
     "priority": "Średni",
     "type": "Feature",
@@ -616,7 +616,7 @@
   },
   {
     "title": "🩵 Flebologia",
-    "body": "2 dedykowane grafiki 9:16 (złoty zachód + jasny dzień) z wolną górą pod nagłówek i CTA Umów wizytę.",
+    "body": "Flebologia (/uslugi/zylaki-naczynka, /flebologia) — fioletowo-lawendowe szkło, grafiki kończyn dolnych z delikatnie zaznaczonymi naczyniami, krok '1 z 2 · Co Cię niepokoi?', wyraźnie odseparowane przyciski bez kolizji animacji oraz mobilny podgląd koszyka.",
     "status": "In Progress",
     "priority": "Wysoki",
     "type": "Task",
@@ -736,7 +736,7 @@
   },
   {
     "title": "🛒 Sklep i Wizyty",
-    "body": "ZROBIONE / UMÓWIONE: Urząd Dzielnicy Praga-Północ — jutro (2026-11-25) godz. 10:00, ul. Kłopotowskiego, pokój/gabinet nr 6. WAŻNE: obowiązkowo zabrać dowód osobisty (bez dowodu nie wejdziemy) + kod wizyty u Milenki.",
+    "body": "Pełna synchronizacja Sklepu (/cennik), Koszyka (/sklep/koszyk, /sklep/podsumowanie) oraz Umawiania Wizyt (/rezerwacja, BookingForm) w stylu Matowy Grafit + Szczotkowane Aluminium + Złoto + Logo Bujok Medical.",
     "status": "Done",
     "priority": "Krytyczny",
     "type": "Task",
@@ -1058,5 +1058,130 @@
     "startDate": "2026-12-04",
     "endDate": "2026-12-06",
     "url": "http://localhost:3000/o-nas"
+  },
+  {
+    "id": 107,
+    "title": "🔬 MySkinCode 5-Strefowy & Ostrość (:3030)",
+    "body": "Samodzielny moduł diagnostyki ze zdjęcia (TanStack Start :3030, otwarty tryb dev bez logowania): 5-strefowe ROI (czoło, lewy/prawy policzek, środek, broda + peakZone) dla rumienia CIELAB a* i tekstury Laplacjana oraz serwerowa bramka ostrości i rozdzielczości (74/74 testy celowane, tsc 0 błędów).",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Strona Główna"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3030/myskincode-tool"
+  },
+  {
+    "id": 810,
+    "title": "📱 Aparat Mobilny QR (:3443) & Studio",
+    "body": "Uruchamianie pełnego modułu aparatu (CameraSession + CameraStudio) bezpośrednio na telefonie przez kod QR (MobileQrCard) i lokalne proxy HTTPS (:3443 -> :3030) dla getUserMedia.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "✂️ SEPARACJA MODUŁÓW (:3022)"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3030/myskincode"
+  },
+  {
+    "id": 811,
+    "title": "💻 Offline AI Suite & Paczka DMG",
+    "body": "Wydzielona aplikacja Bioelektryczna 3D offline oraz pakiet budowania aplikacji desktopowej macOS DMG (checkpoint 06:22) w przestrzeni Studio (:3022).",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "✂️ SEPARACJA MODUŁÓW (:3022)"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3022/bioelektryczna/index.html"
+  },
+  {
+    "id": 509,
+    "title": "👥 Praca na 2 Komputery (Krzysztof ↔ Milenka)",
+    "body": "Współdzielony podgląd postępów między komputerami w sieci Wi-Fi (10.241.18.12) na portach :3000, :3022 i :3030: dynamiczne przepisywanie localhost -> IP hosta, nagłówki CSP frame-ancestors oraz synchronizacja Mapy Myśli i Chronos Vault co 5 s.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Ops",
+    "labels": [
+      "Do poprawy"
+    ],
+    "assignee": "Krzysztof & Milenka",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/"
+  },
+  {
+    "id": 510,
+    "title": "📣 Silnik Marketingowy & SEO Blog (Gemini + Cloud Workflows)",
+    "body": "Koordynacja działań marketingowych z Chronos Vault i Google Cloud Workflows + Gemini: redakcja pozostałych 2 podstron, finalizacja sklepu i automatyczne publikacje SEO na bloga.",
+    "status": "In Progress",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Kampanie"
+    ],
+    "assignee": "Krzysztof & Milenka",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-05",
+    "url": "http://localhost:3022/holding"
+  },
+  {
+    "id": 812,
+    "title": "🧭 Podział Strefy Pacjenta na 4 strefy + jednolita reakcja przycisków i artykułów",
+    "body": "Wydzielenie 4 stref tematycznych (01 Proktologia, 02 Flebologia, 03 Chirurgia Ogólna, 04 Laseroterapia & Gojenie), ujednolicona reakcja przycisków (-1.5px uniesienie przy najechaniu / 1.5px uciśnięcie) oraz spójny wygląd wszystkich artykułów, FAQ, /pacjent/* i /akceleracja-gojenia.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Strona Główna",
+      "Panel Pacjenta"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/strefa-pacjenta"
+  },
+  {
+    "id": 813,
+    "title": "🪷 SILK Proktologia · Brzoskwiniowa Chirurgia · Koszyk Mobilny & Logo Bujok Medical",
+    "body": "1) Proktologia w stylu SILK (matowy jedwab petrolowy + odseparowane przyciski pod duży palec), 2) Chirurgia Ogólna ocieplona kolorystyką brzoskwiniowego szkła (bez zmian układu), 3) Flebologia: odseparowane przyciski + '1 z 2 Co Cię niepokoi?' + obrazy naczyń kończyn, 4) Mobilny podgląd koszyka (MobileCartPreview) dla wszystkich specjalizacji, 5) Oficjalny monogram 'B — BUJOK MEDICAL' w nagłówku, stopce, sklepie, stronie głównej i Strefie Pacjenta.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "4. Specjalizacje",
+      "Rezerwacja i Sklep",
+      "Wersja Mobile"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/uslugi/zylaki-naczynka"
+  },
+  {
+    "id": 814,
+    "title": "🎯 Ujednolicenie 4 Landing Page'y + Sync Sklep/Koszyk/Rezerwacja",
+    "body": "1) Wszystkie 4 Landing Page'e (/lp/proktologia SILK, /lp/flebologia Lawendowe Szkło, /lp/chirurgia-ogolna Brzoskwiniowe Szkło, /lp/medycyna-estetyczna Alabaster + /lp hub) w stylach i grafikach swoich specjalizacji; 2) Sync /rezerwacja, /sklep/koszyk, /sklep/podsumowanie i /cennik w graficie + szczotkowanym aluminium + złocie z logo Bujok Medical; 3) Sync is-chirurgia-mode (brzoskwinia) i is-proktologia-mode (SILK) w bmclinic-home.html.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Landing Page",
+      "Rezerwacja i Sklep",
+      "Strona Główna"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-04",
+    "url": "http://localhost:3000/lp"
   }
 ]

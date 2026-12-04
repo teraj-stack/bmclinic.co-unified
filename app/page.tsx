@@ -179,6 +179,7 @@ export default function StudioVaultHubPage() {
             </a>
             <a
               href={MAIN_CLINIC_URL}
+              data-bm-main-link="3000"
               className="ml-1 inline-flex items-center gap-2 bg-[#f3eee6] px-4 py-2 font-semibold text-[#182027] transition hover:bg-[#dfc6a7]"
             >
               ← BM Clinic (:3000)
@@ -267,6 +268,11 @@ export default function StudioVaultHubPage() {
           ))}
         </div>
       </main>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){var h=window.location.hostname;if(h&&h!=='localhost'&&h!=='127.0.0.1'){document.querySelectorAll('a[data-bm-main-link]').forEach(function(a){a.href=window.location.protocol+'//'+h+':'+(a.getAttribute('data-bm-main-link')||'3000')+'/';});}})();`,
+        }}
+      />
     </div>
   );
 }

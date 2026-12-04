@@ -11,6 +11,7 @@ const assetTypes = new Map([
   ['app.js', 'text/javascript; charset=utf-8'],
   ['00.png', 'image/png'],
   ['mindmap-bg.jpg', 'image/jpeg'],
+  ['tunnels.json', 'application/json; charset=utf-8'],
 ]);
 
 export async function GET(req: NextRequest, context: { params: Promise<{ asset?: string[] }> }) {
