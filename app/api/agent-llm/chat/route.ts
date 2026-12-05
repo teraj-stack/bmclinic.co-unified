@@ -5,6 +5,7 @@ import {
   type AgentChatMessage,
 } from '@/lib/agentLlmEngine';
 import { runSuperagentGuard } from '@/lib/superagentEngine';
+import { isGeminiEnabled, openGeminiChatStream } from '@/lib/geminiChatStream';
 
 export async function POST(req: NextRequest) {
   try {
@@ -65,10 +66,12 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const ollamaRes = await openOllamaChatStream(messagesInput);
+    const ollamaRes = isGeminiEnabled()
+      ? await openGeminiChatStream(messagesInput)
+      : await openOllamaChatStream(messagesInput);
     if (!ollamaRes.ok || !ollamaRes.body) {
       return NextResponse.json(
-        { error: `Ollama zwróciła HTTP ${ollamaRes.status}` },
+        { error: `${isGeminiEnabled() ? 'Gemini' : 'Ollama'} zwróciła HTTP ${ollamaRes.status}` },
         { status: 502 }
       );
     }
