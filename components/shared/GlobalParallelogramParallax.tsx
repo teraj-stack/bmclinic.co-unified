@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { attachSmoothScrollInertia } from '@/lib/smoothScrollInertia';
 
 interface PaletteSpec {
   stroke: string;
@@ -103,6 +104,8 @@ export default function GlobalParallelogramParallax() {
   const layerRef = useRef<HTMLDivElement | null>(null);
   const palette = useMemo(() => resolveRoutePalette(pathname), [pathname]);
   const tile = useMemo(() => buildTile(palette), [palette]);
+
+  useEffect(() => attachSmoothScrollInertia(), []);
 
   useEffect(() => {
     const el = layerRef.current;
