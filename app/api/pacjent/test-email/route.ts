@@ -1,3 +1,4 @@
+import { denyUnauthorized } from '@/lib/authGuard';
 import { NextRequest, NextResponse } from 'next/server';
 import { looksLikeEmail } from '@/lib/patientZoneStore';
 import { recordFunnelEvent, type AccountScope } from '@/lib/patientAutomationStore';
@@ -5,6 +6,9 @@ import { buildPatientWelcomeEmail, dispatchWelcomeEmail } from '@/lib/patientEma
 import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const to = String(body?.email ?? '').trim().toLowerCase();

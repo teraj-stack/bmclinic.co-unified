@@ -1,3 +1,4 @@
+import { denyUnauthorized } from '@/lib/authGuard';
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import {
@@ -18,6 +19,9 @@ import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   const state = getCmsState();
   return NextResponse.json(state, {
     headers: {
@@ -27,6 +31,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const safety = assertSuperagentSafePayload(body);

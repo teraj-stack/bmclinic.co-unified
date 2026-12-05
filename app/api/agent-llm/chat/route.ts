@@ -1,3 +1,4 @@
+import { denyUnauthorized } from '@/lib/authGuard';
 import { NextRequest, NextResponse } from 'next/server';
 import {
   evaluateCommunicationCompliance,
@@ -8,6 +9,9 @@ import { runSuperagentGuard } from '@/lib/superagentEngine';
 import { isGeminiEnabled, openGeminiChatStream } from '@/lib/geminiChatStream';
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const messagesInput: AgentChatMessage[] = Array.isArray(body?.messages)

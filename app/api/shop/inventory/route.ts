@@ -1,3 +1,4 @@
+import { denyUnauthorized } from '@/lib/authGuard';
 import { NextRequest, NextResponse } from 'next/server';
 import {
   addInventoryProduct,
@@ -12,6 +13,9 @@ import {
 import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
 
 export async function GET() {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   const products = getShopInventory();
   return NextResponse.json({
     products,
@@ -20,6 +24,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   try {
     const body = (await req.json()) as {
       action?: string;
@@ -80,6 +87,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PUT(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   try {
     const body = (await req.json()) as Partial<ShopInventoryProduct>;
     if (!body?.id) {
@@ -96,6 +106,9 @@ export async function PUT(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   try {
     const id = req.nextUrl.searchParams.get('id') || '';
     if (!id.trim()) {

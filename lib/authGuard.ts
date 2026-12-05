@@ -12,3 +12,15 @@ export async function requireRole(roles: Role | Role[]) {
   }
   return session;
 }
+
+export async function denyUnauthorized(roles: Role | Role[]) {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.id) {
+    return Response.json({ error: 'Wymagane zalogowanie.' }, { status: 401 });
+  }
+  const allowed = Array.isArray(roles) ? roles : [roles];
+  if (!allowed.includes(session.user.role as Role)) {
+    return Response.json({ error: 'Brak uprawnień.' }, { status: 403 });
+  }
+  return null;
+}

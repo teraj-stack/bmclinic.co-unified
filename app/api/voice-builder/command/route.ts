@@ -1,7 +1,11 @@
+import { denyUnauthorized } from '@/lib/authGuard';
 import { NextRequest, NextResponse } from 'next/server';
 import { runVoiceBuildCommand } from '@/lib/voiceBuilderEngine';
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const transcript = typeof body?.transcript === 'string' ? body.transcript : '';

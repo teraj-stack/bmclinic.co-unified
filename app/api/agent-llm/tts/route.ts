@@ -1,3 +1,4 @@
+import { denyUnauthorized } from '@/lib/authGuard';
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
@@ -31,6 +32,9 @@ function stripMarkdownForSpeech(raw: string): string {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   const uid = crypto.randomUUID();
   const aiffPath = path.join(os.tmpdir(), `bm-tts-${uid}.aiff`);
   const wavPath = path.join(os.tmpdir(), `bm-tts-${uid}.wav`);
