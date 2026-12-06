@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { getCmsState } from '@/lib/cmsStore';
 import { listPatientLeads } from '@/lib/patientZoneStore';
+import { getPublicationEffectivenessSnapshot } from '@/lib/publicationAnalyticsStore';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,7 @@ function startOfWeek() {
 export default async function AdminDashboard() {
   const cms = getCmsState();
   const patientLeads = listPatientLeads(10);
+  const pubSnap = getPublicationEffectivenessSnapshot();
   let visitsThisWeek = cms.visits.filter((v) => v.status !== 'CANCELLED').length;
   let paidGrosze = cms.orders
     .filter((o) => o.status === 'PAID')
@@ -57,8 +59,20 @@ export default async function AdminDashboard() {
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
-            href="/?edit=1"
+            href="/admin/artykuly-ai"
             className="btn-gold rounded-xl px-4 py-2.5 text-sm font-semibold text-black"
+          >
+            ✨ Analityka Efektywności &amp; Artykuły AI (44 frazy)
+          </Link>
+          <a
+            href="http://localhost:3030/myskincode-tool"
+            className="metal-chrome-edge rounded-xl bg-emerald-500/15 px-4 py-2.5 text-sm font-semibold text-emerald-200"
+          >
+            📱 MySkinCode QR &amp; Kamera 3-Parametrowa ↗
+          </a>
+          <Link
+            href="/?edit=1"
+            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
           >
             Edytuj teksty na stronie głównej (Live)
           </Link>
@@ -144,6 +158,47 @@ export default async function AdminDashboard() {
         <StatCard label="Oczekujące płatności" value={pendingOrders} />
         <StatCard label="Kontakty ze Strefy Pacjenta" value={patientsCount} />
       </div>
+
+      <section className="glass-card p-5 space-y-4 border border-amber-400/30">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
+              Analityka trafności działań i publikacji · Konwersacyjny Model Lekarski AI
+            </p>
+            <h2 className="mt-1 text-lg font-semibold">
+              Pokrycie samokrytycznych fraz pacjentek: {pubSnap.summary.weightedCoveragePct}% ({pubSnap.summary.coveredCount}/{pubSnap.summary.totalKeywords} fraz)
+            </h2>
+            <p className="text-xs opacity-75">
+              Odsłony artykułów: <strong>{pubSnap.summary.totalViews}</strong> · Kliknięcia ścieżek zabiegowych: <strong>{pubSnap.summary.totalCtaClicks}</strong> ({pubSnap.summary.avgCtrPct}% CTR) · Przejścia do rezerwacji: <strong>{pubSnap.summary.totalBookings}</strong>.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/admin/artykuly-ai"
+              className="btn-gold rounded-xl px-4 py-2 text-xs font-bold text-black"
+            >
+              Otwórz Studio Rozmowy z AI i Publikacji →
+            </Link>
+            <Link
+              href="/blog"
+              className="metal-chrome-edge rounded-xl bg-white/5 px-3.5 py-2 text-xs font-medium"
+            >
+              Podgląd Bloga (/blog) ↗
+            </Link>
+          </div>
+        </div>
+        {pubSnap.priorityGaps.length > 0 && (
+          <div className="text-xs opacity-80">
+            Najważniejsze niepokryte jeszcze frazy pacjentek do rozwinięcia:{' '}
+            <strong>
+              {pubSnap.priorityGaps
+                .slice(0, 6)
+                .map((g) => `„${g.rawPhrase}” (${g.score})`)
+                .join(' · ')}
+            </strong>
+          </div>
+        )}
+      </section>
 
       <section className="glass-card p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">

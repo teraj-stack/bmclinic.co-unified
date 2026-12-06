@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import { getBlogPost, getAllBlogSlugs } from '@/lib/content';
-import { ArrowLeft, ArrowRight, BookOpen, Calendar } from 'lucide-react';
+import { ArrowLeft, BookOpen, Calendar } from 'lucide-react';
+import { BlogArticleTracker } from '@/components/blog/BlogArticleTracker';
 
 export function generateStaticParams() {
   return getAllBlogSlugs().map((slug) => ({ slug }));
@@ -67,23 +68,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {content}
           </div>
 
-          <div className="strefa-pearl-subcard rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 mt-6">
-            <div className="text-xs sm:text-sm text-[#334155]">
-              Potrzebujesz indywidualnej konsultacji przed zabiegiem?
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link href="/strefa-pacjenta" className="strefa-pearl-pill rounded-[15px] px-4 py-2 text-xs font-semibold">
-                Checklisty &amp; Materiały PDF
-              </Link>
-              <Link
-                href="/rezerwacja"
-                className="strefa-cobalt-cta inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-bold"
-              >
-                Umów wizytę
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
+          <BlogArticleTracker slug={post.slug} targetRoute={post.targetRoute} />
         </article>
       </div>
     </main>

@@ -1,0 +1,977 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import type { EditorialArticleItem } from '@/lib/publicationAnalyticsStore';
+import type { KeywordToneType, PatientKeywordEntry } from '@/lib/patientKeywordsDataset';
+
+type EnrichedKeyword = PatientKeywordEntry & { isCovered: boolean };
+
+interface SnapshotData {
+  summary: {
+    articlesCount: number;
+    totalKeywords: number;
+    coveredCount: number;
+    uncoveredCount: number;
+    weightedCoveragePct: number;
+    totalViews: number;
+    totalCtaClicks: number;
+    totalBookings: number;
+    avgCtrPct: number;
+    activeServicesCount: number;
+    paidOrdersCount: number;
+  };
+  toneBreakdown: {
+    samokrytyczna: number;
+    potocznaObjawowa: number;
+    proceduralna: number;
+  };
+  clusterStats: Array<{
+    cluster: PatientKeywordEntry['cluster'];
+    total: number;
+    covered: number;
+    coveragePct: number;
+    topUncovered: string[];
+  }>;
+  keywords: EnrichedKeyword[];
+  priorityGaps: EnrichedKeyword[];
+  articles: EditorialArticleItem[];
+  patientQuestions: Array<{
+    id: string;
+    patientLogin: string;
+    interest: string;
+    text: string;
+    category: string;
+    createdAt: string;
+  }>;
+}
+
+interface EngineInfo {
+  geminiConfigured: boolean;
+  ollamaAvailable: boolean;
+  ollamaModels: string[];
+  notebookWorkspaceBridge: boolean;
+}
+
+const CLUSTER_LABELS: Record<PatientKeywordEntry['cluster'], string> = {
+  'twarz-skora-msc': 'Twarz & Skóra (MySkinCode)',
+  'sylwetka-cialo': 'Sylwetka & Ciało (RenaSculpt)',
+  'flebologia-nogi': 'Flebologia & Nogi (Doppler)',
+  'blizny-chirurgia': 'Blizny & Chirurgia',
+};
+
+const TARGET_ROUTES = [
+  { value: '/diagnostyka-skory-warszawa', label: 'Diagnostyka skóry / MySkinCode (/diagnostyka-skory-warszawa)' },
+  { value: '/medycyna-estetyczna', label: 'Medycyna estetyczna (/medycyna-estetyczna)' },
+  { value: '/renasculpt', label: 'Modelowanie sylwetki RenaSculpt (/renasculpt)' },
+  { value: '/uslugi/zylaki-naczynka', label: 'Flebologia — żylaki i naczynka (/uslugi/zylaki-naczynka)' },
+  { value: '/uslugi/chirurgia-ogolna', label: 'Chirurgia ogólna i blizny (/uslugi/chirurgia-ogolna)' },
+  { value: '/uslugi/proktologia', label: 'Proktologia laserowa (/uslugi/proktologia)' },
+  { value: '/rezerwacja', label: 'Bezpośrednia rezerwacja wizyty (/rezerwacja)' },
+];
+
+export function AdminEffectivenessAndArticlesClient({
+  initialSnapshot,
+  initialEngines,
+}: {
+  initialSnapshot: SnapshotData;
+  initialEngines: EngineInfo;
+}) {
+  const [snapshot, setSnapshot] = useState<SnapshotData>(initialSnapshot);
+  const [engines] = useState<EngineInfo>(initialEngines);
+
+  // Filtry bazy fraz
+  const [kwSearch, setKwSearch] = useState('');
+  const [clusterFilter, setClusterFilter] = useState<string>('all');
+  const [onlyUncovered, setOnlyUncovered] = useState<boolean>(false);
+
+  // Wybrane frazy do rozmowy i artykułu
+  const [selectedPhrases, setSelectedPhrases] = useState<string[]>(() =>
+    initialSnapshot.priorityGaps.slice(0, 3).map((g) => g.rawPhrase),
+  );
+
+  // Konwersacyjny czat Lekarz <-> AI
+  const [engineChoice, setEngineChoice] = useState<'auto' | 'gemini' | 'ollama'>('auto');
+  const [workspaceNotes, setWorkspaceNotes] = useState('');
+  const [showWorkspaceBridge, setShowWorkspaceBridge] = useState(false);
+  const [chatInput, setChatInput] = useState('');
+  const [chatBusy, setChatBusy] = useState(false);
+  const [publishBusy, setPublishBusy] = useState(false);
+  const [lastPublishedUrl, setLastPublishedUrl] = useState<string | null>(null);
+  const [statusBanner, setStatusBanner] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
+
+  const [messages, setMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string; provider?: string }>>([
+    {
+      role: 'assistant',
+      provider: engines.geminiConfigured
+        ? 'Gemini + Lokalny Asystent BM Clinic'
+        : engines.ollamaAvailable
+          ? `Lokalny Model Kliniczny (${engines.ollamaModels[0] || 'Ollama'})`
+          : 'Asystent Redakcyjny BM Clinic',
+      text: 'Jestem gotowy do rozmowy i pracy nad publikacjami. Zaznacz po lewej frazy wyszukiwane przez pacjentki (np. niepokryte jeszcze hasła o wysokim potencjale jak „blizny”, „stare szyje”, „duże brody” lub wczytaj istniejący artykuł do aktualizacji) i napisz własnymi słowami lekarskimi, jaki kąt medyczny rozwijamy.',
+    },
+  ]);
+
+  // Wersja robocza artykułu MDX
+  const [draftSlug, setDraftSlug] = useState('');
+  const [draftTitle, setDraftTitle] = useState('');
+  const [draftDescription, setDraftDescription] = useState('');
+  const [draftTargetRoute, setDraftTargetRoute] = useState('/medycyna-estetyczna');
+  const [draftKeywordsText, setDraftKeywordsText] = useState('');
+  const [draftContent, setDraftContent] = useState('');
+
+  // Dodawanie nowej frazy z gabinetu
+  const [newPhraseOpen, setNewPhraseOpen] = useState(false);
+  const [newRawPhrase, setNewRawPhrase] = useState('');
+  const [newReframe, setNewReframe] = useState('');
+  const [newCluster, setNewCluster] = useState<PatientKeywordEntry['cluster']>('twarz-skora-msc');
+  const [newTone, setNewTone] = useState<KeywordToneType>('samokrytyczna');
+
+  const filteredKeywords = useMemo(() => {
+    const q = kwSearch.trim().toLowerCase();
+    return snapshot.keywords.filter((k) => {
+      if (clusterFilter !== 'all' && k.cluster !== clusterFilter) return false;
+      if (onlyUncovered && k.isCovered) return false;
+      if (
+        q &&
+        !`${k.rawPhrase} ${k.normalizedPhrase} ${k.empatheticReframe}`.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [snapshot.keywords, kwSearch, clusterFilter, onlyUncovered]);
+
+  const togglePhrase = (rawPhrase: string) => {
+    setSelectedPhrases((prev) =>
+      prev.includes(rawPhrase) ? prev.filter((x) => x !== rawPhrase) : [...prev, rawPhrase],
+    );
+  };
+
+  const loadArticleIntoStudio = (art: EditorialArticleItem) => {
+    setDraftSlug(art.slug);
+    setDraftTitle(art.title);
+    setDraftDescription(art.description);
+    setDraftTargetRoute(art.targetRoute || '/medycyna-estetyczna');
+    setDraftKeywordsText(art.keywords.join(', '));
+    setDraftContent(art.content);
+    setLastPublishedUrl(`/blog/${art.slug}`);
+
+    const matched = snapshot.keywords
+      .filter((k) => k.coveredByArticleSlug === art.slug)
+      .map((k) => k.rawPhrase);
+    if (matched.length) setSelectedPhrases(matched.slice(0, 6));
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        role: 'assistant',
+        text: `Wczytałem opublikowany artykuł „${art.title}” (/blog/${art.slug}). Napisz w czacie, co dopytują pacjentki w gabinecie lub zaznacz dodatkowe słowa kluczowe — zaktualizuję treść z zachowaniem empatycznego tonu.`,
+      },
+    ]);
+  };
+
+  const sendChatInstruction = async (presetPrompt?: string) => {
+    const promptText = (presetPrompt ?? chatInput).trim();
+    if (!promptText && selectedPhrases.length === 0) return;
+
+    const effectiveMessage =
+      promptText ||
+      `Przygotuj empatyczny artykuł lekarski dla fraz: ${selectedPhrases.join(', ')}.`;
+
+    const nextHistory = [...messages, { role: 'user' as const, text: effectiveMessage }];
+    setMessages(nextHistory);
+    if (!presetPrompt) setChatInput('');
+    setChatBusy(true);
+    setStatusBanner(null);
+
+    try {
+      const res = await fetch('/api/admin/articles-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'chat_draft',
+          message: effectiveMessage,
+          engine: engineChoice,
+          workspaceNotes,
+          selectedPhrases,
+          history: nextHistory.map((m) => ({ role: m.role, text: m.text })),
+          currentDraft: {
+            slug: draftSlug,
+            title: draftTitle,
+            description: draftDescription,
+            targetRoute: draftTargetRoute,
+            keywords: draftKeywordsText
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean),
+            content: draftContent,
+          },
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Błąd komunikacji z modelem językowym.');
+      }
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          provider: data.providerUsed,
+          text: data.assistantReply,
+        },
+      ]);
+
+      if (data.draft) {
+        setDraftSlug(data.draft.slug || '');
+        setDraftTitle(data.draft.title || '');
+        setDraftDescription(data.draft.description || '');
+        setDraftTargetRoute(data.draft.targetRoute || '/medycyna-estetyczna');
+        setDraftKeywordsText(
+          Array.isArray(data.draft.keywords) ? data.draft.keywords.join(', ') : '',
+        );
+        setDraftContent(data.draft.content || '');
+      }
+    } catch (err) {
+      setStatusBanner({
+        tone: 'err',
+        text: (err as Error).message || 'Nie udało się wygenerować odpowiedzi AI.',
+      });
+    } finally {
+      setChatBusy(false);
+    }
+  };
+
+  const handlePublishArticle = async () => {
+    if (!draftTitle.trim() || !draftContent.trim()) {
+      setStatusBanner({
+        tone: 'err',
+        text: 'Najpierw wygeneruj lub wpisz tytuł i treść artykułu.',
+      });
+      return;
+    }
+    setPublishBusy(true);
+    setStatusBanner(null);
+    try {
+      const keywordsArr = Array.from(
+        new Set([
+          ...draftKeywordsText
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean),
+          ...selectedPhrases,
+        ]),
+      );
+      const res = await fetch('/api/admin/articles-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'publish',
+          slug: draftSlug,
+          title: draftTitle,
+          description: draftDescription,
+          targetRoute: draftTargetRoute,
+          keywords: keywordsArr,
+          content: draftContent,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Nie udało się zapisać publikacji.');
+      }
+      if (data.snapshot) setSnapshot(data.snapshot);
+      setDraftSlug(data.article.slug);
+      setLastPublishedUrl(data.publicUrl);
+      setStatusBanner({
+        tone: 'ok',
+        text: `Opublikowano i zindeksowano na żywo: ${data.publicUrl} — wskaźniki pokrycia słów kluczowych zostały zaktualizowane.`,
+      });
+    } catch (err) {
+      setStatusBanner({
+        tone: 'err',
+        text: (err as Error).message || 'Błąd publikacji artykułu.',
+      });
+    } finally {
+      setPublishBusy(false);
+    }
+  };
+
+  const handleAddCustomKeyword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newRawPhrase.trim() || !newReframe.trim()) return;
+    try {
+      const res = await fetch('/api/admin/articles-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'add_keyword',
+          rawPhrase: newRawPhrase,
+          empatheticReframe: newReframe,
+          cluster: newCluster,
+          toneType: newTone,
+          score: 88,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.snapshot) {
+        setSnapshot(data.snapshot);
+        setSelectedPhrases((prev) => Array.from(new Set([newRawPhrase.trim(), ...prev])));
+        setNewRawPhrase('');
+        setNewReframe('');
+        setNewPhraseOpen(false);
+        setStatusBanner({
+          tone: 'ok',
+          text: `Dodano nową frazę pacjentek z gabinetu: „${data.keyword.rawPhrase}”.`,
+        });
+      }
+    } catch {
+      setStatusBanner({ tone: 'err', text: 'Nie udało się zapisać nowej frazy.' });
+    }
+  };
+
+  const exportNotebookPack = () => {
+    const lines = [
+      '# Pakiet Źródłowy BM Clinic — NotebookLM / Google Workspace',
+      `Wygenerowano: ${new Date().toLocaleString('pl-PL')}`,
+      '',
+      '## Założenie kliniczno-komunikacyjne (dr Jan Bujok)',
+      'Pacjentki oceniające krytycznie własny wygląd wpisują w wyszukiwarkę określenia samokrytyczne znacznie częściej niż medyczne nazwy procedur. Artykuły mają już na etapie wyszukiwania zdejmować poczucie winy i tłumaczyć fizjologię.',
+      '',
+      '## Siatka Fraz Pacjentek i Empatycznych Przeformułowań',
+      ...snapshot.keywords.map(
+        (k) =>
+          `- **${k.rawPhrase}** (waga ${k.score}, ton: ${k.toneType}, status: ${k.isCovered ? `pokryte w /blog/${k.coveredByArticleSlug}` : 'LUKA DO NAPISANIA'}) — ${k.empatheticReframe}`,
+      ),
+      '',
+      '## Aktualnie Opublikowane Artykuły',
+      ...snapshot.articles.map(
+        (a) =>
+          `### ${a.title} (/blog/${a.slug})\nOdsłony: ${a.metrics.views} · Kliknięcia zabiegowe: ${a.metrics.ctaClicks} · Rezerwacje: ${a.metrics.bookingTransitions}\n\n${a.content}\n`,
+      ),
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `bmclinic-notebooklm-workspace-${new Date().toISOString().slice(0, 10)}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Nagłówek */}
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-300/90">
+            Panel Admina · Analityka Efektywności &amp; Redakcja Medyczna AI
+          </p>
+          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold">
+            Skuteczność Publikacji, Frazy Pacjentek i Konwersacyjny Generator Artykułów
+          </h1>
+          <p className="mt-1.5 max-w-3xl text-sm opacity-75">
+            Monitoruj pokrycie samokrytycznych zapytań pacjentek, czytelność i przejścia do rezerwacji,
+            oraz rozmawiaj z modelem językowym (Gemini / Lokalny Ollama / NotebookLM &amp; Google Workspace),
+            aby na bieżąco publikować i aktualizować artykuły zgodnie z pytaniami z gabinetu.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={exportNotebookPack}
+            className="metal-chrome-edge rounded-xl bg-white/5 px-3.5 py-2 text-xs font-medium hover:bg-white/10"
+          >
+            📓 Eksportuj bazę do NotebookLM / Workspace (.md)
+          </button>
+          <Link
+            href="/blog"
+            className="btn-gold rounded-xl px-4 py-2 text-xs font-semibold text-black"
+          >
+            Zobacz opublikowany Blog (/blog) ↗
+          </Link>
+        </div>
+      </div>
+
+      {statusBanner && (
+        <div
+          className={`rounded-2xl border p-4 text-sm flex flex-wrap items-center justify-between gap-3 ${
+            statusBanner.tone === 'ok'
+              ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-100'
+              : 'border-rose-400/50 bg-rose-500/15 text-rose-100'
+          }`}
+        >
+          <span>{statusBanner.text}</span>
+          {lastPublishedUrl && statusBanner.tone === 'ok' && (
+            <Link
+              href={lastPublishedUrl}
+              target="_blank"
+              className="rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-bold text-black"
+            >
+              Otwórz artykuł ↗
+            </Link>
+          )}
+        </div>
+      )}
+
+      {/* 1. KARTY KPI EFEKTYWNOŚCI DZIAŁAŃ I PUBLIKACJI */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="glass-card p-4">
+          <p className="text-xs opacity-70">Pokrycie potencjału wyszukiwań</p>
+          <p className="mt-1.5 text-2xl font-bold text-emerald-300">
+            {snapshot.summary.weightedCoveragePct}%
+          </p>
+          <p className="mt-1 text-[11px] opacity-70">
+            {snapshot.summary.coveredCount} z {snapshot.summary.totalKeywords} fraz pacjentek pokrytych
+          </p>
+        </div>
+        <div className="glass-card p-4">
+          <p className="text-xs opacity-70">Czytelność publikacji (/blog)</p>
+          <p className="mt-1.5 text-2xl font-bold">{snapshot.summary.totalViews}</p>
+          <p className="mt-1 text-[11px] opacity-70">
+            {snapshot.summary.articlesCount} aktywnych artykułów MDX
+          </p>
+        </div>
+        <div className="glass-card p-4">
+          <p className="text-xs opacity-70">Przejścia na ścieżki zabiegowe (CTR)</p>
+          <p className="mt-1.5 text-2xl font-bold text-amber-300">
+            {snapshot.summary.avgCtrPct}%
+          </p>
+          <p className="mt-1 text-[11px] opacity-70">
+            {snapshot.summary.totalCtaClicks} kliknięć w karty procedur
+          </p>
+        </div>
+        <div className="glass-card p-4">
+          <p className="text-xs opacity-70">Konwersje do rezerwacji z treści</p>
+          <p className="mt-1.5 text-2xl font-bold text-sky-300">
+            {snapshot.summary.totalBookings}
+          </p>
+          <p className="mt-1 text-[11px] opacity-70">
+            Bezpośrednie przejścia do /rezerwacja
+          </p>
+        </div>
+        <div className="glass-card p-4">
+          <p className="text-xs opacity-70">Struktura zapytań pacjentek</p>
+          <p className="mt-1.5 text-lg font-bold">
+            {snapshot.toneBreakdown.samokrytyczna} samokryt. · {snapshot.toneBreakdown.potocznaObjawowa} objaw.
+          </p>
+          <p className="mt-1 text-[11px] opacity-70">
+            Tylko {snapshot.toneBreakdown.proceduralna} fraza czysto zabiegowa!
+          </p>
+        </div>
+      </section>
+
+      {/* 2. POKRYCIE W 4 KLASTRACH KLINICZNYCH + LUKI O NAJWYŻSZYM PRIORYTECIE */}
+      <section className="grid gap-5 lg:grid-cols-2">
+        <div className="glass-card p-5 space-y-4">
+          <div>
+            <h2 className="text-lg font-semibold">Efektywność pokrycia wg klastrów medycznych</h2>
+            <p className="text-xs opacity-70">
+               Kliknij niepokryte hasła w klastrze, aby jednym ruchem załadować je do rozmowy z AI.
+            </p>
+          </div>
+          <div className="space-y-3">
+            {snapshot.clusterStats.map((cs) => (
+              <div key={cs.cluster} className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold">{CLUSTER_LABELS[cs.cluster]}</span>
+                  <span>
+                    <strong>{cs.covered}/{cs.total}</strong> fraz ({cs.coveragePct}%)
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                  <div
+                    className="h-full rounded-full bg-emerald-400 transition-all"
+                    style={{ width: `${cs.coveragePct}%` }}
+                  />
+                </div>
+                {cs.topUncovered.length > 0 && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                    <span className="opacity-75">
+                      Najważniejsze luki: <strong>{cs.topUncovered.join(', ')}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPhrases(cs.topUncovered);
+                        void sendChatInstruction(
+                          `Przygotuj empatyczny artykuł lekarski odpowiadający na niepokryte dotąd frazy z klastra ${CLUSTER_LABELS[cs.cluster]}: ${cs.topUncovered.join(', ')}. Wyjaśnij pacjentce fizjologię i zdejmij z niej samokrytykę już w pierwszym akapicie.`,
+                        );
+                      }}
+                      className="rounded-lg border border-amber-300/40 bg-amber-400/15 px-2.5 py-1 font-semibold text-amber-200 hover:bg-amber-400/25"
+                    >
+                      + Wygeneruj artykuł dla luk →
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Tabela efektywności opublikowanych artykułów */}
+        <div className="glass-card p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-semibold">Opublikowane artykuły i ich konwersja</h2>
+              <p className="text-xs opacity-70">
+                Wczytaj dowolny artykuł, aby dopisać nowe wątki lub słowa kluczowe w rozmowie z AI.
+              </p>
+            </div>
+          </div>
+          <div className="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+            {snapshot.articles.map((art) => {
+              const ctr =
+                art.metrics.views > 0
+                  ? ((art.metrics.ctaClicks / art.metrics.views) * 100).toFixed(1)
+                  : '0.0';
+              return (
+                <div
+                  key={art.slug}
+                  className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 space-y-2"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <Link
+                      href={`/blog/${art.slug}`}
+                      target="_blank"
+                      className="text-sm font-semibold hover:underline leading-snug"
+                    >
+                      {art.title} ↗
+                    </Link>
+                    <span className="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[10px]">
+                      {art.date}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] opacity-80">
+                    <span>
+                      Odsłony: <strong>{art.metrics.views}</strong> · Kliknięcia zabiegu:{' '}
+                      <strong>{art.metrics.ctaClicks}</strong> ({ctr}%) · Rezerwacje:{' '}
+                      <strong className="text-emerald-300">{art.metrics.bookingTransitions}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => loadArticleIntoStudio(art)}
+                      className="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 font-semibold text-sky-200 hover:bg-sky-500/25"
+                    >
+                      Edytuj / Rozwiń z AI
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. STUDIO KONWERSACYJNE LEKARZ <-> AI + SŁOWNIK FRAZ PACJENTEK */}
+      <section className="grid gap-6 lg:grid-cols-[370px_1fr]">
+        {/* Lewa kolumna: Baza 44+ fraz pacjentek + dodawanie zapytań z gabinetu */}
+        <div className="glass-card p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold">Słownik fraz pacjentek ({snapshot.keywords.length})</h2>
+              <p className="text-[11px] opacity-70">
+                Zaznacz frazy, które model ma wpleść i empatycznie rozbroić w artykule.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setNewPhraseOpen((v) => !v)}
+              className="rounded-lg border border-white/20 bg-white/5 px-2.5 py-1 text-xs font-semibold hover:bg-white/10"
+            >
+              {newPhraseOpen ? 'Zamknij' : '+ Nowa fraza'}
+            </button>
+          </div>
+
+          {newPhraseOpen && (
+            <form onSubmit={handleAddCustomKeyword} className="rounded-xl border border-amber-400/35 bg-amber-500/10 p-3 space-y-2.5 text-xs">
+              <p className="font-semibold text-amber-200">Dodaj pytanie / frazę zaobserwowaną w gabinecie</p>
+              <input
+                type="text"
+                value={newRawPhrase}
+                onChange={(e) => setNewRawPhrase(e.target.value)}
+                placeholder="np. zapadnięte skronie / smutna buzia"
+                className="w-full rounded-lg border border-white/20 bg-black/40 px-2.5 py-1.5 text-xs"
+                required
+              />
+              <textarea
+                rows={2}
+                value={newReframe}
+                onChange={(e) => setNewReframe(e.target.value)}
+                placeholder="Empatyczne przeformułowanie lekarskie (co to oznacza biologicznie?)"
+                className="w-full rounded-lg border border-white/20 bg-black/40 px-2.5 py-1.5 text-xs"
+                required
+              />
+              <div className="grid grid-cols-2 gap-2">
+                <select
+                  value={newCluster}
+                  onChange={(e) => setNewCluster(e.target.value as PatientKeywordEntry['cluster'])}
+                  className="rounded-lg border border-white/20 bg-black/60 px-2 py-1 text-xs"
+                >
+                  <option value="twarz-skora-msc">Twarz &amp; Skóra</option>
+                  <option value="sylwetka-cialo">Sylwetka &amp; Ciało</option>
+                  <option value="flebologia-nogi">Flebologia &amp; Nogi</option>
+                  <option value="blizny-chirurgia">Blizny &amp; Chirurgia</option>
+                </select>
+                <select
+                  value={newTone}
+                  onChange={(e) => setNewTone(e.target.value as KeywordToneType)}
+                  className="rounded-lg border border-white/20 bg-black/60 px-2 py-1 text-xs"
+                >
+                  <option value="samokrytyczna">Samokrytyczna</option>
+                  <option value="potoczna-objawowa">Potoczna objawowa</option>
+                  <option value="proceduralna">Proceduralna</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                className="w-full rounded-lg bg-amber-400 py-1.5 font-semibold text-black"
+              >
+                Zapisz frazę w bazie
+              </button>
+            </form>
+          )}
+
+          <div className="space-y-2">
+            <input
+              type="search"
+              value={kwSearch}
+              onChange={(e) => setKwSearch(e.target.value)}
+              placeholder="Szukaj frazy (np. szyje, brzuch, blizny, oczy)…"
+              className="w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2 text-xs"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <select
+                value={clusterFilter}
+                onChange={(e) => setClusterFilter(e.target.value)}
+                className="rounded-lg border border-white/15 bg-black/50 px-2.5 py-1 text-xs"
+              >
+                <option value="all">Wszystkie klastry</option>
+                <option value="twarz-skora-msc">Twarz &amp; Skóra</option>
+                <option value="sylwetka-cialo">Sylwetka &amp; Ciało</option>
+                <option value="flebologia-nogi">Flebologia &amp; Nogi</option>
+                <option value="blizny-chirurgia">Blizny &amp; Chirurgia</option>
+              </select>
+              <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={onlyUncovered}
+                  onChange={(e) => setOnlyUncovered(e.target.checked)}
+                />
+                <span>Tylko luki ({snapshot.summary.uncoveredCount})</span>
+              </label>
+            </div>
+          </div>
+
+          <div className="max-h-[520px] space-y-1.5 overflow-y-auto pr-1">
+            {filteredKeywords.map((kw) => {
+              const checked = selectedPhrases.includes(kw.rawPhrase);
+              return (
+                <button
+                  key={kw.rawPhrase}
+                  type="button"
+                  onClick={() => togglePhrase(kw.rawPhrase)}
+                  className={`w-full rounded-xl border p-2.5 text-left text-xs transition ${
+                    checked
+                      ? 'border-amber-400/70 bg-amber-400/15'
+                      : 'border-white/10 bg-white/[0.02] hover:bg-white/[0.06]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold">
+                      {checked ? '✓ ' : ''}„{kw.rawPhrase}”
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${
+                          kw.toneType === 'samokrytyczna'
+                            ? 'bg-rose-500/25 text-rose-200'
+                            : kw.toneType === 'potoczna-objawowa'
+                              ? 'bg-sky-500/25 text-sky-200'
+                              : 'bg-white/15 text-white/80'
+                        }`}
+                      >
+                        {kw.toneType}
+                      </span>
+                      <span className="font-mono text-[10px] opacity-75">{kw.score}</span>
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] opacity-75 line-clamp-2">{kw.empatheticReframe}</p>
+                  <div className="mt-1 flex items-center justify-between text-[10px] opacity-65">
+                    <span>{kw.targetRoute}</span>
+                    <span className={kw.isCovered ? 'text-emerald-300' : 'text-amber-300'}>
+                      {kw.isCovered ? '✓ pokryta artykułem' : '○ brak własnego artykułu'}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Prawa kolumna: Rozmowa z Modelem Językowym + Podgląd i Publikacja Artykułu MDX */}
+        <div className="space-y-5">
+          {/* Czat Lekarski z AI */}
+          <div className="glass-card p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold">
+                  Rozmowa z modelem językowym (aktualizacja i tworzenie artykułów)
+                </h2>
+                <p className="text-xs opacity-70">
+                  Wybrane frazy ({selectedPhrases.length}):{' '}
+                  <strong>{selectedPhrases.join(', ') || 'brak — zaznacz z listy po lewej'}</strong>
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={engineChoice}
+                  onChange={(e) => setEngineChoice(e.target.value as 'auto' | 'gemini' | 'ollama')}
+                  className="rounded-lg border border-white/20 bg-black/60 px-2.5 py-1.5 text-xs"
+                >
+                  <option value="auto">
+                    Silnik: Auto ({engines.geminiConfigured ? 'Gemini 2.5' : engines.ollamaAvailable ? 'Lokalny Ollama' : 'Kompozytor Kliniczny'})
+                  </option>
+                  <option value="gemini">
+                    Google Gemini 2.5 Flash {engines.geminiConfigured ? '(aktywny)' : '(wymaga GEMINI_API_KEY)'}
+                  </option>
+                  <option value="ollama">
+                    Lokalny Ollama ({engines.ollamaAvailable ? engines.ollamaModels[0] || 'online' : 'offline'})
+                  </option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setShowWorkspaceBridge((v) => !v)}
+                  className="rounded-lg border border-white/20 bg-white/5 px-2.5 py-1.5 text-xs hover:bg-white/10"
+                >
+                  {showWorkspaceBridge ? 'Ukryj kontekst NotebookLM / Workspace' : '+ Kontekst NotebookLM / Workspace'}
+                </button>
+              </div>
+            </div>
+
+            {showWorkspaceBridge && (
+              <div className="rounded-xl border border-sky-400/35 bg-sky-500/10 p-3 space-y-2 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-sky-200">
+                    Notatki z Google NotebookLM / Google Workspace Docs (włączane bezpośrednio do rozmowy)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={exportNotebookPack}
+                    className="underline text-sky-200 hover:text-white"
+                  >
+                    Pobierz aktualny wsad do NotebookLM (.md)
+                  </button>
+                </div>
+                <textarea
+                  rows={3}
+                  value={workspaceNotes}
+                  onChange={(e) => setWorkspaceNotes(e.target.value)}
+                  placeholder="Wklej wnioski z NotebookLM, Google Docs lub notatki z dzisiejszych konsultacji lekarskich…"
+                  className="w-full rounded-lg border border-white/20 bg-black/40 p-2.5 text-xs"
+                />
+              </div>
+            )}
+
+            {/* Historia rozmowy */}
+            <div className="max-h-64 space-y-2.5 overflow-y-auto rounded-xl border border-white/10 bg-black/30 p-3.5 text-xs">
+              {messages.map((m, idx) => (
+                <div
+                  key={idx}
+                  className={`rounded-xl p-3 ${
+                    m.role === 'user'
+                      ? 'ml-8 border border-amber-400/30 bg-amber-400/10'
+                      : 'mr-8 border border-white/10 bg-white/[0.04]'
+                  }`}
+                >
+                  <div className="mb-1 flex items-center justify-between text-[10px] opacity-65">
+                    <span className="font-semibold uppercase">
+                      {m.role === 'user' ? 'Zalecenie lekarskie (dr Jan Bujok)' : 'Asystent Redakcyjny AI'}
+                    </span>
+                    {m.provider && <span>{m.provider}</span>}
+                  </div>
+                  <p className="leading-relaxed whitespace-pre-line">{m.text}</p>
+                </div>
+              ))}
+              {chatBusy && (
+                <p className="animate-pulse text-xs text-amber-300">
+                  Model analizuje wybrane frazy i redaguje artykuł…
+                </p>
+              )}
+            </div>
+
+            {/* Szybkie polecenia lekarskie */}
+            <div className="flex flex-wrap gap-1.5 text-[11px]">
+              {[
+                'Napisz nowy artykuł dla zaznaczonych fraz — zacznij od zdjęcia poczucia winy i wyjaśnij anatomię.',
+                'Zaktualizuj obecny artykuł o najczęstsze pytania pacjentek z gabinetu i spokojne wskazówki przed wizytą.',
+                'Dodaj akapit łączący te objawy z obiektywną diagnostyką MySkinCode / badaniem USG Doppler.',
+              ].map((quick) => (
+                <button
+                  key={quick}
+                  type="button"
+                  disabled={chatBusy}
+                  onClick={() => void sendChatInstruction(quick)}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 hover:bg-white/10 disabled:opacity-50"
+                >
+                  ✨ {quick}
+                </button>
+              ))}
+            </div>
+
+            {/* Pole wpisywania wiadomości do AI */}
+            <div className="flex gap-2">
+              <textarea
+                rows={2}
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                    e.preventDefault();
+                    void sendChatInstruction();
+                  }
+                }}
+                placeholder="Napisz zalecenie dla modelu (np. „Pacjentki pytają o starą szyję i podwójny podbródek — wyjaśnij rolę mięśnia szerokiego szyi i opisz RF mikroigłową oraz HIFU”)…"
+                className="flex-1 rounded-xl border border-white/20 bg-black/40 px-3 py-2 text-sm"
+              />
+              <button
+                type="button"
+                disabled={chatBusy}
+                onClick={() => void sendChatInstruction()}
+                className="btn-gold shrink-0 rounded-xl px-5 py-2 text-xs font-bold text-black disabled:opacity-50"
+              >
+                {chatBusy ? 'Redaguję…' : 'Wyślij do AI'}
+              </button>
+            </div>
+          </div>
+
+          {/* Edytor Wersji Roboczej MDX + 1-Klik Publikacja na /blog */}
+          <div className="glass-card p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold">Edytor publikacji MDX (/blog/[slug])</h2>
+                <p className="text-xs opacity-70">
+                  Sprawdź lub dopracuj wygenerowaną treść i opublikuj bezpośrednio w Strefie Pacjenta.
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={publishBusy || !draftTitle.trim() || !draftContent.trim()}
+                onClick={() => void handlePublishArticle()}
+                className="btn-gold rounded-xl px-5 py-2.5 text-xs font-bold text-black disabled:opacity-45"
+              >
+                {publishBusy ? 'Publikuję…' : '🚀 Opublikuj / Zaktualizuj na stronie (/blog)'}
+              </button>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs opacity-75 mb-1">Tytuł artykułu</label>
+                <input
+                  type="text"
+                  value={draftTitle}
+                  onChange={(e) => setDraftTitle(e.target.value)}
+                  placeholder="Empatyczny tytuł odpowiadający na zapytanie pacjentki"
+                  className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs opacity-75 mb-1">Slug URL (/blog/...)</label>
+                <input
+                  type="text"
+                  value={draftSlug}
+                  onChange={(e) => setDraftSlug(e.target.value)}
+                  placeholder="automatyczny-z-tytulu"
+                  className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 font-mono text-xs"
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs opacity-75 mb-1">Docelowa ścieżka kliniczna (CTA pod artykułem)</label>
+                <select
+                  value={draftTargetRoute}
+                  onChange={(e) => setDraftTargetRoute(e.target.value)}
+                  className="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs"
+                >
+                  {TARGET_ROUTES.map((r) => (
+                    <option key={r.value} value={r.value}>
+                      {r.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs opacity-75 mb-1">Przypisane frazy kluczowe (oddzielone przecinkiem)</label>
+                <input
+                  type="text"
+                  value={draftKeywordsText}
+                  onChange={(e) => setDraftKeywordsText(e.target.value)}
+                  placeholder="np. stare szyje, duże brody, wiotka skóra"
+                  className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-xs"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs opacity-75 mb-1">Opis meta (SEO / AEO / karta na liście bloga)</label>
+              <textarea
+                rows={2}
+                value={draftDescription}
+                onChange={(e) => setDraftDescription(e.target.value)}
+                placeholder="Krótkie, empatyczne streszczenie widoczne w Google i na liście artykułów…"
+                className="w-full rounded-xl border border-white/15 bg-black/35 px-3 py-2 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs opacity-75 mb-1">Treść artykułu (Markdown / MDX)</label>
+              <textarea
+                rows={13}
+                value={draftContent}
+                onChange={(e) => setDraftContent(e.target.value)}
+                placeholder="Treść artykułu wygenerowana w rozmowie z modelem językowym pojawi się tutaj…"
+                className="w-full rounded-xl border border-white/15 bg-black/35 p-3 font-mono text-xs leading-relaxed"
+              />
+            </div>
+          </div>
+
+          {/* Pytania zostawione przez pacjentów w Strefie Pacjenta */}
+          {snapshot.patientQuestions.length > 0 && (
+            <div className="glass-card p-5 space-y-3">
+              <h3 className="text-base font-semibold">
+                Pytania pacjentów zapisane bezpośrednio w Strefie Pacjenta ({snapshot.patientQuestions.length})
+              </h3>
+              <div className="space-y-2">
+                {snapshot.patientQuestions.slice(0, 6).map((q) => (
+                  <div
+                    key={q.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs"
+                  >
+                    <div>
+                      <span className="font-semibold">{q.patientLogin}:</span> „{q.text}”
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void sendChatInstruction(
+                          `Pacjent w Strefie Pacjenta zadał pytanie: „${q.text}”. Rozwiń ten temat w empatycznym artykule lekarskim.`,
+                        )
+                      }
+                      className="rounded-lg border border-white/20 px-2.5 py-1 text-[11px] hover:bg-white/10"
+                    >
+                      Użyj jako temat artykułu →
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

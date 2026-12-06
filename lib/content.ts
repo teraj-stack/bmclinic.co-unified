@@ -9,6 +9,8 @@ export interface BlogPost {
   title: string;
   description: string;
   date: string;
+  targetRoute?: string;
+  keywords?: string[];
   content: string;
 }
 
@@ -33,6 +35,8 @@ export function getBlogPost(slug: string): BlogPost | null {
     title: data.title as string,
     description: data.description as string,
     date: data.date as string,
+    targetRoute: typeof data.targetRoute === 'string' ? data.targetRoute : undefined,
+    keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : undefined,
     content,
   };
 }
