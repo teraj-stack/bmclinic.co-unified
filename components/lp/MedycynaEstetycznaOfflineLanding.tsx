@@ -6,7 +6,7 @@ import CampaignConversionModule from '@/components/lp/CampaignConversionModule';
 const cormorant = { variable: '' };
 const jost = { variable: '' };
 
-type ThemeKey = 'klasyk' | 'grafit' | 'noir' | 'myskincode';
+type ThemeKey = 'sklep' | 'klasyk' | 'grafit' | 'noir' | 'myskincode';
 type LangKey = 'pl' | 'en';
 
 interface TileMeta {
@@ -57,14 +57,14 @@ const NEED_GUIDANCE: Record<number, NeedGuidance> = {
   },
   2: {
     id: 2,
-    title: 'Bezpieczeństwo i opieka : Milenka',
-    titleEn: 'Safety & Dedicated Care : Milenka',
-    summary: 'Indywidualna opieka przed zabiegiem, podczas kwalifikacji i po wizycie — spokojne procedury z poszanowaniem prywatności.',
-    summaryEn: 'Individual care before, during and after consultation with focus on comfort and safety.',
-    technologies: 'Bezpieczeństwo laserów · Kwalifikacja lekarska · Plan gojenia',
-    targetHref: '/bezpieczenstwo-zabiegow-laserowych',
-    targetLabel: 'Standard bezpieczeństwa',
-    aiRouteHref: '/bmclinics-ai?route=/bezpieczenstwo-zabiegow-laserowych',
+    title: 'Bezpieczeństwo i opieka pozabiegowa : Aplikacja Milenki',
+    titleEn: 'Post-Treatment Care : Milenka App',
+    summary: 'Bezpośredni kontakt z Panią Milenką po zabiegu, przypomnienia o kremie nawilżającym i filtrze SPF 50+ oraz spokojny 9-dniowy wykres gojenia.',
+    summaryEn: 'Direct post-procedure support with Milenka, skincare & SPF 50+ reminders, and a calm 9-day recovery tracker.',
+    technologies: 'Aplikacja Spokojne Gojenie · Opieka Milenki · Fotoprotekcja SPF 50+',
+    targetHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
+    targetLabel: '😊 Otwórz Aplikację Milenki (Spokojne Gojenie)',
+    aiRouteHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
   },
   3: {
     id: 3,
@@ -211,7 +211,7 @@ const TILE_META: TileMeta[] = [
   { icon: 'ikona-szyja14.webp', title: 'Szyja i dekolt', titleEn: 'Neck & décolleté', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.1', need: 13 },
   { icon: 'ikona-szyja-zmarszczki.webp', title: 'Zmarszczki - dekolt ; plamy posłoneczne', titleEn: 'Décolleté lines & sun spots', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.2', need: 13 },
   { icon: 'ikona-naszyjnik-venus.webp', title: 'Naszyjnik Venus', titleEn: 'Venus rings', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.4', need: 13 },
-  { icon: 'ikona-bezpieczenstwo.webp', title: 'Bezpieczeństwo i opieka : Milenka', titleEn: 'Safety & care : Milenka', tag: 'Bezpieczeństwo', tagEn: 'Patient Safety', monogram: 'M', num: '00.1', need: 2 },
+  { icon: 'ikona-bezpieczenstwo.webp', title: 'Bezpieczeństwo i opieka : Aplikacja Milenki ↗', titleEn: 'Safety & Care : Milenka App ↗', tag: '😊 Spokojne Gojenie', tagEn: '😊 Healing App', num: '00.1', need: 2 },
   { icon: 'ikona-flebologia.webp', title: 'Naczynka na nogach, pajączki, kruche naczynka, sińce na nogach', titleEn: 'Spider veins & fragile capillaries', tag: 'Skóra : nogi', tagEn: 'Legs : Veins', num: '07.1', need: 4 },
   { icon: 'ikona-nogi-ciezkie.webp', title: 'Ciężkie nogi', titleEn: 'Heavy legs', tag: 'Nogi', tagEn: 'Legs', num: '07.2', need: 4 },
   { icon: 'ikona-nogi-cellulit.webp', title: 'Cellulit', titleEn: 'Cellulite', tag: 'Nogi', tagEn: 'Legs', num: '07.3', need: 4 },
@@ -231,7 +231,7 @@ const GROUP_DEFS: Array<[string, string, string]> = [
 
 export default function MedycynaEstetycznaOfflineLanding() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [theme, setTheme] = useState<ThemeKey>('noir');
+  const [theme, setTheme] = useState<ThemeKey>('sklep');
   const [lang, setLang] = useState<LangKey>('pl');
   const [selectedNum, setSelectedNum] = useState<string>('01.1');
   const [activeNeed, setActiveNeed] = useState<number>(0);
@@ -312,6 +312,12 @@ export default function MedycynaEstetycznaOfflineLanding() {
   function handleSelectTile(tile: TileMeta) {
     setSelectedNum(tile.num);
     setActiveNeed(tile.need);
+    if (tile.num === '00.1' || tile.need === 2) {
+      if (typeof window !== 'undefined') {
+        window.location.href = '/prowadzenie-gojenia?dzial=medycyna-estetyczna';
+        return;
+      }
+    }
     try {
       localStorage.setItem('bm-kafel-sel', tile.num);
     } catch {
@@ -469,6 +475,58 @@ export default function MedycynaEstetycznaOfflineLanding() {
             rgba(233, 205, 114, 0.05) 80%
           );
         }
+        html:has(.bm-lp-root[data-theme='sklep']),
+        body:has(.bm-lp-root[data-theme='sklep']) {
+          background-color: #05080e !important;
+        }
+        .bm-lp-root[data-theme='sklep'] {
+          --bg: transparent;
+          --bg-alt: rgba(4, 7, 12, 0.84);
+          --card: rgba(3, 5, 9, 0.9);
+          --nav-bg: rgba(4, 7, 12, 0.88);
+          --ink: #f5f6f8;
+          --ink2: #cbd5e1;
+          --ink3: #e2e8f0;
+          --soft: #94a3b8;
+          --accent: #d4af37;
+          --accent-lt: #f0cf7b;
+          --accent-faint: rgba(212, 175, 55, 0.35);
+          --label: #d4af37;
+          --muted: #94a3b8;
+          --muted2: #64748b;
+          --dark: #030509;
+          --ondark: #f5f6f8;
+          --ondark2: #cbd5e1;
+          --ondark-hi: #ffffff;
+          --ondark3: #e2e8f0;
+          --ondark-mut: #94a3b8;
+          --ondark-mut2: #64748b;
+          --line-soft: rgba(212, 175, 55, 0.18);
+          --line: rgba(212, 175, 55, 0.26);
+          --line-strong: rgba(212, 175, 55, 0.38);
+          --accent-wash: rgba(212, 175, 55, 0.14);
+          --accent-wash-soft: rgba(212, 175, 55, 0.08);
+          --ondark-line: rgba(212, 175, 55, 0.22);
+          --btn-bg: linear-gradient(180deg, #e7c667 0%, #c89f37 55%, #a98221 100%);
+          --btn-text: #14120d;
+          --btn-hover: linear-gradient(180deg, #f3d67d 0%, #d4ac42 55%, #b88f28 100%);
+          --pattern: none;
+          --dark-sheen: radial-gradient(ellipse 72% 54% at 50% 0%, rgba(212, 175, 55, 0.12), transparent 72%);
+          background-color: transparent !important;
+          background-image: none !important;
+        }
+        .bm-lp-root[data-theme='sklep'] .bm-lp-kafel {
+          background:
+            radial-gradient(ellipse 72% 54% at 50% 0%, rgba(212, 175, 55, 0.09), transparent 72%),
+            linear-gradient(132deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.015) 32%, rgba(0, 0, 0, 0) 58%),
+            linear-gradient(180deg, rgba(4, 6, 11, 0.9) 0%, rgba(7, 10, 16, 0.94) 55%, rgba(2, 3, 6, 0.97) 100%);
+          backdrop-filter: blur(18px) saturate(145%);
+          -webkit-backdrop-filter: blur(18px) saturate(145%);
+          border: 1px solid rgba(212, 175, 55, 0.26);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.14),
+            0 24px 48px -18px rgba(0, 0, 0, 0.85);
+        }
         .bm-lp-root[data-theme='myskincode'] {
           --bg: #faf9f7;
           --bg-alt: #f2ede6;
@@ -572,8 +630,11 @@ export default function MedycynaEstetycznaOfflineLanding() {
           display: flex;
           flex-direction: column;
           align-items: center;
+          justify-content: space-between;
           gap: 12px;
-          padding: 20px 14px 22px;
+          min-height: 336px;
+          padding: 14px 14px 18px;
+          border-radius: 14px;
           background: var(--card);
           border: 1px solid var(--line);
           cursor: pointer;
@@ -584,18 +645,26 @@ export default function MedycynaEstetycznaOfflineLanding() {
         }
         .bm-lp-kafel:hover {
           transform: translateY(-3px);
-          box-shadow: 0 20px 38px -26px rgba(29, 27, 22, 0.4);
-          border-color: var(--accent);
+          box-shadow: 0 22px 42px -20px rgba(0, 0, 0, 0.65);
+          border-color: var(--accent-lt);
         }
         .bm-lp-kafel[data-selected='true'] {
-          border-color: var(--accent);
-          box-shadow: inset 0 0 0 1px var(--accent);
-          outline: 1px solid var(--accent);
-          outline-offset: 3px;
+          border-color: var(--accent-lt);
+          box-shadow: inset 0 0 0 1px var(--accent-lt), 0 0 24px rgba(212, 175, 55, 0.24);
+        }
+        .bm-lp-kafel .bm-lp-icon-box {
+          width: 100%;
+          height: 144px;
+          flex: 0 0 43%;
+          border-radius: 10px;
+          background: #ffffff;
+          border: 1px solid var(--line);
+          overflow: hidden;
+          display: block;
         }
         .bm-lp-kafel .bm-lp-icon-img {
-          width: 84px;
-          height: 84px;
+          width: 100%;
+          height: 100%;
           object-fit: cover;
           display: block;
           transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -1121,7 +1190,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(172px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(215px, 1fr))',
                   gap: 'clamp(12px, 1.6vw, 20px)',
                 }}
               >
@@ -1160,22 +1229,12 @@ export default function MedycynaEstetycznaOfflineLanding() {
                           {tile.monogram}
                         </span>
                       ) : (
-                        <span
-                          style={{
-                            width: 84,
-                            height: 84,
-                            borderRadius: 0,
-                            background: '#ffffff',
-                            border: '1px solid var(--line)',
-                            overflow: 'hidden',
-                            display: 'block',
-                          }}
-                        >
+                        <span className="bm-lp-icon-box">
                           <img
                             src={`/lp-assets/medycyna-estetyczna/${tile.icon}`}
                             alt={lang === 'en' ? tile.titleEn : tile.title}
-                            width={84}
-                            height={84}
+                            width={240}
+                            height={160}
                             loading={gIdx === 0 ? 'eager' : 'lazy'}
                             decoding="async"
                             className="bm-lp-icon-img"
@@ -1386,7 +1445,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
                 <br />
                 Warszawa
                 <br />
-                <span style={{ color: 'var(--ondark-mut)' }}>Klinika Ginekologii</span>
+                <span style={{ color: 'var(--ondark-mut)' }}>Warszawa Wilanów · +48 510 432 361</span>
               </div>
             </div>
 
@@ -1464,6 +1523,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
         </span>
         {(
           [
+            ['sklep', 'Sklep 3D'],
             ['klasyk', 'Kość'],
             ['grafit', 'Grafit'],
             ['noir', 'Noir'],
