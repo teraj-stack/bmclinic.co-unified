@@ -695,8 +695,8 @@ export default function MedycynaEstetycznaOfflineLanding() {
           title="Strona główna BM Clinic"
         >
           <img
-            src="/lp-assets/medycyna-estetyczna/logo-bujok.webp"
-            alt="Bujok Medical"
+            src="/brand/logo-bm-monogram-clean.webp"
+            alt="BM Clinic"
             width={44}
             height={44}
             decoding="async"

@@ -1,8 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server';
+import fs from 'node:fs';
 import os from 'node:os';
 import QRCode from 'qrcode';
 
 export const dynamic = 'force-dynamic';
+
+function readCloudflareTunnel3000(): string | null {
+  try {
+    const raw = fs.readFileSync(
+      '/Users/krzysztofjarzyna/Documents/scratch/bmclinic-studio-vault/taskkill-assets/tunnels.json',
+      'utf8'
+    );
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed['3000'] === 'string' && parsed['3000'].startsWith('https://')) {
+      return parsed['3000'].replace(/\/+$/, '');
+    }
+  } catch {}
+  try {
+    const log = fs.readFileSync('/tmp/bm-cloudflare-tunnels/tunnel-3000.log', 'utf8');
+    const matches = log.match(/https:\/\/[-a-z0-9]+\.trycloudflare\.com/g);
+    if (matches && matches.length > 0) {
+      return matches[matches.length - 1];
+    }
+  } catch {}
+  return null;
+}
 
 function isPrivateLan(ip: string): boolean {
   if (ip.startsWith('192.168.') || ip.startsWith('10.')) return true;
@@ -10,7 +32,6 @@ function isPrivateLan(ip: string): boolean {
   return Boolean(m && Number(m[1]) >= 16 && Number(m[1]) <= 31);
 }
 
-// Wybiera adres Wi-Fi/Ethernet widoczny dla telefonu; pomija VPN/tunele (utun*, 100.64/10, link-local).
 function getLanIPv4(): string | null {
   const nets = os.networkInterfaces();
   const candidates: { name: string; address: string }[] = [];
@@ -32,16 +53,26 @@ function getLanIPv4(): string | null {
 export async function GET(req: NextRequest) {
   const pathParam = req.nextUrl.searchParams.get('path') || '/';
   const safePath = pathParam.startsWith('/') ? pathParam : `/${pathParam}`;
+  const tunnelOrigin = readCloudflareTunnel3000();
   const lanIp = getLanIPv4();
   const hostHeader = req.headers.get('host') || 'localhost:3000';
   const portMatch = hostHeader.match(/:(\d+)$/);
   const port = portMatch ? portMatch[1] : '3000';
-  const origin = lanIp ? `http://${lanIp}:${port}` : `http://${hostHeader}`;
+
+  // Prefer public HTTPS Cloudflare Tunnel so iPhone/Android opens immediately even with macOS Firewall ON!
+  const origin = tunnelOrigin
+    ? tunnelOrigin
+    : hostHeader.endsWith('.trycloudflare.com')
+      ? `https://${hostHeader}`
+      : lanIp
+        ? `http://${lanIp}:${port}`
+        : `http://${hostHeader}`;
   const targetUrl = `${origin}${safePath}`;
+  const lanUrl = lanIp ? `http://${lanIp}:${port}${safePath}` : null;
 
   const svg = await QRCode.toString(targetUrl, {
     type: 'svg',
-    width: 196,
+    width: 204,
     margin: 1,
     color: {
       dark: '#0f172a',
@@ -49,5 +80,14 @@ export async function GET(req: NextRequest) {
     },
   });
 
-  return NextResponse.json({ url: targetUrl, lanIp, port, svg });
+  return NextResponse.json({
+    ok: true,
+    url: targetUrl,
+    mobileUrl: targetUrl,
+    tunnelUrl: tunnelOrigin ? `${tunnelOrigin}${safePath}` : null,
+    lanUrl,
+    lanIp,
+    port,
+    svg,
+  });
 }

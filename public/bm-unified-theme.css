@@ -477,7 +477,7 @@ html[data-bm-skin='nordic-frost'] footer {
   border-top: 1px solid rgba(197, 214, 230, 0.25);
 }
 html[data-bm-skin='nordic-frost'] .strefa-pearl-card,
-html[data-bm-skin='nordic-frost'] .glass-card {
+html[data-bm-skin='nordic-frost'] .glass-card:not(.admin-crisp-shell *) {
   background: rgba(235, 244, 252, 0.82) !important;
   border-color: rgba(164, 198, 228, 0.65) !important;
 }

@@ -1,10 +1,26 @@
+import fs from 'node:fs';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { getCmsState } from '@/lib/cmsStore';
 import { listPatientLeads } from '@/lib/patientZoneStore';
 import { getPublicationEffectivenessSnapshot } from '@/lib/publicationAnalyticsStore';
+import { getAutomationSummary } from '@/lib/patientAutomationStore';
+import { processDueVisitReminders } from '@/lib/patientEmailTemplates';
 
 export const dynamic = 'force-dynamic';
+
+function readActiveTunnels(): Record<string, string> {
+  try {
+    const raw = fs.readFileSync(
+      '/Users/krzysztofjarzyna/Documents/scratch/bmclinic-studio-vault/taskkill-assets/tunnels.json',
+      'utf8'
+    );
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
 
 function startOfWeek() {
   const now = new Date();
@@ -15,9 +31,14 @@ function startOfWeek() {
 }
 
 export default async function AdminDashboard() {
+  // Automatycznie wyślij przypadające na teraz przypomnienia 24h przed wizytą
+  await processDueVisitReminders().catch(() => {});
+
   const cms = getCmsState();
   const patientLeads = listPatientLeads(10);
   const pubSnap = getPublicationEffectivenessSnapshot();
+  const automation = getAutomationSummary();
+  const tunnels = readActiveTunnels();
   let visitsThisWeek = cms.visits.filter((v) => v.status !== 'CANCELLED').length;
   let paidGrosze = cms.orders
     .filter((o) => o.status === 'PAID')
@@ -49,107 +70,234 @@ export default async function AdminDashboard() {
   const revenueZl = (paidGrosze / 100).toFixed(2);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 text-slate-100">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Pulpit Administratora & CMS</h1>
-          <p className="text-sm opacity-70">
-            Zarządzaj usługami, zamówieniami oraz edytuj treści strony na żywo.
+          <h1 className="text-2xl font-semibold text-white">Pulpit Administratora &amp; CMS BM Clinic</h1>
+          <p className="text-sm text-slate-300">
+            Wysokokontrastowy panel zarządzania — wszystkie moduły działają zarówno lokalnie, jak i na drugim komputerze.
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5">
+          <a
+            href="/vault/"
+            className="rounded-xl border border-indigo-400/70 bg-indigo-500/25 px-4 py-2.5 text-sm font-bold text-indigo-100 hover:bg-indigo-500/35 transition"
+          >
+            🏛️ Chronos Vault (Kalendarz, Głos &amp; Zadania) ↗
+          </a>
+          <Link
+            href="/admin/holo/1"
+            className="rounded-xl border border-cyan-400/70 bg-cyan-500/25 px-4 py-2.5 text-sm font-bold text-cyan-100 hover:bg-cyan-500/35 transition"
+          >
+            🌐 Centrum Holograficzne 3D (Scena 1 / 2 / 3)
+          </Link>
+          <Link
+            href="/admin/opieka-gojenie"
+            className="rounded-xl border border-emerald-400/70 bg-emerald-500/25 px-4 py-2.5 text-sm font-bold text-emerald-100 hover:bg-emerald-500/35 transition"
+          >
+            😊 Baza 2 · Opieka Pozabiegowa Milenki
+          </Link>
           <Link
             href="/admin/artykuly-ai"
             className="btn-gold rounded-xl px-4 py-2.5 text-sm font-semibold text-black"
           >
-            ✨ Analityka Efektywności &amp; Artykuły AI (44 frazy)
+            ✨ Baza 1 · Artykuły AI (44 frazy)
           </Link>
           <a
-            href="http://localhost:3030/myskincode-tool"
-            className="metal-chrome-edge rounded-xl bg-emerald-500/15 px-4 py-2.5 text-sm font-semibold text-emerald-200"
+            href="/myskincode-tool"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-semibold text-emerald-200"
           >
-            📱 MySkinCode QR &amp; Kamera 3-Parametrowa ↗
+            📱 Baza 3 · MySkinCode QR &amp; Kamera ↗
+          </a>
+          <Link
+            href="/prowadzenie-gojenia"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-semibold text-emerald-100"
+          >
+            🩹 Aplikacja Pacjenta: Spokojne Gojenie ↗
+          </Link>
+          <a
+            href="/lumadepth/"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-semibold text-amber-200"
+          >
+            ✨ Nakładka LumaDepth 3D (/lumadepth/) ↗
+          </a>
+          <a
+            href="/taskkill/index.html?map=scalenie-3016"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
+          >
+            🌿 Drzewo Raportu Wdrożenia ↗
+          </a>
+          <a
+            href="/holding"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
+          >
+            Panel Holding (SEO / AEO / Skaner) ↗
           </a>
           <Link
             href="/?edit=1"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
           >
             Edytuj teksty na stronie głównej (Live)
           </Link>
           <Link
             href="/?cms=1"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
           >
-            Otwórz Szufladę CMS & CLI
+            Otwórz Szufladę CMS &amp; CLI
           </Link>
-          <a
-            href="http://localhost:3022/holding"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
-          >
-            Panel Holding (SEO / AEO / Skaner) ↗
-          </a>
-          <a
-            href="http://localhost:3022/vault/"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
-          >
-            Pełny Chronos Vault (/vault/) ↗
-          </a>
-          <a
-            href="http://localhost:3022/taskkill/?map=scalenie-3016"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
-          >
-            Drzewo Raportu Wdrożenia ↗
-          </a>
-          <a
-            href="/superagent"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
-          >
-            Superagent AI Safety ↗
-          </a>
-          <a
-            href="http://localhost:3022/aether/"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
-          >
-            Aether Haptyka (/aether/) ↗
-          </a>
-          <a
-            href="http://localhost:3022/spatial-3d/"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
-          >
-            Spatial 3D Studio (/spatial-3d/) ↗
-          </a>
-          <a
-            href="http://localhost:3022/parallax-3d/"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
-          >
-            Parallax 3D Zdjęcia (/parallax-3d/) ↗
-          </a>
           <Link
             href="/admin/magazyn"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
           >
             Magazyn &amp; Sklep CML ↗
           </Link>
           <Link
             href="/admin/bezpieczenstwo"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
           >
             2FA &amp; Raporty Kliniki ↗
           </Link>
           <a
-            href="http://localhost:3022/cml-wilanow/"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
+            href="/superagent"
+            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
           >
-            Proktologia 3D (/cml-wilanow/) ↗
-          </a>
-          <a
-            href="/ai-studio-app/"
-            className="metal-chrome-edge rounded-xl bg-white/5 px-4 py-2.5 text-sm font-medium"
-          >
-            AI Studio (/ai-studio-app/) ↗
+            Superagent AI Safety ↗
           </a>
         </div>
       </div>
+
+      {/* Sekcja Automatycznego Cyklu Mailowego dla Pacjentów */}
+      <section className="glass-card p-5 space-y-4 border border-emerald-400/40">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
+              ✉️ Spójna Automatyzacja Komunikacji BM Clinic (100% Automatyczna)
+            </p>
+            <h2 className="mt-1 text-lg font-semibold text-white">
+              Maile Powitalne po Zapisie na Wizytę + Automatyczne Przypomnienie 24h przed Wizytą
+            </h2>
+            <p className="text-xs text-slate-300">
+              Każda rezerwacja w <code>/rezerwacja</code> od razu wysyła maila powitalnego z linkiem do Strefy Pacjenta i aplikacji Spokojne Gojenie oraz planuje automatyczne przypomnienie na 24h przed terminem. Wysłane/zakolejkowane maile: <strong>{automation.outboxCount}</strong> · Zaplanowane przypomnienia 24h: <strong>{automation.scheduledRemindersCount}</strong>.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="/api/booking/reminders?preview=welcome"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-gold rounded-xl px-3.5 py-2 text-xs font-bold text-black"
+            >
+              👁️ Podgląd Maila Powitalnego ↗
+            </a>
+            <a
+              href="/api/booking/reminders?preview=reminder"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="metal-chrome-edge rounded-xl px-3.5 py-2 text-xs font-semibold text-emerald-200"
+            >
+              ⏰ Podgląd Przypomnienia 24h ↗
+            </a>
+          </div>
+        </div>
+
+        {automation.recentEmails.length > 0 && (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs text-slate-200">
+              <thead className="border-b border-white/15 text-slate-400">
+                <tr>
+                  <th className="py-2 pr-3">Typ</th>
+                  <th className="py-2 pr-3">Odbiorca</th>
+                  <th className="py-2 pr-3">Temat wiadomości BM Clinic</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2">Czas</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {automation.recentEmails.slice(0, 5).map((m) => (
+                  <tr key={m.id}>
+                    <td className="py-2 pr-3 font-semibold text-emerald-300 uppercase">{m.accountScope}</td>
+                    <td className="py-2 pr-3">{m.recipientName} ({m.to})</td>
+                    <td className="py-2 pr-3 font-medium text-white">{m.subject}</td>
+                    <td className="py-2 pr-3">
+                      <span className="rounded-md bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-[11px] text-emerald-200">
+                        {m.status === 'sent' ? 'Wysłano SMTP' : 'Gotowy w kolejce'}
+                      </span>
+                    </td>
+                    <td className="py-2 text-slate-400">
+                      {new Date(m.createdAt).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {tunnels['3000'] && (
+        <section className="glass-card p-5 space-y-3 border border-sky-400/40">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">
+                Praca Wspólna na 2 Komputery (dr Jan Bujok + Pani Milenka)
+              </p>
+              <h2 className="mt-1 text-base font-semibold text-white">
+                Aktywne adresy HTTPS dla drugiego komputera i telefonów (zamiast localhost:3000)
+              </h2>
+            </div>
+            <span className="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-[11px] font-semibold text-emerald-200">
+              ● Tunele Aktywne (HTTPS)
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5 text-xs">
+            <a
+              href={tunnels['3000']}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-white/15 bg-[#172233] p-3 hover:border-sky-300/60 transition block"
+            >
+              <div className="font-semibold text-sky-200">1. BM Clinic &amp; Admin (:3000) ↗</div>
+              <div className="mt-1 truncate font-mono text-[10px] text-slate-300">{tunnels['3000']}</div>
+            </a>
+            <a
+              href={`${tunnels['3022']}/taskkill/index.html?map=scalenie-3016`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-white/15 bg-[#172233] p-3 hover:border-sky-300/60 transition block"
+            >
+              <div className="font-semibold text-amber-200">2. Drzewo Myśli Live (:3022) ↗</div>
+              <div className="mt-1 truncate font-mono text-[10px] text-slate-300">{tunnels['3022']}/taskkill/</div>
+            </a>
+            <a
+              href={`${tunnels['3022']}/vault/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-white/15 bg-[#172233] p-3 hover:border-sky-300/60 transition block"
+            >
+              <div className="font-semibold text-indigo-200">3. Chronos Vault (:3022) ↗</div>
+              <div className="mt-1 truncate font-mono text-[10px] text-slate-300">{tunnels['3022']}/vault/</div>
+            </a>
+            <a
+              href={`${tunnels['3022']}/lumadepth/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-white/15 bg-[#172233] p-3 hover:border-sky-300/60 transition block"
+            >
+              <div className="font-semibold text-amber-300">4. Nakładka LumaDepth 3D ↗</div>
+              <div className="mt-1 truncate font-mono text-[10px] text-slate-300">{tunnels['3022']}/lumadepth/</div>
+            </a>
+            <a
+              href={`${tunnels['3030']}/myskincode-tool`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-white/15 bg-[#172233] p-3 hover:border-emerald-300/60 transition block"
+            >
+              <div className="font-semibold text-emerald-200">5. MySkinCode + QR (:3030) ↗</div>
+              <div className="mt-1 truncate font-mono text-[10px] text-slate-300">{tunnels['3030']}/myskincode-tool</div>
+            </a>
+          </div>
+        </section>
+      )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard label="Wizyty w tym tygodniu" value={visitsThisWeek} />
@@ -159,16 +307,16 @@ export default async function AdminDashboard() {
         <StatCard label="Kontakty ze Strefy Pacjenta" value={patientsCount} />
       </div>
 
-      <section className="glass-card p-5 space-y-4 border border-amber-400/30">
+      <section className="glass-card p-5 space-y-4 border border-amber-400/35">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
               Analityka trafności działań i publikacji · Konwersacyjny Model Lekarski AI
             </p>
-            <h2 className="mt-1 text-lg font-semibold">
+            <h2 className="mt-1 text-lg font-semibold text-white">
               Pokrycie samokrytycznych fraz pacjentek: {pubSnap.summary.weightedCoveragePct}% ({pubSnap.summary.coveredCount}/{pubSnap.summary.totalKeywords} fraz)
             </h2>
-            <p className="text-xs opacity-75">
+            <p className="text-xs text-slate-300">
               Odsłony artykułów: <strong>{pubSnap.summary.totalViews}</strong> · Kliknięcia ścieżek zabiegowych: <strong>{pubSnap.summary.totalCtaClicks}</strong> ({pubSnap.summary.avgCtrPct}% CTR) · Przejścia do rezerwacji: <strong>{pubSnap.summary.totalBookings}</strong>.
             </p>
           </div>
@@ -181,16 +329,16 @@ export default async function AdminDashboard() {
             </Link>
             <Link
               href="/blog"
-              className="metal-chrome-edge rounded-xl bg-white/5 px-3.5 py-2 text-xs font-medium"
+              className="metal-chrome-edge rounded-xl px-3.5 py-2 text-xs font-medium text-slate-100"
             >
               Podgląd Bloga (/blog) ↗
             </Link>
           </div>
         </div>
         {pubSnap.priorityGaps.length > 0 && (
-          <div className="text-xs opacity-80">
+          <div className="text-xs text-slate-300">
             Najważniejsze niepokryte jeszcze frazy pacjentek do rozwinięcia:{' '}
-            <strong>
+            <strong className="text-amber-200">
               {pubSnap.priorityGaps
                 .slice(0, 6)
                 .map((g) => `„${g.rawPhrase}” (${g.score})`)
@@ -200,29 +348,26 @@ export default async function AdminDashboard() {
         )}
       </section>
 
-      <section className="glass-card p-5 space-y-4 border border-emerald-400/30">
+      <section className="glass-card p-5 space-y-4 border border-emerald-400/35">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
-              Architektura Docelowa · Plan na Jutro (06.12.2026)
+              Architektura 3 Odseparowanych Baz Danych · BM Clinic
             </p>
-            <h2 className="mt-1 text-lg font-semibold">
-              3 Odseparowane Bazy Danych + Krzywa Uczenia Się i Pasywny Model AI
+            <h2 className="mt-1 text-lg font-semibold text-white">
+              Baza 1 (SEO/AEO) + Baza 2 (Spokojne Gojenie) + Baza 3 (MySkinCode &amp; Model AI)
             </h2>
-            <p className="text-xs opacity-75">
-              Pełna specyfikacja zapisana w repozytorium: <code>docs/ARCHITEKTURA_3_BAZ_I_MODELU_PASYWNEGO_2026-12-06.md</code>
-            </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <a
-              href="http://localhost:3030/myskincode-tool"
-              className="metal-chrome-edge rounded-xl bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-200"
+              href="/myskincode-tool"
+              className="metal-chrome-edge rounded-xl px-3.5 py-2 text-xs font-semibold text-emerald-200"
             >
               📱 MySkinCode CDSS ↗
             </a>
             <a
-              href="http://localhost:3022/taskkill/?map=scalenie-3016"
-              className="metal-chrome-edge rounded-xl bg-white/5 px-3.5 py-2 text-xs font-medium"
+              href="/taskkill/index.html?map=scalenie-3016"
+              className="metal-chrome-edge rounded-xl px-3.5 py-2 text-xs font-medium text-slate-100"
             >
               🌿 Zaktualizowana Mapa Myśli ↗
             </a>
@@ -230,73 +375,49 @@ export default async function AdminDashboard() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3 text-xs">
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 space-y-1.5">
+          <div className="rounded-xl border border-white/15 bg-[#172233] p-3.5 space-y-1.5">
             <div className="font-semibold text-amber-300">1. Baza SEO / AEO i Frazy Marketingowe</div>
-            <p className="opacity-80">
+            <p className="text-slate-200">
               44+ samokrytycznych fraz pacjentek, artykuły AI, CTR i atrybucja rezerwacji bez danych medycznych PII.
             </p>
-            <p className="text-[11px] text-amber-200/90 font-mono">
-              Wolumen: ~150 MB SQL + ~1,5 GB/rok (rezerwa 10 GB NVMe)
+          </div>
+
+          <div className="rounded-xl border border-white/15 bg-[#172233] p-3.5 space-y-1.5">
+            <div className="font-semibold text-sky-300">2. Baza Procesów Gojenia (4 Działy)</div>
+            <p className="text-slate-200">
+              Osobna baza opieki pozabiegowej (proktologia, flebologia, chirurgia, estetyka): kontakt z Milenką, Pani Jadwiga i wykres 9-dniowy.
             </p>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 space-y-1.5">
-            <div className="font-semibold text-sky-300">2. Baza Procesów Gojenia (Wszystkie Zabiegi)</div>
-            <p className="opacity-80">
-              Osobna baza opieki pozabiegowej (proktologia, flebologia, chirurgia, lasery): check-iny, zdjęcia kontrolne i wpływ aplikacji na gojenie.
-            </p>
-            <p className="text-[11px] text-sky-200/90 font-mono">
-              Wolumen: ~0,9 GB SQL + 25–45 GB zdjęć/rok (rezerwa 500 GB S3/R2)
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 space-y-1.5">
+          <div className="rounded-xl border border-white/15 bg-[#172233] p-3.5 space-y-1.5">
             <div className="font-semibold text-emerald-300">3. Baza MySkinCode &amp; Krzywa Uczenia</div>
-            <p className="opacity-80">
+            <p className="text-slate-200">
               Skany z białą kartką + lupa makro 4× przed i po zabiegu, migracja kodów (G3 → REM-G0), trafność diagnoz i skuteczność energii.
             </p>
-            <p className="text-[11px] text-emerald-200/90 font-mono">
-              Wolumen: ~2,5 GB pgvector + 55–110 GB ROI/rok (rezerwa 1 TB S3/R2)
-            </p>
           </div>
-        </div>
-
-        <div className="rounded-xl border border-emerald-400/20 bg-emerald-500/[0.05] p-3.5 text-xs space-y-1.5">
-          <div className="font-semibold text-emerald-200">
-            🧠 Pasywny Samokalibrujący Model AI (wbudowany na stałe: Qwen2.5-VL-7B + MedSigLIP pgvector + CatBoost):
-          </div>
-          <p className="opacity-85">
-            <strong>Etap 0 (N = 1–49, od 1. dnia):</strong> pasywny Shadow Logger + pamięć przypadków Few-Shot RAG bez ryzyka halucynacji ·{' '}
-            <strong>Etap I (N = 50–149):</strong> automatyczna kalibracja progów optycznych 3 parametrów (Platt/Isotonic) ·{' '}
-            <strong>Etap II (N = 150–299):</strong> predykcja czasu gojenia i redukcji stopnia MSC z Bazy 2 ·{' '}
-            <strong>Etap III (N ≥ 300):</strong> nocne dostrajanie wizyjne LoRA w trybie Champion–Challenger.
-          </p>
-          <p className="text-[11px] opacity-75 pt-1">
-            <strong>Checklista na rano:</strong> 1) Przegląd diagnostyki MySkinCode · 2) Bogatszy cennik usług wyższej wartości (/cennik, /sklep) · 3) Uruchomienie 3 baz i modułu gojenia · 4) Audyt błędów i spięcie Kalendarza w Panelu Admina.
-          </p>
         </div>
       </section>
 
       <section className="glass-card p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-semibold">Ostatnie kontakty ze Strefy Pacjenta</h2>
-            <p className="text-xs opacity-70">
+            <h2 className="text-lg font-semibold text-white">Ostatnie kontakty ze Strefy Pacjenta</h2>
+            <p className="text-xs text-slate-300">
               Lekki rejestr loginów i kontaktów pozostawionych przy odblokowaniu materiałów.
             </p>
           </div>
-          <Link href="/strefa-pacjenta" className="text-xs font-semibold underline">
+          <Link href="/strefa-pacjenta" className="text-xs font-semibold text-cyan-300 underline">
             Otwórz Strefę Pacjenta ↗
           </Link>
         </div>
         {patientLeads.length === 0 ? (
-          <p className="text-sm opacity-70">
+          <p className="text-sm text-slate-300">
             Brak zapisanych kontaktów — pojawią się tutaj po pierwszym wejściu pacjenta.
           </p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-white/10 opacity-70">
+            <table className="w-full text-left text-xs text-slate-200">
+              <thead className="border-b border-white/15 text-slate-400">
                 <tr>
                   <th className="py-2 pr-4">Login / pseudonim</th>
                   <th className="py-2 pr-4">Telefon</th>
@@ -308,11 +429,11 @@ export default async function AdminDashboard() {
               <tbody className="divide-y divide-white/10">
                 {patientLeads.map((lead) => (
                   <tr key={lead.id}>
-                    <td className="py-2 pr-4 font-semibold">{lead.login}</td>
+                    <td className="py-2 pr-4 font-semibold text-white">{lead.login}</td>
                     <td className="py-2 pr-4">{lead.phone || '—'}</td>
                     <td className="py-2 pr-4">{lead.email || '—'}</td>
                     <td className="py-2 pr-4">{lead.viewedMaterials.length}</td>
-                    <td className="py-2 opacity-75">
+                    <td className="py-2 text-slate-300">
                       {new Date(lead.lastLoginAt).toLocaleString('pl-PL', {
                         dateStyle: 'short',
                         timeStyle: 'short',
@@ -332,8 +453,8 @@ export default async function AdminDashboard() {
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="glass-card p-5">
-      <p className="text-sm opacity-70">{label}</p>
-      <p className="mt-2 text-2xl font-semibold">{value}</p>
+      <p className="text-sm text-slate-300">{label}</p>
+      <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
     </div>
   );
 }

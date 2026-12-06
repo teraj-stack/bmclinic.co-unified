@@ -80,7 +80,7 @@ const AESTHETIC_LANDING_PILLARS: Array<{
     route: '/bezpieczenstwo-zabiegow-laserowych',
     code: '08 · Bezpieczeństwo',
     title: 'Standard Laserów & Gojenie',
-    subtitle: 'Kwalifikacja medyczna dr Haliny Gabary, fotoprotekcja i protokoły bezpieczeństwa.',
+    subtitle: 'Kwalifikacja lekarska w BM Clinic, fotoprotekcja i protokoły bezpieczeństwa.',
     imageSrc: '/lp-assets/medycyna-estetyczna/ikona-bezpieczenstwo.webp',
   },
 ];

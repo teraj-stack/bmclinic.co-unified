@@ -72,7 +72,7 @@ const AESTHETIC_AREAS: Array<{
     href: '/bezpieczenstwo-zabiegow-laserowych',
     code: '08 · Bezpieczeństwo',
     title: 'Standard Laserów & Gojenie',
-    subtitle: 'Kwalifikacja lekarska dr Haliny Gabary, ochrona przed słońcem i bezpieczne gojenie.',
+    subtitle: 'Kwalifikacja lekarska w BM Clinic, ochrona przed słońcem i bezpieczne gojenie.',
     imageSrc: '/lp-assets/medycyna-estetyczna/ikona-bezpieczenstwo.webp',
   },
 ];

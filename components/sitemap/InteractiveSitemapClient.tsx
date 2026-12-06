@@ -297,7 +297,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
   {
     id: 'lekarze-renasculpt',
     defaultSegmentId: 'seg-estetyka',
-    title: 'Zespół: dr Halina Gabara & dr Jan Bujok · RenaSculpt',
+    title: 'Zespół: dr Jan Bujok · RenaSculpt',
     subtitle: 'Profile lekarzy, bezinwazyjne modelowanie sylwetki RenaSculpt, bezpieczeństwo laserowe i funkcje offline.',
     href: '/lekarze',
     thumb: '/assets/hd_022.webp',
@@ -365,7 +365,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
   {
     id: 'promedion-landing',
     defaultSegmentId: 'seg-estetyka',
-    title: 'Landing Page: Promedion × BM Clinic',
+    title: 'Landing Page: BM Clinic',
     subtitle: 'Technologiczny landing page (HiFu 22D, Laser Pikosekundowy, X-Rite, RF) z wyodrębnionymi zasobami.',
     href: '/promedion',
     thumb: '/assets/hd_011.webp',

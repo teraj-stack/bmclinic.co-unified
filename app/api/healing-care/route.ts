@@ -1,0 +1,131 @@
+import { NextRequest, NextResponse } from 'next/server';
+import {
+  VALID_MASCOT_IDS,
+  getDefaultMascotForSpecialty,
+  getHealingCareSnapshot,
+  logCarePhoneFollowUp,
+  logWoundHygieneEvent,
+  setPatientContactExemption,
+  submitPatientCheckIn,
+  type CareSpecialtyKey,
+  type CheckInSlot,
+  type MascotId,
+  type PlushReminderCharacter,
+  type WoundCareTaskType,
+} from '@/lib/healingCareStore';
+import { denyUnauthorized } from '@/lib/authGuard';
+
+export const dynamic = 'force-dynamic';
+
+const VALID_SPECS: CareSpecialtyKey[] = [
+  'proktologia',
+  'flebologia',
+  'chirurgia',
+  'medycyna-estetyczna',
+];
+
+export async function GET() {
+  const snap = getHealingCareSnapshot();
+  return NextResponse.json({ ok: true, ...snap });
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const action = String(body.action || 'checkin');
+
+    if (action === 'log-call') {
+      const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+      if (denied) return denied;
+      const saved = logCarePhoneFollowUp({
+        journeyId: String(body.journeyId || ''),
+        slot: body.slot === 'afternoon' ? 'afternoon' : 'morning',
+        calledBy: typeof body.calledBy === 'string' ? body.calledBy : 'Milenka',
+        reliefNote: typeof body.reliefNote === 'string' ? body.reliefNote : '',
+        closeEscalation: Boolean(body.closeEscalation),
+      });
+      if (!saved) {
+        return NextResponse.json(
+          { ok: false, error: 'Nie znaleziono karty gojenia.' },
+          { status: 404 }
+        );
+      }
+      return NextResponse.json({ ok: true, call: saved, snapshot: getHealingCareSnapshot() });
+    }
+
+    if (action === 'toggle-contact-exemption') {
+      const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+      if (denied) return denied;
+      const updated = setPatientContactExemption({
+        journeyId: String(body.journeyId || ''),
+        exempted: Boolean(body.exempted),
+        note: typeof body.note === 'string' ? body.note : undefined,
+        updatedBy: typeof body.updatedBy === 'string' ? body.updatedBy : 'Panel Admina BM Clinic',
+      });
+      if (!updated) {
+        return NextResponse.json(
+          { ok: false, error: 'Nie znaleziono karty gojenia pacjenta.' },
+          { status: 404 }
+        );
+      }
+      return NextResponse.json({ ok: true, journey: updated, snapshot: getHealingCareSnapshot() });
+    }
+
+    const specialty: CareSpecialtyKey = VALID_SPECS.includes(body.specialty)
+      ? body.specialty
+      : 'proktologia';
+
+    if (action === 'log-wound-care') {
+      const taskType: WoundCareTaskType =
+        body.taskType === 'dressing_change' ? 'dressing_change' : 'wound_hygiene';
+      const rawPlush = body.plushMascot || body.mascot;
+      const plushMascot: PlushReminderCharacter =
+        rawPlush === 'jadzia' ? 'jadzia' : rawPlush === 'hamster' ? 'hamster' : 'bear';
+      const entry = logWoundHygieneEvent({
+        displayName: typeof body.displayName === 'string' ? body.displayName : undefined,
+        specialty,
+        mascot: plushMascot,
+        taskType,
+        note: typeof body.note === 'string' ? body.note : undefined,
+      });
+      return NextResponse.json({
+        ok: true,
+        entry,
+        snapshot: getHealingCareSnapshot(),
+      });
+    }
+
+    const slot: CheckInSlot = body.slot === 'afternoon' ? 'afternoon' : 'morning';
+    const mascot: MascotId = VALID_MASCOT_IDS.includes(body.mascot)
+      ? body.mascot
+      : getDefaultMascotForSpecialty(specialty);
+    const pain = Number(body.painLevel ?? 0);
+    const worry = Number(body.worryLevel ?? 0);
+    const discomfort =
+      typeof body.discomfortLevel === 'number' ? Number(body.discomfortLevel) : worry;
+
+    const res = submitPatientCheckIn({
+      displayName: typeof body.displayName === 'string' ? body.displayName : undefined,
+      phone: typeof body.phone === 'string' ? body.phone : undefined,
+      specialty,
+      procedureName: typeof body.procedureName === 'string' ? body.procedureName : undefined,
+      dayAfterOp: Number(body.dayAfterOp) || 2,
+      slot,
+      mascot,
+      painLevel: pain,
+      worryLevel: worry,
+      discomfortLevel: discomfort,
+      extraPainMeds: Boolean(body.extraPainMeds),
+      dressingChanged: Boolean(body.dressingChanged),
+      woundHygieneDone: Boolean(body.woundHygieneDone),
+      patientNote: typeof body.patientNote === 'string' ? body.patientNote : undefined,
+    });
+
+    return NextResponse.json({ ...res, snapshot: getHealingCareSnapshot() });
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: 'Nie udało się zapisać wiadomości dla Milenki.' },
+      { status: 400 }
+    );
+  }
+}

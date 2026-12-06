@@ -1,0 +1,33 @@
+{
+  "updatedAt": "2026-12-06T02:16:10.887Z",
+  "articles": {
+    "dlaczego-wpisujemy-brzydka-skora-zamiast-nazwy-zabiegu": {
+      "slug": "dlaczego-wpisujemy-brzydka-skora-zamiast-nazwy-zabiegu",
+      "views": 149,
+      "uniqueReads": 120,
+      "ctaClicks": 34,
+      "bookingTransitions": 11,
+      "lastViewedAt": "2026-12-06T02:16:10.887Z",
+      "updatedCount": 1
+    },
+    "ulany-brzuch-boczki-galaretka-bez-poczucia-winy": {
+      "slug": "ulany-brzuch-boczki-galaretka-bez-poczucia-winy",
+      "views": 184,
+      "uniqueReads": 146,
+      "ctaClicks": 41,
+      "bookingTransitions": 14,
+      "lastViewedAt": "2026-12-06T02:16:10.887Z",
+      "updatedCount": 1
+    },
+    "opuchniete-ciezkie-brzydkie-nogi-kiedy-to-uklad-zylny": {
+      "slug": "opuchniete-ciezkie-brzydkie-nogi-kiedy-to-uklad-zylny",
+      "views": 162,
+      "uniqueReads": 131,
+      "ctaClicks": 38,
+      "bookingTransitions": 15,
+      "lastViewedAt": "2026-12-06T02:16:10.887Z",
+      "updatedCount": 1
+    }
+  },
+  "customKeywords": []
+}

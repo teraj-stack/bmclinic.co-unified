@@ -1,9 +1,9 @@
 import LandingFrame from '@/components/landing/LandingFrame';
 
 export const metadata = {
-  title: 'Promedion × BM Clinic — Infrastruktura Medycyny Przyszłości',
+  title: 'BM Clinic — Infrastruktura Medycyny Przyszłości',
 };
 
-export default function PromedionPage() {
-  return <LandingFrame title="Promedion × BM Clinic" src="/landing/promedion.html" badge="Stabilized Landing" />;
+export default function BmClinicLegacyPage() {
+  return <LandingFrame title="BM Clinic" src="/landing/promedion.html" badge="Stabilized Landing" />;
 }

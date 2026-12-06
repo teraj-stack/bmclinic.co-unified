@@ -8,8 +8,13 @@ import { getDoctorCalendarCreds } from '@/lib/doctors';
 import { savePendingVisit } from '@/lib/visits';
 import { getServiceById } from '@/lib/servicesCatalog';
 import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
+import {
+  dispatchVisitBookingWelcomeEmail,
+  processDueVisitReminders,
+} from '@/lib/patientEmailTemplates';
+import { recordFunnelEvent, scheduleVisitReminder } from '@/lib/patientAutomationStore';
 
-const BOOKING_DEPOSIT_GROSZE = 5000; // Obowiązkowa przedpłata 50 zł
+const BOOKING_DEPOSIT_GROSZE = 5000; // Przedpłata rezerwacyjna 50 zł
 
 async function persistBookingLocally(record: Record<string, unknown>) {
   try {
@@ -25,7 +30,7 @@ async function persistBookingLocally(record: Record<string, unknown>) {
   }
 }
 
-async function sendBookingEmailIfConfigured(params: {
+async function sendClinicReceptionNotification(params: {
   visitId: string;
   serviceName: string;
   patientName: string;
@@ -37,8 +42,8 @@ async function sendBookingEmailIfConfigured(params: {
   const emailServer = process.env.EMAIL_SERVER?.trim();
   if (!emailServer || emailServer.includes('smtp.dostawca.pl')) return false;
 
-  const from = process.env.EMAIL_FROM || 'kontakt@bujokmedical.pl';
-  const clinicTo = process.env.CONTACT_EMAIL || 'kontakt@bujokmedical.pl';
+  const from = process.env.EMAIL_FROM || 'BM Clinic <rejestracja@bmclinic.net>';
+  const clinicTo = process.env.CONTACT_EMAIL || 'rejestracja@bmclinic.net';
   const startFormatted = new Date(params.start).toLocaleString('pl-PL', {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -50,12 +55,12 @@ async function sendBookingEmailIfConfigured(params: {
       from,
       to: clinicTo,
       replyTo: params.patientEmail,
-      subject: `[BM Clinic] Nowa rezerwacja (przedpłata 50 zł): ${params.serviceName} (${startFormatted})`,
+      subject: `[BM Clinic] Nowa rezerwacja wizyty: ${params.serviceName} (${startFormatted})`,
       text: [
         `ID rezerwacji: ${params.visitId}`,
         `Usługa: ${params.serviceName}`,
         `Termin: ${startFormatted}`,
-        `Przedpłata wymagana: 50,00 zł`,
+        `Przedpłata rezerwacyjna: 50,00 zł`,
         `Pacjent: ${params.patientName || '(nie podano)'}`,
         `Telefon: ${params.patientPhone || '(nie podano)'}`,
         `E-mail: ${params.patientEmail}`,
@@ -112,7 +117,7 @@ export async function POST(req: NextRequest) {
         const { refreshToken, calendarId } = await getDoctorCalendarCreds(doctorId);
 
         const event = await createCalendarEvent(refreshToken, calendarId, {
-          summary: `${service.name}${patientName ? ` — ${patientName}` : ''} [Przedpłata 50 zł]`,
+          summary: `${service.name}${patientName ? ` — ${patientName}` : ''} [BM Clinic]`,
           start,
           end,
           attendeeEmail: patientEmail,
@@ -130,9 +135,13 @@ export async function POST(req: NextRequest) {
         visitId = visit.id;
         storedInDb = true;
       } catch {
-        // Fallback to local durable ledger + SMTP email so no patient request is ever lost
+        // Fallback to local durable ledger + outbox so no patient request is ever lost
       }
     }
+
+    const cleanEmail = String(patientEmail).trim();
+    const cleanName = String(patientName).trim();
+    const cleanPhone = String(patientPhone).trim();
 
     const bookingRecord = {
       visitId,
@@ -140,9 +149,9 @@ export async function POST(req: NextRequest) {
       doctorId,
       serviceId,
       serviceName: service.name,
-      patientName: String(patientName).trim(),
-      patientPhone: String(patientPhone).trim(),
-      patientEmail: String(patientEmail).trim(),
+      patientName: cleanName,
+      patientPhone: cleanPhone,
+      patientEmail: cleanEmail,
       start,
       end,
       depositRequiredGrosze: BOOKING_DEPOSIT_GROSZE,
@@ -151,15 +160,45 @@ export async function POST(req: NextRequest) {
     };
 
     await persistBookingLocally(bookingRecord);
-    const emailSent = await sendBookingEmailIfConfigured({
+
+    // 1. Powiadomienie dla rejestracji BM Clinic
+    const emailSent = await sendClinicReceptionNotification({
       visitId,
       serviceName: service.name,
-      patientName: bookingRecord.patientName,
-      patientEmail: bookingRecord.patientEmail,
-      patientPhone: bookingRecord.patientPhone,
+      patientName: cleanName,
+      patientEmail: cleanEmail,
+      patientPhone: cleanPhone,
       start,
       end,
     });
+
+    // 2. Automatyczny mail powitalny z potwierdzeniem wizyty dla pacjenta
+    const welcomeMail = await dispatchVisitBookingWelcomeEmail({
+      to: cleanEmail,
+      patientName: cleanName,
+      serviceName: service.name,
+      visitId,
+      start,
+      end,
+    });
+
+    // 3. Automatyczne zaplanowanie maila przypominającego na 24h przed wizytą
+    const reminder = scheduleVisitReminder({
+      visitId,
+      patientEmail: cleanEmail,
+      patientName: cleanName,
+      serviceName: service.name,
+      visitStart: start,
+    });
+    recordFunnelEvent({
+      step: 'booking_reminder_scheduled',
+      mode: 'auto_24h',
+      accountScope: 'reminder',
+      meta: `${visitId}:${reminder.remindAt}`,
+    });
+
+    // Przy okazji obsłuż ewentualne zaległe przypomnienia w kolejce
+    processDueVisitReminders().catch(() => {});
 
     return NextResponse.json({
       status: 'ok',
@@ -169,6 +208,14 @@ export async function POST(req: NextRequest) {
       storedInDb,
       savedLocally: true,
       emailSent,
+      patientWelcomeEmail: welcomeMail
+        ? { id: welcomeMail.id, status: welcomeMail.status, subject: welcomeMail.subject }
+        : null,
+      visitReminder: {
+        id: reminder.id,
+        remindAt: reminder.remindAt,
+        status: reminder.status,
+      },
     });
   } catch {
     return NextResponse.json({ error: 'Nie udało się utworzyć rezerwacji' }, { status: 502 });

@@ -3,7 +3,7 @@ import path from 'path';
 import { randomInt, randomUUID } from 'crypto';
 import { normalizePhoneKey } from '@/lib/patientZoneStore';
 
-export type AccountScope = 'patient' | 'shop';
+export type AccountScope = 'patient' | 'shop' | 'booking' | 'reminder';
 
 export type FunnelStep =
   | 'view_portal'
@@ -11,6 +11,8 @@ export type FunnelStep =
   | 'sms_sent'
   | 'sms_verified'
   | 'registered'
+  | 'booking_welcome_sent'
+  | 'booking_reminder_scheduled'
   | 'abandoned';
 
 export interface PatientOtpChallenge {
@@ -46,11 +48,25 @@ export interface PatientEmailOutboxItem {
   createdAt: string;
 }
 
+export interface ScheduledVisitReminder {
+  id: string;
+  visitId: string;
+  patientEmail: string;
+  patientName: string;
+  serviceName: string;
+  visitStart: string;
+  remindAt: string;
+  status: 'scheduled' | 'sent' | 'queued_offline';
+  createdAt: string;
+  dispatchedAt?: string;
+}
+
 interface AutomationState {
   updatedAt: string;
   otpChallenges: PatientOtpChallenge[];
   funnelEvents: PatientFunnelEvent[];
   emailOutbox: PatientEmailOutboxItem[];
+  scheduledReminders: ScheduledVisitReminder[];
 }
 
 const REPO_PATH = path.join(process.cwd(), 'data', 'patient-automation.json');
@@ -78,17 +94,19 @@ function readState(): AutomationState {
           otpChallenges: Array.isArray(parsed.otpChallenges) ? parsed.otpChallenges : [],
           funnelEvents: Array.isArray(parsed.funnelEvents) ? parsed.funnelEvents : [],
           emailOutbox: Array.isArray(parsed.emailOutbox) ? parsed.emailOutbox : [],
+          scheduledReminders: Array.isArray(parsed.scheduledReminders)
+            ? parsed.scheduledReminders
+            : [],
         };
       }
-    } catch {
-      // try next path
-    }
+    } catch {}
   }
   return {
     updatedAt: new Date().toISOString(),
     otpChallenges: [],
     funnelEvents: [],
     emailOutbox: [],
+    scheduledReminders: [],
   };
 }
 
@@ -97,7 +115,8 @@ function writeState(state: AutomationState): void {
     updatedAt: new Date().toISOString(),
     otpChallenges: state.otpChallenges.slice(0, 120),
     funnelEvents: state.funnelEvents.slice(0, 400),
-    emailOutbox: state.emailOutbox.slice(0, 100),
+    emailOutbox: state.emailOutbox.slice(0, 120),
+    scheduledReminders: state.scheduledReminders.slice(0, 160),
   };
   fs.writeFileSync(resolveWritablePath(), JSON.stringify(payload, null, 2), 'utf8');
 }
@@ -165,7 +184,7 @@ export function recordFunnelEvent(input: {
     id: `ev-${randomUUID().slice(0, 8)}`,
     step: input.step,
     mode: (input.mode || 'sms_otp').slice(0, 40),
-    accountScope: input.accountScope === 'shop' ? 'shop' : 'patient',
+    accountScope: input.accountScope || 'patient',
     meta: input.meta ? String(input.meta).slice(0, 140) : undefined,
     createdAt: new Date().toISOString(),
   };
@@ -174,7 +193,9 @@ export function recordFunnelEvent(input: {
   return ev;
 }
 
-export function logOutboxEmail(item: Omit<PatientEmailOutboxItem, 'id' | 'createdAt'>): PatientEmailOutboxItem {
+export function logOutboxEmail(
+  item: Omit<PatientEmailOutboxItem, 'id' | 'createdAt'>
+): PatientEmailOutboxItem {
   const state = readState();
   const entry: PatientEmailOutboxItem = {
     id: `mail-${randomUUID().slice(0, 8)}`,
@@ -186,6 +207,57 @@ export function logOutboxEmail(item: Omit<PatientEmailOutboxItem, 'id' | 'create
   return entry;
 }
 
+export function scheduleVisitReminder(input: {
+  visitId: string;
+  patientEmail: string;
+  patientName: string;
+  serviceName: string;
+  visitStart: string;
+}): ScheduledVisitReminder {
+  const state = readState();
+  const startMs = Date.parse(input.visitStart) || Date.now() + 48 * 3600 * 1000;
+  // Domyślnie automatyczne przypomnienie wysyłane na 24h przed wizytą
+  const remindMs = Math.max(Date.now() + 60 * 1000, startMs - 24 * 3600 * 1000);
+  const item: ScheduledVisitReminder = {
+    id: `rem-${randomUUID().slice(0, 8)}`,
+    visitId: input.visitId,
+    patientEmail: input.patientEmail,
+    patientName: input.patientName || 'Pacjencie',
+    serviceName: input.serviceName,
+    visitStart: input.visitStart,
+    remindAt: new Date(remindMs).toISOString(),
+    status: 'scheduled',
+    createdAt: new Date().toISOString(),
+  };
+  state.scheduledReminders.unshift(item);
+  writeState(state);
+  return item;
+}
+
+export function listDueScheduledReminders(): ScheduledVisitReminder[] {
+  const state = readState();
+  const now = Date.now();
+  return state.scheduledReminders.filter(
+    (r) => r.status === 'scheduled' && Date.parse(r.remindAt) <= now
+  );
+}
+
+export function markReminderDispatched(
+  reminderId: string,
+  status: 'sent' | 'queued_offline'
+): void {
+  const state = readState();
+  const idx = state.scheduledReminders.findIndex((r) => r.id === reminderId);
+  if (idx >= 0) {
+    state.scheduledReminders[idx] = {
+      ...state.scheduledReminders[idx],
+      status,
+      dispatchedAt: new Date().toISOString(),
+    };
+    writeState(state);
+  }
+}
+
 export function getAutomationSummary() {
   const state = readState();
   const counts = state.funnelEvents.reduce(
@@ -193,7 +265,7 @@ export function getAutomationSummary() {
       acc[ev.step] = (acc[ev.step] || 0) + 1;
       return acc;
     },
-    {} as Record<FunnelStep, number>,
+    {} as Record<FunnelStep, number>
   );
 
   const portalViews = counts.view_portal || 0;
@@ -213,7 +285,9 @@ export function getAutomationSummary() {
     completionRatePct: completed + abandoned > 0 ? Math.round((completed / denom) * 100) : 100,
     recentEvents: state.funnelEvents.slice(0, 12),
     outboxCount: state.emailOutbox.length,
-    recentEmails: state.emailOutbox.slice(0, 6).map((m) => ({
+    scheduledRemindersCount: state.scheduledReminders.length,
+    scheduledReminders: state.scheduledReminders.slice(0, 10),
+    recentEmails: state.emailOutbox.slice(0, 8).map((m) => ({
       id: m.id,
       to: m.to,
       recipientName: m.recipientName,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T00:59:17.165Z",
+  "updatedAt": "2026-12-06T10:31:00.650Z",
   "siteConfig": {
     "clinicName": "BM Clinics — Klinika Chirurgiczna",
     "doctorName": "Jan Bujok",
@@ -379,6 +379,9 @@
   ],
   "inlineOverrides": {
     "/uslugi/chirurgia-ogolna::p::148": "Pilnej oceny dermatoskopowej i ewentualnego wycięcia wymagają znamiona wykazujące cechy ABCDE: asymetrię, nierówne lub poszarpane brzegi oraz niejednolity kolor. Niepokój powinny wzbudzić też średnica powyżej 6 mm i szybka zmiana wyglądu, swędzenie lub krwawienie. Takie pieprzyki najlepiej zbadać.",
-    "/cennik::p::403": "Bezbolesne usunięcie zmian skórnych okolicy odbytu w znieczuleniu miejscowym bez pobytu w szpitalu."
+    "/cennik::p::403": "Bezbolesne usunięcie zmian skórnych okolicy odbytu w znieczuleniu miejscowym bez pobytu w szpitalu.",
+    "/admin::td::90": "",
+    "/admin/opieka-gojenie::button::7": "🐹 2. Chirurgia (wyłącznie Chomiczek)",
+    "/admin/opieka-gojenie::button::8": "💐 / 🥀 3. Medycyna Estetyczna (Bukiet kwiatów)"
   }
 }

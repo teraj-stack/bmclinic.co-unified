@@ -506,7 +506,7 @@
     if (document.getElementById('bmHapticWidget')) return;
     var wrap = document.createElement('div');
     wrap.id = 'bmHapticWidget';
-    wrap.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:9990;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:flex-start;gap:6px;';
+    wrap.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:99992;pointer-events:auto;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:flex-start;gap:6px;';
 
     // Main Sound/Haptic Control Panel
     var panel = document.createElement('div');
@@ -600,7 +600,7 @@
     qrPanel.style.cssText = 'display:none;flex-direction:column;align-items:center;gap:8px;padding:12px 14px;border-radius:20px;background:rgba(15,23,42,0.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.24);box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.68),0 18px 38px rgba(0,0,0,0.45);color:#f8fafc;width:230px;font-size:11px;text-align:center;';
 
     var qrHeader = document.createElement('div');
-    qrHeader.textContent = 'Podgląd BM Clinics na Telefonie';
+    qrHeader.textContent = '📱 Podgląd BM Clinic na Telefonie (HTTPS)';
     qrHeader.style.cssText = 'font-weight:700;font-size:11px;color:#93c5fd;';
     qrPanel.appendChild(qrHeader);
 
@@ -666,7 +666,7 @@
     qrToggle.style.cssText = 'padding:7px 12px;border-radius:9999px;border:1px solid rgba(147,197,253,0.45);background:rgba(15,23,42,0.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#e0f2fe;font-size:11px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.65),0 8px 20px rgba(15,23,42,0.32);';
     qrToggle.onpointerdown = function () { playStroke('down'); };
     qrToggle.onpointerup = function () { playStroke('up'); };
-    qrToggle.onclick = function () {
+    qrToggle.onclick = function (ev) { if (ev) ev.stopPropagation();
       panel.style.display = 'none';
       var show = qrPanel.style.display === 'none';
       qrPanel.style.display = show ? 'flex' : 'none';

@@ -39,6 +39,7 @@ export default function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   if (
+    pathname?.startsWith('/admin/holo') ||
     pathname?.startsWith('/cml') ||
     pathname?.startsWith('/lp/medycyna-estetyczna') ||
     pathname?.startsWith('/lp/proktologia') ||
@@ -64,7 +65,7 @@ export default function SiteHeader() {
                 ← Menu
               </Link>
             )}
-            <Link href="/" className="shrink-0" aria-label="Bujok Medical — strona główna">
+            <Link href="/" className="shrink-0" aria-label="BM Clinic — strona główna">
               <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} className="[&_.bm-wordmark]:hidden sm:[&_.bm-wordmark]:flex" />
             </Link>
           </div>
@@ -95,6 +96,14 @@ export default function SiteHeader() {
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
+              href="/prowadzenie-gojenia"
+              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1.5 text-[12px] font-semibold text-emerald-100 transition hover:border-emerald-300/60 hover:bg-emerald-500/25"
+              title="Aplikacja opieki pozabiegowej Milenki — Spokojne Gojenie"
+            >
+              <span aria-hidden="true">😊</span>
+              <span className="hidden sm:inline">Spokojne Gojenie</span>
+            </Link>
+            <Link
               href="/strefa-pacjenta"
               className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.05] px-2 sm:px-2.5 py-1.5 text-[12px] font-medium text-[var(--metal-steel)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--metal-chrome)]"
               aria-label="Strefa Pacjenta"
@@ -106,6 +115,15 @@ export default function SiteHeader() {
             </Link>
 
             <CartIndicator />
+
+            <Link
+              href="/admin"
+              className="hidden sm:inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-sky-400/35 bg-sky-500/12 px-2.5 py-1.5 text-[11.5px] font-semibold text-sky-100 transition hover:border-sky-300/60 hover:bg-sky-500/22"
+              title="Logowanie i Panel Administratora BM Clinic"
+            >
+              <span aria-hidden="true">🔐</span>
+              <span>Admin</span>
+            </Link>
 
             <Link
               href="/rezerwacja"
@@ -174,6 +192,14 @@ export default function SiteHeader() {
                   <PatientZoneHeartIcon className="block h-full w-full" />
                 </span>
                 Strefa Pacjenta
+              </Link>
+              <Link
+                href="/admin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-sky-400/30 bg-sky-500/10 py-2.5 text-center text-[14px] font-semibold text-sky-100 transition hover:bg-sky-500/20"
+              >
+                <span aria-hidden="true">🔐</span>
+                Panel Admina / Logowanie
               </Link>
             </div>
           </div>

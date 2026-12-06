@@ -1,0 +1,590 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import type {
+  CarePhoneFollowUp,
+  CareSpecialtyKey,
+  HealingCheckInRecord,
+  PatientJourneyRecord,
+  WoundHygieneLogRecord,
+} from '@/lib/healingCareStore';
+
+function getSpecialtyVisualBadge(specialty: CareSpecialtyKey, distressed = false): {
+  icon: string;
+  label: string;
+} {
+  switch (specialty) {
+    case 'proktologia':
+      return {
+        icon: '🍑',
+        label: distressed ? 'Proktologia · Brzoskwinka prosi o troskę' : 'Proktologia · Brzoskwinka',
+      };
+    case 'chirurgia':
+      return {
+        icon: '🐹',
+        label: distressed ? 'Chirurgia · Chomiczek prosi o kontakt' : 'Chirurgia · Chomiczek',
+      };
+    case 'medycyna-estetyczna':
+      return distressed
+        ? { icon: '🥀', label: 'Estetyka · Lekko opuszczone kwiaty' }
+        : { icon: '💐', label: 'Estetyka · Kwitnący bukiet' };
+    case 'flebologia':
+    default:
+      return {
+        icon: '🦩',
+        label: distressed ? 'Flebologia · Różowy Flaming prosi o troskę' : 'Flebologia · Różowy Flaming',
+      };
+  }
+}
+
+interface Props {
+  initialSummary: {
+    totalPatients: number;
+    escalatedCareLoopCount: number;
+    totalCheckIns: number;
+    extraPainMedsReports: number;
+    avgWorryScore: number;
+    callsTodayCount: number;
+    awaitingMandatoryMessageCount?: number;
+    exemptedPatientsCount?: number;
+    engagedPatientsCount?: number;
+    woundCareEventsTodayCount?: number;
+  };
+  initialJourneys: PatientJourneyRecord[];
+  initialCheckIns: HealingCheckInRecord[];
+  initialCalls: CarePhoneFollowUp[];
+  initialWoundCareLogs?: WoundHygieneLogRecord[];
+}
+
+export default function AdminHealingCareClient({
+  initialSummary,
+  initialJourneys,
+  initialCheckIns,
+  initialCalls,
+  initialWoundCareLogs = [],
+}: Props) {
+  const [summary, setSummary] = useState(initialSummary);
+  const [journeys, setJourneys] = useState(initialJourneys);
+  const [checkIns, setCheckIns] = useState(initialCheckIns);
+  const [calls, setCalls] = useState(initialCalls);
+  const [woundCareLogs, setWoundCareLogs] = useState(initialWoundCareLogs);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [noteByJourney, setNoteByJourney] = useState<Record<string, string>>({});
+  const [exemptionNoteByJourney, setExemptionNoteByJourney] = useState<Record<string, string>>({});
+  const [specFilter, setSpecFilter] = useState<string>('all');
+
+  const filteredJourneys =
+    specFilter === 'all' ? journeys : journeys.filter((j) => j.specialty === specFilter);
+  const filteredCheckIns =
+    specFilter === 'all' ? checkIns : checkIns.filter((c) => c.specialty === specFilter);
+  const filteredWoundLogs =
+    specFilter === 'all' ? woundCareLogs : woundCareLogs.filter((w) => w.specialty === specFilter);
+
+  const applySnapshot = (snapshot: {
+    summary: Props['initialSummary'];
+    journeys: PatientJourneyRecord[];
+    checkIns: HealingCheckInRecord[];
+    phoneCalls: CarePhoneFollowUp[];
+    woundCareLogs?: WoundHygieneLogRecord[];
+  }) => {
+    setSummary(snapshot.summary);
+    setJourneys(snapshot.journeys);
+    setCheckIns(snapshot.checkIns);
+    setCalls(snapshot.phoneCalls);
+    if (snapshot.woundCareLogs) {
+      setWoundCareLogs(snapshot.woundCareLogs);
+    }
+  };
+
+  const handleLogCall = async (
+    journeyId: string,
+    slot: 'morning' | 'afternoon',
+    closeEscalation = false
+  ) => {
+    setBusyId(`${journeyId}-${slot}`);
+    try {
+      const res = await fetch('/api/healing-care', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'log-call',
+          journeyId,
+          slot,
+          calledBy: 'Milenka',
+          reliefNote: noteByJourney[journeyId] || '',
+          closeEscalation,
+        }),
+      });
+      const data = await res.json();
+      if (data.ok && data.snapshot) {
+        applySnapshot(data.snapshot);
+        setNoteByJourney((prev) => ({ ...prev, [journeyId]: '' }));
+      }
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleToggleContactExemption = async (journeyId: string, exempted: boolean) => {
+    setBusyId(`${journeyId}-exempt`);
+    try {
+      const res = await fetch('/api/healing-care', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'toggle-contact-exemption',
+          journeyId,
+          exempted,
+          note: exemptionNoteByJourney[journeyId] || '',
+          updatedBy: 'Panel Admina BM Clinic',
+        }),
+      });
+      const data = await res.json();
+      if (data.ok && data.snapshot) {
+        applySnapshot(data.snapshot);
+        setExemptionNoteByJourney((prev) => ({ ...prev, [journeyId]: '' }));
+      }
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">
+            BAZA 2 (`bm_healing_care_db`) · Koordynacja Opieki Pozabiegowej Milenki
+          </p>
+          <h1 className="mt-1 text-2xl font-semibold">
+            😊 Spokojne Gojenie &amp; Rozpoznawanie Działów po Ikonach Milenki
+          </h1>
+          <p className="text-sm text-slate-300">
+            Każdy dział ma własną, wyłączną ikonę wiadomości (🍑 Proktologia · 🐹 Chirurgia · 💐/🥀 Medycyna Estetyczna · 🧸 Flebologia), a o zmianie opatrunku i toalecie rany przypominają ciepłe dziecięce pluszaki (🧸 Miś i 🐹 Chomiczek).
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2.5">
+          <Link
+            href="/prowadzenie-gojenia"
+            className="rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition"
+          >
+            😊 Otwórz Widok Pacjenta (/prowadzenie-gojenia) ↗
+          </Link>
+          <Link
+            href="/admin/holo/1"
+            className="rounded-xl border border-cyan-400/45 bg-cyan-500/15 px-4 py-2.5 text-sm font-semibold text-cyan-200 hover:bg-cyan-500/25 transition"
+          >
+            🌐 Centrum Holo ↗
+          </Link>
+        </div>
+      </div>
+
+      {/* Szybki klucz ikon dla Milenki + przełącznik filtrów */}
+      <div className="flex flex-wrap items-center gap-2">
+        {[
+          { id: 'all', label: 'Wszystkie 4 działy' },
+          { id: 'proktologia', label: '🍑 1. Proktologia (wyłącznie Brzoskwinka)' },
+          { id: 'chirurgia', label: '🐹 2. Chirurgia (wyłącznie Chomiczek)' },
+          { id: 'medycyna-estetyczna', label: '💐 / 🥀 3. Medycyna Estetyczna (Bukiet kwiatów)' },
+          { id: 'flebologia', label: '🦩 4. Flebologia (Różowy Flaming + Miś)' },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setSpecFilter(tab.id)}
+            className={`rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer ${
+              specFilter === tab.id
+                ? 'bg-emerald-400 text-slate-950'
+                : 'border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* KPI Bazy 2 */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="glass-card p-3.5">
+          <div className="text-[11px] text-slate-400">Pacjenci w opiece</div>
+          <div className="mt-1 text-2xl font-bold">{summary.totalPatients}</div>
+        </div>
+        <div className="glass-card p-3.5 border border-emerald-400/35">
+          <div className="text-[11px] text-emerald-300">Aktywni dziś w aplikacji</div>
+          <div className="mt-1 text-2xl font-bold text-emerald-200">
+            {summary.engagedPatientsCount ?? 0}
+          </div>
+        </div>
+        <div className="glass-card p-3.5 border border-violet-400/35">
+          <div className="text-[11px] text-violet-300">Oczekuje na wiadomość</div>
+          <div className="mt-1 text-2xl font-bold text-violet-200">
+            {summary.awaitingMandatoryMessageCount ?? 0}
+          </div>
+        </div>
+        <div className="glass-card p-3.5 border border-sky-400/35">
+          <div className="text-[11px] text-sky-300">Brak potrzeby kontaktu</div>
+          <div className="mt-1 text-2xl font-bold text-sky-200">
+            {summary.exemptedPatientsCount ?? 0}
+          </div>
+        </div>
+        <div className="glass-card p-3.5 border border-amber-400/40">
+          <div className="text-[11px] text-amber-300">Pętla Wzmożonej Opieki</div>
+          <div className="mt-1 text-2xl font-bold text-amber-200">
+            {summary.escalatedCareLoopCount}
+          </div>
+        </div>
+        <div className="glass-card p-3.5">
+          <div className="text-[11px] text-slate-400">Dodatkowe leki (&gt;5 dni)</div>
+          <div className="mt-1 text-2xl font-bold text-rose-300">{summary.extraPainMedsReports}</div>
+        </div>
+        <div className="glass-card p-3.5">
+          <div className="text-[11px] text-cyan-300">🧸/🐹 Opatrunek &amp; higiena</div>
+          <div className="mt-1 text-2xl font-bold text-cyan-200">
+            {summary.woundCareEventsTodayCount ?? 0}
+          </div>
+        </div>
+        <div className="glass-card p-3.5">
+          <div className="text-[11px] text-emerald-300">Telefony dziś (Milenka)</div>
+          <div className="mt-1 text-2xl font-bold text-emerald-200">{summary.callsTodayCount}</div>
+        </div>
+      </div>
+
+      {/* Karty pacjentów */}
+      <section className="glass-card p-5 space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold text-amber-200">
+            📞 Pętla Wzmożonej Opieki &amp; Regularny Kontakt z Milenką (2× dziennie)
+          </h2>
+          <p className="text-xs text-slate-300">
+            Ikona przy nazwisku od razu wskazuje Milence dział zabiegowy (🍑 Proktologia, 🐹 Chirurgia, 💐/🥀 Estetyka, 🧸 Flebologia). Poniżej możesz także odnotować w dokumentacji, że pacjent nie miał potrzeby codziennego kontaktu — bez żadnego wpływu na standard i troskliwość opieki.
+          </p>
+        </div>
+
+        <div className="space-y-3.5">
+          {filteredJourneys.map((j) => {
+            const isExempt = Boolean(j.contactExemptedByPatientChoice);
+            const visual = getSpecialtyVisualBadge(j.specialty, j.inEscalatedCareLoop);
+            return (
+              <div
+                key={j.id}
+                className={`rounded-xl border p-4 space-y-3 ${
+                  j.inEscalatedCareLoop
+                    ? 'border-amber-400/45 bg-amber-500/[0.07]'
+                    : isExempt
+                      ? 'border-sky-400/35 bg-sky-500/[0.05]'
+                      : 'border-white/12 bg-white/[0.03]'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <span
+                      title={visual.label}
+                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/8 text-2xl"
+                    >
+                      {visual.icon}
+                    </span>
+                    <div>
+                      <div className="font-semibold text-sm sm:text-base flex flex-wrap items-center gap-2">
+                        <span>{j.displayName}</span>
+                        <span className="text-xs font-mono text-slate-400">({j.patientCode})</span>
+                        <span className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-medium text-slate-200">
+                          {visual.label}
+                        </span>
+                      </div>
+                      <div className="text-xs text-slate-300">
+                        {j.procedureName} · Dzień {j.dayAfterOp} po zabiegu · Tel: {j.phone}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {isExempt ? (
+                      <span className="rounded-full bg-sky-400/18 border border-sky-300/45 px-3 py-1 text-xs font-semibold text-sky-200">
+                        📋 Brak potrzeby kontaktu (zwolniono w dokumentacji — pełna opieka)
+                      </span>
+                    ) : j.engagementStatus === 'AWAITING_TODAY_MESSAGE' ? (
+                      <span className="rounded-full bg-violet-400/20 border border-violet-300/45 px-3 py-1 text-xs font-semibold text-violet-200">
+                        ⏳ Kontakt z Milenką: czekamy dziś na wiadomość
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-xs font-semibold text-emerald-200">
+                        ✓ Aktywnie zaangażowany/a w aplikację
+                      </span>
+                    )}
+
+                    {j.inEscalatedCareLoop ? (
+                      <span className="rounded-full bg-amber-400/20 border border-amber-300/50 px-3 py-1 text-xs font-bold text-amber-200">
+                        ● Wzmożona Opieka Aktywna
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-emerald-500/15 border border-emerald-400/35 px-3 py-1 text-xs font-semibold text-emerald-200">
+                        Spokojny przebieg
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Status dziennych wiadomości + pluszowego przypomnienia o opatrunku */}
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span
+                    className={`rounded-lg px-2.5 py-1 border ${
+                      isExempt
+                        ? 'border-sky-400/30 bg-sky-500/10 text-sky-200'
+                        : j.morningMessageTodayDone
+                          ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
+                          : 'border-white/15 bg-white/5 text-slate-300'
+                    }`}
+                  >
+                    ☀️ Wiadomość Rano:{' '}
+                    {isExempt
+                      ? 'zwolniono'
+                      : j.morningMessageTodayDone
+                        ? '✓ wysłana'
+                        : 'oczekuje'}
+                  </span>
+                  <span
+                    className={`rounded-lg px-2.5 py-1 border ${
+                      isExempt
+                        ? 'border-sky-400/30 bg-sky-500/10 text-sky-200'
+                        : j.afternoonMessageTodayDone
+                          ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
+                          : 'border-white/15 bg-white/5 text-slate-300'
+                    }`}
+                  >
+                    🌙 Wiadomość Popołudnie:{' '}
+                    {isExempt
+                      ? 'zwolniono'
+                      : j.afternoonMessageTodayDone
+                        ? '✓ wysłana'
+                        : 'oczekuje'}
+                  </span>
+                  <span
+                    className={`rounded-lg px-2.5 py-1 border ${
+                      j.dressingChangedToday
+                        ? 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200'
+                        : 'border-white/15 bg-white/5 text-slate-400'
+                    }`}
+                  >
+                    🧸 Zmiana opatrunku dziś: {j.dressingChangedToday ? '✓ potwierdzona' : 'brak wpisu'}
+                  </span>
+                  <span
+                    className={`rounded-lg px-2.5 py-1 border ${
+                      j.woundHygieneDoneToday
+                        ? 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200'
+                        : 'border-white/15 bg-white/5 text-slate-400'
+                    }`}
+                  >
+                    🐹 Toaleta rany dziś: {j.woundHygieneDoneToday ? '✓ potwierdzona' : 'brak wpisu'}
+                  </span>
+                </div>
+
+                {j.escalationReason && (
+                  <div className="text-xs text-amber-200/95">{j.escalationReason}</div>
+                )}
+
+                {isExempt && j.contactExemptionNote && (
+                  <div className="rounded-lg border border-sky-400/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-100">
+                    <strong>Adnotacja w dokumentacji BM Clinic:</strong> {j.contactExemptionNote}
+                  </div>
+                )}
+
+                {/* Wiersz 1: Telefony Milenki */}
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    type="text"
+                    value={noteByJourney[j.id] || ''}
+                    onChange={(e) =>
+                      setNoteByJourney((prev) => ({ ...prev, [j.id]: e.target.value }))
+                    }
+                    placeholder="Notatka Milenki po rozmowie telefonicznej (np. uspokojono, omówiono zmianę opatrunku)…"
+                    className="flex-1 rounded-lg border border-white/15 bg-[#0a0f16] px-3 py-2 text-xs text-white"
+                  />
+                  <button
+                    type="button"
+                    disabled={busyId === `${j.id}-morning`}
+                    onClick={() => handleLogCall(j.id, 'morning', false)}
+                    className={`rounded-lg px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                      j.morningCallTodayDone
+                        ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/40'
+                        : 'bg-amber-400 text-slate-950 hover:bg-amber-300'
+                    }`}
+                  >
+                    {j.morningCallTodayDone ? '✓ Telefon Rano wykonany' : '☀️ Odnotuj telefon Rano'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busyId === `${j.id}-afternoon`}
+                    onClick={() => handleLogCall(j.id, 'afternoon', true)}
+                    className={`rounded-lg px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                      j.afternoonCallTodayDone
+                        ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/40'
+                        : 'bg-sky-400 text-slate-950 hover:bg-sky-300'
+                    }`}
+                  >
+                    {j.afternoonCallTodayDone
+                      ? '✓ Telefon Popołudnie wykonany'
+                      : '🌙 Telefon Popołudnie + Uspokojono'}
+                  </button>
+                </div>
+
+                {/* Wiersz 2: Dokumentacja adminowska — adnotacja o braku potrzeby codziennego kontaktu */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-t border-white/10 pt-2.5">
+                  {!isExempt ? (
+                    <>
+                      <input
+                        type="text"
+                        value={exemptionNoteByJourney[j.id] || ''}
+                        onChange={(e) =>
+                          setExemptionNoteByJourney((prev) => ({
+                            ...prev,
+                            [j.id]: e.target.value,
+                          }))
+                        }
+                        placeholder="Opcjonalna adnotacja do dokumentacji (np. pacjent czuje się dobrze i nie czuje potrzeby codziennego pisania)…"
+                        className="flex-1 rounded-lg border border-white/12 bg-[#0a0f16] px-3 py-1.5 text-xs text-slate-200"
+                      />
+                      <button
+                        type="button"
+                        disabled={busyId === `${j.id}-exempt`}
+                        onClick={() => handleToggleContactExemption(j.id, true)}
+                        className="rounded-lg border border-sky-400/45 bg-sky-500/15 px-3.5 py-1.5 text-xs font-semibold text-sky-200 hover:bg-sky-500/25 transition cursor-pointer shrink-0"
+                      >
+                        📋 Zaznacz w dokumentacji: pacjent nie miał potrzeby codziennego kontaktu
+                      </button>
+                    </>
+                  ) : (
+                    <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs text-sky-200/90">
+                        Zwolnienie odnotowane wyłącznie statystycznie (Baza 2 wie, że pacjent nie korzystał z codziennych wiadomości — standard opieki kliniki pozostaje w 100% identyczny).
+                      </span>
+                      <button
+                        type="button"
+                        disabled={busyId === `${j.id}-exempt`}
+                        onClick={() => handleToggleContactExemption(j.id, false)}
+                        className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/15 transition cursor-pointer"
+                      >
+                        Przywróć regularny kontakt 2× dziennie
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Ostatnie wiadomości od pacjentów z automatycznym rozpoznaniem ikony działu */}
+      <section className="glass-card p-5 space-y-3">
+        <h2 className="text-lg font-semibold">
+          Ostatnie wiadomości do Milenki (ikona automatycznie wskazuje dział zabiegowy)
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-white/15 text-slate-300">
+              <tr>
+                <th className="py-2 pr-3">Ikona Działu / Pacjent</th>
+                <th className="py-2 pr-3">Pora</th>
+                <th className="py-2 pr-3">Ból</th>
+                <th className="py-2 pr-3">Objawy budzące niepokój</th>
+                <th className="py-2 pr-3">Dyskomfort</th>
+                <th className="py-2 pr-3">Dodatkowy lek (&gt;5 dni)</th>
+                <th className="py-2">Wiadomość od pacjenta</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10">
+              {filteredCheckIns.map((c) => {
+                const distressed =
+                  c.triggeredLoop || c.painLevel >= 3 || c.worryLevel >= 3 || c.discomfortLevel >= 3;
+                const badge = getSpecialtyVisualBadge(c.specialty, distressed);
+                return (
+                  <tr key={c.id}>
+                    <td className="py-2.5 pr-3 font-semibold">
+                      <span className="mr-1.5 text-lg">{badge.icon}</span>
+                      <span>{c.patientName}</span>
+                      <div className="text-[11px] font-normal text-slate-400">{badge.label}</div>
+                    </td>
+                    <td className="py-2.5 pr-3">
+                      {c.slot === 'morning' ? '☀️ Rano' : '🌙 Popołudnie'} (Dzień {c.dayAfterOp})
+                    </td>
+                    <td className="py-2.5 pr-3 font-mono">{c.painLevel}/5</td>
+                    <td className="py-2.5 pr-3 font-mono">{c.worryLevel}/5</td>
+                    <td className="py-2.5 pr-3 font-mono">{c.discomfortLevel}/5</td>
+                    <td className="py-2.5 pr-3">
+                      {c.extraPainMeds ? (
+                        <span className="text-amber-300 font-bold">TAK (dodatkowa)</span>
+                      ) : (
+                        <span className="text-emerald-300">Nie</span>
+                      )}
+                    </td>
+                    <td className="py-2.5 text-slate-300 max-w-xs">{c.patientNote || '—'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Potwierdzenia z modułu dziecięcego pluszaka (Miś 🧸 / Chomiczek 🐹) */}
+      <section className="glass-card p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-semibold text-cyan-200">
+            🧸🐹 Moduł Pluszaka (Miś / Chomiczek) — Zmiana opatrunku i toaleta rany
+          </h2>
+          <span className="text-xs text-slate-400">
+            Dziecięce, ciepłe skojarzenia zdejmujące ciężar z okolicy zabiegowej
+          </span>
+        </div>
+        {filteredWoundLogs.length === 0 ? (
+          <p className="text-xs text-slate-400">
+            Brak wpisów z modułu pluszaka dla wybranego filtra.
+          </p>
+        ) : (
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {filteredWoundLogs.slice(0, 8).map((w) => (
+              <div
+                key={w.id}
+                className="rounded-xl border border-cyan-400/25 bg-cyan-500/[0.06] px-3.5 py-2.5 text-xs flex items-start justify-between gap-2"
+              >
+                <div>
+                  <div className="font-semibold text-white">
+                    {w.mascot === 'jadzia' ? '👩‍⚕️ Pani Jadzia →' : w.mascot === 'hamster' ? '🐹' : '🧸'} {w.patientName} ·{' '}
+                    <span className="text-cyan-300">
+                      {w.taskType === 'dressing_change'
+                        ? '🩹 Zmiana opatrunku'
+                        : '🫧 Toaleta rany'}
+                    </span>
+                  </div>
+                  <div className="mt-0.5 text-slate-300">{w.note}</div>
+                </div>
+                <span className="text-[11px] font-mono text-slate-400 shrink-0">{w.dateKey}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {calls.length > 0 && (
+        <section className="glass-card p-5 space-y-2.5">
+          <h2 className="text-base font-semibold text-emerald-200">
+            Rejestr wykonanych telefonów troski ({calls.length})
+          </h2>
+          <div className="space-y-2">
+            {calls.slice(0, 6).map((call) => (
+              <div
+                key={call.id}
+                className="rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-2 text-xs text-slate-300"
+              >
+                <strong className="text-white">{call.patientName}</strong> ({call.dateKey} ·{' '}
+                {call.slot === 'morning' ? '☀️ Rano' : '🌙 Popołudnie'} · {call.calledBy}):{' '}
+                {call.reliefNote}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
