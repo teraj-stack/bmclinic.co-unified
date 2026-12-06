@@ -129,7 +129,7 @@ export default function LandingHubPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Link
-                href="/admin/google-ads"
+                href="/lp/google-ads"
                 className="rounded-xl bg-[#e7c667] px-3.5 py-2 text-xs font-bold text-zinc-950 hover:brightness-105 transition"
               >
                 Panel Google Ads & Eksport CSV →
