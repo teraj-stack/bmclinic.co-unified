@@ -107,6 +107,18 @@ export async function middleware(req: NextRequest) {
     return NextResponse.rewrite(new URL(nativePublicApps[pathname] + req.nextUrl.search, req.url));
   }
 
+  // Gwarancja braku 404 dla podstron edukacyjnych Strefy Pacjenta (/mcml/*, /dla-pacjenta/*, /leczenie/*)
+  if (
+    pathname === '/mcml' ||
+    (pathname.startsWith('/mcml/') && !/\.[a-z0-9]{2,6}$/i.test(pathname))
+  ) {
+    return NextResponse.rewrite(new URL('/mcml/index.html', req.url));
+  }
+  if (pathname.startsWith('/dla-pacjenta/') || pathname.startsWith('/leczenie/')) {
+    const q = req.nextUrl.search ? req.nextUrl.search : '?strefa=pacjent';
+    return NextResponse.redirect(new URL('/mcml' + pathname + q, req.url));
+  }
+
   const isAdminPath = pathname === '/admin' || pathname.startsWith('/admin/');
   const isDoctorPath = pathname === '/lekarz' || pathname.startsWith('/lekarz/');
   const isPatientPath = pathname === '/pacjent' || pathname.startsWith('/pacjent/');

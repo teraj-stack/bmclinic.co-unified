@@ -98,15 +98,51 @@ const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
     specialtyLabel: 'Strefa Proktologii',
   },
   {
-    id: 'przetoka-filac',
+    id: 'przetoka-okoloodbytnicza-nowy',
     zone: 'proktologia',
     type: 'edukacja',
-    badge: 'Proktologia · Laser 1470 nm',
-    title: 'Przetoka odbytu (FiLaC) i Torbiel (SiLaC)',
-    desc: 'Zamknięcie kanału przetoki lub zatoki pilonidalnej bez rozległego cięcia i z pełną ochroną zwieraczy.',
-    href: '/mcml/leczenie/filac?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
+    badge: 'Proktologia · Przetoki okołoodbytnicze',
+    title: 'Przetoka okołoodbytnicza — objawy, laser, gojenie i koszt',
+    desc: 'Bolesny guzek, sączenie śluzu, brudzenie bielizny, ryzyko dla mięśnia zwieracza, kwalifikacja do zabiegu laserowego (7–8 tys. zł) i 4–6 tygodni gojenia.',
+    href: '/blog/proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt',
+    externalMcml: false,
+    specialtyHref: '/lp/proktologia',
+    specialtyLabel: 'Strefa Proktologii',
+  },
+  {
+    id: 'proktologia-mikrobiota-pelny',
+    zone: 'proktologia',
+    type: 'edukacja',
+    badge: 'Proktologia · Edukacja Pacjenta',
+    title: 'Czy można dobrze się odżywiać, a niedostatecznie odżywiać jelito?',
+    desc: 'Rola bakterii jelitowych, maślanu, błonnika i przygotowania jelita przed zabiegiem proktologicznym.',
+    href: '/blog/proktologia-odzywianie-jelita-mikrobiota-blonnik-zaparcia',
+    externalMcml: false,
+    specialtyHref: '/lp/proktologia',
+    specialtyLabel: 'Strefa Proktologii',
+  },
+  {
+    id: 'proktologia-zaparcia-woda-ruch',
+    zone: 'proktologia',
+    type: 'edukacja',
+    badge: 'Proktologia · Zaparcia i Ruch',
+    title: 'Zaparcia, woda i ruch – o czym zapominamy przy wypróżnieniach?',
+    desc: 'Ile wody naprawdę potrzebujesz, dlaczego spacer wygrywa z garścią błonnika i jak przerwać błędne koło bólu przy szczelinie odbytu.',
+    href: '/blog/proktologia-zaparcia-woda-ruch-wyproznienia',
+    externalMcml: false,
+    specialtyHref: '/lp/proktologia',
+    specialtyLabel: 'Strefa Proktologii',
+  },
+  {
+    id: 'proktologia-kogo-karmisz',
+    zone: 'proktologia',
+    type: 'edukacja',
+    badge: 'Proktologia · Bakterie Jelitowe',
+    title: 'Kogo naprawdę karmisz przy obiedzie? Lokatorzy z jelita',
+    desc: 'Jak bakterie Firmicutes i Clostridium butyricum wytwarzają kwas masłowy i dlaczego urozmaicona dieta wygrywa z przypadkowym probiotykiem.',
+    href: '/blog/proktologia-kogo-karmisz-przy-obiedzie-bakterie-jelitowe',
+    externalMcml: false,
+    specialtyHref: '/lp/proktologia',
     specialtyLabel: 'Strefa Proktologii',
   },
   {
@@ -153,18 +189,6 @@ const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
     title: 'Hemoroidy i wizyta u proktologa — FAQ',
     desc: 'Najczęstsze pytania o przebieg badania, komfort, prywatność oraz nowoczesne zabiegi.',
     href: '/mcml/dla-pacjenta/proktolog-faq?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
-    specialtyLabel: 'Strefa Proktologii',
-  },
-  {
-    id: 'seks-analny',
-    zone: 'proktologia',
-    type: 'edukacja',
-    badge: 'Proktologia · Artykuł',
-    title: 'Seks analny a hemoroidy — fakty medyczne',
-    desc: 'Rzetelne wyjaśnienie anatomii, czynników urazowych, profilaktyki oraz kiedy zgłosić się do lekarza.',
-    href: '/mcml/wiedza/seks-analny-a-hemoroidy?strefa=pacjent',
     externalMcml: true,
     specialtyHref: '/uslugi/proktologia',
     specialtyLabel: 'Strefa Proktologii',
@@ -648,12 +672,12 @@ export default function WiedzaMcmlClient() {
                   <span>Strefa Proktologii</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-                <a
-                  href="/mcml/dla-pacjenta/ebm-hemoroidy?strefa=pacjent"
+                <Link
+                  href="/blog/proktologia-odzywianie-jelita-mikrobiota-blonnik-zaparcia"
                   className="strefa-pearl-pill inline-flex rounded-[15px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
                 >
-                  Kompendium EBM →
-                </a>
+                  Czytaj artykuł o mikrobiomie →
+                </Link>
               </div>
             </div>
           </div>

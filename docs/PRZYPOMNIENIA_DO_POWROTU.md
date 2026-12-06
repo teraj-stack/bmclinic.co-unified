@@ -1,9 +1,12 @@
-# Przypomnienia na powrót dr. Jana Bujoka (BM Clinic)
+# Przypomnienia i zasady redakcyjne BM Clinic (dr Jan Bujok)
 
-Zaktualizowano: 2026-12-06 22:20 CET
+Zaktualizowano: 2026-12-06 22:47 CET
+
+## Bezwzględna zasada terminologiczna:
+- Zawsze używamy określenia **„przetoka okołoodbytnicza” / „przetoki okołoodbytnicze”** oraz **„okolica odbytu”** — NIGDY przymiotnika *„analny/analne”*.
 
 ## Status zadań:
-- [x] **Proktologia — opracowanie pełne**: *„Czy można dobrze się odżywiać, a jednocześnie niedostatecznie odżywiać własne jelito?”* (`/blog/proktologia-odzywianie-jelita-mikrobiota-blonnik-zaparcia`).
-- [x] **Proktologia — Artykuł 1**: *„Kogo naprawdę karmisz przy obiedzie? Poznaj swoich lokatorów z jelita”* (`/blog/proktologia-kogo-karmisz-przy-obiedzie-bakterie-jelitowe`).
-- [x] **Proktologia — Artykuł 2**: *„Zaparcia, woda i ruch – o czym zapominamy, dbając o wypróżnienia?”* (`/blog/proktologia-zaparcia-woda-ruch-wyproznienia`).
+- [x] **Proktologia — Przetoka okołoodbytnicza**: *„Przetoka okołoodbytnicza — objawy, kwalifikacja, leczenie laserowe i okres gojenia”* (`/blog/proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt`, koszt 7 000–8 000 zł, gojenie 2 tyg. ostre / 4–6 tyg. całkowite, pierwszy tydzień newralgiczny).
+- [x] **Proktologia — Mikrobiota i zaparcia (3 artykuły)**: opublikowane na `/blog` i podpięte bezpośrednio w `/strefa-pacjenta`.
+- [ ] **Proktologia — Prostszy artykuł o zabiegu na hemoroidy i proktologii laserowej** (do dopisania prostym językiem pacjenta).
 - [ ] **Aktualizacja cen w całej aplikacji** — przegląd i ujednolicenie cennika usług, zabiegów i pakietów (`/cennik`, `lib/servicesCatalog.ts`, landing page'e `/lp/*`, rezerwacje i płatności online).

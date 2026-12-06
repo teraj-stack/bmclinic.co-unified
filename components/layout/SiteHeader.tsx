@@ -10,19 +10,30 @@ import { Phone, Calendar, Menu, X } from 'lucide-react';
 
 function PatientZoneHeartIcon({ className }: { className?: string }) {
   return (
-    <picture className={className}>
-      <source srcSet="/brand/icon-strefa-serce.webp" type="image/webp" />
-      <img
-        src="/brand/icon-strefa-serce.png"
-        alt=""
-        width={56}
-        height={51}
-        decoding="async"
-        className="h-full w-full object-contain drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]"
-        draggable={false}
-        aria-hidden
+    <svg
+      viewBox="0 0 36 34"
+      className={className}
+      aria-hidden="true"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M18 30.8C16.8 29.7 4.2 20.6 3.2 12.1C2.5 6.4 6.9 2.4 11.7 2.4C14.7 2.4 16.9 4 18 6.1C19.1 4 21.3 2.4 24.3 2.4C29.1 2.4 33.5 6.4 32.8 12.1C31.8 20.6 19.2 29.7 18 30.8Z"
+        fill="#EF233C"
+        stroke="#7F1D1D"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-    </picture>
+      <path
+        d="M9.6 8.2C8.1 9.5 7.5 11.4 7.9 13.4"
+        stroke="#FFFFFF"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        opacity="0.92"
+      />
+      <circle cx="11.8" cy="6.6" r="1.2" fill="#FFFFFF" opacity="0.92" />
+    </svg>
   );
 }
 

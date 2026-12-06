@@ -82,13 +82,15 @@
   <link rel="modulepreload" crossorigin href="/mcml/assets/vendor-radix-DktCFuo6.js">
   <link rel="modulepreload" crossorigin href="/mcml/assets/vendor-motion-VgHN8kwl.js">
   <link rel="stylesheet" crossorigin href="/mcml/assets/index-reXySDo7.css">
-<link rel="manifest" href="/mcml/manifest.webmanifest"><link rel="stylesheet" href="/bm-unified-theme.css" /><link rel="stylesheet" href="/mcml-unified-skin.css" />
+<link rel="manifest" href="/mcml/manifest.webmanifest"><link rel="stylesheet" href="/bm-unified-theme.css" /><link rel="stylesheet" href="/mcml-unified-skin.css?v=4" />
 <script>
 (function(){
   function resolveZone(path){
     var p = (path || location.pathname || '').toLowerCase();
     var q = (location.search || '').toLowerCase();
-    if (q.indexOf('strefa=pacjent') !== -1 || /\/dla-pacjenta|\/wiedza/.test(p)) return 'strefa-pacjenta';
+    if (q.indexOf('strefa=pacjent') !== -1) { try { sessionStorage.setItem('bm_mcml_force_zone', 'strefa-pacjenta'); } catch(e){} return 'strefa-pacjenta'; }
+    try { if (sessionStorage.getItem('bm_mcml_force_zone') === 'strefa-pacjenta' && (window.self !== window.top || document.referrer.indexOf('/strefa-pacjenta') !== -1)) return 'strefa-pacjenta'; } catch(e){}
+    if (/\/dla-pacjenta|\/wiedza/.test(p)) return 'strefa-pacjenta';
     if (/(proktolog|szczelin|filac|silac|anusitis|faldy|spazm|hemoroid|lhp|odbyt)/.test(p)) return 'proktologia';
     if (/(flebolog|evlt|clacs|skleroterap|mikroflebektom|pajaczk|zylak|nog|doppler|ceap)/.test(p)) return 'flebologia';
     return 'strefa-pacjenta';
@@ -152,6 +154,12 @@
           : '/rezerwacja';
     }
   }, true);
+  // unregisterStaleMcmlSw: usuń stary Service Worker z mcml.pro aby nie serwował 404 ani starego żółtego CSS
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs){
+      regs.forEach(function(r){ if (r.scope && r.scope.indexOf('/mcml') !== -1) r.unregister(); });
+    }).catch(function(){});
+  }
   updateMcmlZone();
   var origPush = history.pushState;
   var origReplace = history.replaceState;
