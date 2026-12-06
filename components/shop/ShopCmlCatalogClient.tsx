@@ -65,7 +65,7 @@ export default function ShopCmlCatalogClient({ initialProducts }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-[11px] font-bold tracking-[0.16em] text-[#d4af37] uppercase">
-            CML Wilanów · Apteczka &amp; Magazyn Produktów
+            BM Clinic Warszawa · Apteczka &amp; Magazyn Produktów
           </span>
           <h2 className="mt-1 font-[family-name:var(--font-fraunces)] text-2xl font-bold text-white">
             Preparaty Pooperacyjne, Błonnik &amp; Pakiety CML ({filtered.length})

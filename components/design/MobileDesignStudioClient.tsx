@@ -244,7 +244,7 @@ export default function MobileDesignStudioClient() {
                           className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
                           style={{ background: lib.palette.accentSoft, color: lib.palette.accent }}
                         >
-                          BM Clinics · Wilanów
+                          BM Clinic · ul. Targowa 44
                         </span>
                         <h3 className="text-xl font-bold leading-snug">
                           Spokojna konsultacja proktologiczna
@@ -374,7 +374,7 @@ export default function MobileDesignStudioClient() {
                         </div>
                         <div className="text-sm font-bold">dr Jan Bujok · Proktologia</div>
                         <div className="text-[11px]" style={{ color: lib.palette.muted }}>
-                          ul. Branickiego 10/U6 · Bezpłatny parking
+                          ul. Targowa 44, Warszawa · Bezpłatny parking
                         </div>
                       </div>
 

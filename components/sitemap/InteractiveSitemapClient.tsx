@@ -67,7 +67,7 @@ export const INITIAL_SEGMENTS: SitemapSegmentDef[] = [
     id: 'seg-design-3d',
     number: '05',
     title: 'Design Studio (:3017), Haptyka & Przestrzenne 3D',
-    desc: 'Zunifikowane Design Studio (/design-studio & /desingstudio), Aether Tactile :3017, Spatial 3D, Parallax 3D, CML Wilanów 3D i RUTA.',
+    desc: 'Zunifikowane Design Studio (/design-studio & /desingstudio), Aether Tactile :3017, Spatial 3D, Parallax 3D, BM Clinic 3D i RUTA.',
     accent: '#10b981',
   },
   {
@@ -112,7 +112,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     thumb: '/assets/hd_004.webp',
     badge: '/uslugi/proktologia',
     spec: 'Ścieżka Pacjenta',
-    connections: ['Rezerwacja', 'Baza MCML', 'CML Wilanów 3D'],
+    connections: ['Rezerwacja', 'Baza MCML', 'BM Clinic 3D'],
   },
   {
     id: 'uslugi-flebologia',
@@ -155,7 +155,7 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     href: '/kontakt',
     thumb: '/assets/hd_006.webp',
     badge: '/kontakt',
-    spec: 'Wilanów',
+    spec: 'ul. Targowa 44',
     connections: ['Rezerwacja', 'Lekarze'],
   },
 
@@ -466,8 +466,8 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
   {
     id: 'cml-wilanow-3d',
     defaultSegmentId: 'seg-design-3d',
-    title: 'CML Proktologia Wilanów 3D',
-    subtitle: 'Dedykowana trójwymiarowa prezentacja ścieżki leczenia proktologicznego w Wilanowie.',
+    title: 'BM Clinic Proktologia 3D',
+    subtitle: 'Dedykowana trójwymiarowa prezentacja ścieżki leczenia proktologicznego w Warszawie przy ul. Targowej 44.',
     href: '/cml-wilanow',
     thumb: '/assets/hd_033.webp',
     badge: '/cml-wilanow/',

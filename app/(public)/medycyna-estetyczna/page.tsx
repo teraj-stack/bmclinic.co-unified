@@ -190,12 +190,9 @@ export default function MedycynaEstetycznaPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand/shop/plaque-estetyka-twarz.webp"
-                alt="Medycyna estetyczna BM Clinic — obraz roboczy do zatwierdzenia przed publikacją"
+                alt="Medycyna estetyczna BM Clinic — Warszawa, ul. Targowa 44"
                 className="h-full w-full object-cover object-center"
               />
-              <div className="absolute top-3 left-3 right-3 z-10 rounded-xl border border-amber-300/85 bg-amber-950/90 px-3 py-2 text-[11px] font-bold text-amber-200 shadow-lg">
-                ⚠️ Obraz roboczy — wymaga zatwierdzenia przed publikacją na Vercel
-              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#191612]/80 via-[#191612]/20 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
                 <div>
@@ -203,7 +200,7 @@ export default function MedycynaEstetycznaPage() {
                     Bujok Medical Aesthetics
                   </div>
                   <div className="mt-1 font-[family-name:var(--font-fraunces)] text-xl font-normal">
-                    Klinika Estetyczna · Wilanów
+                    Klinika Estetyczna · ul. Targowa 44
                   </div>
                 </div>
                 <span className="whitespace-nowrap rounded-none border border-[#e7d4b8]/45 bg-[#191612]/85 px-3 py-1.5 text-[11px] font-medium text-[#f5efe5]">

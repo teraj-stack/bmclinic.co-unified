@@ -236,7 +236,7 @@ export async function POST(req: Request) {
         selectedRawPhrases.includes(k.rawPhrase.toLowerCase()),
       );
 
-      const systemPrompt = `Jesteś redaktorem medycznym i partnerem konwersacyjnym dr. Jana Bujoka w klinice BM Clinic (Warszawa Wilanów).
+      const systemPrompt = `Jesteś redaktorem medycznym i partnerem konwersacyjnym dr. Jana Bujoka w klinice BM Clinic (Warszawa).
 Tworzysz oraz aktualizujesz artykuły edukacyjne w Strefie Pacjenta (/blog) w oparciu o realne, często samokrytyczne frazy wpisywane przez pacjentki w wyszukiwarkę.
 
 KLUCZOWA ZASADA KLINICZNA DR. BUJOKA:

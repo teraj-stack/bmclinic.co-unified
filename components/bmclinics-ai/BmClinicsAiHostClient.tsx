@@ -146,20 +146,15 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative h-72 sm:h-80 overflow-hidden rounded-2xl border-2 border-amber-400/65 shadow-2xl bg-[#070a10]">
+            <div className="lg:col-span-5 relative h-72 sm:h-80 overflow-hidden rounded-2xl border border-[#d4af37]/45 shadow-2xl bg-[#070a10]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand/shop/plaque-estetyka-twarz.webp"
-                alt="Harmonijne piękno i precyzja diagnostyki skóry — obraz roboczy do zatwierdzenia"
+                alt="BMClinics.ai — indywidualna kwalifikacja lekarska i diagnostyka skóry 3D"
                 className="h-full w-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/35" />
 
-              {/* Wyraźne oznaczenie wymogu zatwierdzenia obrazu przed publikacją na Vercel */}
-              <div className="absolute top-3 left-3 right-3 flex items-center gap-2 rounded-xl border border-amber-300/80 bg-amber-950/90 backdrop-blur-md px-3.5 py-2 text-[11px] font-bold text-amber-200 shadow-lg">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300" />
-                <span>OBRAZ ROBOCZY — WYMAGA ZATWIERDZENIA PRZED PUBLIKACJĄ NA VERCEL</span>
-              </div>
 
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-white">
                 <div>
