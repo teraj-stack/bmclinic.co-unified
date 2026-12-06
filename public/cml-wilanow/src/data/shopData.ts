@@ -107,12 +107,12 @@ export const initialShopProducts = [
   {
     id: "pakiet-laser-lhp-pre",
     sku: "CML-PAK-06",
-    name: "Kwalifikacja + Badania Krwi do Zabiegu LHP",
+    name: "Kwalifikacja do Zabiegu LHP",
     category: "packages",
     categoryLabel: "Pakiety Zabiegowe",
     price: 350,
     stock: 8,
-    description: "Przedzabiegowy pakiet laboratoryjny (morfologia, APTT, INR, antygen HBs, przeciwciała anty-HCV) z omówieniem wyników.",
+    description: "Kwalifikacja lekarska przed laserowym leczeniem hemoroidów (LHP): ocena kliniczna, omówienie przebiegu zabiegu i planu gojenia.",
     medicalNote: "Niezbędne do bezpiecznego przeprowadzenia leczenia laserowego.",
     requiresConsultation: false
   }

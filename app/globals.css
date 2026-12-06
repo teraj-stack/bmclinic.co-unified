@@ -768,41 +768,36 @@
 
 
 
-/* Chirurgia Ogólna — Ciepłe Szkło Brzoskwiniowo-Szampańskie (tylko kolorystyka) */
+/* Chirurgia Ogólna — Perłowa Biel & Subtelny Szampan (spójna ze stroną landing page, wyciszone brzoskwiniowe tony) */
 [data-category='chirurgia-ogolna'] {
-  --cat-accent: #9a4a2b;
-  --cat-accent-dark: #6b2d17;
-  --cat-accent-light: rgba(240, 173, 138, 0.28);
-  --cat-bg:
-    radial-gradient(980px 580px at 14% 8%, rgba(254, 221, 200, 0.72), transparent 58%),
-    radial-gradient(860px 540px at 88% 18%, rgba(246, 198, 178, 0.62), transparent 58%),
-    radial-gradient(820px 540px at 50% 92%, rgba(253, 232, 220, 0.78), transparent 60%),
-    linear-gradient(155deg, #fff9f5 0%, #fdede2 50%, #f9e3d8 100%);
-  --cat-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 240, 231, 0.60) 100%);
-  --cat-card-border: rgba(255, 255, 255, 0.94);
-  --cat-text: #2a1d24;
-  --cat-muted: #6c535f;
-  --cat-cta-bg: linear-gradient(135deg, #f1b697 0%, #e08b67 100%);
-  --cat-cta-text: #ffffff;
-  --cat-secondary-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 236, 226, 0.84) 100%);
-  --cat-secondary-border: rgba(226, 182, 160, 0.56);
-  --cat-secondary-text: #4a281d;
+  --cat-accent: #52567a;
+  --cat-accent-dark: #161538;
+  --cat-accent-light: rgba(226, 231, 244, 0.45);
+  --cat-bg: transparent;
+  --cat-card-bg: rgba(255, 255, 255, 0.95);
+  --cat-card-border: rgba(228, 231, 242, 0.92);
+  --cat-text: #161538;
+  --cat-muted: #5c607e;
+  --cat-cta-bg: linear-gradient(90deg, #ffffff 0%, #f8f9fd 52%, #f2ece7 100%);
+  --cat-cta-text: #161538;
+  --cat-secondary-bg: rgba(255, 255, 255, 0.96);
+  --cat-secondary-border: rgba(216, 220, 234, 0.92);
+  --cat-secondary-text: #161538;
 }
 
 .chir-glass-sheet {
   position: relative;
-  border-radius: 32px;
+  border-radius: 30px;
   padding: 20px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(254, 235, 224, 0.50) 52%, rgba(255, 247, 242, 0.64) 100%);
-  backdrop-filter: blur(26px) saturate(148%);
-  -webkit-backdrop-filter: blur(26px) saturate(148%);
-  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(224, 165, 138, 0.36),
-    inset 0 0 0 8px rgba(255, 255, 255, 0.22),
-    0 28px 64px -16px rgba(105, 55, 38, 0.16),
-    0 8px 20px -4px rgba(154, 74, 43, 0.10);
+    inset 0 -1px 0 rgba(220, 224, 238, 0.55),
+    0 20px 50px -14px rgba(24, 22, 58, 0.09),
+    0 6px 16px -4px rgba(24, 22, 58, 0.05);
 }
 
 .chir-glass-sheet::before {
@@ -811,7 +806,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(246, 198, 174, 0.16) 72%, rgba(255, 255, 255, 0.38) 100%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.06) 42%, rgba(242, 236, 231, 0.14) 74%, rgba(255, 255, 255, 0.42) 100%);
 }
 
 .chir-glass-sheet > * {
@@ -821,25 +816,25 @@
 
 .chir-steel-panel {
   position: relative;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 241, 232, 0.68) 55%, rgba(252, 232, 222, 0.74) 100%) !important;
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid rgba(229, 232, 243, 0.96) !important;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(218, 164, 138, 0.36),
-    0 14px 32px -10px rgba(105, 55, 38, 0.14),
-    0 4px 10px -2px rgba(154, 74, 43, 0.08);
+    inset 0 -1px 0 rgba(220, 224, 238, 0.48),
+    0 16px 38px -12px rgba(24, 22, 58, 0.09),
+    0 4px 12px -2px rgba(24, 22, 58, 0.04);
   transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
 .chir-steel-panel:hover {
-  border-color: rgba(228, 164, 134, 0.85) !important;
+  border-color: rgba(197, 202, 222, 0.95) !important;
   box-shadow:
     inset 0 1.5px 0 #ffffff,
-    inset 0 -1px 0 rgba(210, 146, 118, 0.45),
-    0 20px 38px -10px rgba(105, 55, 38, 0.18),
-    0 8px 16px -4px rgba(154, 74, 43, 0.12);
+    inset 0 -1px 0 rgba(206, 211, 229, 0.6),
+    0 20px 42px -12px rgba(24, 22, 58, 0.12),
+    0 8px 16px -4px rgba(24, 22, 58, 0.06);
 }
 
 .chir-glass-btn {
@@ -847,19 +842,18 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 14px 16px;
   text-align: left;
-  color: #2a1d24;
-  background: linear-gradient(170deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 240, 230, 0.86) 55%, rgba(250, 225, 211, 0.90) 100%);
-  border: 1px solid rgba(235, 198, 180, 0.78);
+  color: #161538;
+  background: linear-gradient(170deg, #ffffff 0%, #f9fafe 62%, #f4f5fa 100%);
+  border: 1px solid rgba(224, 228, 240, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -2px 0 rgba(218, 164, 138, 0.38),
-    0 12px 24px -6px rgba(105, 55, 38, 0.16),
-    0 5px 10px -3px rgba(154, 74, 43, 0.10);
+    inset 0 -2px 0 rgba(216, 220, 236, 0.45),
+    0 10px 24px -8px rgba(24, 22, 58, 0.08);
   transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
   cursor: pointer;
 }
@@ -876,22 +870,20 @@
 }
 
 .chir-glass-btn:hover {
-  border-color: rgba(218, 148, 114, 0.85);
-  background: linear-gradient(170deg, #ffffff 0%, #fff0e6 52%, #f8d4c1 100%);
+  border-color: rgba(192, 198, 220, 0.95);
+  background: linear-gradient(170deg, #ffffff 0%, #f7f8fc 56%, #f2ede8 100%);
   box-shadow:
     inset 0 2px 0 #ffffff,
-    inset 0 -2px 0 rgba(208, 140, 108, 0.48),
-    0 16px 30px -6px rgba(105, 55, 38, 0.22);
+    0 14px 28px -8px rgba(24, 22, 58, 0.12);
 }
 
 .chir-glass-btn.is-active {
-  color: #ffffff;
-  background: linear-gradient(155deg, #eead8e 0%, #dc835f 56%, #b85b3a 100%);
-  border-color: rgba(255, 240, 232, 0.82);
+  color: #161538;
+  background: linear-gradient(135deg, #ffffff 0%, #f7f8fc 54%, #f0eae4 100%);
+  border: 2px solid #c5cade;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -2px 0 rgba(124, 45, 24, 0.45),
-    0 16px 30px -6px rgba(184, 91, 58, 0.36);
+    inset 0 2px 0 #ffffff,
+    0 14px 28px -6px rgba(24, 22, 58, 0.13);
 }
 
 .chir-glow-pill {
@@ -905,57 +897,54 @@
   border-radius: 9999px;
   font-size: 12px;
   font-weight: 600;
-  color: #4a281d;
-  background: linear-gradient(175deg, #ffffff 0%, #fff1e8 52%, #f8d9c8 100%);
-  border: 1px solid rgba(226, 178, 155, 0.82);
+  color: #161538;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #dce0ee;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -2px 0 rgba(212, 154, 126, 0.40),
-    0 12px 22px -6px rgba(105, 55, 38, 0.18);
+    0 10px 22px -8px rgba(24, 22, 58, 0.10);
   transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
   cursor: pointer;
 }
 
 .chir-glow-pill:hover {
-  border-color: rgba(208, 134, 98, 0.92);
-  background: linear-gradient(175deg, #ffffff 0%, #ffeee3 48%, #f6cbb4 100%);
+  border-color: #b7bed6;
+  background: #f7f8fc;
   box-shadow:
     inset 0 2px 0 #ffffff,
-    0 16px 28px -6px rgba(154, 74, 43, 0.26);
+    0 14px 26px -6px rgba(24, 22, 58, 0.14);
 }
 
 .chir-glow-pill.is-primary {
-  color: #ffffff;
-  background: linear-gradient(135deg, #f0b191 0%, #dd8560 55%, #bf603d 100%);
-  border-color: rgba(255, 240, 232, 0.72);
+  color: #161538;
+  background: linear-gradient(90deg, #ffffff 0%, #f8f9fd 52%, #f2ece7 100%);
+  border: 1px solid #d4d9e8;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.50),
-    inset 0 -2px 0 rgba(124, 45, 24, 0.45),
-    0 14px 28px -6px rgba(184, 91, 58, 0.36);
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    0 12px 26px -6px rgba(24, 22, 58, 0.13);
 }
 
 .chir-glow-pill.is-primary:hover {
-  background: linear-gradient(135deg, #f4bc9f 0%, #e5906c 52%, #cb6b46 100%);
-  border-color: #ffffff;
+  background: linear-gradient(90deg, #ffffff 0%, #f4f6fc 50%, #eee7e0 100%);
+  border-color: #aeb5cf;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.65),
-    0 18px 34px -6px rgba(184, 91, 58, 0.44);
+    inset 0 2px 0 #ffffff,
+    0 16px 30px -6px rgba(24, 22, 58, 0.17);
 }
 
 .chir-glass-inset {
   position: relative;
   overflow: hidden;
   border-radius: 16px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 242, 234, 0.68) 55%, rgba(255, 255, 255, 0.78) 100%);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  background: #fafbfe;
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid #e6e9f4;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(224, 168, 140, 0.34),
-    0 10px 22px -8px rgba(105, 55, 38, 0.12);
+    0 8px 20px -8px rgba(24, 22, 58, 0.06);
 }
 
 @keyframes depositSheenSweep {

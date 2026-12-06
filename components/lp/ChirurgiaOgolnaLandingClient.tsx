@@ -32,6 +32,7 @@ interface SurgeryTile {
   clinicalDetail: string;
   anesthesiaAndTime: string;
   aftercareNote: string;
+  serviceHref?: string;
   externalHref?: string;
 }
 
@@ -40,12 +41,13 @@ const SURGERY_TILES: SurgeryTile[] = [
     id: 'wrastajacy-paznokiec',
     code: '01 · Podochirurgia',
     title: 'Wrastający paznokieć',
-    subtitle: 'Skuteczne i komfortowe leczenie',
+    subtitle: 'Laserowa ablacja macierzy — dużo mniejszy ból',
     graphicKind: 'nail',
     clinicalDetail:
-      'Plastyka wału okołopaznokciowego lub klinowe opracowanie brzegu płytki usuwające przyczynę przewlekłego stanu zapalnego i bólu przy chodzeniu.',
+      'Laserowe opracowanie wrastającego paznokcia z laserową ablacją macierzy — precyzyjnie usuwa przyczynę wrastania i przewlekłego stanu zapalnego, wiążąc się ze znacznie mniejszym bólem po zabiegu i szybkim gojeniem.',
     anesthesiaAndTime: 'Znieczulenie przewodowe palca · czas trwania ok. 20–30 minut.',
     aftercareNote: 'Jałowy opatrunek, odciążenie obuwia przez pierwsze dni i kontrola gojenia.',
+    serviceHref: '/uslugi/chirurgia-ogolna/leczenie-wrastajacego-paznokcia',
   },
   {
     id: 'leczenie-ran',
@@ -57,17 +59,19 @@ const SURGERY_TILES: SurgeryTile[] = [
       'Chirurgiczne opracowanie ran ostrych i trudno gojących się, dobór nowoczesnych opatrunków aktywnych oraz prowadzenie aż do pełnego wygojenia naskórka.',
     anesthesiaAndTime: 'Żel / znieczulenie miejscowe · indywidualny plan wizyt opatrunkowych.',
     aftercareNote: 'Czytelna instrukcja domowej zmiany opatrunków i bezpośredni kontakt w razie pytań.',
+    serviceHref: '/uslugi/chirurgia-ogolna/drobne-zabiegi-chirurgiczne',
   },
   {
     id: 'zmiany-skorne',
     code: '03 · Dermatochirurgia',
-    title: 'Zmiany skórne (znamię, kaszak)',
-    subtitle: 'Bezpieczne usunięcie w warunkach ambulatoryjnych',
+    title: 'Laserowe usuwanie zmian skórnych',
+    subtitle: 'Laserowe i chirurgiczne usuwanie znamion, włókniaków i kaszaków',
     graphicKind: 'lesion',
     clinicalDetail:
-      'Wycięcie znamion barwnikowych, włókniaków, kaszaków (wraz z torebką, aby zapobiec nawrotom) i tłuszczaków z założeniem delikatnego szwu kosmetycznego.',
+      'Precyzyjne laserowe usuwanie zmian skórnych (włókniaki, brodawki, drobne zmiany łagodne) oraz chirurgiczne wycięcie znamion barwnikowych, kaszaków (wraz z torebką) i tłuszczaków w znieczuleniu miejscowym.',
     anesthesiaAndTime: 'Znieczulenie miejscowe nasiękowe · zabieg trwa ok. 15–30 minut.',
     aftercareNote: 'Każda wycięta zmiana skórna trafia rutynowo do badania histopatologicznego (wynik w 2–3 tyg.).',
+    serviceHref: '/uslugi/chirurgia-ogolna/usuwanie-znamion-chirurgiczne',
   },
   {
     id: 'drobne-zabiegi',
@@ -79,6 +83,7 @@ const SURGERY_TILES: SurgeryTile[] = [
       'Usuwanie ciał obcych, korekta nieestetycznych blizn, szycie świeżych skaleczeń oraz wycinanie zmian tkanki podskórnej bez konieczności pobytu w szpitalu.',
     anesthesiaAndTime: 'Tryb ambulatoryjny 1-dnia · powrót do domu bezpośrednio po zabiegu.',
     aftercareNote: 'Zdjęcie szwów po 5–14 dniach w zależności od okolicy anatomicznej.',
+    serviceHref: '/uslugi/chirurgia-ogolna/usuwanie-tluszczaka',
   },
   {
     id: 'ropnie-stany-zapalne',
@@ -90,6 +95,7 @@ const SURGERY_TILES: SurgeryTile[] = [
       'Szybkie nacięcie, ewakuacja treści zapalnej i płukanie jamy ropnia, zastrzału lub zakażonego kaszaka — przynoszące natychmiastową ulgę w pulsującym bólu.',
     anesthesiaAndTime: 'Znieczulenie miejscowe · pilna pomoc ambulatoryjna bez zbędnego oczekiwania.',
     aftercareNote: 'Kontrola sączka/opatrunku oraz w razie wskazań celowana farmakoterapia.',
+    serviceHref: '/uslugi/chirurgia-ogolna/usuwanie-torbieli',
   },
   {
     id: 'kontrola-i-opieka',
@@ -129,39 +135,39 @@ function HeroGlassCrossGraphic() {
     <div className="relative mx-auto flex h-72 w-full max-w-[390px] items-center justify-center sm:h-80">
       <svg
         viewBox="0 0 380 340"
-        className="h-full w-full drop-shadow-[0_26px_46px_rgba(218,176,196,0.34)]"
+        className="h-full w-full drop-shadow-[0_26px_46px_rgba(130,138,178,0.20)]"
         aria-hidden="true"
       >
         <defs>
           <radialGradient id="chirCrossHaloLight" cx="54%" cy="50%" r="54%">
-            <stop offset="0%" stopColor="#e8dff7" stopOpacity="0.82" />
-            <stop offset="52%" stopColor="#f5eae2" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#fbf8f6" stopOpacity="0" />
+            <stop offset="0%" stopColor="#e9edf8" stopOpacity="0.82" />
+            <stop offset="52%" stopColor="#f3f2f6" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#fafbfe" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="chirLobeBack" x1="12%" y1="8%" x2="88%" y2="92%">
-            <stop offset="0%" stopColor="#e9e2f6" stopOpacity="0.82" />
-            <stop offset="56%" stopColor="#f4e6ee" stopOpacity="0.68" />
-            <stop offset="100%" stopColor="#f6e7dc" stopOpacity="0.42" />
+            <stop offset="0%" stopColor="#eceff9" stopOpacity="0.82" />
+            <stop offset="56%" stopColor="#f3f4fa" stopOpacity="0.68" />
+            <stop offset="100%" stopColor="#f5f3f1" stopOpacity="0.42" />
           </linearGradient>
           <linearGradient id="chirCrossExtrude" x1="15%" y1="15%" x2="90%" y2="92%">
-            <stop offset="0%" stopColor="#e2ddf2" stopOpacity="0.9" />
-            <stop offset="52%" stopColor="#f3e2d8" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#ebbda3" stopOpacity="0.92" />
+            <stop offset="0%" stopColor="#e4e7f4" stopOpacity="0.9" />
+            <stop offset="52%" stopColor="#eeeff5" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#dcd7d3" stopOpacity="0.92" />
           </linearGradient>
           <linearGradient id="chirCrossFace" x1="14%" y1="10%" x2="86%" y2="90%">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0.97" />
-            <stop offset="55%" stopColor="#f7f2f8" stopOpacity="0.94" />
-            <stop offset="100%" stopColor="#fdf6f2" stopOpacity="0.97" />
+            <stop offset="55%" stopColor="#f7f8fc" stopOpacity="0.94" />
+            <stop offset="100%" stopColor="#faf9f8" stopOpacity="0.97" />
           </linearGradient>
           <linearGradient id="chirCrossRimLight" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="58%" stopColor="#f3d5c6" />
-            <stop offset="100%" stopColor="#eca67f" />
+            <stop offset="58%" stopColor="#e3e5ef" />
+            <stop offset="100%" stopColor="#d0c8c1" />
           </linearGradient>
           <radialGradient id="chirDropletLight" cx="32%" cy="28%" r="68%">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
-            <stop offset="58%" stopColor="#e3dcf3" stopOpacity="0.78" />
-            <stop offset="100%" stopColor="#f5c6a8" stopOpacity="0.72" />
+            <stop offset="58%" stopColor="#e5e8f5" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#e4ddd7" stopOpacity="0.72" />
           </radialGradient>
         </defs>
 
@@ -242,8 +248,8 @@ function TileLineIcon({ kind }: { kind: SurgeryTile['graphicKind'] }) {
       <svg viewBox="0 0 140 84" className="h-[78px] w-[132px]" aria-hidden="true">
         <defs>
           <linearGradient id={`chirLineGrad-${kind}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#eca882" />
-            <stop offset="100%" stopColor="#df8b61" />
+            <stop offset="0%" stopColor="#a8968a" />
+            <stop offset="100%" stopColor="#7c6b60" />
           </linearGradient>
         </defs>
 
@@ -258,7 +264,7 @@ function TileLineIcon({ kind }: { kind: SurgeryTile['graphicKind'] }) {
             <path d="M46 74 V32 C46 14, 94 14, 94 32 V74" />
             <path
               d="M54 48 V30 C54 21, 86 21, 86 30 V48 C86 53, 54 53, 54 48 Z"
-              fill="#fae3d3"
+              fill="#eef0f7"
               fillOpacity="0.45"
             />
           </g>
@@ -279,7 +285,7 @@ function TileLineIcon({ kind }: { kind: SurgeryTile['graphicKind'] }) {
               height="30"
               rx="15"
               transform="rotate(-34 70 41)"
-              fill="#fae3d3"
+              fill="#eef0f7"
               fillOpacity="0.32"
             />
             <rect
@@ -289,13 +295,13 @@ function TileLineIcon({ kind }: { kind: SurgeryTile['graphicKind'] }) {
               height="30"
               rx="4"
               transform="rotate(-34 70 41)"
-              fill="#fae3d3"
+              fill="#eef0f7"
               fillOpacity="0.55"
             />
-            <circle cx="67" cy="39" r="1.4" fill="#df8b61" stroke="none" />
-            <circle cx="73" cy="36" r="1.4" fill="#df8b61" stroke="none" />
-            <circle cx="69" cy="45" r="1.4" fill="#df8b61" stroke="none" />
-            <circle cx="75" cy="42" r="1.4" fill="#df8b61" stroke="none" />
+            <circle cx="67" cy="39" r="1.4" fill="#7c6b60" stroke="none" />
+            <circle cx="73" cy="36" r="1.4" fill="#7c6b60" stroke="none" />
+            <circle cx="69" cy="45" r="1.4" fill="#7c6b60" stroke="none" />
+            <circle cx="75" cy="42" r="1.4" fill="#7c6b60" stroke="none" />
           </g>
         )}
 
@@ -308,7 +314,7 @@ function TileLineIcon({ kind }: { kind: SurgeryTile['graphicKind'] }) {
             strokeLinejoin="round"
           >
             <path d="M24 50 H48 C54 28, 86 28, 92 50 H116" />
-            <path d="M50 50 C56 31, 84 31, 90 50" fill="#fae3d3" fillOpacity="0.45" stroke="none" />
+            <path d="M50 50 C56 31, 84 31, 90 50" fill="#eef0f7" fillOpacity="0.45" stroke="none" />
             <path d="M32 61 Q52 57 70 61 T108 61" strokeOpacity="0.7" />
           </g>
         )}
@@ -338,7 +344,7 @@ function TileLineIcon({ kind }: { kind: SurgeryTile['graphicKind'] }) {
           >
             <path
               d="M70 14 C70 14, 93 42, 93 56 A23 23 0 1 1 47 56 C47 42, 70 14, 70 14 Z"
-              fill="#fae3d3"
+              fill="#eef0f7"
               fillOpacity="0.38"
             />
             <path d="M59 56 A12 12 0 0 0 70 67" strokeOpacity="0.75" strokeWidth="2" />
@@ -355,7 +361,7 @@ function TileLineIcon({ kind }: { kind: SurgeryTile['graphicKind'] }) {
           >
             <path
               d="M46 14 H82 L94 26 V68 A6 6 0 0 1 88 74 H46 A6 6 0 0 1 40 68 V20 A6 6 0 0 1 46 14 Z"
-              fill="#fae3d3"
+              fill="#eef0f7"
               fillOpacity="0.3"
             />
             <path d="M82 14 V26 H94" />
@@ -378,8 +384,8 @@ function AmbulatoryComfortRoomIllustration() {
     >
       <defs>
         <linearGradient id="ambRoomWall" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f6eff4" stopOpacity="0" />
-          <stop offset="35%" stopColor="#f2edf6" stopOpacity="0.85" />
+          <stop offset="0%" stopColor="#f7f8fc" stopOpacity="0" />
+          <stop offset="35%" stopColor="#f3f5fb" stopOpacity="0.85" />
           <stop offset="100%" stopColor="#e8ebf7" stopOpacity="0.98" />
         </linearGradient>
         <linearGradient id="ambChairTop" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -391,8 +397,8 @@ function AmbulatoryComfortRoomIllustration() {
           <stop offset="100%" stopColor="#c5cee5" />
         </linearGradient>
         <radialGradient id="ambWarmSun" cx="62%" cy="22%" r="55%">
-          <stop offset="0%" stopColor="#ffe8d6" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#ffe8d6" stopOpacity="0" />
+          <stop offset="0%" stopColor="#f4f2f0" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#f4f2f0" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width="420" height="220" fill="url(#ambRoomWall)" />
@@ -448,9 +454,9 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
           <div className="flex items-center gap-3.5">
             <Link
               href="/"
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#e6d3c8] bg-white px-3.5 py-2 text-xs font-semibold text-[#2a1c18] shadow-sm hover:border-[#d69e80] transition"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#dce0ee] bg-white px-3.5 py-2 text-xs font-semibold text-[#161538] shadow-sm hover:border-[#b9bed6] transition"
             >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#b86743]" />
+              <ArrowLeft className="h-3.5 w-3.5 text-[#7a685c]" />
               <span>Strona główna</span>
             </Link>
             <BujokMonogramLogo variant="light" size="sm" showWordmark={true} />
@@ -460,22 +466,22 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
             aria-label="Nawigacja sekcji chirurgii"
             className="hidden lg:flex items-center gap-6 text-xs font-semibold text-[#232242]"
           >
-            <a href="#zabiegi-chirurgiczne" className="hover:text-[#8c3b24] transition">
+            <a href="#zabiegi-chirurgiczne" className="hover:text-[#4c5178] transition">
               Zabiegi
             </a>
-            <a href="#gospodarz-jan-bujok" className="hover:text-[#8c3b24] transition">
+            <a href="#gospodarz-jan-bujok" className="hover:text-[#4c5178] transition">
               Dr Jan Bujok
             </a>
-            <a href="#jak-wyglada-wizyta" className="hover:text-[#8c3b24] transition">
+            <a href="#jak-wyglada-wizyta" className="hover:text-[#4c5178] transition">
               Jak wygląda wizyta
             </a>
-            <a href="#lokalizacja-dojazd" className="hover:text-[#8c3b24] transition">
+            <a href="#lokalizacja-dojazd" className="hover:text-[#4c5178] transition">
               O klinice
             </a>
-            <a href="#opinie-pacjentow" className="hover:text-[#8c3b24] transition">
+            <a href="#opinie-pacjentow" className="hover:text-[#4c5178] transition">
               Opinie
             </a>
-            <a href="#cennik-leczenia" className="hover:text-[#8c3b24] transition">
+            <a href="#cennik-leczenia" className="hover:text-[#4c5178] transition">
               Cennik
             </a>
           </nav>
@@ -484,9 +490,9 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
             <LanguageTogglePill lightSurface />
             <a
               href="#umow-konsultacje"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#d69e80] bg-white/95 px-5 py-2 text-xs sm:text-sm font-semibold text-[#3a2018] shadow-sm transition hover:bg-[#fff6f0]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#d4d9e8] bg-white/95 px-5 py-2 text-xs sm:text-sm font-semibold text-[#161538] shadow-sm transition hover:bg-[#f5f6fb]"
             >
-              <Calendar className="h-4 w-4 text-[#b86743]" />
+              <Calendar className="h-4 w-4 text-[#7a685c]" />
               <span>Umów wizytę</span>
             </a>
           </div>
@@ -499,7 +505,7 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
         <section className="pt-2 sm:pt-4">
           <div className="grid gap-6 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#6e2c1b]">
+              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#52567a]">
                 CHIRURGIA OGÓLNA · W CZYM MOGĘ DZIŚ POMÓC?
               </p>
 
@@ -516,10 +522,10 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#zabiegi-chirurgiczne"
-                  className="inline-flex min-h-[54px] items-center gap-3 rounded-full border border-[#edd3c2] bg-gradient-to-r from-[#ffffff] via-[#fdf0e7] to-[#f6d3bc] px-8 py-3.5 text-base font-semibold text-[#161538] shadow-[0_14px_30px_-8px_rgba(220,175,150,0.42)] transition hover:brightness-[1.03]"
+                  className="inline-flex min-h-[54px] items-center gap-3 rounded-full border border-[#d8dce9] bg-gradient-to-r from-[#ffffff] via-[#f8f9fd] to-[#f2ece7] px-8 py-3.5 text-base font-semibold text-[#161538] shadow-[0_14px_30px_-8px_rgba(24,22,58,0.11)] transition hover:brightness-[1.03]"
                 >
                   <span>Zobacz zabiegi</span>
-                  <ArrowRight className="h-4 w-4 text-[#8c4a2d]" />
+                  <ArrowRight className="h-4 w-4 text-[#746359]" />
                 </a>
               </div>
             </div>
@@ -542,8 +548,8 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
                   onClick={() => handleTileClick(tile)}
                   className={`group rounded-[28px] border bg-white/95 backdrop-blur-md p-6 text-left flex flex-col justify-between gap-4 min-h-[258px] shadow-[0_14px_38px_-12px_rgba(24,22,58,0.08)] transition cursor-pointer ${
                     isSelected
-                      ? 'border-2 border-[#dfb096] ring-4 ring-[#f5f6fb] -translate-y-0.5 bg-white'
-                      : 'border-white hover:-translate-y-1 hover:border-[#f0c5ac]'
+                      ? 'border-2 border-[#c5cade] ring-4 ring-[#f5f6fb] -translate-y-0.5 bg-white'
+                      : 'border-white hover:-translate-y-1 hover:border-[#d4d9e8]'
                   }`}
                 >
                   <TileLineIcon kind={tile.graphicKind} />
@@ -571,7 +577,7 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
           >
             <div className="grid gap-6 lg:grid-cols-12 items-center">
               <div className="lg:col-span-8 space-y-3">
-                <span className="inline-block rounded-full border border-[#f0c5ac] bg-[#fdf4ee] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7a3320]">
+                <span className="inline-block rounded-full border border-[#e0e4f0] bg-[#f6f7fc] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#4e5275]">
                   Wybrany zabieg · {activeTile.code}
                 </span>
                 <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-[#161538]">
@@ -582,11 +588,11 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
                 </p>
                 <div className="grid gap-3 pt-1 sm:grid-cols-2 text-xs sm:text-sm text-[#464866]">
                   <div className="rounded-2xl border border-[#e8eaf3] bg-[#fafbfe] p-3.5">
-                    <strong className="block text-[#6e2c1b] mb-0.5">Znieczulenie i czas:</strong>
+                    <strong className="block text-[#52567a] mb-0.5">Znieczulenie i czas:</strong>
                     {activeTile.anesthesiaAndTime}
                   </div>
                   <div className="rounded-2xl border border-[#e8eaf3] bg-[#fafbfe] p-3.5">
-                    <strong className="block text-[#6e2c1b] mb-0.5">Po zabiegu:</strong>
+                    <strong className="block text-[#52567a] mb-0.5">Po zabiegu:</strong>
                     {activeTile.aftercareNote}
                   </div>
                 </div>
@@ -595,14 +601,22 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
               <div className="lg:col-span-4 flex flex-col gap-3">
                 <a
                   href="#umow-konsultacje"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#edd3c2] bg-gradient-to-r from-[#ffffff] via-[#fdf0e7] to-[#f6d3bc] px-6 py-3 text-sm sm:text-base font-bold text-[#161538] shadow-[0_12px_26px_-6px_rgba(220,175,150,0.38)] transition hover:brightness-[1.03]"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#d8dce9] bg-gradient-to-r from-[#ffffff] via-[#f8f9fd] to-[#f2ece7] px-6 py-3 text-sm sm:text-base font-bold text-[#161538] shadow-[0_12px_26px_-6px_rgba(24,22,58,0.10)] transition hover:brightness-[1.03]"
                 >
                   <Calendar className="h-4 w-4" />
                   <span>Umów konsultację</span>
                 </a>
+                {activeTile.serviceHref && (
+                  <Link
+                    href={activeTile.serviceHref}
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#dce0ee] bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#161538] hover:border-[#aeb5cd] hover:bg-[#f7f8fc] transition"
+                  >
+                    <span>Szczegóły zabiegu i cena →</span>
+                  </Link>
+                )}
                 <Link
                   href="/prowadzenie-gojenia?dzial=chirurgia"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#e5d4cb] bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#2a1c18] hover:border-[#df8b61] transition"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#dce0ee] bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#161538] hover:border-[#7c6b60] transition"
                 >
                   <span>Aplikacja SafeHeal · Spokojne Gojenie →</span>
                 </Link>
@@ -626,7 +640,7 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
                     'Szybki powrót do codzienności',
                   ].map((point) => (
                     <li key={point} className="flex items-center gap-3">
-                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#fae1d0] text-[#7a3320]">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eef1f8] text-[#4e5275]">
                         <Check className="h-3.5 w-3.5 stroke-[2.6]" />
                       </span>
                       <span>{point}</span>
@@ -670,8 +684,8 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
                     key={item.q}
                     className={`rounded-2xl border transition ${
                       open
-                        ? 'border-[#e59a73] bg-[#fafbfe]'
-                        : 'border-[#ece2de] bg-white hover:border-[#e59a73]/70'
+                        ? 'border-[#bfc6dc] bg-[#fafbfe]'
+                        : 'border-[#e5e8f2] bg-white hover:border-[#bfc6dc]/70'
                     }`}
                   >
                     <button
@@ -684,9 +698,9 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
                         {item.q}
                       </span>
                       {open ? (
-                        <ChevronUp className="h-5 w-5 shrink-0 text-[#b86743]" />
+                        <ChevronUp className="h-5 w-5 shrink-0 text-[#7a685c]" />
                       ) : (
-                        <ChevronDown className="h-5 w-5 shrink-0 text-[#b86743]" />
+                        <ChevronDown className="h-5 w-5 shrink-0 text-[#7a685c]" />
                       )}
                     </button>
                     {open && (
@@ -716,7 +730,7 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
         variant="chirurgia"
         defaultServiceId="srv-konsultacja-chirurgiczna"
         defaultServiceName="Konsultacja chirurgiczna"
-        defaultPriceGrosze={27000}
+        defaultPriceGrosze={40000}
         prefilledTopic={`Chirurgia 1-Dnia: ${activeTile.title}`}
       />
     </div>

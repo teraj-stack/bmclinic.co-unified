@@ -48,7 +48,7 @@
       ['blonnik-psyllium-pro', 'Błonnik Witalny CML Psyllium Pro 300g (SKU CML-SUP-08)', 69],
       ['czopki-oslonowe-proctohyal', 'Czopki CML ProctoHyal 10 szt. (SKU CML-SUP-09)', 59],
       ['e-recepta-kontynuacja', 'Kontynuacja Terapii — E-Recepta (SKU CML-EREP-05)', 120],
-      ['pakiet-laser-lhp-pre', 'Kwalifikacja + Badania Krwi do LHP (SKU CML-PAK-06)', 350]
+      ['pakiet-laser-lhp-pre', 'Kwalifikacja do Zabiegu LHP (SKU CML-PAK-06)', 350]
     ]]
   ];
 

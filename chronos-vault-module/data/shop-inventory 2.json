@@ -16,10 +16,10 @@
   {
     "id": "pakiet-proktologia-kompleks",
     "sku": "CML-PAK-02",
-    "name": "Pakiet Diagnostyczny: Wizyta + Anoskopia + Kwalifikacja",
+    "name": "Pakiet Diagnostyczny: Konsultacja Proktologiczna + Anoskopia + Kwalifikacja",
     "category": "packages",
     "categoryLabel": "Pakiety Zabiegowe",
-    "price": 420,
+    "price": 450,
     "originalPrice": 500,
     "stock": 20,
     "description": "Kompleksowa stacjonarna diagnostyka w gabinecie CML Warszawa Wilanów: badanie per rectum, anoskopia wideo, plan leczenia.",
@@ -107,13 +107,15 @@
   {
     "id": "pakiet-laser-lhp-pre",
     "sku": "CML-PAK-06",
-    "name": "Kwalifikacja + Badania Krwi do Zabiegu LHP",
+    "name": "Kwalifikacja do Zabiegu LHP",
     "category": "packages",
     "categoryLabel": "Pakiety Zabiegowe",
-    "price": 350,
+    "price": 400,
     "stock": 8,
-    "description": "Przedzabiegowy pakiet laboratoryjny (morfologia, APTT, INR, antygen HBs, przeciwciała anty-HCV) z omówieniem wyników.",
-    "medicalNote": "Niezbędne do bezpiecznego przeprowadzenia leczenia laserowego.",
-    "requiresConsultation": false
+    "description": "Kwalifikacja lekarska przed laserowym leczeniem hemoroidów (LHP): ocena kliniczna, omówienie przebiegu zabiegu, znieczulenia i planu gojenia.",
+    "medicalNote": "Niezbędna konsultacja kwalifikacyjna przed laserowym zabiegiem LHP.",
+    "requiresConsultation": false,
+    "location": "Gabinet Proktologiczny · ul. Targowa 44",
+    "supplier": "BM Clinic Warszawa"
   }
 ]

@@ -51,7 +51,7 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
     trustPills: [
       'Badanie w komfortowej pozycji bocznej',
       'Zabiegi 1-dnia bez hospitalizacji',
-      'Konsultacja już od 350 zł · bez skierowania',
+      'Konsultacja 400 zł · bez skierowania',
     ],
     problemsSubtitle:
       'Nie czekaj, aż objawy się nasilą — większość problemów proktologicznych można rozwiązać szybko i ambulatoryjnie.',
@@ -139,7 +139,7 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
     trustPills: [
       'Badanie USG Doppler żył na miejscu',
       'Skleroterapia i laseroterapia 1-dnia',
-      'Konsultacja już od 350 zł · bez skierowania',
+      'Konsultacja 400 zł · bez skierowania',
     ],
     problemsSubtitle:
       'Wczesna diagnostyka USG Doppler pozwala zatrzymać rozwój niewydolności żylnej i dobrać małoinwazyjne leczenie ambulatoryjne.',
@@ -227,7 +227,7 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
     trustPills: [
       'Zabiegi 1-dnia w znieczuleniu miejscowym',
       'Badanie histopatologiczne zmian skórnych',
-      'Konsultacja już od 270 zł · bez skierowania',
+      'Konsultacja 400 zł · bez skierowania',
     ],
     problemsSubtitle:
       'Większość drobnych zabiegów chirurgicznych wykonujemy ambulatoryjnie podczas krótkiej wizyty — bez pobytu w szpitalu.',

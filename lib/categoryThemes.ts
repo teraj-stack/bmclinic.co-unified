@@ -43,9 +43,9 @@ export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
   'chirurgia-ogolna': {
     slug: 'chirurgia-ogolna',
     label: 'Chirurgia ogólna',
-    paletteTitle: 'Pastelowa Biel, Stal & Tytan',
-    accent: '#475569',
-    background: '#f5f7fa',
+    paletteTitle: 'Perłowa Biel & Subtelny Szampan',
+    accent: '#161538',
+    background: '#fafbfe',
     motionStyle: 'soft',
     seoSummary:
       'Zabiegi z zakresu chirurgii ogólnej wykonywane w bezpiecznym środowisku klinicznym, z pełną opieką przed- i pooperacyjną dostosowaną do potrzeb pacjenta.',

@@ -55,8 +55,16 @@ function formatPln(priceGrosze: number): string {
 
 function usesExactPrice(slug: string): boolean {
   return (
-    slug.startsWith('laserowe-leczenie-') ||
-    slug === 'leczenie-szczeliny-odbytu-toksyna-botulinowa'
+    slug === 'konsultacja-proktologiczna' ||
+    slug === 'anoskopia' ||
+    slug === 'konsultacja-fleboologiczna' ||
+    slug === 'usg-doppler-zyl-konczyn' ||
+    slug === 'konsultacja-chirurgiczna' ||
+    slug === 'laserowe-leczenie-hemoroidow' ||
+    slug === 'leczenie-szczeliny-odbytu-toksyna-botulinowa' ||
+    slug === 'laserowa-plastyka-okolicy-odbytu' ||
+    slug === 'laseroterapia-naczyniowa' ||
+    slug === 'mikroflebektomia-piankowa'
   );
 }
 

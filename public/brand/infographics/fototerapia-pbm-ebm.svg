@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="Fotobiomodulacja (PBM) — mechanizm przyspieszania gojenia tkanek zgodny z EBM (Evidence-Based Medicine — medycyna oparta na dowodach)">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051c22"/>
+      <stop offset="52%" stop-color="#092c34"/>
+      <stop offset="100%" stop-color="#04171c"/>
+    </linearGradient>
+    <radialGradient id="glowRed" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#113c46" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#072228" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="cellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="540" rx="28" fill="url(#bg)"/>
+  <rect x="2" y="2" width="1196" height="536" rx="26" fill="none" stroke="#67e8f9" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="52" y="54" fill="#5eead4" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2.4">FOTOBIOMODULACJA (PBM) · EBM (EVIDENCE-BASED MEDICINE — MEDYCYNA OPARTA NA DOWODACH)</text>
+  <text x="52" y="92" fill="#ffffff" font-family="Georgia, serif" font-size="30" font-weight="600">Jak światło lecznicze przyspiesza gojenie tkanek po zabiegu?</text>
+
+  <!-- Step 1: Light Emission -->
+  <g transform="translate(52, 126)">
+    <rect width="320" height="354" rx="22" fill="url(#cardGlass)" stroke="#67e8f9" stroke-opacity="0.28" stroke-width="1.5"/>
+    <ellipse cx="105" cy="110" rx="85" ry="85" fill="url(#glowRed)"/>
+    <ellipse cx="215" cy="110" rx="85" ry="85" fill="url(#glowTeal)"/>
+
+    <rect x="24" y="24" width="272" height="34" rx="17" fill="#0d3842" stroke="#5eead4" stroke-opacity="0.4"/>
+    <text x="160" y="46" text-anchor="middle" fill="#ecfeff" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">1. ŚWIATŁO TERAPEUTYCZNE LED</text>
+
+    <!-- Wavelength badges -->
+    <rect x="26" y="76" width="126" height="34" rx="10" fill="#be123c" fill-opacity="0.32" stroke="#fb7185" stroke-width="1.4"/>
+    <text x="89" y="98" text-anchor="middle" fill="#ffe4e6" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">λ = 635–660 nm</text>
+
+    <rect x="168" y="76" width="126" height="34" rx="10" fill="#0f766e" fill-opacity="0.38" stroke="#5eead4" stroke-width="1.4"/>
+    <text x="231" y="98" text-anchor="middle" fill="#ccfbf1" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">λ = 525–830 nm</text>
+
+    <!-- Light waves -->
+    <g fill="none" stroke-width="3.2" stroke-linecap="round">
+      <path d="M58 124 Q70 144 58 164 T58 204" stroke="#fb7185"/>
+      <path d="M89 124 Q101 144 89 164 T89 204" stroke="#fda4af"/>
+      <path d="M120 124 Q132 144 120 164 T120 204" stroke="#fb7185"/>
+      <path d="M200 124 Q212 144 200 164 T200 204" stroke="#5eead4"/>
+      <path d="M231 124 Q243 144 231 164 T231 204" stroke="#67e8f9"/>
+      <path d="M262 124 Q274 144 262 164 T262 204" stroke="#2dd4bf"/>
+    </g>
+
+    <!-- Tissue layer -->
+    <rect x="28" y="218" width="264" height="44" rx="14" fill="#134e5a" fill-opacity="0.65" stroke="#5eead4" stroke-opacity="0.45"/>
+    <text x="160" y="245" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">Bezbolesna penetracja tkanek</text>
+
+    <text x="160" y="294" text-anchor="middle" fill="#cfeff2" font-family="Inter, system-ui, sans-serif" font-size="13">Fale czerwone i podczerwone docierają</text>
+    <text x="160" y="314" text-anchor="middle" fill="#cfeff2" font-family="Inter, system-ui, sans-serif" font-size="13">do mitochondriów komórek bez</text>
+    <text x="160" y="334" text-anchor="middle" fill="#cfeff2" font-family="Inter, system-ui, sans-serif" font-size="13">przegrzewania skóry i bez bólu.</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M384 303 H428 M418 291 L430 303 L418 315" fill="none" stroke="url(#arrowGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2: Cellular Activation -->
+  <g transform="translate(440, 126)">
+    <rect width="320" height="354" rx="22" fill="url(#cardGlass)" stroke="#67e8f9" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="24" y="24" width="272" height="34" rx="17" fill="#0d3842" stroke="#5eead4" stroke-opacity="0.4"/>
+    <text x="160" y="46" text-anchor="middle" fill="#ecfeff" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">2. REAKCJA KOMÓRKOWA</text>
+
+    <!-- Stylized cellular cluster -->
+    <g transform="translate(160, 152)">
+      <circle cx="0" cy="0" r="66" fill="#0f3d47" stroke="#5eead4" stroke-opacity="0.45" stroke-width="1.6"/>
+      <circle cx="-24" cy="-14" r="22" fill="url(#cellGrad)" fill-opacity="0.88"/>
+      <circle cx="24" cy="-12" r="20" fill="url(#cellGrad)" fill-opacity="0.82"/>
+      <circle cx="0" cy="24" r="23" fill="url(#cellGrad)" fill-opacity="0.9"/>
+      <circle cx="-24" cy="-14" r="7" fill="#ecfeff"/>
+      <circle cx="24" cy="-12" r="6.5" fill="#ecfeff"/>
+      <circle cx="0" cy="24" r="7.5" fill="#ecfeff"/>
+    </g>
+
+    <!-- Metric chips -->
+    <rect x="26" y="236" width="128" height="32" rx="16" fill="#0d3d46" stroke="#5eead4" stroke-opacity="0.5"/>
+    <text x="90" y="257" text-anchor="middle" fill="#5eead4" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700">↑ Produkcja ATP</text>
+
+    <rect x="166" y="236" width="128" height="32" rx="16" fill="#0d3d46" stroke="#5eead4" stroke-opacity="0.5"/>
+    <text x="230" y="257" text-anchor="middle" fill="#5eead4" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700">↑ Proliferacja</text>
+
+    <rect x="26" y="278" width="128" height="32" rx="16" fill="#0d3d46" stroke="#67e8f9" stroke-opacity="0.45"/>
+    <text x="90" y="299" text-anchor="middle" fill="#cffafe" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700">↑ Migracja komórek</text>
+
+    <rect x="166" y="278" width="128" height="32" rx="16" fill="#0d3d46" stroke="#67e8f9" stroke-opacity="0.45"/>
+    <text x="230" y="299" text-anchor="middle" fill="#cffafe" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700">↓ Stan zapalny</text>
+
+    <text x="160" y="336" text-anchor="middle" fill="#cfeff2" font-family="Inter, system-ui, sans-serif" font-size="12.5">Komórki szybciej odbudowują tkankę i naczynia</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M772 303 H816 M806 291 L818 303 L806 315" fill="none" stroke="url(#arrowGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3: Clinical Benefit for Patient -->
+  <g transform="translate(828, 126)">
+    <rect width="320" height="354" rx="22" fill="url(#cardGlass)" stroke="#5eead4" stroke-opacity="0.45" stroke-width="1.6"/>
+    <rect x="24" y="24" width="272" height="34" rx="17" fill="#114b52" stroke="#5eead4" stroke-opacity="0.6"/>
+    <text x="160" y="46" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">3. KORZYŚĆ DLA PACJENTA</text>
+
+    <g transform="translate(26, 82)" font-family="Inter, system-ui, sans-serif">
+      <rect width="268" height="58" rx="14" fill="#082a32" stroke="#5eead4" stroke-opacity="0.32"/>
+      <text x="18" y="25" fill="#5eead4" font-size="14" font-weight="700">✓ Mniejszy ból i obrzęk</text>
+      <text x="18" y="45" fill="#d2f0f3" font-size="12">Wyciszenie reakcji zapalnej po zabiegu</text>
+
+      <rect y="72" width="268" height="58" rx="14" fill="#082a32" stroke="#5eead4" stroke-opacity="0.32"/>
+      <text x="18" y="97" fill="#5eead4" font-size="14" font-weight="700">✓ Krótszy czas gojenia</text>
+      <text x="18" y="117" fill="#d2f0f3" font-size="12">Sprawniejsza regeneracja śluzówki i skóry</text>
+
+      <rect y="144" width="268" height="58" rx="14" fill="#082a32" stroke="#5eead4" stroke-opacity="0.32"/>
+      <text x="18" y="169" fill="#5eead4" font-size="14" font-weight="700">✓ Szybszy powrót do codzienności</text>
+      <text x="18" y="189" fill="#d2f0f3" font-size="12">Bezpieczna terapia wspierająca (PBM + pole mag.)</text>
+
+      <rect y="216" width="268" height="36" rx="12" fill="#134e5a" fill-opacity="0.5"/>
+      <text x="134" y="239" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">BM Clinic · Protokół pozabiegowy EBM</text>
+    </g>
+  </g>
+</svg>

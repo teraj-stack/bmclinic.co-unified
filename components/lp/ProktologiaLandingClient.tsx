@@ -699,7 +699,7 @@ export default function ProktologiaLandingClient() {
         variant="proktologia"
         defaultServiceId="srv-konsultacja-proktologiczna"
         defaultServiceName="Konsultacja proktologiczna"
-        defaultPriceGrosze={35000}
+        defaultPriceGrosze={40000}
         prefilledTopic={note}
       />
     </div>

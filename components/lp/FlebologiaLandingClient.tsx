@@ -406,7 +406,7 @@ export default function FlebologiaLandingClient() {
         variant="flebologia"
         defaultServiceId="srv-konsultacja-flebologiczna"
         defaultServiceName="Konsultacja flebologiczna"
-        defaultPriceGrosze={35000}
+        defaultPriceGrosze={40000}
         prefilledTopic={prefilledTopic}
         suppressSalesCta={safety.suppressSalesCta}
       />

@@ -2,27 +2,27 @@
   <defs>
     <linearGradient id="pearlBase" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="48%" stop-color="#f9fafd"/>
-      <stop offset="82%" stop-color="#f4f5fb"/>
-      <stop offset="100%" stop-color="#fbf7f5"/>
+      <stop offset="48%" stop-color="#fafbfe"/>
+      <stop offset="84%" stop-color="#f4f6fb"/>
+      <stop offset="100%" stop-color="#f8f7fa"/>
     </linearGradient>
-    <radialGradient id="softChampagneWhisper" cx="76%" cy="22%" r="48%">
-      <stop offset="0%" stop-color="#fceee6" stop-opacity="0.52"/>
-      <stop offset="55%" stop-color="#f3eef9" stop-opacity="0.32"/>
+    <radialGradient id="softChampagneWhisper" cx="78%" cy="20%" r="46%">
+      <stop offset="0%" stop-color="#f7f1ec" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#eef1f9" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="pearlFacetA" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#f1f3fa" stop-opacity="0.72"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.97"/>
+      <stop offset="100%" stop-color="#f1f3fa" stop-opacity="0.74"/>
     </linearGradient>
     <linearGradient id="pearlFacetB" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#f9f1ec" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#f6f4f7" stop-opacity="0.58"/>
     </linearGradient>
   </defs>
   <rect width="1680" height="1050" fill="url(#pearlBase)"/>
   <rect width="1680" height="1050" fill="url(#softChampagneWhisper)"/>
-  <g stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.92">
+  <g stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.94">
     <polygon points="0,0 420,0 260,310 0,240" fill="url(#pearlFacetA)"/>
     <polygon points="420,0 920,0 690,340 260,310" fill="url(#pearlFacetB)"/>
     <polygon points="920,0 1420,0 1180,320 690,340" fill="url(#pearlFacetA)"/>

@@ -69,9 +69,9 @@ html[data-bm-mcml-zone='proktologia'] {
   --secondary: 189 52% 14% !important;
   --secondary-foreground: 180 85% 92% !important;
   --muted: 189 48% 13% !important;
-  --muted-foreground: 182 32% 72% !important;
-  --accent: 188 70% 18% !important;
-  --accent-foreground: 185 95% 74% !important;
+  --muted-foreground: 182 44% 85% !important;
+  --accent: 174 82% 62% !important;
+  --accent-foreground: 190 80% 7% !important;
   --border: 185 52% 24% !important;
   --input: 185 52% 24% !important;
   --ring: 168 78% 55% !important;
@@ -614,4 +614,102 @@ html[data-bm-mcml-zone='strefa-pacjenta'] #bm-back-to-menu {
   border-color: rgba(59, 130, 246, 0.45) !important;
   color: #1e3a8a !important;
   box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18) !important;
+}
+
+
+/* =========================================================
+   PROKTOLOGIA MCML (FiLaC / LHP / SiLaC) — HIGH-CONTRAST CARDS & MODERNIZED LARGER TILE ICONS
+   ========================================================= */
+html[data-bm-mcml-zone='proktologia'] #root .glass-card,
+html[data-bm-mcml-zone='proktologia'] #root .bg-card,
+html[data-bm-mcml-zone='proktologia'] #root .bg-secondary {
+  background: linear-gradient(155deg, rgba(10, 40, 48, 0.94) 0%, rgba(5, 23, 29, 0.96) 100%) !important;
+  border: 1px solid rgba(103, 232, 249, 0.34) !important;
+  color: #f0ffff !important;
+  box-shadow: 0 18px 42px -12px rgba(2, 12, 16, 0.65), inset 0 1px 0 rgba(103, 232, 249, 0.16) !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] #root .glass-card h1,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card h2,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card h3,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card h4,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card strong,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card .text-foreground {
+  color: #ffffff !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] #root .glass-card p,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card li,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card td,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card figcaption,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card .text-muted-foreground {
+  color: #d4f1f4 !important;
+  opacity: 1 !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] #root .text-accent,
+html[data-bm-mcml-zone='proktologia'] #root .text-primary,
+html[data-bm-mcml-zone='proktologia'] #root .text-green-600 {
+  color: #5eead4 !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] #root .text-primary-foreground {
+  color: #04181c !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] #root .bg-primary,
+html[data-bm-mcml-zone='proktologia'] #root a[class*='bg-primary'],
+html[data-bm-mcml-zone='proktologia'] #root button[class*='bg-primary'] {
+  background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 55%, #0d9488 100%) !important;
+  color: #04181c !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] #root .bg-primary *,
+html[data-bm-mcml-zone='proktologia'] #root a[class*='bg-primary'] *,
+html[data-bm-mcml-zone='proktologia'] #root button[class*='bg-primary'] * {
+  color: #04181c !important;
+}
+
+/* Larger, modern, cohesive glowing glass tile icon medallions across MCML Proktologia cards */
+html[data-bm-mcml-zone='proktologia'] #root .glass-card .w-12.h-12,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card .w-10.h-10 {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, rgba(94, 234, 212, 0.22) 0%, rgba(14, 116, 144, 0.36) 100%) !important;
+  border: 1px solid rgba(103, 232, 249, 0.48) !important;
+  box-shadow: 0 10px 24px -6px rgba(45, 212, 191, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] #root .glass-card .w-12.h-12 svg,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card .w-10.h-10 svg {
+  width: 28px !important;
+  height: 28px !important;
+  color: #67e8f9 !important;
+  stroke-width: 2.1 !important;
+}
+
+html[data-bm-mcml-zone='proktologia'] #root .glass-card > .text-3xl,
+html[data-bm-mcml-zone='proktologia'] #root .glass-card > .text-4xl {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 58px !important;
+  height: 58px !important;
+  border-radius: 18px !important;
+  font-size: 1.95rem !important;
+  line-height: 1 !important;
+  background: linear-gradient(145deg, rgba(94, 234, 212, 0.20) 0%, rgba(14, 116, 144, 0.34) 100%) !important;
+  border: 1px solid rgba(103, 232, 249, 0.45) !important;
+  box-shadow: 0 10px 24px -6px rgba(45, 212, 191, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  margin-bottom: 14px !important;
+}
+
+/* Ensure RecoveryBoostBanner infographic fills its card cleanly with zero cropping */
+#root figure img[src*="fototerapia-pbm-ebm"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  border-radius: 18px !important;
 }

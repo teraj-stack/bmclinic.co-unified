@@ -208,11 +208,11 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
   {
     code: 'C02',
     specialty: 'chirurgia',
-    shortTitle: 'Leczenie zabiegowe wrastającego paznokcia',
+    shortTitle: 'Laserowe opracowanie wrastającego paznokcia (laserowa ablacja macierzy)',
     fullTitle: 'C02 · Informacja i świadoma zgoda — Leczenie operacyjne wrastającego paznokcia',
     docxPath: '/dokumenty/zgody/C02_zgoda_BM_Clinic.docx',
     prepGuideHref: '/lp/chirurgia-ogolna#zabiegi-chirurgiczne',
-    prepGuideLabel: 'Przebieg plastyki wału paznokciowego krok po kroku',
+    prepGuideLabel: 'Laserowa ablacja macierzy wrastającego paznokcia krok po kroku',
     healingHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
     defaultDurationNote: 'Znieczulenie przewodowe palca · ok. 25 minut',
     preOpBullets: [

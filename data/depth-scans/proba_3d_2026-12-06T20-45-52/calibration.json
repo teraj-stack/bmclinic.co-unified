@@ -1,0 +1,28 @@
+{
+  "intrinsic_matrix": [
+    [
+      220.8,
+      0,
+      120
+    ],
+    [
+      0,
+      220.8,
+      160
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "reference_dimensions": [
+    240,
+    320
+  ],
+  "pixel_size": 0.00112,
+  "lens_distortion_center": [
+    120,
+    160
+  ]
+}

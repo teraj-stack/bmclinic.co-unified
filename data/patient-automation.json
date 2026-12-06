@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T17:46:16.919Z",
+  "updatedAt": "2026-12-06T22:21:20.708Z",
   "otpChallenges": [
     {
       "id": "otp-65335af4",
@@ -14,6 +14,41 @@
     }
   ],
   "funnelEvents": [
+    {
+      "id": "ev-1db1f4ef",
+      "step": "view_portal",
+      "mode": "sms_otp",
+      "accountScope": "patient",
+      "createdAt": "2026-12-06T22:21:20.708Z"
+    },
+    {
+      "id": "ev-b8f7d689",
+      "step": "view_portal",
+      "mode": "sms_otp",
+      "accountScope": "patient",
+      "createdAt": "2026-12-06T22:21:20.697Z"
+    },
+    {
+      "id": "ev-07df7e1c",
+      "step": "view_portal",
+      "mode": "sms_otp",
+      "accountScope": "patient",
+      "createdAt": "2026-12-06T21:34:00.176Z"
+    },
+    {
+      "id": "ev-f3d5e26a",
+      "step": "view_portal",
+      "mode": "sms_otp",
+      "accountScope": "patient",
+      "createdAt": "2026-12-06T21:34:00.170Z"
+    },
+    {
+      "id": "ev-fce121fb",
+      "step": "view_portal",
+      "mode": "sms_otp",
+      "accountScope": "patient",
+      "createdAt": "2026-12-06T21:33:23.378Z"
+    },
     {
       "id": "ev-1ca5e109",
       "step": "view_portal",

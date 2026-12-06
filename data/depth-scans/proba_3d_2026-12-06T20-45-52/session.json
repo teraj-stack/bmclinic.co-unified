@@ -1,0 +1,15 @@
+{
+  "id": "proba_3d_2026-12-06T20-45-52",
+  "created": "2026-12-06T20:45:52.971Z",
+  "source": "simulated_test",
+  "patientTag": "Próba startowa 3D (Twarz TrueDepth)",
+  "total_frames": 1,
+  "rgb_width": 240,
+  "rgb_height": 320,
+  "depth_width": 240,
+  "depth_height": 320,
+  "depth_format": "Float32",
+  "depth_unit": "meters",
+  "rgb_format": "BGRA_uint8",
+  "dirPath": "/Users/krzysztofjarzyna/Documents/scratch/bmclinic.co-unified/data/depth-scans/proba_3d_2026-12-06T20-45-52"
+}

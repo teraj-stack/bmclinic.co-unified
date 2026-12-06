@@ -1249,23 +1249,27 @@ export default function FlebologiaPlatformClient({
               <ul className="divide-y divide-[#dfe3f7] rounded-2xl border border-white bg-white/90 px-4 py-2 text-xs sm:text-sm">
                 <li className="flex justify-between py-2.5">
                   <span>Konsultacja flebologiczna</span>
-                  <strong>350 zł *</strong>
+                  <strong>400 zł</strong>
                 </li>
                 <li className="flex justify-between py-2.5">
-                  <span>Badanie USG Doppler żył kończyn dolnych</span>
-                  <strong>400 zł *</strong>
+                  <span>Konsultacja flebologiczna z USG Doppler</span>
+                  <strong>450 zł</strong>
                 </li>
                 <li className="flex justify-between py-2.5">
-                  <span>Skleroterapia żył (1 sesja)</span>
-                  <strong>od 450 zł *</strong>
+                  <span>Laserowe leczenie żylaków (EVLT/EVLA)</span>
+                  <strong>4 500 zł</strong>
                 </li>
                 <li className="flex justify-between py-2.5">
-                  <span>Zamykanie drobnych naczynek / teleangiektazji nóg</span>
-                  <strong>od 400–420 zł *</strong>
+                  <span>Skleroterapia</span>
+                  <strong>od 800 zł</strong>
+                </li>
+                <li className="flex justify-between py-2.5">
+                  <span>Mikroflebektomia piankowa</span>
+                  <strong>2 500 zł</strong>
                 </li>
               </ul>
               <p className="text-[11px] text-[#4b4f74]">
-                * Ceny robocze z katalogu BM Clinic — wymagają ostatecznego potwierdzenia z aktualnym cennikiem kliniki / profilem ZnanyLekarz przed publikacją.
+                Aktualny cennik flebologii BM Clinic — dokładny zakres leczenia lekarz potwierdza zawsze po badaniu USG Doppler.
               </p>
             </div>
 

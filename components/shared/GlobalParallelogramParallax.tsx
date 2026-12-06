@@ -66,10 +66,10 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
     };
   }
 
-  if (path.startsWith('/uslugi/chirurgia-ogolna') || path.startsWith('/lp/chirurgia-ogolna')) {
+  if (path.startsWith('/uslugi/chirurgia-ogolna') || path.startsWith('/lp/chirurgia-ogolna') || path.startsWith('/chirurgia')) {
     return {
       id: 'chirurgia-champagne',
-      svgUrl: "url('/brand/parallax/facets-chirurgia-champagne.svg?v=12')",
+      svgUrl: "url('/brand/parallax/facets-chirurgia-champagne.svg?v=13')",
       baseColor: '#fafbfe',
     };
   }

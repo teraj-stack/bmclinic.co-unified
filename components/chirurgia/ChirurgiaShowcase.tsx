@@ -75,16 +75,16 @@ const CHIR_PROCEDURES: ChirProcedure[] = [
   },
   {
     id: 'paznokiec',
-    badge: 'Szybka ulga w bólu · 35 min',
-    name: 'Leczenie wrastającego paznokcia',
+    badge: 'Laserowa ablacja macierzy · Dużo mniejszy ból',
+    name: 'Laserowe opracowanie wrastającego paznokcia',
     tagline:
-      'Skuteczna plastyka wału lub brzeżna resekcja wrastającej części płytki w znieczuleniu miejscowym.',
+      'Laserowa ablacja macierzy wrastającej części płytki w znieczuleniu przewodowym — wiąże się ze znacznie mniejszym bólem po zabiegu.',
     serviceId: 'srv-leczenie-wrastajacego-paznokcia',
     serviceHref: '/uslugi/chirurgia-ogolna/leczenie-wrastajacego-paznokcia',
     highlights: [
-      'Natychmiastowe zniesienie ucisku i stanu zapalnego wału paznokciowego',
-      'Skuteczne znieczulenie przewodowe palca — zabieg bezbolesny',
-      'Instruktaż prawidłowego obcinania płytki i profilaktyki nawrotu',
+      'Laserowa ablacja macierzy — zdecydowanie mniejszy ból i obrzęk po zabiegu',
+      'Skuteczne znieczulenie przewodowe palca — pełen komfort w trakcie zabiegu',
+      'Skuteczne ograniczenie ryzyka nawrotu i instruktaż pielęgnacji płytki',
     ],
     prep: 'Zabierz luźne, wygodne obuwie z szerokim przodem na powrót po zabiegu.',
     recovery: 'Oszczędzanie stopy w pierwszych 24–48 h, codzienna higiena i kontrola gojenia.',
@@ -114,23 +114,23 @@ export default function ChirurgiaShowcase() {
   return (
     <section
       id="metody-chirurgii"
-      className="chir-glass-sheet p-6 sm:p-9 text-[#2a1d24] space-y-6"
+      className="chir-glass-sheet p-6 sm:p-9 text-[#161538] space-y-6"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e6bfa9]/50 pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e5e8f3] pb-5">
         <div className="space-y-2 max-w-2xl">
           <div className="liquid-chrome-chip uppercase tracking-[0.16em]">
             <span className="liquid-chrome-dot" />
-            <Scissors className="h-3.5 w-3.5 text-[#3a2630]" />
-            Chirurgia Ambulatoryjna · Liquid Chrome &amp; Szkło
+            <Scissors className="h-3.5 w-3.5 text-[#2f3252]" />
+            Chirurgia Ogólna · Zabiegi 1-Dnia
           </div>
           <div className="liquid-chrome-bar" />
-          <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-normal text-[#2a1d24]">
+          <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-normal text-[#161538]">
             Zabiegi 1-dnia w znieczuleniu miejscowym
           </h2>
         </div>
 
         <Link href="/strefa-pacjenta" className="chir-glow-pill">
-          <ClipboardCheck className="h-3.5 w-3.5 text-[#6c535f]" />
+          <ClipboardCheck className="h-3.5 w-3.5 text-[#5c607e]" />
           Instrukcje pielęgnacji rany w Strefie Pacjenta
         </Link>
       </div>
@@ -149,7 +149,7 @@ export default function ChirurgiaShowcase() {
               <div className="flex items-center justify-between gap-2">
                 <span
                   className={`text-[10px] font-bold uppercase tracking-[0.16em] ${
-                    isSelected ? 'text-amber-50/90' : 'text-[#8a6a75]'
+                    isSelected ? 'text-[#52567a]' : 'text-[#6c708e]'
                   }`}
                 >
                   {item.id}
@@ -161,7 +161,7 @@ export default function ChirurgiaShowcase() {
               </div>
               <div
                 className={`mt-1.5 text-[11px] line-clamp-1 ${
-                  isSelected ? 'text-amber-50/90' : 'text-[#8a6a75]'
+                  isSelected ? 'text-[#52567a]' : 'text-[#6c708e]'
                 }`}
               >
                 {item.badge}
@@ -176,41 +176,41 @@ export default function ChirurgiaShowcase() {
         <div className="space-y-2">
           <div className="flex items-center gap-3">
             <span className="liquid-chrome-medal">
-              <Microscope className="h-4 w-4 text-[#2a1d24]" />
+              <Microscope className="h-4 w-4 text-[#161538]" />
             </span>
             <span className="liquid-chrome-chip">
               {active.badge}
             </span>
           </div>
-          <h3 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#2a1d24]">
+          <h3 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#161538]">
             {active.name}
           </h3>
-          <p className="text-sm text-[#6c535f]">{active.tagline}</p>
+          <p className="text-sm text-[#5c607e]">{active.tagline}</p>
         </div>
 
-        <ul className="grid gap-2.5 sm:grid-cols-3 text-sm text-[#3a2630]">
+        <ul className="grid gap-2.5 sm:grid-cols-3 text-sm text-[#2f3252]">
           {active.highlights.map((h) => (
             <li key={h} className="chir-glass-inset p-3.5 flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#b85b3a]" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7c6b60]" />
               <span className="text-xs sm:text-[13px] leading-snug">{h}</span>
             </li>
           ))}
         </ul>
 
-        <div className="grid gap-3 sm:grid-cols-2 border-t border-[#e6bfa9]/50 pt-4 text-xs">
+        <div className="grid gap-3 sm:grid-cols-2 border-t border-[#e5e8f3] pt-4 text-xs">
           <div className="chir-glass-inset p-4 space-y-1.5">
-            <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[#6e4637]">
+            <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[#52567a]">
               <span className="liquid-chrome-dot" />
               Przed zabiegiem
             </div>
-            <p className="text-[#6c535f] leading-relaxed">{active.prep}</p>
+            <p className="text-[#5c607e] leading-relaxed">{active.prep}</p>
           </div>
           <div className="chir-glass-inset p-4 space-y-1.5">
-            <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[#6e4637]">
+            <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[#52567a]">
               <span className="liquid-chrome-dot" />
               Po zabiegu
             </div>
-            <p className="text-[#6c535f] leading-relaxed">{active.recovery}</p>
+            <p className="text-[#5c607e] leading-relaxed">{active.recovery}</p>
           </div>
         </div>
 
@@ -223,7 +223,7 @@ export default function ChirurgiaShowcase() {
             Szczegóły zabiegu i cena <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <Link href="/strefa-pacjenta" className="chir-glow-pill">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#6c535f]" />
+            <ShieldCheck className="h-3.5 w-3.5 text-[#5c607e]" />
             Checklista rany i szwów
           </Link>
         </div>
