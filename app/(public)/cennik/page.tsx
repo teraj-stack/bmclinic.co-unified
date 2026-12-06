@@ -54,18 +54,23 @@ function formatPln(priceGrosze: number): string {
 }
 
 function usesExactPrice(slug: string): boolean {
-  return (
-    slug === 'konsultacja-proktologiczna' ||
-    slug === 'anoskopia' ||
-    slug === 'konsultacja-fleboologiczna' ||
-    slug === 'usg-doppler-zyl-konczyn' ||
-    slug === 'konsultacja-chirurgiczna' ||
-    slug === 'laserowe-leczenie-hemoroidow' ||
-    slug === 'leczenie-szczeliny-odbytu-toksyna-botulinowa' ||
-    slug === 'laserowa-plastyka-okolicy-odbytu' ||
-    slug === 'laseroterapia-naczyniowa' ||
-    slug === 'mikroflebektomia-piankowa'
-  );
+  return [
+    'konsultacja-proktologiczna',
+    'anoskopia',
+    'rektoskopia',
+    'leczenie-hemoroidow-ambulatoryjne',
+    'laserowe-leczenie-hemoroidow',
+    'leczenie-szczeliny-odbytu-toksyna-botulinowa',
+    'laserowa-plastyka-okolicy-odbytu',
+    'kontrola-po-zabiegu-proktologicznym',
+    'konsultacja-fleboologiczna',
+    'usg-doppler-zyl-konczyn',
+    'laseroterapia-naczyniowa',
+    'mikroflebektomia-piankowa',
+    'kontrola-po-zabiegu-naczyniowym',
+    'konsultacja-chirurgiczna',
+    'kontrola-po-zabiegu-chirurgicznym',
+  ].includes(slug);
 }
 
 export default async function CennikPage() {

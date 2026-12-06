@@ -38,7 +38,7 @@ export const FALLBACK_SERVICES: CatalogService[] = [
     "priceGrosze": 40000,
     "durationMin": 30,
     "seoSummary": "Rozmowa z lekarzem, delikatne badanie i jasny plan dalszego leczenia w dyskretnych warunkach.",
-    "fullDescription": "Wizyta obejmuje wywiad, delikatne badanie oraz omówienie leczenia. Lekarz wyjaśnia każdy krok badania i ewentualnego zabiegu."
+    "fullDescription": "Wizyta obejmuje wywiad, delikatne badanie w pozycji bocznej oraz omówienie dalszego planu leczenia. Lekarz wyjaśnia każdy krok badania i ewentualnego zabiegu."
   },
   {
     "id": "srv-anoskopia",
@@ -49,6 +49,26 @@ export const FALLBACK_SERVICES: CatalogService[] = [
     "durationMin": 30,
     "seoSummary": "Konsultacja z krótkim wziernikowaniem końcowego odcinka odbytu — pozwala dokładnie ocenić hemoroidy, szczelinę lub stan zapalny.",
     "fullDescription": "Delikatne badanie trwające kilka minut w znieczulającym żelu w ramach konsultacji proktologicznej. Nie wymaga lewatywy — wystarczy zwykła higiena przed wizytą."
+  },
+  {
+    "id": "srv-rektoskopia",
+    "slug": "rektoskopia",
+    "categorySlug": "proktologia",
+    "name": "Rektoskopia z konsultacją",
+    "priceGrosze": 55000,
+    "durationMin": 35,
+    "seoSummary": "Konsultacja z dokładnym badaniem dolnego odcinka jelita pozwalającym ocenić przyczynę krwawień, polipów lub przewlekłych zmian.",
+    "fullDescription": "Krótkie badanie endoskopowe z natychmiastowym omówieniem wyniku i planem postępowania. Przed wizytą otrzymujesz prostą instrukcję przygotowania."
+  },
+  {
+    "id": "srv-leczenie-hemoroidow-ambulatoryjne",
+    "slug": "leczenie-hemoroidow-ambulatoryjne",
+    "categorySlug": "proktologia",
+    "name": "Ambulatoryjne leczenie hemoroidów metodą Barrona (jeden guzek)",
+    "priceGrosze": 80000,
+    "durationMin": 30,
+    "seoSummary": "Małoinwazyjne, bezbolesne podwiązanie guzka hemoroidalnego metodą Barrona bez pobytu w szpitalu.",
+    "fullDescription": "Ambulatoryjne założenie opaski gumowej (metoda Barrona) na jeden guzek krwawniczy w trakcie krótkiej wizyty, pozwalające wrócić do codziennych zajęć następnego dnia."
   },
   {
     "id": "srv-laserowe-leczenie-hemoroidow",
@@ -84,7 +104,7 @@ export const FALLBACK_SERVICES: CatalogService[] = [
     "id": "srv-laserowa-plastyka-okolicy-odbytu",
     "slug": "laserowa-plastyka-okolicy-odbytu",
     "categorySlug": "proktologia",
-    "name": "Laserowa plastyka okolicy odbytu (Usuwanie fałdów okołoodbytniczych)",
+    "name": "Laserowa plastyka okolicy odbytu (usunięcie fałdów okołoodbytniczych)",
     "priceGrosze": 200000,
     "durationMin": 40,
     "seoSummary": "Precyzyjne laserowe usunięcie fałdów skórnych okolicy odbytu w znieczuleniu miejscowym bez rozległych blizn.",
@@ -95,57 +115,27 @@ export const FALLBACK_SERVICES: CatalogService[] = [
     "slug": "laserowe-leczenie-torbieli-wlosowej",
     "categorySlug": "proktologia",
     "name": "Laserowe leczenie torbieli włosowej (SiLaC)",
-    "priceGrosze": 600000,
+    "priceGrosze": 620000,
     "durationMin": 50,
     "seoSummary": "Małoinwazyjna laserowa ablacja torbieli włosowej (SiLaC) bez szerokiego wycinania tkanek i długiego gojenia otwartej rany.",
     "fullDescription": "Zabieg oczyszczenia i laserowego zamknięcia zatoki pilonidalnej przez niewielkie otwory w skórze. Pozwala szybko wrócić do siedzenia i codziennej aktywności."
   },
   {
-    "id": "srv-rektoskopia",
-    "slug": "rektoskopia",
-    "categorySlug": "proktologia",
-    "name": "Rektoskopia",
-    "priceGrosze": 45000,
-    "durationMin": 30,
-    "seoSummary": "Dokładne badanie dolnego odcinka jelita pozwalające znaleźć przyczynę krwawień, polipów lub przewlekłych zmian.",
-    "fullDescription": "Krótkie badanie endoskopowe z natychmiastowym omówieniem wyniku. Przed wizytą otrzymujesz prostą instrukcję przygotowania."
-  },
-  {
-    "id": "srv-leczenie-hemoroidow-ambulatoryjne",
-    "slug": "leczenie-hemoroidow-ambulatoryjne",
-    "categorySlug": "proktologia",
-    "name": "Leczenie hemoroidów (metody ambulatoryjne)",
-    "priceGrosze": 80000,
-    "durationMin": 45,
-    "seoSummary": "Małoinwazyjne leczenie hemoroidów bez pobytu w szpitalu i z szybkim powrotem do codziennych zajęć.",
-    "fullDescription": "Metodę (np. laser, podwiązanie lub skleroterapię) dobieramy do stopnia zaawansowania zmian. Większość pacjentów wraca do pracy po 1–2 dniach."
-  },
-  {
-    "id": "srv-leczenie-szczeliny-odbytu",
-    "slug": "leczenie-szczeliny-odbytu",
-    "categorySlug": "proktologia",
-    "name": "Leczenie szczeliny odbytu",
-    "priceGrosze": 160000,
-    "durationMin": 40,
-    "seoSummary": "Skuteczne leczenie szczeliny odbytu (w tym toksyną botulinową) — szybka ulga w bólu, wygojenie rany i zapobieganie nawrotom.",
-    "fullDescription": "Leczenie łączące terapię rozluźniającą, wskazówki dietetyczne oraz podanie toksyny botulinowej (1 600 zł), gdy leczenie zachowawcze nie wystarcza."
-  },
-  {
     "id": "srv-usuwanie-brodawek-okolicy-odbytu",
     "slug": "usuwanie-brodawek-okolicy-odbytu",
     "categorySlug": "proktologia",
-    "name": "Usuwanie brodawek okolicy odbytu",
-    "priceGrosze": 60000,
-    "durationMin": 40,
-    "seoSummary": "Bezbolesne usunięcie zmian skórnych okolicy odbytu w znieczuleniu miejscowym i bez pobytu w szpitalu.",
-    "fullDescription": "Zmiany usuwamy w znieczuleniu miejscowym podczas jednej wizyty. Po zabiegu otrzymujesz proste zasady pielęgnacji i termin kontroli."
+    "name": "Usunięcie pojedynczej, małej brodawki okolicy odbytu",
+    "priceGrosze": 90000,
+    "durationMin": 35,
+    "seoSummary": "Precyzyjne usunięcie pojedynczej, małej brodawki okolicy odbytu w znieczuleniu miejscowym i bez pobytu w szpitalu.",
+    "fullDescription": "Zmianę usuwamy delikatnie w znieczuleniu miejscowym podczas jednej wizyty ambulatoryjnej. Po zabiegu otrzymujesz proste zasady pielęgnacji i termin kontroli."
   },
   {
     "id": "srv-kontrola-po-zabiegu-proktologicznym",
     "slug": "kontrola-po-zabiegu-proktologicznym",
     "categorySlug": "proktologia",
     "name": "Kontrola po zabiegu proktologicznym",
-    "priceGrosze": 20000,
+    "priceGrosze": 25000,
     "durationMin": 20,
     "seoSummary": "Wizyta kontrolna po zabiegu — sprawdzenie gojenia i omówienie dalszych zaleceń.",
     "fullDescription": "Lekarz ocenia gojenie rany i odpowiada na pytania po zabiegu. Zabierz ze sobą kartę informacyjną z poprzedniej wizyty."
@@ -158,7 +148,7 @@ export const FALLBACK_SERVICES: CatalogService[] = [
     "priceGrosze": 40000,
     "durationMin": 30,
     "seoSummary": "Konsultacja lekarska z oceną żylaków i pajączków oraz indywidualnym planem leczenia.",
-    "fullDescription": "Lekarz bada nogi, ocenia objawy niewydolności żylnej i kwalifikuje do odpowiedniego leczenia żylaków lub zamykania pajączków."
+    "fullDescription": "Lekarz bada nogi, ocenia objawy niewydolności żylnej i kwalifikuje do odpowiedniego leczenia żylaków lub laserowego zamykania pajączków."
   },
   {
     "id": "srv-usg-doppler-zyl-konczyn",
@@ -204,28 +194,28 @@ export const FALLBACK_SERVICES: CatalogService[] = [
     "id": "srv-zamykanie-naczynek-nog",
     "slug": "zamykanie-naczynek-nog",
     "categorySlug": "zylaki-naczynka",
-    "name": "Laserowe zamykanie naczynek na nogach",
-    "priceGrosze": 80000,
-    "durationMin": 30,
-    "seoSummary": "Laserowe zamykanie drobnych pajączków na nogach (CLaCS / laser naczyniowy) — szybko i bez pobytu w szpitalu.",
-    "fullDescription": "Zabieg zamyka widoczne naczynka laserem naczyniowym lub metodą łączoną CLaCS z chłodzeniem skóry. Zależnie od liczby pajączków potrzebna bywa krótka seria."
+    "name": "Laserowe zamykanie naczynek na nogach (mały obszar)",
+    "priceGrosze": 100000,
+    "durationMin": 35,
+    "seoSummary": "Laserowe zamykanie drobnych naczynek i pajączków na nogach (mały obszar) — szybko i bez pobytu w szpitalu.",
+    "fullDescription": "Precyzyjne laserowe zamknięcie widocznych naczynek na małym obszarze kończyn dolnych (CLaCS / laser naczyniowy) z chłodzeniem skóry i szybkim powrotem do aktywności."
   },
   {
     "id": "srv-zamykanie-naczynek-twarz",
     "slug": "zamykanie-naczynek-twarz",
     "categorySlug": "zylaki-naczynka",
-    "name": "Laserowe zamykanie naczynek na twarzy",
-    "priceGrosze": 45000,
+    "name": "Laserowe zamykanie naczynek na twarzy (mały obszar)",
+    "priceGrosze": 50000,
     "durationMin": 30,
-    "seoSummary": "Laserowe zamykanie pękniętych naczynek i zaczerwienień na twarzy dopasowane do typu skóry.",
-    "fullDescription": "Przed zabiegiem sprawdzamy rodzaj skóry i wykluczamy świeżą opaleniznę. Po wizycie obowiązuje krem z filtrem UV."
+    "seoSummary": "Laserowe zamykanie pękniętych naczynek i zaczerwienień na twarzy (mały obszar) dopasowane do fototypu skóry.",
+    "fullDescription": "Przed zabiegiem sprawdzamy fototyp skóry i wykluczamy świeżą opaleniznę. Po wizycie obowiązuje krem z filtrem UV SPF 50+."
   },
   {
     "id": "srv-kontrola-po-zabiegu-naczyniowym",
     "slug": "kontrola-po-zabiegu-naczyniowym",
     "categorySlug": "zylaki-naczynka",
     "name": "Kontrola po zabiegu naczyniowym",
-    "priceGrosze": 20000,
+    "priceGrosze": 25000,
     "durationMin": 20,
     "seoSummary": "Sprawdzenie efektów po zabiegu na żylaki lub pajączki oraz ustalenie dalszej pielęgnacji.",
     "fullDescription": "Lekarz ocenia zamknięte naczynia, sprawdza postęp gojenia i informuje, jak długo jeszcze stosować pończochę uciskową."
@@ -264,8 +254,8 @@ export const FALLBACK_SERVICES: CatalogService[] = [
     "id": "srv-leczenie-wrastajacego-paznokcia",
     "slug": "leczenie-wrastajacego-paznokcia",
     "categorySlug": "chirurgia-ogolna",
-    "name": "Laserowe opracowanie wrastającego paznokcia (laserowa ablacja macierzy)",
-    "priceGrosze": 50000,
+    "name": "Laserowe opracowanie wrastającego paznokcia z ablacją macierzy",
+    "priceGrosze": 100000,
     "durationMin": 35,
     "seoSummary": "Laserowe opracowanie wrastającego paznokcia z laserową ablacją macierzy — wiąże się ze znacznie mniejszym bólem po zabiegu i szybkim powrotem do chodzenia.",
     "fullDescription": "Zabieg polega na precyzyjnym laserowym opracowaniu wrastającego brzegu płytki oraz laserowej ablacji fragmentu macierzy w znieczuleniu przewodowym palca. Metoda laserowa ogranicza uraz tkanek, dzięki czemu wiąże się ze znacznie mniejszym bólem pozabiegowym i niskim ryzykiem nawrotu. Po zabiegu wracasz do domu tego samego dnia z jasną instrukcją pielęgnacji stopy."
@@ -274,18 +264,18 @@ export const FALLBACK_SERVICES: CatalogService[] = [
     "id": "srv-usuwanie-torbieli",
     "slug": "usuwanie-torbieli",
     "categorySlug": "chirurgia-ogolna",
-    "name": "Usuwanie torbieli skórnych (kaszaków)",
-    "priceGrosze": 65000,
+    "name": "Usunięcie kaszaka",
+    "priceGrosze": 85000,
     "durationMin": 45,
-    "seoSummary": "Chirurgiczne wycięcie kaszaka lub torbieli z torebką w znieczuleniu miejscowym, aby uniknąć nawrotu.",
-    "fullDescription": "Usuwamy zmianę wraz z jej torebką w warunkach sali zabiegowej. Po zabiegu zakładamy opatrunek i umawiamy kontrolę gojenia."
+    "seoSummary": "Chirurgiczne wycięcie kaszaka (torbieli skórnej) wraz z torebką w znieczuleniu miejscowym, aby uniknąć nawrotu.",
+    "fullDescription": "Usuwamy kaszak wraz z jego torebką w warunkach sali zabiegowej w znieczuleniu miejscowym. Po zabiegu zakładamy opatrunek i umawiamy kontrolę gojenia."
   },
   {
     "id": "srv-usuwanie-tluszczaka",
     "slug": "usuwanie-tluszczaka",
     "categorySlug": "chirurgia-ogolna",
-    "name": "Usuwanie tłuszczaka",
-    "priceGrosze": 70000,
+    "name": "Usunięcie tłuszczaka",
+    "priceGrosze": 95000,
     "durationMin": 45,
     "seoSummary": "Usunięcie tłuszczaka przez małe nacięcie skóry w znieczuleniu miejscowym i powrót do domu tego samego dnia.",
     "fullDescription": "Guzek podskórny usuwamy w całości podczas krótkiej wizyty w znieczuleniu miejscowym. Otrzymujesz proste instrukcje opatrunków i termin zdjęcia szwów."
@@ -295,7 +285,7 @@ export const FALLBACK_SERVICES: CatalogService[] = [
     "slug": "kontrola-po-zabiegu-chirurgicznym",
     "categorySlug": "chirurgia-ogolna",
     "name": "Kontrola po zabiegu chirurgicznym",
-    "priceGrosze": 20000,
+    "priceGrosze": 25000,
     "durationMin": 20,
     "seoSummary": "Sprawdzenie gojenia rany po zabiegu oraz bezpieczne zdjęcie szwów.",
     "fullDescription": "Lekarz ogląda gojącą się skórę, zdejmuje szwy i sprawdza wynik badania wycinka. Zgłoś się wcześniej, jeśli pojawi się ból lub obrzęk."

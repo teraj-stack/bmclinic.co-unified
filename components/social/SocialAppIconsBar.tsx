@@ -67,7 +67,7 @@ export default function SocialAppIconsBar({
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex flex-wrap items-center gap-2.5">
         {SOCIAL_APPS.map((app) => {
-          const imgSrc = `${getSocialIconPath(variantId, app.id, 'webp')}?v=7`;
+          const imgSrc = `${getSocialIconPath(variantId, app.id, 'webp')}?v=9`;
           const content = (
             <img
               src={imgSrc}

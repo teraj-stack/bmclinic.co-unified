@@ -32,7 +32,7 @@ export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
   },
   'zylaki-naczynka': {
     slug: 'zylaki-naczynka',
-    label: 'Żylaki i naczynka',
+    label: 'Flebologia i laseroterapia',
     paletteTitle: 'Perłowo-Lawendowe Szkło & Głęboki Kobalt',
     accent: '#2d3069',
     background: '#efecff',

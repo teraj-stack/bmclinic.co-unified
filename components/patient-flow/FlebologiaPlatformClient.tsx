@@ -1247,26 +1247,14 @@ export default function FlebologiaPlatformClient({
               </p>
 
               <ul className="divide-y divide-[#dfe3f7] rounded-2xl border border-white bg-white/90 px-4 py-2 text-xs sm:text-sm">
-                <li className="flex justify-between py-2.5">
-                  <span>Konsultacja flebologiczna</span>
-                  <strong>400 zł</strong>
-                </li>
-                <li className="flex justify-between py-2.5">
-                  <span>Konsultacja flebologiczna z USG Doppler</span>
-                  <strong>450 zł</strong>
-                </li>
-                <li className="flex justify-between py-2.5">
-                  <span>Laserowe leczenie żylaków (EVLT/EVLA)</span>
-                  <strong>4 500 zł</strong>
-                </li>
-                <li className="flex justify-between py-2.5">
-                  <span>Skleroterapia</span>
-                  <strong>od 800 zł</strong>
-                </li>
-                <li className="flex justify-between py-2.5">
-                  <span>Mikroflebektomia piankowa</span>
-                  <strong>2 500 zł</strong>
-                </li>
+                <li className="flex justify-between py-2.5"><span>Konsultacja flebologiczna</span><strong>400 zł</strong></li>
+                <li className="flex justify-between py-2.5"><span>Konsultacja flebologiczna z USG Doppler</span><strong>450 zł</strong></li>
+                <li className="flex justify-between py-2.5"><span>Laserowe leczenie żylaków (EVLT/EVLA)</span><strong>4 500 zł</strong></li>
+                <li className="flex justify-between py-2.5"><span>Skleroterapia</span><strong>od 800 zł</strong></li>
+                <li className="flex justify-between py-2.5"><span>Mikroflebektomia piankowa</span><strong>2 500 zł</strong></li>
+                <li className="flex justify-between py-2.5"><span>Laserowe zamykanie naczynek na nogach (mały obszar)</span><strong>od 1 000 zł</strong></li>
+                <li className="flex justify-between py-2.5"><span>Laserowe zamykanie naczynek na twarzy (mały obszar)</span><strong>od 500 zł</strong></li>
+                <li className="flex justify-between py-2.5"><span>Kontrola po zabiegu naczyniowym</span><strong>250 zł</strong></li>
               </ul>
               <p className="text-[11px] text-[#4b4f74]">
                 Aktualny cennik flebologii BM Clinic — dokładny zakres leczenia lekarz potwierdza zawsze po badaniu USG Doppler.
