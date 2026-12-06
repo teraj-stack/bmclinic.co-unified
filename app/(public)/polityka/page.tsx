@@ -37,7 +37,7 @@ export default function PolitykaPage() {
               <h2 className="font-semibold text-base text-[#0c1324]">1. Administrator Danych Osobowych</h2>
               <p>
                 Administratorem danych osobowych jest <strong>BM Clinic · Bujok Medical</strong> z siedzibą przy
-                ul. Branickiego 10/U6, 02-972 Warszawa (Wilanów), kontakt: kontakt@bujokmedical.pl, tel. +48 510 432 361.
+                ul. Targowa 44, Warszawa, kontakt: kontakt@bujokmedical.pl, tel. +48 510 432 361.
               </p>
             </section>
 

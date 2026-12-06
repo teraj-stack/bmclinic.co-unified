@@ -139,8 +139,8 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
   {
     id: 'o-nas-kontakt',
     defaultSegmentId: 'seg-klinika',
-    title: 'Kontakt i dojazd (ul. Branickiego 10)',
-    subtitle: 'Zespół lekarski, dojazd do kliniki w Wilanowie i formularz z trwałym zapisem zapytań.',
+    title: 'Kontakt i dojazd (ul. Targowa 44)',
+    subtitle: 'Zespół lekarski, dojazd do kliniki (ul. Targowa 44, Warszawa) i formularz z trwałym zapisem zapytań.',
     href: '/kontakt',
     thumb: '/assets/hd_006.webp',
     badge: '/kontakt',

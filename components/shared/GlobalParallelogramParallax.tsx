@@ -15,6 +15,26 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
   // Strona główna posiada własną pełnoekranową scenę recepcji
   if (path === '/') return null;
 
+  // Landing Pages z motywem wektorowym 3D ze Sklepu (Obsydian + Czarne Szkło)
+  if (
+    path.startsWith('/lp/chirurgia-ogolna') ||
+    path.startsWith('/lp/medycyna-estetyczna') ||
+    path.startsWith('/bmclinics-ai') ||
+    path.startsWith('/rozwiazania') ||
+    path.startsWith('/cennik') ||
+    path.startsWith('/sklep') ||
+    path.startsWith('/rezerwacja') ||
+    path.startsWith('/szablony') ||
+    path.startsWith('/ikony') ||
+    path === '/lp'
+  ) {
+    return {
+      id: 'shop-obsidian',
+      svgUrl: "url('/brand/parallax/facets-shop-obsidian.svg?v=8')",
+      baseColor: '#05080e',
+    };
+  }
+
   if (
     path.startsWith('/uslugi/proktologia') ||
     path.startsWith('/proktologia') ||
@@ -39,10 +59,7 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
     };
   }
 
-  if (
-    path.startsWith('/uslugi/chirurgia-ogolna') ||
-    path.startsWith('/lp/chirurgia-ogolna')
-  ) {
+  if (path.startsWith('/uslugi/chirurgia-ogolna')) {
     return {
       id: 'chirurgia-champagne',
       svgUrl: "url('/brand/parallax/facets-chirurgia-champagne.svg?v=8')",
@@ -52,32 +69,15 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
 
   if (
     path.startsWith('/medycyna-estetyczna') ||
-    path.startsWith('/lp/medycyna-estetyczna') ||
     path.startsWith('/wskazania') ||
     path.startsWith('/technologie') ||
     path.startsWith('/renasculpt') ||
-    path.startsWith('/diagnostyka-skory') ||
-    path.startsWith('/bmclinics-ai')
+    path.startsWith('/diagnostyka-skory')
   ) {
     return {
       id: 'estetyka-cashmere',
       svgUrl: "url('/brand/parallax/facets-estetyka-cashmere.svg?v=8')",
       baseColor: '#f5f0e8',
-    };
-  }
-
-  if (
-    path.startsWith('/cennik') ||
-    path.startsWith('/sklep') ||
-    path.startsWith('/rezerwacja') ||
-    path.startsWith('/szablony') ||
-    path.startsWith('/ikony') ||
-    path.startsWith('/lp')
-  ) {
-    return {
-      id: 'shop-obsidian',
-      svgUrl: "url('/brand/parallax/facets-shop-obsidian.svg?v=8')",
-      baseColor: '#05080e',
     };
   }
 

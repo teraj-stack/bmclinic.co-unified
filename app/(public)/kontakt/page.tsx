@@ -63,7 +63,7 @@ export default function KontaktPage() {
                   <div>
                     <span className="block text-xs text-slate-500 font-semibold">Lokalizacja:</span>
                     <span className="font-bold text-slate-900 dark:text-white">
-                      ul. Branickiego 10/U6, Warszawa Wilanów
+                      ul. Targowa 44, Warszawa
                     </span>
                   </div>
                 </div>

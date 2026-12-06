@@ -177,9 +177,9 @@ export default function SiteFooter() {
                   <Link href="/kontakt" className="site-footer-link flex items-start gap-2.5 transition">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--metal-gold)]" />
                     <span>
-                      ul. Branickiego 10/U6
+                      ul. Targowa 44
                       <br />
-                      Warszawa Wilanów
+                      Warszawa
                     </span>
                   </Link>
                   <div className="flex items-center gap-2.5">

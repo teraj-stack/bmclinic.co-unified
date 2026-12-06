@@ -120,7 +120,7 @@ export function buildPatientWelcomeEmail(input: WelcomeInput) {
     </tr>
     <tr>
       <td style="padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;">
-        BM Clinic · ul. Branickiego 10/U6, Warszawa Wilanów · Rejestracja: +48 510 432 361<br />
+        BM Clinic · ul. Targowa 44, Warszawa · Rejestracja: +48 510 432 361<br />
         Z wyrazami troski, Zespół BM Clinic
       </td>
     </tr>
@@ -159,7 +159,7 @@ export function buildVisitBookingWelcomeEmail(input: VisitBookingEmailInput) {
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#9ae6b4;font-weight:700;margin-bottom:8px;">Szczegóły Twojej wizyty</div>
           <div style="margin-bottom:6px;"><strong>Usługa / Konsultacja:</strong> ${input.serviceName}</div>
           <div style="margin-bottom:6px;"><strong>Termin:</strong> ${dateFormatted}</div>
-          <div style="margin-bottom:6px;"><strong>Adres kliniki:</strong> ul. Branickiego 10/U6, Warszawa Wilanów</div>
+          <div style="margin-bottom:6px;"><strong>Adres kliniki:</strong> ul. Targowa 44, Warszawa</div>
           <div style="font-size:12px;color:#9aa3b2;">Numer rezerwacji: ${input.visitId}</div>
         </div>
         <p style="margin:0 0 18px;">
@@ -177,7 +177,7 @@ export function buildVisitBookingWelcomeEmail(input: VisitBookingEmailInput) {
     </tr>
     <tr>
       <td style="padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;">
-        BM Clinic · ul. Branickiego 10/U6, Warszawa Wilanów · Rejestracja i opiekun pacjenta: +48 510 432 361<br />
+        BM Clinic · ul. Targowa 44, Warszawa · Rejestracja i opiekun pacjenta: +48 510 432 361<br />
         Z wyrazami troski, dr Jan Bujok, Pani Milenka i Zespół BM Clinic
       </td>
     </tr>
@@ -197,7 +197,7 @@ export function buildVisitReminderEmail(input: {
   const safeName = input.patientName?.trim() || 'Pacjencie';
   const dateFormatted = formatVisitDatePl(input.visitStart);
   const subject = `BM Clinic — Przypomnienie o zbliżającej się wizycie (${dateFormatted})`;
-  const previewText = `Przypominamy o Twojej wizycie (${input.serviceName}) w BM Clinic przy ul. Branickiego 10/U6 w Warszawie.`;
+  const previewText = `Przypominamy o Twojej wizycie (${input.serviceName}) w BM Clinic przy ul. Targowa 44 w Warszawie.`;
 
   const htmlBody = `<!DOCTYPE html>
 <html lang="pl">
@@ -220,7 +220,7 @@ export function buildVisitReminderEmail(input: {
         <div style="margin:0 0 18px;padding:16px 20px;background:#192428;border:1px solid rgba(154,230,180,0.35);border-radius:14px;">
           <div style="margin-bottom:6px;"><strong>Wizyta:</strong> ${input.serviceName}</div>
           <div style="margin-bottom:6px;"><strong>Termin:</strong> ${dateFormatted}</div>
-          <div><strong>Lokalizacja:</strong> BM Clinic, ul. Branickiego 10/U6, Warszawa Wilanów</div>
+          <div><strong>Lokalizacja:</strong> BM Clinic, ul. Targowa 44, Warszawa</div>
         </div>
         <p style="margin:0 0 10px;font-weight:700;color:#f3f4f6;">Krótka lista spokojnego przygotowania:</p>
         <ul style="margin:0 0 20px;padding-left:20px;color:#cbd5e1;">
@@ -235,7 +235,7 @@ export function buildVisitReminderEmail(input: {
     </tr>
     <tr>
       <td style="padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;">
-        BM Clinic · ul. Branickiego 10/U6, Warszawa Wilanów · Tel. +48 510 432 361
+        BM Clinic · ul. Targowa 44, Warszawa · Tel. +48 510 432 361
       </td>
     </tr>
   </table>

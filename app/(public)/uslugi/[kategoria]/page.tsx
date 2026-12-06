@@ -779,7 +779,7 @@ export default async function KategoriaPage({ params }: Props) {
               {flow.bottomCtaTitle}
             </h2>
             <p className="text-xs sm:text-sm" style={{ color: 'var(--cat-muted)' }}>
-              ul. Branickiego 10/U6, Warszawa Wilanów · Pon–Pt 8:00–20:00 · Bezpłatny parking pod kliniką.
+              ul. Targowa 44, Warszawa · Pon–Pt 8:00–20:00 · Bezpłatny parking pod kliniką.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

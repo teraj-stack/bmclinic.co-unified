@@ -1,11 +1,11 @@
-import ProktologiaRutaLandingClient from '@/components/lp/ProktologiaRutaLandingClient';
+import ProktologiaLandingClient from '@/components/lp/ProktologiaLandingClient';
 
 export const metadata = {
-  title: 'Landing Page Wariant B (RUTA): Proktologia — Od objawu do rozmowy | BM Clinic',
+  title: 'Proktologia / MCML — Łatwiej rozpocząć rozmowę | BM Clinic',
   description:
-    'Drugi wariant Landing Page Proktologii BM Clinic oparty na interaktywnej mapie elementów RUTA: wybór objawu, pytania doprecyzowujące przed wizytą, objawy alarmowe i poufny kontakt.',
+    'Zunifikowany Landing Page Proktologii / MCML BM Clinic łączący przejrzystą, wielosekcyjną strukturę ze stylizacją graficzną, odcieniami i przyciskami RUTA.',
 };
 
 export default function LpProktologiaRutaPage() {
-  return <ProktologiaRutaLandingClient />;
+  return <ProktologiaLandingClient />;
 }

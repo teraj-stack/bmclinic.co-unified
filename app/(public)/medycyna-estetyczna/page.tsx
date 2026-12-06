@@ -117,7 +117,7 @@ export default function MedycynaEstetycznaPage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e3d9ca] bg-white px-3 py-1 text-[11px] font-medium text-[#524c44]">
                   <MapPin className="h-3 w-3 text-[#9f825e]" />
-                  Warszawa Wilanów · bezpłatny parking
+                  ul. Targowa 44, Warszawa
                 </span>
               </div>
 
@@ -189,10 +189,13 @@ export default function MedycynaEstetycznaPage() {
             <div className="relative h-64 min-h-[290px] overflow-hidden border-t border-[#e4dacb] bg-[#19232a] sm:h-80 lg:col-span-5 lg:h-full lg:border-l lg:border-t-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/brand/hero-clinic-lobby.webp"
-                alt="Gabinet medycyny estetycznej BMClinics.ai w Warszawie"
-                className="h-full w-full object-cover object-center brightness-95 saturate-90 sepia-[0.08]"
+                src="/brand/shop/plaque-estetyka-twarz.webp"
+                alt="Medycyna estetyczna BM Clinic — obraz roboczy do zatwierdzenia przed publikacją"
+                className="h-full w-full object-cover object-center"
               />
+              <div className="absolute top-3 left-3 right-3 z-10 rounded-xl border border-amber-300/85 bg-amber-950/90 px-3 py-2 text-[11px] font-bold text-amber-200 shadow-lg">
+                ⚠️ Obraz roboczy — wymaga zatwierdzenia przed publikacją na Vercel
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#191612]/80 via-[#191612]/20 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
                 <div>
@@ -442,7 +445,7 @@ export default function MedycynaEstetycznaPage() {
               Umów konsultację medycyny estetycznej w Warszawie
             </h2>
             <p className="text-xs text-[#524c44] sm:text-sm">
-              ul. Branickiego 10/U6, Warszawa Wilanów · Pon–Pt 8:00–20:00 · Bezpłatny parking pod kliniką.
+              ul. Targowa 44, Warszawa · Pon–Pt 8:00–20:00 · Bezpłatny parking pod kliniką.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
