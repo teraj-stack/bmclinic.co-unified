@@ -62,15 +62,15 @@ export default function LogowaniePage() {
 
   return (
     <main className="mx-auto max-w-xl space-y-8 px-4 py-14">
-      <div className="space-y-2">
-        <p className="text-brushed-gold text-[11px] font-medium tracking-[0.2em] uppercase">
-          Strefa Autoryzacji & CMS Online
+      <div className="metal-gold-edge rounded-2xl border border-[#d4af37]/40 bg-[#14161d] p-6 sm:p-7 text-white shadow-2xl space-y-2">
+        <p className="text-[#e7c667] text-[11px] font-bold tracking-[0.2em] uppercase">
+          Strefa Autoryzacji &amp; CMS Online
         </p>
-        <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-light tracking-[-0.02em]">
-          Logowanie do systemu BM Clinics
+        <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-medium tracking-[-0.02em] text-white">
+          Logowanie do systemu BM Clinic
         </h1>
-        <p className="text-sm opacity-75">
-          Zaloguj się na konto właściciela (<strong>mlasers0110@icloud.com</strong>), aby zarządzać
+        <p className="text-sm text-slate-300 leading-relaxed">
+          Zaloguj się na konto właściciela (<strong className="text-[#f5e1a4]">mlasers0110@icloud.com</strong>), aby zarządzać
           kliniką, cennikiem oraz edytować stronę na żywo w przeglądarce i przez CLI.
         </p>
       </div>
@@ -188,33 +188,30 @@ export default function LogowaniePage() {
           {/* Standard form */}
           <form
             onSubmit={onSubmit}
-            className="glass-card space-y-4 rounded-2xl border p-6"
-            style={{ borderColor: 'var(--border-color)' }}
+            className="space-y-4 rounded-2xl border border-[#d4af37]/35 bg-[#14161d] p-6 text-white shadow-xl"
           >
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium opacity-80">Adres e-mail</label>
+              <label className="block text-xs font-semibold text-slate-200">Adres e-mail</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Adres e-mail"
-                className="w-full rounded-xl border bg-transparent p-3 text-sm"
-                style={{ borderColor: 'var(--border-color)' }}
+                className="w-full rounded-xl border border-white/20 bg-[#0c0e14] p-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e7c667] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium opacity-80">Tryb dostępu</label>
+              <label className="block text-xs font-semibold text-slate-200">Tryb dostępu</label>
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value as 'ADMIN' | 'DOCTOR' | 'PATIENT')}
-                className="w-full rounded-xl border bg-transparent p-3 text-sm"
-                style={{ borderColor: 'var(--border-color)' }}
+                className="w-full rounded-xl border border-white/20 bg-[#0c0e14] p-3 text-sm text-white focus:border-[#e7c667] focus:outline-none"
               >
-                <option value="ADMIN">Administrator & Edytor CMS (Pełny dostęp)</option>
-                <option value="DOCTOR">Lekarz (Kalendarz i Wizyty)</option>
-                <option value="PATIENT">Pacjent (Moje wizyty i Profil)</option>
+                <option value="ADMIN" className="bg-[#14161d] text-white">Administrator &amp; Edytor CMS (Pełny dostęp)</option>
+                <option value="DOCTOR" className="bg-[#14161d] text-white">Lekarz (Kalendarz i Wizyty)</option>
+                <option value="PATIENT" className="bg-[#14161d] text-white">Pacjent (Moje wizyty i Profil)</option>
               </select>
             </div>
 

@@ -12,6 +12,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
 import {
   CONCERN_DEFINITIONS,
   evaluateFlebologiaSafety,
@@ -148,12 +149,12 @@ export default function FlebologiaLandingClient() {
     <div
       data-category="zylaki-naczynka"
       data-static-motion={staticMode ? 'true' : 'false'}
-      className={`min-h-screen bg-gradient-to-b from-[#f3f0ff] via-[#eaeeff] to-[#f4effa] text-[#19183e] ${
+      className={`min-h-screen bg-transparent text-[#19183e] ${
         staticMode ? '[&_*]:!transition-none [&_*]:!animate-none' : ''
       }`}
     >
       {/* Górny pasek nawigacji mobilnej i desktopowej (bez pikseli reklamowych zgodnie z Sekcją 9 Master Briefu) */}
-      <header className="sticky top-0 z-50 border-b border-[#cfd5f2] bg-white/92 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-indigo-200/45 bg-white/90 backdrop-blur-xl shadow-[0_10px_30px_rgba(16,19,52,0.22)]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3.5 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3.5">
             <Link
@@ -163,7 +164,8 @@ export default function FlebologiaLandingClient() {
               <ArrowLeft className="h-4 w-4" />
               <span>Strona główna</span>
             </Link>
-            <BujokMonogramLogo variant="light" size="sm" />
+            <LanguageTogglePill lightSurface={true} />
+              <BujokMonogramLogo variant="light" size="sm" />
           </div>
 
           <nav
@@ -215,7 +217,7 @@ export default function FlebologiaLandingClient() {
       {/* 1. SEKCJA PIERWSZA (wzorowana na Proktologii: duże przyciski, duże litery, szybkie klikanie pod telefon!) */}
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flebo-glass-shell rounded-[32px] p-6 sm:p-10 space-y-8">
+          <div className="flebo-glass-shell rounded-[32px] p-6 sm:p-10 space-y-8 shadow-[0_28px_70px_rgba(10,13,40,0.44)]">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
               {/* Lewa kolumna: 6 dużych, czytelnych przycisków pod telefon */}
               <div className="space-y-5 lg:col-span-7">

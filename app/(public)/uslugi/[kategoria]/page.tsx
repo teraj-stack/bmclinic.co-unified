@@ -11,6 +11,7 @@ import FlebologiaPlatformClient from '@/components/patient-flow/FlebologiaPlatfo
 import FlebologiaServiceShowcase from '@/components/flebologia/FlebologiaServiceShowcase';
 import CategoryParallaxPhoto from '@/components/shared/CategoryParallaxPhoto';
 import ChirurgiaShowcase from '@/components/chirurgia/ChirurgiaShowcase';
+import ChirurgiaOgolnaLandingClient from '@/components/lp/ChirurgiaOgolnaLandingClient';
 import SafetyClearanceShield, { type ShieldSpecialty } from '@/components/shared/SafetyClearanceShield';
 import {
   Calendar,
@@ -318,6 +319,14 @@ export default async function KategoriaPage({ params }: Props) {
   const isProk = kategoria === 'proktologia';
   const isFleb = kategoria === 'zylaki-naczynka';
   const isChir = kategoria === 'chirurgia-ogolna';
+
+  if (isChir) {
+    return (
+      <div className="-mx-4 -my-8">
+        <ChirurgiaOgolnaLandingClient embedded />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-8">

@@ -27,8 +27,8 @@ const LANDINGS = [
     desc: 'Żylaki EVLT, pajączki CLaCS, obrazy naczyń kończyn i badanie USG Doppler.',
     href: '/lp/flebologia',
     serviceHref: '/uslugi/zylaki-naczynka',
-    cardClass: 'bg-gradient-to-br from-[#ece8ff] via-[#e1eeff] to-[#fbe3ee] text-[#1c1b3a] border-white',
-    accent: 'text-[#4338ca]',
+    cardClass: 'bg-gradient-to-br from-[#23285c] via-[#2e3578] to-[#1a1f4a] text-[#eef2ff] border-indigo-300/35',
+    accent: 'text-[#a5b4fc]',
   },
   {
     num: '03',
@@ -116,6 +116,25 @@ export default function LandingHubPage() {
             </div>
           ))}
         </div>
+
+        {/* Osobna, zachowana na boku pozycja do dalszych prac w przyszłości */}
+        <aside className="rounded-2xl border border-dashed border-white/15 bg-white/[0.025] px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+              Pozycja boczna · Zachowana do dalszych prac
+            </span>
+            <h3 className="text-sm sm:text-base font-semibold text-slate-200">
+              Proktologia — „Spokojna wizyta” (odrębny przewodnik przed wizytą)
+            </h3>
+          </div>
+          <Link
+            href="/cml"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 transition"
+          >
+            <span>Otwórz wersję roboczą (/cml)</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </aside>
 
         <section className="rounded-[26px] border border-white/10 bg-white/[0.04] p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">

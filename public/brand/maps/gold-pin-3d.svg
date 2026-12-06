@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="pinBodyGold" x1="14%" y1="4%" x2="86%" y2="96%">
+        <stop offset="0%" stop-color="#221504"/>
+        <stop offset="16%" stop-color="#8b5e1a"/>
+        <stop offset="34%" stop-color="#e5b95c"/>
+        <stop offset="50%" stop-color="#fff4ca"/>
+        <stop offset="68%" stop-color="#9e6d20"/>
+        <stop offset="86%" stop-color="#4d3108"/>
+        <stop offset="100%" stop-color="#fce094"/>
+      </linearGradient>
+      <radialGradient id="pinCrownObsidian" cx="42%" cy="19%" r="44%">
+        <stop offset="0%" stop-color="#070502"/>
+        <stop offset="58%" stop-color="#191004"/>
+        <stop offset="84%" stop-color="#5e3d0e" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#b8842d" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="pinLiquidSpecular" x1="25%" y1="5%" x2="92%" y2="78%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="38%" stop-color="#fff8dc"/>
+        <stop offset="72%" stop-color="#ebb95a"/>
+        <stop offset="100%" stop-color="#8b5e18" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="pinTorusBevel" x1="78%" y1="14%" x2="22%" y2="88%">
+        <stop offset="0%" stop-color="#140c03"/>
+        <stop offset="40%" stop-color="#6e4812"/>
+        <stop offset="75%" stop-color="#f5d584"/>
+        <stop offset="100%" stop-color="#fffbe6"/>
+      </linearGradient>
+      <radialGradient id="pinGroundGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.62"/>
+        <stop offset="42%" stop-color="#c48a29" stop-opacity="0.24"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="liquidSoft" x="-15%" y="-15%" width="130%" height="130%">
+        <feGaussianBlur stdDeviation="3.2"/>
+      </filter>
+      <filter id="liquidFine" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="1.4"/>
+      </filter>
+    </defs>
+
+    <!-- Warm golden ground pool + contact shadow -->
+    <ellipse cx="256" cy="468" rx="96" ry="25" fill="url(#pinGroundGlow)"/>
+    <ellipse cx="256" cy="468" rx="32" ry="8" fill="rgba(0,0,0,0.82)"/>
+
+    <!-- Sculpted Teardrop Body with Hollow Torus Hole -->
+    <path fill-rule="evenodd" d="
+      M 256 46
+      C 338 46 400 108 400 188
+      C 400 264 318 364 262 458
+      C 259 463 253 463 250 458
+      C 194 364 112 264 112 188
+      C 112 108 174 46 256 46 Z
+      M 256 124
+      A 64 64 0 1 0 256 252
+      A 64 64 0 1 0 256 124 Z
+    " fill="url(#pinBodyGold)" stroke="#3e2708" stroke-width="1.8"/>
+
+    <clipPath id="pinClip">
+      <path fill-rule="evenodd" d="
+        M 256 46
+        C 338 46 400 108 400 188
+        C 400 264 318 364 262 458
+        C 259 463 253 463 250 458
+        C 194 364 112 264 112 188
+        C 112 108 174 46 256 46 Z
+        M 256 124
+        A 64 64 0 1 0 256 252
+        A 64 64 0 1 0 256 124 Z
+      "/>
+    </clipPath>
+
+    <g clip-path="url(#pinClip)">
+      <!-- Smooth liquid obsidian dome reflection on upper crown -->
+      <ellipse cx="236" cy="96" rx="118" ry="66" transform="rotate(-12 236 96)" fill="url(#pinCrownObsidian)" filter="url(#liquidSoft)"/>
+
+      <!-- Molten white-champagne studio softbox crescent wrapping upper-right cheek -->
+      <path d="M 244 64 C 322 64 384 118 388 198 C 368 144 318 110 256 110 C 222 110 194 120 176 138 C 188 92 214 64 244 64 Z"
+            fill="url(#pinLiquidSpecular)" filter="url(#liquidFine)"/>
+
+      <!-- Smooth organic liquid-metal reflections flowing down lower cone -->
+      <g filter="url(#liquidSoft)">
+        <path d="M 142 212 C 168 296 212 378 252 456 L 242 456 C 192 374 146 292 126 204 Z" fill="#1b1003" opacity="0.82"/>
+        <path d="M 370 212 C 344 296 300 378 260 456 L 270 456 C 320 374 366 292 386 204 Z" fill="#1b1003" opacity="0.78"/>
+        <path d="M 218 262 C 232 338 245 404 254 458 L 246 458 C 232 400 212 334 196 256 Z" fill="#2b1a05" opacity="0.72"/>
+        <path d="M 294 262 C 280 338 267 404 258 458 L 266 458 C 280 400 300 334 316 256 Z" fill="#2b1a05" opacity="0.72"/>
+      </g>
+
+      <!-- Crisp liquid-gold specular filaments converging to the tip -->
+      <g filter="url(#liquidFine)">
+        <path d="M 120 166 C 122 238 176 332 252 456 L 245 456 C 166 330 112 234 114 160 Z" fill="#ffe9a6" opacity="0.82"/>
+        <path d="M 178 244 C 208 326 234 396 253 458 L 249 458 C 226 394 196 324 166 238 Z" fill="#fff6d1" opacity="0.88"/>
+        <path d="M 251 266 L 256 460 L 261 266 Z" fill="#fff9e2" opacity="0.92"/>
+        <path d="M 334 244 C 304 326 278 396 259 458 L 263 458 C 286 394 316 324 346 238 Z" fill="#fff3c4" opacity="0.86"/>
+      </g>
+    </g>
+
+    <!-- 3D Inner Ring Bevel + Rim Catchlights -->
+    <circle cx="256" cy="188" r="65.5" fill="none" stroke="url(#pinTorusBevel)" stroke-width="8"/>
+    <path d="M 198 218 A 65.5 65.5 0 0 0 316 214" fill="none" stroke="#fffbe6" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 152 108 A 144 144 0 0 1 364 114" fill="none" stroke="#fff6d4" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+  </svg>

@@ -71,7 +71,7 @@ const THEMES: Record<LandingVariant, ThemeTokens> = {
   flebologia: {
     sectionBgAlt: 'text-[#19183e]',
     sectionBgMain: 'text-[#19183e]',
-    card: 'flebo-glass-card rounded-[30px] border border-white/95 bg-white/90 p-6 sm:p-9 shadow-xl',
+    card: 'flebo-glass-card rounded-[30px] border border-white/95 bg-white/94 backdrop-blur-md p-6 sm:p-9 shadow-[0_26px_64px_rgba(10,13,40,0.42)]',
     subCard: 'rounded-2xl border border-[#cfd5f2] bg-white/95 p-5 shadow-sm',
     activeTabBtn:
       'border-2 border-[#2d3069] bg-[#2d3069] text-white shadow-[0_12px_26px_rgba(28,30,74,0.28)]',
@@ -94,29 +94,29 @@ const THEMES: Record<LandingVariant, ThemeTokens> = {
     frameGlow: 'bg-[#4f46e5]/15 border border-[#818cf8]/35',
   },
   chirurgia: {
-    sectionBgAlt: 'text-white',
-    sectionBgMain: 'text-white',
-    card: 'shop-alu-card rounded-[30px] border border-[#f3b696]/35 p-6 sm:p-9 shadow-2xl',
-    subCard: 'rounded-2xl border border-white/15 bg-white/[0.04] p-5',
+    sectionBgAlt: 'text-[#161538]',
+    sectionBgMain: 'text-[#161538]',
+    card: 'rounded-[30px] border border-white bg-white/95 backdrop-blur-md p-6 sm:p-9 shadow-[0_18px_46px_-12px_rgba(24,22,58,0.09)]',
+    subCard: 'rounded-2xl border border-[#e7e9f3] bg-white p-5 shadow-sm',
     activeTabBtn:
-      'border-2 border-[#f3b696] bg-[#f3b696]/20 text-white shadow-[0_12px_26px_rgba(230,154,117,0.25)]',
+      'border-2 border-[#dfb096] bg-gradient-to-r from-[#ffffff] via-[#fdf0e7] to-[#f6d3bc] text-[#161538] shadow-[0_12px_26px_-6px_rgba(215,170,145,0.34)]',
     inactiveTabBtn:
-      'border border-white/15 bg-white/[0.04] text-slate-200 hover:border-[#f3b696]/60',
-    kicker: 'text-[#f3b696]',
-    heading: 'font-[family-name:var(--font-fraunces)] text-white',
-    body: 'text-slate-200',
-    muted: 'text-slate-400',
-    accentText: 'text-[#f5c2a8]',
-    accentBorder: 'border-[#f3b696]/45',
+      'border border-[#ece2de] bg-white text-[#161538] hover:border-[#e59a73]',
+    kicker: 'text-[#6e2c1b]',
+    heading: 'font-[family-name:var(--font-fraunces)] text-[#161538]',
+    body: 'text-[#343654]',
+    muted: 'text-[#666885]',
+    accentText: 'text-[#8c3b24]',
+    accentBorder: 'border-[#e8c6b4]',
     primaryBtn:
-      'inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl border border-[#ffd8c4]/70 bg-gradient-to-r from-[#f7c8ad] via-[#e69a75] to-[#ce734d] px-6 py-3.5 text-base font-bold text-[#1c110d] shadow-lg transition hover:brightness-105 cursor-pointer',
+      'inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-[#edd3c2] bg-gradient-to-r from-[#ffffff] via-[#fdf0e7] to-[#f6d3bc] px-7 py-3.5 text-base font-bold text-[#161538] shadow-[0_12px_28px_-6px_rgba(215,170,145,0.38)] transition hover:brightness-[1.02] cursor-pointer',
     secondaryBtn:
-      'shop-alu-btn inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-base font-semibold text-white cursor-pointer',
-    statBox: 'rounded-2xl border border-[#f3b696]/30 bg-black/45 p-4 text-center',
+      'inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-[#d8a489] bg-white/95 px-6 py-3.5 text-base font-semibold text-[#3a2018] shadow-sm transition hover:bg-[#fff8f4] cursor-pointer',
+    statBox: 'rounded-2xl border border-[#e7e9f3] bg-white p-4 text-center shadow-sm',
     inputClass:
-      'w-full min-h-[52px] rounded-xl border border-white/20 bg-black/60 px-4 py-3.5 text-base text-white placeholder:text-slate-400 focus:border-[#f3b696] focus:outline-none',
-    starClass: 'fill-[#f3b696] text-[#f3b696]',
-    frameGlow: 'bg-[#e69a75]/20 border border-[#f3b696]/40',
+      'w-full min-h-[52px] rounded-xl border border-[#e5d4cb] bg-white px-4 py-3.5 text-base text-[#161538] placeholder:text-[#7c7e98] focus:border-[#df8e65] focus:outline-none',
+    starClass: 'fill-[#e59a73] text-[#e59a73]',
+    frameGlow: 'bg-[#f5c3a4]/28 border border-[#f0c5ac]',
   },
   estetyka: {
     sectionBgAlt: 'border-t border-[var(--line)] bg-[var(--bg-alt)] text-[var(--ink)]',
@@ -1084,53 +1084,31 @@ export function LandingSection5Location({ variant }: { variant: LandingVariant }
             </div>
 
             <div className="lg:col-span-5">
-              <div className={`${t.subCard} overflow-hidden p-4 space-y-3`}>
-                <svg
-                  viewBox="0 0 380 260"
-                  className="h-56 w-full rounded-xl bg-[#0e1726]"
-                  role="img"
-                  aria-label="Mapa dojazdu do BM Clinic przy ul. Targowej 44 w Warszawie"
+              <div className="overflow-hidden rounded-2xl border border-[#d4af37]/40 bg-[#080706] p-3 shadow-2xl space-y-3">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=ul.+Targowa+44+Warszawa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Mapa dojazdu ze złotą pinezką 3D do BM Clinic przy ul. Targowej 44 w Warszawie"
+                  className="group relative block overflow-hidden rounded-xl"
                 >
-                  <rect width="380" height="260" fill="#0f172a" />
-                  <g stroke="rgba(148,163,184,0.16)" strokeWidth="1">
-                    <line x1="0" y1="52" x2="380" y2="52" />
-                    <line x1="0" y1="104" x2="380" y2="104" />
-                    <line x1="0" y1="156" x2="380" y2="156" />
-                    <line x1="0" y1="208" x2="380" y2="208" />
-                    <line x1="76" y1="0" x2="76" y2="260" />
-                    <line x1="152" y1="0" x2="152" y2="260" />
-                    <line x1="228" y1="0" x2="228" y2="260" />
-                    <line x1="304" y1="0" x2="304" y2="260" />
-                  </g>
-                  <path d="M48 250 L296 12" stroke="#334155" strokeWidth="26" strokeLinecap="round" />
-                  <path d="M48 250 L296 12" stroke="rgba(226,232,240,0.45)" strokeWidth="2" strokeDasharray="6 6" />
-                  <path d="M20 88 L360 184" stroke="#1e293b" strokeWidth="16" />
-                  <text
-                    x="128"
-                    y="194"
-                    transform="rotate(-43 128 194)"
-                    fill="#cbd5e1"
-                    fontSize="11"
-                    fontWeight="700"
-                    letterSpacing="0.14em"
-                  >
-                    UL. TARGOWA
-                  </text>
-                  <circle cx="196" cy="112" r="30" fill="rgba(212,175,55,0.18)" />
-                  <circle cx="196" cy="112" r="14" fill="#e7c667" stroke="#ffffff" strokeWidth="3" />
-                  <rect x="216" y="88" width="144" height="48" rx="10" fill="rgba(15,23,42,0.94)" stroke="#e7c667" strokeWidth="1.4" />
-                  <text x="228" y="109" fill="#ffffff" fontSize="11.5" fontWeight="700">
-                    BM CLINIC
-                  </text>
-                  <text x="228" y="125" fill="#cbd5e1" fontSize="10">
-                    ul. Targowa 44 · Parking P
-                  </text>
-                </svg>
-                <div className={`flex items-center justify-between text-xs font-semibold ${t.muted}`}>
-                  <span>📍 Metro Dworzec Wileński (4 min)</span>
-                  <span>🅿️ Bezpłatny parking</span>
-                </div>
-              </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/brand/maps/targowa-44-obsidian-gold.webp?v=7"
+                    alt="Mapa dojazdu do BM Clinic przy ul. Targowej 44 w Warszawie"
+                    width={1200}
+                    height={680}
+                    className="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
+                <div className="flex items-center justify-between px-1.5 text-xs font-semibold text-[#e8dcc2]">
+                  <span className="inline-flex items-center gap-1.5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/brand/maps/gold-pin-3d.svg?v=7" alt="" width={16} height={16} className="h-4 w-4 object-contain" />
+                    <span>Metro Dworzec Wileński (4 min)</span>
+                  </span>
+                  <span className="text-[#e7c667]">Bezpłatny parking P</span>
+                </div></div>
             </div>
           </div>
         </div>

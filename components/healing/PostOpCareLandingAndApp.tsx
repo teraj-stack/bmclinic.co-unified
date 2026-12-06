@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
 import type { CheckInSlot, MascotId, PlushReminderCharacter } from '@/lib/healingCareStore';
 
 export type CareSpecialtyId = 'proktologia' | 'flebologia' | 'chirurgia' | 'medycyna-estetyczna';
@@ -877,8 +878,8 @@ function MustacheClockRosetta({
   // Większy promień rozstrzelenia (42.5%), dzięki czemu 6 przycisków po lewej i 6 po prawej nigdy na siebie nie nachodzi!
   const getPosPct = (angleDeg: number) => {
     const rad = ((angleDeg - 90) * Math.PI) / 180;
-    const radiusX = 41.5;
-    const radiusY = 42.5;
+    const radiusX = 41.8;
+    const radiusY = 42.8;
     return {
       left: `${50 + radiusX * Math.cos(rad)}%`,
       top: `${50 + radiusY * Math.sin(rad)}%`,
@@ -906,7 +907,7 @@ function MustacheClockRosetta({
       {/* Powiększona, rozstrzelona rozeta: 460px wysokości na telefonie, 540px na szerszym ekranie */}
       <div
         className={`relative mx-auto w-full select-none ${
-          compactMobile ? 'h-[455px] max-w-[400px]' : 'h-[465px] sm:h-[540px] max-w-[540px]'
+          compactMobile ? 'h-[490px] max-w-[435px]' : 'h-[505px] sm:h-[600px] max-w-[600px]'
         }`}
       >
         <svg
@@ -1061,7 +1062,7 @@ function MustacheClockRosetta({
               onClick={() => onSelectPain(node.score)}
               style={pos}
               aria-label={node.detailLabel}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 min-w-[82px] sm:min-w-[98px] px-2 py-1 rounded-2xl flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`absolute -translate-x-1/2 -translate-y-1/2 min-w-[94px] sm:min-w-[122px] px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl flex items-center gap-2 shadow-sm transition-all cursor-pointer ${
                 active
                   ? lowerZone
                     ? 'sg-jewel-rose scale-105 z-20'
@@ -1071,8 +1072,8 @@ function MustacheClockRosetta({
                     : 'sg-chip-pistachio hover:scale-105 z-10'
               }`}
             >
-              <span className="text-[22px] sm:text-[26px] leading-none shrink-0">{node.face}</span>
-              <span className="text-[10px] sm:text-[11px] font-bold leading-tight text-left">
+              <span className="text-[24px] sm:text-[30px] leading-none shrink-0">{node.face}</span>
+              <span className="text-[11px] sm:text-[12.5px] font-bold leading-tight text-left">
                 {node.shortLabel}
               </span>
             </button>
@@ -1091,7 +1092,7 @@ function MustacheClockRosetta({
               onClick={() => onSelectWorry(node.score)}
               style={pos}
               aria-label={node.detailLabel}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 min-w-[82px] sm:min-w-[98px] px-2 py-1 rounded-2xl flex items-center justify-end gap-1.5 transition-all cursor-pointer ${
+              className={`absolute -translate-x-1/2 -translate-y-1/2 min-w-[94px] sm:min-w-[122px] px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl flex items-center justify-end gap-2 shadow-sm transition-all cursor-pointer ${
                 active
                   ? lowerZone
                     ? 'sg-jewel-rose scale-105 z-20'
@@ -1101,10 +1102,10 @@ function MustacheClockRosetta({
                     : 'sg-chip-pistachio hover:scale-105 z-10'
               }`}
             >
-              <span className="text-[10px] sm:text-[11px] font-bold leading-tight text-right">
+              <span className="text-[11px] sm:text-[12.5px] font-bold leading-tight text-right">
                 {node.shortLabel}
               </span>
-              <span className="text-[22px] sm:text-[26px] leading-none shrink-0">{node.face}</span>
+              <span className="text-[24px] sm:text-[30px] leading-none shrink-0">{node.face}</span>
             </button>
           );
         })}
@@ -1479,6 +1480,31 @@ export default function PostOpCareLandingAndApp({
   const [nameValidationPrompt, setNameValidationPrompt] = useState(false);
   const [feedback, setFeedback] = useState<{ message: string; escalated: boolean } | null>(null);
   const [phonePreviewMode, setPhonePreviewMode] = useState(false);
+  const [deferredPwaPrompt, setDeferredPwaPrompt] = useState<any>(null);
+  const [pwaModalOpen, setPwaModalOpen] = useState(false);
+
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw-safeheal.js').catch(() => {});
+    }
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredPwaPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    return () => window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+  }, []);
+
+  async function handleInstallSafeHealPwa() {
+    if (deferredPwaPrompt && typeof deferredPwaPrompt.prompt === 'function') {
+      try {
+        await deferredPwaPrompt.prompt();
+        setDeferredPwaPrompt(null);
+        return;
+      } catch {}
+    }
+    setPwaModalOpen(true);
+  }
   const [milenkaCustomPhoto, setMilenkaCustomPhoto] = useState<string | null>(null);
 
   const [morningSentToday, setMorningSentToday] = useState(false);
@@ -1967,12 +1993,20 @@ export default function PostOpCareLandingAndApp({
             >
               ← BM Clinic
             </Link>
-            <span className="font-[family-name:var(--font-fraunces)] text-base sm:text-xl font-normal text-[#231C3D]">
-              😊 Spokojne Gojenie
+            <span className="font-[family-name:var(--font-fraunces)] text-base sm:text-xl font-semibold text-[#231C3D]">
+              😊 SafeHeal <span className="text-xs sm:text-sm font-normal text-[#4B436B]">· Spokojne Gojenie</span>
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <LanguageTogglePill lightSurface />
+            <button
+              type="button"
+              onClick={handleInstallSafeHealPwa}
+              className="sg-jewel-pistachio inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-1 text-xs font-bold cursor-pointer"
+            >
+              📲 Zainstaluj SafeHeal
+            </button>
             <button
               type="button"
               onClick={handleOpenQrPreview}
@@ -2573,23 +2607,92 @@ export default function PostOpCareLandingAndApp({
             id="pobierz-aplikacje"
             className="sg-glass-surface rounded-[28px] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
-            <div>
-              <h2 className="font-[family-name:var(--font-fraunces)] text-xl font-normal text-[#1E1638]">
-                📲 Zapisz „Spokojne Gojenie” w telefonie
+            <div className="space-y-1">
+              <h2 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold text-[#1E1638]">
+                📲 Zainstaluj aplikację „SafeHeal” na ekranie telefonu
               </h2>
               <p className="text-xs sm:text-sm text-[#4B436B]">
-                Wszystkie 4 działy, Pani Jadwiga, tarcza 10:10 i 9-dniowy wykres pod ręką.
+                Działa pełnoekranowo z ikony na telefonie (iOS / Android) i łączy się w czasie rzeczywistym z bazą danych BM Clinic oraz opieką Pani Milenki.
               </p>
             </div>
 
-            <a
-              href="/api/healing-care/app-bundle"
-              download="Spokojne-Gojenie-BM-Clinic.html"
-              className="sg-jewel-pistachio inline-flex min-h-[48px] w-full sm:w-auto shrink-0 items-center justify-center gap-2 px-6 py-2.5 text-sm font-bold no-underline"
-            >
-              📲 Pobierz aplikację
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
+              <button
+                type="button"
+                onClick={handleInstallSafeHealPwa}
+                className="sg-jewel-pistachio inline-flex min-h-[48px] flex-1 sm:flex-initial items-center justify-center gap-2 px-6 py-2.5 text-sm font-bold cursor-pointer"
+              >
+                📲 Dodaj SafeHeal do telefonu
+              </button>
+              <a
+                href="/api/healing-care/app-bundle"
+                download="SafeHeal-BM-Clinic.html"
+                className="sg-chip inline-flex min-h-[48px] items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold no-underline"
+              >
+                ⬇️ Plik skrótu HTML
+              </a>
+            </div>
           </section>
+
+          {pwaModalOpen && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-sm p-4"
+              onClick={() => setPwaModalOpen(false)}
+            >
+              <div
+                className="sg-glass-surface max-w-md w-full rounded-[28px] p-6 space-y-4 text-[#1E1638]"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/brand/icons/safeheal-192.png" alt="SafeHeal" width={48} height={48} className="h-12 w-12 rounded-2xl shadow-md" />
+                    <div>
+                      <h3 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold">SafeHeal · BM Clinic</h3>
+                      <p className="text-xs text-[#4B436B]">Aplikacja przeglądarkowa spójna z bazą kliniki</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPwaModalOpen(false)}
+                    className="sg-chip h-9 w-9 flex items-center justify-center text-sm font-bold cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="space-y-3 text-xs sm:text-sm leading-relaxed">
+                  <div className="rounded-2xl bg-white/85 border border-white p-3.5 space-y-1">
+                    <strong className="block text-[#1D6B48]">🍏 iPhone / iPad (Safari):</strong>
+                    <p>1. Stuknij ikonę <strong>Udostępnij ⬆️</strong> na dolnym pasku przeglądarki.</p>
+                    <p>2. Wybierz <strong>„Dodaj do ekranu początkowego” ➕</strong> i zatwierdź.</p>
+                  </div>
+                  <div className="rounded-2xl bg-white/85 border border-white p-3.5 space-y-1">
+                    <strong className="block text-[#1D6B48]">🤖 Android (Chrome / Samsung):</strong>
+                    <p>1. Stuknij menu <strong>⋮</strong> w prawym górnym rogu przeglądarki.</p>
+                    <p>2. Wybierz <strong>„Zainstaluj aplikację”</strong> lub <strong>„Dodaj do ekranu głównego”</strong>.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <a
+                    href="/api/healing-care/app-bundle"
+                    download="SafeHeal-BM-Clinic.html"
+                    className="sg-chip px-4 py-2.5 text-xs font-bold no-underline"
+                  >
+                    ⬇️ Pobierz plik SafeHeal.html
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setPwaModalOpen(false)}
+                    className="sg-jewel-pistachio px-5 py-2.5 text-xs font-bold cursor-pointer"
+                  >
+                    Gotowe ✓
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

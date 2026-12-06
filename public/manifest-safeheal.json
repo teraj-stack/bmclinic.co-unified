@@ -1,0 +1,27 @@
+{
+  "id": "/prowadzenie-gojenia",
+  "name": "SafeHeal — Opieka Pozabiegowa BM Clinic (PL / EN)",
+  "short_name": "SafeHeal",
+  "description": "Przeglądarkowa aplikacja mobilna opieki pozabiegowej BM Clinic połączona na żywo z bazą kliniki. Tarcza 10:10, wskazówki dzień po dniu i kontakt z Panią Milenką.",
+  "start_url": "/prowadzenie-gojenia?pwa=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef8f2",
+  "theme_color": "#1d6b48",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "/brand/icons/safeheal-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/icons/safeheal-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
 import {
   LandingSection2DoctorBujok,
   LandingSection3HowVisitLooks,
@@ -426,7 +427,8 @@ export default function ProktologiaLandingClient() {
               <ArrowLeft className="h-4 w-4" />
               <span>Strona główna</span>
             </Link>
-            <BujokMonogramLogo
+            <LanguageTogglePill lightSurface={false} />
+              <BujokMonogramLogo
               variant="dark"
               size="sm"
               showWordmark={true}

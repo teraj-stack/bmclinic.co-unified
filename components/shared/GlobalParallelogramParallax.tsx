@@ -17,7 +17,6 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
 
   // Landing Pages z motywem wektorowym 3D ze Sklepu (Obsydian + Czarne Szkło)
   if (
-    path.startsWith('/lp/chirurgia-ogolna') ||
     path.startsWith('/lp/medycyna-estetyczna') ||
     path.startsWith('/bmclinics-ai') ||
     path.startsWith('/rozwiazania') ||
@@ -48,10 +47,17 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
     };
   }
 
+  if (path.startsWith('/lp/flebologia')) {
+    return {
+      id: 'flebologia-deep',
+      svgUrl: "url('/brand/parallax/facets-flebologia-deep.svg?v=9')",
+      baseColor: '#202556',
+    };
+  }
+
   if (
     path.startsWith('/flebologia') ||
-    path.startsWith('/uslugi/zylaki-naczynka') ||
-    path.startsWith('/lp/flebologia')
+    path.startsWith('/uslugi/zylaki-naczynka')
   ) {
     return {
       id: 'flebologia-lavender',
@@ -60,11 +66,11 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
     };
   }
 
-  if (path.startsWith('/uslugi/chirurgia-ogolna')) {
+  if (path.startsWith('/uslugi/chirurgia-ogolna') || path.startsWith('/lp/chirurgia-ogolna')) {
     return {
       id: 'chirurgia-champagne',
-      svgUrl: "url('/brand/parallax/facets-chirurgia-champagne.svg?v=8')",
-      baseColor: '#fbeae0',
+      svgUrl: "url('/brand/parallax/facets-chirurgia-champagne.svg?v=12')",
+      baseColor: '#fafbfe',
     };
   }
 

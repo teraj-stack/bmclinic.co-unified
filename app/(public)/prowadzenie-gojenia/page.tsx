@@ -1,9 +1,20 @@
+import type { Metadata } from 'next';
 import PostOpCareLandingAndApp from '@/components/healing/PostOpCareLandingAndApp';
 
-export const metadata = {
-  title: 'Spokojne Gojenie — Aplikacja Opieki Pozabiegowej Milenki | BM Clinic',
+export const metadata: Metadata = {
+  title: 'SafeHeal (Spokojne Gojenie) — Aplikacja Opieki Pozabiegowej | BM Clinic',
   description:
-    'Ciepła, spokojna aplikacja mobilna do opieki po zabiegach proktologicznych w BM Clinic: opieka Milenki, Kalendarz Gojenia, 4 maskotki, skale obrazkowe i Pętla Wzmożonej Opieki.',
+    'SafeHeal — przeglądarkowa aplikacja mobilna opieki pozabiegowej BM Clinic połączona z bazą danych kliniki (PL / EN). Tarcza 10:10, Pani Jadwiga, kalendarz 9 dni i kontakt z Panią Milenką.',
+  manifest: '/manifest-safeheal.json',
+  appleWebApp: {
+    capable: true,
+    title: 'SafeHeal',
+    statusBarStyle: 'default',
+  },
+  icons: {
+    icon: '/brand/icons/safeheal-192.png',
+    apple: '/brand/icons/safeheal-apple-touch.png',
+  },
 };
 
 export default function ProwadzenieGojeniaPage() {

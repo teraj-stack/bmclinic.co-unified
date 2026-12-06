@@ -174,12 +174,20 @@ export default function SiteFooter() {
                   Kontakt &amp; Godziny
                 </h3>
                 <div className="space-y-2.5 text-sm font-light">
-                  <Link href="/kontakt" className="site-footer-link flex items-start gap-2.5 transition">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--metal-gold)]" />
+                  <Link href="/kontakt#mapa-dojazdu" className="site-footer-link group flex items-start gap-2.5 transition">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/brand/maps/gold-pin-3d.svg?v=7"
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="mt-0.5 h-5 w-5 shrink-0 object-contain transition-transform group-hover:scale-110"
+                    />
                     <span>
-                      ul. Targowa 44
-                      <br />
-                      Warszawa
+                      ul. Targowa 44, Warszawa
+                      <span className="mt-0.5 block text-[11px] font-medium text-[var(--metal-gold)]">
+                        Otwórz czarno-złotą mapę dojazdu ↗
+                      </span>
                     </span>
                   </Link>
                   <div className="flex items-center gap-2.5">

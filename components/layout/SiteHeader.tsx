@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import CartIndicator from '@/components/cart/CartIndicator';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
 import { Phone, Calendar, Menu, X } from 'lucide-react';
 
 function PatientZoneHeartIcon({ className }: { className?: string }) {
@@ -101,10 +102,10 @@ export default function SiteHeader() {
             <Link
               href="/prowadzenie-gojenia"
               className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1.5 text-[12px] font-semibold text-emerald-100 transition hover:border-emerald-300/60 hover:bg-emerald-500/25"
-              title="Aplikacja opieki pozabiegowej Milenki — Spokojne Gojenie"
+              title="SafeHeal — Aplikacja opieki pozabiegowej BM Clinic"
             >
               <span aria-hidden="true">😊</span>
-              <span className="hidden sm:inline">Spokojne Gojenie</span>
+              <span className="hidden sm:inline">SafeHeal · Gojenie</span>
             </Link>
             <Link
               href="/strefa-pacjenta"
@@ -116,6 +117,8 @@ export default function SiteHeader() {
               </span>
               <span className="hidden 2xl:inline">Strefa Pacjenta</span><span className="hidden sm:inline 2xl:hidden">Strefa</span>
             </Link>
+
+            <LanguageTogglePill />
 
             <CartIndicator />
 

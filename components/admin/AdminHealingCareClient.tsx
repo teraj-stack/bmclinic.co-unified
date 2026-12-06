@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type {
   CarePhoneFollowUp,
@@ -73,6 +73,31 @@ export default function AdminHealingCareClient({
   const [noteByJourney, setNoteByJourney] = useState<Record<string, string>>({});
   const [exemptionNoteByJourney, setExemptionNoteByJourney] = useState<Record<string, string>>({});
   const [specFilter, setSpecFilter] = useState<string>('all');
+  const [deferredMilenkaPwa, setDeferredMilenkaPwa] = useState<any>(null);
+  const [milenkaPwaOpen, setMilenkaPwaOpen] = useState(false);
+
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw-safeheal.js').catch(() => {});
+    }
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setDeferredMilenkaPwa(e);
+    };
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
+  }, []);
+
+  async function handleInstallMilenkaApp() {
+    if (deferredMilenkaPwa && typeof deferredMilenkaPwa.prompt === 'function') {
+      try {
+        await deferredMilenkaPwa.prompt();
+        setDeferredMilenkaPwa(null);
+        return;
+      } catch {}
+    }
+    setMilenkaPwaOpen(true);
+  }
 
   const filteredJourneys =
     specFilter === 'all' ? journeys : journeys.filter((j) => j.specialty === specFilter);
@@ -158,13 +183,20 @@ export default function AdminHealingCareClient({
             BAZA 2 (`bm_healing_care_db`) · Koordynacja Opieki Pozabiegowej Milenki
           </p>
           <h1 className="mt-1 text-2xl font-semibold">
-            😊 Spokojne Gojenie &amp; Rozpoznawanie Działów po Ikonach Milenki
+            😊 SafeHeal PRO · Kokpit Milenki (iOS &amp; Android)
           </h1>
           <p className="text-sm text-slate-300">
             Każdy dział ma własną, wyłączną ikonę wiadomości (🍑 Proktologia · 🐹 Chirurgia · 💐/🥀 Medycyna Estetyczna · 🧸 Flebologia), a o zmianie opatrunku i toalecie rany przypominają ciepłe dziecięce pluszaki (🧸 Miś i 🐹 Chomiczek).
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onClick={handleInstallMilenkaApp}
+            className="rounded-xl border border-amber-300/60 bg-gradient-to-b from-[#f3d47c] to-[#c79932] px-4 py-2.5 text-sm font-bold text-[#141008] shadow-lg hover:brightness-105 transition cursor-pointer"
+          >
+            📲 Zainstaluj na telefonie Milenki (iOS / Android)
+          </button>
           <Link
             href="/prowadzenie-gojenia"
             className="rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition"
@@ -179,6 +211,57 @@ export default function AdminHealingCareClient({
           </Link>
         </div>
       </div>
+
+      {milenkaPwaOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+          onClick={() => setMilenkaPwaOpen(false)}
+        >
+          <div
+            className="max-w-md w-full rounded-3xl border border-emerald-400/40 bg-[#0d151d] p-6 text-white shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/icons/milenka-192.png" alt="Milenka Care" width={48} height={48} className="h-12 w-12 rounded-2xl" />
+                <div>
+                  <h3 className="text-lg font-bold text-emerald-200">SafeHeal PRO · Telefon Milenki</h3>
+                  <p className="text-xs text-slate-300">Instalacja na iOS oraz Android (spójna z bazą danych)</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMilenkaPwaOpen(false)}
+                className="rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-slate-200">
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 space-y-1">
+                <strong className="block text-emerald-300">🍏 iPhone / iPad (iOS — Safari):</strong>
+                <p>1. Otwórz ten adres (<code>/admin/opieka-gojenie</code>) w Safari na iPhonie Pani Milenki.</p>
+                <p>2. Stuknij <strong>Udostępnij ⬆️</strong> na dole ekranu i wybierz <strong>„Dodaj do ekranu początkowego” ➕</strong>.</p>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 space-y-1">
+                <strong className="block text-emerald-300">🤖 Telefon z Androidem (Chrome / Samsung):</strong>
+                <p>1. Otwórz <code>/admin/opieka-gojenie</code> w Chrome na telefonie Pani Milenki.</p>
+                <p>2. Stuknij menu <strong>⋮</strong> u góry i wybierz <strong>„Zainstaluj aplikację”</strong> (ikona <em>Milenka Care</em> pojawi się na pulpicie).</p>
+              </div>
+            </div>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setMilenkaPwaOpen(false)}
+                className="rounded-xl bg-emerald-400 px-5 py-2 text-xs font-bold text-slate-950 cursor-pointer"
+              >
+                Gotowe ✓
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Szybki klucz ikon dla Milenki + przełącznik filtrów */}
       <div className="flex flex-wrap items-center gap-2">

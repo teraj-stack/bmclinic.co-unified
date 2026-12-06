@@ -1,0 +1,27 @@
+{
+  "id": "/admin/opieka-gojenie",
+  "name": "SafeHeal PRO — Kokpit Opieki Milenki (BM Clinic)",
+  "short_name": "Milenka Care",
+  "description": "Mobilny kokpit koordynatora opieki pozabiegowej Pani Milenki (iOS & Android) — powiadomienia 10:10, 4 działy BM Clinic i kontakt z pacjentami na żywo.",
+  "start_url": "/admin/opieka-gojenie?pwa=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0f16",
+  "theme_color": "#0d221c",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "/brand/icons/milenka-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/icons/milenka-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -38,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <GoogleAdsTagAndConsent />
         <Script src="/bm-unified-shell.js" strategy="afterInteractive" />
         <Script src="/bm-haptic-sound.js" strategy="afterInteractive" />
+        <Script src="/bm-i18n.js" strategy="afterInteractive" />
       </body>
     </html>
   );

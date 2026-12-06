@@ -112,7 +112,7 @@ export default function SocialIconsShowcaseClient() {
               }`}
             >
               <img
-                src={getSocialIconPath(variant.id, 'antigravity', 'webp') + '?v=5'}
+                src={getSocialIconPath(variant.id, 'antigravity', 'webp') + '?v=7'}
                 alt={variant.name}
                 width={44}
                 height={44}
@@ -182,7 +182,7 @@ export default function SocialIconsShowcaseClient() {
           >
             {SOCIAL_APPS.map((app) => {
               const svgUrl = getSocialIconPath(currentVariant.id, app.id, 'svg');
-              const webpUrl = getSocialIconPath(currentVariant.id, app.id, 'webp');
+              const webpUrl = `${getSocialIconPath(currentVariant.id, app.id, 'webp')}?v=7`;
               const pngUrl = getSocialIconPath(currentVariant.id, app.id, 'png');
               return (
                 <div
@@ -195,7 +195,7 @@ export default function SocialIconsShowcaseClient() {
                 >
                   <div className="flex items-center gap-4">
                     <img
-                      src={webpUrl + '?v=5'}
+                      src={webpUrl + '?v=7'}
                       alt={`${app.name} — ${currentVariant.name}`}
                       width={72}
                       height={72}
@@ -322,7 +322,7 @@ export default function SocialIconsShowcaseClient() {
                       }`}
                     >
                       <img
-                        src={getSocialIconPath(variant.id, app.id, 'webp') + '?v=5'}
+                        src={getSocialIconPath(variant.id, app.id, 'webp') + '?v=7'}
                         alt={`${app.name} — ${variant.name}`}
                         width={56}
                         height={56}

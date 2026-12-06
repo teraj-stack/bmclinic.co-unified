@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="vortexBronze" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#f6dec0"/>
+      <stop offset="28%" stop-color="#c89566"/>
+      <stop offset="58%" stop-color="#7c5234"/>
+      <stop offset="84%" stop-color="#d7a77a"/>
+      <stop offset="100%" stop-color="#fbe7cc"/>
+    </linearGradient>
+    <linearGradient id="vortexRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4e2"/>
+      <stop offset="50%" stop-color="#b37f52"/>
+      <stop offset="100%" stop-color="#ffe9cb"/>
+    </linearGradient>
+  </defs>
+  
+      <g transform="rotate(-18 256 256)">
+        <path d="M 256 106 C 336 106 398 166 402 246 C 392 186 338 142 272 146 C 214 150 172 196 176 254 C 160 218 164 166 198 134 C 215 116 235 106 256 106 Z" fill="url(#vortexBronze)" stroke="url(#vortexRim)" stroke-width="2.2"/>
+      </g>
+      <g transform="rotate(54 256 256)">
+        <path d="M 256 106 C 336 106 398 166 402 246 C 392 186 338 142 272 146 C 214 150 172 196 176 254 C 160 218 164 166 198 134 C 215 116 235 106 256 106 Z" fill="url(#vortexBronze)" stroke="url(#vortexRim)" stroke-width="2.2"/>
+      </g>
+      <g transform="rotate(126 256 256)">
+        <path d="M 256 106 C 336 106 398 166 402 246 C 392 186 338 142 272 146 C 214 150 172 196 176 254 C 160 218 164 166 198 134 C 215 116 235 106 256 106 Z" fill="url(#vortexBronze)" stroke="url(#vortexRim)" stroke-width="2.2"/>
+      </g>
+      <g transform="rotate(198 256 256)">
+        <path d="M 256 106 C 336 106 398 166 402 246 C 392 186 338 142 272 146 C 214 150 172 196 176 254 C 160 218 164 166 198 134 C 215 116 235 106 256 106 Z" fill="url(#vortexBronze)" stroke="url(#vortexRim)" stroke-width="2.2"/>
+      </g>
+      <g transform="rotate(270 256 256)">
+        <path d="M 256 106 C 336 106 398 166 402 246 C 392 186 338 142 272 146 C 214 150 172 196 176 254 C 160 218 164 166 198 134 C 215 116 235 106 256 106 Z" fill="url(#vortexBronze)" stroke="url(#vortexRim)" stroke-width="2.2"/>
+      </g>
+</svg>

@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, ArrowRight, Calendar, Compass, Sparkles } from 'lucide-react';
 import SystematizedSolutionsExplorer from '@/components/bmclinics-ai/SystematizedSolutionsExplorer';
+import BrandAiVortexIcon from '@/components/brand/BrandAiVortexIcon';
 
 interface BmClinicsAiHostClientProps {
   initialRoute?: string;
@@ -95,8 +96,8 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
           <div className="grid gap-6 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#e7c667]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>BM Clinic · Medycyna Estetyczna Warszawa</span>
+                <BrandAiVortexIcon className="h-4 w-4" size={16} />
+                <span>BM Clinic AI · Medycyna Estetyczna Warszawa</span>
               </div>
 
               <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-normal leading-[1.1] text-white">

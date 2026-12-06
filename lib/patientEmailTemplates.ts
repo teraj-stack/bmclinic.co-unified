@@ -94,7 +94,7 @@ export function buildPatientWelcomeEmail(input: WelcomeInput) {
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#14171f;border:1px solid rgba(212,175,55,0.38);border-radius:18px;overflow:hidden;">
     <tr>
       <td style="padding:28px 32px;background:linear-gradient(135deg,#0b0c10 0%,#1a1d26 100%);border-bottom:1px solid rgba(212,175,55,0.3);">
-        <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#d4af37;font-weight:700;">BM CLINIC · WARSZAWA WILANÓW</div>
+        <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#d4af37;font-weight:700;">BM CLINIC · UL. TARGOWA 44, WARSZAWA</div>
         <h1 style="margin:10px 0 0;font-size:22px;line-height:1.35;color:#f6ecd7;font-family:Georgia,serif;">
           ${isShop ? 'Aktywowano Konto Sklepu & E-Voucherów' : `Dzień dobry, ${safeName}`}
         </h1>
@@ -132,6 +132,7 @@ export function buildPatientWelcomeEmail(input: WelcomeInput) {
 }
 
 export function buildVisitBookingWelcomeEmail(input: VisitBookingEmailInput) {
+  const origin = (process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
   const safeName = input.patientName?.trim() || 'Pacjencie';
   const dateFormatted = formatVisitDatePl(input.start);
   const subject = `BM Clinic — Witamy i potwierdzamy zapis na wizytę (${dateFormatted})`;
@@ -169,8 +170,16 @@ export function buildVisitBookingWelcomeEmail(input: VisitBookingEmailInput) {
           <a href="https://bmclinic.net/strefa-pacjenta" style="display:inline-block;margin:0 10px 10px 0;padding:12px 20px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
             Przewodnik przed wizytą (Strefa Pacjenta) →
           </a>
-          <a href="https://bmclinic.net/prowadzenie-gojenia" style="display:inline-block;margin:0 0 10px 0;padding:12px 18px;background:#1c3d30;border:1px solid rgba(154,230,180,0.45);color:#d9f9e6;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
-            😊 Poznaj aplikację Spokojne Gojenie →
+          <a href="${origin}/prowadzenie-gojenia" style="display:inline-block;margin:0 0 10px 0;padding:12px 18px;background:#1c3d30;border:1px solid rgba(154,230,180,0.45);color:#d9f9e6;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
+            Poznaj aplikację Spokojne Gojenie →
+          </a>
+        </div>
+        <div style="margin:14px 0 4px;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,55,0.45);background:#080706;">
+          <a href="${origin}/kontakt#mapa-dojazdu" target="_blank" rel="noopener" style="display:block;text-decoration:none;">
+            <img src="${origin}/brand/maps/targowa-44-obsidian-gold.png" alt="Mapa dojazdu — BM Clinic, ul. Targowa 44, Warszawa" width="536" style="display:block;width:100%;height:auto;border:0;" />
+            <div style="padding:11px 16px;background:#141009;color:#f5d88e;font-size:12px;font-weight:700;text-align:center;">
+              Mapa dojazdu i bezpłatny parking · ul. Targowa 44, Warszawa →
+            </div>
           </a>
         </div>
       </td>

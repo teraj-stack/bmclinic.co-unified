@@ -9,10 +9,9 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Phone,
-  ShieldCheck,
 } from 'lucide-react';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
 import {
   LandingSection2DoctorBujok,
@@ -94,13 +93,13 @@ const SURGERY_TILES: SurgeryTile[] = [
   },
   {
     id: 'kontrola-i-opieka',
-    code: '06 · Spokojne Gojenie 🩹',
+    code: '06 · SafeHeal · Spokojne Gojenie',
     title: 'Kontrola i opieka po zabiegu',
-    subtitle: 'Spokojny powrót do aktywności · Aplikacja Milenki ↗',
+    subtitle: 'Spokojny powrót do aktywności',
     graphicKind: 'care',
     clinicalDetail:
-      'Zmiana opatrunków, zdjęcie szwów, ocena blizny oraz codzienne wsparcie w aplikacji Pani Milenki z wykresem gojenia i przypomnieniami pielęgnacyjnymi.',
-    anesthesiaAndTime: 'Kontrola lekarska + Aplikacja Spokojne Gojenie (Chirurgia Ogólna).',
+      'Zmiana opatrunków, zdjęcie szwów, ocena blizny oraz codzienne wsparcie w aplikacji opieki pozabiegowej z wykresem gojenia i przypomnieniami.',
+    anesthesiaAndTime: 'Kontrola lekarska + Aplikacja SafeHeal · Spokojne Gojenie (Chirurgia Ogólna).',
     aftercareNote: 'Możliwość bezpiecznego przesłania zdjęcia gojącej się rany do oceny zespołu.',
     externalHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
   },
@@ -121,194 +120,306 @@ const SURGERY_FAQS = [
   },
   {
     q: 'Jak długo czeka się na wynik badania histopatologicznego?',
-    a: 'Każde wycięte chirurgicznie znamię lub niepokojąca zmiana skórna trafia do badania histopatologicznego. Na wynik czeka się zazwyczaj od 2 do 3 tygodni — po otrzymaniu opisu lekarz omawia go z pacjentem i przekazuje dalsze zalecenia.',
-  },
-  {
-    q: 'Kiedy zmiana skórna wymaga pilnej oceny (zasada ABCDE)?',
-    a: 'Pilnej oceny wymagają znamiona wykazujące asymetrię (A), nierówne brzegi (B), niejednolity kolor (C), średnicę powyżej 6 mm (D) lub szybką zmianę wyglądu, swędzenie bądź krwawienie (E).',
-  },
-  {
-    q: 'Czy po drobnym zabiegu chirurgicznym można tego samego dnia wrócić do domu?',
-    a: 'Tak — wszystkie zabiegi wykonujemy w trybie chirurgii jednego dnia w znieczuleniu miejscowym. Bezpośrednio po założeniu opatrunku i przekazaniu zaleceń pacjent wraca do domu.',
+    a: 'Każde wycięte chirurgicznie znamię lub wymagająca weryfikacji zmiana skórna trafia do badania histopatologicznego. Na wynik czeka się zazwyczaj od 2 do 3 tygodni — po otrzymaniu opisu lekarz omawia go z pacjentem i przekazuje dalsze zalecenia.',
   },
 ];
 
 function HeroGlassCrossGraphic() {
   return (
-    <div className="relative mx-auto flex h-64 w-full max-w-[360px] items-center justify-center sm:h-72">
-      <svg viewBox="0 0 360 320" className="h-full w-full drop-shadow-[0_24px_48px_rgba(241,168,132,0.28)]" aria-hidden="true">
+    <div className="relative mx-auto flex h-72 w-full max-w-[390px] items-center justify-center sm:h-80">
+      <svg
+        viewBox="0 0 380 340"
+        className="h-full w-full drop-shadow-[0_26px_46px_rgba(218,176,196,0.34)]"
+        aria-hidden="true"
+      >
         <defs>
-          <radialGradient id="chirCrossHalo" cx="52%" cy="48%" r="52%">
-            <stop offset="0%" stopColor="#fbd3bd" stopOpacity="0.48" />
-            <stop offset="48%" stopColor="#c97d5d" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#05080e" stopOpacity="0" />
+          <radialGradient id="chirCrossHaloLight" cx="54%" cy="50%" r="54%">
+            <stop offset="0%" stopColor="#e8dff7" stopOpacity="0.82" />
+            <stop offset="52%" stopColor="#f5eae2" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#fbf8f6" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="chirCrossBody" x1="15%" y1="10%" x2="85%" y2="90%">
-            <stop offset="0%" stopColor="#fff9f5" stopOpacity="0.96" />
-            <stop offset="45%" stopColor="#f8dfd1" stopOpacity="0.88" />
-            <stop offset="100%" stopColor="#e8a788" stopOpacity="0.84" />
+          <linearGradient id="chirLobeBack" x1="12%" y1="8%" x2="88%" y2="92%">
+            <stop offset="0%" stopColor="#e9e2f6" stopOpacity="0.82" />
+            <stop offset="56%" stopColor="#f4e6ee" stopOpacity="0.68" />
+            <stop offset="100%" stopColor="#f6e7dc" stopOpacity="0.42" />
           </linearGradient>
-          <linearGradient id="chirCrossRim" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop offset="55%" stopColor="#f5baa0" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#c86d49" stopOpacity="0.85" />
+          <linearGradient id="chirCrossExtrude" x1="15%" y1="15%" x2="90%" y2="92%">
+            <stop offset="0%" stopColor="#e2ddf2" stopOpacity="0.9" />
+            <stop offset="52%" stopColor="#f3e2d8" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#ebbda3" stopOpacity="0.92" />
           </linearGradient>
-          <radialGradient id="chirSphere" cx="35%" cy="30%" r="65%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop offset="52%" stopColor="#ebd8f5" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#e59c7b" stopOpacity="0.55" />
+          <linearGradient id="chirCrossFace" x1="14%" y1="10%" x2="86%" y2="90%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.97" />
+            <stop offset="55%" stopColor="#f7f2f8" stopOpacity="0.94" />
+            <stop offset="100%" stopColor="#fdf6f2" stopOpacity="0.97" />
+          </linearGradient>
+          <linearGradient id="chirCrossRimLight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="58%" stopColor="#f3d5c6" />
+            <stop offset="100%" stopColor="#eca67f" />
+          </linearGradient>
+          <radialGradient id="chirDropletLight" cx="32%" cy="28%" r="68%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
+            <stop offset="58%" stopColor="#e3dcf3" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#f5c6a8" stopOpacity="0.72" />
           </radialGradient>
         </defs>
 
-        <circle cx="185" cy="158" r="142" fill="url(#chirCrossHalo)" />
+        <circle cx="196" cy="172" r="154" fill="url(#chirCrossHaloLight)" />
 
-        {/* Soft translucent backdrop lobe */}
+        {/* Soft organic frosted-pearl backdrop forms matching mockup */}
         <ellipse
           cx="166"
-          cy="168"
-          rx="102"
-          ry="92"
-          transform="rotate(-18 166 168)"
-          fill="url(#chirSphere)"
-          opacity="0.34"
+          cy="176"
+          rx="114"
+          ry="98"
+          transform="rotate(-22 166 176)"
+          fill="url(#chirLobeBack)"
+        />
+        <ellipse
+          cx="236"
+          cy="226"
+          rx="74"
+          ry="58"
+          transform="rotate(18 236 226)"
+          fill="url(#chirLobeBack)"
+          opacity="0.72"
         />
 
-        {/* 3D Extruded Warm Rim Shadow of Cross */}
+        {/* 3D Warm Peach-Apricot Extruded Bevel of Cross */}
         <path
-          d="M156 54 H222 A18 18 0 0 1 240 72 V120 H288 A18 18 0 0 1 306 138 V204 A18 18 0 0 1 288 222 H240 V270 A18 18 0 0 1 222 288 H156 A18 18 0 0 1 138 270 V222 H90 A18 18 0 0 1 72 204 V138 A18 18 0 0 1 90 120 H138 V72 A18 18 0 0 1 156 54 Z"
-          transform="translate(8, 8)"
-          fill="#d98763"
-          opacity="0.45"
+          d="M162 56 H228 A18 18 0 0 1 246 74 V122 H294 A18 18 0 0 1 312 140 V206 A18 18 0 0 1 294 224 H246 V272 A18 18 0 0 1 228 290 H162 A18 18 0 0 1 144 272 V224 H96 A18 18 0 0 1 78 206 V140 A18 18 0 0 1 96 122 H144 V74 A18 18 0 0 1 162 56 Z"
+          transform="translate(11, 11)"
+          fill="url(#chirCrossExtrude)"
         />
 
-        {/* Main 3D Frosted Glass Medical Cross (+) */}
+        {/* Main 3D Frosted Milky-Glass Medical Cross (+) */}
         <path
-          d="M156 54 H222 A18 18 0 0 1 240 72 V120 H288 A18 18 0 0 1 306 138 V204 A18 18 0 0 1 288 222 H240 V270 A18 18 0 0 1 222 288 H156 A18 18 0 0 1 138 270 V222 H90 A18 18 0 0 1 72 204 V138 A18 18 0 0 1 90 120 H138 V72 A18 18 0 0 1 156 54 Z"
-          fill="url(#chirCrossBody)"
-          stroke="url(#chirCrossRim)"
-          strokeWidth="3"
+          d="M162 56 H228 A18 18 0 0 1 246 74 V122 H294 A18 18 0 0 1 312 140 V206 A18 18 0 0 1 294 224 H246 V272 A18 18 0 0 1 228 290 H162 A18 18 0 0 1 144 272 V224 H96 A18 18 0 0 1 78 206 V140 A18 18 0 0 1 96 122 H144 V74 A18 18 0 0 1 162 56 Z"
+          fill="url(#chirCrossFace)"
+          stroke="url(#chirCrossRimLight)"
+          strokeWidth="2.6"
         />
 
-        {/* Inner specular bevel */}
+        {/* Inner specular glass highlight */}
         <path
-          d="M160 64 H218 A12 12 0 0 1 230 76 V130 H284 A12 12 0 0 1 296 142 V200 A12 12 0 0 1 284 212 H230 V266 A12 12 0 0 1 218 278 H160 A12 12 0 0 1 148 266 V212 H94 A12 12 0 0 1 82 200 V142 A12 12 0 0 1 94 130 H148 V76 A12 12 0 0 1 160 64 Z"
+          d="M166 66 H224 A12 12 0 0 1 236 78 V132 H290 A12 12 0 0 1 302 144 V202 A12 12 0 0 1 290 214 H236 V268 A12 12 0 0 1 224 280 H166 A12 12 0 0 1 154 268 V214 H100 A12 12 0 0 1 88 202 V144 A12 12 0 0 1 100 132 H154 V78 A12 12 0 0 1 166 66 Z"
           fill="none"
           stroke="#ffffff"
-          strokeOpacity="0.78"
-          strokeWidth="1.8"
+          strokeOpacity="0.92"
+          strokeWidth="2"
         />
 
-        {/* Floating 3D glass droplets */}
-        <circle cx="96" cy="248" r="24" fill="url(#chirSphere)" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="1.5" />
-        <circle cx="282" cy="78" r="14" fill="url(#chirSphere)" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="1.2" />
+        {/* Floating translucent glass capsules/droplets */}
+        <ellipse
+          cx="104"
+          cy="258"
+          rx="26"
+          ry="34"
+          transform="rotate(-28 104 258)"
+          fill="url(#chirDropletLight)"
+          stroke="#ffffff"
+          strokeOpacity="0.85"
+          strokeWidth="1.6"
+        />
+        <circle
+          cx="296"
+          cy="82"
+          r="15"
+          fill="url(#chirDropletLight)"
+          stroke="#ffffff"
+          strokeOpacity="0.85"
+          strokeWidth="1.3"
+        />
       </svg>
     </div>
   );
 }
 
-function TileIllustration({ kind }: { kind: SurgeryTile['graphicKind'] }) {
+function TileLineIcon({ kind }: { kind: SurgeryTile['graphicKind'] }) {
   return (
-    <div className="relative h-[156px] w-full overflow-hidden rounded-2xl border border-[#f0b495]/35 bg-gradient-to-br from-[#1b1418] via-[#110e14] to-[#07090f] shadow-inner">
-      <svg viewBox="0 0 360 160" className="h-full w-full" aria-hidden="true">
+    <div className="mx-auto flex h-[86px] w-full items-center justify-center">
+      <svg viewBox="0 0 140 84" className="h-[78px] w-[132px]" aria-hidden="true">
         <defs>
-          <radialGradient id={`chirTileGlow-${kind}`} cx="50%" cy="48%" r="56%">
-            <stop offset="0%" stopColor="#f3b696" stopOpacity="0.36" />
-            <stop offset="55%" stopColor="#b86443" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#07090f" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id={`chirStroke-${kind}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#fff3ec" />
-            <stop offset="50%" stopColor="#f3b696" />
-            <stop offset="100%" stopColor="#d9825b" />
+          <linearGradient id={`chirLineGrad-${kind}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#eca882" />
+            <stop offset="100%" stopColor="#df8b61" />
           </linearGradient>
         </defs>
-        <circle cx="180" cy="80" r="78" fill={`url(#chirTileGlow-${kind})`} />
 
         {kind === 'nail' && (
-          <g fill="none" stroke={`url(#chirStroke-${kind})`} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M138 134 V72 C138 46, 222 46, 222 72 V134" />
-            <path d="M150 96 V68 C150 54, 210 54, 210 68 V96 C210 104, 150 104, 150 96 Z" fill="#f3b696" fillOpacity="0.14" />
-            <path d="M214 62 C226 68, 228 84, 214 92" stroke="#ffd8c4" strokeWidth="3.2" />
+          <g
+            fill="none"
+            stroke={`url(#chirLineGrad-${kind})`}
+            strokeWidth="2.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M46 74 V32 C46 14, 94 14, 94 32 V74" />
+            <path
+              d="M54 48 V30 C54 21, 86 21, 86 30 V48 C86 53, 54 53, 54 48 Z"
+              fill="#fae3d3"
+              fillOpacity="0.45"
+            />
           </g>
         )}
 
         {kind === 'wound' && (
-          <g fill="none" stroke={`url(#chirStroke-${kind})`} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <g
+            fill="none"
+            stroke={`url(#chirLineGrad-${kind})`}
+            strokeWidth="2.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <rect
-              x="114"
-              y="60"
-              width="132"
-              height="42"
-              rx="21"
-              transform="rotate(-26 180 81)"
-              fill="#f3b696"
-              fillOpacity="0.14"
+              x="30"
+              y="26"
+              width="80"
+              height="30"
+              rx="15"
+              transform="rotate(-34 70 41)"
+              fill="#fae3d3"
+              fillOpacity="0.32"
             />
             <rect
-              x="156"
-              y="60"
-              width="48"
-              height="42"
-              rx="8"
-              transform="rotate(-26 180 81)"
-              fill="#fff3ec"
-              fillOpacity="0.18"
+              x="56"
+              y="26"
+              width="28"
+              height="30"
+              rx="4"
+              transform="rotate(-34 70 41)"
+              fill="#fae3d3"
+              fillOpacity="0.55"
             />
-            <circle cx="174" cy="78" r="2" fill="#fff3ec" stroke="none" />
-            <circle cx="186" cy="73" r="2" fill="#fff3ec" stroke="none" />
-            <circle cx="178" cy="88" r="2" fill="#fff3ec" stroke="none" />
-            <circle cx="190" cy="83" r="2" fill="#fff3ec" stroke="none" />
+            <circle cx="67" cy="39" r="1.4" fill="#df8b61" stroke="none" />
+            <circle cx="73" cy="36" r="1.4" fill="#df8b61" stroke="none" />
+            <circle cx="69" cy="45" r="1.4" fill="#df8b61" stroke="none" />
+            <circle cx="75" cy="42" r="1.4" fill="#df8b61" stroke="none" />
           </g>
         )}
 
         {kind === 'lesion' && (
-          <g fill="none" stroke={`url(#chirStroke-${kind})`} strokeWidth="2.6" strokeLinecap="round">
-            <path d="M98 102 Q180 96 262 102" />
-            <path d="M138 100 C146 64, 214 64, 222 100" fill="#f3b696" fillOpacity="0.18" />
-            <path d="M112 116 C148 124, 212 124, 248 116" strokeOpacity="0.55" strokeDasharray="5 5" />
-            <circle cx="180" cy="44" r="14" strokeOpacity="0.75" strokeWidth="2" />
-            <line x1="190" y1="54" x2="204" y2="68" strokeWidth="2.4" />
+          <g
+            fill="none"
+            stroke={`url(#chirLineGrad-${kind})`}
+            strokeWidth="2.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M24 50 H48 C54 28, 86 28, 92 50 H116" />
+            <path d="M50 50 C56 31, 84 31, 90 50" fill="#fae3d3" fillOpacity="0.45" stroke="none" />
+            <path d="M32 61 Q52 57 70 61 T108 61" strokeOpacity="0.7" />
           </g>
         )}
 
         {kind === 'minor' && (
-          <g fill="none" stroke={`url(#chirStroke-${kind})`} strokeWidth="2.8" strokeLinecap="round">
-            <path d="M106 102 C148 76, 212 76, 254 58" />
-            <line x1="132" y1="78" x2="144" y2="104" />
-            <line x1="162" y1="70" x2="174" y2="96" />
-            <line x1="192" y1="64" x2="204" y2="90" />
-            <line x1="222" y1="56" x2="234" y2="82" />
+          <g
+            fill="none"
+            stroke={`url(#chirLineGrad-${kind})`}
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          >
+            <path d="M30 58 C54 44, 86 38, 110 24" />
+            <line x1="45" y1="41" x2="53" y2="57" />
+            <line x1="62" y1="33" x2="70" y2="49" />
+            <line x1="79" y1="26" x2="87" y2="42" />
+            <line x1="95" y1="19" x2="103" y2="35" />
           </g>
         )}
 
         {kind === 'abscess' && (
-          <g fill="none" stroke={`url(#chirStroke-${kind})`} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+          <g
+            fill="none"
+            stroke={`url(#chirLineGrad-${kind})`}
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path
-              d="M180 38 C180 38, 216 78, 216 102 A36 36 0 1 1 144 102 C144 78, 180 38, 180 38 Z"
-              fill="#f3b696"
-              fillOpacity="0.16"
+              d="M70 14 C70 14, 93 42, 93 56 A23 23 0 1 1 47 56 C47 42, 70 14, 70 14 Z"
+              fill="#fae3d3"
+              fillOpacity="0.38"
             />
-            <path d="M164 104 A18 18 0 0 0 182 120" stroke="#ffffff" strokeOpacity="0.85" strokeWidth="2.2" />
+            <path d="M59 56 A12 12 0 0 0 70 67" strokeOpacity="0.75" strokeWidth="2" />
           </g>
         )}
 
         {kind === 'care' && (
-          <g fill="none" stroke={`url(#chirStroke-${kind})`} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="136" y="34" width="88" height="96" rx="14" fill="#f3b696" fillOpacity="0.14" />
-            <line x1="156" y1="60" x2="204" y2="60" />
-            <line x1="156" y1="78" x2="196" y2="78" />
-            <path d="M158 102 L172 114 L202 90" stroke="#86efac" strokeWidth="3.2" />
+          <g
+            fill="none"
+            stroke={`url(#chirLineGrad-${kind})`}
+            strokeWidth="2.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path
+              d="M46 14 H82 L94 26 V68 A6 6 0 0 1 88 74 H46 A6 6 0 0 1 40 68 V20 A6 6 0 0 1 46 14 Z"
+              fill="#fae3d3"
+              fillOpacity="0.3"
+            />
+            <path d="M82 14 V26 H94" />
+            <line x1="52" y1="38" x2="82" y2="38" />
+            <line x1="52" y1="49" x2="78" y2="49" />
+            <line x1="52" y1="60" x2="70" y2="60" />
           </g>
         )}
       </svg>
-      <div className="pointer-events-none absolute top-3 left-3 rounded-full border border-[#f0b495]/35 bg-black/65 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f5c2a8]">
-        BM Clinic · 1-Dnia
-      </div>
     </div>
   );
 }
 
-export default function ChirurgiaOgolnaLandingClient() {
+function AmbulatoryComfortRoomIllustration() {
+  return (
+    <svg
+      viewBox="0 0 420 220"
+      className="h-full w-full object-cover"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="ambRoomWall" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#f6eff4" stopOpacity="0" />
+          <stop offset="35%" stopColor="#f2edf6" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#e8ebf7" stopOpacity="0.98" />
+        </linearGradient>
+        <linearGradient id="ambChairTop" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="100%" stopColor="#e5eaf6" />
+        </linearGradient>
+        <linearGradient id="ambChairSide" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#d8dff0" />
+          <stop offset="100%" stopColor="#c5cee5" />
+        </linearGradient>
+        <radialGradient id="ambWarmSun" cx="62%" cy="22%" r="55%">
+          <stop offset="0%" stopColor="#ffe8d6" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#ffe8d6" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="420" height="220" fill="url(#ambRoomWall)" />
+      <circle cx="270" cy="48" r="120" fill="url(#ambWarmSun)" />
+      {/* Subtle window & cabinet */}
+      <rect x="208" y="18" width="118" height="92" rx="8" fill="#ffffff" fillOpacity="0.65" />
+      <line x1="267" y1="18" x2="267" y2="110" stroke="#e4e7f2" strokeWidth="2" />
+      <rect x="344" y="112" width="62" height="72" rx="8" fill="#ffffff" fillOpacity="0.8" stroke="#e2e6f3" />
+      {/* Modern reclining procedure chair */}
+      <ellipse cx="258" cy="194" rx="92" ry="12" fill="#cfd6ea" fillOpacity="0.55" />
+      <rect x="234" y="152" width="46" height="36" rx="6" fill="url(#ambChairSide)" />
+      <path
+        d="M286 64 L322 68 L296 138 L150 156 L142 140 L268 124 Z"
+        fill="url(#ambChairSide)"
+      />
+      <path
+        d="M280 56 L316 60 L290 130 L144 148 L140 134 L264 118 Z"
+        fill="url(#ambChairTop)"
+        stroke="#ffffff"
+        strokeWidth="1.5"
+      />
+      <rect x="282" y="42" width="32" height="14" rx="6" transform="rotate(6 282 42)" fill="#ffffff" />
+    </svg>
+  );
+}
+
+export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { embedded?: boolean } = {}) {
   const [selectedId, setSelectedId] = useState<string>('wrastajacy-paznokiec');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const detailRef = useRef<HTMLDivElement | null>(null);
@@ -329,94 +440,87 @@ export default function ChirurgiaOgolnaLandingClient() {
   }
 
   return (
-    <div className="shop-graphite-canvas min-h-screen px-4 py-6 sm:px-6 lg:px-8 text-white">
-      <div className="mx-auto max-w-6xl space-y-8">
-        {/* Nawigacja górna w spójnym czarnym szkle */}
-        <header className="shop-alu-card rounded-2xl px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-4">
+    <div className="bg-transparent min-h-screen text-[#161538]">
+      {/* GÓRNY PASEK NAWIGACJI — perłowo-biały, czysty */}
+      {!embedded && (
+      <header className="sticky top-0 z-50 border-b border-[#e8eaf3] bg-white/92 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3.5">
             <Link
               href="/"
-              className="shop-alu-btn inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#e6d3c8] bg-white px-3.5 py-2 text-xs font-semibold text-[#2a1c18] shadow-sm hover:border-[#d69e80] transition"
             >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#f3b696]" />
+              <ArrowLeft className="h-3.5 w-3.5 text-[#b86743]" />
               <span>Strona główna</span>
             </Link>
-            <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} />
+            <BujokMonogramLogo variant="light" size="sm" showWordmark={true} />
           </div>
 
-          <nav className="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-300">
-            <a href="#gospodarz-jan-bujok" className="hover:text-white transition">
+          <nav
+            aria-label="Nawigacja sekcji chirurgii"
+            className="hidden lg:flex items-center gap-6 text-xs font-semibold text-[#232242]"
+          >
+            <a href="#zabiegi-chirurgiczne" className="hover:text-[#8c3b24] transition">
+              Zabiegi
+            </a>
+            <a href="#gospodarz-jan-bujok" className="hover:text-[#8c3b24] transition">
               Dr Jan Bujok
             </a>
-            <a href="#jak-wyglada-wizyta" className="hover:text-white transition">
+            <a href="#jak-wyglada-wizyta" className="hover:text-[#8c3b24] transition">
               Jak wygląda wizyta
             </a>
-            <a href="#czym-sie-zajmujemy" className="hover:text-white transition">
-              Czym się zajmujemy
+            <a href="#lokalizacja-dojazd" className="hover:text-[#8c3b24] transition">
+              O klinice
             </a>
-            <a href="#lokalizacja-dojazd" className="hover:text-white transition">
-              Jak trafić
-            </a>
-            <a href="#opinie-pacjentow" className="hover:text-white transition">
+            <a href="#opinie-pacjentow" className="hover:text-[#8c3b24] transition">
               Opinie
             </a>
-            <a href="#cennik-leczenia" className="hover:text-white transition">
-              Ceny
+            <a href="#cennik-leczenia" className="hover:text-[#8c3b24] transition">
+              Cennik
             </a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <LanguageTogglePill lightSurface />
             <a
-              href="tel:+48510432361"
-              className="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white"
+              href="#umow-konsultacje"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#d69e80] bg-white/95 px-5 py-2 text-xs sm:text-sm font-semibold text-[#3a2018] shadow-sm transition hover:bg-[#fff6f0]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#f3b696]" />
-              <span>+48 510 432 361</span>
-            </a>
-            <Link
-              href="/rezerwacja?serviceId=srv-konsultacja-chirurgiczna"
-              className="inline-flex items-center gap-2 rounded-full border border-[#f5c2a8]/60 bg-gradient-to-r from-[#f4be9f] via-[#e2936d] to-[#c96e49] px-5 py-2.5 text-xs font-bold text-[#1d120e] shadow-lg transition hover:brightness-105"
-            >
-              <Calendar className="h-3.5 w-3.5" />
+              <Calendar className="h-4 w-4 text-[#b86743]" />
               <span>Umów wizytę</span>
-            </Link>
+            </a>
           </div>
-        </header>
+        </div>
+      </header>
+      )}
 
-        {/* 1. HERO — dokładna adaptacja projektu graficznego na tle wektorowym 3D ze Sklepu */}
-        <section className="shop-alu-card rounded-[30px] p-7 sm:p-11 overflow-hidden">
-          <div className="grid gap-8 lg:grid-cols-12 items-center">
+      <div className="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 space-y-10">
+        {/* 1. SEKCJA PIERWSZA — otwarte, jasne Hero + 6 białych kafli + baner ambulatoryjny 1:1 z makietą */}
+        <section className="pt-2 sm:pt-4">
+          <div className="grid gap-6 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.24em] text-[#f3b696]">
-                <span className="h-px w-7 bg-[#f3b696]/70" aria-hidden />
-                <span>01 · W CZYM MOGĘ DZIŚ POMÓC? · CHIRURGIA 1-DNIA</span>
-              </div>
-
-              <h1 className="font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-white">
-                Drobne zabiegi,
-                <br />
-                <span className="text-[#f5c2a8]">realna ulga</span>
-              </h1>
-
-              <p className="max-w-xl text-base sm:text-lg leading-relaxed text-slate-300">
-                Małoinwazyjne leczenie dolegliwości, które utrudniają codzienne funkcjonowanie — w znieczuleniu miejscowym i bez pobytu w szpitalu.
+              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#6e2c1b]">
+                CHIRURGIA OGÓLNA · W CZYM MOGĘ DZIŚ POMÓC?
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <h1 className="font-[family-name:var(--font-fraunces)] text-4xl sm:text-6xl font-semibold leading-[1.06] tracking-[-0.02em] text-[#161538]">
+                Drobne zabiegi,
+                <br />
+                realna ulga
+              </h1>
+
+              <p className="max-w-lg text-base sm:text-xl leading-relaxed text-[#2c2d4c]">
+                Małoinwazyjne leczenie dolegliwości, które utrudniają codzienne funkcjonowanie.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#zabiegi-chirurgiczne"
-                  className="inline-flex min-h-[50px] items-center gap-2.5 rounded-full border border-[#ffd8c4]/70 bg-gradient-to-r from-[#f7c8ad] via-[#e69a75] to-[#ce734d] px-7 py-3.5 text-sm font-bold text-[#1c110d] shadow-[0_14px_30px_-8px_rgba(230,154,117,0.45)] transition hover:brightness-105"
+                  className="inline-flex min-h-[54px] items-center gap-3 rounded-full border border-[#edd3c2] bg-gradient-to-r from-[#ffffff] via-[#fdf0e7] to-[#f6d3bc] px-8 py-3.5 text-base font-semibold text-[#161538] shadow-[0_14px_30px_-8px_rgba(220,175,150,0.42)] transition hover:brightness-[1.03]"
                 >
                   <span>Zobacz zabiegi</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 text-[#8c4a2d]" />
                 </a>
-                <Link
-                  href="/rezerwacja?serviceId=srv-konsultacja-chirurgiczna"
-                  className="shop-alu-btn inline-flex min-h-[50px] items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold"
-                >
-                  <Calendar className="h-4 w-4 text-[#f3b696]" />
-                  <span>Zarezerwuj termin</span>
-                </Link>
               </div>
             </div>
 
@@ -426,7 +530,7 @@ export default function ChirurgiaOgolnaLandingClient() {
           </div>
         </section>
 
-        {/* 2. SIATKA 6 KAFELKÓW Z GRAFIKAMI ZAJMUJĄCYMI ~44% POWIERZCHNI KAFLA */}
+        {/* SIATKA 6 JASNYCH KAFLI Z IKONAMI BRZOSKWINIOWYMI I DUŻYMI CZYTELNYMI PODPISAMI */}
         <section id="zabiegi-chirurgiczne" className="space-y-6">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SURGERY_TILES.map((tile) => {
@@ -436,105 +540,123 @@ export default function ChirurgiaOgolnaLandingClient() {
                   key={tile.id}
                   type="button"
                   onClick={() => handleTileClick(tile)}
-                  className={`group shop-alu-card rounded-[26px] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 min-h-[356px] transition cursor-pointer ${
+                  className={`group rounded-[28px] border bg-white/95 backdrop-blur-md p-6 text-left flex flex-col justify-between gap-4 min-h-[258px] shadow-[0_14px_38px_-12px_rgba(24,22,58,0.08)] transition cursor-pointer ${
                     isSelected
-                      ? 'ring-2 ring-[#f3b696] border-[#f3b696]/70 -translate-y-0.5'
-                      : 'hover:-translate-y-1 hover:border-[#f3b696]/50'
+                      ? 'border-2 border-[#dfb096] ring-4 ring-[#f5f6fb] -translate-y-0.5 bg-white'
+                      : 'border-white hover:-translate-y-1 hover:border-[#f0c5ac]'
                   }`}
                 >
-                  {/* Grafika zajmująca ~44% wysokości kafla (156px / 356px) */}
-                  <TileIllustration kind={tile.graphicKind} />
+                  <TileLineIcon kind={tile.graphicKind} />
 
-                  <div className="space-y-1.5 px-1">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#f3b696]">
-                      {tile.code}
-                    </span>
-                    <h2 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold text-white leading-snug">
+                  <div className="space-y-2">
+                    <h2 className="text-xl sm:text-[22px] font-bold leading-snug text-[#161538]">
                       {tile.title}
                     </h2>
-                    <p className="text-xs sm:text-sm leading-relaxed text-slate-300">
-                      {tile.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-white/10 pt-3 px-1 text-xs font-bold text-[#f5c2a8]">
-                    <span>
-                      {tile.externalHref
-                        ? 'Otwórz aplikację Pani Milenki'
-                        : isSelected
-                          ? 'Aktywny opis zabiegu poniżej'
-                          : 'Sprawdź przebieg zabiegu'}
-                    </span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <div className="flex items-end justify-between gap-3">
+                      <p className="text-sm leading-relaxed text-[#464866]">
+                        {tile.subtitle}
+                      </p>
+                      <ArrowRight className="h-5 w-5 shrink-0 text-[#161538] transition-transform group-hover:translate-x-1" />
+                    </div>
                   </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Rozwinięty panel aktywnej procedury chirurgicznej */}
+          {/* Karta szczegółów wybranego zabiegu (jasna, przejrzysta) */}
           <div
             ref={detailRef}
-            className="shop-alu-card rounded-[28px] p-6 sm:p-8 border border-[#f3b696]/45"
+            className="rounded-[28px] border border-white bg-white/95 backdrop-blur-md p-6 sm:p-8 shadow-[0_18px_44px_-12px_rgba(24,22,58,0.09)]"
           >
             <div className="grid gap-6 lg:grid-cols-12 items-center">
               <div className="lg:col-span-8 space-y-3">
-                <span className="inline-block rounded-full border border-[#f3b696]/40 bg-[#f3b696]/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f5c2a8]">
-                  Wybrany obszar · {activeTile.code}
+                <span className="inline-block rounded-full border border-[#f0c5ac] bg-[#fdf4ee] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7a3320]">
+                  Wybrany zabieg · {activeTile.code}
                 </span>
-                <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-white">
+                <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-[#161538]">
                   {activeTile.title}
                 </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-slate-200">
+                <p className="text-sm sm:text-base leading-relaxed text-[#343654]">
                   {activeTile.clinicalDetail}
                 </p>
-                <div className="grid gap-3 pt-2 sm:grid-cols-2 text-xs text-slate-300">
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                    <strong className="block text-[#f5c2a8] mb-0.5">Znieczulenie i tryb:</strong>
+                <div className="grid gap-3 pt-1 sm:grid-cols-2 text-xs sm:text-sm text-[#464866]">
+                  <div className="rounded-2xl border border-[#e8eaf3] bg-[#fafbfe] p-3.5">
+                    <strong className="block text-[#6e2c1b] mb-0.5">Znieczulenie i czas:</strong>
                     {activeTile.anesthesiaAndTime}
                   </div>
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                    <strong className="block text-[#f5c2a8] mb-0.5">Bezpieczeństwo i kontrola:</strong>
+                  <div className="rounded-2xl border border-[#e8eaf3] bg-[#fafbfe] p-3.5">
+                    <strong className="block text-[#6e2c1b] mb-0.5">Po zabiegu:</strong>
                     {activeTile.aftercareNote}
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-4 flex flex-col gap-3">
-                <Link
-                  href="/rezerwacja?serviceId=srv-konsultacja-chirurgiczna"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#ffd8c4]/70 bg-gradient-to-r from-[#f7c8ad] via-[#e69a75] to-[#ce734d] px-6 py-3 text-xs sm:text-sm font-bold text-[#1c110d] shadow-lg transition hover:brightness-105"
+                <a
+                  href="#umow-konsultacje"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#edd3c2] bg-gradient-to-r from-[#ffffff] via-[#fdf0e7] to-[#f6d3bc] px-6 py-3 text-sm sm:text-base font-bold text-[#161538] shadow-[0_12px_26px_-6px_rgba(220,175,150,0.38)] transition hover:brightness-[1.03]"
                 >
                   <Calendar className="h-4 w-4" />
-                  <span>Umów konsultację chirurgiczną</span>
-                </Link>
-                <Link
-                  href="/uslugi/chirurgia-ogolna"
-                  className="shop-alu-btn inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
-                >
-                  <span>Pełny cennik i opis zabiegów</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#f3b696]" />
-                </Link>
+                  <span>Umów konsultację</span>
+                </a>
                 <Link
                   href="/prowadzenie-gojenia?dzial=chirurgia"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-5 py-2.5 text-xs font-bold text-emerald-200 hover:bg-emerald-500/20 transition"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#e5d4cb] bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#2a1c18] hover:border-[#df8b61] transition"
                 >
-                  <span>🩹 Spokojne Gojenie (Aplikacja Milenki)</span>
+                  <span>Aplikacja SafeHeal · Spokojne Gojenie →</span>
                 </Link>
               </div>
             </div>
           </div>
-        </section>
 
+          {/* BANER DOLNY Z MAKIETY: „Zabiegi ambulatoryjne w komfortowych warunkach” */}
+          <div className="relative overflow-hidden rounded-[30px] border border-white bg-gradient-to-r from-[#ffffff] via-[#fafbfe] to-[#f1f3fa] shadow-[0_18px_44px_-12px_rgba(24,22,58,0.08)]">
+            <div className="grid items-center lg:grid-cols-12">
+              <div className="space-y-4 p-6 sm:p-9 lg:col-span-7">
+                <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold leading-snug text-[#161538]">
+                  Zabiegi ambulatoryjne
+                  <br />
+                  w komfortowych warunkach
+                </h3>
+                <ul className="space-y-2.5 text-sm sm:text-base font-medium text-[#1e1f42]">
+                  {[
+                    'Bez hospitalizacji',
+                    'Nowoczesne techniki',
+                    'Szybki powrót do codzienności',
+                  ].map((point) => (
+                    <li key={point} className="flex items-center gap-3">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#fae1d0] text-[#7a3320]">
+                        <Check className="h-3.5 w-3.5 stroke-[2.6]" />
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="relative h-52 lg:col-span-5 lg:h-60">
+                <AmbulatoryComfortRoomIllustration />
+                <a
+                  href="#jak-wyglada-wizyta"
+                  aria-label="Zobacz przebieg wizyty"
+                  className="absolute right-5 bottom-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#161538] shadow-[0_10px_24px_rgba(22,21,56,0.14)] transition hover:scale-105"
+                >
+                  <ArrowRight className="h-5 w-5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
-      {/* 2. PRZYWITANIE GOSPODARZA — DR JAN BUJOK (przeniesione ze strony MCML) */}
+      {/* 2. PRZYWITANIE GOSPODARZA — DR JAN BUJOK */}
       <LandingSection2DoctorBujok variant="chirurgia" nextSectionAnchor="#jak-wyglada-wizyta" />
 
       {/* 3. JAK WYGLĄDA WIZYTA I ZABIEG 1-DNIA */}
       <LandingSection3HowVisitLooks variant="chirurgia" />
 
-      {/* 4. CZYM SIĘ ZAJMUJEMY (krótko, duże przyciski pod telefon + najczęstsze pytania) */}
+      {/* 4. CZYM SIĘ ZAJMUJEMY */}
       <LandingSection4ProfessionalSummary
         variant="chirurgia"
         extraChildren={
@@ -548,8 +670,8 @@ export default function ChirurgiaOgolnaLandingClient() {
                     key={item.q}
                     className={`rounded-2xl border transition ${
                       open
-                        ? 'border-[#f3b696]/70 bg-white/[0.06]'
-                        : 'border-white/12 bg-white/[0.03] hover:border-[#f3b696]/45'
+                        ? 'border-[#e59a73] bg-[#fafbfe]'
+                        : 'border-[#ece2de] bg-white hover:border-[#e59a73]/70'
                     }`}
                   >
                     <button
@@ -558,17 +680,17 @@ export default function ChirurgiaOgolnaLandingClient() {
                       onClick={() => setOpenFaq(open ? null : idx)}
                       className="flex min-h-[62px] w-full items-center justify-between gap-3 p-4 sm:p-5 text-left cursor-pointer"
                     >
-                      <span className="text-base font-semibold text-white leading-snug">
+                      <span className="text-base font-semibold text-[#161538] leading-snug">
                         {item.q}
                       </span>
                       {open ? (
-                        <ChevronUp className="h-5 w-5 shrink-0 text-[#f3b696]" />
+                        <ChevronUp className="h-5 w-5 shrink-0 text-[#b86743]" />
                       ) : (
-                        <ChevronDown className="h-5 w-5 shrink-0 text-[#f3b696]" />
+                        <ChevronDown className="h-5 w-5 shrink-0 text-[#b86743]" />
                       )}
                     </button>
                     {open && (
-                      <div className="border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-slate-200">
+                      <div className="border-t border-[#e8eaf3] px-5 py-4 text-sm leading-relaxed text-[#343654]">
                         {item.a}
                       </div>
                     )}

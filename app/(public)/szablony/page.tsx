@@ -1,36 +1,57 @@
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Clock, Mail, Sparkles } from 'lucide-react';
 import { buildPatientWelcomeEmail } from '@/lib/patientEmailTemplates';
+import { buildPreOpProcedureEmail } from '@/lib/preOpProcedureEmails';
 import { getAutomationSummary } from '@/lib/patientAutomationStore';
+import PreOpEmailStudioClient from '@/components/pacjent/PreOpEmailStudioClient';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Podgląd Szablonów Mailowych & Kolejka Wysyłki | BM Clinic',
+  title: 'Zestaw Maili Przedzabiegowych i Powitalnych | BM Clinic',
   description:
-    'Bezpośredni podgląd spersonalizowanych wiadomości wizerunkowych BM Clinic dla wszystkich specjalizacji oraz kolejki wysyłki SMTP.',
+    'Zestaw gotowych wiadomości dla pacjentów zdecydowanych na zabieg z atrakcyjnymi przyciskami prowadzącymi bezpośrednio do wypełnienia ankiety i świadomych zgód.',
 };
 
-const TEMPLATE_SPECS = [
+const PREOP_SHOWCASE = [
+  {
+    code: 'P03',
+    badge: 'Pakiet 01 · Proktologia Zabiegowa',
+    patientName: 'Pani Anno',
+    dateLabel: 'Czwartek, godz. 17:00',
+  },
+  {
+    code: 'F01',
+    badge: 'Pakiet 02 · Flebologia Zabiegowa (EVLT)',
+    patientName: 'Pani Katarzyno',
+    dateLabel: 'Środa, godz. 15:30',
+  },
+  {
+    code: 'C01',
+    badge: 'Pakiet 03 · Chirurgia Jednego Dnia',
+    patientName: 'Panie Marku',
+    dateLabel: 'Piątek, godz. 12:00',
+  },
+  {
+    code: 'E01',
+    badge: 'Pakiet 04 · Medycyna Estetyczna i Lasery',
+    patientName: 'Pani Magdaleno',
+    dateLabel: 'Wtorek, godz. 18:00',
+  },
+];
+
+const WELCOME_SPECS = [
   {
     id: 'flebologia',
-    badge: 'Flebologia · Żylaki i naczynka',
+    badge: 'Powitanie · Flebologia',
     recipient: 'milenka@bmclinic.co',
     recipientName: 'Milenka',
     accountScope: 'patient' as const,
     interest: 'flebologia',
   },
   {
-    id: 'estetyka',
-    badge: 'Medycyna Estetyczna & Lasery',
-    recipient: 'mila.skrzynska@gmail.com',
-    recipientName: 'Milena',
-    accountScope: 'patient' as const,
-    interest: 'estetyka',
-  },
-  {
     id: 'proktologia',
-    badge: 'Proktologia · LHP / FiLaC',
+    badge: 'Powitanie · Proktologia',
     recipient: 'pacjent@bmclinic.co',
     recipientName: 'Pacjencie',
     accountScope: 'patient' as const,
@@ -38,19 +59,19 @@ const TEMPLATE_SPECS = [
   },
   {
     id: 'chirurgia',
-    badge: 'Chirurgia ogólna 1-dnia',
+    badge: 'Powitanie · Chirurgia 1-dnia',
     recipient: 'pacjent@bmclinic.co',
     recipientName: 'Pacjencie',
     accountScope: 'patient' as const,
     interest: 'chirurgia',
   },
   {
-    id: 'shop',
-    badge: 'Konto Sklepu · Zamówienia & E-Vouchery',
-    recipient: 'klient@bmclinic.co',
-    recipientName: 'Kliencie',
-    accountScope: 'shop' as const,
-    interest: 'ogolne',
+    id: 'estetyka',
+    badge: 'Powitanie · Medycyna Estetyczna',
+    recipient: 'mila.skrzynska@gmail.com',
+    recipientName: 'Milena',
+    accountScope: 'patient' as const,
+    interest: 'estetyka',
   },
 ];
 
@@ -61,32 +82,37 @@ export default function SzablonyMailiPage() {
 
   return (
     <main className="shop-graphite-canvas min-h-screen px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-6xl space-y-8">
-        {/* Top Summary Header */}
+      <div className="mx-auto max-w-6xl space-y-10">
+        {/* Nagłówek główny */}
         <section className="shop-alu-card rounded-3xl p-6 sm:p-9 text-white space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#e7c667]">
               <Sparkles className="h-3.5 w-3.5" />
-              Podgląd Na Żywo · Szablony Mailowe BM Clinic
+              Komunikacja Przedzabiegowa &amp; Powitalna BM Clinic
             </span>
-            <Link
-              href="/strefa-pacjenta"
-              className="shop-alu-btn inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Wróć do Strefy Pacjenta
-            </Link>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href="/dokumenty-przed-zabiegiem?kod=P03&sekcja=ankieta"
+                className="rounded-xl bg-[#e7c667] px-4 py-2 text-xs font-bold text-zinc-950 hover:brightness-105 transition"
+              >
+                Formularz pacjenta online (/dokumenty-przed-zabiegiem) →
+              </Link>
+              <Link
+                href="/strefa-pacjenta"
+                className="shop-alu-btn inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Strefa Pacjenta
+              </Link>
+            </div>
           </div>
 
           <div>
             <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl">
-              Gotowe szablony wiadomości wizerunkowych (wszystkie specjalizacje)
+              Zestaw maili dla pacjentów zdecydowanych na zabieg
             </h1>
             <p className="mt-2 max-w-3xl text-sm text-slate-300 leading-relaxed">
-              Poniżej wyświetlamy bezpośrednio wszystkie spersonalizowane szablony HTML oraz aktualną kolejkę wysyłki.
-              {smtpActive
-                ? ' Serwer SMTP w pliku .env jest aktywny.'
-                : ' Uwaga: w pliku .env znajduje się obecnie przykładowy serwer smtp.dostawca.pl:587 — wiadomości są wygenerowane i gotowe w kolejce lokalnej, a do fizycznego wysłania na skrzynki potrzebne jest wpisanie docelowych danych SMTP w .env.'}
+              Zamiast surowych linków każdy e-mail zawiera estetyczne, klikalne przyciski prowadzące bezpośrednio do uzupełnienia ankiety zdrowotnej online, dedykowanej zgody zabiegowej (P01–P08, F01–F03, C01–C04, E01–E06, Z01) oraz przewodnika przygotowania i aplikacji Spokojne Gojenie.
             </p>
           </div>
 
@@ -99,19 +125,74 @@ export default function SzablonyMailiPage() {
           >
             {smtpActive ? <CheckCircle2 className="h-4 w-4" /> : <Clock className="h-4 w-4" />}
             <span>
-              Status SMTP (.env):{' '}
+              Status SMTP:{' '}
               {smtpActive
                 ? 'Aktywny — wysyłka zewnętrzna działa'
-                : 'Kolejka lokalna (smtp.dostawca.pl w .env) — w kolejce zapisano ' + summary.outboxCount + ' wiadomości'}
+                : `Tryb podglądu i kolejki lokalnej (${summary.outboxCount} wiadomości w kolejce)`}
             </span>
           </div>
         </section>
 
-        {/* Recent Outbox Queue */}
+        {/* INTERAKTYWNY KREATOR I WYSYŁKA WSZYSTKICH 21 PROCEDUR */}
+        <PreOpEmailStudioClient />
+
+        {/* 4 GOTOWE WZORCOWE PAKIETY MAILI PRZEDZABIEGOWYCH OBOK SIEBIE */}
+        <section className="space-y-4">
+          <div className="space-y-1">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#e7c667]">
+              4 Wzorcowe Szablony Przedzabiegowe · Podgląd obok siebie
+            </span>
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-white">
+              Każda specjalizacja we własnej palecie i z przyciskami do dokumentów
+            </h2>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {PREOP_SHOWCASE.map((item) => {
+              const rendered = buildPreOpProcedureEmail({
+                patientName: item.patientName,
+                consentCode: item.code,
+                procedureDateLabel: item.dateLabel,
+                baseUrl: 'http://localhost:3000',
+              });
+              return (
+                <article
+                  key={item.code}
+                  className="shop-alu-card flex flex-col overflow-hidden rounded-3xl border border-[#d4af37]/30 p-5 space-y-3.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#e7c667]">
+                        {item.badge}
+                      </span>
+                      <h3 className="mt-0.5 font-[family-name:var(--font-fraunces)] text-base sm:text-lg font-semibold text-white">
+                        {rendered.subject}
+                      </h3>
+                    </div>
+                    <Link
+                      href={`/dokumenty-przed-zabiegiem?kod=${item.code}&sekcja=ankieta`}
+                      className="rounded-full border border-[#e7c667]/45 bg-[#e7c667]/12 px-3 py-1 text-[11px] font-bold text-[#f3d98b] hover:bg-[#e7c667]/25 transition"
+                    >
+                      Testuj przycisk ({item.code}) ↗
+                    </Link>
+                  </div>
+
+                  <iframe
+                    title={rendered.subject}
+                    srcDoc={rendered.htmlBody}
+                    className="h-[540px] w-full rounded-2xl border border-white/15 bg-white"
+                  />
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Ostatnie wiadomości w kolejce */}
         {summary.recentEmails.length > 0 && (
           <section className="shop-alu-card rounded-3xl p-6 space-y-4">
             <h2 className="font-[family-name:var(--font-fraunces)] text-xl font-bold text-[#f3e6cf]">
-              Kolejka wygenerowanych powiadomień (ostatnie {summary.recentEmails.length})
+              Kolejka wygenerowanych wiadomości (ostatnie {summary.recentEmails.length})
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {summary.recentEmails.map((m) => (
@@ -138,42 +219,41 @@ export default function SzablonyMailiPage() {
           </section>
         )}
 
-        {/* Direct Live HTML Previews of ALL 5 Templates */}
-        <section className="grid gap-6 lg:grid-cols-2">
-          {TEMPLATE_SPECS.map((spec) => {
-            const rendered = buildPatientWelcomeEmail({
-              to: spec.recipient,
-              recipientName: spec.recipientName,
-              accountScope: spec.accountScope,
-              interest: spec.interest,
-            });
-            return (
-              <article
-                key={spec.id}
-                className="shop-alu-card flex flex-col overflow-hidden rounded-3xl border border-[#d4af37]/30 p-5 space-y-4"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
+        {/* Dotychczasowe szablony powitalne Strefy Pacjenta */}
+        <section className="space-y-4">
+          <h2 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold text-slate-200">
+            Dodatkowe szablony powitalne Strefy Pacjenta (pierwsza rejestracja)
+          </h2>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {WELCOME_SPECS.map((spec) => {
+              const rendered = buildPatientWelcomeEmail({
+                to: spec.recipient,
+                recipientName: spec.recipientName,
+                accountScope: spec.accountScope,
+                interest: spec.interest,
+              });
+              return (
+                <article
+                  key={spec.id}
+                  className="shop-alu-card flex flex-col overflow-hidden rounded-3xl border border-white/15 p-5 space-y-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-widest text-[#d4af37]">
                       {spec.badge}
                     </span>
-                    <h3 className="mt-1 font-[family-name:var(--font-fraunces)] text-lg font-semibold text-white">
-                      {rendered.subject}
-                    </h3>
+                    <span className="rounded-full border border-white/15 bg-[#0d0f14] px-3 py-1 font-mono text-[11px] text-slate-300">
+                      Do: {spec.recipient}
+                    </span>
                   </div>
-                  <span className="rounded-full border border-white/15 bg-[#0d0f14] px-3 py-1 font-mono text-[11px] text-slate-300">
-                    Do: {spec.recipient}
-                  </span>
-                </div>
-
-                <iframe
-                  title={rendered.subject}
-                  srcDoc={rendered.htmlBody}
-                  className="h-[410px] w-full rounded-2xl border border-[#d4af37]/20 bg-[#0e1116]"
-                />
-              </article>
-            );
-          })}
+                  <iframe
+                    title={rendered.subject}
+                    srcDoc={rendered.htmlBody}
+                    className="h-[360px] w-full rounded-2xl border border-white/10 bg-[#0e1116]"
+                  />
+                </article>
+              );
+            })}
+          </div>
         </section>
       </div>
     </main>
