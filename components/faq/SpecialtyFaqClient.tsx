@@ -136,7 +136,7 @@ export default function SpecialtyFaqClient({ groups, initialKey }: Props) {
           {active.items.map((item, idx) => (
             <details
               key={`${activeKey}-${idx}`}
-              className="group strefa-pearl-card rounded-[20px] p-5 sm:p-6 transition [&_summary::-webkit-details-marker]:hidden"
+              className="group bm-faq-item strefa-pearl-card rounded-[20px] p-5 sm:p-6 transition open:!border-[#9cd896] open:ring-2 open:ring-[#cdeec7]/80 [&_summary::-webkit-details-marker]:hidden"
             >
               <summary className="flex cursor-pointer items-center justify-between gap-4 font-bold text-base text-[#0c1324] select-none">
                 <span>{item.question}</span>
@@ -144,7 +144,7 @@ export default function SpecialtyFaqClient({ groups, initialKey }: Props) {
                   <ChevronDown className="h-4 w-4 text-[#2563eb]" />
                 </span>
               </summary>
-              <p className="mt-4 border-t border-[#c5d4ee]/60 pt-4 text-sm leading-relaxed text-[#46536e]">
+              <p className="mt-4 rounded-xl border border-[#b8e5b2] bg-[#f0faed] px-4 py-3.5 text-sm leading-relaxed text-[#2c4230]">
                 {item.answer}
               </p>
             </details>

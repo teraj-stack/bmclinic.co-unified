@@ -13,9 +13,7 @@ import {
 } from '@/lib/socialIconsCatalog';
 
 export default function SocialIconsShowcaseClient() {
-  const [selectedId, setSelectedId] = useState<SocialIconVariant['id']>(
-    DEFAULT_SOCIAL_VARIANT_ID
-  );
+  const [selectedId, setSelectedId] = useState<SocialIconVariant['id']>('ruby-pave-couture');
   const [siteActiveId, setSiteActiveId] = useState<SocialIconVariant['id']>(
     DEFAULT_SOCIAL_VARIANT_ID
   );
@@ -72,8 +70,8 @@ export default function SocialIconsShowcaseClient() {
         </div>
 
         <p className="max-w-2xl text-sm leading-relaxed text-[#c6c1b7]">
-          8 spójnych wariantów stylistycznych (od matowego obsydianu i rubinowego kryształu po
-          kremową perłę i złoty medalion) dla wszystkich 9 kanałów podłączonych do strony kliniki.
+          10 spójnych wariantów stylistycznych (w tym 2 nowe kolekcje jubilerskie z brylantami) (od matowego obsydianu i rubinowego kryształu po
+          kremową perłę i złoty medalion) dla wszystkich 12 kanałów i narzędzi (w tym Antigravity, Google AI Studio i Google Cloud).
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -83,7 +81,7 @@ export default function SocialIconsShowcaseClient() {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#ecd399] via-[#cfa455] to-[#ecd399] px-5 py-2.5 text-xs font-semibold text-[#111216] transition hover:brightness-105"
           >
             <Archive className="h-4 w-4" />
-            <span>Pobierz wszystkie 72 ikony (ZIP · SVG + WebP + PNG)</span>
+            <span>Pobierz wszystkie 120 ikon (ZIP · SVG + WebP + PNG)</span>
           </a>
 
           <button
@@ -98,7 +96,7 @@ export default function SocialIconsShowcaseClient() {
       </div>
 
       {/* 8 Variant Selector Pills */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         {ICON_VARIANTS.map((variant) => {
           const isSelected = variant.id === selectedId;
           const isActiveOnSite = variant.id === siteActiveId;
@@ -114,7 +112,7 @@ export default function SocialIconsShowcaseClient() {
               }`}
             >
               <img
-                src={getSocialIconPath(variant.id, 'tiktok', 'webp')}
+                src={getSocialIconPath(variant.id, 'antigravity', 'webp') + '?v=5'}
                 alt={variant.name}
                 width={44}
                 height={44}
@@ -197,7 +195,7 @@ export default function SocialIconsShowcaseClient() {
                 >
                   <div className="flex items-center gap-4">
                     <img
-                      src={webpUrl}
+                      src={webpUrl + '?v=5'}
                       alt={`${app.name} — ${currentVariant.name}`}
                       width={72}
                       height={72}
@@ -271,7 +269,7 @@ export default function SocialIconsShowcaseClient() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-[family-name:var(--font-fraunces)] text-2xl text-[#f3e6cf]">
-            Pełne zestawienie: 8 wariantów × 9 aplikacji (72 ikony)
+            Pełne zestawienie: 10 wariantów × 12 aplikacji (120 ikon)
           </h2>
           <span className="text-xs text-[#a59f94]">
             Kliknij dowolny wiersz, aby przełączyć aktywny zestaw na stronie.
@@ -310,7 +308,7 @@ export default function SocialIconsShowcaseClient() {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-3">
+                <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-3">
                   {SOCIAL_APPS.map((app) => (
                     <a
                       key={app.id}
@@ -324,7 +322,7 @@ export default function SocialIconsShowcaseClient() {
                       }`}
                     >
                       <img
-                        src={getSocialIconPath(variant.id, app.id, 'webp')}
+                        src={getSocialIconPath(variant.id, app.id, 'webp') + '?v=5'}
                         alt={`${app.name} — ${variant.name}`}
                         width={56}
                         height={56}

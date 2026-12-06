@@ -184,18 +184,18 @@ const FAQ_ITEMS = [
 function SymptomIcon({ type }: { type: SymptomItem['icon'] }) {
   switch (type) {
     case 'drop':
-      return <Droplets className="h-4 w-4 text-[#8cf7e8]" />;
+      return <Droplets className="h-6 w-6 shrink-0 text-[#8cf7e8]" />;
     case 'zap':
-      return <Zap className="h-4 w-4 text-[#8cf7e8]" />;
+      return <Zap className="h-6 w-6 shrink-0 text-[#8cf7e8]" />;
     case 'circle':
-      return <CircleDot className="h-4 w-4 text-[#8cf7e8]" />;
+      return <CircleDot className="h-6 w-6 shrink-0 text-[#8cf7e8]" />;
     case 'flame':
-      return <Flame className="h-4 w-4 text-[#8cf7e8]" />;
+      return <Flame className="h-6 w-6 shrink-0 text-[#8cf7e8]" />;
     case 'dot':
-      return <Sparkles className="h-4 w-4 text-[#8cf7e8]" />;
+      return <Sparkles className="h-6 w-6 shrink-0 text-[#8cf7e8]" />;
     case 'leak':
     default:
-      return <Droplets className="h-4 w-4 text-[#8cf7e8]" />;
+      return <Droplets className="h-6 w-6 shrink-0 text-[#8cf7e8]" />;
   }
 }
 
@@ -284,14 +284,33 @@ export default function ProktologiaLandingClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#092027] text-[#f2f8f7] antialiased">
+    <div className="relative z-[2] min-h-screen bg-transparent text-[#f2f8f7] antialiased">
+      {/* Pasek porównawczy Wariant 1 vs Wariant 2 (RUTA) */}
+      <div className="border-b border-[#9be4de]/25 bg-[#041318] px-4 py-2.5">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-xs">
+          <span className="font-semibold uppercase tracking-[0.16em] text-[#98efe4]">
+            Porównanie Landing Page Proktologii:
+          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full border-2 border-[#8cf7e8] bg-[#164e59] px-4 py-2 text-xs font-bold text-white shadow-sm">
+              ✓ Wariant 1 · Klasyczny („Łatwiej zacząć rozmowę”)
+            </span>
+            <Link
+              href="/lp/proktologia-ruta"
+              className="rounded-full border border-[#9be4de]/35 bg-[#0b262e] px-4 py-2 text-xs font-semibold text-[#d9f7f3] transition hover:border-[#8cf7e8] hover:text-white"
+            >
+              Przełącz na Wariant 2 · RUTA („Mapa elementów i pytań”) →
+            </Link>
+          </div>
+        </div>
+      </div>
       {/* Spokojny pasek nawigacji Landing Page */}
       <header className="sticky top-0 z-50 border-b border-[#9be4de]/20 bg-[#092027]/94 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="prok-glow-pill !min-h-[38px] !px-2.5 sm:!px-4 !py-1.5 text-xs sm:!text-[13px] whitespace-nowrap shrink-0"
+              className="prok-glow-pill whitespace-nowrap shrink-0" style={{ minHeight: 48, padding: "10px 18px", fontSize: 14, fontWeight: 700 }}
               title="Wróć do strony głównej BM Clinic"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -328,7 +347,7 @@ export default function ProktologiaLandingClient() {
             </a>
             <a
               href="#umow-konsultacje"
-              className="prok-glow-pill is-primary !min-h-[38px] !px-3 sm:!px-5 !py-1.5 text-xs sm:!text-[13px] whitespace-nowrap shrink-0"
+              className="prok-glow-pill is-primary whitespace-nowrap shrink-0" style={{ minHeight: 48, padding: "10px 22px", fontSize: 14, fontWeight: 700 }}
             >
               <span>Umów konsultację</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -357,8 +376,8 @@ export default function ProktologiaLandingClient() {
                 i zaplanować spokojny następny krok.
               </p>
 
-              {/* 6 przycisków objawów w oryginalnym stylu BM Clinic Proktologia */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+              {/* 6 głównych przycisków objawów — pełne wykorzystanie pola przycisku i duże odstępy dla pacjentów */}
+              <div className="prok-lp-symptom-grid">
                 {SYMPTOMS.map((item) => {
                   const isActive = item.id === selectedId;
                   return (
@@ -366,41 +385,34 @@ export default function ProktologiaLandingClient() {
                       key={item.id}
                       type="button"
                       onClick={() => handleHeroSymptomClick(item.id)}
-                      className={`prok-glass-btn !flex-col !items-start !gap-3 !p-4 ${
-                        isActive ? 'is-active' : ''
-                      }`}
+                      className={`prok-lp-symptom-btn ${isActive ? 'is-active' : ''}`}
                     >
-                      <div className="flex w-full items-center justify-between">
-                        <SymptomIcon type={item.icon} />
-                        <span className="text-[11px] font-mono text-[#8eeae0]/70">
-                          {item.num}
-                        </span>
+                      <div className="flex items-center gap-4 min-w-0 flex-1">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#8cf7e8]/35 bg-[#06181e]/80">
+                          <SymptomIcon type={item.icon} />
+                        </div>
+                        <span className="prok-lp-symptom-label">{item.label}</span>
                       </div>
-                      <div className="flex w-full items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-white">
-                          {item.label}
-                        </span>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#8cf7e8]" />
-                      </div>
+                      <ArrowRight className="h-6 w-6 shrink-0 text-[#8cf7e8]" />
                     </button>
                   );
                 })}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="prok-lp-cta-row">
                 <a
                   href="#umow-konsultacje"
-                  className="prok-glow-pill is-primary !px-6 !py-3.5 !text-sm"
+                  className="prok-glow-pill is-primary prok-lp-cta-btn"
                 >
                   <span>Umów wizytę</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-5 w-5" />
                 </a>
                 <a
                   href="#znieczulenie-wiedza"
-                  className="prok-glow-pill !px-6 !py-3.5 !text-sm"
+                  className="prok-glow-pill prok-lp-cta-btn"
                 >
                   <span>Jak wygląda wizyta</span>
-                  <ArrowDown className="h-4 w-4" />
+                  <ArrowDown className="h-5 w-5" />
                 </a>
               </div>
             </div>
@@ -436,17 +448,17 @@ export default function ProktologiaLandingClient() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                   <a
                     href="#sciezka-objawowa"
-                    className="prok-glow-pill !px-4 !py-2.5 !text-xs"
+                    className="prok-glow-pill prok-lp-cta-btn"
                   >
                     <span>Pełna ścieżka objawowa</span>
-                    <ArrowDown className="h-3.5 w-3.5" />
+                    <ArrowDown className="h-4 w-4" />
                   </a>
                   <Link
                     href={activeSymptom.mcmlLink}
-                    className="text-xs font-medium text-[#98efe4] underline underline-offset-4 hover:text-white"
+                    className="inline-flex min-h-[48px] items-center rounded-xl px-3 py-2 text-sm font-semibold text-[#98efe4] underline underline-offset-4 hover:text-white"
                   >
                     {activeSymptom.mcmlLabel}
                   </Link>
@@ -496,8 +508,8 @@ export default function ProktologiaLandingClient() {
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-[#d4cfc4] bg-white shadow-[0_18px_48px_rgba(16,32,30,0.08)] grid grid-cols-1 lg:grid-cols-12">
-            {/* Lista 01-06 */}
-            <div className="divide-y divide-[#e6e1d7] border-b border-[#e6e1d7] lg:col-span-5 lg:border-b-0 lg:border-r">
+            {/* Lista 01-06 — wyraźne odstępy pionowe między przyciskami dla seniorów */}
+            <div className="prok-lp-stack-list border-b border-[#e6e1d7] lg:col-span-5 lg:border-b-0 lg:border-r">
               {SYMPTOMS.map((item) => {
                 const isSelected = item.id === selectedId;
                 return (
@@ -505,25 +517,25 @@ export default function ProktologiaLandingClient() {
                     key={item.id}
                     type="button"
                     onClick={() => handleHeroSymptomClick(item.id)}
-                    className={`flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition ${
+                    className={`flex min-h-[68px] w-full items-center justify-between gap-4 rounded-2xl border px-6 py-4 text-left shadow-sm transition cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0b2523] text-white'
-                        : 'bg-[#f4f2ed] text-[#172826] hover:bg-[#ebe7df]'
+                        ? 'border-[#0b2523] bg-[#0b2523] text-white shadow-md'
+                        : 'border-[#d4cfc4] bg-white text-[#132220] hover:border-[#8b7e6d] hover:bg-[#faf9f6]'
                     }`}
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 min-w-0 flex-1">
                       <span
-                        className={`text-xs font-mono ${
-                          isSelected ? 'text-[#8cf7e8]' : 'text-[#877c6c]'
+                        className={`text-sm font-mono font-bold ${
+                          isSelected ? 'text-[#8cf7e8]' : 'text-[#6d6558]'
                         }`}
                       >
                         {item.num}
                       </span>
-                      <span className="text-base font-medium">{item.label}</span>
+                      <span className="text-xl font-bold leading-snug sm:text-2xl">{item.label}</span>
                     </div>
                     <ArrowRight
-                      className={`h-4 w-4 shrink-0 ${
-                        isSelected ? 'text-[#8cf7e8]' : 'text-[#877c6c]'
+                      className={`h-5 w-5 shrink-0 ${
+                        isSelected ? 'text-[#8cf7e8]' : 'text-[#6d6558]'
                       }`}
                     />
                   </button>
@@ -561,18 +573,18 @@ export default function ProktologiaLandingClient() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
                   <button
                     type="button"
                     onClick={() => jumpToFormWithTopic(`Objaw: ${activeSymptom.label}`)}
-                    className="prok-glow-pill is-primary !px-5 !py-2.5 !text-xs"
+                    className="prok-glow-pill is-primary prok-lp-cta-btn"
                   >
                     <span>Porozmawiaj z koordynatorem o tym objawie</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-4 w-4" />
                   </button>
                   <Link
                     href={activeSymptom.mcmlLink}
-                    className="rounded-full border border-[#c7c0b3] px-4 py-2.5 text-xs font-semibold text-[#172826] transition hover:border-[#0b2523] hover:bg-[#f4f2ed]"
+                    className="inline-flex min-h-[54px] items-center justify-center rounded-full border-2 border-[#b8b0a1] bg-white px-6 py-3.5 text-sm font-bold text-[#172826] transition hover:border-[#0b2523] hover:bg-[#f4f2ed] sm:text-base"
                   >
                     {activeSymptom.mcmlLabel}
                   </Link>
@@ -605,7 +617,7 @@ export default function ProktologiaLandingClient() {
               <div className="pt-2">
                 <Link
                   href="/uslugi/proktologia"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#0b2523] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0b2523] transition hover:bg-[#0b2523] hover:text-white"
+                  className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-2 border-[#0b2523] px-6 py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-[#0b2523] transition hover:bg-[#0b2523] hover:text-white"
                 >
                   <span>Pełna oferta proktologii</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -629,18 +641,18 @@ export default function ProktologiaLandingClient() {
                     <p className="text-sm leading-relaxed text-[#4f5856]">
                       {method.description}
                     </p>
-                    <div className="flex flex-wrap items-center gap-4 pt-1">
+                    <div className="flex flex-col gap-3.5 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
                       <button
                         type="button"
                         onClick={() => jumpToFormWithTopic(method.topic)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0b2523] transition hover:text-[#11645c]"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0b2523] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#133b38] cursor-pointer"
                       >
                         <span>Zapytaj lekarza</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-4 w-4" />
                       </button>
                       <Link
                         href={method.detailHref}
-                        className="text-xs font-medium text-[#6d6558] underline underline-offset-4 hover:text-[#111e1d]"
+                        className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#bfb8a9] bg-white px-5 py-3 text-sm font-semibold text-[#172826] transition hover:border-[#0b2523]"
                       >
                         Szczegóły zabiegu (MCML)
                       </Link>
@@ -714,28 +726,31 @@ export default function ProktologiaLandingClient() {
               </p>
             </div>
 
-            <div className="divide-y divide-[#cfc9bc] border-t border-b border-[#cfc9bc] lg:col-span-7">
+            <div className="flex flex-col gap-4 lg:col-span-7">
               {FAQ_ITEMS.map((faq, index) => {
                 const isOpen = openFaqIndex === index;
                 return (
-                  <div key={faq.question} className="py-5">
+                  <div
+                    key={faq.question}
+                    className="rounded-2xl border border-[#cfc9bc] bg-[#f7f5f0] px-5 py-4 sm:px-6"
+                  >
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                      className="flex w-full items-center justify-between gap-4 text-left"
+                      className="flex min-h-[56px] w-full items-center justify-between gap-4 text-left cursor-pointer"
                     >
                       <span className="font-serif text-lg font-semibold text-[#111e1d] sm:text-xl">
                         {faq.question}
                       </span>
                       {isOpen ? (
-                        <ChevronUp className="h-4 w-4 shrink-0 text-[#4f5856]" />
+                        <ChevronUp className="h-5 w-5 shrink-0 text-[#172826]" />
                       ) : (
-                        <ChevronDown className="h-4 w-4 shrink-0 text-[#4f5856]" />
+                        <ChevronDown className="h-5 w-5 shrink-0 text-[#172826]" />
                       )}
                     </button>
                     {isOpen && (
-                      <p className="mt-3 pr-6 text-sm leading-relaxed text-[#4f5856]">
+                      <p className="mt-3 border-t border-[#e0dbd0] pt-3 pr-4 text-base leading-relaxed text-[#3d4745]">
                         {faq.answer}
                       </p>
                     )}
@@ -784,7 +799,7 @@ export default function ProktologiaLandingClient() {
                 <div className="pt-2">
                   <Link
                     href="/rezerwacja?serviceId=srv-konsultacja-proktologiczna"
-                    className="prok-glow-pill !px-5 !py-2.5 !text-xs"
+                    className="prok-glow-pill prok-lp-cta-btn"
                   >
                     <span>Lub wybierz termin samodzielnie online</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -885,7 +900,7 @@ export default function ProktologiaLandingClient() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="prok-glow-pill is-primary w-full !py-3.5 !text-sm disabled:opacity-60"
+                    className="prok-glow-pill is-primary prok-lp-cta-btn w-full disabled:opacity-60"
                   >
                     <span>
                       {submitting ? 'Wysyłanie zgłoszenia...' : 'Poproś o kontakt'}

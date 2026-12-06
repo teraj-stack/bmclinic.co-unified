@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { Activity, ArrowRight, Calendar, ShieldCheck } from 'lucide-react';
 import { getPatientSession } from '@/lib/patientSession';
 import { ensurePatientAccountForSession } from '@/lib/patientZoneStore';
 import WiedzaMcmlClient from '@/components/wiedza/WiedzaMcmlClient';
@@ -6,9 +8,9 @@ import PatientZonePortalClient from '@/components/pacjent/PatientZonePortalClien
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Strefa Pacjenta — Wiedza i Materiały dla Pacjenta | BM Clinic',
+  title: 'Strefa Pacjenta — Wiedza, Prowadzenie Gojenia i Materiały | BM Clinic',
   description:
-    'Pełna podstrona Wiedza w Strefie Pacjenta BM Clinic: proste poradniki dla pacjentów, testy ryzyka, przygotowanie do zabiegów, zalecenia, e-booki PDF oraz dostęp do dziennika pacjenta.',
+    'Pełna podstrona Strefy Pacjenta BM Clinic: aplikacja do prowadzenia gojenia, poradniki dla pacjentów, przygotowanie do zabiegów, zalecenia, e-booki PDF oraz dziennik pacjenta.',
 };
 
 export default async function StrefaPacjentaPage() {
@@ -17,7 +19,6 @@ export default async function StrefaPacjentaPage() {
 
   return (
     <div className="strefa-pearl-canvas min-h-screen overflow-hidden">
-      {/* Subtle floating translucent pearl/sky circles matching tactile design */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed -top-24 -left-24 h-80 w-80 rounded-full border border-white/80 bg-gradient-to-br from-white/75 to-blue-200/35 blur-[2px] shadow-[20px_24px_60px_rgba(120,150,215,0.22)]"
@@ -27,8 +28,55 @@ export default async function StrefaPacjentaPage() {
         className="pointer-events-none fixed top-1/3 -right-20 h-64 w-64 rounded-full border border-white/80 bg-gradient-to-bl from-blue-100/75 to-indigo-200/40 shadow-[-14px_16px_45px_rgba(120,150,215,0.24)]"
       />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-12">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
+        {/* Dedykowany moduł: Aplikacja do prowadzenia gojenia */}
+        <section
+          id="aplikacja-prowadzenia-gojenia"
+          className="strefa-pearl-card rounded-3xl p-6 sm:p-8 border-2 border-blue-200/90"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-800">
+                <Activity className="h-4 w-4 text-blue-600" />
+                <span>Nowość w Strefie Pacjenta · Opieka Pozabiegowa</span>
+              </div>
+              <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-bold text-[#0c1324]">
+                Aplikacja do prowadzenia gojenia
+              </h2>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Przejrzyste prowadzenie pacjenta dzień po dniu po zabiegach proktologicznych, flebologicznych i chirurgicznych — harmonogram zaleceń, zmiana opatrunków, dziennik regeneracji oraz kontrola.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+              <Link
+                href="/prowadzenie-gojenia"
+                className="strefa-cobalt-cta inline-flex items-center gap-2 font-bold no-underline"
+              >
+                <Activity className="h-4 w-4" />
+                <span>Otwórz aplikację gojenia</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/akceleracja-gojenia"
+                className="strefa-pearl-pill inline-flex items-center gap-2 font-semibold no-underline"
+              >
+                <ShieldCheck className="h-4 w-4 text-blue-600" />
+                <span>Protokół 15 dni</span>
+              </Link>
+              <Link
+                href="/rezerwacja?serviceId=srv-kontrola-po-zabiegu-proktologicznym"
+                className="btn-gold inline-flex min-h-[52px] items-center gap-2 rounded-2xl px-5 py-3 text-xs sm:text-sm font-bold no-underline"
+              >
+                <Calendar className="h-4 w-4" />
+                <span>Umów kontrolę</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <WiedzaMcmlClient />
+
         <section className="border-t border-[#c5d4ee]/65 pt-10">
           <PatientZonePortalClient initialPatient={patient} initialAccount={account} embedded />
         </section>

@@ -426,3 +426,58 @@ html.bm-wcag-reduced-motion *::after {
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
+
+/* Nordic Frost & Glass: chlodne szklo, lodowy akcent i mrozna poswiata na kazdej stronie */
+html[data-bm-skin='nordic-frost'] #bm-unified-backdrop::after {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(186, 222, 248, 0.24), transparent 48%),
+    linear-gradient(125deg, rgba(10, 22, 34, 0.88) 0%, rgba(19, 38, 56, 0.78) 52%, rgba(8, 17, 28, 0.92) 100%);
+}
+html[data-bm-skin='emerald-brass'] #bm-unified-backdrop::after {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(212, 180, 106, 0.20), transparent 48%),
+    linear-gradient(125deg, rgba(7, 26, 21, 0.90) 0%, rgba(12, 38, 31, 0.80) 52%, rgba(5, 19, 15, 0.93) 100%);
+}
+html[data-bm-skin='nordic-frost'] body {
+  --paper: #eef4f9;
+  --accent: #8fb4d4;
+  --ink: #0c1722;
+}
+html[data-bm-skin='nordic-frost'] .topbar,
+html[data-bm-skin='nordic-frost'] .site-header-glass {
+  background: rgba(12, 26, 40, 0.86) !important;
+  border-bottom-color: rgba(197, 214, 230, 0.32) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+html[data-bm-skin='nordic-frost'] .primary-cta,
+html[data-bm-skin='nordic-frost'] .btn-gold {
+  background: linear-gradient(135deg, #e7f2fb 0%, #c5dceb 55%, #9ec2dc 100%) !important;
+  color: #0b1824 !important;
+  border-color: rgba(226, 240, 252, 0.85) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(148, 174, 196, 0.34) !important;
+}
+html[data-bm-skin='nordic-frost'] .hero-gallery-btn,
+html[data-bm-skin='nordic-frost'] .ghost-action,
+html[data-bm-skin='nordic-frost'] .bm-unified-pill,
+html[data-bm-skin='nordic-frost'] #bm-back-to-menu,
+html[data-bm-skin='nordic-frost'] .round-btn {
+  background: rgba(18, 36, 54, 0.74) !important;
+  border-color: rgba(197, 222, 244, 0.44) !important;
+  color: #edf5fc !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+}
+html[data-bm-skin='nordic-frost'] .scene-overlay,
+html[data-bm-skin='nordic-frost'] .cta-overlay {
+  background: linear-gradient(95deg, rgba(8, 19, 31, 0.82), rgba(14, 33, 52, 0.42) 60%, rgba(12, 28, 44, 0.56)) !important;
+}
+html[data-bm-skin='nordic-frost'] footer {
+  background: #0b1724 !important;
+  border-top: 1px solid rgba(197, 214, 230, 0.25);
+}
+html[data-bm-skin='nordic-frost'] .strefa-pearl-card,
+html[data-bm-skin='nordic-frost'] .glass-card {
+  background: rgba(235, 244, 252, 0.82) !important;
+  border-color: rgba(164, 198, 228, 0.65) !important;
+}

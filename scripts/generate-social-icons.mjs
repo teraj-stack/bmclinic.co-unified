@@ -16,6 +16,9 @@ export const SOCIAL_APPS = [
   { id: 'phone', name: 'Telefon', href: 'tel:+48510432361', internalHref: 'tel:+48510432361', handle: '+48 510 432 361', role: 'Bezpośrednia rejestracja (Pn–Pt 8–20)' },
   { id: 'ai', name: 'Asystent AI', href: '/bmclinics-ai', internalHref: '/bmclinics-ai', handle: 'BMClinics.ai', role: 'Asystent wizyt i kwalifikacja online' },
   { id: 'mail', name: 'Kontakt / E-mail', href: 'mailto:kontakt@bujokmedical.pl', internalHref: '/kontakt', handle: 'kontakt@bujokmedical.pl', role: 'Formularz poufny i zapytania' },
+  { id: 'antigravity', name: 'Antigravity', href: '/superagent', internalHref: '/superagent', handle: 'Antigravity Agent', role: 'Autonomiczny operator AI' },
+  { id: 'ai-studio', name: 'Google AI Studio', href: '/ai-studio-app', internalHref: '/ai-studio-app', handle: 'Gemini · AI Studio', role: 'Modele multimodalne Google' },
+  { id: 'google-cloud', name: 'Google Cloud', href: '/funkcje-offline', internalHref: '/funkcje-offline', handle: 'GCP · KMS', role: 'Infrastruktura chmurowa' },
 ];
 
 export const ICON_VARIANTS = [
@@ -74,6 +77,20 @@ export const ICON_VARIANTS = [
     name: 'Złoty Medalion Kliniki',
     subtitle: 'Szczotkowany złoty dysk o wysokim kontraście',
     surfaceTone: 'gold',
+  },
+  {
+    id: 'ruby-pave-couture',
+    code: '09',
+    name: 'Rubin Jubilerski & Pavé Brylantów',
+    subtitle: 'Fotorealistyczny szlif rubinu, 18k złoto i brylanty',
+    surfaceTone: 'dark',
+  },
+  {
+    id: 'pearl-pave-couture',
+    code: '10',
+    name: 'Kremowa Perła & Złoto z Brylantami',
+    subtitle: 'Fotorealistyczna perła, wstęgi złota 18k i brylanty',
+    surfaceTone: 'light',
   },
 ];
 
@@ -134,6 +151,23 @@ function buildAppGlyphMarkup(appId, fillPaint, strokePaint, strokeW = 0) {
       return `
         <rect x="136" y="172" width="240" height="168" rx="30" fill="none" stroke="${fillPaint}" stroke-width="22"/>
         <path d="M148 188 L256 270 L364 188" fill="none" stroke="${fillPaint}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      `;
+
+    case 'antigravity':
+      return `
+        <path d="M256 116 L360 356 L316 356 L290 294 L222 294 L196 356 L152 356 Z M256 188 L233 254 L279 254 Z" fill="${fillPaint}" fill-rule="evenodd"${strokeAttr}/>
+        <path d="M140 310 C190 356 322 356 372 310" fill="none" stroke="${fillPaint}" stroke-width="16" stroke-linecap="round"/>
+      `;
+
+    case 'ai-studio':
+      return `
+        <path d="M244 114 C252 198 302 248 386 256 C302 264 252 314 244 398 C236 314 186 264 102 256 C186 248 236 198 244 114 Z" fill="${fillPaint}"${strokeAttr}/>
+        <path d="M362 124 C365 148 378 161 402 164 C378 167 365 180 362 204 C359 180 346 167 322 164 C346 161 359 148 362 124 Z" fill="${fillPaint}"${strokeAttr}/>
+      `;
+
+    case 'google-cloud':
+      return `
+        <path d="M332 206 C318 158 274 128 224 132 C174 136 136 172 130 222 C98 232 78 260 82 294 C86 332 118 362 158 362 L344 362 C386 362 422 328 422 284 C422 242 382 208 332 206 Z M342 324 L162 324 C140 324 122 308 120 286 C118 264 134 246 156 244 L166 243 L168 232 C172 194 206 168 246 172 C278 175 304 198 308 230 L310 244 L324 244 C358 244 382 262 382 284 C382 306 366 324 342 324 Z" fill="${fillPaint}" fill-rule="evenodd"${strokeAttr}/>
       `;
   }
 }
@@ -321,6 +355,58 @@ function buildVariantSvg(variantId, appId) {
       ${glyph}
       ${sparkleStar(112, 108, 16, 0.9)}
       ${sparkleStar(396, 386, 14, 0.85)}
+    </svg>`;
+  }
+
+
+  if (variantId === 'ruby-pave-couture') {
+    const bezelGems = [];
+    for (let x = 136; x <= 376; x += 18) { bezelGems.push([x, 36], [x, 476]); }
+    for (let y = 136; y <= 376; y += 18) { bezelGems.push([36, y], [476, y]); }
+    for (const [cx, cy, a0, a1] of [[136,136,Math.PI,1.5*Math.PI],[376,136,1.5*Math.PI,2*Math.PI],[376,376,0,0.5*Math.PI],[136,376,0.5*Math.PI,Math.PI]]) {
+      for (let i = 1; i <= 7; i++) { const a = a0 + ((a1 - a0) * i) / 8; bezelGems.push([cx + 100 * Math.cos(a), cy + 100 * Math.sin(a)]); }
+    }
+    const gemsSvg = bezelGems.map(([gx, gy]) => `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="5.6" fill="#ffffff" stroke="#a67a2b" stroke-width="1.2"/><circle cx="${(gx-1.5).toFixed(1)}" cy="${(gy-1.5).toFixed(1)}" r="2" fill="#e6f4ff"/>`).join("");
+    const shadow = `<g transform="translate(0, 8)" opacity="0.62">${buildAppGlyphMarkup(appId, "#260004", "#260004", 10)}</g>`;
+    const goldBase = buildAppGlyphMarkup(appId, "url(#goldRich)", "url(#goldFrame)", 10);
+    const paveOverlay = buildAppGlyphMarkup(appId, "#fffdf7", "url(#goldRich)", 3);
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${defs}
+      <g clip-path="url(#squircleClip)">
+        <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#rubyFacet1)"/>
+        <polygon points="28,28 180,96 112,216" fill="#ff2943" opacity="0.48"/>
+        <polygon points="180,96 340,84 256,195" fill="#9e071a" opacity="0.65"/>
+        <polygon points="340,84 484,28 408,205" fill="#e11531" opacity="0.38"/>
+        <polygon points="112,216 256,195 190,340 44,310" fill="#5e020d" opacity="0.68"/>
+        <polygon points="256,195 408,205 352,355 190,340" fill="#c90e27" opacity="0.54"/>
+        <polygon points="44,310 190,340 165,484 28,484" fill="#bd0d24" opacity="0.44"/>
+        <polygon points="190,340 352,355 320,484 165,484" fill="#4f010a" opacity="0.72"/>
+        <polygon points="352,355 484,320 484,484 320,484" fill="#ef233c" opacity="0.42"/>
+      </g>
+      <rect x="24" y="24" width="464" height="464" rx="112" fill="none" stroke="url(#goldFrame)" stroke-width="24"/>
+      <rect x="47" y="47" width="418" height="418" rx="90" fill="none" stroke="#6f4c14" stroke-width="2.5"/>
+      ${gemsSvg}
+      ${shadow}
+      ${goldBase}
+      <g opacity="0.88">${paveOverlay}</g>
+      ${sparkleStar(90, 92, 26, 0.96)}
+      ${sparkleStar(426, 174, 22, 0.92)}
+      ${sparkleStar(96, 408, 22, 0.9)}
+    </svg>`;
+  }
+
+  if (variantId === 'pearl-pave-couture') {
+    const shadow = `<g transform="translate(0, 10)" opacity="0.24">${buildAppGlyphMarkup(appId, "#8c6b39", "#8c6b39", 10)}</g>`;
+    const goldOuter = buildAppGlyphMarkup(appId, "url(#goldRich)", "#9b7128", 12);
+    const paveInner = buildAppGlyphMarkup(appId, "#ffffff", "url(#goldSoft)", 3);
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${defs}
+      <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#porcelainBg)" stroke="#eadcc8" stroke-width="4"/>
+      <rect x="34" y="34" width="444" height="444" rx="102" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.85"/>
+      ${shadow}
+      ${goldOuter}
+      <g opacity="0.82">${paveInner}</g>
+      ${sparkleStar(92, 86, 18, 0.85)}
+      ${sparkleStar(424, 344, 20, 0.9)}
+      ${sparkleStar(382, 420, 14, 0.8)}
     </svg>`;
   }
 

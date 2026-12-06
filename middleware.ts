@@ -62,12 +62,13 @@ function resolveStudioRedirect(req: NextRequest, pathname: string): string | nul
     '/admin/chronos': '/vault/',
     '/lekarz/chronos': '/vault/',
     '/holding': '/holding',
+    '/lumadepth': '/lumadepth',
     '/estetyka/aplikacja-bioelektryczna.html': '/bioelektryczna/index.html',
     '/bioelektryczna': '/bioelektryczna/index.html',
   };
   let targetPath = exactMap[pathname];
   if (!targetPath) {
-    const prefixes = ['/aether/', '/spatial-3d/', '/parallax-3d/', '/cml-wilanow/', '/ruta/', '/taskkill/', '/vault/', '/holding/'];
+    const prefixes = ['/aether/', '/spatial-3d/', '/parallax-3d/', '/cml-wilanow/', '/ruta/', '/taskkill/', '/vault/', '/holding/', '/lumadepth/'];
     const matched = prefixes.find((p) => pathname.startsWith(p));
     if (matched) targetPath = pathname + req.nextUrl.search;
   }
@@ -141,6 +142,10 @@ export async function middleware(req: NextRequest) {
   }
 
   const res = NextResponse.next();
+  if (process.env.NODE_ENV !== "production" && req.cookies.get("bm_cache_v6")?.value !== "1") {
+    res.headers.set("Clear-Site-Data", "\"cache\"");
+    res.cookies.set("bm_cache_v6", "1", { path: "/", maxAge: 86400 });
+  }
   res.headers.set('X-Superagent-Guard', 'active; edge+node');
   return res;
 }

@@ -105,6 +105,14 @@ export default function LandingHubPage() {
                   <span>Otwórz Landing Page</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
+                {lp.href === "/lp/proktologia" && (
+                  <Link
+                    href="/lp/proktologia-ruta"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#8cf7e8]/60 bg-[#13424c] px-3.5 py-2.5 text-xs font-bold text-white hover:bg-[#195663] transition"
+                  >
+                    Wariant 2 · RUTA ↗
+                  </Link>
+                )}
                 <Link
                   href={lp.serviceHref}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-current/25 px-3.5 py-2.5 text-xs font-semibold hover:opacity-80 transition"

@@ -137,7 +137,7 @@ export default function CampaignConversionModule({
         <p className={`text-xs font-medium ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
           Co jest dla Ciebie najważniejsze przed pierwszą wizytą? (pomaga lekarzowi dopasować przebieg)
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-3.5 sm:gap-4">
           {triggers.map((t) => {
             const active = selectedTrigger === t.id;
             return (
@@ -148,7 +148,7 @@ export default function CampaignConversionModule({
                   setSelectedTrigger(t.id);
                   track('trigger_click', t.id);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                className={`inline-flex min-h-[48px] items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition cursor-pointer ${
                   active
                     ? 'border-[#d4af37] bg-[#d4af37]/20 text-[#d4af37]'
                     : isDark
@@ -165,12 +165,12 @@ export default function CampaignConversionModule({
       </div>
 
       {/* Direct Consultation Sale + Booking (#40) */}
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-4 sm:gap-5">
           <Link
             href={bookingHref}
             onClick={() => track('book_consultation', selectedTrigger || undefined)}
-            className="btn-gold inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold sm:text-sm"
+            className="btn-gold inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-bold sm:text-base"
           >
             <Calendar className="h-4 w-4" />
             <span>Umów wizytę</span>
@@ -187,7 +187,7 @@ export default function CampaignConversionModule({
               setAddedToCart(true);
               track('buy_consultation', selectedTrigger || undefined);
             }}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition cursor-pointer sm:text-sm ${
+            className={`inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl border px-5 py-3.5 text-sm font-bold transition cursor-pointer sm:text-base ${
               addedToCart
                 ? 'border-emerald-500 bg-emerald-600 text-white'
                 : isDark

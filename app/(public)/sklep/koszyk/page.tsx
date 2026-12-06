@@ -189,7 +189,7 @@ export default function KoszykPage() {
               </div>
               <div className="flex justify-between text-slate-300">
                 <span>Ważność vouchera</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">12 miesięcy</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">3 miesiące</span>
               </div>
             </div>
 

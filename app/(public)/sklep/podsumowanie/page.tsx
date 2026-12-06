@@ -71,7 +71,7 @@ export default async function PodsumowaniePage({
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             {isPaid
-              ? 'Dziękujemy za zakup w sklepie zabiegowym Bujok Medical. Potwierdzenie oraz kod vouchera zostały przypisane do Twojego zamówienia.'
+              ? 'Dziękujemy za zakup w sklepie zabiegowym Bujok Medical. Potwierdzenie oraz kod vouchera (ważny przez 3 miesiące od zakupu) zostały przypisane do Twojego zamówienia.'
               : 'Potwierdzenie z systemu Przelewy24 może potrwać kilka chwil. Odśwież stronę za moment lub sprawdź skrzynkę e-mail.'}
           </p>
         </div>

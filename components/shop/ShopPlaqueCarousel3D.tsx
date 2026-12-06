@@ -205,7 +205,7 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
             ? 'zylaki-naczynka'
             : 'chirurgia-ogolna',
       pricePln: Math.round(s.priceGrosze / 100),
-      pricePrefix: 'od',
+      pricePrefix: s.slug.startsWith('laserowe-leczenie-') || s.slug === 'leczenie-szczeliny-odbytu-toksyna-botulinowa' ? undefined : 'od',
       priceGrosze: s.priceGrosze,
       metaBadge: `${s.durationMin} min`,
       plaqueImg: resolveServicePlaque(s),
@@ -524,7 +524,7 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
                       </span>
                       <span className="font-[family-name:var(--font-fraunces)] text-xl font-bold text-[#f6ecd7]">
                         {slide.pricePrefix ? `${slide.pricePrefix} ` : ''}
-                        {slide.pricePln} zł
+                        {slide.pricePln.toLocaleString('pl-PL')} zł
                       </span>
                     </div>
 

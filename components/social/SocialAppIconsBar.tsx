@@ -127,7 +127,7 @@ export default function SocialAppIconsBar({
           href="/ikony"
           className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[var(--metal-gold)]/40 bg-black/30 px-3.5 py-2 text-xs font-medium text-[var(--metal-champagne)] transition hover:border-[var(--metal-gold)] hover:text-white"
         >
-          <span>8 wariantów ikon (TikTok + kanały)</span>
+          <span>10 wariantów ikon (120 ikon)</span>
         </Link>
       )}
     </div>

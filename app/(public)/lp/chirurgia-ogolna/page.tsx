@@ -30,7 +30,7 @@ const CHIR_ITEMS = [
 
 export default function LpChirurgiaOgolnaPage() {
   return (
-    <div data-category="chirurgia-ogolna" className="min-h-screen px-4 py-6 sm:px-6 lg:px-8" style={{ background: 'var(--cat-bg)' }}>
+    <div data-category="chirurgia-ogolna" className="relative z-[2] min-h-screen bg-transparent px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-8">
         <header className="chir-glass-sheet !p-4 sm:!px-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
@@ -142,12 +142,12 @@ export default function LpChirurgiaOgolnaPage() {
               ["Kiedy trzeba zbadać lub wyciąć pieprzyk (zasada ABCDE)?", "Pilnej oceny dermatoskopowej i ewentualnego wycięcia wymagają znamiona wykazujące cechy ABCDE: asymetrię, nierówne lub poszarpane brzegi oraz niejednolity kolor. Niepokój powinny wzbudzić też średnica powyżej 6 mm i szybka zmiana wyglądu, swędzenie lub krwawienie. Takie pieprzyki najlepiej zbadać u lekarza bez zwłoki."],
               ["Tłuszczak czy kaszak — kiedy wskazane jest usunięcie zmiany podskórnej?", "Zmianę podskórną warto usunąć chirurgicznie, gdy wyraźnie się powiększa lub powoduje ucisk i dyskomfort pod ubraniem. Wskazaniem są również nawracające stany zapalne, częste przy kaszakach, oraz wszelkie wątpliwości diagnostyczne. Zabieg trwa kilkanaście minut w znieczuleniu miejscowym."],
             ].map(([q, a]) => (
-              <details key={q} className="group chir-steel-panel rounded-[18px] p-4 [&_summary::-webkit-details-marker]:hidden">
+              <details key={q} className="group bm-faq-item chir-steel-panel rounded-[18px] p-4 transition open:!border-[#9cd896] open:ring-2 open:ring-[#cdeec7]/80 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#2a1d24]">
                   <span>{q}</span>
                   <span className="shrink-0 text-xs font-bold text-[#9a4a2b] group-open:rotate-180 transition">⌄</span>
                 </summary>
-                <p className="mt-2.5 border-t border-[#e5c4b2]/55 pt-2.5 text-xs leading-relaxed text-[#6c535f]">{a}</p>
+                <p className="mt-3 rounded-xl border border-[#b8e5b2] bg-[#f0faed] px-3.5 py-2.5 text-xs leading-relaxed text-[#2c4230]">{a}</p>
               </details>
             ))}
           </div>

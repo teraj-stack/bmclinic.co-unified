@@ -111,7 +111,8 @@
       var cls = (document.body.className || '') + ' ' + (document.documentElement.className || '');
       var isDarkModule =
         /dark|bg-navy-950|bg-zinc-950|bg-slate-950/.test(cls) ||
-        window.location.pathname.indexOf('/superagent') === 0 ||
+        window.location.pathname.indexOf('/bmclinics-ai') === 0 ||
+                window.location.pathname.indexOf('/superagent') === 0 ||
         window.location.pathname.indexOf('/voice-builder') === 0 ||
         window.location.pathname.indexOf('/agent-llm') === 0 ||
         window.location.pathname.indexOf('/ruta') === 0 ||
@@ -201,7 +202,7 @@
           ev.stopPropagation();
           menu.classList.toggle('hidden');
         });
-        menu.querySelectorAll('.bm-skin-option').forEach(function (btn) {
+        menu.querySelectorAll('.bm-skin-option[data-skin]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var nextSkin = btn.getAttribute('data-skin') || 'obsidian-gold';
             applySkin(nextSkin);
@@ -266,7 +267,7 @@
       rafId = 0;
       if (document.documentElement.classList.contains('bm-wcag-reduced-motion')) return;
       var y = window.scrollY || window.pageYOffset || 0;
-      document.documentElement.style.setProperty('--bm-scroll-y', y.toFixed(1) + 'px');
+      if (!document.querySelector('[data-bm-parallax-bg]')) { document.documentElement.style.setProperty('--bm-scroll-y', y.toFixed(1) + 'px'); }
 
       if (isFirstPageHome()) return;
 

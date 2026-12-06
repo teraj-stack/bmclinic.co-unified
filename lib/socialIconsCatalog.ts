@@ -8,7 +8,10 @@ export interface SocialAppItem {
     | 'whatsapp'
     | 'phone'
     | 'ai'
-    | 'mail';
+    | 'mail'
+    | 'antigravity'
+    | 'ai-studio'
+    | 'google-cloud';
   name: string;
   href: string;
   handle: string;
@@ -25,7 +28,9 @@ export interface SocialIconVariant {
     | 'champagne-silk'
     | 'ruby-crystal'
     | 'pearl-diamond-gold'
-    | 'gold-coin-medallion';
+    | 'gold-coin-medallion'
+    | 'ruby-pave-couture'
+    | 'pearl-pave-couture';
   code: string;
   name: string;
   subtitle: string;
@@ -109,6 +114,30 @@ export const SOCIAL_APPS: SocialAppItem[] = [
     role: 'Formularz kontaktowy i dojazd',
     external: false,
   },
+  {
+    id: 'antigravity',
+    name: 'Antigravity',
+    href: '/superagent',
+    handle: 'Antigravity Agent',
+    role: 'Autonomiczny operator i asystent inżynieryjny',
+    external: false,
+  },
+  {
+    id: 'ai-studio',
+    name: 'Google AI Studio',
+    href: '/ai-studio-app',
+    handle: 'Gemini · AI Studio',
+    role: 'Modele multimodalne i prototypowanie AI',
+    external: false,
+  },
+  {
+    id: 'google-cloud',
+    name: 'Google Cloud',
+    href: '/funkcje-offline',
+    handle: 'GCP · KMS · Vertex',
+    role: 'Chmura medyczna, szyfrowanie i infrastruktura',
+    external: false,
+  },
 ];
 
 export const ICON_VARIANTS: SocialIconVariant[] = [
@@ -167,6 +196,20 @@ export const ICON_VARIANTS: SocialIconVariant[] = [
     name: 'Złoty Medalion Kliniki',
     subtitle: 'Szczotkowany złoty dysk o wysokim kontraście',
     surfaceTone: 'gold',
+  },
+  {
+    id: 'ruby-pave-couture',
+    code: '09',
+    name: 'Rubin Jubilerski & Pavé Brylantów',
+    subtitle: 'Fotorealistyczny szlif rubinu, 18k złoto i brylanty',
+    surfaceTone: 'dark',
+  },
+  {
+    id: 'pearl-pave-couture',
+    code: '10',
+    name: 'Kremowa Perła & Złoto z Brylantami',
+    subtitle: 'Fotorealistyczna perła, wstęgi złota 18k i brylanty',
+    surfaceTone: 'light',
   },
 ];
 

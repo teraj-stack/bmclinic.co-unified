@@ -65,18 +65,32 @@
   function getHorizonRimEnabled() {
     try {
       var saved = localStorage.getItem(STORAGE_RIM);
-      return saved === '1';
+      return saved !== '0';
     } catch (e) {
       return true;
     }
   }
 
-  function ensureAc() {
+  function unlockAc() {
     try {
       var AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
       if (!ac) ac = new AudioCtx();
       if (ac.state === 'suspended') ac.resume().catch(function () {});
+      return ac;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  ['mousedown', 'mouseup', 'click', 'touchend', 'keydown'].forEach(function (evt) {
+    document.addEventListener(evt, unlockAc, { passive: true, capture: true });
+  });
+
+  function ensureAc() {
+    try {
+      var ctx = unlockAc();
+      if (!ctx) return null;
       if (!noiseBuffer && ac) {
         var len = Math.floor(ac.sampleRate * 0.006);
         noiseBuffer = ac.createBuffer(1, len, ac.sampleRate);
@@ -417,7 +431,8 @@
 
     try {
       var isTouchDevice = 'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
-      if (isTouchDevice) {
+      var isSuspended = !ctx || ctx.state !== 'running';
+      if (isTouchDevice || isSuspended) {
         var el = new Audio(buildStrokeWav(snapFreq, bodyFreq, isUp));
         el.setAttribute('playsinline', '');
         el.volume = isUp ? 0.42 : 0.65;
@@ -495,7 +510,7 @@
 
     // Main Sound/Haptic Control Panel
     var panel = document.createElement('div');
-    panel.style.cssText = 'display:none;flex-direction:column;gap:8px;padding:12px 14px;border-radius:20px;background:rgba(15,23,42,0.95);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.65),0 18px 38px rgba(0,0,0,0.45);color:#f8fafc;max-width:320px;font-size:11px;';
+    panel.style.cssText = 'display:none;flex-direction:column;gap:8px;padding:12px 14px;border-radius:20px;background:rgba(15,23,42,0.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.65),0 18px 38px rgba(0,0,0,0.45);color:#f8fafc;max-width:320px;font-size:11px;';
 
     var title = document.createElement('div');
     title.textContent = 'Dźwięk Przycisków + Fizyka CNC';
@@ -582,7 +597,7 @@
 
     // QR Code Mobile Preview Panel
     var qrPanel = document.createElement('div');
-    qrPanel.style.cssText = 'display:none;flex-direction:column;align-items:center;gap:8px;padding:12px 14px;border-radius:20px;background:rgba(15,23,42,0.96);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.24);box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.68),0 18px 38px rgba(0,0,0,0.45);color:#f8fafc;width:230px;font-size:11px;text-align:center;';
+    qrPanel.style.cssText = 'display:none;flex-direction:column;align-items:center;gap:8px;padding:12px 14px;border-radius:20px;background:rgba(15,23,42,0.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.24);box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.68),0 18px 38px rgba(0,0,0,0.45);color:#f8fafc;width:230px;font-size:11px;text-align:center;';
 
     var qrHeader = document.createElement('div');
     qrHeader.textContent = 'Podgląd BM Clinics na Telefonie';
@@ -637,7 +652,7 @@
 
     var toggle = document.createElement('button');
     toggle.type = 'button';
-    toggle.style.cssText = 'padding:7px 12px;border-radius:9999px;border:1px solid rgba(255,255,255,0.34);background:rgba(15,23,42,0.84);backdrop-filter:blur(12px);color:#f8fafc;font-size:11px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.65),0 8px 20px rgba(15,23,42,0.32);';
+    toggle.style.cssText = 'padding:7px 12px;border-radius:9999px;border:1px solid rgba(255,255,255,0.34);background:rgba(15,23,42,0.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f8fafc;font-size:11px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.65),0 8px 20px rgba(15,23,42,0.32);';
     toggle.onpointerdown = function () { playStroke('down'); };
     toggle.onpointerup = function () { playStroke('up'); };
     toggle.onclick = function () {
@@ -648,7 +663,7 @@
     var qrToggle = document.createElement('button');
     qrToggle.type = 'button';
     qrToggle.textContent = '📱 Podgląd QR';
-    qrToggle.style.cssText = 'padding:7px 12px;border-radius:9999px;border:1px solid rgba(147,197,253,0.45);background:rgba(15,23,42,0.84);backdrop-filter:blur(12px);color:#e0f2fe;font-size:11px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.65),0 8px 20px rgba(15,23,42,0.32);';
+    qrToggle.style.cssText = 'padding:7px 12px;border-radius:9999px;border:1px solid rgba(147,197,253,0.45);background:rgba(15,23,42,0.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#e0f2fe;font-size:11px;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -2px 0 rgba(96,165,250,0.65),0 8px 20px rgba(15,23,42,0.32);';
     qrToggle.onpointerdown = function () { playStroke('down'); };
     qrToggle.onpointerup = function () { playStroke('up'); };
     qrToggle.onclick = function () {

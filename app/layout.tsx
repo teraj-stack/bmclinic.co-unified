@@ -29,8 +29,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <AuthProvider>
           <CartProvider>
             <SiteHeader />
-            <div className="flex-1">{children}</div>
-            <SiteFooterSlot><SiteFooter /></SiteFooterSlot>
+            <div className="relative z-[2] flex-1">{children}</div>
+            <div className="relative z-[2]"><SiteFooterSlot><SiteFooter /></SiteFooterSlot></div>
             <LiveEditorToolbar />
           </CartProvider>
         </AuthProvider>

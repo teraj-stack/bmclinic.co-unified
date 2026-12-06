@@ -61,7 +61,7 @@ export default function ShopCmlCatalogClient({ initialProducts }: Props) {
   };
 
   return (
-    <section id="cml-katalog" className="space-y-6 pt-4">
+    <section id="cml-katalog" className="shop-stage-bg rounded-3xl px-4 py-7 sm:px-8 sm:py-9 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-[11px] font-bold tracking-[0.16em] text-[#d4af37] uppercase">
@@ -121,7 +121,7 @@ export default function ShopCmlCatalogClient({ initialProducts }: Props) {
           return (
             <article
               key={item.id}
-              className="shop-alu-card flex flex-col justify-between rounded-2xl overflow-hidden p-5"
+              className="shop-obsidian-tile flex flex-col justify-between rounded-2xl overflow-hidden p-5"
             >
               <div>
                 <div className="mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#d4af37]/25 bg-[#090a0d]">

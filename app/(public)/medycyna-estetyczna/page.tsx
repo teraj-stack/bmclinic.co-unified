@@ -81,7 +81,7 @@ export default function MedycynaEstetycznaPage() {
   const technologies = technologiesData as AestheticTech[];
 
   return (
-    <div className="min-h-screen bg-[#faf8f4] px-4 py-8 text-[#1d1b18] sm:px-6 lg:px-8">
+    <div className="relative z-[2] min-h-screen bg-transparent px-4 py-8 text-[#1d1b18] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1360px] space-y-10">
         {/* Top Context Strip */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-[#6b5d4d]">
@@ -306,12 +306,12 @@ export default function MedycynaEstetycznaPage() {
               ["Dlaczego ciąża i karmienie piersią wykluczają zabiegi laserowe i iniekcyjne?", "Ze względów etycznych nie prowadzi się badań klinicznych nad takimi zabiegami u kobiet w ciąży. Dodatkowo zmiany hormonalne w czasie ciąży i laktacji zwiększają ryzyko podrażnień oraz nieprzewidzianych przebarwień skóry. Terapie laserowe, botoks i wypełniacze przekłada się na czas po zakończeniu karmienia."],
               ["Czy zabiegi medycyny estetycznej są bolesne?", "Większość pacjentów ocenia odczucia podczas zabiegów jako niewielkie lub umiarkowane. Przed procedurami laserowymi, radiofrekwencją czy stymulatorami standardowo nakłada się silny krem znieczulający. Dodatkowo podczas pracy stosuje się systemy chłodzenia skóry."],
             ].map(([q, a]) => (
-              <details key={q} className="group rounded-none border border-[#e4dacb] bg-white p-5 [&_summary::-webkit-details-marker]:hidden">
+              <details key={q} className="group bm-faq-item rounded-none border border-[#e4dacb] bg-white p-5 transition open:!border-[#9cd896] open:ring-2 open:ring-[#cdeec7]/80 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#1d1b18]">
                   <span>{q}</span>
                   <span className="text-xs font-bold text-[#8d6e49] group-open:rotate-180 transition">⌄</span>
                 </summary>
-                <p className="mt-2.5 border-t border-[#efe7db] pt-2.5 text-xs leading-relaxed text-[#524c44]">{a}</p>
+                <p className="mt-3 rounded-lg border border-[#b8e5b2] bg-[#f0faed] px-3.5 py-3 text-xs leading-relaxed text-[#2c4230]">{a}</p>
               </details>
             ))}
           </div>

@@ -30,7 +30,7 @@ const FLEBO_TOPICS = [
 
 export default function LpFlebologiaPage() {
   return (
-    <div data-category="zylaki-naczynka" className="min-h-screen px-4 py-6 sm:px-6 lg:px-8" style={{ background: 'var(--cat-bg)' }}>
+    <div data-category="zylaki-naczynka" className="relative z-[2] min-h-screen bg-transparent px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-8">
         {/* Top bar matching specialty */}
         <header className="flebo-glass-card rounded-[24px] px-5 py-4 flex flex-wrap items-center justify-between gap-4">
@@ -150,12 +150,12 @@ export default function LpFlebologiaPage() {
               ["Czy po laserowym usunięciu żylaków lub skleroterapii można lecieć samolotem?", "Ze względu na długie siedzenie i większe ryzyko zakrzepicy dalekie loty najlepiej odłożyć o 2–4 tygodnie, aż do kontroli lekarskiej. Jeśli wcześniejsza podróż jest konieczna, lekarz dobiera indywidualną ochronę: pończochę uciskową, ćwiczenia stóp w trakcie lotu oraz ewentualne leki przeciwzakrzepowe. Zawsze poinformuj lekarza o planowanym wylocie już podczas kwalifikacji."],
               ["Czy zabiegi wykonuje się latem i kiedy po nich można się opalać?", "Zabiegi na żylaki i pajączki są bezpieczne przez cały rok, także w cieplejszych miesiącach. Po skleroterapii i laserze należy jednak chronić skórę przed słońcem i solarium przez 4–6 tygodni. Podczas wchłaniania drobnych zasinień promieniowanie UV sprzyja powstawaniu trudnych do usunięcia przebarwień."],
             ].map(([q, a]) => (
-              <details key={q} className="group rounded-[16px] border border-white/95 bg-white/75 p-4 [&_summary::-webkit-details-marker]:hidden">
+              <details key={q} className="group bm-faq-item rounded-[16px] border border-white/95 bg-white/75 p-4 transition open:!border-[#9cd896] open:ring-2 open:ring-[#cdeec7]/80 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#1c1b3a]">
                   <span>{q}</span>
                   <span className="shrink-0 text-xs font-bold text-[#2d3069] group-open:rotate-180 transition">⌄</span>
                 </summary>
-                <p className="mt-2.5 border-t border-indigo-950/10 pt-2.5 text-xs leading-relaxed text-[#4b4f74]">{a}</p>
+                <p className="mt-3 rounded-xl border border-[#b8e5b2] bg-[#f0faed] px-3.5 py-2.5 text-xs leading-relaxed text-[#2c4230]">{a}</p>
               </details>
             ))}
           </div>

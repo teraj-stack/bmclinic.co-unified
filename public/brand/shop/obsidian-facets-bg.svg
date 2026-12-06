@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="lit1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a3a4c"/><stop offset="100%" stop-color="#0a1018"/>
+    </linearGradient>
+    <linearGradient id="lit2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#223142"/><stop offset="100%" stop-color="#05080d"/>
+    </linearGradient>
+    <linearGradient id="mid1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#04070b"/><stop offset="100%" stop-color="#192534"/>
+    </linearGradient>
+    <linearGradient id="deep1" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0c131c"/><stop offset="100%" stop-color="#020306"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="#030509"/>
+  <g stroke="rgba(210,228,248,0.28)" stroke-width="1.2" stroke-linejoin="round">
+    <polygon points="0,0 320,0 210,190 0,140" fill="url(#lit1)"/>
+    <polygon points="320,0 640,0 480,150 210,190" fill="url(#deep1)"/>
+    <polygon points="640,0 960,0 780,210 480,150" fill="url(#lit2)"/>
+    <polygon points="960,0 1200,0 1200,220 780,210" fill="url(#deep1)"/>
+    <polygon points="0,140 210,190 120,420 0,370" fill="url(#deep1)"/>
+    <polygon points="210,190 480,150 380,380 120,420" fill="url(#lit2)"/>
+    <polygon points="480,150 780,210 640,410 380,380" fill="url(#mid1)"/>
+    <polygon points="780,210 1200,220 980,430 640,410" fill="url(#lit1)"/>
+    <polygon points="1200,220 1200,480 980,430" fill="url(#deep1)"/>
+    <polygon points="0,370 120,420 240,650 0,680" fill="url(#lit1)"/>
+    <polygon points="120,420 380,380 460,620 240,650" fill="url(#deep1)"/>
+    <polygon points="380,380 640,410 720,640 460,620" fill="url(#lit2)"/>
+    <polygon points="640,410 980,430 890,680 720,640" fill="url(#deep1)"/>
+    <polygon points="980,430 1200,480 1200,720 890,680" fill="url(#mid1)"/>
+    <polygon points="0,680 240,650 180,900 0,900" fill="url(#mid1)"/>
+    <polygon points="240,650 460,620 520,900 180,900" fill="url(#lit1)"/>
+    <polygon points="460,620 720,640 760,900 520,900" fill="url(#deep1)"/>
+    <polygon points="720,640 890,680 1040,900 760,900" fill="url(#lit2)"/>
+    <polygon points="890,680 1200,720 1200,900 1040,900" fill="url(#deep1)"/>
+  </g>
+</svg>

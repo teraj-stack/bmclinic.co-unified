@@ -81,6 +81,50 @@ const services: SeedService[] = [
       'Zmiany usuwane są w znieczuleniu miejscowym. Po zabiegu pacjent otrzymuje zalecenia pielęgnacyjne i termin kontroli. Zakres i cena zależą od liczby oraz lokalizacji zmian.',
   },
   {
+    slug: 'laserowe-leczenie-hemoroidow',
+    categorySlug: 'proktologia',
+    name: 'Laserowe leczenie hemoroidów',
+    priceGrosze: 600000,
+    durationMin: 45,
+    seoSummary:
+      'Małoinwazyjny zabieg laserowy (LHP) zamykający guzki krwawnicze od wewnątrz bez rozległych nacięć i z szybkim powrotem do domu.',
+    fullDescription:
+      'Zabieg laserowego leczenia hemoroidów wykonywany w ramach chirurgii jednego dnia. Włókno laserowe obkurcza sploty naczyniowe od środka, oszczędzając śluzówkę oraz mięśnie zwieracze.',
+  },
+  {
+    slug: 'laserowe-leczenie-przetoki-okoloodbytniczej',
+    categorySlug: 'proktologia',
+    name: 'Laserowe leczenie przetoki okołoodbytniczej',
+    priceGrosze: 700000,
+    durationMin: 60,
+    seoSummary:
+      'Precyzyjne laserowe zamknięcie kanału przetoki okołoodbytniczej z pełną ochroną mięśni zwieraczy odbytu.',
+    fullDescription:
+      'Małoinwazyjna procedura laserowa (FiLaC) zamykająca światło przetoki radialnym włóknem laserowym od wewnątrz, minimalizując uraz tkanek i skracając czas rekonwalescencji.',
+  },
+  {
+    slug: 'laserowe-leczenie-torbieli-wlosowej',
+    categorySlug: 'proktologia',
+    name: 'Laserowe leczenie torbieli włosowej',
+    priceGrosze: 600000,
+    durationMin: 50,
+    seoSummary:
+      'Małoinwazyjna laserowa ablacja torbieli włosowej (SiLaC) bez szerokiego wycinania tkanek i długiego gojenia otwartej rany.',
+    fullDescription:
+      'Zabieg oczyszczenia i laserowego zamknięcia zatoki pilonidalnej przez niewielkie otwory w skórze. Pozwala szybko wrócić do siedzenia i codziennej aktywności.',
+  },
+  {
+    slug: 'leczenie-szczeliny-odbytu-toksyna-botulinowa',
+    categorySlug: 'proktologia',
+    name: 'Leczenie szczeliny odbytu toksyną botulinową',
+    priceGrosze: 160000,
+    durationMin: 30,
+    seoSummary:
+      'Celowane podanie toksyny botulinowej znoszące bolesny skurcz zwieracza i umożliwiające spokojne wygojenie szczeliny odbytu.',
+    fullDescription:
+      'Krótka, małoinwazyjna procedura polegająca na czasowym rozluźnieniu nadmiernie napiętego mięśnia zwieracza wewnętrznego, co poprawia ukrwienie i przyspiesza gojenie szczeliny.',
+  },
+  {
     slug: 'kontrola-po-zabiegu-proktologicznym',
     categorySlug: 'proktologia',
     name: 'Kontrola po zabiegu proktologicznym',
