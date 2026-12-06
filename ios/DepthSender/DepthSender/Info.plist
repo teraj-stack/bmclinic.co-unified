@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSCameraUsageDescription</key>
+    <string>DepthSender wymaga kamery TrueDepth do pomiaru głębokości twarzy 3D.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>DepthSender przesyła dane RGB + TrueDepth do komputera Mac w sieci lokalnej.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_depthsender._tcp</string>
+    </array>
+    <key>UIFileSharingEnabled</key>
+    <true/>
+    <key>LSSupportsOpeningDocumentsInPlace</key>
+    <true/>
+</dict>
+</plist>

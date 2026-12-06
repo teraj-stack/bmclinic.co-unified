@@ -125,10 +125,16 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
                   <ArrowRight className="h-4 w-4 text-[#e7c667]" />
                 </Link>
                 <Link
+                  href="/diagnostyka-3d"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-4 py-3 text-xs font-bold text-cyan-200 hover:bg-cyan-500/25 transition"
+                >
+                  <span>📷 Skaner 3D DepthSender (TrueDepth → Mac)</span>
+                </Link>
+                <Link
                   href="/prowadzenie-gojenia?dzial=medycyna-estetyczna"
                   className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-4 py-3 text-xs font-bold text-emerald-200 hover:bg-emerald-500/25 transition"
                 >
-                  <span>💐 Aplikacja Opieki Milenki</span>
+                  <span>💐 Aplikacja SafeHeal</span>
                 </Link>
                 <Link
                   href="/"
