@@ -5,6 +5,10 @@ import Link from 'next/link';
 import { ArrowRight, Calendar, Check, CheckCircle2, ShoppingBag, Sparkles } from 'lucide-react';
 import { useCart } from '@/components/cart/CartProvider';
 import type { CampaignSpecialty, CampaignStep } from '@/lib/campaignTracker';
+import {
+  getStoredAdsAttribution,
+  trackGoogleAdsConversion,
+} from '@/components/analytics/GoogleAdsTagAndConsent';
 
 interface Props {
   specialty: CampaignSpecialty;
@@ -47,7 +51,7 @@ export default function CampaignConversionModule({
   const { addItem } = useCart();
   const [selectedTrigger, setSelectedTrigger] = useState<string>('');
   const [addedToCart, setAddedToCart] = useState(false);
-  const [utm, setUtm] = useState<{ source: string; campaign: string; content: string }>({
+  const [utm, setUtm] = useState<{ source: string; campaign: string; content: string; gclid?: string }>({
     source: 'direct',
     campaign: specialty,
     content: '',
@@ -66,22 +70,26 @@ export default function CampaignConversionModule({
           utmCampaign: utm.campaign,
           utmContent: utm.content || undefined,
           triggerId,
+          gclid: utm.gclid,
+          valuePln: pricePln,
         }),
       }).catch(() => {});
     },
-    [specialty, utm.campaign, utm.content, utm.source],
+    [pricePln, specialty, utm.campaign, utm.content, utm.gclid, utm.source],
   );
 
   useEffect(() => {
     if (typeof window === 'undefined' || sentViewRef.current) return;
     sentViewRef.current = true;
     const params = new URLSearchParams(window.location.search);
+    const stored = getStoredAdsAttribution();
+    const gclid = params.get('gclid') || stored?.gclid || undefined;
     const source =
       params.get('utm_source') ||
-      (params.get('fbclid') ? 'facebook' : params.get('gclid') ? 'google' : 'direct');
-    const campaign = params.get('utm_campaign') || `lp_${specialty}`;
-    const content = params.get('utm_content') || '';
-    setUtm({ source, campaign, content });
+      (params.get('fbclid') ? 'facebook' : gclid ? 'google' : stored?.utmSource || 'direct');
+    const campaign = params.get('utm_campaign') || stored?.utmCampaign || `lp_${specialty}`;
+    const content = params.get('utm_content') || stored?.utmContent || '';
+    setUtm({ source, campaign, content, gclid });
 
     fetch('/api/campaign/track', {
       method: 'POST',
@@ -92,6 +100,7 @@ export default function CampaignConversionModule({
         utmSource: source,
         utmCampaign: campaign,
         utmContent: content || undefined,
+        gclid,
       }),
     }).catch(() => {});
   }, [specialty]);
@@ -103,8 +112,9 @@ export default function CampaignConversionModule({
       utm_campaign: utm.campaign,
     });
     if (selectedTrigger) q.set('trigger', selectedTrigger);
+    if (utm.gclid) q.set('gclid', utm.gclid);
     return `/rezerwacja?${q.toString()}`;
-  }, [selectedTrigger, serviceId, utm.campaign, utm.source]);
+  }, [selectedTrigger, serviceId, utm.campaign, utm.gclid, utm.source]);
 
   const triggers = TRIGGERS[specialty];
   const isDark = variant === 'dark';
@@ -169,7 +179,14 @@ export default function CampaignConversionModule({
         <div className="flex flex-wrap items-center gap-4 sm:gap-5">
           <Link
             href={bookingHref}
-            onClick={() => track('book_consultation', selectedTrigger || undefined)}
+            onClick={() => {
+              track('book_consultation', selectedTrigger || undefined);
+              trackGoogleAdsConversion({
+                specialty,
+                action: 'book_consultation',
+                valuePln: pricePln,
+              });
+            }}
             className="btn-gold inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-bold sm:text-base"
           >
             <Calendar className="h-4 w-4" />
@@ -186,6 +203,11 @@ export default function CampaignConversionModule({
               });
               setAddedToCart(true);
               track('buy_consultation', selectedTrigger || undefined);
+              trackGoogleAdsConversion({
+                specialty,
+                action: 'buy_consultation',
+                valuePln: pricePln,
+              });
             }}
             className={`inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl border px-5 py-3.5 text-sm font-bold transition cursor-pointer sm:text-base ${
               addedToCart

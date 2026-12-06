@@ -8,6 +8,7 @@ import { CartProvider } from '@/components/cart/CartProvider';
 import KillNextPortal from '@/components/dev/KillNextPortal';
 import LiveEditorToolbar from '@/components/cms/LiveEditorToolbar';
 import GlobalParallelogramParallax from '@/components/shared/GlobalParallelogramParallax';
+import GoogleAdsTagAndConsent from '@/components/analytics/GoogleAdsTagAndConsent';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <LiveEditorToolbar />
           </CartProvider>
         </AuthProvider>
+        <GoogleAdsTagAndConsent />
         <Script src="/bm-unified-shell.js" strategy="afterInteractive" />
         <Script src="/bm-haptic-sound.js" strategy="afterInteractive" />
       </body>

@@ -8,7 +8,9 @@ export type CampaignStep =
   | 'lp_view'
   | 'trigger_click'
   | 'buy_consultation'
-  | 'book_consultation';
+  | 'book_consultation'
+  | 'phone_click'
+  | 'callback_lead';
 
 export interface CampaignEventRecord {
   id: string;
@@ -18,6 +20,8 @@ export interface CampaignEventRecord {
   utmCampaign: string;
   utmContent?: string;
   triggerId?: string;
+  gclid?: string;
+  valuePln?: number;
   createdAt: string;
 }
 
@@ -30,7 +34,7 @@ function resolveDbPath(specialty: CampaignSpecialty): { primary: string; fallbac
   };
 }
 
-function readRecords(specialty: CampaignSpecialty): CampaignEventRecord[] {
+export function readCampaignRecords(specialty: CampaignSpecialty): CampaignEventRecord[] {
   const { primary, fallback } = resolveDbPath(specialty);
   for (const filePath of [primary, fallback]) {
     try {
@@ -59,6 +63,8 @@ export function appendCampaignEvent(input: {
   utmCampaign?: string;
   utmContent?: string;
   triggerId?: string;
+  gclid?: string;
+  valuePln?: number;
 }): CampaignEventRecord {
   const record: CampaignEventRecord = {
     id: `cmp-${randomUUID().slice(0, 8)}`,
@@ -68,6 +74,8 @@ export function appendCampaignEvent(input: {
     utmCampaign: (input.utmCampaign || 'organic').slice(0, 64),
     utmContent: input.utmContent ? String(input.utmContent).slice(0, 64) : undefined,
     triggerId: input.triggerId ? String(input.triggerId).slice(0, 64) : undefined,
+    gclid: input.gclid ? String(input.gclid).slice(0, 128) : undefined,
+    valuePln: typeof input.valuePln === 'number' ? input.valuePln : undefined,
     createdAt: new Date().toISOString(),
   };
 
@@ -85,11 +93,13 @@ export function appendCampaignEvent(input: {
 
 export function getCampaignSummary() {
   const bases = SPECIALTIES.map((specialty) => {
-    const records = readRecords(specialty);
+    const records = readCampaignRecords(specialty);
     let views = 0;
     let triggerClicks = 0;
     let cartAdds = 0;
     let bookings = 0;
+    let phoneClicks = 0;
+    let gclidEvents = 0;
     const triggerCounts: Record<string, number> = {};
 
     for (const r of records) {
@@ -99,10 +109,12 @@ export function getCampaignSummary() {
         if (r.triggerId) triggerCounts[r.triggerId] = (triggerCounts[r.triggerId] || 0) + 1;
       }
       if (r.step === 'buy_consultation') cartAdds += 1;
-      if (r.step === 'book_consultation') bookings += 1;
+      if (r.step === 'book_consultation' || r.step === 'callback_lead') bookings += 1;
+      if (r.step === 'phone_click') phoneClicks += 1;
+      if (r.gclid) gclidEvents += 1;
     }
 
-    const actions = cartAdds + bookings;
+    const actions = cartAdds + bookings + phoneClicks;
     const topTrigger =
       Object.entries(triggerCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'Brak kliknięć';
 
@@ -113,6 +125,8 @@ export function getCampaignSummary() {
       triggerClicks,
       cartAdds,
       bookings,
+      phoneClicks,
+      gclidEvents,
       conversionRatePct: views > 0 ? Math.min(100, Math.round((actions / views) * 100)) : 0,
       topTrigger,
       totalEvents: records.length,

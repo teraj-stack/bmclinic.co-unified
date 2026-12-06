@@ -18,6 +18,8 @@ const VALID_STEPS = new Set<CampaignStep>([
   'trigger_click',
   'buy_consultation',
   'book_consultation',
+  'phone_click',
+  'callback_lead',
 ]);
 
 export async function GET() {
@@ -40,6 +42,7 @@ export async function POST(req: NextRequest) {
       utmCampaign: body?.utmCampaign,
       utmContent: body?.utmContent,
       triggerId: body?.triggerId,
+      gclid: body?.gclid,
     });
     if (!safety.allowed) {
       return NextResponse.json({ error: safety.verdict.reasoning }, { status: 403 });
@@ -52,6 +55,8 @@ export async function POST(req: NextRequest) {
       utmCampaign: body?.utmCampaign,
       utmContent: body?.utmContent,
       triggerId: body?.triggerId,
+      gclid: body?.gclid,
+      valuePln: typeof body?.valuePln === 'number' ? body.valuePln : undefined,
     });
 
     return NextResponse.json({ ok: true, eventId: event.id, dbFile: `data/campaign-${specialty}.jsonl` });

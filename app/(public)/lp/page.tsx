@@ -127,12 +127,20 @@ export default function LandingHubPage() {
                 Telemetria UTM i wyzwalaczy decyzji (na żywo)
               </h2>
             </div>
-            <Link
-              href="/api/campaign/track"
-              className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition"
-            >
-              Podgląd API JSON ↗
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/admin/google-ads"
+                className="rounded-xl bg-[#e7c667] px-3.5 py-2 text-xs font-bold text-zinc-950 hover:brightness-105 transition"
+              >
+                Panel Google Ads & Eksport CSV →
+              </Link>
+              <Link
+                href="/api/campaign/track"
+                className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition"
+              >
+                Podgląd API JSON ↗
+              </Link>
+            </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {summary.bases.map((base) => {
