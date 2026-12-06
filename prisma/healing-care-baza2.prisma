@@ -1,4 +1,4 @@
-// BAZA 2 — Odseparowana Baza Procesów Gojenia i Opieki Okołooperacyjnej (Milenka & BM Clinic)
+// BAZA 2 — Odseparowana Baza Procesów Gojenia i Opieki Milenki (BM Clinic)
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL_BAZA2_HEALING")
@@ -17,11 +17,12 @@ model PatientHealingJourney {
   specialty                      String                    @default("proktologia") // proktologia | flebologia | chirurgia | medycyna-estetyczna
   procedureName                  String
   procedureDate                  DateTime
-  mascot                         String                    @default("peach") // emoji | bear | hamster | peach
-  mandatoryContactRequired       Boolean                   @default(true) // 2 obligatory daily messages (morning + afternoon)
-  contactExemptedByPatientChoice Boolean                   @default(false) // Admin flag: patient felt no need for daily contact (zero impact on care quality)
+  mascot                         String                    @default("peach") // peach | flamingo | bear | hamster | bouquet | jadzia | emoji
+  regularContactActive           Boolean                   @default(true)
+  contactExemptedByPatientChoice Boolean                   @default(false)
   contactExemptionNote           String?
   contactExemptedAt              DateTime?
+  recorded9DayScoresJson         String?                   // JSON map { "1": 9, "2": 11, ... }
   inEscalatedCareLoop            Boolean                   @default(false)
   escalationReason               String?
   createdAt                      DateTime                  @default(now())
@@ -29,6 +30,8 @@ model PatientHealingJourney {
   checkIns                       HealingCheckIn[]
   followUpCalls                  CarePhoneCall[]
   woundHygieneLogs               WoundHygieneReminderLog[]
+
+  @@index([specialty, inEscalatedCareLoop])
 }
 
 model HealingCheckIn {
@@ -37,10 +40,11 @@ model HealingCheckIn {
   journey          PatientHealingJourney @relation(fields: [journeyId], references: [id], onDelete: Cascade)
   dayAfterOp       Int
   slot             String                // morning | afternoon
-  painLevel        Int                   // 0..5 pediatric visual scale
-  worryLevel       Int                   // 0..5 ("Czy występują objawy powodujące niepokój w kontekście gojenia?")
-  discomfortLevel  Int                   // 0..5 ("Dyskomfort")
-  extraPainMeds    Boolean               @default(false) // beyond 5-day standard regimen
+  painLevel        Int                   // 0..5 left clock hand
+  worryLevel       Int                   // 0..5 right clock hand
+  discomfortLevel  Int                   // 0..5
+  computedPoints18 Int                   @default(16) // 3..18 pkt on 9-day ascending curve
+  extraPainMeds    Boolean               @default(false)
   dressingChanged  Boolean               @default(false)
   woundHygieneDone Boolean               @default(false)
   patientNote      String?
@@ -63,7 +67,7 @@ model WoundHygieneReminderLog {
   journeyId   String
   journey     PatientHealingJourney @relation(fields: [journeyId], references: [id], onDelete: Cascade)
   taskType    String                // dressing_change | wound_hygiene
-  mascot      String                @default("bear")
+  mascot      String                @default("jadzia")
   note        String?
   completedAt DateTime              @default(now())
 }

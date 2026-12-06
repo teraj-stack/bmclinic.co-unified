@@ -1,16 +1,17 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { getServicesCatalog, getDoctorsCatalog } from '@/lib/servicesCatalog';
-import BookingForm from '@/components/booking/BookingForm';
+import { getZnanyLekarzSnapshot } from '@/lib/znanyLekarzStore';
+import BookingChannelSwitcher from '@/components/booking/ZnanyLekarzBookingWidget';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import { ShieldCheck, PhoneCall, ShoppingBag, ArrowRight } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Rezerwacja wizyty online · Sklep & Płatności | Bujok Medical',
+  title: 'Rezerwacja wizyty online · BM Clinic & ZnanyLekarz',
   description:
-    'Zarezerwuj wizytę online — wybierz usługę i dogodny termin u chirurga Jana Bujoka z obowiązkową przedpłatą potwierdzającą 50 zł.',
+    'Zarezerwuj wizytę online w BM Clinic — wybierz usługę i dogodny termin bezpośrednio lub przez zintegrowany kalendarz ZnanyLekarz.pl.',
 };
 
 export default async function RezerwacjaPage() {
@@ -18,11 +19,11 @@ export default async function RezerwacjaPage() {
     getServicesCatalog(),
     getDoctorsCatalog(),
   ]);
+  const zlSnap = getZnanyLekarzSnapshot();
 
   return (
     <main className="shop-graphite-canvas min-h-screen py-10 px-4 sm:px-6 text-white">
       <div className="mx-auto max-w-5xl space-y-8">
-        {/* Graphite & CNC Gold Header matching /cennik & /sklep/koszyk */}
         <div className="shop-alu-card rounded-3xl p-7 sm:p-10 relative overflow-hidden">
           <div className="absolute top-0 right-0 h-64 w-64 translate-x-16 -translate-y-16 rounded-full bg-[#d4af37]/12 blur-3xl pointer-events-none" />
           <div aria-hidden="true" className="hidden sm:flex shop-dial-badge absolute right-8 top-8 h-16 w-16 items-center justify-center opacity-85">
@@ -34,13 +35,13 @@ export default async function RezerwacjaPage() {
             <div className="space-y-3 max-w-2xl">
               <BujokMonogramLogo variant="dark" size="sm" />
               <span className="block text-xs font-bold tracking-[0.18em] text-[#e7c667] uppercase">
-                System Rezerwacji Online 24/7 · Przedpłata w Koszyku
+                System Rezerwacji Online 24/7 · Kalendarz BM Clinic &amp; ZnanyLekarz.pl
               </span>
               <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl text-white">
-                Umów Wizytę w Bujok Medical
+                Umów Wizytę w BM Clinic
               </h1>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Wybierz zabieg i termin u dr. Jana Bujoka. Po zatwierdzeniu terminu przedpłata 50 zł trafi od razu do Twojego koszyka w sklepie online.
+                Wybierz zabieg i termin w kalendarzu bezpośrednim BM Clinic (z automatycznym mailem powitalnym i przypomnieniem 24h) lub skorzystaj z zintegrowanego profilu ZnanyLekarz.pl.
               </p>
             </div>
 
@@ -63,12 +64,10 @@ export default async function RezerwacjaPage() {
           </div>
         </div>
 
-        {/* Content Container */}
         <div className="grid gap-8 lg:grid-cols-3">
-          {/* Main Booking Form */}
           <div className="lg:col-span-2 shop-alu-card rounded-3xl p-6 sm:p-8">
             <Suspense fallback={<div className="p-8 text-center text-sm text-slate-300">Ładowanie kalendarza terminów...</div>}>
-              <BookingForm
+              <BookingChannelSwitcher
                 services={services.map((s) => ({
                   id: s.id,
                   name: s.name,
@@ -81,29 +80,31 @@ export default async function RezerwacjaPage() {
                   name: d.name,
                   specialization: d.specialization,
                 }))}
+                zlEnabled={zlSnap.config.enabled}
+                zlProfileUrl={zlSnap.config.zlProfileUrl}
+                zlDoctorSlug={zlSnap.config.doctorSlug}
               />
             </Suspense>
           </div>
 
-          {/* Sidebar Info matching Graphite & Brushed Aluminum cards */}
           <div className="space-y-6">
             <div className="shop-alu-card rounded-2xl p-6 space-y-4">
               <h3 className="font-bold text-sm text-white flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[#e7c667]" />
-                Zasady rezerwacji i płatności
+                Spójna opieka po zapisie
               </h3>
               <ul className="space-y-3 text-xs text-slate-300 leading-relaxed">
                 <li className="flex items-start gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#e7c667] mt-1.5 shrink-0" />
-                  Obowiązkowa przedpłata 50 zł potwierdza termin i jest w całości odliczana od kosztu wizyty.
+                  Automatyczny mail powitalny z dostępem do Strefy Pacjenta oraz przypomnienie na 24h przed wizytą.
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#e7c667] mt-1.5 shrink-0" />
-                  Po wyborze godziny przechodzisz prosto do wspólnego koszyka Przelewy24 / BLIK.
+                  Dwukierunkowa synchronizacja grafiku z Google Calendar oraz serwisem ZnanyLekarz.pl.
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#e7c667] mt-1.5 shrink-0" />
-                  Zabiegi 1-Dnia w znieczuleniu miejscowym z powrotem do domu tego samego dnia.
+                  Po zabiegu opieka w aplikacji Spokojne Gojenie (Pani Milenka i Pani Jadwiga).
                 </li>
               </ul>
             </div>
@@ -114,7 +115,7 @@ export default async function RezerwacjaPage() {
                 Wolisz rezerwację telefoniczną?
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Rejestracja kliniki pomoże dobrać dogodny termin od poniedziałku do piątku w godzinach 8:00 – 20:00.
+                Rejestracja BM Clinic pomoże dobrać dogodny termin od poniedziałku do piątku w godzinach 8:00 – 20:00.
               </p>
               <a
                 href="tel:+48510432361"

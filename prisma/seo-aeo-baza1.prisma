@@ -1,0 +1,38 @@
+// BAZA 1 — Odseparowana Baza SEO / AEO, Samokrytycznych Fraz i Publikacji AI (ZERO PII)
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL_BAZA1_SEO")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/seo-aeo-baza1-client"
+}
+
+model PatientSearchKeyword {
+  id                   String   @id @default(cuid())
+  rawPhrase            String   @unique
+  normalizedPhrase     String
+  score                Int      @default(50)
+  toneType             String   @default("samokrytyczna")
+  cluster              String
+  empatheticReframe    String
+  targetRoute          String
+  coveredByArticleSlug String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([cluster, score])
+}
+
+model ClinicalAiArticleMetric {
+  id            String   @id @default(cuid())
+  articleSlug   String   @unique
+  title         String
+  targetRoute   String
+  viewsCount    Int      @default(0)
+  ctaClicks     Int      @default(0)
+  bookingsCount Int      @default(0)
+  publishedAt   DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

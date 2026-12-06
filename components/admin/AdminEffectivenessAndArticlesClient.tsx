@@ -58,6 +58,7 @@ const CLUSTER_LABELS: Record<PatientKeywordEntry['cluster'], string> = {
   'sylwetka-cialo': 'Sylwetka & Ciało (RenaSculpt)',
   'flebologia-nogi': 'Flebologia & Nogi (Doppler)',
   'blizny-chirurgia': 'Blizny & Chirurgia',
+  'proktologia-jelita': 'Proktologia & Mikrobiom Jelitowy',
 };
 
 const TARGET_ROUTES = [
@@ -614,6 +615,7 @@ export function AdminEffectivenessAndArticlesClient({
                   <option value="sylwetka-cialo">Sylwetka &amp; Ciało</option>
                   <option value="flebologia-nogi">Flebologia &amp; Nogi</option>
                   <option value="blizny-chirurgia">Blizny &amp; Chirurgia</option>
+                  <option value="proktologia-jelita">Proktologia &amp; Mikrobiom Jelitowy</option>
                 </select>
                 <select
                   value={newTone}
@@ -653,6 +655,7 @@ export function AdminEffectivenessAndArticlesClient({
                 <option value="sylwetka-cialo">Sylwetka &amp; Ciało</option>
                 <option value="flebologia-nogi">Flebologia &amp; Nogi</option>
                 <option value="blizny-chirurgia">Blizny &amp; Chirurgia</option>
+                  <option value="proktologia-jelita">Proktologia &amp; Mikrobiom Jelitowy</option>
               </select>
               <label className="inline-flex items-center gap-1.5 cursor-pointer">
                 <input

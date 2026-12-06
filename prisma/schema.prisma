@@ -87,13 +87,15 @@ model Patient {
 }
 
 model Doctor {
-  id                    String  @id @default(cuid())
-  userId                String  @unique
-  specialization        String
-  googleRefreshTokenEnc String?
-  googleCalendarId      String?
-  workStartHour         Int     @default(9)
-  workEndHour           Int     @default(17)
+  id                     String  @id @default(cuid())
+  userId                 String  @unique
+  specialization         String
+  googleRefreshTokenEnc  String?
+  googleCalendarId       String?
+  znanyLekarzDoctorId    String?
+  znanyLekarzProfileUrl  String?
+  workStartHour          Int     @default(9)
+  workEndHour            Int     @default(17)
 
   user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   visits Visit[]
@@ -114,21 +116,24 @@ model Service {
 }
 
 model Visit {
-  id            String      @id @default(cuid())
-  patientId     String
-  doctorId      String
-  serviceId     String
-  startTime     DateTime
-  endTime       DateTime
-  status        VisitStatus @default(PROPOSED)
-  googleEventId String?
-  createdAt     DateTime    @default(now())
+  id                String      @id @default(cuid())
+  patientId         String
+  doctorId          String
+  serviceId         String
+  startTime         DateTime
+  endTime           DateTime
+  status            VisitStatus @default(PROPOSED)
+  googleEventId     String?
+  externalSource    String      @default("BM_CLINIC") // BM_CLINIC | ZNANYLEKARZ
+  externalBookingId String?     @unique
+  createdAt         DateTime    @default(now())
 
   patient Patient @relation(fields: [patientId], references: [id])
   doctor  Doctor  @relation(fields: [doctorId], references: [id])
   service Service @relation(fields: [serviceId], references: [id])
 
   @@index([doctorId, startTime])
+  @@index([externalSource])
 }
 
 model Order {

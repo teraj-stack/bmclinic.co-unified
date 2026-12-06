@@ -307,7 +307,7 @@ export function getPublicationEffectivenessSnapshot() {
     proceduralna: enrichedKeywords.filter((k) => k.toneType === 'proceduralna').length,
   };
 
-  const clusterStats = (['twarz-skora-msc', 'sylwetka-cialo', 'flebologia-nogi', 'blizny-chirurgia'] as const).map(
+  const clusterStats = (['twarz-skora-msc', 'sylwetka-cialo', 'flebologia-nogi', 'blizny-chirurgia', 'proktologia-jelita'] as const).map(
     (cluster) => {
       const inCluster = enrichedKeywords.filter((k) => k.cluster === cluster);
       const cov = inCluster.filter((k) => k.isCovered);

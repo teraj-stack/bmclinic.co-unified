@@ -5,7 +5,7 @@ export interface PatientKeywordEntry {
   normalizedPhrase: string;
   score: number;
   toneType: KeywordToneType;
-  cluster: 'twarz-skora-msc' | 'sylwetka-cialo' | 'flebologia-nogi' | 'blizny-chirurgia';
+  cluster: 'twarz-skora-msc' | 'sylwetka-cialo' | 'flebologia-nogi' | 'blizny-chirurgia' | 'proktologia-jelita';
   empatheticReframe: string;
   targetRoute: string;
   coveredByArticleSlug?: string;
@@ -436,5 +436,23 @@ export const PATIENT_KEYWORDS_2026_12_06: PatientKeywordEntry[] = [
     empatheticReframe: 'Spokojne modelowanie sylwetki opiera się na zdrowiu metabolicznym i celowanym wsparciu tkanek.',
     targetRoute: '/renasculpt',
     coveredByArticleSlug: 'ulany-brzuch-boczki-galaretka-bez-poczucia-winy',
+  },
+  {
+    rawPhrase: 'mikrobiom jelitowy i skąd się biorą zdrowe bakterie w jelitach',
+    normalizedPhrase: 'mikrobiom przewodu pokarmowego, wpływ na odporność i źródła zdrowej flory bakteryjnej',
+    score: 96,
+    toneType: 'potoczna-objawowa',
+    cluster: 'proktologia-jelita',
+    empatheticReframe: 'Mikrobiom jelitowy kształtuje odporność, metabolizm i gojenie śluzówki — zdrowe bakterie wspieramy błonnikiem prebiotycznym, różnorodnością roślinną i ochroną bariery jelitowej.',
+    targetRoute: '/lp/proktologia',
+  },
+  {
+    rawPhrase: 'skąd się biorą zaparcia główny mechanizm',
+    normalizedPhrase: 'główny mechanizm patofizjologiczny zaparć (pasaż okrężniczy i koordynacja dna miednicy)',
+    score: 95,
+    toneType: 'potoczna-objawowa',
+    cluster: 'proktologia-jelita',
+    empatheticReframe: 'Przewlekłe zaparcia to nie „wina diety”, lecz konkretny mechanizm zwolnionego pasażu jelitowego lub dyssynergii mięśni dna miednicy, który można skutecznie odwrócić i tym samym uchronić się przed chorobą hemoroidalną oraz szczeliną odbytu.',
+    targetRoute: '/lp/proktologia',
   },
 ];

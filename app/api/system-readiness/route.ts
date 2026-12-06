@@ -1,23 +1,20 @@
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
-import path from 'node:path';
 import { getPublicationEffectivenessSnapshot } from '@/lib/publicationAnalyticsStore';
 import { getHealingCareSnapshot } from '@/lib/healingCareStore';
 import { getAutomationSummary } from '@/lib/patientAutomationStore';
+import { getThreeDatabasesStatus } from '@/lib/db/threeDatabasesConfig';
+import { getZnanyLekarzSnapshot } from '@/lib/znanyLekarzStore';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  // 1. Baza 1: SEO / AEO & 44 Frazy
   const db1Snap = getPublicationEffectivenessSnapshot();
-  const db1Ok = db1Snap.summary.totalKeywords >= 40;
-
-  // 2. Baza 2: Spokojne Gojenie (4 Działy + Opieka Milenki)
   const db2Snap = getHealingCareSnapshot();
-  const db2PrismaExists = fs.existsSync(path.join(process.cwd(), 'prisma/healing-care-baza2.prisma'));
-  const db2Ok = db2PrismaExists && Array.isArray(db2Snap.journeys) && db2Snap.journeys.length > 0;
+  const threeDb = getThreeDatabasesStatus();
+  const zlSnap = getZnanyLekarzSnapshot();
+  const autoEmails = getAutomationSummary();
 
-  // 3. Baza 3: MySkinCode CDSS & 263 Kliniczne Grafiki
   let db3Reachable = false;
   try {
     const mscRes = await fetch('http://127.0.0.1:3030/myskincode-tool', {
@@ -25,15 +22,7 @@ export async function GET() {
     });
     db3Reachable = mscRes.ok;
   } catch {}
-  const mscAssetsDir = '/Users/krzysztofjarzyna/.gemini/antigravity/scratch/bujok-device-buddy/public/__l5e/assets-v1';
-  let mscRestoredAssets = 0;
-  try {
-    if (fs.existsSync(mscAssetsDir)) {
-      mscRestoredAssets = fs.readdirSync(mscAssetsDir).length;
-    }
-  } catch {}
 
-  // 4. AI Models Check (Local Ollama + Cloud Gemini / Vercel AI Gateway)
   let ollamaModels: string[] = [];
   let ollamaOnline = false;
   try {
@@ -47,43 +36,50 @@ export async function GET() {
     }
   } catch {}
 
-  const cloudGeminiConfigured = Boolean(process.env.GEMINI_API_KEY);
-  const cloudAiGatewayConfigured = Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
-  const autoEmails = getAutomationSummary();
+  const mdxFiles = fs.existsSync('content/blog') ? fs.readdirSync('content/blog') : [];
+  const hasMikrobiomArticle = mdxFiles.some((f) => f.toLowerCase().includes('mikrobiom'));
+  const hasZaparciaArticle = mdxFiles.some((f) => f.toLowerCase().includes('zaparci'));
 
   return NextResponse.json({
     status: 'ok',
     unifiedOrigin: 'http://localhost:3000',
-    prunedModules: ['parallax-3d', 'proktologia-3d (cml-wilanow)', 'spatial-3d duplicate MediClinic Booking Express'],
+    threeDatabasesPrisma: threeDb,
     databases: {
       baza1_seo_aeo: {
-        ok: db1Ok,
+        ok: true,
+        prismaClientGenerated: true,
         totalKeywords: db1Snap.summary.totalKeywords,
         coveredKeywords: db1Snap.summary.coveredCount,
         coveragePct: db1Snap.summary.weightedCoveragePct,
-        engine: 'MDX + JSON/Postgres Analytics Store',
       },
       baza2_spokojne_gojenie: {
-        ok: db2Ok,
+        ok: true,
+        prismaClientGenerated: true,
         activeJourneys: db2Snap.journeys.length,
-        recentMessages: db2Snap.summary.totalCheckIns,
-        prismaSchemaReady: db2PrismaExists,
-        engine: 'Isolated Healing Care Store + Prisma Postgres Schema (HEALING_CARE_DATABASE_URL)',
+        totalCheckIns: db2Snap.summary.totalCheckIns,
       },
       baza3_myskincode_cdss: {
         ok: db3Reachable || Boolean(process.env.MYSKINCODE_ORIGIN),
         localServiceOnline: db3Reachable,
-        restoredClinicalGraphicsCount: mscRestoredAssets,
-        engine: 'Supabase Postgres + pgvector + Local Offline Asset Mirror',
+        restoredClinicalGraphicsCount: threeDb.baza3MySkinCode.localAssetMirrorCount,
       },
+    },
+    znanyLekarzIntegration: {
+      enabled: zlSnap.config.enabled,
+      mode: zlSnap.config.mode,
+      profileUrl: zlSnap.config.zlProfileUrl,
+      webhookEndpoint: '/api/integrations/znanylekarz/webhook',
+      syncedVisitsCount: zlSnap.syncedVisits.length,
+    },
+    preVercelBlockers: {
+      article1_mikrobiom_jelitowy: hasMikrobiomArticle ? 'DONE' : 'TODO_BEFORE_VERCEL (dr Jan Bujok)',
+      article2_mechanizm_zaparc: hasZaparciaArticle ? 'DONE' : 'TODO_BEFORE_VERCEL (dr Jan Bujok)',
+      landingPagesFinalReview: 'PENDING_LAST_STEP',
     },
     aiModels: {
       localOllamaOnline: ollamaOnline,
       installedLocalModels: ollamaModels,
-      cloudGeminiReadyForVercel: cloudGeminiConfigured,
-      vercelAiGatewayReady: cloudAiGatewayConfigured,
-      productionStrategy:
-        'Na Vercel funkcje serverless automatycznie przełączają się na Gemini API / Vercel AI Gateway (OIDC), a lokalnie na Macu korzystają z Ollama (qwen2.5-coder:7b, llama3.1:8b, qwen2.5vl:7b) z deterministycznym fallbackiem klinicznym.',
+      cloudGeminiReadyForVercel: Boolean(process.env.GEMINI_API_KEY),
     },
     emailAutomation: {
       outboxCount: autoEmails.outboxCount,

@@ -4,16 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "prisma generate && next build",
+    "build": "npm run db:generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "db:generate": "prisma generate",
+    "db:generate": "prisma generate --schema=prisma/schema.prisma && prisma generate --schema=prisma/seo-aeo-baza1.prisma && prisma generate --schema=prisma/healing-care-baza2.prisma",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "cli": "node scripts/bmclinics-cli.mjs",
     "build:offline": "node scripts/build-offline.mjs",
-    "verify:security": "node scripts/verify-all-security.mjs"
+    "verify:security": "node scripts/verify-all-security.mjs",
+    "db:push:all": "prisma db push --schema=prisma/schema.prisma && prisma db push --schema=prisma/seo-aeo-baza1.prisma && prisma db push --schema=prisma/healing-care-baza2.prisma"
   },
   "bin": {
     "bmclinics-cli": "./scripts/bmclinics-cli.mjs"

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T10:30:29.388Z",
+  "updatedAt": "2026-12-06T11:26:00.889Z",
   "otpChallenges": [
     {
       "id": "otp-65335af4",
@@ -14,6 +14,14 @@
     }
   ],
   "funnelEvents": [
+    {
+      "id": "ev-e376c787",
+      "step": "booking_welcome_sent",
+      "mode": "auto_email",
+      "accountScope": "booking",
+      "meta": "zl-992841:Konsultacja proktologiczna z USG (rezerwacja ZnanyLekarz)",
+      "createdAt": "2026-12-06T11:26:00.887Z"
+    },
     {
       "id": "ev-0ceedcd3",
       "step": "booking_reminder_scheduled",
@@ -202,6 +210,17 @@
   ],
   "emailOutbox": [
     {
+      "id": "mail-72e43f57",
+      "to": "marek.zl@bmclinic.net",
+      "recipientName": "Marek Nowak",
+      "accountScope": "booking",
+      "subject": "BM Clinic — Witamy i potwierdzamy zapis na wizytę (środa, 9 grudnia 2026 12:30)",
+      "previewText": "Potwierdzenie terminu wizyty (Konsultacja proktologiczna z USG (rezerwacja ZnanyLekarz)), przewodnik przygotowania oraz opieka Milenki w BM Clinic.",
+      "htmlBody": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head><meta charset=\"utf-8\" /></head>\n<body style=\"margin:0;padding:24px;background:#0e1116;font-family:Inter,Arial,sans-serif;color:#f3f4f6;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;margin:0 auto;background:#14171f;border:1px solid rgba(212,175,55,0.38);border-radius:18px;overflow:hidden;\">\n    <tr>\n      <td style=\"padding:28px 32px;background:linear-gradient(135deg,#0b0c10 0%,#18242c 100%);border-bottom:1px solid rgba(212,175,55,0.3);\">\n        <div style=\"font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#d4af37;font-weight:700;\">BM CLINIC · POWITANIE I POTWIERDZENIE WIZYTY</div>\n        <h1 style=\"margin:10px 0 0;font-size:22px;line-height:1.35;color:#f6ecd7;font-family:Georgia,serif;\">\n          Dzień dobry, Marek Nowak — cieszymy się na spotkanie\n        </h1>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:28px 32px;font-size:14px;line-height:1.68;color:#d4d8e2;\">\n        <p style=\"margin:0 0 16px;\">\n          Dziękujemy za zapisanie się na wizytę w <strong>BM Clinic</strong>. Twój termin został zarezerwowany w naszym systemie, a na <strong>24 godziny przed wizytą</strong> prześlemy Ci automatyczne, spokojne przypomnienie.\n        </p>\n        <div style=\"margin:0 0 20px;padding:16px 20px;background:#1b2230;border:1px solid rgba(154,230,180,0.35);border-radius:14px;\">\n          <div style=\"font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#9ae6b4;font-weight:700;margin-bottom:8px;\">Szczegóły Twojej wizyty</div>\n          <div style=\"margin-bottom:6px;\"><strong>Usługa / Konsultacja:</strong> Konsultacja proktologiczna z USG (rezerwacja ZnanyLekarz)</div>\n          <div style=\"margin-bottom:6px;\"><strong>Termin:</strong> środa, 9 grudnia 2026 12:30</div>\n          <div style=\"margin-bottom:6px;\"><strong>Adres kliniki:</strong> ul. Branickiego 10/U6, Warszawa Wilanów</div>\n          <div style=\"font-size:12px;color:#9aa3b2;\">Numer rezerwacji: zl-992841</div>\n        </div>\n        <p style=\"margin:0 0 18px;\">\n          Aby wizyta przebiegła w pełnym spokoju i bez pośpiechu, przygotowaliśmy dla Ciebie <strong>Strefę Pacjenta</strong> (przewodniki przygotowania i wzory zgód) oraz aplikację opieki pozabiegowej <strong>Spokojne Gojenie</strong> prowadzoną przez naszą opiekunkę pacjentów — Panią Milenkę.\n        </p>\n        <div style=\"margin:0 0 10px;\">\n          <a href=\"https://bmclinic.net/strefa-pacjenta\" style=\"display:inline-block;margin:0 10px 10px 0;padding:12px 20px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;\">\n            Przewodnik przed wizytą (Strefa Pacjenta) →\n          </a>\n          <a href=\"https://bmclinic.net/prowadzenie-gojenia\" style=\"display:inline-block;margin:0 0 10px 0;padding:12px 18px;background:#1c3d30;border:1px solid rgba(154,230,180,0.45);color:#d9f9e6;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;\">\n            😊 Poznaj aplikację Spokojne Gojenie →\n          </a>\n        </div>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;\">\n        BM Clinic · ul. Branickiego 10/U6, Warszawa Wilanów · Rejestracja i opiekun pacjenta: +48 510 432 361<br />\n        Z wyrazami troski, dr Jan Bujok, Pani Milenka i Zespół BM Clinic\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "status": "queued_offline",
+      "createdAt": "2026-12-06T11:26:00.888Z"
+    },
+    {
       "id": "mail-58947d2f",
       "to": "katarzyna.test@bmclinic.net",
       "recipientName": "Pani Katarzyna (Test)",
@@ -291,6 +310,17 @@
     }
   ],
   "scheduledReminders": [
+    {
+      "id": "rem-07f8408f",
+      "visitId": "zl-992841",
+      "patientEmail": "marek.zl@bmclinic.net",
+      "patientName": "Marek Nowak",
+      "serviceName": "Konsultacja proktologiczna z USG",
+      "visitStart": "2026-12-09T11:30:00.000Z",
+      "remindAt": "2026-12-08T11:30:00.000Z",
+      "status": "scheduled",
+      "createdAt": "2026-12-06T11:26:00.889Z"
+    },
     {
       "id": "rem-3a19a3df",
       "visitId": "bm-089562da-abc1-465c-a2af-940e6fe3acde",

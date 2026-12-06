@@ -1,0 +1,34 @@
+{
+  "config": {
+    "enabled": true,
+    "mode": "widget_and_webhook",
+    "doctorName": "dr Jan Bujok",
+    "doctorSlug": "jan-bujok",
+    "zlProfileUrl": "https://www.znanylekarz.pl/jan-bujok/chirurg-proktolog-flebolog/warszawa",
+    "zlFacilityId": "",
+    "zlDoctorId": "",
+    "googleCalendarTwoWaySync": true,
+    "autoSendBmWelcomeEmail": true,
+    "autoSchedule24hReminder": true,
+    "autoInviteHealingApp": true,
+    "updatedAt": "2026-12-06T11:26:00.479Z"
+  },
+  "syncedVisits": [
+    {
+      "id": "zlsync-c91947c9",
+      "externalBookingId": "zl-992841",
+      "eventType": "appointment_created",
+      "patientName": "Marek Nowak",
+      "patientEmail": "marek.zl@bmclinic.net",
+      "patientPhone": "+48600999888",
+      "serviceName": "Konsultacja proktologiczna z USG",
+      "doctorName": "dr Jan Bujok",
+      "startAt": "2026-12-09T11:30:00.000Z",
+      "endAt": "2026-12-09T12:00:00.000Z",
+      "status": "CONFIRMED",
+      "welcomeEmailSent": true,
+      "reminderScheduled": true,
+      "receivedAt": "2026-12-06T11:26:00.889Z"
+    }
+  ]
+}

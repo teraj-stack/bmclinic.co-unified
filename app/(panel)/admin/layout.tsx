@@ -76,6 +76,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/magazyn" className="rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-white/10">Magazyn &amp; Sklep CML</Link>
           <Link href="/admin/lekarze" className="rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-white/10">Lekarze</Link>
           <Link href="/admin/zamowienia" className="rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-white/10">Zamówienia</Link>
+          <Link href="/admin/znanylekarz" className="rounded-lg bg-teal-500/15 px-2.5 py-1.5 font-semibold text-teal-200 hover:bg-teal-500/25">🩺 Integracja ZnanyLekarz</Link>
           <Link href="/admin/bezpieczenstwo" className="rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-white/10">2FA &amp; Raporty</Link>
           <a href="/lumadepth/" className="rounded-lg px-2.5 py-1.5 text-amber-200 hover:bg-white/10">Nakładka LumaDepth 3D ↗</a>
           <a href="/taskkill/index.html?map=scalenie-3016" className="rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-white/10">Drzewo Myśli ↗</a>
