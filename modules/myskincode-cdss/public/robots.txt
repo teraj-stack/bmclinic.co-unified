@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /visits
+Disallow: /plasma-visits
+Disallow: /protocols
+Disallow: /compare
+Disallow: /team
+Disallow: /settings
+Disallow: /errors
+Disallow: /email-status
+Disallow: /device-history
+Disallow: /device-brands
+Disallow: /architektura
+Disallow: /skin-training
+Disallow: /skin-analysis
+Disallow: /skin-docs
+Disallow: /vascular-plan
+Disallow: /secret-pdf-audit
+Disallow: /symulator-admin
+Disallow: /myskincode-tool
+Disallow: /p/
+Disallow: /api/
+Disallow: /lovable/
+Disallow: /debug.*
+
+Sitemap: https://myskincode.dev/sitemap.xml

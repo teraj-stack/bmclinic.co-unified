@@ -53,7 +53,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
     keyComfortReminderBody:
       'Przy bólu podczas siadania użyj poduszki z wycięciem — całkowicie odciąża okolicę zabiegu, dając jej pełne wakacje od ucisku.',
     plushBubbleTip:
-      'Pora na letni prysznic i miękki gazik! A do fotela — poduszka odciążająca, zero ucisku!',
+      'Letni prysznic bez tarcia, świeży jałowy gazik i poduszka z wycięciem pod fotel — czysta biomechanika spokoju.',
     expected9DayScores: [10, 11, 12, 13, 14, 15, 16, 17, 18],
     calendar: [
       {
@@ -95,7 +95,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
     defaultMascot: 'flamingo',
     allowedMascots: ['flamingo', 'bear', 'hamster', 'emoji', 'jadzia'],
     heroPromise:
-      'Różowy flaming przypomina o lekkim kroku z gracją przez wszystkie 9 dni regeneracji.',
+      'Spokojny spacer co godzinę, gładka kompresja pod kolanem i chłodny dystans przez całe 9 dni regeneracji.',
     procedureExamples: 'Zabieg flebologiczny (EVLT / CLaCS / Skleroterapia)',
     medsQuestion: 'Czy dziś potrzebna była dodatkowa tabletka przeciwbólowa ponad zalecenie?',
     dressingInstruction:
@@ -106,7 +106,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
     keyComfortReminderBody:
       'Zawsze wygładź pończochę uciskową pod kolanem, aby nie robiła fałdek, nie obcierała skóry i nie powodowała dyskomfortu.',
     plushBubbleTip:
-      'Wygładzamy pończochę w dole podkolanowym, żeby nie obcierała, i idziemy na lekki spacer!',
+      'Wygładź pończochę w dole podkolanowym — zero zrolowanych fałdek — i zrób 20 minut spokojnego marszu.',
     expected9DayScores: [12, 13, 14, 14, 15, 16, 17, 17, 18],
     calendar: [
       {
@@ -148,18 +148,18 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
     defaultMascot: 'jadzia',
     allowedMascots: ['jadzia', 'hamster', 'bear', 'plaster', 'emoji'],
     heroPromise:
-      'Niezłomna Pani Jadwiga i kolorowe plasterki przeprowadzą Cię z uśmiechem przez 9 dni gojenia.',
+      'Oddziałowa Jadwiga, graficzny opatrunek w kresce dla dorosłych i konkretny 9-dniowy plan bez infantylizmu.',
     procedureExamples: 'Zabieg chirurgii jednego dnia (znamiona / szwy)',
     medsQuestion: 'Czy dziś potrzebna była dodatkowa tabletka przeciwbólowa ponad zalecenie?',
     dressingInstruction:
-      'Zdejmij stary plaster wzdłuż skóry i naklej świeży, kolorowy, oddychający plasterek bez naciągania.',
+      'Zdejmij poprzedni opatrunek równolegle do skóry i przyklej świeży, oddychający pasek bez naciągania brzegów.',
     woundHygieneInstruction:
       'Spryskaj szwy zaleconym środkiem odkażającym i delikatnie przyłóż suchy jałowy gazik.',
-    keyComfortReminderTitle: '🩹 Kolorowe plasterki i oko Pani Jadzi',
+    keyComfortReminderTitle: '🩹 Suchy opatrunek i chłodne oko Oddziałowej Jadwigi',
     keyComfortReminderBody:
-      'Suchy, oddychający plasterek chroni szwy przed ubraniem — wybierz poniżej kolorowy dziecięcy wzór na poprawę humoru!',
+      'Suchy, oddychający opatrunek izoluje szwy od ubrania — wybierz poniżej graficzny styl paska w estetyce kreskówek dla dorosłych.',
     plushBubbleTip:
-      'Pryskamy delikatnie, przykładamy gazik i naklejamy świeży kolorowy plasterek w gwiazdki!',
+      'Krótki psik antyseptykiem, przykładamy suchy jałowy gazik bez tarcia i naklejamy świeży opatrunek. Trzy minuty i gotowe.',
     expected9DayScores: [11, 12, 13, 14, 15, 16, 17, 17, 18],
     calendar: [
       {
@@ -212,7 +212,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
     keyComfortReminderBody:
       'Krem nawilżający to codzienne ukojenie bariery skóry, a latem i w słońcu mineralny filtr SPF 50+ to jej codzienny parasol ochronny.',
     plushBubbleTip:
-      'Porcja kremu nawilżającego + mineralny filtr SPF 50+ i Twoja skóra czuje się kwitnąco!',
+      'Porcja kremu barierowego czystymi dłońmi + mineralny SPF 50+. Zero retinolu, zero skubania naskórka i pełen spokój.',
     expected9DayScores: [11, 12, 13, 14, 15, 16, 17, 18, 18],
     calendar: [
       {
@@ -260,79 +260,79 @@ interface MascotMeta {
 const ALL_MASCOTS: Record<MascotId, MascotMeta> = {
   peach: {
     id: 'peach',
-    name: 'Brzoskwinka',
-    shortName: 'Brzoskwinka',
+    name: 'Brzoskwinia w Aviatorach',
+    shortName: 'Brzoskwinia',
     badge: '🍑',
-    tagline: 'Lekki uśmiech i zero krępacji.',
-    greeting: 'Brzoskwinka idzie z Tobą przez wszystkie 9 dni — pamiętaj o poduszce odciążającej!',
+    tagline: 'Dyskrecja, ciemne szkła i zero skrępowania.',
+    greeting: 'Brzoskwinia w aviatorach pilnuje 9-dniowego planu — poduszka odciążająca robi tu całą różnicę.',
   },
   flamingo: {
     id: 'flamingo',
-    name: 'Różowy Flaming',
+    name: 'Flaming Stoik',
     shortName: 'Flaming',
     badge: '🦩',
-    tagline: 'Długie nogi i ruch z gracją.',
-    greeting: 'Flaming pilnuje lekkiego kroku i gładkiej pończochy pod kolanem!',
+    tagline: 'Chłodna elegancja, lekki krok i gładka kompresja.',
+    greeting: 'Flaming Stoik przypomina: 20 minut marszu i wygładzona pończocha w dole podkolanowym.',
   },
   bouquet: {
     id: 'bouquet',
-    name: 'Bukiet Kwiatów',
-    shortName: 'Kwiaty',
+    name: 'Botanika Pop-Art',
+    shortName: 'Botanika',
     badge: '💐',
     distressedBadge: '🥀',
-    tagline: 'Kwitnąco 💐 lub opuszczone płatki 🥀.',
-    greeting: 'Krem nawilżający + mineralny SPF i każdego dnia rozkwitasz coraz piękniej 💐!',
+    tagline: 'Wyrazisty kontur, bariera skóry i SPF 50+.',
+    greeting: 'Krem barierowy + mineralny SPF 50+ bez kombinowania — skóra odwdzięczy się spokojnym kolorytem.',
   },
   bear: {
     id: 'bear',
-    name: 'Pluszowy Miś',
-    shortName: 'Miś',
-    badge: '🧸',
-    tagline: 'Dziecięce ciepło i spokój.',
-    greeting: 'Pluszowy Miś czuwa obok Ciebie — możesz zmieniać towarzysza w dowolnej dobie.',
+    name: 'Niedźwiedź Stoik',
+    shortName: 'Niedźwiedź',
+    badge: '🐻',
+    tagline: 'Stoicki spokój, kubek czarnej kawy i konkret.',
+    greeting: 'Niedźwiedź Stoik czuwa nad wykresem — bez paniki, krok po kroku do 9. doby.',
   },
   hamster: {
     id: 'hamster',
-    name: 'Chomiczek',
-    shortName: 'Chomik',
+    name: 'Chomik Analityk',
+    shortName: 'Analityk',
     badge: '🐹',
-    tagline: 'Pogodny mały przyjaciel.',
-    greeting: 'Chomiczek trzyma za Ciebie łapki przez całą 9-dniową drogę do celu!',
+    tagline: 'Grube oprawki, stoper i twarde dane z 9 dni.',
+    greeting: 'Chomik Analityk lubi wykresy rosnące: dwie krótkie informacje dziennie i mamy pełną kontrolę.',
   },
   plaster: {
     id: 'plaster',
-    name: 'Kolorowy Plaster',
-    shortName: 'Plasterek',
+    name: 'Opatrunek Graficzny',
+    shortName: 'Opatrunek',
     badge: '🩹',
-    tagline: 'Wesołe wzory na dobre gojenie.',
-    greeting: 'Kolorowy Plasterek pilnuje, by krzywa na wykresie pięła się prosto do 18 pkt!',
+    tagline: 'Komiksowa kreska, raster i minimalistyczny detal.',
+    greeting: 'Opatrunek Graficzny pilnuje suchej linii szwów i wspinaczki wykresu do 18 punktów.',
   },
   jadzia: {
     id: 'jadzia',
-    name: 'Pani Jadwiga (Jadzia)',
-    shortName: 'Pani Jadzia',
+    name: 'Oddziałowa Jadwiga',
+    shortName: 'Jadwiga',
     badge: '👩‍⚕️',
-    tagline: 'Nie boi się niczego: haftuje, sprząta, jeździ na safari i lata w kosmos!',
+    tagline: 'Okulary cat-eye, podwójne espresso i życzliwa ironia.',
     greeting:
-      'Tu Pani Jadzia! Niczego się w życiu nie boję — rano krochmalę serwetki i haftuję, po południu skaczę ze spadochronem albo lecę w kosmos, więc z Twoim opatrunkiem poradzimy sobie śpiewająco!',
+      'Tu Oddziałowa Jadwiga. Widziałam już tysiąc takich zabiegów przed pierwszą kawą — trzymamy się zaleceń i nie dramatyzujemy.',
   },
   emoji: {
     id: 'emoji',
-    name: 'Emotikona',
-    shortName: 'Buźka',
-    badge: '😊',
-    distressedBadge: '😟',
-    tagline: 'Czytelna klasyczna buźka.',
-    greeting: 'Prosto i czytelnie — w każdej chwili możesz zmienić towarzysza komunikacji.',
+    name: 'Klasyk z Brewką',
+    shortName: 'Klasyk',
+    badge: '😏',
+    distressedBadge: '🤨',
+    tagline: 'Uniesiona brew i czytelny sygnał 10:10.',
+    greeting: 'Krótko i po dorosłemu — w każdej chwili możesz zmienić postać towarzyszącą.',
   },
 };
 
 const PANI_JADZIA_QUOTES: string[] = [
-  'Słoneczko, Pani Jadwiga nie boi się absolutnie niczego — przeżyłam już w życiu wszystko! W sobotę rano haftuję serwetki i sprzątam dom na błysk, a w niedzielę śmigam na safari albo skaczę na bungee, więc zmiana Twojego plasterka to dla nas czysta przyjemność!',
-  'Za moich starych dobrych czasów owijało się palec trzema metrami bandaża tak, że sąsiedzi pytali, czy to gips! A dziś? Przyklejamy kolorowy plasterek w gwiazdki, Pani Jadzia wraca z krótkiego lotu w kosmos i wszystko goi się jak marzenie!',
-  'Pani Jadzia zagląda między odkurzaniem salonu a kursem nurkowania głębinowego: rączki umyte? Pryśnij delikatnie, osusz jałowym gazikiem bez pocierania i wybierz wesoły plasterek!',
-  'Pamiętaj złociutki: jak koło piątej doby pod plasterkiem lekko zaswędzi, nie drapiemy! Jak mawiali dawni mistrzowie chirurgii: swędzi, znaczy pięknie się zrasta, a Pani Jadzia ręczy za to swoim czepkiem!',
-  'Kiedyś siedziało się pod gabinetem zabiegowym z gazetą pół poranka, a dziś Pani Jadwiga zagląda do Ciebie prosto z telefonu — prosto po zejściu ze ścianki wspinaczkowej i wyprasowaniu firanek! Wąsy zegara na 10:10 i głowa do góry!',
+  'Spokojnie, widziałam już tysiąc takich szwów jeszcze przed pierwszym porannym espresso. Zero szorowania rany, jeden konkretny psik antyseptykiem, suchy opatrunek i wracasz do swoich spraw — bez zbędnego bohaterstwa.',
+  'Kiedyś owijało się palec trzema metrami gazy tak, że pół dzielnicy pytało o wypadek przy pracy. Dziś przyklejamy cienki oddychający pasek, odhaczamy dobę na wykresie i pozwalamy tkankom robić swoje w ciszy.',
+  'Koło piątej doby pod opatrunkiem zacznie lekko swędzieć i gwarantuję, że ręka sama powędruje w tamtą stronę. Nie drapiemy — to fibroblasty spinają kolagen, a nie komary. Podpisano: Jadwiga.',
+  'Między podwójną czarną kawą a obchodem przypominam: umyj dłonie, osusz okolicę szwów przykładając jałowy gazik i nie sprawdzaj co pół godziny, „czy już się zrosło”. Zrosło się dokładnie na tyle, na ile miało w tej dobie.',
+  'Wskazówki zegara na 10:10 oznaczają nudę kliniczną — a w medycynie nuda to najlepszy możliwy komplement. Jeśli jednak cokolwiek wymaga konsultacji, wysyłasz sygnał Milence jednym kliknięciem, bez czekania do jutra.',
 ];
 
 type KidsPlasterStyleId = 'stars' | 'hearts' | 'suns' | 'paws';
@@ -347,35 +347,35 @@ const KIDS_COLORFUL_PLASTERS: {
 }[] = [
   {
     id: 'stars',
-    label: 'Gwiazdki',
-    bgGrad: ['#B8E1FF', '#7CC2F8'],
-    padColor: '#F3FAFF',
-    accentColor: '#2563EB',
-    motif: '⭐☁️⭐',
+    label: 'Kreska Noir · Espresso',
+    bgGrad: ['#334155', '#1E293B'],
+    padColor: '#F8FAFC',
+    accentColor: '#0F172A',
+    motif: '☕ 10:10',
   },
   {
     id: 'hearts',
-    label: 'Serduszka',
-    bgGrad: ['#FBCFE8', '#D8B4FE'],
-    padColor: '#FFF5FA',
-    accentColor: '#9333EA',
-    motif: '💜🩷💜',
+    label: 'Pop-Art Kontur',
+    bgGrad: ['#4C1D95', '#312E81'],
+    padColor: '#F5F3FF',
+    accentColor: '#6D28D9',
+    motif: '⚡ SPOKÓJ',
   },
   {
     id: 'suns',
-    label: 'Słoneczka',
-    bgGrad: ['#D9F99D', '#86EFAC'],
-    padColor: '#F7FEE7',
-    accentColor: '#15803D',
-    motif: '☀️🌼☀️',
+    label: 'Bauhaus Szałwia',
+    bgGrad: ['#1E5641', '#134E4A'],
+    padColor: '#ECFDF5',
+    accentColor: '#065F46',
+    motif: '▣ BEZ DRAMATU',
   },
   {
     id: 'paws',
-    label: 'Łapki Misia',
-    bgGrad: ['#FED7AA', '#FBCFE8'],
-    padColor: '#FFF9F5',
-    accentColor: '#EA580C',
-    motif: '🐾🧸🐾',
+    label: 'Tytan Minimal',
+    bgGrad: ['#57534E', '#292524'],
+    padColor: '#FAF9F6',
+    accentColor: '#44403C',
+    motif: '✦ PROTOKÓŁ',
   },
 ];
 
@@ -454,7 +454,7 @@ const RIGHT_DISTRESS_CLOCK_NODES = [
     score: 3,
     angleDeg: 104,
     face: '😟',
-    shortLabel: 'Niepokoi',
+    shortLabel: 'Konsultacja',
     detailLabel: '😟 Budzi niepokój — wąs opada (3/6 pkt)',
   },
   {
@@ -517,7 +517,142 @@ function playGentleCareChime() {
   } catch {}
 }
 
-/** Duży, wypełniający całe pole przycisku kolorowy dziecięcy plasterek SVG */
+/** Ikona postaci w estetyce kreskówek dla dorosłych (wyrazisty czarny kontur tuszem, półprzymknięte powieki, asymetryczna brew, okulary/atrybuty) */
+function AdultCompanionBadgeSvg({
+  id,
+  distressed = false,
+  className = 'h-12 w-12',
+}: {
+  id: MascotId;
+  distressed?: boolean;
+  className?: string;
+}) {
+  return (
+    <svg viewBox="0 0 80 80" className={className} aria-hidden="true">
+      <circle cx="42" cy="43" r="31" fill="rgba(26,21,40,0.12)" />
+      {id === 'peach' && (
+        <g stroke="#1A1528" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <path
+            d="M40 18 C24 14, 13 28, 16 45 C18 60, 31 68, 40 69 C49 68, 62 60, 64 45 C67 28, 56 14, 40 18 Z"
+            fill="#F6A17A"
+          />
+          <path d="M40 18 C43 26, 43 40, 40 52" fill="none" stroke="rgba(26,21,40,0.35)" strokeWidth="2" />
+          <path d="M41 17 C46 9, 57 10, 56 18 C50 20, 45 19, 41 17 Z" fill="#2E9467" />
+          <path d="M19 36 H37 L35 46 Q27 49 21 44 Z" fill="#1E293B" />
+          <path d="M43 36 H61 L59 44 Q53 49 45 46 Z" fill="#1E293B" />
+          <line x1="37" y1="37" x2="43" y2="37" />
+          <line x1="23" y1="39" x2="29" y2="44" stroke="#94A3B8" strokeWidth="1.8" />
+          <line x1="47" y1="39" x2="53" y2="44" stroke="#94A3B8" strokeWidth="1.8" />
+          <path d={distressed ? 'M21 31 L35 34' : 'M21 32 L35 31'} fill="none" />
+          <path d={distressed ? 'M45 34 L59 31' : 'M45 28 Q53 25 60 30'} fill="none" />
+          <path d={distressed ? 'M33 57 Q40 53 47 57' : 'M32 55 Q41 59 50 52'} fill="none" />
+        </g>
+      )}
+      {id === 'flamingo' && (
+        <g stroke="#1A1528" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="40" cy="40" r="30" fill="#E2E8F0" />
+          <path d="M28 68 C27 52, 34 46, 39 36 C42 29, 34 19, 44 16 C53 14, 58 22, 55 30 C52 38, 45 42, 47 68" fill="#E86A92" />
+          <path d="M54 24 C63 25, 66 31, 62 36 L53 31 Z" fill="#1E293B" />
+          <rect x="42" y="20" width="11" height="8" rx="2" fill="#F8FAFC" />
+          <line x1="42" y1="23.5" x2="53" y2="23.5" stroke="#1A1528" strokeWidth="2" />
+          <circle cx="48" cy="25.5" r="1.6" fill="#1A1528" stroke="none" />
+          <path d="M42 16 L53 14" fill="none" />
+        </g>
+      )}
+      {id === 'bouquet' && (
+        <g stroke="#1A1528" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="40" cy="40" r="30" fill="#EDE9FE" />
+          <path d="M28 46 L40 67 L52 46 Z" fill="#334155" />
+          <circle cx="29" cy="34" r="10" fill={distressed ? '#94A3B8' : '#F472B6'} />
+          <circle cx="51" cy="34" r="10" fill={distressed ? '#CBD5E1' : '#A78BFA'} />
+          <circle cx="40" cy="27" r="11" fill={distressed ? '#E2E8F0' : '#34D399'} />
+          <line x1="34" y1="25" x2="39" y2="25" />
+          <line x1="42" y1="24" x2="47" y2="23" />
+          <circle cx="36.5" cy="27" r="1.5" fill="#1A1528" stroke="none" />
+          <circle cx="44.5" cy="27" r="1.5" fill="#1A1528" stroke="none" />
+          <path d={distressed ? 'M36 33 Q40 30 44 33' : 'M36 32 Q41 35 46 31'} fill="none" />
+        </g>
+      )}
+      {id === 'bear' && (
+        <g stroke="#1A1528" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="22" cy="22" r="9" fill="#8C6246" />
+          <circle cx="58" cy="22" r="9" fill="#8C6246" />
+          <rect x="17" y="18" width="46" height="48" rx="20" fill="#9C6F52" />
+          <ellipse cx="40" cy="49" rx="13" ry="10" fill="#D6BCAA" />
+          <rect x="36" y="42" width="8" height="5" rx="2.5" fill="#1A1528" />
+          <rect x="25" y="31" width="11" height="8" rx="3" fill="#FFFFFF" />
+          <rect x="44" y="31" width="11" height="8" rx="3" fill="#FFFFFF" />
+          <path d="M25 34.5 H36 M44 34.5 H55" stroke="#1A1528" strokeWidth="2.2" />
+          <circle cx="31" cy="36.5" r="1.8" fill="#1A1528" stroke="none" />
+          <circle cx="50" cy="36.5" r="1.8" fill="#1A1528" stroke="none" />
+          <path d="M24 27 L36 28" fill="none" />
+          <path d="M44 25 Q50 22 56 26" fill="none" />
+          <path d={distressed ? 'M34 54 L46 54' : 'M34 53 Q41 56 48 51'} fill="none" />
+        </g>
+      )}
+      {id === 'hamster' && (
+        <g stroke="#1A1528" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="23" cy="22" r="9" fill="#C99364" />
+          <circle cx="57" cy="22" r="9" fill="#C99364" />
+          <rect x="17" y="20" width="46" height="46" rx="21" fill="#DFA878" />
+          <circle cx="31" cy="37" r="8.5" fill="#FFFFFF" strokeWidth="3.2" />
+          <circle cx="49" cy="37" r="8.5" fill="#FFFFFF" strokeWidth="3.2" />
+          <line x1="39.5" y1="37" x2="40.5" y2="37" strokeWidth="3.2" />
+          <line x1="23" y1="35" x2="39" y2="35" strokeWidth="2" />
+          <line x1="41" y1="35" x2="57" y2="35" strokeWidth="2" />
+          <circle cx="32" cy="38.5" r="1.8" fill="#1A1528" stroke="none" />
+          <circle cx="50" cy="38.5" r="1.8" fill="#1A1528" stroke="none" />
+          <path d="M44 25 Q51 22 57 26" fill="none" />
+          <path d="M34 52 Q40 55 47 51" fill="none" />
+        </g>
+      )}
+      {id === 'plaster' && (
+        <g stroke="#1A1528" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <g transform="rotate(-18 40 40)">
+            <rect x="10" y="25" width="60" height="30" rx="14" fill="#334155" />
+            <rect x="27" y="28" width="26" height="24" rx="6" fill="#F8FAFC" />
+            <line x1="32" y1="36" x2="38" y2="36" />
+            <line x1="42" y1="35" x2="48" y2="34" />
+            <circle cx="35" cy="39" r="1.6" fill="#1A1528" stroke="none" />
+            <circle cx="45" cy="39" r="1.6" fill="#1A1528" stroke="none" />
+            <path d="M35 46 Q41 49 46 45" fill="none" />
+          </g>
+        </g>
+      )}
+      {id === 'jadzia' && (
+        <g stroke="#1A1528" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 36 C20 18, 60 18, 58 36" fill="#CBD5E1" />
+          <path d="M25 22 L30 11 H50 L55 22 Z" fill="#FFFFFF" />
+          <path d="M40 14 V19 M37.5 16.5 H42.5" stroke="#1E6B4B" strokeWidth="2.4" />
+          <rect x="22" y="24" width="36" height="40" rx="17" fill="#F4D5C2" />
+          <path d="M20 36 L37 37 L35 44 L23 43 Z" fill="#FDF2F8" stroke="#6B1D49" strokeWidth="2.8" />
+          <path d="M60 36 L43 37 L45 44 L57 43 Z" fill="#FDF2F8" stroke="#6B1D49" strokeWidth="2.8" />
+          <line x1="37" y1="38" x2="43" y2="38" stroke="#6B1D49" strokeWidth="2.4" />
+          <circle cx="30" cy="40.5" r="1.7" fill="#1A1528" stroke="none" />
+          <circle cx="50" cy="40.5" r="1.7" fill="#1A1528" stroke="none" />
+          <path d="M44 31 Q51 28 57 32" fill="none" />
+          <path d="M34 53 Q41 56 47 51" fill="none" stroke="#7F1D1D" />
+        </g>
+      )}
+      {id === 'emoji' && (
+        <g stroke="#1A1528" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="40" cy="40" r="28" fill={distressed ? '#FDE68A' : '#A7F3D0'} />
+          <rect x="24" y="33" width="12" height="8" rx="3" fill="#FFFFFF" />
+          <rect x="44" y="33" width="12" height="8" rx="3" fill="#FFFFFF" />
+          <line x1="24" y1="36.5" x2="36" y2="36.5" />
+          <line x1="44" y1="36.5" x2="56" y2="36.5" />
+          <circle cx="31" cy="38.5" r="1.7" fill="#1A1528" stroke="none" />
+          <circle cx="51" cy="38.5" r="1.7" fill="#1A1528" stroke="none" />
+          <path d="M24 29 L35 30" fill="none" />
+          <path d={distressed ? 'M44 30 L56 27' : 'M44 26 Q51 23 57 28'} fill="none" />
+          <path d={distressed ? 'M33 53 Q40 49 47 53' : 'M32 51 Q41 56 50 49'} fill="none" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/** Graficzny pasek opatrunkowy SVG w stylistyce kreskówek dla dorosłych */
 function ColorfulKidsPlasterSvg({
   variant,
   selected,
@@ -529,7 +664,7 @@ function ColorfulKidsPlasterSvg({
     <svg
       viewBox="0 0 180 68"
       className={`h-16 w-full drop-shadow transition-transform ${
-        selected ? 'scale-105' : ''
+        selected ? 'scale-[1.03]' : ''
       }`}
       role="img"
       aria-label={variant.label}
@@ -541,39 +676,45 @@ function ColorfulKidsPlasterSvg({
         </linearGradient>
       </defs>
       <rect
-        x="2"
-        y="3"
-        width="176"
-        height="62"
-        rx="30"
+        x="4"
+        y="6"
+        width="172"
+        height="56"
+        rx="18"
         fill={`url(#kp-${variant.id})`}
-        stroke="#FFFFFF"
+        stroke="#1A1528"
         strokeWidth="3"
       />
+      <line x1="16" y1="16" x2="26" y2="52" stroke="rgba(255,255,255,0.22)" strokeWidth="2" />
+      <line x1="24" y1="16" x2="34" y2="52" stroke="rgba(255,255,255,0.16)" strokeWidth="2" />
+      <line x1="146" y1="16" x2="156" y2="52" stroke="rgba(255,255,255,0.22)" strokeWidth="2" />
+      <line x1="154" y1="16" x2="164" y2="52" stroke="rgba(255,255,255,0.16)" strokeWidth="2" />
       <rect
-        x="52"
-        y="9"
-        width="76"
-        height="50"
-        rx="16"
+        x="40"
+        y="12"
+        width="100"
+        height="44"
+        rx="10"
         fill={variant.padColor}
-        stroke="rgba(255,255,255,0.95)"
-        strokeWidth="2"
+        stroke="#1A1528"
+        strokeWidth="2.4"
       />
-      <circle cx="22" cy="22" r="3.5" fill="#FFFFFF" opacity="0.9" />
-      <circle cx="22" cy="46" r="3.5" fill="#FFFFFF" opacity="0.9" />
-      <circle cx="38" cy="34" r="4" fill={variant.accentColor} opacity="0.45" />
-      <circle cx="142" cy="34" r="4" fill={variant.accentColor} opacity="0.45" />
-      <circle cx="158" cy="22" r="3.5" fill="#FFFFFF" opacity="0.9" />
-      <circle cx="158" cy="46" r="3.5" fill="#FFFFFF" opacity="0.9" />
-      <text x="90" y="41" textAnchor="middle" fontSize="19">
+      <text
+        x="90"
+        y="38.5"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="800"
+        letterSpacing="0.05em"
+        fill={variant.accentColor}
+      >
         {variant.motif}
       </text>
     </svg>
   );
 }
 
-/** Duża ilustracja wypełniająca kadr: Pani Jadwiga (Jadzia), Pluszowy Miś lub Chomiczek */
+/** Duży portret postaci w nurcie „Adult Animation” (wyrazisty kontur tuszem, półprzymknięte powieki, uniesiona brew, espresso i podkładka kliniczna) */
 function CareHelperAvatar({
   character,
   celebrating,
@@ -585,203 +726,120 @@ function CareHelperAvatar({
     <div className="relative flex h-36 w-36 sm:h-40 sm:w-40 shrink-0 items-center justify-center select-none mx-auto sm:mx-0">
       <div
         aria-hidden="true"
-        className="absolute inset-1 rounded-3xl bg-gradient-to-tr from-[#D9F5E5] via-[#FCE1F0] to-[#E2D4FC] blur-sm opacity-95"
+        className="absolute inset-1 rounded-3xl bg-gradient-to-tr from-[#CBD5E1] via-[#E2E8F0] to-[#D1FAE5] border-2 border-[#1A1528]/15"
       />
       {character === 'jadzia' ? (
         <svg
-          viewBox="16 10 128 140"
-          className={`relative z-10 h-full w-full p-1 drop-shadow-[0_12px_20px_rgba(82,42,142,0.22)] transition-transform duration-300 ${
-            celebrating ? 'scale-105' : 'sg-mascot-float'
+          viewBox="12 8 136 144"
+          className={`relative z-10 h-full w-full p-1 transition-transform duration-300 ${
+            celebrating ? 'scale-105' : ''
           }`}
           role="img"
-          aria-label="Niezłomna pielęgniarka opatrunkowa Pani Jadwiga (Pani Jadzia)"
+          aria-label="Oddziałowa Jadwiga w stylistyce kreskówki dla dorosłych"
         >
-          <defs>
-            <radialGradient id="jadziaSkin" cx="50%" cy="42%" r="58%">
-              <stop offset="0%" stopColor="#FFF0E5" />
-              <stop offset="100%" stopColor="#F5D0BA" />
-            </radialGradient>
-            <linearGradient id="jadziaHair" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#F8F5FC" />
-              <stop offset="100%" stopColor="#CFC4E6" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M28 148 C32 116, 128 116, 132 148 Z"
-            fill="#FFFFFF"
-            stroke="#BDE5CE"
-            strokeWidth="3"
-          />
-          <path d="M64 120 L80 142 L96 120" fill="none" stroke="#2F9466" strokeWidth="3" />
-          <circle cx="42" cy="78" r="22" fill="url(#jadziaHair)" />
-          <circle cx="118" cy="78" r="22" fill="url(#jadziaHair)" />
-          <circle cx="80" cy="66" r="44" fill="url(#jadziaHair)" />
-          {/* Czepek Pani Jadzi */}
-          <path
-            d="M40 46 L49 15 L111 15 L120 46 Q80 55 40 46 Z"
-            fill="#FFFFFF"
-            stroke="#B7E4C7"
-            strokeWidth="2.8"
-          />
-          <rect x="77" y="22" width="6" height="17" rx="2" fill="#2F9466" />
-          <rect x="71.5" y="27.5" width="17" height="6" rx="2" fill="#2F9466" />
-          <circle cx="80" cy="83" r="37" fill="url(#jadziaSkin)" stroke="#FFF" strokeWidth="2" />
-          <ellipse cx="56" cy="91" rx="8" ry="5" fill="#F49AC2" opacity="0.72" />
-          <ellipse cx="104" cy="91" rx="8" ry="5" fill="#F49AC2" opacity="0.72" />
-          <circle
-            cx="64"
-            cy="79"
-            r="11.5"
-            fill="rgba(255,255,255,0.48)"
-            stroke="#B7863D"
-            strokeWidth="2.8"
-          />
-          <circle
-            cx="96"
-            cy="79"
-            r="11.5"
-            fill="rgba(255,255,255,0.48)"
-            stroke="#B7863D"
-            strokeWidth="2.8"
-          />
-          <line x1="75.5" y1="79" x2="84.5" y2="79" stroke="#B7863D" strokeWidth="2.8" />
-          <circle cx="64" cy="79" r="3.8" fill="#2F1C3D" />
-          <circle cx="62.6" cy="77.6" r="1.3" fill="#FFFFFF" />
-          <circle cx="96" cy="79" r="3.8" fill="#2F1C3D" />
-          <circle cx="94.6" cy="77.6" r="1.3" fill="#FFFFFF" />
-          <path
-            d="M68 98 Q80 108 92 98"
-            fill="none"
-            stroke="#9E476B"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
-          <rect
-            x="96"
-            y="118"
-            width="40"
-            height="16"
-            rx="8"
-            transform="rotate(-10 116 126)"
-            fill="#A7F3D0"
-            stroke="#FFFFFF"
-            strokeWidth="2"
-          />
+          <g stroke="#1A1528" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M24 148 C28 114, 132 114, 136 148 Z" fill="#F8FAFC" />
+            <polygon points="65,116 80,144 95,116" fill="#1E293B" />
+            <path d="M58 116 L72 146 M102 116 L88 146" fill="none" />
+            <path d="M36 74 C30 38, 52 20, 80 20 C108 20, 130 38, 124 74 Z" fill="#CBD5E1" />
+            <path d="M46 38 Q80 28 114 38" fill="none" stroke="#94A3B8" strokeWidth="2.2" />
+            <polygon points="44,40 53,13 107,13 116,40" fill="#FFFFFF" />
+            <path d="M80 19 V31 M74 25 H86" stroke="#1E6B4B" strokeWidth="3.2" />
+            <path
+              d="M47 54 C47 38, 113 38, 113 54 L110 86 C108 104, 92 114, 80 114 C68 114, 52 104, 50 86 Z"
+              fill="#F3D3BD"
+            />
+            <path d="M55 88 L61 91 M105 88 L99 91" stroke="rgba(26,21,40,0.45)" strokeWidth="2" />
+            <polygon points="42,64 76,67 72,79 47,77" fill="#FFF1F2" stroke="#6B1D49" strokeWidth="3.2" />
+            <polygon points="118,64 84,67 88,79 113,77" fill="#FFF1F2" stroke="#6B1D49" strokeWidth="3.2" />
+            <line x1="76" y1="69" x2="84" y2="69" stroke="#6B1D49" strokeWidth="3" />
+            <line x1="48" y1="69.5" x2="72" y2="70.5" strokeWidth="2.2" />
+            <line x1="88" y1="70.5" x2="112" y2="69.5" strokeWidth="2.2" />
+            <circle cx="62" cy="73.5" r="2.6" fill="#1A1528" stroke="none" />
+            <circle cx="98" cy="73.5" r="2.6" fill="#1A1528" stroke="none" />
+            <path d="M49 58 L71 60" fill="none" />
+            <path d="M88 56 Q101 50 112 57" fill="none" />
+            <path d="M80 71 L77 86 L83 87" fill="none" strokeWidth="2.2" />
+            <path d="M68 97 Q82 102 93 94" fill="none" stroke="#7F1D1D" strokeWidth="3" />
+            <rect x="102" y="114" width="28" height="30" rx="5" fill="#1E293B" />
+            <path d="M130 120 H136 C139 120, 139 136, 136 136 H130" fill="none" />
+            <text x="116" y="133" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#A7F3D0" stroke="none">
+              2×☕
+            </text>
+            <path d="M111 108 Q114 102 111 97 M121 108 Q124 102 121 97" fill="none" stroke="#64748B" strokeWidth="2" />
+          </g>
         </svg>
       ) : character === 'bear' ? (
         <svg
-          viewBox="16 14 128 134"
-          className={`relative z-10 h-full w-full p-1 drop-shadow-[0_12px_20px_rgba(82,42,142,0.22)] transition-transform duration-300 ${
-            celebrating ? 'scale-105' : 'sg-mascot-float'
+          viewBox="12 10 136 142"
+          className={`relative z-10 h-full w-full p-1 transition-transform duration-300 ${
+            celebrating ? 'scale-105' : ''
           }`}
           role="img"
-          aria-label="Pluszowy Miś"
+          aria-label="Niedźwiedź Stoik w stylistyce kreskówki dla dorosłych"
         >
-          <defs>
-            <radialGradient id="teddyFur" cx="45%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#F5DEC9" />
-              <stop offset="55%" stopColor="#D6A984" />
-              <stop offset="100%" stopColor="#B3805B" />
-            </radialGradient>
-            <linearGradient id="teddyPad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#FFF7FA" />
-              <stop offset="100%" stopColor="#F1D9E8" />
-            </linearGradient>
-          </defs>
-          <circle cx="42" cy="40" r="23" fill="url(#teddyFur)" stroke="#FFF" strokeWidth="2.5" />
-          <circle cx="42" cy="40" r="12" fill="url(#teddyPad)" />
-          <circle cx="118" cy="40" r="23" fill="url(#teddyFur)" stroke="#FFF" strokeWidth="2.5" />
-          <circle cx="118" cy="40" r="12" fill="url(#teddyPad)" />
-          <ellipse cx="80" cy="124" rx="42" ry="24" fill="url(#teddyFur)" />
-          <circle cx="80" cy="76" r="45" fill="url(#teddyFur)" stroke="#FFF" strokeWidth="2.5" />
-          <ellipse cx="80" cy="86" rx="21" ry="15" fill="url(#teddyPad)" />
-          <ellipse cx="80" cy="80" rx="7.5" ry="5" fill="#5A3828" />
-          <ellipse cx="52" cy="84" rx="8" ry="4.8" fill="#F39CC3" opacity="0.72" />
-          <ellipse cx="108" cy="84" rx="8" ry="4.8" fill="#F39CC3" opacity="0.72" />
-          <circle cx="62" cy="70" r="5" fill="#2F1C3D" />
-          <circle cx="60.5" cy="68.5" r="1.7" fill="#FFFFFF" />
-          <circle cx="98" cy="70" r="5" fill="#2F1C3D" />
-          <circle cx="96.5" cy="68.5" r="1.7" fill="#FFFFFF" />
-          <path
-            d="M72 89 Q80 97 88 89"
-            fill="none"
-            stroke="#5A3828"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
-          <rect
-            x="54"
-            y="114"
-            width="52"
-            height="21"
-            rx="10.5"
-            fill="#BBF7D0"
-            stroke="#FFFFFF"
-            strokeWidth="2.2"
-          />
-          <rect x="72" y="117" width="16" height="15" rx="4" fill="#FFFFFF" />
-          <circle cx="46" cy="123" r="11.5" fill="url(#teddyFur)" />
-          <circle cx="114" cy="123" r="11.5" fill="url(#teddyFur)" />
+          <g stroke="#1A1528" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 148 C24 112, 136 112, 140 148 Z" fill="#1E293B" />
+            <rect x="60" y="108" width="40" height="16" rx="5" fill="#334155" />
+            <circle cx="42" cy="34" r="14" fill="#7C5338" />
+            <circle cx="118" cy="34" r="14" fill="#7C5338" />
+            <rect x="34" y="28" width="92" height="86" rx="30" fill="#8D6043" />
+            <path d="M42 84 L49 88 M43 91 L50 95" stroke="rgba(26,21,40,0.4)" strokeWidth="2" />
+            <rect x="58" y="72" width="44" height="32" rx="14" fill="#D5B8A3" />
+            <rect x="72" y="74" width="16" height="9" rx="4" fill="#1A1528" />
+            <circle cx="66" cy="94" r="1" fill="#1A1528" stroke="none" />
+            <circle cx="71" cy="97" r="1" fill="#1A1528" stroke="none" />
+            <circle cx="89" cy="97" r="1" fill="#1A1528" stroke="none" />
+            <circle cx="94" cy="94" r="1" fill="#1A1528" stroke="none" />
+            <rect x="48" y="50" width="22" height="15" rx="5" fill="#FFFFFF" />
+            <rect x="90" y="50" width="22" height="15" rx="5" fill="#FFFFFF" />
+            <rect x="48" y="50" width="22" height="7.5" rx="3" fill="#6E4730" />
+            <rect x="90" y="50" width="22" height="7.5" rx="3" fill="#6E4730" />
+            <circle cx="60" cy="60.5" r="2.5" fill="#1A1528" stroke="none" />
+            <circle cx="102" cy="60.5" r="2.5" fill="#1A1528" stroke="none" />
+            <path d="M47 44 L69 46" fill="none" />
+            <path d="M91 42 Q103 36 114 43" fill="none" />
+            <path d="M69 92 Q81 95 92 89" fill="none" />
+            <rect x="30" y="124" width="34" height="14" rx="5" fill="#E2E8F0" />
+            <line x1="43" y1="124" x2="43" y2="138" />
+            <line x1="51" y1="124" x2="51" y2="138" />
+            <rect x="102" y="118" width="24" height="26" rx="4" fill="#F8FAFC" />
+            <text x="114" y="135" textAnchor="middle" fontSize="9" fontWeight="800" fill="#1A1528" stroke="none">
+              OK
+            </text>
+          </g>
         </svg>
       ) : (
         <svg
-          viewBox="22 20 116 128"
-          className={`relative z-10 h-full w-full p-1 drop-shadow-[0_12px_20px_rgba(82,42,142,0.22)] transition-transform duration-300 ${
-            celebrating ? 'scale-105' : 'sg-mascot-float'
+          viewBox="12 10 136 142"
+          className={`relative z-10 h-full w-full p-1 transition-transform duration-300 ${
+            celebrating ? 'scale-105' : ''
           }`}
           role="img"
-          aria-label="Pluszowy Chomiczek"
+          aria-label="Chomik Analityk w stylistyce kreskówki dla dorosłych"
         >
-          <defs>
-            <radialGradient id="hamsterFur" cx="50%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#FFEAD2" />
-              <stop offset="60%" stopColor="#F3C392" />
-              <stop offset="100%" stopColor="#DDA06B" />
-            </radialGradient>
-          </defs>
-          <circle cx="46" cy="42" r="18" fill="url(#hamsterFur)" stroke="#FFF" strokeWidth="2.5" />
-          <circle cx="46" cy="42" r="9.5" fill="#F8C6DC" />
-          <circle cx="114" cy="42" r="18" fill="url(#hamsterFur)" stroke="#FFF" strokeWidth="2.5" />
-          <circle cx="114" cy="42" r="9.5" fill="#F8C6DC" />
-          <rect
-            x="32"
-            y="42"
-            width="96"
-            height="100"
-            rx="48"
-            fill="url(#hamsterFur)"
-            stroke="#FFF"
-            strokeWidth="2.5"
-          />
-          <ellipse cx="80" cy="106" rx="35" ry="30" fill="#FFF9F4" />
-          <circle cx="51" cy="86" r="14" fill="#FFF6EE" />
-          <circle cx="109" cy="86" r="14" fill="#FFF6EE" />
-          <ellipse cx="49" cy="86" rx="7.5" ry="4.5" fill="#F59EC6" opacity="0.75" />
-          <ellipse cx="111" cy="86" rx="7.5" ry="4.5" fill="#F59EC6" opacity="0.75" />
-          <circle cx="64" cy="73" r="4.8" fill="#2F1C3D" />
-          <circle cx="62.5" cy="71.5" r="1.6" fill="#FFFFFF" />
-          <circle cx="96" cy="73" r="4.8" fill="#2F1C3D" />
-          <circle cx="94.5" cy="71.5" r="1.6" fill="#FFFFFF" />
-          <ellipse cx="80" cy="81" rx="4.5" ry="3.2" fill="#E87EA8" />
-          <path
-            d="M73 87 Q80 94 87 87"
-            fill="none"
-            stroke="#6E4432"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <rect
-            x="56"
-            y="110"
-            width="48"
-            height="22"
-            rx="10"
-            fill="#BBF7D0"
-            stroke="#FFFFFF"
-            strokeWidth="2"
-          />
-          <circle cx="54" cy="121" r="8.5" fill="#FFE8D1" />
-          <circle cx="106" cy="121" r="8.5" fill="#FFE8D1" />
+          <g stroke="#1A1528" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M26 148 C30 116, 130 116, 134 148 Z" fill="#E2E8F0" />
+            <polygon points="68,116 80,130 92,116" fill="#0F172A" />
+            <circle cx="44" cy="36" r="14" fill="#C68B59" />
+            <circle cx="116" cy="36" r="14" fill="#C68B59" />
+            <rect x="36" y="30" width="88" height="86" rx="34" fill="#DDA16E" />
+            <path d="M54 84 C54 70, 106 70, 106 84 L102 112 H58 Z" fill="#FAF5EF" />
+            <circle cx="62" cy="60" r="15" fill="#FFFFFF" strokeWidth="4" />
+            <circle cx="98" cy="60" r="15" fill="#FFFFFF" strokeWidth="4" />
+            <line x1="77" y1="60" x2="83" y2="60" strokeWidth="4" />
+            <line x1="36" y1="58" x2="47" y2="59" strokeWidth="3.2" />
+            <line x1="113" y1="59" x2="124" y2="58" strokeWidth="3.2" />
+            <line x1="48" y1="56" x2="76" y2="56" strokeWidth="2.4" />
+            <line x1="84" y1="56" x2="112" y2="56" strokeWidth="2.4" />
+            <circle cx="64" cy="62" r="2.6" fill="#1A1528" stroke="none" />
+            <circle cx="100" cy="62" r="2.6" fill="#1A1528" stroke="none" />
+            <path d="M90 41 Q102 36 112 43" fill="none" />
+            <polygon points="76,75 84,75 80,81" fill="#1A1528" />
+            <path d="M70 91 Q81 95 91 88" fill="none" />
+            <rect x="92" y="112" width="34" height="32" rx="5" fill="#FFFFFF" />
+            <polyline points="97,136 105,130 113,126 121,119" fill="none" stroke="#1E6B4B" strokeWidth="2.8" />
+          </g>
         </svg>
       )}
     </div>
@@ -988,7 +1046,7 @@ function MustacheClockRosetta({
               : 'bg-gradient-to-b from-white to-[#D1FAE5]'
           }`}
         >
-          <span className="text-[40px] leading-none">{centerIcon}</span>
+          <AdultCompanionBadgeSvg id={centerMascot.id} distressed={isDrooping} className="h-14 w-14" />
         </div>
 
         {/* 6 rozstrzelonych przycisków LEWEJ połowy z dużymi buźkami emotikon */}
@@ -1553,10 +1611,10 @@ export default function PostOpCareLandingAndApp({
 
     const plushLabel =
       plushHelper === 'jadzia'
-        ? '👩‍⚕️ Pani Jadzia'
+        ? '👩‍⚕️ Oddziałowa Jadwiga'
         : plushHelper === 'bear'
-          ? '🧸 Pluszowy Miś'
-          : '🐹 Chomiczek';
+          ? '🐻 Niedźwiedź Stoik'
+          : '🐹 Chomik Analityk';
     const msg =
       plushHelper === 'jadzia'
         ? `👩‍⚕️ Pani Jadwiga: ${PANI_JADZIA_QUOTES[jadziaQuoteIdx]}`
@@ -1587,20 +1645,20 @@ export default function PostOpCareLandingAndApp({
 
     const plushLabel =
       plushHelper === 'jadzia'
-        ? '👩‍⚕️ Pani Jadzia'
+        ? '👩‍⚕️ Oddziałowa Jadwiga'
         : plushHelper === 'bear'
-          ? '🧸 Pluszowy Miś'
-          : '🐹 Chomiczek';
+          ? '🐻 Niedźwiedź Stoik'
+          : '🐹 Chomik Analityk';
     const tKey = new Date().toISOString().slice(0, 10);
     if (taskType === 'dressing_change') {
       setDressingDoneToday(true);
-      setMascotToast(`${plushLabel} chwali: świeży opatrunek gotowy! 🌿`);
+      setMascotToast(`${plushLabel}: świeży opatrunek odhaczony — zgodnie ze sztuką. ✓`);
       try {
         localStorage.setItem(`bm_wc_${tKey}_dressing`, '1');
       } catch {}
     } else {
       setHygieneDoneToday(true);
-      setMascotToast(`${plushLabel} chwali: delikatna toaleta rany wykonana! 🫧`);
+      setMascotToast(`${plushLabel}: higiena okolicy zabiegowej odhaczona — czysta robota. ✓`);
       try {
         localStorage.setItem(`bm_wc_${tKey}_hygiene`, '1');
       } catch {}
@@ -2006,8 +2064,8 @@ export default function PostOpCareLandingAndApp({
                       isSelected ? 'is-selected' : ''
                     }`}
                   >
-                    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/85 text-[42px] leading-none shadow-inner border border-white">
-                      {mod.icon}
+                    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/90 shadow-inner border border-white">
+                      <AdultCompanionBadgeSvg id={mod.defaultMascot} className="h-14 w-14" />
                     </span>
                     <div className="min-w-0 flex-1 pr-6">
                       <div className="text-base font-bold text-[#21193C]">{mod.shortLabel}</div>
@@ -2088,7 +2146,7 @@ export default function PostOpCareLandingAndApp({
           </section>
 
           {/* =====================================================================
-              SEKCJA 3 — PANI JADWIGA / MIŚ / CHOMICZEK + KOLOROWE PLASTERKI
+              SEKCJA 3 — ODDZIAŁOWA JADWIGA / NIEDŹWIEDŹ STOIK / CHOMIK ANALITYK + PASKI GRAFICZNE
              ===================================================================== */}
           <section
             id="maskotka-opatrunek"
@@ -2108,23 +2166,23 @@ export default function PostOpCareLandingAndApp({
             </div>
 
             {/* Duże przyciski wyboru pomocnika opatrunkowego */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {(
                 [
-                  { id: 'bear', icon: '🧸', label: 'Miś' },
-                  { id: 'hamster', icon: '🐹', label: 'Chomik' },
-                  { id: 'jadzia', icon: '👩‍⚕️', label: 'Pani Jadzia' },
+                  { id: 'bear', mascotId: 'bear' as MascotId, label: 'Niedźwiedź Stoik' },
+                  { id: 'hamster', mascotId: 'hamster' as MascotId, label: 'Chomik Analityk' },
+                  { id: 'jadzia', mascotId: 'jadzia' as MascotId, label: 'Oddziałowa Jadwiga' },
                 ] as const
               ).map((h) => (
                 <button
                   key={h.id}
                   type="button"
                   onClick={() => handlePickPlushHelper(h.id)}
-                  className={`min-h-[58px] rounded-2xl p-2 flex items-center justify-center gap-2 font-bold text-xs cursor-pointer transition ${
+                  className={`min-h-[62px] rounded-2xl px-3 py-2 flex items-center justify-center gap-2.5 font-bold text-xs cursor-pointer transition ${
                     plushHelper === h.id ? 'sg-jewel-pistachio' : 'sg-chip'
                   }`}
                 >
-                  <span className="text-[30px] leading-none">{h.icon}</span>
+                  <AdultCompanionBadgeSvg id={h.mascotId} className="h-10 w-10 shrink-0" />
                   <span>{h.label}</span>
                 </button>
               ))}
@@ -2150,13 +2208,13 @@ export default function PostOpCareLandingAndApp({
                     onClick={() => setJadziaQuoteIdx((i) => (i + 1) % PANI_JADZIA_QUOTES.length)}
                     className="sg-chip px-3.5 py-1.5 text-xs font-bold text-[#1D6B48] cursor-pointer"
                   >
-                    💬 Kolejna przygoda Pani Jadwigi ({jadziaQuoteIdx + 1}/{PANI_JADZIA_QUOTES.length})
+                    💬 Kolejny komentarz Oddziałowej Jadwigi ({jadziaQuoteIdx + 1}/{PANI_JADZIA_QUOTES.length})
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Kolorowe dziecięce plasterki wypełniające całe pole przycisku */}
+            {/* Graficzne paski opatrunkowe w stylistyce kreskówek dla dorosłych */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               {KIDS_COLORFUL_PLASTERS.map((pl) => {
                 const isSel = kidsPlasterId === pl.id;
@@ -2271,8 +2329,8 @@ export default function PostOpCareLandingAndApp({
                         selected ? 'is-selected' : ''
                       }`}
                     >
-                      <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/85 text-[42px] leading-none border border-white shadow-inner">
-                        {m.badge}
+                      <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/90 border border-white shadow-inner">
+                        <AdultCompanionBadgeSvg id={m.id} distressed={isClockDrooping} className="h-14 w-14" />
                       </span>
                       <span className="text-xs font-bold text-[#21193C] leading-tight">
                         {m.shortName}

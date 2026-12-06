@@ -7,6 +7,7 @@ import MobileCartPreview from '@/components/cart/MobileCartPreview';
 import ProktologiaSymptomExperience from '@/components/proktologia/ProktologiaSymptomExperience';
 import ProktologiaMcmlShowcase from '@/components/proktologia/ProktologiaMcmlShowcase';
 import FlebologiaMcmlShowcase from '@/components/flebologia/FlebologiaMcmlShowcase';
+import FlebologiaPlatformClient from '@/components/patient-flow/FlebologiaPlatformClient';
 import FlebologiaServiceShowcase from '@/components/flebologia/FlebologiaServiceShowcase';
 import CategoryParallaxPhoto from '@/components/shared/CategoryParallaxPhoto';
 import ChirurgiaShowcase from '@/components/chirurgia/ChirurgiaShowcase';
@@ -445,7 +446,7 @@ export default async function KategoriaPage({ params }: Props) {
               }}
             >
               <MapPin className="h-3 w-3" style={{ color: 'var(--cat-accent)' }} />
-              Warszawa Wilanów · bezpłatny parking
+              ul. Targowa 44, Warszawa · bezpłatny parking
             </span>
           )}
         </div>
@@ -466,16 +467,16 @@ export default async function KategoriaPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href={`/rezerwacja?serviceId=${flow.bookingServiceId}`}
-              className={isProk ? "prok-glow-pill is-primary !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn is-primary !px-5 !py-3 !text-sm" : isChir ? "chir-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition hover:opacity-95"}
-              style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
+              className={isProk ? "prok-glow-pill is-primary !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn is-primary !px-6 !py-3 !text-sm" : isChir ? "chir-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition hover:opacity-95"}
+              style={isFleb ? undefined : { background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
             >
               <Calendar className="h-4 w-4" />
               Umów konsultację online
             </Link>
             <a
               href="tel:+48510432361"
-              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn !px-5 !py-3 !text-sm" : isChir ? "chir-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
-              style={{
+              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn !px-6 !py-3 !text-sm" : isChir ? "chir-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
+              style={isFleb ? undefined : {
                 background: 'var(--cat-secondary-bg)',
                 border: '1px solid var(--cat-secondary-border)',
                 color: 'var(--cat-secondary-text)',
@@ -521,6 +522,7 @@ export default async function KategoriaPage({ params }: Props) {
 
       {isProk && <ProktologiaSymptomExperience />}
       {isProk && <ProktologiaMcmlShowcase />}
+      {isFleb && <FlebologiaPlatformClient embedded />}
       {isFleb && <FlebologiaMcmlShowcase />}
       {isChir && <ChirurgiaShowcase />}
       {!isFleb && (kategoria === 'proktologia' || kategoria === 'chirurgia-ogolna') && (
@@ -782,19 +784,19 @@ export default async function KategoriaPage({ params }: Props) {
               ul. Targowa 44, Warszawa · Pon–Pt 8:00–20:00 · Bezpłatny parking pod kliniką.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
+          <div className="flex flex-wrap gap-4 shrink-0">
             <Link
               href={`/rezerwacja?serviceId=${flow.bookingServiceId}`}
-              className={isFleb ? "flebo-pill-btn is-primary !px-5 !py-3 !text-sm" : isChir ? "chir-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-95"}
-              style={{ background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
+              className={isFleb ? "flebo-pill-btn is-primary !px-6 !py-3 !text-sm" : isChir ? "chir-glow-pill is-primary !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-95"}
+              style={isFleb ? undefined : { background: 'var(--cat-cta-bg)', color: 'var(--cat-cta-text)' }}
             >
               <Calendar className="h-4 w-4" />
               Rezerwuj online
             </Link>
             <a
               href="tel:+48510432361"
-              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn !px-5 !py-3 !text-sm" : isChir ? "chir-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
-              style={{
+              className={isProk ? "prok-glow-pill !px-5 !py-3 !text-sm" : isFleb ? "flebo-pill-btn !px-6 !py-3 !text-sm" : isChir ? "chir-glow-pill !px-5 !py-3 !text-sm" : "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90"}
+              style={isFleb ? undefined : {
                 background: 'var(--cat-secondary-bg)',
                 border: '1px solid var(--cat-secondary-border)',
                 color: 'var(--cat-secondary-text)',

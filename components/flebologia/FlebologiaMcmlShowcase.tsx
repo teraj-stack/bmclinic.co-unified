@@ -185,7 +185,7 @@ export default function FlebologiaMcmlShowcase() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="tablist">
+        <div className="flex flex-wrap gap-3.5" role="tablist">
           <button
             type="button"
             onClick={() => setSectionTab('metody')}
@@ -244,7 +244,7 @@ export default function FlebologiaMcmlShowcase() {
       ) : (
         <>
           {/* Pill Method Selector */}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
             {FLEBO_METHODS.map((m) => {
               const isSelected = m.id === activeId;
               return (
@@ -317,7 +317,7 @@ export default function FlebologiaMcmlShowcase() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2.5 pt-1">
+              <div className="flex flex-wrap gap-3.5 pt-2">
                 <Link
                   href="/rezerwacja?serviceId=srv-konsultacja-flebologiczna"
                   className="flebo-pill-btn is-primary"

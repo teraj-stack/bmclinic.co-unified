@@ -14,7 +14,7 @@ export default async function LekarzLayout({ children }: { children: React.React
           <Link href="/lekarz">Dziś</Link>
           <Link href="/lekarz/kalendarz">Kalendarz</Link>
           <Link href="/lekarz/protokoly">Protokoły laserowe</Link>
-          <Link href="http://localhost:3022/vault/">Chronos Lite</Link>
+          <Link href="/vault">Chronos Lite</Link>
         </nav>
       </aside>
       <main className="flex-1 p-6">{children}</main>

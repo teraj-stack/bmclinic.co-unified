@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Tests (unit + E2E DOM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Dedykowany krok dla testów focus-trapa w modalach.
+      # Każda regresja (autofokus „Przywróć domyślne", Tab/Shift+Tab cyklują
+      # wewnątrz dialogu, Esc zamyka) → FAIL CI i zablokowanie merge'a.
+      - name: E2E — focus-trap w modalach (krytyczne)
+        id: focus_trap
+        run: bun run test:focus-trap
+
+      # Twarda walidacja konfiguracji SAFE_LOGGING — błędne wartości
+      # SAFE_LOGGING_FORCE / SAFE_LOGGING_BY_ENV / VITE_SAFE_LOGGING
+      # blokują build i merge.
+      - name: Walidacja konfiguracji SAFE_LOGGING
+        run: bun run validate:safe-logging
+
+      # Pełna sutę testów (jednostkowe + integracyjne).
+      - name: Wszystkie testy
+        run: bun run test
+
+      - name: Lint
+        run: bun run lint
+
+  security-audit:
+    name: Dependency audit (high/critical, diff vs baseline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Uruchamia `bun audit --json --prod` i porównuje wynik do
+      # security-audit-baseline.json. FAIL = pojawiła się nowa podatność
+      # high/critical w zależnościach produkcyjnych względem baseline'u.
+      # Świadoma akceptacja długu: `bun run security:audit:baseline`
+      # lokalnie i commit zaktualizowanego pliku w tym samym PR.
+      - name: Security audit (diff vs baseline)
+        run: bun run security:audit
+
+  visual:
+    name: Visual regression (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
+      # Wizualne testy regresyjne przycisku „Włącz aparat" na breakpointach
+      # mobile (390px) i desktop (1280px). Baseline w
+      # e2e/visual/__snapshots__/*-{mobile,desktop}-linux.png.
+      # Regeneracja po świadomej zmianie UI: `bun run test:visual:update`.
+      - name: Visual regression tests
+        run: bun run test:visual
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14
+

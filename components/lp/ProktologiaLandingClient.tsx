@@ -25,7 +25,15 @@ import {
 } from 'lucide-react';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
-import CampaignConversionModule from '@/components/lp/CampaignConversionModule';
+import {
+  LandingSection2DoctorBujok,
+  LandingSection3HowVisitLooks,
+  LandingSection4ProfessionalSummary,
+  LandingSection5Location,
+  LandingSection6FloatingReviews,
+  LandingSection7Pricing,
+  LandingFooterContactBookPay,
+} from '@/components/lp/LandingSharedSections';
 
 interface SymptomItem {
   id: string;
@@ -428,19 +436,25 @@ export default function ProktologiaLandingClient() {
 
           <nav
             aria-label="Nawigacja sekcji proktologii"
-            className="hidden items-center gap-5 text-xs font-semibold text-[#cbece7]/90 md:flex"
+            className="hidden items-center gap-4 text-xs font-semibold text-[#cbece7]/90 lg:flex"
           >
-            <a href="#sciezka-objawowa" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
-              Objawy
+            <a href="#gospodarz-jan-bujok" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
+              Dr Jan Bujok
             </a>
-            <a href="#leczenie" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
-              Leczenie laserowe
-            </a>
-            <a href="#znieczulenie-wiedza" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
+            <a href="#jak-wyglada-wizyta" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
               Jak wygląda wizyta
             </a>
-            <a href="#pytania" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
-              Pytania
+            <a href="#czym-sie-zajmujemy" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
+              Czym się zajmujemy
+            </a>
+            <a href="#lokalizacja-dojazd" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
+              Jak trafić
+            </a>
+            <a href="#opinie-pacjentow" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
+              Opinie
+            </a>
+            <a href="#cennik-leczenia" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
+              Ceny
             </a>
           </nav>
 
@@ -489,7 +503,7 @@ export default function ProktologiaLandingClient() {
             <div className="space-y-6 lg:col-span-7">
               <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#98efe4]">
                 <span className="h-px w-8 bg-[#8cf7e8]/65" aria-hidden />
-                <span>PROKTOLOGIA / MCML</span>
+                <span>01 · W CZYM MOGĘ DZIŚ POMÓC? · PROKTOLOGIA</span>
               </div>
 
               <h1 className="font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.06]">
@@ -533,8 +547,8 @@ export default function ProktologiaLandingClient() {
                   <span>Umów wizytę</span>
                   <ArrowRight className="h-5 w-5" />
                 </a>
-                <a href="#sciezka-objawowa" className="prok-glow-pill prok-lp-cta-btn">
-                  <span>Doprecyzuj objaw poniżej</span>
+                <a href="#gospodarz-jan-bujok" className="prok-glow-pill prok-lp-cta-btn">
+                  <span>Poznaj lekarza prowadzącego</span>
                   <ArrowDown className="h-5 w-5" />
                 </a>
               </div>
@@ -571,17 +585,34 @@ export default function ProktologiaLandingClient() {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-3 pt-1">
-                  <a href="#sciezka-objawowa" className="prok-glow-pill is-primary prok-lp-cta-btn w-full">
-                    <span>Odpowiedz na 1 pytanie pomocnicze</span>
-                    <ArrowDown className="h-4 w-4" />
-                  </a>
-                  <Link
-                    href={activeSymptom.mcmlLink}
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-xl px-3 py-2 text-sm font-semibold text-[#98efe4] underline underline-offset-4 hover:text-white"
-                  >
-                    {activeSymptom.mcmlLabel} →
-                  </Link>
+                <div className="space-y-2.5 pt-1">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#98efe4]">
+                    {activeSymptom.clarifierQuestion}
+                  </p>
+                  <div className="grid gap-2.5 sm:grid-cols-2">
+                    {activeSymptom.clarifierOptions.map((optText, idx) => {
+                      const checked = clarifierIndex === idx;
+                      return (
+                        <button
+                          key={optText}
+                          type="button"
+                          onClick={() => handleSelectClarifier(idx)}
+                          className={`min-h-[54px] rounded-2xl border px-4 py-3 text-left text-sm font-bold transition cursor-pointer flex items-center justify-between gap-2 ${
+                            checked
+                              ? 'border-2 border-[#8cf7e8] bg-[#164e59] text-white'
+                              : 'border-[#9be4de]/30 bg-[#05161a]/90 text-[#eef8f7] hover:border-[#8cf7e8]/65'
+                          }`}
+                        >
+                          <span>{optText}</span>
+                          {checked && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8cf7e8]" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="rounded-xl border border-amber-400/40 bg-amber-950/35 px-3.5 py-2.5 text-xs text-amber-100/95">
+                    <strong className="text-amber-200">Pilna ocena: </strong>
+                    {ALARM_WARNING}
+                  </div>
                 </div>
               </div>
             </div>
@@ -604,294 +635,20 @@ export default function ProktologiaLandingClient() {
         </div>
       </section>
 
-      {/* 2. ŚCIEŻKA OBJAWOWA — Rozstrzelona, przestronna sekcja łącząca układ Wariantu 1 i kafelki doprecyzowujące Wariantu 2 */}
-      <section
-        id="sciezka-objawowa"
-        className="border-b border-[#9be4de]/15 bg-[#071a20]/90 py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#98efe4]">
-                <span className="h-px w-8 bg-[#8cf7e8]/60" aria-hidden />
-                <span>ŚCIEŻKA OBJAWOWA</span>
-              </div>
-              <h2 className="font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                Od objawu do jasnej decyzji.
-              </h2>
-            </div>
-            <p className="max-w-md text-base leading-relaxed text-[#cbece7]/85">
-              Nie musisz znać diagnozy. Wybierz objaw po lewej i zaznacz jedną odpowiedź pomocniczą po prawej — przygotujesz spokojną rozmowę z lekarzem.
-            </p>
-          </div>
+      {/* 2. PRZYWITANIE GOSPODARZA — DR JAN BUJOK (przeniesione ze strony MCML) */}
+      <LandingSection2DoctorBujok variant="proktologia" nextSectionAnchor="#jak-wyglada-wizyta" />
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            {/* Lewa kolumna: 6 przestronnych przycisków 01–06 */}
-            <div className="prok-detail-panel rounded-3xl p-5 sm:p-7 space-y-3.5 lg:col-span-5">
-              <div className="flex items-center justify-between pb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#98efe4]">
-                <span>KROK 1 · WYBIERZ OBJAW</span>
-                <span className="font-mono text-[#cbece7]/75">6 OBSZARÓW</span>
-              </div>
-              {SYMPTOMS.map((item) => {
-                const isSelected = item.id === selectedId;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSelectSymptom(item.id)}
-                    className={`prok-lp-symptom-btn !min-h-[72px] !py-4 !px-5 ${isSelected ? 'is-active' : ''}`}
-                  >
-                    <div className="flex items-center gap-4 min-w-0 flex-1">
-                      <span className="font-mono text-sm font-bold text-[#8cf7e8]">{item.num}</span>
-                      <span className="text-lg font-bold text-white sm:text-xl">{item.label}</span>
-                    </div>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-[#8cf7e8]" />
-                  </button>
-                );
-              })}
-            </div>
+      {/* 3. JAK WYGLĄDA WIZYTA KROK PO KROKU */}
+      <LandingSection3HowVisitLooks variant="proktologia" />
 
-            {/* Prawa kolumna: Pytanie pomocnicze + 4 duże odpowiedzi + Objawy alarmowe z Wariantu 2 */}
-            <div className="prok-detail-panel rounded-3xl p-6 sm:p-8 space-y-6 lg:col-span-7">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9be4de]/20 pb-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8eeae0]">
-                  KROK 2 · DOPRECYZUJ SYTUACJĘ PRZED WIZYTĄ
-                </span>
-                {clarifierIndex !== null && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setClarifierIndex(null);
-                      setNote(`Objaw: ${activeSymptom.label}`);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#9be4de]/35 bg-[#06181e] px-3.5 py-1.5 text-xs font-semibold text-[#cbece7] hover:border-[#8cf7e8] hover:text-white cursor-pointer"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    <span>Wyczyść wybór</span>
-                  </button>
-                )}
-              </div>
-
-              <div className="space-y-2">
-                <span className="inline-block rounded-full border border-[#8cf7e8]/40 bg-[#06181e] px-3.5 py-1 text-xs font-bold text-[#8cf7e8]">
-                  {activeSymptom.num} · {activeSymptom.label}
-                </span>
-                <h3 className="font-serif text-2xl font-semibold text-white sm:text-3xl">
-                  {activeSymptom.clarifierQuestion}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#cbece7]/85">
-                  {activeSymptom.description}
-                </p>
-              </div>
-
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                {activeSymptom.clarifierOptions.map((optText, idx) => {
-                  const checked = clarifierIndex === idx;
-                  return (
-                    <button
-                      key={optText}
-                      type="button"
-                      onClick={() => handleSelectClarifier(idx)}
-                      className={`flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border px-5 py-4 text-left transition cursor-pointer ${
-                        checked
-                          ? 'border-2 border-[#8cf7e8] bg-[#164e59]/90 text-white shadow-md'
-                          : 'border-[#9be4de]/30 bg-[#061920]/85 text-[#eef8f7] hover:border-[#8cf7e8]/65 hover:bg-[#0c2a33]'
-                      }`}
-                    >
-                      <span className="text-base font-bold leading-snug">{optText}</span>
-                      <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
-                          checked
-                            ? 'border-[#8cf7e8] bg-[#8cf7e8] text-[#062126]'
-                            : 'border-[#9be4de]/50 bg-transparent'
-                        }`}
-                      >
-                        {checked && <CheckCircle2 className="h-4 w-4" />}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {selectedClarifier && (
-                <div className="rounded-2xl border border-[#8cf7e8]/45 bg-[#061a20] p-4 space-y-3">
-                  <p className="text-sm leading-relaxed text-[#d7faf4]">
-                    Zapisano do rozmowy: <strong>{activeSymptom.label} — {selectedClarifier}</strong>. Odpowiedź pozostaje wyłącznie w Twojej przeglądarce, dopóki sam nie wyślesz zgłoszenia.
-                  </p>
-                </div>
-              )}
-
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <button
-                  type="button"
-                  onClick={() => jumpToFormWithTopic()}
-                  className="prok-glow-pill is-primary prok-lp-cta-btn"
-                >
-                  <span>Przekaż ten opis do rejestracji</span>
-                  <ArrowRight className="h-5 w-5" />
-                </button>
-                <Link href={activeSymptom.mcmlLink} className="prok-glow-pill prok-lp-cta-btn">
-                  <span>{activeSymptom.mcmlLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              {/* Objawy alarmowe z Wariantu 2 */}
-              <div className="rounded-2xl border border-amber-400/45 bg-amber-950/35 p-4 sm:p-5 space-y-1.5">
-                <div className="flex items-center gap-2 text-amber-200">
-                  <AlertTriangle className="h-5 w-5 shrink-0 text-amber-300" />
-                  <h4 className="text-xs font-bold uppercase tracking-[0.16em]">
-                    Kiedy zgłosić się pilnie (Objawy alarmowe)
-                  </h4>
-                </div>
-                <p className="text-sm leading-relaxed text-amber-100/90">{ALARM_WARNING}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. LASER ZAMIAST DUŻEJ OPERACJI — Sekcja 3 Wariantu 1 w grafice i odcieniach Wariantu 2 */}
-      <section
-        id="leczenie"
-        className="border-b border-[#9be4de]/15 bg-[#092027]/88 py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#98efe4]">
-                <span className="h-px w-8 bg-[#8cf7e8]/60" aria-hidden />
-                <span>LASER ZAMIAST DUŻEJ OPERACJI</span>
-              </div>
-              <h2 className="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
-                Leczymy przyczynę. Chronimy Twój komfort.
-              </h2>
-              <p className="text-base leading-relaxed text-[#cbece7]/85">
-                Technologia jest narzędziem, nie obietnicą. Dobieramy ją dopiero po spokojnej diagnozie — wtedy, gdy daje realną korzyść i szybsze gojenie.
-              </p>
-            </div>
-            <Link href="/uslugi/proktologia" className="prok-glow-pill prok-lp-cta-btn shrink-0">
-              <span>Pełna oferta proktologii</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-3">
-            {METHODS.map((method) => (
-              <article
-                key={method.num}
-                className="prok-detail-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-4">
-                  <MethodGraphic type={method.graphicType} />
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.16em] text-[#8cf7e8]">
-                      <span>PROCEDURA {method.num}</span>
-                      <span className="text-[#98efe4]/80">{method.tag}</span>
-                    </div>
-                    <h3 className="font-serif text-2xl font-semibold text-white leading-snug">
-                      {method.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#cbece7]/85">
-                      {method.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-2.5 pt-2 border-t border-[#9be4de]/15">
-                  <button
-                    type="button"
-                    onClick={() => jumpToFormWithTopic(method.topic)}
-                    className="prok-glow-pill is-primary w-full !min-h-[48px] !text-sm !font-bold"
-                  >
-                    <span>Zapytaj o ten zabieg</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                  <Link
-                    href={method.detailHref}
-                    className="prok-glow-pill w-full !min-h-[46px] !text-xs"
-                  >
-                    <span>Szczegóły zabiegu (MCML)</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. ZNIECZULENIE WIEDZĄ + POMOST DO SPOKOJNEGO GOJENIA MILENKI */}
-      <section
-        id="znieczulenie-wiedza"
-        className="border-b border-[#9be4de]/15 bg-[#071a1f]/92 py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-            <div className="space-y-4 lg:col-span-5">
-              <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#98efe4]">
-                <span className="h-px w-8 bg-[#8cf7e8]/60" aria-hidden />
-                <span>ZNIECZULENIE WIEDZĄ</span>
-              </div>
-              <h2 className="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
-                Wiesz, co wydarzy się dalej.
-              </h2>
-              <p className="text-base leading-relaxed text-[#cbece7]/85">
-                Brak niespodzianek skutecznie obniża stres przed pierwszą konsultacją. Każdy etap wizyty przebiega spokojnie i w Twoim tempie.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/prowadzenie-gojenia?dzial=proktologia"
-                  className="prok-glow-pill is-primary !min-h-[50px] !px-6 !text-sm !font-bold"
-                >
-                  <span>🍑 Opieka po zabiegu · Aplikacja Pani Milenki</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {VISIT_STEPS.map((step) => (
-                <div key={step.num} className="prok-detail-panel rounded-2xl p-6 space-y-2.5">
-                  <p className="font-mono text-xs font-bold text-[#8cf7e8]">ETAP {step.num}</p>
-                  <h3 className="font-serif text-xl font-semibold text-white">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-[#cbece7]/85">{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <SafetyClearanceShield specialty="proktologia" compact />
-        </div>
-      </section>
-
-      {/* 5. PYTANIA, KTÓRE WARTO ZADAĆ — Rozwijalne natychmiast po kliknięciu w kolorystyce Wariantu 2 */}
-      <section
-        id="pytania"
-        className="border-b border-[#9be4de]/15 bg-[#092027]/90 py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-5">
-              <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#98efe4]">
-                <span className="h-px w-8 bg-[#8cf7e8]/60" aria-hidden />
-                <span>BEZ NIEDOMÓWIEŃ</span>
-              </div>
-              <h2 className="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
-                Pytania, które warto zadać.
-              </h2>
-              <p className="text-base leading-relaxed text-[#cbece7]/85">
-                Kliknij dowolne pytanie po prawej stronie, aby od razu rozwinąć rzeczową odpowiedź lekarza. Jeśli potrzebujesz dopytać indywidualnie — zadzwoń do koordynatora.
-              </p>
-              <div className="pt-2">
-                <Link href="/faq?dziedzina=proktologia" className="prok-glow-pill !min-h-[48px] !px-6 !text-sm">
-                  <span>Pełna baza pytań proktologicznych →</span>
-                </Link>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-4 lg:col-span-7">
-              {FAQ_ITEMS.map((faq, index) => {
+      {/* 4. CZYM SIĘ ZAJMUJEMY (krótko, duże przyciski pod telefon + najczęstsze pytania) */}
+      <LandingSection4ProfessionalSummary
+        variant="proktologia"
+        extraChildren={
+          <div className="space-y-4 pt-4">
+            <SafetyClearanceShield specialty="proktologia" compact />
+            <div className="grid gap-3.5 md:grid-cols-2">
+              {FAQ_ITEMS.slice(0, 4).map((faq, index) => {
                 const isOpen = openFaqIndex === index;
                 return (
                   <div
@@ -904,18 +661,18 @@ export default function ProktologiaLandingClient() {
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                      className="flex min-h-[68px] w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 text-left cursor-pointer"
+                      className="flex min-h-[64px] w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
                     >
-                      <span className="font-serif text-lg font-semibold text-white sm:text-xl">
+                      <span className="font-serif text-lg font-semibold text-white">
                         {faq.question}
                       </span>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#8cf7e8]/45 bg-[#06181e] text-[#8cf7e8]">
-                        {isOpen ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#8cf7e8]/45 bg-[#06181e] text-[#8cf7e8]">
+                        {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                       </span>
                     </button>
                     {isOpen && (
-                      <div className="border-t border-[#8cf7e8]/25 bg-[#05161c]/85 px-5 py-4 sm:px-6 rounded-b-2xl">
-                        <p className="text-base leading-relaxed text-[#d7faf4]">{faq.answer}</p>
+                      <div className="border-t border-[#8cf7e8]/25 bg-[#05161c]/85 px-5 py-4 rounded-b-2xl">
+                        <p className="text-sm sm:text-base leading-relaxed text-[#d7faf4]">{faq.answer}</p>
                       </div>
                     )}
                   </div>
@@ -923,173 +680,26 @@ export default function ProktologiaLandingClient() {
               })}
             </div>
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      {/* 6. POUFNY KONTAKT I REZERWACJA */}
-      <section id="umow-konsultacje" className="bg-[#071a1f]/95 py-16 text-[#f2f8f7] sm:py-20">
-        <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="space-y-6 lg:col-span-5">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#98efe4]">
-                  <span className="h-px w-8 bg-[#8cf7e8]/60" aria-hidden />
-                  <span>UMÓW KONSULTACJĘ</span>
-                </div>
-                <h2 className="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
-                  Pierwszy krok może być spokojny.
-                </h2>
-                <p className="text-base leading-relaxed text-[#cbece7]/85">
-                  Zostaw numer telefonu — koordynator oddzwoni dyskretnie w godzinach pracy kliniki (ul. Targowa 44, Warszawa) i pomoże dobrać dogodny termin.
-                </p>
-              </div>
+      {/* 5. GDZIE SIĘ ZNAJDUJEMY I JAK DO NAS TRAFIĆ */}
+      <LandingSection5Location variant="proktologia" />
 
-              <div className="space-y-4 border-t border-[#9be4de]/20 pt-6">
-                <p className="text-xs uppercase tracking-[0.14em] text-[#8eeae0]/85">
-                  Bezpośrednia rejestracja telefoniczna
-                </p>
-                <a
-                  href="tel:+48510432361"
-                  className="block font-serif text-3xl font-semibold text-white transition hover:text-[#8cf7e8]"
-                >
-                  +48 510 432 361
-                </a>
-                <p className="text-xs text-[#9ac8c1]">Pon.–Pt. 8:00–20:00 · ul. Targowa 44, Warszawa</p>
+      {/* 6. PLĄSAJĄCE OPINIE PACJENTÓW O DR. JANIE BUJOKU */}
+      <LandingSection6FloatingReviews variant="proktologia" />
 
-                <div className="pt-2">
-                  <Link
-                    href="/rezerwacja?serviceId=srv-konsultacja-proktologiczna"
-                    className="prok-glow-pill is-primary prok-lp-cta-btn"
-                  >
-                    <Calendar className="h-5 w-5" />
-                    <span>Wybierz termin online</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
+      {/* 7. PRZEJRZYSTE CENY LECZENIA */}
+      <LandingSection7Pricing variant="proktologia" />
 
-            <div className="lg:col-span-7">
-              <div className="prok-detail-panel rounded-3xl p-6 sm:p-10 space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#5ef2df]/20 pb-4">
-                  <h3 className="font-serif text-2xl font-semibold text-white">
-                    Poufny formularz oddzwonienia
-                  </h3>
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8cf7e8]">
-                    PEŁNA DYSKRECJA
-                  </span>
-                </div>
-
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <label className="block space-y-2">
-                      <span className="text-sm font-semibold text-[#cbece7]">Imię</span>
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Jak mamy się zwracać?"
-                        className="w-full rounded-xl border border-[#5ef2df]/35 bg-[#051418] px-4 py-3.5 text-base text-white placeholder:text-[#7da39e] focus:border-[#8cf7e8] focus:outline-none"
-                      />
-                    </label>
-
-                    <label className="block space-y-2">
-                      <span className="text-sm font-semibold text-[#cbece7]">Numer telefonu</span>
-                      <input
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+48 000 000 000"
-                        className="w-full rounded-xl border border-[#5ef2df]/35 bg-[#051418] px-4 py-3.5 text-base text-white placeholder:text-[#7da39e] focus:border-[#8cf7e8] focus:outline-none"
-                      />
-                    </label>
-                  </div>
-
-                  <label className="block space-y-2">
-                    <span className="text-sm font-semibold text-[#cbece7]">
-                      Wybrany objaw lub pytanie (opcjonalnie)
-                    </span>
-                    <input
-                      type="text"
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                      className="w-full rounded-xl border border-[#5ef2df]/35 bg-[#051418] px-4 py-3.5 text-base text-white placeholder:text-[#7da39e] focus:border-[#8cf7e8] focus:outline-none"
-                    />
-                  </label>
-
-                  <label className="flex items-start gap-3.5 text-sm leading-relaxed text-[#cbece7] cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={consent}
-                      onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-1 h-5 w-5 shrink-0 rounded border-[#5ef2df]/50 bg-[#051418] text-[#8cf7e8]"
-                    />
-                    <span>
-                      Zgadzam się na poufny kontakt telefoniczny w celu umówienia konsultacji zgodnie z{' '}
-                      <Link href="/polityka" className="text-[#8cf7e8] underline">
-                        polityką prywatności
-                      </Link>
-                      .
-                    </span>
-                  </label>
-
-                  {submitStatus !== 'idle' && (
-                    <div
-                      role="status"
-                      className={`rounded-2xl border p-4 text-sm leading-relaxed flex items-start gap-3 ${
-                        submitStatus === 'success'
-                          ? 'border-[#5ef2df]/50 bg-[#0b2f2d] text-[#d7faf4]'
-                          : 'border-rose-400/50 bg-rose-950/60 text-rose-100'
-                      }`}
-                    >
-                      <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5 text-[#8cf7e8]" />
-                      <span>{submitMessage}</span>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="prok-glow-pill is-primary prok-lp-cta-btn w-full disabled:opacity-60"
-                  >
-                    <span>{submitting ? 'Wysyłanie zgłoszenia...' : 'Poproś o poufny telefon'}</span>
-                    <ArrowRight className="h-5 w-5" />
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-
-          <CampaignConversionModule
-            specialty="proktologia"
-            serviceId="srv-konsultacja-proktologiczna"
-            serviceName="Konsultacja proktologiczna"
-            pricePln={350}
-            variant="dark"
-          />
-        </div>
-      </section>
-
-      <footer className="border-t border-[#9be4de]/15 bg-[#041114] py-6 text-xs uppercase tracking-[0.16em] text-[#83ada7]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-          <p>© 2026 BM CLINIC · PROKTOLOGIA / MCML · UL. TARGOWA 44, WARSZAWA</p>
-          <div className="flex flex-wrap items-center gap-6">
-            <Link href="/uslugi/proktologia" className="hover:text-white">
-              Strefa Proktologii
-            </Link>
-            <Link href="/prowadzenie-gojenia?dzial=proktologia" className="text-[#8cf7e8] hover:text-white">
-              🍑 Spokojne Gojenie
-            </Link>
-            <Link href="/polityka" className="hover:text-white">
-              Polityka prywatności
-            </Link>
-            <Link href="/kontakt" className="hover:text-white">
-              Kontakt
-            </Link>
-          </div>
-        </div>
-      </footer>
+      {/* STOPKA — FORMULARZ KONTAKTOWY, ZAPIS ONLINE I ZAPŁATA ONLINE */}
+      <LandingFooterContactBookPay
+        variant="proktologia"
+        defaultServiceId="srv-konsultacja-proktologiczna"
+        defaultServiceName="Konsultacja proktologiczna"
+        defaultPriceGrosze={35000}
+        prefilledTopic={note}
+      />
     </div>
   );
 }

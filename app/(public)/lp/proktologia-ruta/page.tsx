@@ -1,11 +1,5 @@
-import ProktologiaLandingClient from '@/components/lp/ProktologiaLandingClient';
+import { redirect } from 'next/navigation';
 
-export const metadata = {
-  title: 'Proktologia / MCML — Łatwiej rozpocząć rozmowę | BM Clinic',
-  description:
-    'Zunifikowany Landing Page Proktologii / MCML BM Clinic łączący przejrzystą, wielosekcyjną strukturę ze stylizacją graficzną, odcieniami i przyciskami RUTA.',
-};
-
-export default function LpProktologiaRutaPage() {
-  return <ProktologiaLandingClient />;
+export default function LpProktologiaRutaRedirectPage() {
+  redirect('/lp/proktologia');
 }

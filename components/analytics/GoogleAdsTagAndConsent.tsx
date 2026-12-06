@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Script from 'next/script';
+import { usePathname } from 'next/navigation';
 import { ShieldCheck } from 'lucide-react';
 import type { CampaignSpecialty } from '@/lib/campaignTracker';
 
@@ -89,11 +90,17 @@ function inferSpecialtyFromPath(pathname: string): CampaignSpecialty {
 }
 
 export default function GoogleAdsTagAndConsent() {
+  const pathname = usePathname() || '';
+  const isMedicalTriagePrivacyRoute =
+    pathname.startsWith('/flebologia') || pathname.startsWith('/lp/flebologia');
   const [showBanner, setShowBanner] = useState(false);
 
   // 1. Capture gclid / wbraid / gbraid / utm_* on landing & persist across navigation
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (isMedicalTriagePrivacyRoute) {
+      return;
+    }
 
     try {
       const savedConsent = window.localStorage.getItem(CONSENT_STORAGE_KEY);
@@ -161,7 +168,7 @@ export default function GoogleAdsTagAndConsent() {
 
     document.addEventListener('click', onDocClick, { capture: true });
     return () => document.removeEventListener('click', onDocClick, { capture: true });
-  }, []);
+  }, [isMedicalTriagePrivacyRoute]);
 
   function applyConsent(choice: 'granted' | 'essential') {
     try {
@@ -177,6 +184,8 @@ export default function GoogleAdsTagAndConsent() {
     }
     setShowBanner(false);
   }
+
+  if (isMedicalTriagePrivacyRoute) return null;
 
   return (
     <>

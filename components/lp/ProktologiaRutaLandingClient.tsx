@@ -498,9 +498,9 @@ export default function ProktologiaRutaLandingClient() {
                 Dotknij przycisku z objawem, aby wyświetlić krótkie pytania pomocnicze.
               </p>
 
-              {/* Węzeł główny „Co Cię niepokoi?” + pionowy łącznik z projektu RUTA */}
+              {/* Węzeł główny „W czym możemy pomóc?” + pionowy łącznik z projektu RUTA */}
               <div className="mx-auto mt-6 max-w-xs rounded-2xl border-2 border-[#8cf7e8]/55 bg-[#06181e]/90 px-6 py-4 text-center text-lg font-bold text-white shadow-md">
-                Co Cię niepokoi?
+                W czym możemy pomóc?
               </div>
               <div className="mx-auto h-6 w-0.5 bg-[#8cf7e8]/75" aria-hidden />
 

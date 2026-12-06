@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS legend_collapsed boolean NOT NULL DEFAULT false;

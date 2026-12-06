@@ -1,0 +1,14 @@
+# Bujok Medical
+
+> Aplikacja MySkinCode dla Bujok Medical — szybki dobór parametrów zabiegowych dla urządzeń medycyny estetycznej.
+
+Bujok Medical udostępnia katalog urządzeń (CL300, EL950 Pico, Plasma Fusion, Tulowy Er:YAG-glass, Renaissance) wraz z podpowiedziami parametrów dla wykwalifikowanego personelu.
+
+## Pages
+
+- [Urządzenia](/): Lista dostępnych urządzeń zabiegowych.
+- [CL300](/cl300): Laser długoimpulsowy CL300 — konfiguracja parametrów.
+- [EL950 Pico](/pico): Laser pikosekundowy EL950.
+- [Plasma Fusion](/plasma): Urządzenie Plasma Fusion.
+- [Tulowy](/tulowy): Laser Tulowy Er:YAG-glass.
+- [Renaissance](/renaissance): Urządzenie Renaissance.

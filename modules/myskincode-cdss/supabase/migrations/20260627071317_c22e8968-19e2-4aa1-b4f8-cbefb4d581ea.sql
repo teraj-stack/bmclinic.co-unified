@@ -1,0 +1,2 @@
+ALTER TABLE public.secret_pdf_audit_log DROP CONSTRAINT IF EXISTS secret_pdf_audit_log_admin_check_check;
+ALTER TABLE public.secret_pdf_audit_log ADD CONSTRAINT secret_pdf_audit_log_admin_check_check CHECK (admin_check IN ('ok','forbidden','unknown','skipped'));

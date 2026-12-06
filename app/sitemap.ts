@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
 import { getAllBlogSlugs } from '@/lib/content';
 import { getAllCategorySlugs } from '@/lib/categoryThemes';
+import { FLEBOLOGIA_SEO_SUBPAGES } from '@/content/flebologia/flebologiaContent';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://bmclinic.net';
 
@@ -46,5 +47,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...serviceRoutes, ...blogRoutes];
+  const flebologiaRoutes: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/flebologia`, changeFrequency: 'weekly', priority: 0.9 },
+    ...Object.keys(FLEBOLOGIA_SEO_SUBPAGES).map((slug) => ({
+      url: `${BASE_URL}/flebologia/${slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+  ];
+
+  return [...staticRoutes, ...flebologiaRoutes, ...categoryRoutes, ...serviceRoutes, ...blogRoutes];
 }

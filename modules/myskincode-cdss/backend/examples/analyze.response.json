@@ -1,0 +1,99 @@
+{
+  "masterplan": {
+    "msc_code": "VAS-III",
+    "family": "Vascular",
+    "stage": 3,
+    "confidence": 0.82,
+    "rationale": [
+      "a*_p95=29.7 ≥ 20 → wzmożony rumień ogniskowy",
+      "linear_structures_ratio=0.24 ≥ 0.18 → teleangiektazje"
+    ],
+    "timeline": [
+      {
+        "month": 1,
+        "title": "Wyciszenie naczyniowe + bariera",
+        "machines": [
+          {
+            "machine_id": "plasma-fusion",
+            "machine_label": "Plasma Fusion",
+            "indication_code": "VAS-III",
+            "parameters": {
+              "fluence_j_cm2": null,
+              "pulse_ms": null,
+              "wavelength_nm": null,
+              "cartridge_depth_mm": null,
+              "spot_mm": null,
+              "passes": 2,
+              "extra": { "mode": "plazmoporacja low" }
+            },
+            "notes": "Tryb low-energy, bez ablacji. [SUBSTYTUCJA: cl300-led]"
+          },
+          {
+            "machine_id": "cl300-led",
+            "machine_label": "CL300 LED",
+            "indication_code": "VAS-III",
+            "parameters": {
+              "wavelength_nm": 590,
+              "passes": null,
+              "extra": { "time_min": "15" }
+            },
+            "notes": "Żółty 590 nm — kojenie rumienia."
+          }
+        ]
+      },
+      {
+        "month": 3,
+        "title": "Redukcja teleangiektazji",
+        "machines": [
+          {
+            "machine_id": "pico-el950",
+            "machine_label": "Pico EL950",
+            "indication_code": "VAS-III",
+            "parameters": {
+              "fluence_j_cm2": 0.6,
+              "wavelength_nm": 532,
+              "spot_mm": 3.0,
+              "passes": 1,
+              "extra": { "mode": "vascular" }
+            },
+            "notes": "Tryb naczyniowy 532 nm — parametry do potwierdzenia z SOP Pico."
+          }
+        ]
+      },
+      {
+        "month": 6,
+        "title": "Stabilizacja i kontrola",
+        "machines": [
+          {
+            "machine_id": "cl300-led",
+            "machine_label": "CL300 LED",
+            "indication_code": "VAS-III",
+            "parameters": {
+              "wavelength_nm": 830,
+              "extra": { "time_min": "20" }
+            },
+            "notes": "NIR 830 nm — biostymulacja mikrokrążenia."
+          }
+        ]
+      }
+    ],
+    "post_care": {
+      "occlusion_lipid": true,
+      "acids_forbidden": true,
+      "physical_spf_only": true,
+      "custom_rules": [
+        "Unikać sauny i wysiłku 72 h",
+        "Kompres chłodzący 10 min × 3/dz."
+      ]
+    },
+    "machine_matrix": {
+      "plasma-fusion": "substitute",
+      "cl300-led": "used",
+      "pico-el950": "used"
+    },
+    "substitutions": [
+      "Plasma Fusion → zastąpiono przez cl300-led (brak w gabinecie)."
+    ]
+  },
+  "disclaimer": "Wynik ma charakter wspomagający (CDSS). Wszystkie parametry zabiegowe wymagają akceptacji wykwalifikowanego operatora przed zastosowaniem."
+}

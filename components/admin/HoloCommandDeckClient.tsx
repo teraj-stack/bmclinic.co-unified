@@ -308,7 +308,7 @@ export const HOLO_SCENES: Record<'1' | '2' | '3', HoloSceneConfig> = {
     hotspots: [
       {
         id: 's3-ai-left',
-        label: 'LP Medycyna Estetyczna („Od czego zacząć?”)',
+        label: 'LP 04 · Medycyna Estetyczna',
         subtitle: 'Zatwierdzony landing page estetyczny połączony z BMClinics.ai',
         badge: 'LP · ESTETYKA',
         href: '/lp/medycyna-estetyczna',
@@ -320,7 +320,7 @@ export const HOLO_SCENES: Record<'1' | '2' | '3', HoloSceneConfig> = {
       },
       {
         id: 's3-flebologia',
-        label: 'LP Flebologia (Do odbioru · min. 4 segmenty)',
+        label: 'LP 02 · Flebologia',
         subtitle: 'Żylaki, pajączki, USG Doppler i małoinwazyjne leczenie naczyń',
         badge: 'LP · FLEBOLOGIA',
         href: '/lp/flebologia',
@@ -332,7 +332,7 @@ export const HOLO_SCENES: Record<'1' | '2' | '3', HoloSceneConfig> = {
       },
       {
         id: 's3-chirurgia',
-        label: 'LP Chirurgia Ogólna 1-Dnia (Do odbioru)',
+        label: 'LP 03 · Chirurgia Jednego Dnia',
         subtitle: 'Znamiona, tłuszczaki, kaszaki i chirurgia ambulatoryjna',
         badge: 'LP · CHIRURGIA',
         href: '/lp/chirurgia-ogolna',
@@ -344,8 +344,8 @@ export const HOLO_SCENES: Record<'1' | '2' | '3', HoloSceneConfig> = {
       },
       {
         id: 's3-prokto-grid',
-        label: 'LP Proktologia (Wariant 1 + Wariant 2 RUTA)',
-        subtitle: 'Porównanie i dobór docelowego landing page’a proktologicznego',
+        label: 'LP 01 · Proktologia',
+        subtitle: 'Zunifikowany 7-sekcyjny landing page proktologii z przywitaniem dr. Jana Bujoka',
         badge: 'LP · PROKTOLOGIA',
         href: '/lp/proktologia',
         left: 10.2,

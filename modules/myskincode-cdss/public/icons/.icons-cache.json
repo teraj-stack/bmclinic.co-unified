@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "fingerprint": "cc491804d1aa42836f496dcc843583d002e853b6dce72654fe880f83a790e4ca",
+  "generatedAt": "2026-06-23T01:34:04.133Z",
+  "source": "assets-source/icon-source.png",
+  "outputs": [
+    "icon-16.png",
+    "icon-32.png",
+    "icon-48.png",
+    "icon-96.png",
+    "apple-touch-icon.png",
+    "icon-192.png",
+    "icon-256.png",
+    "icon-384.png",
+    "icon-512.png",
+    "public/favicon.ico"
+  ]
+}

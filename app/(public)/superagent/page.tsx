@@ -194,7 +194,7 @@ export default function SuperagentPage() {
                 Wróć do menu
               </Link>
               <Link
-                href="http://localhost:3022/design-studio"
+                href="/design-studio"
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-[#d4d8d4] transition hover:border-[#dfc6a7]/50 hover:text-white"
               >
                 <Layers className="h-3.5 w-3.5 text-[#dfc6a7]" />

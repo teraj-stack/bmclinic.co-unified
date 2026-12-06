@@ -162,7 +162,7 @@ export default function ProktologiaSymptomExperience() {
             PROKTOLOGIA
           </p>
           <h2 className="font-[family-name:var(--font-fraunces)] text-3xl font-normal tracking-tight text-[#f2f8f7] sm:text-5xl">
-            Co Cię niepokoi?
+            W czym możemy pomóc?
           </h2>
           <p className="text-sm leading-relaxed text-[#b2d1ce] sm:text-base">
             Wskaż objaw, który Cię dotyczy, aby sprawdzić możliwe przyczyny i dalsze kroki.

@@ -79,7 +79,7 @@ export default function SiteFooter() {
               <div className="site-footer-cell space-y-4">
                 <BujokMonogramLogo variant="dark" size="lg" showWordmark={true} />
                 <p className="site-footer-desc text-sm font-light leading-relaxed">
-                  Specjalistyczna klinika chirurgii precyzyjnej w Wilanowie. Proktologia, flebologia,
+                  Specjalistyczna klinika chirurgii precyzyjnej w Warszawie (ul. Targowa 44). Proktologia, flebologia,
                   chirurgia 1-dnia oraz medycyna estetyczna — lek. Jan Bujok &amp; Zespół.
                 </p>
                 <div className="flex flex-wrap gap-2.5 pt-1">

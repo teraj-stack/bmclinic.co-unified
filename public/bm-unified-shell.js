@@ -181,10 +181,10 @@
         '  </div>' +
         '  <div class="bm-skin-footer">' +
         '    <a href="/ikony">Ikony 8 stylów ↗</a>' +
-        '    <a href="http://localhost:3022/design-studio">Motywy &amp; Studio ↗</a>' +
+        '    <a href="/design-studio">Motywy &amp; Studio ↗</a>' +
         '    <a href="/cennik">Zapłać online ↗</a>' +
         '    <a href="/magazyn">Magazyn ↗</a>' +
-        '    <a href="http://localhost:3022/spatial-3d/">Spatial 3D ↗</a>' +
+        '    <a href="/spatial-3d">Spatial 3D ↗</a>' +
         '  </div>' +
         '</div>' +
         '<button type="button" id="bm-skin-toggle" class="bm-unified-pill bm-skin-btn" title="Zmień wspólną skórkę BM Clinic">' +

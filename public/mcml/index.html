@@ -108,7 +108,7 @@
         if (floatBack) floatBack.href = '/uslugi/proktologia';
       } else if (z === 'flebologia') {
         backBtn.href = '/uslugi/zylaki-naczynka';
-        backBtn.textContent = '← Flebologia (BM Clinic)';
+        backBtn.textContent = '← Flebologia · Przewodnik pacjenta (BM Clinic)';
         ctaBtn.href = '/rezerwacja?serviceId=srv-konsultacja-flebologiczna';
         ctaBtn.textContent = 'Umów konsultację flebologiczną ↗';
         if (floatBack) floatBack.href = '/uslugi/zylaki-naczynka';
@@ -121,6 +121,37 @@
       }
     }
   }
+  function rewriteExternalBookingLinks(){
+    var z = resolveZone(location.pathname);
+    var targetHref = z === 'flebologia'
+      ? '/rezerwacja?serviceId=srv-konsultacja-flebologiczna'
+      : z === 'proktologia'
+        ? '/rezerwacja?serviceId=srv-konsultacja-proktologiczna'
+        : '/rezerwacja';
+    var anchors = document.querySelectorAll('a[href*="znanylekarz.pl"]');
+    for (var i = 0; i < anchors.length; i++) {
+      anchors[i].setAttribute('href', targetHref);
+      anchors[i].removeAttribute('target');
+      anchors[i].removeAttribute('rel');
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    rewriteExternalBookingLinks();
+    var mo = new MutationObserver(rewriteExternalBookingLinks);
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  });
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="znanylekarz.pl"]') : null;
+    if (a) {
+      ev.preventDefault();
+      var z = resolveZone(location.pathname);
+      location.href = z === 'flebologia'
+        ? '/rezerwacja?serviceId=srv-konsultacja-flebologiczna'
+        : z === 'proktologia'
+          ? '/rezerwacja?serviceId=srv-konsultacja-proktologiczna'
+          : '/rezerwacja';
+    }
+  }, true);
   updateMcmlZone();
   var origPush = history.pushState;
   var origReplace = history.replaceState;

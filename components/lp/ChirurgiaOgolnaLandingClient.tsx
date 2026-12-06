@@ -14,7 +14,15 @@ import {
 } from 'lucide-react';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
-import CampaignConversionModule from '@/components/lp/CampaignConversionModule';
+import {
+  LandingSection2DoctorBujok,
+  LandingSection3HowVisitLooks,
+  LandingSection4ProfessionalSummary,
+  LandingSection5Location,
+  LandingSection6FloatingReviews,
+  LandingSection7Pricing,
+  LandingFooterContactBookPay,
+} from '@/components/lp/LandingSharedSections';
 
 interface SurgeryTile {
   id: string;
@@ -336,19 +344,25 @@ export default function ChirurgiaOgolnaLandingClient() {
             <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} />
           </div>
 
-          <nav className="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
-            <a href="#zabiegi-chirurgiczne" className="hover:text-white transition">
-              Zabiegi
+          <nav className="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-300">
+            <a href="#gospodarz-jan-bujok" className="hover:text-white transition">
+              Dr Jan Bujok
             </a>
-            <a href="#standard-ambulatoryjny" className="hover:text-white transition">
-              Standard 1-dnia
+            <a href="#jak-wyglada-wizyta" className="hover:text-white transition">
+              Jak wygląda wizyta
             </a>
-            <a href="#pytania-chirurgia" className="hover:text-white transition">
-              Dla pacjenta (FAQ)
+            <a href="#czym-sie-zajmujemy" className="hover:text-white transition">
+              Czym się zajmujemy
             </a>
-            <Link href="/uslugi/chirurgia-ogolna" className="hover:text-white transition">
-              Pełna oferta
-            </Link>
+            <a href="#lokalizacja-dojazd" className="hover:text-white transition">
+              Jak trafić
+            </a>
+            <a href="#opinie-pacjentow" className="hover:text-white transition">
+              Opinie
+            </a>
+            <a href="#cennik-leczenia" className="hover:text-white transition">
+              Ceny
+            </a>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -375,7 +389,7 @@ export default function ChirurgiaOgolnaLandingClient() {
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.24em] text-[#f3b696]">
                 <span className="h-px w-7 bg-[#f3b696]/70" aria-hidden />
-                <span>CHIRURGIA OGÓLNA</span>
+                <span>01 · W CZYM MOGĘ DZIŚ POMÓC? · CHIRURGIA 1-DNIA</span>
               </div>
 
               <h1 className="font-[family-name:var(--font-fraunces)] text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-white">
@@ -502,7 +516,7 @@ export default function ChirurgiaOgolnaLandingClient() {
                   <ArrowRight className="h-3.5 w-3.5 text-[#f3b696]" />
                 </Link>
                 <Link
-                  href="/prowadzenie-gojenia?dzial=chirurgia-ogolna"
+                  href="/prowadzenie-gojenia?dzial=chirurgia"
                   className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-5 py-2.5 text-xs font-bold text-emerald-200 hover:bg-emerald-500/20 transition"
                 >
                   <span>🩹 Spokojne Gojenie (Aplikacja Milenki)</span>
@@ -512,142 +526,77 @@ export default function ChirurgiaOgolnaLandingClient() {
           </div>
         </section>
 
-        {/* 3. BANER DOLNY Z PROJEKTU: „Zabiegi ambulatoryjne w komfortowych warunkach” */}
-        <section
-          id="standard-ambulatoryjny"
-          className="shop-alu-card overflow-hidden rounded-[30px] border border-[#f3b696]/35"
-        >
-          <div className="grid items-center gap-6 lg:grid-cols-12">
-            <div className="p-7 sm:p-10 space-y-5 lg:col-span-7">
-              <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold leading-tight text-white">
-                Zabiegi ambulatoryjne
-                <br />
-                w komfortowych warunkach
-              </h2>
-
-              <ul className="space-y-3">
-                {[
-                  'Bez hospitalizacji — powrót do domu tego samego dnia',
-                  'Nowoczesne techniki i delikatne szwy kosmetyczne',
-                  'Szybki powrót do codzienności pod opieką zespołu BM Clinic',
-                ].map((point) => (
-                  <li key={point} className="flex items-center gap-3 text-sm sm:text-base text-slate-200">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f3b696]/20 border border-[#f3b696]/50 text-[#f5c2a8]">
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="text-xs text-slate-400">
-                Gabinet Chirurgii Ogólnej BM Clinic · ul. Targowa 44, Warszawa · Badanie histopatologiczne wycinków w standardzie.
-              </p>
-            </div>
-
-            <div className="relative h-64 sm:h-72 lg:h-full min-h-[260px] lg:col-span-5 overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/img_006_92a33585a99d.webp"
-                alt="Gabinet zabiegów ambulatoryjnych BM Clinic"
-                className="h-full w-full object-cover"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#04060b] via-[#04060b]/35 to-transparent" />
-              <Link
-                href="/rezerwacja?serviceId=srv-konsultacja-chirurgiczna"
-                aria-label="Umów zabieg ambulatoryjny"
-                className="absolute bottom-5 right-5 flex h-14 w-14 items-center justify-center rounded-full border border-white/80 bg-white/95 text-[#1b120e] shadow-2xl transition hover:scale-105"
-              >
-                <ArrowRight className="h-6 w-6" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. ROZWIJALNE PYTANIA PRZED ZABIEGIEM (FAQ) */}
-        <section id="pytania-chirurgia" className="shop-alu-card rounded-[28px] p-6 sm:p-9 space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f3b696]">
-                Chirurgia Ogólna 1-Dnia · Najczęstsze pytania pacjentów
-              </span>
-              <h2 className="mt-1 font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-white">
-                Pytania przed drobnym zabiegiem
-              </h2>
-            </div>
-            <Link
-              href="/faq?dziedzina=chirurgia"
-              className="shop-alu-btn rounded-full px-4 py-2 text-xs font-semibold"
-            >
-              Wszystkie pytania (FAQ) →
-            </Link>
-          </div>
-
-          <div className="grid gap-3.5 md:grid-cols-2">
-            {SURGERY_FAQS.map((item, idx) => {
-              const open = openFaq === idx;
-              return (
-                <div
-                  key={item.q}
-                  className={`rounded-2xl border transition ${
-                    open
-                      ? 'border-[#f3b696]/70 bg-white/[0.06]'
-                      : 'border-white/10 bg-white/[0.025] hover:border-[#f3b696]/40'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => setOpenFaq(open ? null : idx)}
-                    className="flex w-full items-center justify-between gap-3 p-4 sm:p-5 text-left cursor-pointer"
-                  >
-                    <span className="text-sm sm:text-base font-semibold text-white leading-snug">
-                      {item.q}
-                    </span>
-                    {open ? (
-                      <ChevronUp className="h-4 w-4 shrink-0 text-[#f3b696]" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4 shrink-0 text-[#f3b696]" />
-                    )}
-                  </button>
-                  {open && (
-                    <div className="border-t border-white/10 px-4 py-3.5 sm:px-5 text-xs sm:text-sm leading-relaxed text-slate-200">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <SafetyClearanceShield specialty="chirurgia-ogolna" compact />
-
-        <CampaignConversionModule
-          specialty="chirurgia"
-          serviceId="srv-konsultacja-chirurgiczna"
-          serviceName="Konsultacja chirurgiczna"
-          pricePln={270}
-          variant="dark"
-        />
-
-        <div className="shop-alu-card rounded-2xl p-5 sm:px-7 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="h-5 w-5 text-[#f3b696] shrink-0" />
-            <span>
-              <strong className="text-white">BM Clinic · ul. Targowa 44, Warszawa:</strong> badania histopatologiczne wycinków oraz opieka pozabiegowa w Strefie Pacjenta.
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/strefa-pacjenta" className="shop-alu-btn rounded-xl px-4 py-2 text-xs font-semibold">
-              Strefa Pacjenta
-            </Link>
-            <Link href="/uslugi/chirurgia-ogolna" className="shop-alu-btn rounded-xl px-4 py-2 text-xs font-semibold text-[#f5c2a8]">
-              Pełna strona Chirurgii →
-            </Link>
-          </div>
-        </div>
       </div>
+
+      {/* 2. PRZYWITANIE GOSPODARZA — DR JAN BUJOK (przeniesione ze strony MCML) */}
+      <LandingSection2DoctorBujok variant="chirurgia" nextSectionAnchor="#jak-wyglada-wizyta" />
+
+      {/* 3. JAK WYGLĄDA WIZYTA I ZABIEG 1-DNIA */}
+      <LandingSection3HowVisitLooks variant="chirurgia" />
+
+      {/* 4. CZYM SIĘ ZAJMUJEMY (krótko, duże przyciski pod telefon + najczęstsze pytania) */}
+      <LandingSection4ProfessionalSummary
+        variant="chirurgia"
+        extraChildren={
+          <div className="space-y-5 pt-4">
+            <SafetyClearanceShield specialty="chirurgia-ogolna" compact />
+            <div className="grid gap-3.5 md:grid-cols-2">
+              {SURGERY_FAQS.slice(0, 4).map((item, idx) => {
+                const open = openFaq === idx;
+                return (
+                  <div
+                    key={item.q}
+                    className={`rounded-2xl border transition ${
+                      open
+                        ? 'border-[#f3b696]/70 bg-white/[0.06]'
+                        : 'border-white/12 bg-white/[0.03] hover:border-[#f3b696]/45'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setOpenFaq(open ? null : idx)}
+                      className="flex min-h-[62px] w-full items-center justify-between gap-3 p-4 sm:p-5 text-left cursor-pointer"
+                    >
+                      <span className="text-base font-semibold text-white leading-snug">
+                        {item.q}
+                      </span>
+                      {open ? (
+                        <ChevronUp className="h-5 w-5 shrink-0 text-[#f3b696]" />
+                      ) : (
+                        <ChevronDown className="h-5 w-5 shrink-0 text-[#f3b696]" />
+                      )}
+                    </button>
+                    {open && (
+                      <div className="border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-slate-200">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        }
+      />
+
+      {/* 5. JAK NAS ZNALEŹĆ (ul. Targowa 44, Warszawa) */}
+      <LandingSection5Location variant="chirurgia" />
+
+      {/* 6. PLĄSAJĄCE OPINIE PACJENTÓW O DR. JANIE BUJOKU */}
+      <LandingSection6FloatingReviews variant="chirurgia" />
+
+      {/* 7. PRZEJRZYSTE CENY LECZENIA */}
+      <LandingSection7Pricing variant="chirurgia" />
+
+      {/* STOPKA — FORMULARZ KONTAKTOWY, ZAPIS ONLINE I ZAPŁATA ONLINE */}
+      <LandingFooterContactBookPay
+        variant="chirurgia"
+        defaultServiceId="srv-konsultacja-chirurgiczna"
+        defaultServiceName="Konsultacja chirurgiczna"
+        defaultPriceGrosze={27000}
+        prefilledTopic={`Chirurgia 1-Dnia: ${activeTile.title}`}
+      />
     </div>
   );
 }

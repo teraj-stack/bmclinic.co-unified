@@ -2,7 +2,15 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import CampaignConversionModule from '@/components/lp/CampaignConversionModule';
+import {
+  LandingSection2DoctorBujok,
+  LandingSection3HowVisitLooks,
+  LandingSection4ProfessionalSummary,
+  LandingSection5Location,
+  LandingSection6FloatingReviews,
+  LandingSection7Pricing,
+  LandingFooterContactBookPay,
+} from '@/components/lp/LandingSharedSections';
 const cormorant = { variable: '' };
 const jost = { variable: '' };
 
@@ -868,74 +876,26 @@ export default function MedycynaEstetycznaOfflineLanding() {
 
         <nav
           className="bm-lp-nav-items"
-          style={{ display: 'flex', alignItems: 'center', gap: 'clamp(16px, 2.4vw, 34px)' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 'clamp(14px, 1.8vw, 26px)' }}
         >
-          <a
-            href="#punkt-wyjscia"
-            className="bm-lp-nav-link"
-            style={{
-              textDecoration: 'none',
-              color: 'var(--ink2)',
-              fontSize: 12,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-            }}
-          >
-            {lang === 'en' ? 'Manifesto' : 'Manifest'}
+          <a href="#gospodarz-jan-bujok" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+            Dr Jan Bujok
           </a>
-          <a
-            href="#kafle-problemow"
-            className="bm-lp-nav-link"
-            style={{
-              textDecoration: 'none',
-              color: 'var(--accent)',
-              fontSize: 12,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              fontWeight: 500,
-            }}
-          >
-            {lang === 'en' ? 'Your concern' : 'Twój problem'}
+          <a href="#jak-wyglada-wizyta" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+            Wizyta
           </a>
-          <Link
-            href="/rozwiazania"
-            className="bm-lp-nav-link"
-            style={{
-              textDecoration: 'none',
-              color: 'var(--ink2)',
-              fontSize: 12,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-            }}
-          >
-            {lang === 'en' ? 'Solutions' : 'Rozwiązania'}
-          </Link>
-          <Link
-            href="/medycyna-estetyczna"
-            className="bm-lp-nav-link"
-            style={{
-              textDecoration: 'none',
-              color: 'var(--ink2)',
-              fontSize: 12,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-            }}
-          >
-            {lang === 'en' ? 'Technologies' : 'Technologie'}
-          </Link>
-          <Link
-            href="/"
-            className="bm-lp-nav-link"
-            style={{
-              textDecoration: 'none',
-              color: 'var(--ink2)',
-              fontSize: 12,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-            }}
-          >
-            Strona główna ↗
-          </Link>
+          <a href="#czym-sie-zajmujemy" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--accent)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 600 }}>
+            Zakres
+          </a>
+          <a href="#lokalizacja-dojazd" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+            Lokalizacja
+          </a>
+          <a href="#opinie-pacjentow" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+            Opinie
+          </a>
+          <a href="#cennik-leczenia" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+            Ceny
+          </a>
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -1413,159 +1373,32 @@ export default function MedycynaEstetycznaOfflineLanding() {
         </div>
       </section>
 
-      {/* ===== FAQ · NAJCZĘSTSZE PYTANIA PACJENTÓW ===== */}
-      <section
-        id="pytania"
-        style={{
-          padding: 'clamp(48px, 6vw, 84px) clamp(20px, 4vw, 56px)',
-          backgroundColor: 'var(--bg-alt)',
-          borderTop: '1px solid var(--line)',
-        }}
-      >
-        <div style={{ maxWidth: 1180, margin: '0 auto' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, marginBottom: 28 }}>
-            <div>
-              <div style={{ fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 8 }}>
-                Najczęstsze pytania pacjentów (FAQ)
-              </div>
-              <h2 className="bm-lp-serif" style={{ fontSize: 'clamp(28px, 3vw, 42px)', fontWeight: 400, margin: 0, color: 'var(--ink)' }}>
-                Pytania przed pierwszą konsultacją estetyczną
-              </h2>
-            </div>
-            <Link href="/faq?dziedzina=medycyna-estetyczna" style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent)', textDecoration: 'none' }}>
-              Pytania: Medycyna estetyczna (FAQ) →
-            </Link>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
-            {[
-              ["Czy po toksynie botulinowej twarz staje się sztuczną „maską” bez mimiki?", "Nie — przy dobrze dobranej dawce toksyna wycisza jedynie nadmierną pracę wybranych mięśni i zachowuje naturalną mimikę twarzy. Sam zabieg trwa kilka minut. Cienkie igły dają krótkie odczucie zbliżone do ukłucia komara."],
-              ["Czy zabiegi laserowe można wykonywać latem i co z opalaniem?", "Świeża opalenizna wyklucza większość zabiegów laserowych na przebarwienia, naczynka i odmładzanie, ponieważ zwiększa ryzyko poparzeń i przebarwień. Mocniejsze lasery planuje się zwykle od jesieni do wiosny. Po zabiegu obowiązuje ścisła ochrona skóry kremem SPF 50+."],
-              ["Ile trwa rekonwalescencja i kiedy wrócę do pracy po laserze lub radiofrekwencji mikroigłowej?", "Po łagodnych zabiegach zaczerwienienie skóry znika zwykle w ciągu kilku godzin. Po głębszym laserze lub radiofrekwencji mikroigłowej skóra goi się średnio przez 3–7 dni i może się lekko łuszczyć. Przez 24–48 godzin po zabiegach iniekcyjnych unikaj sauny, basenu i wysiłku fizycznego."],
-              ["Mam skłonność do opryszczki (HSV) — czy mogę wykonać zabieg na twarz lub okolice ust?", "Aktywna opryszczka wyklucza wykonanie zabiegu aż do całkowitego wygojenia skóry. U osób z nawracającym wirusem HSV ukłucie lub laser mogą wywołać wysyp pęcherzyków. Lekarz zaleca wtedy profilaktyczny lek przeciwwirusowy na kilka dni przed i po wizycie."],
-              ["Dlaczego ciąża i karmienie piersią wykluczają zabiegi laserowe i iniekcyjne?", "Ze względów etycznych nie prowadzi się badań klinicznych nad takimi zabiegami u kobiet w ciąży. Dodatkowo zmiany hormonalne w czasie ciąży i laktacji zwiększają ryzyko podrażnień oraz nieprzewidzianych przebarwień skóry. Terapie laserowe, botoks i wypełniacze przekłada się na czas po zakończeniu karmienia."],
-              ["Czy zabiegi medycyny estetycznej są bolesne?", "Większość pacjentów ocenia odczucia podczas zabiegów jako niewielkie lub umiarkowane. Przed procedurami laserowymi, radiofrekwencją czy stymulatorami standardowo nakłada się silny krem znieczulający. Dodatkowo podczas pracy stosuje się systemy chłodzenia skóry."],
-            ].map(([q, a]) => (
-              <details
-                key={q}
-                style={{
-                  border: '1px solid var(--line)',
-                  background: 'var(--bg)',
-                  padding: '18px 20px',
-                }}
-              >
-                <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: 15, color: 'var(--ink)' }}>
-                  {q}
-                </summary>
-                <p style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--line)', fontSize: 13.5, lineHeight: 1.7, color: 'var(--muted, #5c544b)', marginBottom: 0 }}>
-                  {a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 2. PRZYWITANIE GOSPODARZA — DR JAN BUJOK (przeniesione ze strony MCML) */}
+      <LandingSection2DoctorBujok variant="estetyka" nextSectionAnchor="#jak-wyglada-wizyta" />
 
-      <section style={{ padding: '0 clamp(20px, 4vw, 56px) clamp(48px, 6vw, 80px)' }}>
-        <div style={{ maxWidth: 1180, margin: '0 auto' }}>
-          <CampaignConversionModule
-            specialty="estetyka"
-            serviceId="konsultacja-estetyczna-3d"
-            serviceName="Konsultacja Estetyczna z Cyfrową Analizą Skóry 3D"
-            pricePln={300}
-            variant="light"
-          />
-        </div>
-      </section>
+      {/* 3. JAK WYGLĄDA WIZYTA I DIAGNOSTYKA SKÓRY 3D */}
+      <LandingSection3HowVisitLooks variant="estetyka" />
 
-      {/* ===== FOOTER ===== */}
-      <footer
-        style={{
-          position: 'relative',
-          backgroundColor: 'var(--dark)',
-          backgroundImage: 'var(--dark-sheen)',
-          color: 'var(--ondark2)',
-          padding: 'clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px) 92px',
-          borderTop: '1px solid var(--accent)',
-        }}
-      >
-        <div style={{ maxWidth: 1180, margin: '0 auto' }}>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: 'clamp(28px, 4vw, 60px)',
-            }}
-          >
-            <div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 18 }}>
-                <span className="bm-lp-serif" style={{ fontWeight: 500, fontSize: 28, color: 'var(--ondark-hi)' }}>
-                  BM
-                </span>
-                <span style={{ fontSize: 11, letterSpacing: '0.34em', textTransform: 'uppercase', color: 'var(--accent)' }}>
-                  Clinic
-                </span>
-              </div>
-              <p
-                className="bm-lp-serif"
-                style={{ fontStyle: 'italic', fontSize: 'clamp(19px, 1.7vw, 24px)', lineHeight: 1.4, color: 'var(--ondark3)', maxWidth: 380 }}
-              >
-                Przestrzeń świadomego planu, pełnej opieki i sztuki proporcji.
-              </p>
-            </div>
+      {/* 4. CZYM SIĘ ZAJMUJEMY (krótko, duże przyciski pod telefon) */}
+      <LandingSection4ProfessionalSummary variant="estetyka" />
 
-            <div>
-              <div style={{ fontSize: 11, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 16 }}>
-                Kontakt
-              </div>
-              <div style={{ fontSize: 15, lineHeight: 1.8, fontWeight: 300 }}>
-                ul. Targowa 44
-                <br />
-                Warszawa
-                <br />
-                <span style={{ color: 'var(--ondark-mut)' }}>Warszawa Wilanów · +48 510 432 361</span>
-              </div>
-            </div>
+      {/* 5. JAK NAS ZNALEŹĆ (ul. Targowa 44, Warszawa) */}
+      <LandingSection5Location variant="estetyka" />
 
-            <div>
-              <div style={{ fontSize: 11, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 16 }}>
-                Nawigacja
-              </div>
-              <div style={{ display: 'grid', gap: 10, fontSize: 15, fontWeight: 300 }}>
-                <Link href="/" style={{ textDecoration: 'none', color: 'var(--ondark2)' }}>
-                  Strona główna
-                </Link>
-                <a href="#kafle-problemow" style={{ textDecoration: 'none', color: 'var(--ondark2)' }}>
-                  Twój problem
-                </a>
-                <Link href="/medycyna-estetyczna" style={{ textDecoration: 'none', color: 'var(--ondark2)' }}>
-                  Pełna podstrona: Medycyna Estetyczna
-                </Link>
-                <Link href="/bmclinics-ai" style={{ textDecoration: 'none', color: 'var(--ondark2)' }}>
-                  BMClinics.ai (56 widoków)
-                </Link>
-              </div>
-            </div>
-          </div>
+      {/* 6. PLĄSAJĄCE OPINIE PACJENTÓW O DR. JANIE BUJOKU */}
+      <LandingSection6FloatingReviews variant="estetyka" />
 
-          <div
-            style={{
-              marginTop: 'clamp(40px, 5vw, 68px)',
-              paddingTop: 24,
-              borderTop: '1px solid var(--ondark-line)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              gap: 16,
-              fontSize: 12,
-              letterSpacing: '0.06em',
-              color: 'var(--ondark-mut2)',
-            }}
-          >
-            <span>© 2026 BM Clinic · Jan Bujok</span>
-            <span>Medycyna estetyczna oparta na dowodach · Dyskrecja gwarantowana</span>
-          </div>
-        </div>
-      </footer>
+      {/* 7. PRZEJRZYSTE CENY LECZENIA */}
+      <LandingSection7Pricing variant="estetyka" />
+
+      {/* STOPKA — FORMULARZ KONTAKTOWY, ZAPIS ONLINE I ZAPŁATA ONLINE */}
+      <LandingFooterContactBookPay
+        variant="estetyka"
+        defaultServiceId="konsultacja-estetyczna-3d"
+        defaultServiceName="Konsultacja Estetyczna z Cyfrową Analizą Skóry 3D"
+        defaultPriceGrosze={30000}
+        prefilledTopic={`Medycyna Estetyczna: ${activeGuidance.title}`}
+      />
 
       {/* ===== FLOATING PALETTE SWITCHER ===== */}
       <div

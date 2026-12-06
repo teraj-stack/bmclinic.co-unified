@@ -15,13 +15,8 @@ export async function GET() {
   const zlSnap = getZnanyLekarzSnapshot();
   const autoEmails = getAutomationSummary();
 
-  let db3Reachable = false;
-  try {
-    const mscRes = await fetch('http://127.0.0.1:3030/myskincode-tool', {
-      signal: AbortSignal.timeout(1800),
-    });
-    db3Reachable = mscRes.ok;
-  } catch {}
+  const db3Reachable = fs.existsSync('public/myskincode-ai/index.html') && fs.existsSync('modules/myskincode-cdss/package.json');
+  const chronosNative = fs.existsSync('public/vault/index.html') && fs.existsSync('chronos-vault-module/package.json');
 
   let ollamaModels: string[] = [];
   let ollamaOnline = false;
@@ -61,6 +56,7 @@ export async function GET() {
       baza3_myskincode_cdss: {
         ok: db3Reachable || Boolean(process.env.MYSKINCODE_ORIGIN),
         localServiceOnline: db3Reachable,
+        chronosVaultConsolidated: chronosNative,
         restoredClinicalGraphicsCount: threeDb.baza3MySkinCode.localAssetMirrorCount,
       },
     },

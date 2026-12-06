@@ -6,7 +6,7 @@ import type { AgentChatMessage } from '@/lib/agentLlmEngine';
  * dzięki czemu /api/agent-llm/chat działa bez zmian po stronie klienta.
  */
 const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
-export const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
 const DEFAULT_SYSTEM_PROMPT =
   'Jesteś asystentem kliniki BM Clinic. Odpowiadaj po polsku, zwięźle i rzeczowo. ' +

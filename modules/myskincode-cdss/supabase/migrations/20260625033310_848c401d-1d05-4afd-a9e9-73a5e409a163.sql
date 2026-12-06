@@ -1,0 +1,10 @@
+CREATE INDEX IF NOT EXISTS skin_scans_created_at_idx ON public.skin_scans (created_at DESC);
+CREATE INDEX IF NOT EXISTS visits_created_at_idx ON public.visits (created_at DESC);
+CREATE INDEX IF NOT EXISTS vascular_plans_created_at_idx ON public.vascular_plans (created_at DESC);
+CREATE INDEX IF NOT EXISTS skin_documents_created_at_idx ON public.skin_documents (created_at DESC);
+CREATE INDEX IF NOT EXISTS gsc_alert_subscribers_created_at_idx ON public.gsc_alert_subscribers (created_at ASC);
+ANALYZE public.skin_scans;
+ANALYZE public.visits;
+ANALYZE public.vascular_plans;
+ANALYZE public.skin_documents;
+ANALYZE public.gsc_alert_subscribers;

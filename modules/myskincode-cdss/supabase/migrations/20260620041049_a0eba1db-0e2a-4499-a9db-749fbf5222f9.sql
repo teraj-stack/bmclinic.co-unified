@@ -1,0 +1,1 @@
+ALTER TABLE public.skin_scans ADD COLUMN IF NOT EXISTS raw_image_path text;

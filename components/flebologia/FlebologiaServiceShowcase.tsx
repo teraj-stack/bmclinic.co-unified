@@ -169,7 +169,7 @@ export default function FlebologiaServiceShowcase({ services }: Props) {
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3.5">
           <Link href="/cennik" className="flebo-pill-btn !py-2.5 !px-4 !text-xs">
             Pełny cennik →
           </Link>
@@ -184,7 +184,7 @@ export default function FlebologiaServiceShowcase({ services }: Props) {
         </div>
       </div>
 
-      {/* Main Layout matching Screen 1 (Catalog) + Screen 2 (1 z 2 Co Cię niepokoi? / 2 z 2 Szczegóły) */}
+      {/* Main Layout matching Screen 1 (Catalog) + Screen 2 (1 z 2 W czym możemy pomóc? / 2 z 2 Szczegóły) */}
       <div className="relative z-10 grid gap-6 lg:grid-cols-12 items-start">
         {/* Left: Search, Separated Filter Pills & Frosted Service Cards */}
         <div className="lg:col-span-7 space-y-4">
@@ -200,7 +200,7 @@ export default function FlebologiaServiceShowcase({ services }: Props) {
           </label>
 
           {/* Clearly separated pills with gap-3 so nothing touches */}
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3.5">
             {FILTER_PILLS.map((pill) => {
               const isActive = filter === pill.id;
               return (
@@ -281,11 +281,11 @@ export default function FlebologiaServiceShowcase({ services }: Props) {
           </div>
         </div>
 
-        {/* Right: Dual Step Card — Step 1 z 2 "Co Cię niepokoi?" & Step 2 z 2 "Szczegóły usługi" */}
+        {/* Right: Dual Step Card — Step 1 z 2 "W czym możemy pomóc?" & Step 2 z 2 "Szczegóły usługi" */}
         <aside className="lg:col-span-5 flebo-glass-card rounded-[28px] p-6 space-y-5 lg:sticky lg:top-24">
           {/* Step Switcher — Well-separated pills */}
           <div className="flex items-center justify-between gap-3 border-b border-indigo-950/10 pb-3.5">
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => setStep(1)}
@@ -318,7 +318,7 @@ export default function FlebologiaServiceShowcase({ services }: Props) {
                   1 z 2 · Szybka kwalifikacja objawów
                 </div>
                 <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-normal text-[#1c1b3a]">
-                  Co Cię niepokoi?
+                  W czym możemy pomóc?
                 </h3>
               </div>
 
@@ -439,7 +439,7 @@ export default function FlebologiaServiceShowcase({ services }: Props) {
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-3.5">
                   <Link
                     href={`/rezerwacja?serviceId=${activeService.id}`}
                     className="flebo-pill-btn is-primary w-full !py-3.5 !text-sm"

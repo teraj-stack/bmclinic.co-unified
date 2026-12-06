@@ -49,6 +49,7 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
   }
 
   if (
+    path.startsWith('/flebologia') ||
     path.startsWith('/uslugi/zylaki-naczynka') ||
     path.startsWith('/lp/flebologia')
   ) {

@@ -509,3 +509,41 @@ html[data-bm-mcml-zone='strefa-pacjenta'] main img {
   border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow: 0 14px 28px rgba(132, 154, 198, 0.24);
 }
+
+
+/* Naprawa wyśrodkowania napisów w przyciskach i odstępów między przyciskami we Flebologii MCML */
+html[data-bm-mcml-zone='flebologia'] #root a[class*='inline-flex'],
+html[data-bm-mcml-zone='flebologia'] #root button:not([role='switch']):not([aria-label*='menu']) {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  gap: 9px !important;
+  min-height: 48px !important;
+  height: auto !important;
+  padding: 12px 24px !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  border-radius: 14px !important;
+  margin: 4px !important;
+  transform: none !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] #root a[class*='bg-primary'],
+html[data-bm-mcml-zone='flebologia'] #root button[class*='bg-primary'] {
+  background: linear-gradient(180deg, #373a82 0%, #232559 55%, #181a44 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  box-shadow: 0 12px 26px -6px rgba(20, 22, 62, 0.34) !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] #root a[class*='bg-primary'] *,
+html[data-bm-mcml-zone='flebologia'] #root button[class*='bg-primary'] * {
+  color: #ffffff !important;
+}
+
+html[data-bm-mcml-zone='flebologia'] #root [class*='flex'][class*='gap-'] {
+  gap: 14px !important;
+}

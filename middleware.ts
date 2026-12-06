@@ -5,13 +5,6 @@ import { inspectSuperagentRules } from '@/lib/superagentEdgeGuard';
 const AUTH_SECRET = process.env.NEXTAUTH_SECRET;
 const PATIENT_COOKIE_NAME = 'bm_patient_session';
 
-const CLOUDFLARE_STUDIO_3022 =
-  process.env.STUDIO_VAULT_ORIGIN ||
-  'https://incorporated-attractions-describes-helicopter.trycloudflare.com';
-const CLOUDFLARE_MSC_3030 =
-  process.env.MYSKINCODE_ORIGIN ||
-  'https://watt-apollo-micro-cheap.trycloudflare.com';
-
 function getPatientSecret(): string {
   return (
     process.env.NEXTAUTH_SECRET ||
@@ -56,14 +49,8 @@ async function hasValidPatientCookie(req: NextRequest): Promise<boolean> {
 
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
-  const incomingHost = (req.headers.get('host') || 'localhost:3000').split(':')[0] || 'localhost';
-  const isRemote =
-    incomingHost.endsWith('.trycloudflare.com') ||
-    incomingHost.endsWith('.vercel.app') ||
-    incomingHost.endsWith('bmclinic.net') ||
-    (incomingHost !== 'localhost' && incomingHost !== '127.0.0.1');
 
-  if (!pathname.startsWith('/api/superagent/') && !pathname.startsWith('/__l5e/')) {
+  if (!pathname.startsWith('/api/superagent/')) {
     let inspectTarget = pathname + req.nextUrl.search;
     try {
       inspectTarget = decodeURIComponent(inspectTarget);
@@ -85,12 +72,32 @@ export async function middleware(req: NextRequest) {
     }
   }
 
-  // Native static apps consolidated directly inside bmclinic.co-unified/public (100% single-localhost & Vercel-native!)
+  // 100% Native apps consolidated directly inside bmclinic.co-unified (zero external port dependencies!)
   const nativePublicApps: Record<string, string> = {
+    '/vault': '/vault/index.html',
+    '/vault/': '/vault/index.html',
+    '/chronos-vault': '/vault/index.html',
+    '/chronos-vault/': '/vault/index.html',
+    '/admin/chronos': '/vault/index.html',
+    '/lekarz/chronos': '/vault/index.html',
+    '/myskincode': '/myskincode-ai/index.html',
+    '/myskincode/': '/myskincode-ai/index.html',
+    '/myskincode-tool': '/myskincode-ai/index.html',
+    '/myskincode-tool/': '/myskincode-ai/index.html',
+    '/msc': '/myskincode-ai/index.html',
+    '/msc/': '/myskincode-ai/index.html',
     '/lumadepth': '/lumadepth/index.html',
     '/lumadepth/': '/lumadepth/index.html',
     '/spatial-3d': '/spatial-3d/index.html',
     '/spatial-3d/': '/spatial-3d/index.html',
+    '/parallax-3d': '/parallax-3d/index.html',
+    '/parallax-3d/': '/parallax-3d/index.html',
+    '/cml-wilanow': '/cml-wilanow/index.html',
+    '/cml-wilanow/': '/cml-wilanow/index.html',
+    '/ruta': '/ruta/index.html',
+    '/ruta/': '/ruta/index.html',
+    '/bioelektryczna': '/bioelektryczna/index.html',
+    '/bioelektryczna/': '/bioelektryczna/index.html',
     '/aether': '/aether/index.html',
     '/aether/': '/aether/index.html',
     '/holding': '/holding/index.html',
@@ -98,46 +105,6 @@ export async function middleware(req: NextRequest) {
   };
   if (nativePublicApps[pathname]) {
     return NextResponse.rewrite(new URL(nativePublicApps[pathname] + req.nextUrl.search, req.url));
-  }
-
-  // Transparent single-origin proxy on localhost:3000 for MySkinCode CDSS (:3030)
-  if (
-    pathname === '/myskincode-tool' ||
-    pathname.startsWith('/myskincode-tool/') ||
-    pathname === '/msc' ||
-    pathname.startsWith('/msc/') ||
-    pathname.startsWith('/__l5e/')
-  ) {
-    const mscOrigin = isRemote ? CLOUDFLARE_MSC_3030 : 'http://127.0.0.1:3030';
-    return NextResponse.rewrite(new URL(`${mscOrigin}${pathname}${req.nextUrl.search}`));
-  }
-
-  // Transparent single-origin proxy on localhost:3000 for Chronos Vault & Taskkill Mindmap (:3022)
-  const vaultExact: Record<string, string> = {
-    '/vault': '/vault/index.html',
-    '/vault/': '/vault/index.html',
-    '/admin/chronos': '/vault/index.html',
-    '/lekarz/chronos': '/vault/index.html',
-    '/taskkill': '/taskkill/index.html?map=scalenie-3016',
-    '/taskkill/': '/taskkill/index.html?map=scalenie-3016',
-  };
-  if (vaultExact[pathname]) {
-    const studioOrigin = isRemote ? CLOUDFLARE_STUDIO_3022 : 'http://127.0.0.1:3022';
-    const target = vaultExact[pathname];
-    const sep = target.includes('?') ? (req.nextUrl.search ? '&' + req.nextUrl.search.slice(1) : '') : req.nextUrl.search;
-    return NextResponse.rewrite(new URL(`${studioOrigin}${target}${sep}`));
-  }
-
-  if (
-    pathname.startsWith('/vault/') ||
-    pathname.startsWith('/taskkill/') ||
-    pathname.startsWith('/api/tasks') ||
-    pathname.startsWith('/api/mindmaps') ||
-    pathname.startsWith('/api/layout') ||
-    pathname.startsWith('/api/chronos')
-  ) {
-    const studioOrigin = isRemote ? CLOUDFLARE_STUDIO_3022 : 'http://127.0.0.1:3022';
-    return NextResponse.rewrite(new URL(`${studioOrigin}${pathname}${req.nextUrl.search}`));
   }
 
   const isAdminPath = pathname === '/admin' || pathname.startsWith('/admin/');
@@ -162,7 +129,7 @@ export async function middleware(req: NextRequest) {
   }
 
   const res = NextResponse.next();
-  res.headers.set('X-Superagent-Guard', 'active; edge+node; unified-localhost');
+  res.headers.set('X-Superagent-Guard', 'active; edge+node; native-monorepo');
   return res;
 }
 

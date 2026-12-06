@@ -1,0 +1,31 @@
+{
+  "vision": {
+    "scan_id": "scan_2026-06-05_001",
+    "roi": "cheek_left",
+    "acquisition": {
+      "laplacian_variance": 184.5,
+      "face_distance_cm": 32.0,
+      "face_yaw_deg": 3.2,
+      "face_pitch_deg": -1.8,
+      "color_card_verified": true,
+      "illuminant_delta_e": 1.6
+    },
+    "cielab": {
+      "L_mean": 62.4,
+      "a_mean": 14.8,
+      "b_mean": 12.1,
+      "a_p95": 29.7,
+      "b_p95": 18.3
+    },
+    "glcm": {
+      "contrast": 22.4,
+      "homogeneity": 0.71,
+      "energy": 0.18,
+      "correlation": 0.62,
+      "linear_structures_ratio": 0.24
+    },
+    "notes": "Pacjentka 42 l., skarga: nawracający rumień policzków, teleangiektazje."
+  },
+  "available_machines": ["pico-el950", "cl300-led", "renaissance"],
+  "operator_override": false
+}

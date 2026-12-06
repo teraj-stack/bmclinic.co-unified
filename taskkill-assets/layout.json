@@ -1,0 +1,70 @@
+{
+  "positions": {},
+  "media": {
+    "root": {
+      "image": "/preview-thumbs/hd_091.webp"
+    },
+    "branch-label-3. Strona Główna": {
+      "image": "/preview-thumbs/hd_091.webp"
+    },
+    "branch-label-4. Specjalizacje": {
+      "image": "/preview-thumbs/hero-clinic-lobby.webp"
+    },
+    "branch-label-Klinika — Gotowe": {
+      "image": "/preview-thumbs/tarcza-dobry-wynik.jpg"
+    },
+    "branch-label-Do Uzupełnienia": {
+      "emoji": "🛠️"
+    },
+    "task-31": {
+      "image": "/preview-thumbs/hd_091.webp"
+    },
+    "task-101": {
+      "image": "/preview-thumbs/hd_091.webp"
+    },
+    "task-41": {
+      "image": "/preview-thumbs/img_002_1c4787d0222d.webp"
+    },
+    "task-42": {
+      "image": "/preview-thumbs/img_005_ef500f7cd8d3.webp"
+    },
+    "task-43": {
+      "image": "/preview-thumbs/img_006_92a33585a99d.webp"
+    },
+    "task-44": {
+      "image": "/preview-thumbs/hero-clinic-lobby.webp"
+    },
+    "task-45": {
+      "image": "/preview-thumbs/ikona-skora.webp"
+    },
+    "task-102": {
+      "image": "/preview-thumbs/ikona-bezpieczenstwo.webp"
+    },
+    "task-103": {
+      "image": "/preview-thumbs/tarcza-dobry-wynik.jpg"
+    },
+    "task-104": {
+      "image": "/preview-thumbs/ikona-kontur.webp"
+    },
+    "task-105": {
+      "image": "/preview-thumbs/tarcza-dobry-wynik.jpg"
+    },
+    "task-106": {
+      "image": "/preview-thumbs/ikona-bezpieczenstwo.webp"
+    },
+    "task-11": {
+      "image": "/preview-thumbs/ikona-przebarwienia.webp"
+    },
+    "task-12": {
+      "image": "/preview-thumbs/ikona-skora.webp"
+    },
+    "task-13": {
+      "image": "/preview-thumbs/tarcza-dobry-wynik.jpg"
+    },
+    "task-14": {
+      "image": "/preview-thumbs/ikona-bezpieczenstwo.webp"
+    }
+  },
+  "bg": "dark",
+  "updatedAt": 1796348887986
+}

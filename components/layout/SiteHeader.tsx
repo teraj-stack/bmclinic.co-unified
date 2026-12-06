@@ -40,6 +40,9 @@ export default function SiteHeader() {
 
   if (
     pathname?.startsWith('/admin/holo') ||
+    pathname?.startsWith('/design-studio') ||
+    pathname?.startsWith('/desingstudio') ||
+    pathname?.startsWith('/chronos-sandbox') ||
     pathname?.startsWith('/cml') ||
     pathname?.startsWith('/lp/medycyna-estetyczna') ||
     pathname?.startsWith('/lp/proktologia') ||
@@ -72,7 +75,7 @@ export default function SiteHeader() {
 
           <nav className="hidden items-center gap-0.5 text-[11.5px] font-medium tracking-[-0.01em] lg:flex xl:text-[12px] 2xl:gap-1 2xl:text-[13px]">
             {links.map((link) => {
-              const isActive = pathname === link.href || (link.href === '/medycyna-estetyczna' && (pathname?.startsWith('/bmclinics-ai') || pathname?.startsWith('/technologie') || pathname?.startsWith('/wskazania')));
+              const isActive = pathname === link.href || (link.href === '/uslugi/zylaki-naczynka' && pathname?.startsWith('/flebologia')) || (link.href === '/medycyna-estetyczna' && (pathname?.startsWith('/bmclinics-ai') || pathname?.startsWith('/technologie') || pathname?.startsWith('/wskazania')));
               return (
                 <Link
                   key={link.href}
