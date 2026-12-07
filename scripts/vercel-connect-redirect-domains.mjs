@@ -22,6 +22,7 @@ const args = new Set(process.argv.slice(2));
 const APPLY = args.has('--apply');
 const PROJECT = process.env.VERCEL_PROJECT || 'bmclinic-co-unified';
 const TEAM_ID = process.env.VERCEL_TEAM_ID || '';
+const TEAM_SLUG = process.env.VERCEL_TEAM_SLUG || 'bmc-b021';
 const TARGET = process.env.TARGET_DOMAIN || 'www.bmclinic.co';
 const TOKEN = process.env.VERCEL_TOKEN || '';
 const DOMAINS_FILE = process.env.DOMAINS_FILE || path.join('scripts', 'bmclinic-redirect-domains.txt');
@@ -51,7 +52,8 @@ async function checkDomainDns(domain) {
 }
 
 async function vercelApi(method, endpoint, body) {
-  const qs = TEAM_ID ? (endpoint.includes('?') ? `&teamId=${encodeURIComponent(TEAM_ID)}` : `?teamId=${encodeURIComponent(TEAM_ID)}`) : '';
+  const teamParam = TEAM_ID ? `teamId=${encodeURIComponent(TEAM_ID)}` : (TEAM_SLUG ? `slug=${encodeURIComponent(TEAM_SLUG)}` : '');
+  const qs = teamParam ? (endpoint.includes('?') ? `&${teamParam}` : `?${teamParam}`) : '';
   const res = await fetch(`https://api.vercel.com${endpoint}${qs}`, {
     method,
     headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },

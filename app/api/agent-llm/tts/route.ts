@@ -35,6 +35,13 @@ export async function POST(req: NextRequest) {
   const denied = await denyUnauthorized('ADMIN');
   if (denied) return denied;
 
+  if (process.platform !== 'darwin') {
+    return NextResponse.json(
+      { error: 'Lokalny silnik TTS macOS niedostępny na serwerze Linux — używam lektora przeglądarki (speechSynthesis).' },
+      { status: 501 }
+    );
+  }
+
   const uid = crypto.randomUUID();
   const aiffPath = path.join(os.tmpdir(), `bm-tts-${uid}.aiff`);
   const wavPath = path.join(os.tmpdir(), `bm-tts-${uid}.wav`);

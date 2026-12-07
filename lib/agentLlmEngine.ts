@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { GEMINI_MODEL, isGeminiEnabled } from '@/lib/geminiChatStream';
 
 const OLLAMA_BASE_URL = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
 export const AGENT_LLM_MODEL = 'agy-operator:latest';
@@ -125,6 +126,26 @@ export function evaluateCommunicationCompliance(
  * Returns live status and VRAM residency of agy-operator:latest in Ollama.
  */
 export async function getAgentLlmStatus(): Promise<AgentLlmStatus> {
+  const modelfilePath = path.join(process.cwd(), 'models', 'agy-operator.Modelfile');
+  if (isGeminiEnabled()) {
+    return {
+      ollamaOnline: true,
+      modelReady: true,
+      modelName: `Gemini · ${GEMINI_MODEL}`,
+      warmInMemory: true,
+      vramBytes: 0,
+      expiresAt: null,
+      modelfileReady: fs.existsSync(modelfilePath),
+      tuning: {
+        numCtx: 4096,
+        numPredict: 512,
+        numThread: 8,
+        temperature: 0.1,
+        keepAlive: 'cloud-always-on',
+      },
+    };
+  }
+
   let ollamaOnline = false;
   let modelReady = false;
   let modelName = AGENT_LLM_MODEL;
@@ -167,8 +188,6 @@ export async function getAgentLlmStatus(): Promise<AgentLlmStatus> {
     ollamaOnline = false;
   }
 
-  const modelfilePath = path.join(process.cwd(), 'models', 'agy-operator.Modelfile');
-
   return {
     ollamaOnline,
     modelReady,
@@ -196,6 +215,13 @@ export async function warmupAgentLlm(): Promise<{
   status: AgentLlmStatus;
 }> {
   const start = performance.now();
+  if (isGeminiEnabled()) {
+    return {
+      ok: true,
+      loadDurationMs: Math.max(1, Math.round(performance.now() - start)),
+      status: await getAgentLlmStatus(),
+    };
+  }
   const res = await fetch(`${OLLAMA_BASE_URL}/api/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
