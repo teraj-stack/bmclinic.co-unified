@@ -4477,7 +4477,8 @@
     const statusBox = document.getElementById("google-account-status");
     if (!openBtn || !gModal) return;
 
-    if (cidInput) cidInput.value = localStorage.getItem(GOOGLE_CID_KEY) || "";
+    const DEFAULT_GOOGLE_CID = "361501818409-imch7j0i9t45ju9ef8cln5jqhmp1dtid.apps.googleusercontent.com";
+    if (cidInput) cidInput.value = localStorage.getItem(GOOGLE_CID_KEY) || DEFAULT_GOOGLE_CID;
 
     openBtn.addEventListener("click", () => {
       if (icsInput) icsInput.value = `${location.origin}/api/calendar.ics`;
