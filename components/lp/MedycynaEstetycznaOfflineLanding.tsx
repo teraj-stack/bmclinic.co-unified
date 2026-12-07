@@ -750,7 +750,8 @@ export default function MedycynaEstetycznaOfflineLanding() {
         .bm-lp-kafel .bm-lp-icon-img {
           width: 100%;
           height: 100%;
-          object-fit: cover;
+          object-fit: contain;
+          padding: 6px;
           display: block;
           transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
         }
@@ -1268,7 +1269,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
                       ) : (
                         <span className="bm-lp-icon-box">
                           <img
-                            src={`/lp-assets/medycyna-estetyczna/${tile.icon}`}
+                            src={`/lp-assets/medycyna-estetyczna/${tile.icon}?v=2`}
                             alt={lang === 'en' ? tile.titleEn : tile.title}
                             width={240}
                             height={160}

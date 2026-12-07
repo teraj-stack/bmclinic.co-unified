@@ -39,6 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Script src="/bm-unified-shell.js" strategy="afterInteractive" />
         <Script src="/bm-haptic-sound.js" strategy="afterInteractive" />
         <Script src="/bm-i18n.js?v=2" strategy="afterInteractive" />
+        <Script src="/bm-optical-clarity.js?v=1" strategy="afterInteractive" />
       </body>
     </html>
   );

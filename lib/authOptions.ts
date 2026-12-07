@@ -1,17 +1,87 @@
+import crypto from 'node:crypto';
 import type { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import EmailProvider from 'next-auth/providers/email';
 import { PrismaAdapter } from '@auth/prisma-adapter';
 import { prisma } from './prisma';
 
-export const AUTH_SECRET =
-  process.env.NEXTAUTH_SECRET;
+export const AUTH_SECRET = process.env.NEXTAUTH_SECRET;
 
-const ADMIN_EMAILS = new Set([
+const DEFAULT_ADMIN_EMAILS = [
   'mlasers0110@icloud.com',
+  'admin@bmclinic.co',
+  'kontakt@bmclinic.co',
+  'jan.bujok@bmclinic.co',
   'admin@bmclinic.net',
   'kontakt@bujokmedical.pl',
-]);
+];
+
+const DEFAULT_DOCTOR_EMAILS = [
+  'jan.bujok@bmclinic.co',
+  'jan.bujok@bmclinic.net',
+];
+
+function parseEmailList(raw: string | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(',')
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function getAllowedAdminEmails(): Set<string> {
+  return new Set([
+    ...DEFAULT_ADMIN_EMAILS,
+    ...parseEmailList(process.env.ADMIN_EMAIL),
+    ...parseEmailList(process.env.ADMIN_EMAILS),
+  ]);
+}
+
+function getAllowedDoctorEmails(): Set<string> {
+  return new Set([
+    ...DEFAULT_DOCTOR_EMAILS,
+    ...parseEmailList(process.env.DOCTOR_EMAIL),
+    ...parseEmailList(process.env.DOCTOR_EMAILS),
+  ]);
+}
+
+function timingSafeTextMatch(provided: string, expected: string): boolean {
+  const a = crypto.createHash('sha256').update(provided, 'utf8').digest();
+  const b = crypto.createHash('sha256').update(expected, 'utf8').digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+function verifyPasswordSecret(
+  provided: string,
+  plainEnv: string | undefined,
+  scryptHashEnv?: string | undefined
+): boolean {
+  if (!provided) return false;
+
+  if (scryptHashEnv && scryptHashEnv.startsWith('scrypt:')) {
+    const parts = scryptHashEnv.split(':');
+    if (parts.length === 3) {
+      const [, saltHex, keyHex] = parts;
+      if (saltHex && keyHex) {
+        try {
+          const expectedKey = Buffer.from(keyHex, 'hex');
+          const derived = crypto.scryptSync(provided, Buffer.from(saltHex, 'hex'), expectedKey.length);
+          if (derived.length === expectedKey.length && crypto.timingSafeEqual(derived, expectedKey)) {
+            return true;
+          }
+        } catch {
+          // Malformed hash — fail closed
+        }
+      }
+    }
+  }
+
+  if (plainEnv && plainEnv.length > 0) {
+    return timingSafeTextMatch(provided, plainEnv);
+  }
+
+  return false;
+}
 
 export const authOptions: NextAuthOptions = {
   secret: AUTH_SECRET,
@@ -21,29 +91,50 @@ export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
       id: 'credentials',
-      name: 'Logowanie bezpośrednie (Online / CMS)',
+      name: 'Logowanie administratora (BM Clinic)',
       credentials: {
         email: { label: 'E-mail', type: 'email' },
-        role: { label: 'Rola', type: 'text' },
-        accessCode: { label: 'Kod dostępu (opcjonalnie)', type: 'password' },
+        password: { label: 'Hasło', type: 'password' },
+        accessCode: { label: 'Kod dostępu', type: 'password' },
       },
       async authorize(credentials) {
-        if (process.env.NODE_ENV === 'production' || process.env.VERCEL) return null;
-        const rawEmail = (credentials?.email || 'mlasers0110@icloud.com').trim().toLowerCase();
-        if (!rawEmail) return null;
+        const rawEmail = (credentials?.email || '').trim().toLowerCase();
+        const providedPassword = credentials?.password || credentials?.accessCode || '';
 
-        const requestedRole = credentials?.role as 'ADMIN' | 'DOCTOR' | 'PATIENT' | undefined;
-        let resolvedRole: 'ADMIN' | 'DOCTOR' | 'PATIENT' = 'PATIENT';
-
-        if (ADMIN_EMAILS.has(rawEmail) || requestedRole === 'ADMIN') {
-          resolvedRole = 'ADMIN';
-        } else if (rawEmail.includes('lekarz') || rawEmail.includes('bujok') || requestedRole === 'DOCTOR') {
-          resolvedRole = 'DOCTOR';
-        } else if (requestedRole) {
-          resolvedRole = requestedRole;
+        if (!rawEmail || !providedPassword) {
+          return null;
         }
 
-        // Try reading user from DB if configured, otherwise return direct JWT user
+        const adminEmails = getAllowedAdminEmails();
+        const doctorEmails = getAllowedDoctorEmails();
+
+        let resolvedRole: 'ADMIN' | 'DOCTOR' | null = null;
+
+        if (
+          adminEmails.has(rawEmail) &&
+          verifyPasswordSecret(
+            providedPassword,
+            process.env.ADMIN_PASSWORD,
+            process.env.ADMIN_PASSWORD_HASH
+          )
+        ) {
+          resolvedRole = 'ADMIN';
+        } else if (
+          doctorEmails.has(rawEmail) &&
+          verifyPasswordSecret(
+            providedPassword,
+            process.env.DOCTOR_PASSWORD,
+            process.env.DOCTOR_PASSWORD_HASH
+          )
+        ) {
+          resolvedRole = 'DOCTOR';
+        }
+
+        if (!resolvedRole) {
+          return null;
+        }
+
+        // Try reading user metadata from DB if configured, while keeping verified role
         if (process.env.DATABASE_URL) {
           try {
             const dbUser = await prisma.user.findUnique({ where: { email: rawEmail } });
@@ -51,8 +142,8 @@ export const authOptions: NextAuthOptions = {
               return {
                 id: dbUser.id,
                 email: dbUser.email,
-                name: dbUser.name ?? rawEmail.split('@')[0],
-                role: (requestedRole || dbUser.role || resolvedRole) as string,
+                name: dbUser.name ?? (resolvedRole === 'ADMIN' ? 'Administrator BM Clinic' : 'dr Jan Bujok'),
+                role: resolvedRole,
               };
             }
           } catch {
@@ -64,11 +155,9 @@ export const authOptions: NextAuthOptions = {
           id: resolvedRole === 'DOCTOR' ? 'dr-jan-bujok' : `usr-${rawEmail.replace(/[^a-z0-9]/g, '-')}`,
           email: rawEmail,
           name:
-            rawEmail === 'mlasers0110@icloud.com'
-              ? 'Administrator (mlasers0110)'
-              : resolvedRole === 'DOCTOR'
-                ? 'dr Jan Bujok'
-                : rawEmail.split('@')[0],
+            resolvedRole === 'ADMIN'
+              ? 'Administrator BM Clinic'
+              : 'dr Jan Bujok',
           role: resolvedRole,
         };
       },

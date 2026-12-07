@@ -12,52 +12,48 @@ import {
   UserCheck,
   LogOut,
   ArrowRight,
-  Sparkles,
+  Lock,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 
 export default function LogowaniePage() {
   const { data: session, status: sessionStatus } = useSession();
   const router = useRouter();
   const [email, setEmail] = useState('mlasers0110@icloud.com');
-  const [role, setRole] = useState<'ADMIN' | 'DOCTOR' | 'PATIENT'>('ADMIN');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [destination, setDestination] = useState<'/admin' | '/?edit=1' | '/lekarz'>('/admin');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
-  async function handleLogin(
-    targetEmail: string,
-    targetRole: 'ADMIN' | 'DOCTOR' | 'PATIENT',
-    redirectTo?: string
-  ) {
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
     setStatus('loading');
     setErrorMessage('');
+
     try {
       const result = await signIn('credentials', {
-        email: targetEmail,
-        role: targetRole,
+        email: email.trim(),
+        password,
         redirect: false,
       });
 
       if (result?.ok) {
         setStatus('success');
+        setPassword('');
         router.refresh();
-        if (redirectTo) {
-          router.push(redirectTo);
-        }
+        router.push(destination);
       } else {
         setStatus('error');
-        setErrorMessage('Nie udało się zalogować. Spróbuj ponownie.');
+        setErrorMessage(
+          'Nieprawidłowy adres e-mail lub hasło administratora. Upewnij się też, że zmienna ADMIN_PASSWORD jest ustawiona w środowisku.'
+        );
       }
     } catch {
       setStatus('error');
       setErrorMessage('Wystąpił błąd połączenia podczas logowania.');
     }
-  }
-
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const defaultRedirect =
-      role === 'ADMIN' ? '/admin' : role === 'DOCTOR' ? '/lekarz' : '/pacjent';
-    await handleLogin(email, role, defaultRedirect);
   }
 
   return (
@@ -70,8 +66,8 @@ export default function LogowaniePage() {
           Logowanie do systemu BM Clinic
         </h1>
         <p className="text-sm text-slate-300 leading-relaxed">
-          Zaloguj się na konto właściciela (<strong className="text-[#f5e1a4]">mlasers0110@icloud.com</strong>), aby zarządzać
-          kliniką, cennikiem oraz edytować stronę na żywo w przeglądarce i przez CLI.
+          Zaloguj się hasłem właściciela, aby uzyskać dostęp do panelu administratora,
+          panelu lekarza, zarządzania cennikiem oraz edycji strony na żywo.
         </p>
       </div>
 
@@ -120,7 +116,7 @@ export default function LogowaniePage() {
 
             <Link
               href="/lekarz"
-              className="metal-chrome-edge flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 text-sm font-medium text-zinc-200 transition hover:bg-white/10"
+              className="metal-chrome-edge flex items-center justify-between rounded-xl bg-white/5 px-4 py-3.5 text-sm font-medium text-zinc-200 transition hover:bg-white/10"
             >
               <span className="flex items-center gap-2">
                 <Stethoscope className="h-4 w-4 text-[#d4af37]" />
@@ -131,7 +127,7 @@ export default function LogowaniePage() {
 
             <Link
               href="/pacjent"
-              className="metal-chrome-edge flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 text-sm font-medium text-zinc-200 transition hover:bg-white/10"
+              className="metal-chrome-edge flex items-center justify-between rounded-xl bg-white/5 px-4 py-3.5 text-sm font-medium text-zinc-200 transition hover:bg-white/10"
             >
               <span className="flex items-center gap-2">
                 <UserCheck className="h-4 w-4 text-[#d4af37]" />
@@ -142,90 +138,95 @@ export default function LogowaniePage() {
           </div>
         </div>
       ) : (
-        <div className="space-y-6">
-          {/* Quick 1-click access cards */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <button
-              type="button"
-              disabled={status === 'loading'}
-              onClick={() => handleLogin('mlasers0110@icloud.com', 'ADMIN', '/admin')}
-              className="metal-gold-edge flex flex-col items-start justify-between rounded-xl bg-[#181612] p-4 text-left text-white transition hover:bg-[#221f19]"
-            >
-              <Sparkles className="h-5 w-5 text-[#d4af37]" />
-              <div className="mt-3">
-                <p className="text-xs font-semibold text-[#f4e7c3]">Właściciel / Admin</p>
-                <p className="mt-0.5 text-[11px] text-zinc-400">mlasers0110@icloud.com</p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              disabled={status === 'loading'}
-              onClick={() => handleLogin('mlasers0110@icloud.com', 'ADMIN', '/?edit=1')}
-              className="metal-chrome-edge flex flex-col items-start justify-between rounded-xl bg-[#181612] p-4 text-left text-white transition hover:bg-[#221f19]"
-            >
-              <Edit3 className="h-5 w-5 text-[#d4af37]" />
-              <div className="mt-3">
-                <p className="text-xs font-semibold text-white">Edytor na żywo</p>
-                <p className="mt-0.5 text-[11px] text-zinc-400">Edytuj teksty i cennik</p>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              disabled={status === 'loading'}
-              onClick={() => handleLogin('jan.bujok@bmclinic.net', 'DOCTOR', '/lekarz')}
-              className="metal-chrome-edge flex flex-col items-start justify-between rounded-xl bg-[#181612] p-4 text-left text-white transition hover:bg-[#221f19]"
-            >
-              <Stethoscope className="h-5 w-5 text-[#d4af37]" />
-              <div className="mt-3">
-                <p className="text-xs font-semibold text-white">Panel Lekarza</p>
-                <p className="mt-0.5 text-[11px] text-zinc-400">dr Jan Bujok</p>
-              </div>
-            </button>
+        <form
+          onSubmit={onSubmit}
+          className="space-y-4 rounded-2xl border border-[#d4af37]/35 bg-[#14161d] p-6 text-white shadow-xl"
+        >
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#e7c667]">
+            <Lock className="h-4 w-4" />
+            Logowanie chronione hasłem (lokalnie i na produkcji)
           </div>
 
-          {/* Standard form */}
-          <form
-            onSubmit={onSubmit}
-            className="space-y-4 rounded-2xl border border-[#d4af37]/35 bg-[#14161d] p-6 text-white shadow-xl"
-          >
-            <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-200">Adres e-mail</label>
+          <div className="space-y-1.5">
+            <label htmlFor="admin-email" className="block text-xs font-semibold text-slate-200">
+              Adres e-mail administratora
+            </label>
+            <input
+              id="admin-email"
+              type="email"
+              autoComplete="username"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="mlasers0110@icloud.com"
+              className="w-full rounded-xl border border-white/20 bg-[#0c0e14] p-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e7c667] focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-200">
+              Hasło administratora
+            </label>
+            <div className="relative">
               <input
-                type="email"
+                id="admin-password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Adres e-mail"
-                className="w-full rounded-xl border border-white/20 bg-[#0c0e14] p-3 text-sm text-white placeholder:text-slate-400 focus:border-[#e7c667] focus:outline-none"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Wpisz hasło administratora"
+                className="w-full rounded-xl border border-white/20 bg-[#0c0e14] p-3 pr-11 text-sm text-white placeholder:text-slate-400 focus:border-[#e7c667] focus:outline-none"
               />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-200">Tryb dostępu</label>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value as 'ADMIN' | 'DOCTOR' | 'PATIENT')}
-                className="w-full rounded-xl border border-white/20 bg-[#0c0e14] p-3 text-sm text-white focus:border-[#e7c667] focus:outline-none"
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Ukryj hasło' : 'Pokaż hasło'}
+                className="absolute inset-y-0 right-2.5 flex items-center text-slate-400 hover:text-white"
               >
-                <option value="ADMIN" className="bg-[#14161d] text-white">Administrator &amp; Edytor CMS (Pełny dostęp)</option>
-                <option value="DOCTOR" className="bg-[#14161d] text-white">Lekarz (Kalendarz i Wizyty)</option>
-                <option value="PATIENT" className="bg-[#14161d] text-white">Pacjent (Moje wizyty i Profil)</option>
-              </select>
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
             </div>
+          </div>
 
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="btn-gold w-full rounded-xl px-4 py-3.5 text-sm font-semibold"
+          <div className="space-y-1.5">
+            <label htmlFor="admin-destination" className="block text-xs font-semibold text-slate-200">
+              Po zalogowaniu otwórz
+            </label>
+            <select
+              id="admin-destination"
+              value={destination}
+              onChange={(e) =>
+                setDestination(e.target.value as '/admin' | '/?edit=1' | '/lekarz')
+              }
+              className="w-full rounded-xl border border-white/20 bg-[#0c0e14] p-3 text-sm text-white focus:border-[#e7c667] focus:outline-none"
             >
-              {status === 'loading' ? 'Logowanie...' : 'Zaloguj się i przejdź do panelu'}
-            </button>
+              <option value="/admin" className="bg-[#14161d] text-white">
+                Panel Admina i Usług (/admin)
+              </option>
+              <option value="/?edit=1" className="bg-[#14161d] text-white">
+                Edytor strony na żywo (/?edit=1)
+              </option>
+              <option value="/lekarz" className="bg-[#14161d] text-white">
+                Panel Lekarza (/lekarz)
+              </option>
+            </select>
+          </div>
 
-            {status === 'error' && <p className="text-sm text-red-500">{errorMessage}</p>}
-          </form>
-        </div>
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="btn-gold w-full rounded-xl px-4 py-3.5 text-sm font-semibold text-black disabled:opacity-60"
+          >
+            {status === 'loading' ? 'Logowanie...' : 'Zaloguj się'}
+          </button>
+
+          {status === 'error' && (
+            <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+              {errorMessage}
+            </p>
+          )}
+        </form>
       )}
     </main>
   );
