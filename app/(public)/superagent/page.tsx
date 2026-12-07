@@ -27,6 +27,9 @@ interface SuperagentStatus {
   ollamaReady?: boolean;
   ollamaModel?: string | null;
   modelfileReady?: boolean;
+  grokCliInstalled?: boolean;
+  bunInstalled?: boolean;
+  hasXaiKey?: boolean;
 }
 
 interface GuardResult {
@@ -488,6 +491,55 @@ export default function SuperagentPage() {
             )}
           </section>
         </div>
+
+        {/* 3. Grok CLI (superagent-ai/grok-cli) — Desktop, Telegram & Scheduled Agent */}
+        <section className="bm-bento-card mt-6 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="rounded-xl border border-amber-400/35 bg-amber-500/15 p-2.5 text-amber-300">
+                <Terminal className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="font-serif text-xl font-normal text-[#f5f4f1]">
+                  3. Grok CLI · Agent Pulpitu macOS, Telegram i Harmonogramy
+                </h2>
+                <p className="text-xs text-[#b8c2c5]">
+                  Moduł <code className="font-mono text-[#dfc6a7]">superagent-ai/grok-cli</code> (pakiet <code className="font-mono text-[#dfc6a7]">grok-dev</code>) — automatyzacja okien macOS, zdalne sterowanie przez Telegram, zadania cykliczne i wyszukiwanie na żywo w sieci/X.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className={`rounded-full border px-3 py-1 font-medium ${status?.bunInstalled ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200' : 'border-white/15 bg-white/5 text-slate-300'}`}>
+                Bun: {status?.bunInstalled ? 'Zainstalowany' : 'Lokalny Mac'}
+              </span>
+              <span className={`rounded-full border px-3 py-1 font-medium ${status?.grokCliInstalled ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200' : 'border-white/15 bg-white/5 text-slate-300'}`}>
+                grok-cli: {status?.grokCliInstalled ? 'Gotowy' : 'Lokalny Mac'}
+              </span>
+              <span className={`rounded-full border px-3 py-1 font-medium ${status?.hasXaiKey ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200' : 'border-amber-400/40 bg-amber-500/15 text-amber-200'}`}>
+                XAI_API_KEY: {status?.hasXaiKey ? 'Aktywny' : 'Oczekuje na klucz z x.ai'}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+            <div className="rounded-xl border border-white/10 bg-black/30 p-3.5">
+              <div className="font-semibold text-[#dfc6a7]">Automatyzacja macOS</div>
+              <p className="mt-1 text-[#b8c2c5]">Sub-agent <code className="font-mono">computer</code> (<code className="font-mono">agent-desktop</code>) — zrzuty, klikanie i wypełnianie okien w przeglądarce.</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/30 p-3.5">
+              <div className="font-semibold text-[#dfc6a7]">Zdalny Telegram</div>
+              <p className="mt-1 text-[#b8c2c5]">Parowanie telefonu z lokalnym terminalem — wydawanie poleceń BM Clinic z komórki.</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/30 p-3.5">
+              <div className="font-semibold text-[#dfc6a7]">Harmonogram &amp; Batch</div>
+              <p className="mt-1 text-[#b8c2c5]">Cykliczne zadania w tle (<code className="font-mono">grok daemon --background</code>) i nocne audyty <code className="font-mono">--batch-api</code>.</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/30 p-3.5">
+              <div className="font-semibold text-[#dfc6a7]">Szybki start (po dodaniu klucza)</div>
+              <p className="mt-1 font-mono text-[11px] text-emerald-200">XAI_API_KEY=... grok</p>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
