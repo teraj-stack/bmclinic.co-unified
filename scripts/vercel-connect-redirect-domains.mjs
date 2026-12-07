@@ -1,19 +1,17 @@
 #!/usr/bin/env node
 /**
- * Automatyczne podpinanie i przekierowanie wielu domen BM Clinic -> https://www.bmclinic.co na Vercelu.
+ * Automatyczne podpinanie 26 domen BM Clinic w Vercelu z tematycznymi przekierowaniami 308 -> https://www.bmclinic.co/<landing>.
+ *
+ * Domeny kierujące na '/' otrzymują natywne przekierowanie 308 na poziomie domeny Vercel,
+ * natomiast domeny tematyczne (/lp/proktologia, /lp/flebologia, /lp/medycyna-estetyczna) są
+ * podpinane bezpośrednio do projektu, aby nasz Vercel Edge Middleware przekierował je 308 na
+ * dedykowany landing page z zachowaniem parametrów kampanii (UTM / gclid).
  *
  * Użycie:
- *   1) Podgląd + kontrola bezpieczeństwa DNS/MX (niczego nie zmienia):
+ *   1) Podgląd + audyt DNS/MX:
  *        node scripts/vercel-connect-redirect-domains.mjs --dry-run
- *
- *   2) Faktyczne dodanie domen i przekierowań 308 na Vercelu:
- *        VERCEL_TOKEN="twoj_token_vercel" node scripts/vercel-connect-redirect-domains.mjs --apply
- *
- * Opcjonalne zmienne środowiskowe:
- *   VERCEL_PROJECT  (domyślnie: bmclinic-co-unified)
- *   VERCEL_TEAM_ID  (opcjonalnie, jeśli projekt jest w zespole Vercel)
- *   TARGET_DOMAIN   (domyślnie: www.bmclinic.co)
- *   DOMAINS_FILE    (domyślnie: scripts/bmclinic-redirect-domains.txt)
+ *   2) Zastosowanie na Vercelu (52 wpisy: apex + www):
+ *        VERCEL_TOKEN="twój_token" node scripts/vercel-connect-redirect-domains.mjs --apply
  */
 
 import fs from 'node:fs';
@@ -28,21 +26,21 @@ const TARGET = process.env.TARGET_DOMAIN || 'www.bmclinic.co';
 const TOKEN = process.env.VERCEL_TOKEN || '';
 const DOMAINS_FILE = process.env.DOMAINS_FILE || path.join('scripts', 'bmclinic-redirect-domains.txt');
 
-function loadDomains(filePath) {
+function loadDomainEntries(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
   return raw
     .split(/\r?\n/)
-    .map((line) => line.replace(/#.*$/, '').trim().toLowerCase())
-    .filter(Boolean);
+    .map((line) => line.replace(/#.*$/, '').trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [domain, targetPath = '/'] = line.split(/\s+/);
+      return { domain: domain.toLowerCase(), targetPath };
+    });
 }
 
 async function checkDomainDns(domain) {
   const safe = async (fn) => {
-    try {
-      return await fn();
-    } catch {
-      return [];
-    }
+    try { return await fn(); } catch { return []; }
   };
   const [a, mx, ns] = await Promise.all([
     safe(() => dns.resolve4(domain)),
@@ -54,13 +52,9 @@ async function checkDomainDns(domain) {
 
 async function vercelApi(method, endpoint, body) {
   const qs = TEAM_ID ? (endpoint.includes('?') ? `&teamId=${encodeURIComponent(TEAM_ID)}` : `?teamId=${encodeURIComponent(TEAM_ID)}`) : '';
-  const url = `https://api.vercel.com${endpoint}${qs}`;
-  const res = await fetch(url, {
+  const res = await fetch(`https://api.vercel.com${endpoint}${qs}`, {
     method,
-    headers: {
-      Authorization: `Bearer ${TOKEN}`,
-      'Content-Type': 'application/json',
-    },
+    headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
@@ -68,83 +62,44 @@ async function vercelApi(method, endpoint, body) {
 }
 
 async function main() {
-  const domains = loadDomains(DOMAINS_FILE);
-  if (!domains.length) {
-    console.error('Brak domen w pliku:', DOMAINS_FILE);
-    process.exit(1);
-  }
+  const entries = loadDomainEntries(DOMAINS_FILE);
+  console.log(`\n=== BM Clinic · Przekierowania tematyczne 308 -> https://${TARGET} ===`);
+  console.log(`Tryb: ${APPLY ? 'APPLY (zapis w Vercel API)' : 'DRY-RUN (podgląd + audyt DNS/MX)'} | Domeny: ${entries.length}\n`);
 
-  console.log(`\n=== BM Clinic · Multi-Domain Redirect -> https://${TARGET} ===`);
-  console.log(`Tryb: ${APPLY ? 'APPLY (zapis w Vercel API)' : 'DRY-RUN (tylko podgląd + audyt DNS/MX)'}`);
-  console.log(`Projekt Vercel: ${PROJECT} | Liczba domen: ${domains.length}\n`);
-
-  const report = [];
-
-  for (const domain of domains) {
+  for (const { domain, targetPath } of entries) {
     const info = await checkDomainDns(domain);
     const hasMail = info.mx.length > 0;
+    const held = info.ns.some((n) => n.includes('emailverification.info'));
+    const dest = `https://${TARGET}${targetPath}`;
+
     console.log(
-      `• ${domain.padEnd(20)} A=[${info.a.join(',') || '-'}] MX=[${info.mx.map((m) => m.exchange).join(',') || 'brak ✅'}] NS=[${info.ns.join(',') || '-'}]`
+      `• ${domain.padEnd(19)} -> ${dest.padEnd(48)} | MX:${hasMail ? 'UWAGA' : 'brak✅'} | ${held ? '⏳ WERYFIKACJA EMAIL' : 'NS OK ✅'}`
     );
-
-    if (hasMail) {
-      console.log(`  ⚠ UWAGA: ${domain} ma aktywne rekordy MX — w SEOHOST NIE zmieniaj NS, edytuj tylko rekordy A i CNAME!`);
-    }
-
-    const row = { domain, hasMail, apexStatus: 'planned', wwwStatus: 'planned', dnsHint: '' };
 
     if (APPLY) {
       if (!TOKEN) {
-        console.error('\nBŁĄD: Ustaw zmienną VERCEL_TOKEN przed uruchomieniem z flagą --apply.');
-        console.error('Token wygenerujesz na: https://vercel.com/account/tokens');
+        console.error('\nBŁĄD: Ustaw VERCEL_TOKEN przed użyciem --apply (https://vercel.com/account/tokens).');
         process.exit(1);
       }
-
       for (const variant of [domain, `www.${domain}`]) {
-        const res = await vercelApi('POST', `/v10/projects/${encodeURIComponent(PROJECT)}/domains`, {
-          name: variant,
-          redirect: TARGET,
-          redirectStatusCode: 308,
-        });
-        const label = res.ok
-          ? 'DODANO (308 -> ' + TARGET + ')'
+        const payload =
+          targetPath === '/'
+            ? { name: variant, redirect: TARGET, redirectStatusCode: 308 }
+            : { name: variant }; // Edge middleware in middleware.ts handles 308 -> targetPath + preserves UTM/gclid
+        const res = await vercelApi('POST', `/v10/projects/${encodeURIComponent(PROJECT)}/domains`, payload);
+        const statusLabel = res.ok
+          ? `DODANO (308 -> ${dest})`
           : res.data?.error?.code === 'domain_already_in_use' || res.status === 409
-            ? 'JUŻ ISTNIEJE'
+            ? 'JUŻ PODPIĘTA'
             : `BŁĄD ${res.status}: ${res.data?.error?.message || JSON.stringify(res.data)}`;
-        if (variant === domain) row.apexStatus = label;
-        else row.wwwStatus = label;
-        console.log(`    -> ${variant}: ${label}`);
-      }
-
-      // Pobierz dokładne zalecane rekordy DNS dla tej domeny z Vercel API
-      const cfg = await vercelApi('GET', `/v6/domains/${encodeURIComponent(domain)}/config`);
-      if (cfg.ok) {
-        const recIp = cfg.data?.recommendedIPv4?.[0]?.value?.[0] || '(sprawdź w panelu Vercel -> Domains)';
-        const recCname = cfg.data?.recommendedCNAME?.[0]?.value || '(sprawdź w panelu Vercel -> Domains)';
-        row.dnsHint = hasMail
-          ? `A @ -> ${recIp} | CNAME www -> ${recCname}`
-          : `NS -> ns1.vercel-dns.com, ns2.vercel-dns.com  LUB  A @ -> ${recIp}, CNAME www -> ${recCname}`;
-        console.log(`    DNS w SEOHOST: ${row.dnsHint}`);
+        console.log(`    -> ${variant}: ${statusLabel}`);
       }
     }
-
-    report.push(row);
   }
 
-  console.log('\n=== PODSUMOWANIE ===');
-  if (!APPLY) {
-    console.log('Wszystkie powyższe domeny zostały sprawdzone pod kątem DNS/MX.');
-    console.log('Aby automatycznie dodać je wszystkie w Vercelu jako przekierowania 308 -> https://' + TARGET + ', uruchom:');
-    console.log('  VERCEL_TOKEN="twój_token" node scripts/vercel-connect-redirect-domains.mjs --apply');
-    console.log('\nPo dodaniu w Vercelu dla domen bez poczty (MX=brak ✅) wystarczy w SEOHOST zmienić delegację DNS na:');
-    console.log('  ns1.vercel-dns.com');
-    console.log('  ns2.vercel-dns.com');
-  } else {
-    console.log(`Zakończono dla ${report.length} domen. Sprawdź status i SSL w Vercel -> Ustawienia -> Domeny.`);
-  }
+  console.log('\n=== KOMENDA WDROŻENIA W TERMINALU ===');
+  console.log('VERCEL_TOKEN="twój_token" node scripts/vercel-connect-redirect-domains.mjs --apply');
+  console.log('W SEOHOST ustaw delegację DNS dla domen bez poczty na: ns1.vercel-dns.com, ns2.vercel-dns.com');
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main().catch((err) => { console.error(err); process.exit(1); });

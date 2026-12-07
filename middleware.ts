@@ -47,7 +47,54 @@ async function hasValidPatientCookie(req: NextRequest): Promise<boolean> {
   }
 }
 
+
+const CANONICAL_ORIGIN = 'https://www.bmclinic.co';
+
+const THEMED_DOMAIN_REDIRECTS: Record<string, string> = {
+  // 1. Marka BM Clinic / BM Beauty -> Strona główna
+  'bmbeauty.com.pl': '/',
+  'bmbeauty.info': '/',
+  'bmc.lv': '/',
+  'bmclinic.eu': '/',
+  'bmclinic.net': '/',
+  'bmclinics.com.pl': '/',
+  'bmclinics.eu': '/',
+  'bmclinics.pl': '/',
+  // 2. Proktologia / MCML -> Landing Proktologia
+  'prokto.pl': '/lp/proktologia',
+  'mcml.pl': '/lp/proktologia',
+  'mcml.com.pl': '/lp/proktologia',
+  // 3. Flebologia / Veno -> Landing Flebologia
+  'flebolog.biz.pl': '/lp/flebologia',
+  'flebolog.de': '/lp/flebologia',
+  'flebolog.net.pl': '/lp/flebologia',
+  'veno.biz.pl': '/lp/flebologia',
+  'veno.com.pl': '/lp/flebologia',
+  'veno.net.pl': '/lp/flebologia',
+  // 4. Medycyna Estetyczna / Skin / GlamClinic -> Landing Medycyna Estetyczna
+  'glamclinic.com.pl': '/lp/medycyna-estetyczna',
+  'glamclinic.net': '/lp/medycyna-estetyczna',
+  'glamclinic.pl': '/lp/medycyna-estetyczna',
+  'skinbeauty.pl': '/lp/medycyna-estetyczna',
+  'skincare.edu.pl': '/lp/medycyna-estetyczna',
+  'skincare.info.pl': '/lp/medycyna-estetyczna',
+  'skincare.org.pl': '/lp/medycyna-estetyczna',
+  'skinclinic.biz': '/lp/medycyna-estetyczna',
+  'skinclinic.net.pl': '/lp/medycyna-estetyczna',
+};
+
+function resolveThemedDomainRedirect(req: NextRequest): NextResponse | null {
+  const rawHost = (req.headers.get('host') || req.nextUrl.hostname || '').split(':')[0].toLowerCase().replace(/^www\./, '');
+  const targetPath = THEMED_DOMAIN_REDIRECTS[rawHost];
+  if (!targetPath) return null;
+  const search = req.nextUrl.search || '';
+  return NextResponse.redirect(new URL(targetPath + search, CANONICAL_ORIGIN), 308);
+}
+
 export async function middleware(req: NextRequest) {
+  const themedRedirect = resolveThemedDomainRedirect(req);
+  if (themedRedirect) return themedRedirect;
+
   const pathname = req.nextUrl.pathname;
 
   if (!pathname.startsWith('/api/superagent/')) {
