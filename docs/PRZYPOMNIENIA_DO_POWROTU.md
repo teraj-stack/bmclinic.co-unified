@@ -14,3 +14,4 @@ Zaktualizowano: 2026-12-07 00:30 CET
 - [x] **Usunięcie wzmianek Wilanów / Branickiego i zatwierdzenie ciemniejszej grafiki Medycyny Estetycznej** (banery robocze usunięte).
 - [ ] **Proktologia — Prostszy artykuł o zabiegu na hemoroidy i proktologii laserowej** (do dopisania prostym językiem pacjenta).
 - [ ] **Grok CLI (`superagent-ai/grok-cli`) — Dodać klucz `XAI_API_KEY` z konta `x.ai`** do `.env.local` (i opcjonalnie Vercel), aby aktywować automatyzację pulpitu macOS, Telegram i harmonogramy (Bun + `grok-dev` już zainstalowane lokalnie).
+- [ ] **SEOHOST — przepięcie DNS 26 domen na Vercel** (w Vercelu wszystkie 26 domen + www = 52 wpisy są już dodane w `bmclinic-co-unified` z przekierowaniami tematycznymi `308`; w SEOHOST zostało przestawienie DNS + weryfikacja e-mail dla 8 domen zagranicznych; lista w `scripts/bmclinic-redirect-domains.txt`).

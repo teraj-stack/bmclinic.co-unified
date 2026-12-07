@@ -20,27 +20,48 @@
   }
 
   function resolveTeamUrl(rawUrl) {
-    const value = String(rawUrl || "").trim();
+    const value = String(rawUrl || "").trim().replace(/[).,;]+$/, "");
     if (!value) return "";
     try {
       const parsed = new URL(value, window.location.origin);
-      const isLoopback = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
-      const viewerHost = window.location.hostname;
-      if (isLoopback && viewerHost && viewerHost !== "localhost" && viewerHost !== "127.0.0.1") {
+      const isLoopback =
+        parsed.hostname === "localhost" ||
+        parsed.hostname === "127.0.0.1" ||
+        parsed.hostname === "0.0.0.0";
+      const isStaleTunnel =
+        parsed.hostname.endsWith(".trycloudflare.com") &&
+        !window.location.hostname.endsWith(".trycloudflare.com");
+      const isSameBrandDomain =
+        parsed.hostname === "bmclinic.co" ||
+        parsed.hostname === "www.bmclinic.co" ||
+        parsed.hostname === window.location.hostname;
+
+      if (isLoopback || isStaleTunnel || isSameBrandDomain) {
         const portKey = parsed.port || (parsed.protocol === "https:" ? "443" : "80");
-        const mappedTunnel = TEAM_TUNNELS[portKey];
-        if (mappedTunnel) {
+        const mappedTunnel = isLoopback && TEAM_TUNNELS[portKey];
+        if (mappedTunnel && window.location.hostname.endsWith(".trycloudflare.com")) {
           const tUrl = new URL(mappedTunnel);
           parsed.protocol = tUrl.protocol;
           parsed.hostname = tUrl.hostname;
           parsed.port = tUrl.port || "";
           return parsed.toString();
         }
-        parsed.hostname = viewerHost;
-        if (window.location.protocol === "https:" && parsed.port === "3030") {
-          parsed.protocol = "https:";
-          parsed.port = "3443";
+
+        // Map legacy standalone ports to unified BM Clinic routes
+        let pathname = parsed.pathname || "/";
+        if (isLoopback && parsed.port === "3022" && (pathname === "/" || pathname === "")) {
+          pathname = "/vault/";
+        } else if (isLoopback && parsed.port === "3016" && (pathname === "/" || pathname === "")) {
+          pathname = "/taskkill/";
+        } else if (isLoopback && parsed.port === "3030" && (pathname === "/" || pathname === "")) {
+          pathname = "/myskincode-ai/";
         }
+
+        const unified = new URL(window.location.origin);
+        unified.pathname = pathname;
+        unified.search = parsed.search;
+        unified.hash = parsed.hash;
+        return unified.toString();
       }
       return parsed.toString();
     } catch {
@@ -449,7 +470,8 @@
         line-height: 1.45;
       }
       .mn-node-task.is-preview-active {
-        box-shadow: 0 0 0 2.5px #38bdf8, 0 8px 22px rgba(56, 189, 248, 0.35) !important;
+        border-color: #f6dc88 !important;
+        box-shadow: 0 0 0 3px rgba(246, 220, 136, 0.72), 0 0 26px rgba(228, 190, 85, 0.4) !important;
       }
       .mn-preview-pill {
         margin-left: 6px;
@@ -505,12 +527,12 @@
           inset 0 -7px 0 rgba(0, 0, 0, 0.36),
           0 14px 28px rgba(0, 0, 0, 0.68) !important;
         transition:
-          transform var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          box-shadow var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          border-color 650ms var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)) !important;
+          box-shadow 180ms ease,
+          border-color 180ms ease,
+          filter 180ms ease !important;
       }
       .mn-node-root:active {
-        transform: translateY(3px) scale(0.98) !important;
+        transform: translate(-50%, -50%) !important;
       }
       .mn-node-root .mn-root-title,
       .mn-node-root .mn-title {
@@ -538,12 +560,12 @@
           inset 0 -5.5px 0 rgba(0, 0, 0, 0.34),
           0 10px 22px rgba(0, 0, 0, 0.58) !important;
         transition:
-          transform var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          box-shadow var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          border-color 650ms var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)) !important;
+          box-shadow 180ms ease,
+          border-color 180ms ease,
+          filter 180ms ease !important;
       }
       .mn-node-branch:active {
-        transform: translateY(2px) scale(0.98) !important;
+        transform: translate(-50%, -50%) !important;
       }
       .mn-node-branch .mn-branch-title {
         font-size: 62px !important;
@@ -566,12 +588,12 @@
           inset 0 -5px 0 rgba(0, 0, 0, 0.38),
           0 9px 18px rgba(0, 0, 0, 0.52) !important;
         transition:
-          transform var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          box-shadow var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          border-color 650ms var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)) !important;
+          box-shadow 180ms ease,
+          border-color 180ms ease,
+          filter 180ms ease !important;
       }
       .mn-node-task:active {
-        transform: translateY(2px) scale(0.985) !important;
+        transform: translate(-50%, -50%) !important;
       }
       .mn-task-title {
         font-size: 52px !important;
@@ -941,9 +963,10 @@
   }
 
   function openFullscreenPreview(task) {
-    if (!task || !task.url) return;
-    if (/\/(taskkill|vault)(\/|\?|$)/.test(task.url)) {
-      window.open(task.url, "_blank", "noopener");
+    const safeUrl = resolveTeamUrl(task && task.url);
+    if (!task || !safeUrl) return;
+    if (/\/(taskkill|vault)(\/|\?|$)/.test(safeUrl)) {
+      window.open(safeUrl, "_blank", "noopener");
       return;
     }
     const existing = document.getElementById("mm-fullscreen-modal");
@@ -954,13 +977,13 @@
     modal.innerHTML = `
       <div class="mm-fullscreen-box">
         <div class="mm-preview-bar">
-          <span><strong>${escapeHtml(task.title)}</strong> — ${escapeHtml(task.url)}</span>
+          <span><strong>${escapeHtml(task.title)}</strong> — ${escapeHtml(safeUrl)}</span>
           <div class="mm-preview-actions">
-            <a href="${escapeHtml(task.url)}" target="_blank" rel="noopener">↗ Nowa karta</a>
+            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">↗ Nowa karta</a>
             <button type="button" id="mm-fs-close">✕ Zamknij (Esc)</button>
           </div>
         </div>
-        <iframe src="${escapeHtml(task.url)}"></iframe>
+        <iframe src="${escapeHtml(safeUrl)}"></iframe>
       </div>
     `;
     const close = () => {
@@ -3635,11 +3658,257 @@
       ghLink.classList.add("hidden");
     }
 
+    stopBodyVoiceDictation(true);
     modalEl.classList.remove("hidden");
     document.getElementById("field-title").focus();
   }
 
+  // Hybrid Voice-to-Text for Task Description (#field-body): Web Speech PL + Gemini STT fallback
+  const bodyVoiceState = {
+    active: false,
+    processing: false,
+    recognition: null,
+    mediaRecorder: null,
+    mediaStream: null,
+    chunks: [],
+    baseText: "",
+    finalTranscript: "",
+    gotWebSpeechText: false,
+  };
+
+  function setBodyVoiceStatus(message, tone = "") {
+    const el = document.getElementById("voice-body-status");
+    if (!el) return;
+    el.textContent = message || "";
+    el.className = "voice-body-status" + (tone ? " is-" + tone : "");
+  }
+
+  function updateBodyVoiceButtonUI() {
+    const btn = document.getElementById("btn-voice-body");
+    if (!btn) return;
+    const label = btn.querySelector(".voice-btn-label");
+    btn.classList.toggle("is-recording", bodyVoiceState.active);
+    btn.classList.toggle("is-processing", bodyVoiceState.processing);
+    btn.disabled = bodyVoiceState.processing;
+    if (label) {
+      if (bodyVoiceState.processing) label.textContent = "⏳ Transkrybuję (AI Gemini)…";
+      else if (bodyVoiceState.active) label.textContent = "⏹ Zatrzymaj dyktowanie";
+      else label.textContent = "🎤 Dyktuj opis (mowa / AI)";
+    }
+  }
+
+  function releaseBodyVoiceStream() {
+    if (bodyVoiceState.mediaStream) {
+      try {
+        bodyVoiceState.mediaStream.getTracks().forEach((tr) => tr.stop());
+      } catch (_) {}
+      bodyVoiceState.mediaStream = null;
+    }
+  }
+
+  async function transcribeBodyWithGemini(chunks, mimeType) {
+    if (!chunks.length) return;
+    const blob = new Blob(chunks, { type: mimeType || "audio/webm" });
+    if (blob.size < 400) return;
+    bodyVoiceState.processing = true;
+    updateBodyVoiceButtonUI();
+    setBodyVoiceStatus("Przetwarzam nagranie przez model AI Gemini…");
+
+    try {
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || "");
+          const idx = res.indexOf(",");
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = () => reject(new Error("Nie udało się odczytać nagrania audio."));
+        reader.readAsDataURL(blob);
+      });
+
+      const resp = await fetch("/api/ai/transcribe-voice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ audioBase64: base64, mimeType: blob.type || "audio/webm" }),
+      });
+
+      const data = await resp.json().catch(() => ({}));
+      if (resp.status === 401) {
+        setBodyVoiceStatus("Zaloguj się w /logowanie, aby korzystać z transkrypcji AI Gemini (dyktowanie Chrome/Safari działa bez logowania).", "error");
+        return;
+      }
+      if (!resp.ok || !data.transcript) {
+        setBodyVoiceStatus(data.error || "Nie udało się rozpoznać mowy przez AI Gemini.", "error");
+        return;
+      }
+
+      const bodyInput = document.getElementById("field-body");
+      if (bodyInput) {
+        const prefix = bodyVoiceState.baseText ? bodyVoiceState.baseText.trimEnd() + "\n" : "";
+        bodyInput.value = (prefix + data.transcript.trim()).trim();
+        bodyInput.focus();
+      }
+      setBodyVoiceStatus("Opis zapisany z modelu AI Gemini (" + (data.model || "Gemini STT") + ").", "ok");
+    } catch (err) {
+      setBodyVoiceStatus("Błąd połączenia z AI STT: " + (err && err.message ? err.message : "spróbuj ponownie"), "error");
+    } finally {
+      bodyVoiceState.processing = false;
+      updateBodyVoiceButtonUI();
+    }
+  }
+
+  function stopBodyVoiceDictation(skipGeminiFallback = false) {
+    const wasActive = bodyVoiceState.active;
+    bodyVoiceState.active = false;
+    if (bodyVoiceState.recognition) {
+      try {
+        bodyVoiceState.recognition.onend = null;
+        bodyVoiceState.recognition.stop();
+      } catch (_) {}
+      bodyVoiceState.recognition = null;
+    }
+
+    const mr = bodyVoiceState.mediaRecorder;
+    bodyVoiceState.mediaRecorder = null;
+    if (mr && mr.state !== "inactive") {
+      if (skipGeminiFallback || bodyVoiceState.gotWebSpeechText) {
+        mr.onstop = () => releaseBodyVoiceStream();
+      }
+      try {
+        mr.stop();
+      } catch (_) {
+        releaseBodyVoiceStream();
+      }
+    } else {
+      releaseBodyVoiceStream();
+    }
+
+    updateBodyVoiceButtonUI();
+    if (wasActive && bodyVoiceState.gotWebSpeechText && !skipGeminiFallback) {
+      setBodyVoiceStatus("Zakończono dyktowanie — opis zaktualizowany.", "ok");
+    } else if (skipGeminiFallback) {
+      setBodyVoiceStatus("");
+    }
+  }
+
+  async function toggleBodyVoiceDictation() {
+    if (bodyVoiceState.processing) return;
+    if (bodyVoiceState.active) {
+      stopBodyVoiceDictation(false);
+      return;
+    }
+
+    const bodyInput = document.getElementById("field-body");
+    if (!bodyInput) return;
+
+    bodyVoiceState.active = true;
+    bodyVoiceState.baseText = bodyInput.value || "";
+    bodyVoiceState.finalTranscript = "";
+    bodyVoiceState.gotWebSpeechText = false;
+    bodyVoiceState.chunks = [];
+    updateBodyVoiceButtonUI();
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let startedAny = false;
+
+    if (SpeechRec) {
+      try {
+        const rec = new SpeechRec();
+        rec.lang = "pl-PL";
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+
+        rec.onresult = (ev) => {
+          let interim = "";
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const txt = ev.results[i][0] ? ev.results[i][0].transcript : "";
+            if (ev.results[i].isFinal) {
+              bodyVoiceState.finalTranscript += (bodyVoiceState.finalTranscript ? " " : "") + txt.trim();
+            } else {
+              interim += txt;
+            }
+          }
+          const combinedSpeech = (bodyVoiceState.finalTranscript + (interim ? " " + interim.trim() : "")).trim();
+          if (combinedSpeech) {
+            bodyVoiceState.gotWebSpeechText = true;
+            const prefix = bodyVoiceState.baseText ? bodyVoiceState.baseText.trimEnd() + "\n" : "";
+            bodyInput.value = prefix + combinedSpeech;
+          }
+        };
+
+        rec.onerror = (ev) => {
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            setBodyVoiceStatus("Brak zgody na mikrofon — zezwól przeglądarce na dostęp do mikrofonu.", "error");
+            stopBodyVoiceDictation(true);
+          } else if (bodyVoiceState.mediaRecorder) {
+            setBodyVoiceStatus("Nagrywam głos do transkrypcji przez AI Gemini…");
+          }
+        };
+
+        rec.onend = () => {
+          if (bodyVoiceState.active) {
+            try { rec.start(); } catch (_) {}
+          }
+        };
+
+        bodyVoiceState.recognition = rec;
+        rec.start();
+        startedAny = true;
+        setBodyVoiceStatus("Słucham po polsku… Mów naturalnie, kliknij „Zatrzymaj dyktowanie”, gdy skończysz.");
+      } catch (_) {}
+    }
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== "undefined") {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!bodyVoiceState.active) {
+          stream.getTracks().forEach((tr) => tr.stop());
+          return;
+        }
+        bodyVoiceState.mediaStream = stream;
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : MediaRecorder.isTypeSupported("audio/mp4")
+            ? "audio/mp4"
+            : "";
+        const mr = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        mr.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) bodyVoiceState.chunks.push(ev.data);
+        };
+        mr.onstop = () => {
+          const captured = bodyVoiceState.chunks.slice();
+          const mt = mr.mimeType || mimeType || "audio/webm";
+          releaseBodyVoiceStream();
+          if (!bodyVoiceState.gotWebSpeechText && captured.length > 0) {
+            transcribeBodyWithGemini(captured, mt);
+          }
+        };
+        bodyVoiceState.mediaRecorder = mr;
+        mr.start(350);
+        startedAny = true;
+        if (!SpeechRec) {
+          setBodyVoiceStatus("Nagrywam głos (AI Gemini STT)… Kliknij „Zatrzymaj dyktowanie”, aby wpisać opis.");
+        }
+      } catch (err) {
+        if (!startedAny) {
+          bodyVoiceState.active = false;
+          updateBodyVoiceButtonUI();
+          setBodyVoiceStatus("Nie udało się uruchomić mikrofonu: " + (err && err.message ? err.message : "sprawdź uprawnienia"), "error");
+          return;
+        }
+      }
+    }
+
+    if (!startedAny) {
+      bodyVoiceState.active = false;
+      updateBodyVoiceButtonUI();
+      setBodyVoiceStatus("Ta przeglądarka nie obsługuje mikrofonu/dyktowania. Otwórz w Chrome lub Safari.", "error");
+    }
+  }
+
   function closeModal() {
+    stopBodyVoiceDictation(true);
     modalEl.classList.add("hidden");
   }
 
@@ -3667,6 +3936,10 @@
   });
 
   document.getElementById("btn-new-task").addEventListener("click", () => openModal(null));
+  const voiceBodyBtn = document.getElementById("btn-voice-body");
+  if (voiceBodyBtn) {
+    voiceBodyBtn.addEventListener("click", () => toggleBodyVoiceDictation());
+  }
   document.getElementById("modal-close").addEventListener("click", closeModal);
   document.getElementById("btn-cancel-modal").addEventListener("click", closeModal);
   modalEl.addEventListener("click", (e) => {

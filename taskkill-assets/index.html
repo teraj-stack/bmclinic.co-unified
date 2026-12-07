@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TaskKill Studio" />
   <title>TaskKill Studio — Live Board</title>
-  <link rel="stylesheet" href="styles.css?v=taskkill-v19" />
+  <link rel="stylesheet" href="styles.css?v=taskkill-v20" />
   <link rel="stylesheet" href="/bm-unified-theme.css" />
   <script src="/bm-unified-shell.js" defer></script>
 </head>
@@ -144,10 +144,17 @@
           <input type="text" id="field-labels" class="input" placeholder="np. enhancement, docs" />
         </label>
 
-        <label class="field">
-          <span>Opis</span>
-          <textarea id="field-body" class="input textarea" rows="5" placeholder="Szczegóły zadania..."></textarea>
-        </label>
+        <div class="field field-body-wrap">
+          <div class="field-label-row">
+            <label for="field-body">Opis</label>
+            <button type="button" id="btn-voice-body" class="btn-voice-dictate" title="Dyktuj opis zadania głosem (mowa PL + model AI Gemini)">
+              <span class="voice-dot" aria-hidden="true"></span>
+              <span class="voice-btn-label">🎤 Dyktuj opis (mowa / AI)</span>
+            </button>
+          </div>
+          <textarea id="field-body" class="input textarea" rows="5" placeholder="Szczegóły zadania lub kliknij „Dyktuj opis”, aby podyktować głosem..."></textarea>
+          <div id="voice-body-status" class="voice-body-status" aria-live="polite"></div>
+        </div>
 
         <div class="modal-footer">
           <button type="button" id="btn-delete-task" class="btn btn-danger">Usuń zadanie</button>
@@ -201,7 +208,7 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="data.js?v=taskkill-v5"></script>
-  <script src="app.js?v=taskkill-v21"></script>
+  <script src="app.js?v=taskkill-v22"></script>
   <script>
     (function () {
       // Łagodne odświeżanie danych drzewa co 5 minut (300 000 ms) bez gwałtownego przeładowania strony
