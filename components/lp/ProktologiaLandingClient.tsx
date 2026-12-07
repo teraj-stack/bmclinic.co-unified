@@ -417,15 +417,15 @@ export default function ProktologiaLandingClient() {
     <div data-category="proktologia" className="relative z-[2] min-h-screen bg-transparent text-[#f2f8f7] antialiased">
       {/* Pasek nawigacji w kolorystyce i przyciskach Wariantu 2 */}
       <header className="sticky top-0 z-50 border-b border-[#9be4de]/20 bg-[#092027]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 sm:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               href="/"
-              className="prok-glow-pill whitespace-nowrap shrink-0"
-              style={{ minHeight: 46, padding: '10px 18px', fontSize: 13, fontWeight: 700 }}
+              className="prok-glow-pill whitespace-nowrap shrink-0 !min-h-[40px] sm:!min-h-[46px] !px-3 sm:!px-4.5 !py-2 !text-xs sm:!text-[13px] !font-bold"
             >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Strona główna</span>
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">Strona główna</span>
+              <span className="sm:hidden">Start</span>
             </Link>
             <LanguageTogglePill lightSurface={false} />
               <BujokMonogramLogo
@@ -470,11 +470,11 @@ export default function ProktologiaLandingClient() {
             </a>
             <a
               href="#umow-konsultacje"
-              className="prok-glow-pill is-primary whitespace-nowrap shrink-0"
-              style={{ minHeight: 46, padding: '10px 22px', fontSize: 13, fontWeight: 700 }}
+              className="prok-glow-pill is-primary whitespace-nowrap shrink-0 !min-h-[40px] sm:!min-h-[46px] !px-3.5 sm:!px-5 !py-2 !text-xs sm:!text-[13px] !font-bold"
             >
-              <span>Umów konsultację</span>
-              <ArrowRight className="h-4 w-4" />
+              <span className="hidden sm:inline">Umów konsultację</span>
+              <span className="sm:hidden">Umów wizytę</span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </a>
           </div>
         </div>

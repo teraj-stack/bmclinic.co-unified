@@ -913,26 +913,38 @@ export default function MedycynaEstetycznaOfflineLanding() {
           >
             <button
               type="button"
+              className="bm-lp-lang-btn"
               onClick={() => setLang('pl')}
               style={{
-                background: 'none',
-                border: 0,
+                background: lang === 'pl' ? 'rgba(212, 175, 55, 0.18)' : 'transparent',
+                border: lang === 'pl' ? '1px solid var(--accent)' : '1px solid var(--line-strong)',
+                borderRadius: 999,
+                padding: '6px 11px',
+                minHeight: 34,
+                minWidth: 38,
                 cursor: 'pointer',
                 color: lang === 'pl' ? 'var(--ink)' : 'var(--muted)',
-                fontWeight: lang === 'pl' ? 500 : 300,
+                fontWeight: lang === 'pl' ? 700 : 500,
+                letterSpacing: '0.08em',
               }}
             >
               PL
             </button>
             <button
               type="button"
+              className="bm-lp-lang-btn"
               onClick={() => setLang('en')}
               style={{
-                background: 'none',
-                border: 0,
+                background: lang === 'en' ? 'rgba(212, 175, 55, 0.18)' : 'transparent',
+                border: lang === 'en' ? '1px solid var(--accent)' : '1px solid var(--line-strong)',
+                borderRadius: 999,
+                padding: '6px 11px',
+                minHeight: 34,
+                minWidth: 38,
                 cursor: 'pointer',
                 color: lang === 'en' ? 'var(--ink)' : 'var(--muted)',
-                fontWeight: lang === 'en' ? 500 : 300,
+                fontWeight: lang === 'en' ? 700 : 500,
+                letterSpacing: '0.08em',
               }}
             >
               EN
@@ -1413,11 +1425,14 @@ export default function MedycynaEstetycznaOfflineLanding() {
           zIndex: 80,
           display: 'flex',
           alignItems: 'center',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          maxWidth: 'calc(100vw - 24px)',
           gap: 4,
-          padding: '7px 8px 7px 16px',
+          padding: '7px 10px 7px 14px',
           background: 'rgba(29, 27, 22, 0.92)',
           backdropFilter: 'blur(10px)',
-          borderRadius: 999,
+          borderRadius: 24,
           boxShadow: '0 8px 30px rgba(0,0,0,0.28)',
         }}
       >
