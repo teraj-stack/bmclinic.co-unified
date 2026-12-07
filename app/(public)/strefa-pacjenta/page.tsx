@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Activity, ArrowRight, Calendar, ShieldCheck } from 'lucide-react';
+import { Activity, ArrowRight, Calendar, ShieldCheck, Sparkles } from 'lucide-react';
 import { getPatientSession } from '@/lib/patientSession';
 import { ensurePatientAccountForSession } from '@/lib/patientZoneStore';
 import WiedzaMcmlClient from '@/components/wiedza/WiedzaMcmlClient';
@@ -70,6 +70,38 @@ export default async function StrefaPacjentaPage() {
               >
                 <Calendar className="h-4 w-4" />
                 <span>Umów kontrolę</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+
+        {/* Strefa Spokoju w Poczekalni — autorska aplikacja bioenergetyczna */}
+        <section
+          id="strefa-spokoju-poczekalnia"
+          className="rounded-3xl bg-gradient-to-br from-[#06101f] via-[#0b1c36] to-[#11152c] p-6 sm:p-8 text-white shadow-[0_18px_45px_rgba(8,20,44,0.28)] border border-sky-400/25"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-sky-400/15 border border-sky-300/30 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-sky-200">
+                <Sparkles className="h-4 w-4 text-sky-300" />
+                <span>Dla pacjentów w poczekalni · Relaks przed wizytą</span>
+              </div>
+              <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-bold text-white">
+                Strefa Spokoju — interaktywny relaks bioenergetyczny
+              </h2>
+              <p className="text-sm sm:text-base text-slate-200/90 leading-relaxed">
+                Chwila oddechu przed konsultacją lub zabiegiem. Dotykaj ekranu, aby uruchamiać kojące fale świetlne, ćwicz spokojny rytm oddechu 4–2–6 i wybierz tryb wyciszenia dopasowany do swojego nastroju.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/relaks"
+                className="inline-flex min-h-[50px] items-center gap-2 rounded-2xl bg-sky-400 px-5 py-3 text-sm font-bold text-[#04101f] shadow-[0_10px_28px_rgba(56,189,248,0.35)] transition hover:bg-sky-300 no-underline"
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Uruchom Strefę Spokoju</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

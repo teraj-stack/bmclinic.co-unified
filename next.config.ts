@@ -52,16 +52,32 @@ const nextConfig: NextConfig = {
   },
 
   async headers() {
+    const isProd = process.env.NODE_ENV === 'production';
     return [
       {
         source: '/(.*)',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-DNS-Prefetch-Control', value: 'on' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
+            key: 'Permissions-Policy',
+            value: 'camera=(self), microphone=(self), geolocation=(), payment=(self)',
+          },
+          ...(isProd
+            ? [
+                {
+                  key: 'Strict-Transport-Security',
+                  value: 'max-age=63072000; includeSubDomains; preload',
+                },
+              ]
+            : []),
+          {
             key: 'Content-Security-Policy',
-            value:
-              "frame-ancestors 'self' http://localhost:3000 http://127.0.0.1:3000 http://localhost:3022 http://127.0.0.1:3022 http://localhost:3500 http://127.0.0.1:3500 http://10.241.18.12:3000 http://10.241.18.12:3022 http://10.241.18.12:3030 http://172.20.10.13:3000 http://172.20.10.13:3022 https://*.trycloudflare.com",
+            value: isProd
+              ? "frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+              : "frame-ancestors 'self' http://localhost:3000 http://127.0.0.1:3000 http://localhost:3022 http://127.0.0.1:3022 http://localhost:3500 http://127.0.0.1:3500 http://10.241.18.12:3000 http://10.241.18.12:3022 http://10.241.18.12:3030 http://172.20.10.13:3000 http://172.20.10.13:3022 https://*.trycloudflare.com",
           },
         ],
       },

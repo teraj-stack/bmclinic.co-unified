@@ -5,12 +5,11 @@ import { inspectSuperagentRules } from '@/lib/superagentEdgeGuard';
 const AUTH_SECRET = process.env.NEXTAUTH_SECRET;
 const PATIENT_COOKIE_NAME = 'bm_patient_session';
 
-function getPatientSecret(): string {
-  return (
-    process.env.NEXTAUTH_SECRET ||
-    process.env.PATIENT_SESSION_SECRET ||
-    'bm-clinic-local-patient-session-secret'
-  );
+function getPatientSecret(): string | null {
+  const configured = process.env.NEXTAUTH_SECRET || process.env.PATIENT_SESSION_SECRET;
+  if (configured) return configured;
+  if (process.env.NODE_ENV === 'production') return null;
+  return 'bm-clinic-local-patient-session-secret';
 }
 
 function base64UrlToUint8Array(b64u: string): Uint8Array {
@@ -27,11 +26,13 @@ async function hasValidPatientCookie(req: NextRequest): Promise<boolean> {
   if (!raw || !raw.includes('.')) return false;
   const [payload, sig] = raw.split('.');
   if (!payload || !sig) return false;
+  const secret = getPatientSecret();
+  if (!secret) return false;
   try {
     const enc = new TextEncoder();
     const key = await crypto.subtle.importKey(
       'raw',
-      enc.encode(getPatientSecret()),
+      enc.encode(secret),
       { name: 'HMAC', hash: 'SHA-256' },
       false,
       ['verify']
@@ -143,13 +144,14 @@ export async function middleware(req: NextRequest) {
     '/cml-wilanow/': '/cml-wilanow/index.html',
     '/ruta': '/ruta/index.html',
     '/ruta/': '/ruta/index.html',
-    '/bioelektryczna': '/bioelektryczna/index.html',
-    '/bioelektryczna/': '/bioelektryczna/index.html',
     '/aether': '/aether/index.html',
     '/aether/': '/aether/index.html',
     '/holding': '/holding/index.html',
     '/holding/': '/holding/index.html',
   };
+  if (pathname === '/bioelektryczna' || pathname === '/bioelektryczna/') {
+    return NextResponse.redirect(new URL('/relaks' + req.nextUrl.search, req.url), 308);
+  }
   if (nativePublicApps[pathname]) {
     return NextResponse.rewrite(new URL(nativePublicApps[pathname] + req.nextUrl.search, req.url));
   }

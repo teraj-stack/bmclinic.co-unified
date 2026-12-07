@@ -1,6 +1,27 @@
+import { denyUnauthorized } from '@/lib/authGuard';
+
+function isBlockedHost(hostname: string): boolean {
+  const h = hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  return (
+    h === 'localhost' ||
+    h === '0.0.0.0' ||
+    h === '::1' ||
+    h.endsWith('.local') ||
+    h.endsWith('.internal') ||
+    h.startsWith('127.') ||
+    h.startsWith('10.') ||
+    h.startsWith('169.254.') ||
+    h.startsWith('192.168.') ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
+    /^f[cd][0-9a-f]{2}:/i.test(h) ||
+    /^fe80:/i.test(h)
+  );
+}
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
   try {
     const body = await req.json();
     let rawUrl = String(body.url || '').trim();
@@ -13,8 +34,8 @@ export async function POST(req: NextRequest) {
     }
 
     const parsed = new URL(rawUrl);
-    if (!['http:', 'https:'].includes(parsed.protocol)) {
-      return NextResponse.json({ error: 'Podaj prawidłowy adres http/https.' }, { status: 400 });
+    if (!['http:', 'https:'].includes(parsed.protocol) || isBlockedHost(parsed.hostname)) {
+      return NextResponse.json({ error: 'Niedozwolony adres docelowy.' }, { status: 400 });
     }
 
     const upstream = await fetch(parsed.toString(), {

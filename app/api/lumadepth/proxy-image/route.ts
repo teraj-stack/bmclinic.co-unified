@@ -1,3 +1,22 @@
+import { denyUnauthorized } from '@/lib/authGuard';
+
+function isBlockedHost(hostname: string): boolean {
+  const h = hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  return (
+    h === 'localhost' ||
+    h === '0.0.0.0' ||
+    h === '::1' ||
+    h.endsWith('.local') ||
+    h.endsWith('.internal') ||
+    h.startsWith('127.') ||
+    h.startsWith('10.') ||
+    h.startsWith('169.254.') ||
+    h.startsWith('192.168.') ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
+    /^f[cd][0-9a-f]{2}:/i.test(h) ||
+    /^fe80:/i.test(h)
+  );
+}
 import { NextRequest, NextResponse } from 'next/server';
 
 async function fetchBestCandidate(rawUrl: string): Promise<Response | null> {
@@ -43,6 +62,8 @@ async function fetchBestCandidate(rawUrl: string): Promise<Response | null> {
 }
 
 export async function GET(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
   const rawUrl = req.nextUrl.searchParams.get('url');
   if (!rawUrl) {
     return NextResponse.json({ error: 'Brak parametru url' }, { status: 400 });
@@ -50,8 +71,8 @@ export async function GET(req: NextRequest) {
   try {
     const normalized = /^https?:\/\//i.test(rawUrl.trim()) ? rawUrl.trim() : `https://${rawUrl.trim()}`;
     const parsed = new URL(normalized);
-    if (!['http:', 'https:'].includes(parsed.protocol)) {
-      return NextResponse.json({ error: 'Niedozwolony protokół' }, { status: 400 });
+    if (!['http:', 'https:'].includes(parsed.protocol) || isBlockedHost(parsed.hostname)) {
+      return NextResponse.json({ error: 'Niedozwolony adres docelowy' }, { status: 400 });
     }
     const upstream = await fetchBestCandidate(parsed.toString());
     if (!upstream) {
@@ -63,7 +84,6 @@ export async function GET(req: NextRequest) {
       status: 200,
       headers: {
         'Content-Type': contentType,
-        'Access-Control-Allow-Origin': '*',
         'Cache-Control': 'public, max-age=3600',
       },
     });

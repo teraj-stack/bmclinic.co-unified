@@ -1,3 +1,4 @@
+import { denyUnauthorized } from '@/lib/authGuard';
 import { NextRequest, NextResponse } from 'next/server';
 import { GOOGLE_ADS_CAMPAIGNS, GOOGLE_ADS_TRACKING_TEMPLATE } from '@/lib/googleAdsConfig';
 import { readCampaignRecords, type CampaignSpecialty } from '@/lib/campaignTracker';
@@ -11,6 +12,9 @@ function csvEscape(val: string | number): string {
 }
 
 export async function GET(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
+
   const format = req.nextUrl.searchParams.get('format') || 'json';
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bmclinic.net';
 
