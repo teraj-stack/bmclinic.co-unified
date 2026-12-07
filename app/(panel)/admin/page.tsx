@@ -121,6 +121,7 @@ export default async function AdminDashboard() {
           >
             ✨ Nakładka LumaDepth 3D (/lumadepth/) ↗
           </a>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/taskkill/index.html?map=scalenie-3016"
             className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
@@ -365,6 +366,7 @@ export default async function AdminDashboard() {
             >
               📱 MySkinCode CDSS ↗
             </a>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
               href="/taskkill/index.html?map=scalenie-3016"
               className="metal-chrome-edge rounded-xl px-3.5 py-2 text-xs font-medium text-slate-100"

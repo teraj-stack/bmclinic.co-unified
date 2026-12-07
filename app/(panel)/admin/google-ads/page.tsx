@@ -100,6 +100,7 @@ export default function AdminGoogleAdsPage() {
           <div className="flex flex-wrap gap-2.5">
             <a
               href="/api/admin/google-ads/export?format=editor-csv"
+              download
               className="shop-gold-cta inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold"
             >
               <Download className="h-4 w-4" />
@@ -107,6 +108,7 @@ export default function AdminGoogleAdsPage() {
             </a>
             <a
               href="/api/admin/google-ads/export?format=offline-conversions"
+              download
               className="shop-alu-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
             >
               <Download className="h-4 w-4 text-[#e7c667]" />

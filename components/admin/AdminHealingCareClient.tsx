@@ -73,7 +73,7 @@ export default function AdminHealingCareClient({
   const [noteByJourney, setNoteByJourney] = useState<Record<string, string>>({});
   const [exemptionNoteByJourney, setExemptionNoteByJourney] = useState<Record<string, string>>({});
   const [specFilter, setSpecFilter] = useState<string>('all');
-  const [deferredMilenkaPwa, setDeferredMilenkaPwa] = useState<any>(null);
+  const [deferredMilenkaPwa, setDeferredMilenkaPwa] = useState<(Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }) | null>(null);
   const [milenkaPwaOpen, setMilenkaPwaOpen] = useState(false);
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export default function AdminHealingCareClient({
     }
     const onPrompt = (e: Event) => {
       e.preventDefault();
-      setDeferredMilenkaPwa(e);
+      setDeferredMilenkaPwa(e as Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> });
     };
     window.addEventListener('beforeinstallprompt', onPrompt);
     return () => window.removeEventListener('beforeinstallprompt', onPrompt);

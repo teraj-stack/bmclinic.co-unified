@@ -80,6 +80,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/bezpieczenstwo" className="rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-white/10">2FA &amp; Raporty</Link>
           <Link href="/diagnostyka-3d" className="rounded-lg bg-cyan-500/15 px-2.5 py-1.5 font-semibold text-cyan-200 hover:bg-cyan-500/25">📷 Skaner 3D DepthSender</Link>
           <a href="/lumadepth/" className="rounded-lg px-2.5 py-1.5 text-amber-200 hover:bg-white/10">Nakładka LumaDepth 3D ↗</a>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/taskkill/index.html?map=scalenie-3016" className="rounded-lg px-2.5 py-1.5 text-slate-100 hover:bg-white/10">Drzewo Myśli ↗</a>
           <Link href="/prowadzenie-gojenia" className="rounded-lg px-2.5 py-1.5 text-emerald-200 hover:bg-white/10">Podgląd Aplikacji Gojenia ↗</Link>
           <Link href="/ikony-telefon" className="rounded-lg px-2.5 py-1.5 text-emerald-300 hover:bg-white/10">📲 Pakiet Ikon na Telefon ↗</Link>

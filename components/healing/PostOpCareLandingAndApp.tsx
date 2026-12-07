@@ -1480,7 +1480,7 @@ export default function PostOpCareLandingAndApp({
   const [nameValidationPrompt, setNameValidationPrompt] = useState(false);
   const [feedback, setFeedback] = useState<{ message: string; escalated: boolean } | null>(null);
   const [phonePreviewMode, setPhonePreviewMode] = useState(false);
-  const [deferredPwaPrompt, setDeferredPwaPrompt] = useState<any>(null);
+  const [deferredPwaPrompt, setDeferredPwaPrompt] = useState<(Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }) | null>(null);
   const [pwaModalOpen, setPwaModalOpen] = useState(false);
 
   useEffect(() => {
@@ -1489,7 +1489,7 @@ export default function PostOpCareLandingAndApp({
     }
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
-      setDeferredPwaPrompt(e);
+      setDeferredPwaPrompt(e as Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> });
     };
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
     return () => window.removeEventListener('beforeinstallprompt', onBeforeInstall);
