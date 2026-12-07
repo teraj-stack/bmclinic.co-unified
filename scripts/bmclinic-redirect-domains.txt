@@ -1,0 +1,10 @@
+# Domeny BM Clinic z SEOHOST do przekierowania (308 -> https://www.bmclinic.co)
+# Dopisz kolejne domeny z drugiej części listy — po jednej w linii.
+bmbeauty.com.pl
+bmbeauty.info
+bmc.lv
+bmclinic.eu
+bmclinic.net
+bmclinics.com.pl
+bmclinics.eu
+bmclinics.pl
