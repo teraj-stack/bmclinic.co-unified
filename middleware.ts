@@ -140,6 +140,8 @@ export async function middleware(req: NextRequest) {
     '/spatial-3d/': '/spatial-3d/index.html',
     '/parallax-3d': '/parallax-3d/index.html',
     '/parallax-3d/': '/parallax-3d/index.html',
+    '/parallax-okno': '/parallax-okno/index.html',
+    '/parallax-okno/': '/parallax-okno/index.html',
     '/cml-wilanow': '/cml-wilanow/index.html',
     '/cml-wilanow/': '/cml-wilanow/index.html',
     '/ruta': '/ruta/index.html',

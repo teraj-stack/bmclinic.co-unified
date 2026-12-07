@@ -635,7 +635,30 @@ export const ClinicDeviceTwin3D: React.FC<ClinicDeviceTwin3DProps> = ({
 
           {activeDevice ? (
             <div className="space-y-2.5 border-t border-slate-800 pt-3 text-xs">
-              <div className="font-semibold text-white truncate">{activeDevice.name}</div>
+              <div className="space-y-1">
+                <div className="font-semibold text-white truncate">{activeDevice.name}</div>
+                {activeDevice.category && (
+                  <div className="text-[10px] font-mono text-emerald-300/90 truncate">
+                    {activeDevice.category}
+                  </div>
+                )}
+              </div>
+
+              {activeDevice.parameterRanges && activeDevice.parameterRanges.length > 0 && (
+                <div className="grid grid-cols-1 gap-1 pt-0.5">
+                  {activeDevice.parameterRanges.slice(0, 3).map((param) => (
+                    <div
+                      key={param.label}
+                      className="flex items-baseline justify-between gap-2 rounded bg-slate-900/90 border border-slate-800 px-2 py-1 text-[10px]"
+                    >
+                      <span className="text-slate-400 shrink-0">{param.label}:</span>
+                      <span className="font-mono text-sky-200 text-right truncate" title={param.value}>
+                        {param.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="space-y-1">
                 <div className="flex justify-between font-mono text-[11px]">

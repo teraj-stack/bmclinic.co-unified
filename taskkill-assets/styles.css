@@ -2075,3 +2075,201 @@ tr:hover td {
 .voice-body-status.is-ok {
   color: #86efac;
 }
+
+
+/* Auto-checklist generator button & modal checklist editor */
+.voice-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-auto-checklist {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(37, 99, 235, 0.14));
+  color: #bae6fd;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-auto-checklist:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(37, 99, 235, 0.22));
+  border-color: #7dd3fc;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+}
+
+.btn-auto-checklist:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.modal-checklist-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-checklist-add {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.1);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-checklist-add:hover {
+  border-color: rgba(246, 220, 136, 0.6);
+  color: #f6dc88;
+}
+
+.modal-checklist-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.48);
+  min-height: 44px;
+}
+
+.modal-checklist-empty {
+  font-size: 12px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.modal-checklist-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-checklist-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #e4be55;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-checklist-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(2, 6, 23, 0.55);
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.modal-checklist-row.is-done input[type="text"] {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.modal-checklist-del {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  background: rgba(248, 113, 113, 0.1);
+  color: #fca5a5;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Bulleted checklist displayed directly on Kanban cards */
+.bm-card-checklist {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(228, 190, 85, 0.22);
+  background: rgba(15, 23, 42, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bm-card-checklist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f6dc88;
+  margin-bottom: 2px;
+}
+
+.bm-card-checklist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bm-card-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #e2e8f0;
+  cursor: pointer;
+  padding: 2px 3px;
+  border-radius: 6px;
+  transition: background 120ms ease;
+}
+
+.bm-card-checklist-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.bm-card-checklist-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(246, 220, 136, 0.65);
+  background: rgba(2, 6, 23, 0.65);
+  color: #0b1220;
+  font-size: 10px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.bm-card-checklist-item.is-done .bm-card-checklist-check {
+  border-color: #34d399;
+  background: #34d399;
+  color: #052e16;
+}
+
+.bm-card-checklist-item.is-done .bm-card-checklist-text {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.bm-card-checklist-more {
+  font-size: 11px;
+  color: #94a3b8;
+  padding-left: 20px;
+}

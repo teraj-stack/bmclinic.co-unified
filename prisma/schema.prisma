@@ -163,3 +163,38 @@ model OrderItem {
   order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
   service Service @relation(fields: [serviceId], references: [id])
 }
+
+model ZnanyLekarzSetting {
+  id                       String   @id @default("default")
+  enabled                  Boolean  @default(true)
+  mode                     String   @default("widget_and_webhook")
+  doctorName               String   @default("dr Jan Bujok")
+  doctorSlug               String   @default("jan-bujok")
+  zlProfileUrl             String
+  zlFacilityId             String   @default("")
+  zlDoctorId               String   @default("")
+  googleCalendarTwoWaySync Boolean  @default(true)
+  autoSendBmWelcomeEmail   Boolean  @default(true)
+  autoSchedule24hReminder  Boolean  @default(true)
+  autoInviteHealingApp     Boolean  @default(true)
+  updatedAt                DateTime @updatedAt
+}
+
+model ZnanyLekarzWebhookVisit {
+  id                String   @id @default(cuid())
+  externalBookingId String   @unique
+  eventType         String   @default("appointment_created")
+  patientName       String
+  patientEmail      String   @default("")
+  patientPhone      String   @default("")
+  serviceName       String
+  doctorName        String
+  startAt           DateTime
+  endAt             DateTime
+  status            String   @default("CONFIRMED")
+  welcomeEmailSent  Boolean  @default(false)
+  reminderScheduled Boolean  @default(false)
+  receivedAt        DateTime @default(now())
+
+  @@index([receivedAt(sort: Desc)])
+}

@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TaskKill Studio" />
   <title>TaskKill Studio — Live Board</title>
-  <link rel="stylesheet" href="styles.css?v=taskkill-v20" />
+  <link rel="stylesheet" href="styles.css?v=taskkill-v21" />
   <link rel="stylesheet" href="/bm-unified-theme.css" />
   <script src="/bm-unified-shell.js" defer></script>
 </head>
@@ -146,14 +146,27 @@
 
         <div class="field field-body-wrap">
           <div class="field-label-row">
-            <label for="field-body">Opis</label>
-            <button type="button" id="btn-voice-body" class="btn-voice-dictate" title="Dyktuj opis zadania głosem (mowa PL + model AI Gemini)">
-              <span class="voice-dot" aria-hidden="true"></span>
-              <span class="voice-btn-label">🎤 Dyktuj opis (mowa / AI)</span>
-            </button>
+            <label for="field-body">Opis i polecenie</label>
+            <div class="voice-actions-group">
+              <button type="button" id="btn-auto-checklist" class="btn-auto-checklist" title="Automatycznie rozbij opis / polecenie na wypunktowane zadania na kafelek Kanban">
+                ✨ Rozbij na punkty
+              </button>
+              <button type="button" id="btn-voice-body" class="btn-voice-dictate" title="Dyktuj opis zadania głosem — automatycznie utworzy wypunktowaną listę zadań">
+                <span class="voice-dot" aria-hidden="true"></span>
+                <span class="voice-btn-label">🎤 Dyktuj opis (mowa / AI)</span>
+              </button>
+            </div>
           </div>
-          <textarea id="field-body" class="input textarea" rows="5" placeholder="Szczegóły zadania lub kliknij „Dyktuj opis”, aby podyktować głosem..."></textarea>
+          <textarea id="field-body" class="input textarea" rows="4" placeholder="Podyktuj lub wpisz polecenie — punkty zadań wygenerują się automatycznie i pokażą na kafelku Kanban..."></textarea>
           <div id="voice-body-status" class="voice-body-status" aria-live="polite"></div>
+        </div>
+
+        <div class="field modal-checklist-wrap" id="modal-checklist-wrap">
+          <div class="field-label-row">
+            <label>Wypunktowane zadania (widoczne na kafelku Kanban)</label>
+            <button type="button" id="btn-add-checklist-item" class="btn-checklist-add">+ Dodaj punkt</button>
+          </div>
+          <div id="modal-checklist-box" class="modal-checklist-box"></div>
         </div>
 
         <div class="modal-footer">
@@ -208,7 +221,7 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="data.js?v=taskkill-v5"></script>
-  <script src="app.js?v=taskkill-v22"></script>
+  <script src="app.js?v=taskkill-v23"></script>
   <script>
     (function () {
       // Łagodne odświeżanie danych drzewa co 5 minut (300 000 ms) bez gwałtownego przeładowania strony

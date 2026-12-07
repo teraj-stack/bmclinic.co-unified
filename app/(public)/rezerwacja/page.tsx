@@ -19,7 +19,7 @@ export default async function RezerwacjaPage() {
     getServicesCatalog(),
     getDoctorsCatalog(),
   ]);
-  const zlSnap = getZnanyLekarzSnapshot();
+  const zlSnap = await getZnanyLekarzSnapshot();
 
   return (
     <main className="shop-graphite-canvas min-h-screen py-10 px-4 sm:px-6 text-white">

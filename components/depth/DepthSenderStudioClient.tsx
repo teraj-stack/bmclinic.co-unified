@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import BrandAiVortexIcon from '@/components/brand/BrandAiVortexIcon';
+import FluidRetentionOrbitalScanner from '@/components/depth/FluidRetentionOrbitalScanner';
 import {
   Activity,
   Camera,
@@ -17,6 +18,7 @@ import {
   Trash2,
   Wifi,
   WifiOff,
+  Droplets,
 } from 'lucide-react';
 
 interface DepthSessionMeta {
@@ -86,7 +88,16 @@ function turboRgb(t: number): [number, number, number] {
 }
 
 export default function DepthSenderStudioClient() {
+  const [studioMode, setStudioMode] = useState<'truedepth' | 'retencja'>('truedepth');
   const [status, setStatus] = useState<HubStatus | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'retencja') {
+      setStudioMode('retencja');
+    }
+  }, []);
   const [selectedSession, setSelectedSession] = useState<string>('live');
   const [frameIndex, setFrameIndex] = useState<number>(0);
   const [cloud, setCloud] = useState<CloudPayload | null>(null);
@@ -320,6 +331,38 @@ export default function DepthSenderStudioClient() {
           </div>
         </section>
 
+        {/* Studio Mode Switcher: TrueDepth LiDAR vs Orbital Fluid Retention Scanner */}
+        <section className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-white/12 bg-[#0f131d] p-2.5">
+          <button
+            type="button"
+            onClick={() => setStudioMode('truedepth')}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+              studioMode === 'truedepth'
+                ? 'bg-[#d4af37] text-slate-950 shadow-lg'
+                : 'bg-white/5 text-slate-300 hover:bg-white/10'
+            }`}
+          >
+            <Cpu className="h-4 w-4" />
+            Skaner TrueDepth / LiDAR (iPhone → Mac · ±1–2 mm)
+          </button>
+          <button
+            type="button"
+            onClick={() => setStudioMode('retencja')}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition cursor-pointer ${
+              studioMode === 'retencja'
+                ? 'bg-cyan-400 text-slate-950 shadow-lg'
+                : 'bg-white/5 text-slate-300 hover:bg-white/10'
+            }`}
+          >
+            <Droplets className="h-4 w-4" />
+            Skaner Orbitalny Retencji Płynów (Łydki / Uda / Talia · MySkinCode)
+          </button>
+        </section>
+
+        {studioMode === 'retencja' ? (
+          <FluidRetentionOrbitalScanner />
+        ) : (
+          <>
         {/* Live Receiver Status & Controls */}
         <section className="grid gap-4 lg:grid-cols-12">
           <div className="lg:col-span-8 rounded-2xl border border-white/12 bg-[#0f131d] p-5 flex flex-wrap items-center justify-between gap-4">
@@ -670,6 +713,8 @@ export default function DepthSenderStudioClient() {
             </div>
           </div>
         </section>
+          </>
+        )}
       </div>
     </div>
   );

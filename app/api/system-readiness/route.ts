@@ -12,7 +12,7 @@ export async function GET() {
   const db1Snap = getPublicationEffectivenessSnapshot();
   const db2Snap = getHealingCareSnapshot();
   const threeDb = getThreeDatabasesStatus();
-  const zlSnap = getZnanyLekarzSnapshot();
+  const zlSnap = await getZnanyLekarzSnapshot();
   const autoEmails = getAutomationSummary();
 
   const db3Reachable = fs.existsSync('public/myskincode-ai/index.html') && fs.existsSync('modules/myskincode-cdss/package.json');

@@ -8,7 +8,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const snap = getZnanyLekarzSnapshot();
+  const snap = await getZnanyLekarzSnapshot();
   return NextResponse.json({
     status: 'ok',
     ...snap,
@@ -33,11 +33,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         status: 'ok',
         simulated: synced,
-        snapshot: getZnanyLekarzSnapshot(),
+        snapshot: await getZnanyLekarzSnapshot(),
       });
     }
 
-    const updated = updateZnanyLekarzConfig({
+    const updated = await updateZnanyLekarzConfig({
       enabled: typeof body.enabled === 'boolean' ? body.enabled : undefined,
       mode: body.mode,
       doctorName: body.doctorName,
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       status: 'ok',
       config: updated,
-      snapshot: getZnanyLekarzSnapshot(),
+      snapshot: await getZnanyLekarzSnapshot(),
     });
   } catch {
     return NextResponse.json({ error: 'Nie udało się zapisać konfiguracji ZnanyLekarz' }, { status: 400 });
