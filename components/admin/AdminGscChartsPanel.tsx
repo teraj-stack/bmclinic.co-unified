@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RefreshCw, TrendingUp, Search, Smartphone, Globe, CheckCircle2, AlertCircle, Bell } from 'lucide-react';
 import { GeminiTriggerButton } from '@/components/ai/GeminiPanelAssistant';
-import { openGeminiAssistant, registerGeminiPanelContext, unregisterGeminiPanelContext } from '@/lib/geminiPanelBus';
+import { openGeminiAssistant, registerGeminiPanelContext, subscribeGeminiAction, unregisterGeminiPanelContext } from '@/lib/geminiPanelBus';
 
 interface DailyPoint {
   date: string;
@@ -64,6 +64,7 @@ const DEVICE_COLORS: Record<string, string> = {
 };
 
 const LAST_SEEN_KEY = 'bm_gsc_last_seen_traffic_v1';
+const EXCLUDED_QUERIES_KEY = 'bm_gsc_excluded_queries_v1';
 
 function buildZeroDailyTrend(): DailyPoint[] {
   return Array.from({ length: 28 }, (_, i) => {
@@ -83,8 +84,30 @@ export default function AdminGscChartsPanel() {
   const [loading, setLoading] = useState(true);
   const [metric, setMetric] = useState<'clicks' | 'impressions' | 'ctrPct' | 'position'>('clicks');
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [excludedQueries, setExcludedQueries] = useState<string[]>([]);
   const [geminiAlertNote, setGeminiAlertNote] = useState<string | null>(null);
   const notifiedRef = useRef(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(EXCLUDED_QUERIES_KEY);
+      if (saved) {
+        const arr = JSON.parse(saved);
+        if (Array.isArray(arr)) setExcludedQueries(arr.map(String));
+      }
+    } catch {
+      // Ignore storage error
+    }
+  }, []);
+
+  const persistExcluded = useCallback((next: string[]) => {
+    setExcludedQueries(next);
+    try {
+      window.localStorage.setItem(EXCLUDED_QUERIES_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore
+    }
+  }, []);
 
   const loadGsc = useCallback(async () => {
     setLoading(true);
@@ -124,6 +147,32 @@ export default function AdminGscChartsPanel() {
     void loadGsc();
   }, [loadGsc]);
 
+  useEffect(() => {
+    return subscribeGeminiAction((action) => {
+      if (action.type === 'gsc:setMetric') setMetric(action.metric);
+      else if (action.type === 'gsc:refresh') void loadGsc();
+      else if (action.type === 'gsc:excludeQuery') {
+        const q = action.query.trim().toLowerCase();
+        if (q) {
+          setExcludedQueries((prev) => {
+            const next = prev.includes(q) ? prev : [...prev, q];
+            try { window.localStorage.setItem(EXCLUDED_QUERIES_KEY, JSON.stringify(next)); } catch {}
+            return next;
+          });
+        }
+      } else if (action.type === 'gsc:includeQuery') {
+        const q = action.query.trim().toLowerCase();
+        setExcludedQueries((prev) => {
+          const next = prev.filter((item) => item !== q);
+          try { window.localStorage.setItem(EXCLUDED_QUERIES_KEY, JSON.stringify(next)); } catch {}
+          return next;
+        });
+      } else if (action.type === 'gsc:clearExclusions') {
+        persistExcluded([]);
+      }
+    });
+  }, [loadGsc, persistExcluded]);
+
   const zeroTrend = useMemo(() => buildZeroDailyTrend(), []);
 
   const active = useMemo(() => {
@@ -135,7 +184,9 @@ export default function AdminGscChartsPanel() {
       avgCtrPct: gsc?.avgCtrPct ?? 0,
       avgPosition: gsc?.avgPosition ?? 0,
       dailyTrend: liveDaily.length > 0 ? liveDaily : zeroTrend,
-      topQueries: gsc?.topQueries ?? [],
+      topQueries: (gsc?.topQueries ?? []).filter(
+        (q) => !excludedQueries.some((ex) => q.query.toLowerCase().includes(ex))
+      ),
       topPages: gsc?.topPages ?? [],
       devices:
         liveDevices.length > 0

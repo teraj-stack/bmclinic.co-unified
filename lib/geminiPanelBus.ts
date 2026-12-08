@@ -6,9 +6,20 @@ export interface GeminiOpenPayload {
   label?: string;
 }
 
+export type GeminiPanelAction =
+  | { type: 'gsc:setMetric'; metric: 'clicks' | 'impressions' | 'ctrPct' | 'position' }
+  | { type: 'gsc:refresh' }
+  | { type: 'gsc:excludeQuery'; query: string }
+  | { type: 'gsc:includeQuery'; query: string }
+  | { type: 'gsc:clearExclusions' }
+  | { type: 'tree:setProfile'; profile: 'live' | 'clinical' | 'clinic360' }
+  | { type: 'tree:setPalette'; palette: 'sapphire-coral' | 'lavender-holo' | 'ice-gold' | 'emerald-glass' }
+  | { type: 'nav:goto'; path: string };
+
 const contextStore = new Map<string, { label: string; summary: string }>();
 const contextListeners = new Set<() => void>();
 const openListeners = new Set<(payload: GeminiOpenPayload) => void>();
+const actionListeners = new Set<(action: GeminiPanelAction) => void>();
 
 export function registerGeminiPanelContext(key: string, label: string, summary: string): void {
   contextStore.set(key, { label, summary });
@@ -45,4 +56,13 @@ export function openGeminiAssistant(payload: GeminiOpenPayload = {}): void {
 export function subscribeGeminiOpen(listener: (payload: GeminiOpenPayload) => void): () => void {
   openListeners.add(listener);
   return () => openListeners.delete(listener);
+}
+
+export function dispatchGeminiAction(action: GeminiPanelAction): void {
+  actionListeners.forEach((fn) => fn(action));
+}
+
+export function subscribeGeminiAction(listener: (action: GeminiPanelAction) => void): () => void {
+  actionListeners.add(listener);
+  return () => actionListeners.delete(listener);
 }

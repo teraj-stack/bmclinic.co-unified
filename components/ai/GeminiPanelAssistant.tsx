@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Mic,
   MicOff,
@@ -20,18 +20,59 @@ import {
   type HybridDictationSession,
 } from '@/lib/clientSpeech';
 import {
+  dispatchGeminiAction,
   getCombinedGeminiContext,
   getGeminiContextEntries,
   openGeminiAssistant,
   subscribeGeminiContext,
   subscribeGeminiOpen,
   type GeminiOpenPayload,
+  type GeminiPanelAction,
 } from '@/lib/geminiPanelBus';
+
+function formatActionLabel(a: GeminiPanelAction): string {
+  switch (a.type) {
+    case 'gsc:setMetric':
+      return `Wykres: ${a.metric}`;
+    case 'gsc:refresh':
+      return 'Odświeżono dane GSC';
+    case 'gsc:excludeQuery':
+      return `Wykluczono frazę: "${a.query}"`;
+    case 'gsc:includeQuery':
+      return `Przywrócono frazę: "${a.query}"`;
+    case 'gsc:clearExclusions':
+      return 'Wyczyszczono wykluczenia fraz';
+    case 'tree:setProfile':
+      return `Drzewo 3D: profil ${a.profile}`;
+    case 'tree:setPalette':
+      return `Drzewo 3D: paleta ${a.palette}`;
+    case 'nav:goto':
+      return `Przejście: ${a.path}`;
+  }
+}
+
+function extractPanelActions(raw: string): { cleanText: string; actions: GeminiPanelAction[] } {
+  const actions: GeminiPanelAction[] = [];
+  const cleanText = raw
+    .replace(/\[\[ACTION:(\{[\s\S]*?\})\]\]/g, (_, jsonStr: string) => {
+      try {
+        const parsed = JSON.parse(jsonStr) as GeminiPanelAction;
+        if (parsed && typeof parsed.type === 'string') actions.push(parsed);
+      } catch {
+        // Ignore malformed action tag
+      }
+      return '';
+    })
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return { cleanText, actions };
+}
 
 interface ChatItem {
   id: string;
   role: 'user' | 'assistant';
   content: string;
+  actions?: string[];
 }
 
 export function GeminiTriggerButton({
@@ -60,6 +101,7 @@ export function GeminiTriggerButton({
 
 export default function GeminiPanelAssistant() {
   const pathname = usePathname() || '/admin';
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatItem[]>([]);
   const [input, setInput] = useState('');
@@ -177,9 +219,9 @@ export default function GeminiPanelAssistant() {
               const ev = JSON.parse(trimmed) as { type?: string; content?: string; error?: string };
               if (ev.type === 'token' && ev.content) {
                 finalReply += ev.content;
-                const snapshot = finalReply;
+                const visible = finalReply.replace(/\[\[ACTION:[\s\S]*$/g, '').trim();
                 setMessages((prev) =>
-                  prev.map((m) => (m.id === assistantId ? { ...m, content: snapshot } : m))
+                  prev.map((m) => (m.id === assistantId ? { ...m, content: visible } : m))
                 );
               } else if (ev.type === 'error' && ev.error) {
                 throw new Error(ev.error);
@@ -192,16 +234,26 @@ export default function GeminiPanelAssistant() {
           }
         }
 
-        if (!finalReply.trim()) {
-          finalReply = 'Brak odpowiedzi z modelu Gemini.';
-          setMessages((prev) =>
-            prev.map((m) => (m.id === assistantId ? { ...m, content: finalReply } : m))
-          );
+        const { cleanText, actions } = extractPanelActions(finalReply);
+        const displayReply = cleanText || (actions.length > 0 ? 'Wykonano polecenie w panelu.' : 'Brak odpowiedzi z modelu Gemini.');
+        const actionLabels: string[] = [];
+        for (const act of actions) {
+          actionLabels.push(formatActionLabel(act));
+          if (act.type === 'nav:goto' && act.path.startsWith('/')) {
+            router.push(act.path);
+          } else {
+            dispatchGeminiAction(act);
+          }
         }
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId ? { ...m, content: displayReply, actions: actionLabels } : m
+          )
+        );
 
         const shouldSpeak = speakOverride ?? voiceReplyEnabled;
-        if (shouldSpeak && finalReply.trim()) {
-          void speakText(finalReply);
+        if (shouldSpeak && displayReply.trim()) {
+          void speakText(displayReply);
         }
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'Nie udało się połączyć z Gemini.';
@@ -431,6 +483,18 @@ export default function GeminiPanelAssistant() {
                 >
                   {m.content || (streaming ? 'Gemini analizuje...' : '')}
                 </div>
+                {m.actions && m.actions.length > 0 && (
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    {m.actions.map((lbl, idx) => (
+                      <span
+                        key={idx}
+                        className="rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-200"
+                      >
+                        ✓ {lbl}
+                      </span>
+                    ))}
+                  </div>
+                )}
                 {m.role === 'assistant' && m.content && !streaming && (
                   <button
                     type="button"

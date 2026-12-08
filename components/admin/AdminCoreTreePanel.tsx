@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { GeminiTriggerButton } from '@/components/ai/GeminiPanelAssistant';
-import { registerGeminiPanelContext, unregisterGeminiPanelContext } from '@/lib/geminiPanelBus';
+import { registerGeminiPanelContext, subscribeGeminiAction, unregisterGeminiPanelContext } from '@/lib/geminiPanelBus';
 
 export interface LiveCoreMetrics {
   visitsThisWeek: number;
@@ -134,6 +134,13 @@ export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveC
   const stageRef = useRef<HTMLDivElement | null>(null);
 
   const pal = PALETTES[paletteKey];
+
+  useEffect(() => {
+    return subscribeGeminiAction((action) => {
+      if (action.type === 'tree:setProfile') setProfile(action.profile);
+      else if (action.type === 'tree:setPalette') setPaletteKey(action.palette);
+    });
+  }, []);
 
   const params: TreeNodeParam[] = useMemo(() => {
     if (profile === 'live') {
