@@ -34,15 +34,15 @@ export const TELEPORADY_OFFERS: TeleporadaOffer[] = [
     sku: 'CML-EKON-FLB',
     specialty: 'flebologia',
     specialtyLabel: 'Flebologia',
-    name: 'Teleporada flebologiczna — omówienie USG Doppler i obrzęków',
+    name: 'E-Wizyta flebologiczna z omówieniem USG Doppler',
     shortDesc:
-      'Konsultacja telefoniczna przy ciężkości i obrzękach nóg, omówienie dotychczasowego wyniku USG Doppler, dobór kompresjoterapii oraz planu leczenia żył (EVLT / CLaCS / skleroterapia).',
+      'Konsultacja telefoniczna przy ciężkości i obrzękach nóg, szczegółowe omówienie wyniku USG Doppler, dobór kompresjoterapii oraz planu leczenia żył (EVLT / CLaCS / skleroterapia).',
     includes: [
       'Analiza objawów żylnych i dotychczasowych wyników badań',
       'Indywidualny plan leczenia lub przygotowania do USG Doppler w klinice',
       'E-recepta na leki flebotropowe lub przeciwzakrzepowe wg wskazań',
     ],
-    priceGrosze: 25000,
+    priceGrosze: 30000,
     durationMin: 20,
   },
   {

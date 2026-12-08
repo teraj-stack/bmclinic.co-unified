@@ -309,13 +309,13 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     id: 'e-wizyta-flebologiczna',
     slug: 'e-wizyta-flebologiczna',
     categorySlug: 'zylaki-naczynka',
-    name: 'E-Wizyta flebologiczna (teleporada telefoniczna)',
-    priceGrosze: 25000,
+    name: 'E-Wizyta flebologiczna z omówieniem USG Doppler',
+    priceGrosze: 30000,
     durationMin: 20,
     seoSummary:
-      'Teleporada przy ciężkości i obrzękach nóg, omówienie wyniku USG Doppler, dobór kompresjoterapii oraz planu leczenia żył (EVLT / CLaCS / skleroterapia).',
+      'Teleporada przy ciężkości i obrzękach nóg, szczegółowe omówienie wyniku USG Doppler, dobór kompresjoterapii oraz planu leczenia żył (EVLT / CLaCS / skleroterapia).',
     fullDescription:
-      'Rozmowa telefoniczna z lekarzem o umówionej godzinie. Analiza objawów żylnych i wyników badań, dobór leczenia zachowawczego lub przygotowanie do USG Doppler i zabiegu w klinice.',
+      'Rozmowa telefoniczna z lekarzem o umówionej godzinie. Analiza objawów żylnych i wyników badań USG Doppler, dobór leczenia zachowawczego lub przygotowanie do zabiegu w klinice.',
   },
   {
     id: 'e-wizyta-chirurgiczna',
