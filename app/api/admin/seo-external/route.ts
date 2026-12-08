@@ -126,11 +126,13 @@ async function fetchGoogleSearchConsole() {
   for (const siteUrl of candidateSites) {
     try {
       const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
+      const quotaProject = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID || '';
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
+          ...(quotaProject ? { 'X-Goog-User-Project': quotaProject } : {}),
         },
         body: JSON.stringify({
           startDate: fmt(startDate),
