@@ -29,7 +29,6 @@ const nextConfig: NextConfig = {
         { source: '/uslugi/medycyna-estetyczna', destination: '/medycyna-estetyczna' },
         { source: '/myskincode-ai', destination: '/myskincode-ai/index.html' },
         { source: '/ai-studio-app', destination: '/ai-studio-app/index.html' },
-        { source: '/chomik', destination: '/chomik/index.html' },
         { source: '/sentinel-shield', destination: '/sentinel-shield/index.html' },
         { source: '/sentinel-toolkit', destination: '/sentinel-toolkit/index.html' },
         { source: '/sentinel-pack', destination: '/sentinel-pack/index.html' },
@@ -37,12 +36,10 @@ const nextConfig: NextConfig = {
       ],
       afterFiles: [],
       fallback: [
-        { source: '/holding/:path((?!assets/|.*\.).*)', destination: '/holding/index.html' },
         { source: '/mcml', destination: '/mcml/index.html' },
         { source: '/mcml/:path*', destination: '/mcml/index.html' },
         { source: '/myskincode-ai/:path((?!bundle/|.*\.).+)', destination: '/myskincode-ai/index.html' },
         { source: '/ai-studio-app/:path((?!bundle/|.*\.).+)', destination: '/ai-studio-app/index.html' },
-        { source: '/chomik/:path((?!assets/|.*\.).+)', destination: '/chomik/index.html' },
         { source: '/sentinel-shield/:path((?!assets/|.*\.).+)', destination: '/sentinel-shield/index.html' },
         { source: '/sentinel-toolkit/:path((?!assets/|.*\.).+)', destination: '/sentinel-toolkit/index.html' },
         { source: '/sentinel-pack/:path((?!assets/|.*\.).+)', destination: '/sentinel-pack/index.html' },
@@ -52,16 +49,32 @@ const nextConfig: NextConfig = {
   },
 
   async headers() {
+    const isProd = process.env.NODE_ENV === 'production';
     return [
       {
         source: '/(.*)',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-DNS-Prefetch-Control', value: 'on' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
+            key: 'Permissions-Policy',
+            value: 'camera=(self), microphone=(self), geolocation=(), payment=(self)',
+          },
+          ...(isProd
+            ? [
+                {
+                  key: 'Strict-Transport-Security',
+                  value: 'max-age=63072000; includeSubDomains; preload',
+                },
+              ]
+            : []),
+          {
             key: 'Content-Security-Policy',
-            value:
-              "frame-ancestors 'self' http://localhost:3000 http://127.0.0.1:3000 http://localhost:3022 http://127.0.0.1:3022 http://localhost:3500 http://127.0.0.1:3500 http://10.241.18.12:3000 http://10.241.18.12:3022 http://10.241.18.12:3030 http://172.20.10.13:3000 http://172.20.10.13:3022 https://*.trycloudflare.com",
+            value: isProd
+              ? "frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+              : "frame-ancestors 'self' http://localhost:3000 http://127.0.0.1:3000 http://localhost:3022 http://127.0.0.1:3022 http://localhost:3500 http://127.0.0.1:3500 http://10.241.18.12:3000 http://10.241.18.12:3022 http://10.241.18.12:3030 http://172.20.10.13:3000 http://172.20.10.13:3022 https://*.trycloudflare.com",
           },
         ],
       },

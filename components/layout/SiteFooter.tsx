@@ -147,6 +147,11 @@ export default function SiteFooter() {
                     </Link>
                   </li>
                   <li>
+                    <Link href="/relaks" className="site-footer-link transition">
+                      Strefa Spokoju (Relaks w poczekalni)
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/faq" className="site-footer-link transition">
                       FAQ — Pytania pacjentów
                     </Link>

@@ -14,17 +14,20 @@ export interface PatientSessionUser {
   role: 'PATIENT';
 }
 
-function getSecret(): string {
-  return (
-    process.env.NEXTAUTH_SECRET ||
-    process.env.PATIENT_SESSION_SECRET ||
-    'bm-clinic-local-patient-session-secret'
-  );
+function getSecret(): string | null {
+  const configured = process.env.NEXTAUTH_SECRET || process.env.PATIENT_SESSION_SECRET;
+  if (configured) return configured;
+  if (process.env.NODE_ENV === 'production') return null;
+  return 'bm-clinic-local-patient-session-secret';
 }
 
 export function signPatientSession(user: PatientSessionUser): string {
+  const secret = getSecret();
+  if (!secret) {
+    throw new Error('Brak skonfigurowanego sekretu sesji (NEXTAUTH_SECRET / PATIENT_SESSION_SECRET).');
+  }
   const payload = Buffer.from(JSON.stringify(user), 'utf8').toString('base64url');
-  const sig = crypto.createHmac('sha256', getSecret()).update(payload).digest('base64url');
+  const sig = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
   return `${payload}.${sig}`;
 }
 
@@ -32,7 +35,9 @@ export function verifyPatientSessionToken(raw: string | undefined): PatientSessi
   if (!raw || !raw.includes('.')) return null;
   const [payload, sig] = raw.split('.');
   if (!payload || !sig) return null;
-  const expected = crypto.createHmac('sha256', getSecret()).update(payload).digest('base64url');
+  const secret = getSecret();
+  if (!secret) return null;
+  const expected = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
   const a = Buffer.from(sig);
   const b = Buffer.from(expected);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;

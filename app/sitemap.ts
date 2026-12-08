@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/rezerwacja`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/sklep`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/blog`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${BASE_URL}/relaks`, changeFrequency: 'monthly', priority: 0.6 },
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((slug) => ({

@@ -4,10 +4,12 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import EmailProvider from 'next-auth/providers/email';
 import { PrismaAdapter } from '@auth/prisma-adapter';
 import { prisma } from './prisma';
+import { verifyFirebaseGoogleIdToken } from './firebaseTokenVerify';
 
 export const AUTH_SECRET = process.env.NEXTAUTH_SECRET;
 
 const DEFAULT_ADMIN_EMAILS = [
+  'mlasers0110@gmail.com',
   'mlasers0110@icloud.com',
   'admin@bmclinic.co',
   'kontakt@bmclinic.co',
@@ -158,6 +160,43 @@ export const authOptions: NextAuthOptions = {
             resolvedRole === 'ADMIN'
               ? 'Administrator BM Clinic'
               : 'dr Jan Bujok',
+          role: resolvedRole,
+        };
+      },
+    }),
+    CredentialsProvider({
+      id: 'firebase-google',
+      name: 'Logowanie przez Google (Firebase)',
+      credentials: {
+        idToken: { label: 'Firebase ID Token', type: 'text' },
+      },
+      async authorize(credentials) {
+        const idToken = credentials?.idToken?.trim();
+        if (!idToken) return null;
+
+        const verified = await verifyFirebaseGoogleIdToken(idToken);
+        if (!verified) return null;
+
+        const adminEmails = getAllowedAdminEmails();
+        const doctorEmails = getAllowedDoctorEmails();
+
+        let resolvedRole: 'ADMIN' | 'DOCTOR' | 'PATIENT' = 'PATIENT';
+        if (adminEmails.has(verified.email)) {
+          resolvedRole = 'ADMIN';
+        } else if (doctorEmails.has(verified.email)) {
+          resolvedRole = 'DOCTOR';
+        }
+
+        return {
+          id: `firebase-${verified.uid}`,
+          email: verified.email,
+          name:
+            verified.name ||
+            (resolvedRole === 'ADMIN'
+              ? 'Administrator BM Clinic'
+              : resolvedRole === 'DOCTOR'
+                ? 'Lekarz BM Clinic'
+                : verified.email),
           role: resolvedRole,
         };
       },

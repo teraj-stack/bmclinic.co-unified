@@ -42,6 +42,7 @@ import {
   Activity,
   Gauge,
   GitBranch,
+  Layers,
 } from 'lucide-react';
 import {
   db,
@@ -88,9 +89,12 @@ import {
   type TaskOptimizationPatch,
 } from './components/AIWorkOptimizerAndMalwareView';
 import { ClinicEquipmentView } from './components/ClinicEquipmentView';
+import { WindowParallaxToolView } from './components/WindowParallaxToolView';
 import {
   createInitialDemoDevices,
   createInitialDemoTreatments,
+  upgradeOrEnrichClinicDevices,
+  mergeMissingCatalogDevices,
   type ClinicDeviceRecord,
   type ClinicTreatmentRecord,
 } from './lib/clinicModels';
@@ -345,6 +349,7 @@ export default function App() {
     | 'kanban'
     | 'calendar'
     | 'clinic_devices'
+    | 'parallax_studio'
     | 'analytics'
     | 'ai_security'
     | 'team';
@@ -357,6 +362,7 @@ export default function App() {
       'kanban',
       'calendar',
       'clinic_devices',
+      'parallax_studio',
       'analytics',
       'ai_security',
       'team',
@@ -456,7 +462,7 @@ export default function App() {
     {
       id: 'scalenie-3016',
       name: 'Raport Wdrożeniowy & Scalenie (:3016)',
-      description: 'Kompletne drzewo scalenia Chronos Vault + BM Clinic + BM Holding (grupy kompletne i braki)',
+      description: 'Kompletne drzewo scalenia Chronos Vault + BM Clinic (grupy kompletne i braki)',
       taskCount: 17,
       updatedAt: '',
       notes: '',
@@ -675,7 +681,9 @@ export default function App() {
   const [clinicDevices, setClinicDevices] = useState<ClinicDeviceRecord[]>(() => {
     try {
       const cached = localStorage.getItem('chronos_offline_clinic_devices');
-      return cached ? JSON.parse(cached) : createInitialDemoDevices();
+      if (!cached) return createInitialDemoDevices();
+      const parsed = JSON.parse(cached);
+      return upgradeOrEnrichClinicDevices(parsed).devices;
     } catch {
       return createInitialDemoDevices();
     }
@@ -910,7 +918,7 @@ export default function App() {
       if (Array.isArray(snap.lists) && snap.lists.length > 0) setLists(snap.lists);
       if (Array.isArray(snap.rawTasks)) setRawTasks(prev => [...prev.filter(t => t.listId === TASKKILL_LIST_ID), ...snap.rawTasks!.filter(t => t.listId !== TASKKILL_LIST_ID)]);
       if (Array.isArray(snap.clinicDevices) && snap.clinicDevices.length > 0)
-        setClinicDevices(snap.clinicDevices);
+        setClinicDevices(upgradeOrEnrichClinicDevices(snap.clinicDevices).devices);
       if (Array.isArray(snap.clinicTreatments) && snap.clinicTreatments.length > 0)
         setClinicTreatments(snap.clinicTreatments);
       if (Array.isArray(snap.seoAssets) && snap.seoAssets.length > 0) setSeoAssets(snap.seoAssets);
@@ -2354,6 +2362,12 @@ export default function App() {
       lastServiceDate: draft.lastServiceDate.slice(0, 32),
       nextServiceDate: draft.nextServiceDate.slice(0, 32),
       wearNotes: draft.wearNotes.slice(0, 1000),
+      category: draft.category,
+      technologySummary: draft.technologySummary,
+      parameterRanges: draft.parameterRanges,
+      handpiecesSummary: draft.handpiecesSummary,
+      indicationsSummary: draft.indicationsSummary,
+      sourceDocument: draft.sourceDocument,
       ownerId: canCloud && user ? user.uid : 'local_owner',
       collaboratorEmails: collabs,
     };
@@ -2437,6 +2451,17 @@ export default function App() {
           : existing.nextServiceDate,
       wearNotes:
         patch.wearNotes !== undefined ? patch.wearNotes.slice(0, 1000) : existing.wearNotes,
+      category: patch.category !== undefined ? patch.category : existing.category,
+      technologySummary:
+        patch.technologySummary !== undefined ? patch.technologySummary : existing.technologySummary,
+      parameterRanges:
+        patch.parameterRanges !== undefined ? patch.parameterRanges : existing.parameterRanges,
+      handpiecesSummary:
+        patch.handpiecesSummary !== undefined ? patch.handpiecesSummary : existing.handpiecesSummary,
+      indicationsSummary:
+        patch.indicationsSummary !== undefined ? patch.indicationsSummary : existing.indicationsSummary,
+      sourceDocument:
+        patch.sourceDocument !== undefined ? patch.sourceDocument : existing.sourceDocument,
     };
 
     setClinicDevices((prev) => prev.map((d) => (d.id === deviceId ? updated : d)));
@@ -2473,6 +2498,16 @@ export default function App() {
         handleFirestoreError(err, OperationType.UPDATE, `clinicDevices/${deviceId}`);
       }
     }
+  };
+
+  const handleSyncPdfClinicCatalog = async (): Promise<number> => {
+    let addedCount = 0;
+    setClinicDevices((prev) => {
+      const merged = mergeMissingCatalogDevices(prev);
+      addedCount = merged.addedCount;
+      return merged.devices;
+    });
+    return addedCount;
   };
 
   const handleDeleteClinicDevice = async (deviceId: string) => {
@@ -3124,6 +3159,17 @@ export default function App() {
           </button>
           <button
             type="button"
+            onClick={() => setActiveView('parallax_studio')}
+            className={`hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 pb-0.5 ${
+              activeView === 'parallax_studio'
+                ? 'text-slate-900 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-600 dark:decoration-sky-400 font-semibold'
+                : ''
+            }`}
+          >
+            🪟 Paralaksa Oknem
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveView('analytics')}
             className={`hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 pb-0.5 ${
               activeView === 'analytics'
@@ -3146,25 +3192,11 @@ export default function App() {
             ← Wróć do menu
           </a>
           <a
-            href="/holding/"
-            className="hidden xl:inline-flex items-center px-2.5 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/60 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 whitespace-nowrap shrink-0"
-            title="Otwórz panel BM Holding"
-          >
-            Holding ↗
-          </a>
-          <a
             href="/taskkill/?map=scalenie-3016"
             className="hidden lg:inline-flex items-center px-2.5 py-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300 border border-indigo-300/60 dark:border-indigo-700/60 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 whitespace-nowrap shrink-0"
             title="Otwórz pełnoekranowe drzewo raportu wdrożeniowego"
           >
             Drzewo (:3016) ↗
-          </a>
-          <a
-            href="/chomik/"
-            className="hidden xl:inline-flex items-center px-2.5 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/60 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 whitespace-nowrap shrink-0"
-            title="Otwórz Chomik × MediaPipe 3D Camera Studio w głównym projekcie"
-          >
-            Chomik × 3D ↗
           </a>
           <button
             type="button"
@@ -3425,6 +3457,21 @@ export default function App() {
               </button>
               <button
                 type="button"
+                onClick={() => setActiveView('parallax_studio')}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-xs font-medium transition-colors ${
+                  activeView === 'parallax_studio'
+                    ? 'border-blue-600 dark:border-sky-400 bg-blue-50/70 dark:bg-sky-950/40 text-slate-900 dark:text-white'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
+                  <span className="truncate">Paralaksa Oknem (3D Studio)</span>
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              </button>
+              <button
+                type="button"
                 onClick={() => setActiveView('team')}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-xs font-medium transition-colors ${
                   activeView === 'team'
@@ -3532,6 +3579,7 @@ export default function App() {
               { id: 'kanban', label: 'Tablica Kanban' },
               { id: 'calendar', label: 'Kalendarz Tygodniowy' },
               { id: 'clinic_devices', label: 'Grafiki Urządzeń' },
+              { id: 'parallax_studio', label: '🪟 Paralaksa Oknem' },
               { id: 'analytics', label: 'Analityka i Eksport' },
               { id: 'ai_security', label: 'Audyt AI i Skaner' },
               { id: 'team', label: 'Zespół i E2EE' },
@@ -4171,8 +4219,11 @@ export default function App() {
               onDeleteTreatment={handleDeleteClinicTreatment}
               onLogTreatmentWearToDevice={handleLogTreatmentWearToDevice}
               onPromoteTreatmentToTask={handlePromoteTreatmentToTask}
+              onSyncPdfCatalog={handleSyncPdfClinicCatalog}
             />
           )}
+
+          {activeView === 'parallax_studio' && <WindowParallaxToolView />}
 
           {activeView === 'analytics' && (
             <AnalyticsAndReportsView

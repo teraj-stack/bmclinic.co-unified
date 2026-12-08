@@ -14,6 +14,11 @@ interface SnapshotData {
     coveredCount: number;
     uncoveredCount: number;
     weightedCoveragePct: number;
+    avgReadabilityScore: number;
+    avgWordsPerSentence: number;
+    avgComplexWordPct: number;
+    avgAeoReadinessScore: number;
+    totalWordsAllArticles: number;
     totalViews: number;
     totalCtaClicks: number;
     totalBookings: number;
@@ -99,6 +104,82 @@ export function AdminEffectivenessAndArticlesClient({
   const [chatBusy, setChatBusy] = useState(false);
   const [publishBusy, setPublishBusy] = useState(false);
   const [lastPublishedUrl, setLastPublishedUrl] = useState<string | null>(null);
+  const [optimizingSlug, setOptimizingSlug] = useState<string | null>(null);
+  const [externalBusy, setExternalBusy] = useState(false);
+  const [externalAuditPath, setExternalAuditPath] = useState<string>('/blog');
+  const [externalSeoData, setExternalSeoData] = useState<{
+    checkedAt: string;
+    pageSpeed: {
+      ok: boolean;
+      source?: string;
+      targetUrl: string;
+      error?: string;
+      scores?: { seo: number | null; performance: number | null; accessibility: number | null; bestPractices: number | null };
+      cwv?: { lcp: string | null; cls: string | null; fcp: string | null; tbt: string | null };
+      failedSeoAudits?: string[];
+    };
+    googleSuggest: {
+      source: string;
+      totalFetched: number;
+      coveredInBlogCount: number;
+      coveragePct: number;
+      groups: Array<{ seed: string; suggestions: Array<{ phrase: string; covered: boolean }> }>;
+    };
+    googleSearchConsole: {
+      connected: boolean;
+      reason?: string;
+      source?: string;
+      dateRange?: string;
+      totalClicks?: number;
+      totalImpressions?: number;
+      avgCtrPct?: number;
+      avgPosition?: number | null;
+      topQueries?: Array<{ query: string; clicks: number; impressions: number; ctrPct: number; position: number }>;
+    };
+  } | null>(null);
+
+  const runExternalSeoAudit = async () => {
+    setExternalBusy(true);
+    setStatusBanner(null);
+    try {
+      const res = await fetch(`/api/admin/seo-external?path=${encodeURIComponent(externalAuditPath)}`);
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Błąd pobierania danych zewnętrznych Google.');
+      setExternalSeoData(data);
+    } catch (err) {
+      setStatusBanner({ tone: 'err', text: (err as Error).message || 'Nie udało się pobrać danych zewnętrznych.' });
+    } finally {
+      setExternalBusy(false);
+    }
+  };
+
+  const handleOptimizeArticleWithGemini = async (art: EditorialArticleItem) => {
+    setOptimizingSlug(art.slug);
+    setStatusBanner(null);
+    try {
+      const res = await fetch('/api/admin/articles-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'optimize_article', slug: art.slug, autoSave: false }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Błąd optymalizacji Gemini Flash.');
+      setDraftSlug(data.draft.slug);
+      setDraftTitle(data.draft.title);
+      setDraftDescription(data.draft.description);
+      setDraftTargetRoute(data.draft.targetRoute);
+      setDraftKeywordsText((data.draft.keywords || []).join(', '));
+      setDraftContent(data.draft.content);
+      setStatusBanner({
+        tone: 'ok',
+        text: `Gemini 2.5 Flash zoptymalizował „${art.title}”: Czytelność ${data.before.readabilityScore} → ${data.after.readabilityScore}/100, AEO/SEO ${data.before.aeoReadinessScore} → ${data.after.aeoReadinessScore}/100. Wersja robocza wczytana do edytora poniżej.`,
+      });
+    } catch (err) {
+      setStatusBanner({ tone: 'err', text: (err as Error).message || 'Nie udało się zoptymalizować artykułu.' });
+    } finally {
+      setOptimizingSlug(null);
+    }
+  };
   const [statusBanner, setStatusBanner] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
 
   const [messages, setMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string; provider?: string }>>([
@@ -417,54 +498,357 @@ export function AdminEffectivenessAndArticlesClient({
         </div>
       )}
 
-      {/* 1. KARTY KPI EFEKTYWNOŚCI DZIAŁAŃ I PUBLIKACJI */}
+      {/* 1. KARTY KPI — RZECZYWISTE METRYKI (ZERO DANYCH DEMO) */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Pokrycie potencjału wyszukiwań</p>
+          <p className="text-xs opacity-70">Czytelność i prostota języka (0–100)</p>
           <p className="mt-1.5 text-2xl font-bold text-emerald-300">
-            {snapshot.summary.weightedCoveragePct}%
+            {snapshot.summary.avgReadabilityScore}{' '}
+            <span className="text-sm font-normal opacity-70">/ 100</span>
           </p>
           <p className="mt-1 text-[11px] opacity-70">
-            {snapshot.summary.coveredCount} z {snapshot.summary.totalKeywords} fraz pacjentek pokrytych
+            Śr. {snapshot.summary.avgWordsPerSentence} słów/zdanie · {snapshot.summary.avgComplexWordPct}% trudnych słów (FOG-PL)
           </p>
         </div>
         <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Czytelność publikacji (/blog)</p>
+          <p className="text-xs opacity-70">Gotowość AEO / Struktura SEO (0–100)</p>
+          <p className="mt-1.5 text-2xl font-bold text-amber-300">
+            {snapshot.summary.avgAeoReadinessScore}{' '}
+            <span className="text-sm font-normal opacity-70">/ 100</span>
+          </p>
+          <p className="mt-1 text-[11px] opacity-70">
+            Nagłówki H2/H3, meta, listy, FAQ i CTA ({snapshot.summary.articlesCount} art. MDX)
+          </p>
+        </div>
+        <div className="glass-card p-4">
+          <p className="text-xs opacity-70">Pokrycie słownika fraz gabinetowych</p>
+          <p className="mt-1.5 text-2xl font-bold text-sky-300">
+            {snapshot.summary.coveredCount} / {snapshot.summary.totalKeywords}{' '}
+            <span className="text-sm font-normal opacity-75">({snapshot.summary.weightedCoveragePct}%)</span>
+          </p>
+          <p className="mt-1 text-[11px] opacity-70">
+            Własna lista pytań z gabinetu (nie jest to udział w całym Google)
+          </p>
+        </div>
+        <div className="glass-card p-4">
+          <p className="text-xs opacity-70">Zarejestrowane odsłony (/blog)</p>
           <p className="mt-1.5 text-2xl font-bold">{snapshot.summary.totalViews}</p>
           <p className="mt-1 text-[11px] opacity-70">
-            {snapshot.summary.articlesCount} aktywnych artykułów MDX
+            Rzeczywisty licznik lokalny (bez sztucznych liczb startowych)
           </p>
         </div>
         <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Przejścia na ścieżki zabiegowe (CTR)</p>
-          <p className="mt-1.5 text-2xl font-bold text-amber-300">
-            {snapshot.summary.avgCtrPct}%
+          <p className="text-xs opacity-70">Kliknięcia CTA i rezerwacje z treści</p>
+          <p className="mt-1.5 text-2xl font-bold">
+            {snapshot.summary.totalCtaClicks}{' '}
+            <span className="text-sm font-normal opacity-70">/ {snapshot.summary.totalBookings} rez.</span>
           </p>
           <p className="mt-1 text-[11px] opacity-70">
-            {snapshot.summary.totalCtaClicks} kliknięć w karty procedur
-          </p>
-        </div>
-        <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Konwersje do rezerwacji z treści</p>
-          <p className="mt-1.5 text-2xl font-bold text-sky-300">
-            {snapshot.summary.totalBookings}
-          </p>
-          <p className="mt-1 text-[11px] opacity-70">
-            Bezpośrednie przejścia do /rezerwacja
-          </p>
-        </div>
-        <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Struktura zapytań pacjentek</p>
-          <p className="mt-1.5 text-lg font-bold">
-            {snapshot.toneBreakdown.samokrytyczna} samokryt. · {snapshot.toneBreakdown.potocznaObjawowa} objaw.
-          </p>
-          <p className="mt-1 text-[11px] opacity-70">
-            Tylko {snapshot.toneBreakdown.proceduralna} fraza czysto zabiegowa!
+            CTR lokalny: {snapshot.summary.avgCtrPct}% · pełny ruch organiczny w GSC/Semrush
           </p>
         </div>
       </section>
 
-      {/* 2. POKRYCIE W 4 KLASTRACH KLINICZNYCH + LUKI O NAJWYŻSZYM PRIORYTECIE */}
+      <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[11px] opacity-80 leading-relaxed">
+        <strong>Metodologia pomiaru (Semrush SEO/AEO + polski indeks czytelności FOG-PL):</strong>{' '}
+        <strong>Czytelność (0–100)</strong> liczy rzeczywistą prostotę języka każdego artykułu (długość zdań + odsetek trudnych słów 4+ sylabowych, cel: ≥60).{' '}
+        <strong>Gotowość AEO (0–100)</strong> sprawdza strukturę ważną dla Google i silników AI (tytuł, opis meta, nagłówki H2/H3, listy, pytania FAQ, głębia ≥550 słów, CTA).{' '}
+        <strong>Pokrycie fraz</strong> dotyczy wyłącznie naszej lokalnej listy {snapshot.summary.totalKeywords} zapytań pacjentów — rzeczywisty udział w rynku wyszukiwań sprawdza się w Google Search Console / Semrush.
+      </div>
+
+      {/* 1B. KARTA ZEWNĘTRZNEGO AUDYTU LIVE (GOOGLE PAGESPEED + GOOGLE SUGGEST + STATUS SEMRUSH/GSC) */}
+      <section className="glass-card p-5 space-y-4 border border-sky-400/25">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Dane zewnętrzne LIVE (Google)
+              </span>
+              {externalSeoData?.checkedAt && (
+                <span className="text-[11px] opacity-65">
+                  Ostatni odczyt: {new Date(externalSeoData.checkedAt).toLocaleTimeString('pl-PL')}
+                </span>
+              )}
+            </div>
+            <h2 className="mt-1 text-lg font-semibold">
+              Weryfikacja na żywo: Google PageSpeed Insights (Lighthouse) &amp; Google Suggest PL
+            </h2>
+            <p className="text-xs opacity-75">
+              Pobiera realne wyniki techniczne SEO, Core Web Vitals i żywe podpowiedzi pacjentów bezpośrednio z serwerów Google — bez danych szacunkowych.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <select
+              value={externalAuditPath}
+              onChange={(e) => setExternalAuditPath(e.target.value)}
+              aria-label="Ścieżka do audytu Google PageSpeed"
+              className="rounded-xl border border-white/15 bg-black/30 px-3 py-2 text-xs text-white"
+            >
+              <option value="/blog">www.bmclinic.co/blog</option>
+              <option value="/">www.bmclinic.co/ (główna)</option>
+              <option value="/medycyna-estetyczna">www.bmclinic.co/medycyna-estetyczna</option>
+              <option value="/proktologia">www.bmclinic.co/proktologia</option>
+              <option value="/flebologia">www.bmclinic.co/flebologia</option>
+              <option value="/chirurgia">www.bmclinic.co/chirurgia</option>
+            </select>
+            <button
+              type="button"
+              disabled={externalBusy}
+              onClick={() => void runExternalSeoAudit()}
+              className="rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-50 px-4 py-2 text-xs font-bold text-slate-950 transition cursor-pointer whitespace-nowrap"
+            >
+              {externalBusy ? 'Łączę z Google (10–25 s)…' : 'Pobierz audyt na żywo →'}
+            </button>
+          </div>
+        </div>
+
+        {!externalSeoData ? (
+          <div className="grid gap-3 md:grid-cols-3 text-xs">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <p className="font-semibold text-emerald-300">Google PageSpeed Insights v5</p>
+              <p className="mt-1 text-[11px] opacity-75">Darmowe, bez klucza — mierzy na żywo SEO, LCP, CLS i błędy Lighthouse Mobile dla wybranej podstrony.</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <p className="font-semibold text-emerald-300">Google Suggest PL</p>
+              <p className="mt-1 text-[11px] opacity-75">Darmowe, bez klucza — sprawdza żywe autouzupełnienia pacjentów w Google Polska względem artykułów bloga.</p>
+            </div>
+            <div className="rounded-xl border border-sky-400/25 bg-sky-500/10 p-3">
+              <p className="font-semibold text-sky-200">Google Search Console (28 dni)</p>
+              <p className="mt-1 text-[11px] opacity-80">Darmowe, oficjalne dane Google — po dodaniu <code className="font-mono">GSC_SERVICE_ACCOUNT_JSON</code> w Vercel pobiera kliknięcia, wyświetlenia, CTR i top frazy.</p>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="grid gap-4 lg:grid-cols-2">
+              {/* Google PageSpeed Insights v5 */}
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-sky-300">
+                      {externalSeoData.pageSpeed.source || 'Google PageSpeed Insights v5'}
+                    </p>
+                    <p className="text-[11px] opacity-65 font-mono truncate">
+                      {externalSeoData.pageSpeed.targetUrl}
+                    </p>
+                  </div>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                      externalSeoData.pageSpeed.ok
+                        ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+                        : 'bg-rose-500/20 text-rose-200 border border-rose-400/40'
+                    }`}
+                  >
+                    {externalSeoData.pageSpeed.ok ? 'LIVE OK' : 'BŁĄD / LIMIT'}
+                  </span>
+                </div>
+
+                {externalSeoData.pageSpeed.ok && externalSeoData.pageSpeed.scores ? (
+                  <>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {(
+                        [
+                          ['SEO', externalSeoData.pageSpeed.scores.seo],
+                          ['Performance', externalSeoData.pageSpeed.scores.performance],
+                          ['Accessibility', externalSeoData.pageSpeed.scores.accessibility],
+                          ['Best Practices', externalSeoData.pageSpeed.scores.bestPractices],
+                        ] as const
+                      ).map(([label, val]) => (
+                        <div key={label} className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                          <div className="text-[10px] uppercase tracking-wider opacity-70">{label}</div>
+                          <div
+                            className={`mt-1 text-xl font-bold font-mono ${
+                              val === null
+                                ? 'text-slate-400'
+                                : val >= 90
+                                  ? 'text-emerald-300'
+                                  : val >= 50
+                                    ? 'text-amber-300'
+                                    : 'text-rose-300'
+                            }`}
+                          >
+                            {val !== null ? `${val}` : '—'}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {externalSeoData.pageSpeed.cwv && (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                        <div className="rounded-lg bg-black/20 px-2.5 py-1.5 border border-white/5">
+                          <span className="opacity-65">LCP: </span>
+                          <strong className="font-mono">{externalSeoData.pageSpeed.cwv.lcp || '—'}</strong>
+                        </div>
+                        <div className="rounded-lg bg-black/20 px-2.5 py-1.5 border border-white/5">
+                          <span className="opacity-65">CLS: </span>
+                          <strong className="font-mono">{externalSeoData.pageSpeed.cwv.cls || '—'}</strong>
+                        </div>
+                        <div className="rounded-lg bg-black/20 px-2.5 py-1.5 border border-white/5">
+                          <span className="opacity-65">FCP: </span>
+                          <strong className="font-mono">{externalSeoData.pageSpeed.cwv.fcp || '—'}</strong>
+                        </div>
+                        <div className="rounded-lg bg-black/20 px-2.5 py-1.5 border border-white/5">
+                          <span className="opacity-65">TBT: </span>
+                          <strong className="font-mono">{externalSeoData.pageSpeed.cwv.tbt || '—'}</strong>
+                        </div>
+                      </div>
+                    )}
+
+                    {externalSeoData.pageSpeed.failedSeoAudits && externalSeoData.pageSpeed.failedSeoAudits.length > 0 ? (
+                      <div className="rounded-lg border border-amber-400/30 bg-amber-500/10 p-2.5 text-[11px] text-amber-100">
+                        <strong>Uwagi SEO z Lighthouse:</strong>{' '}
+                        {externalSeoData.pageSpeed.failedSeoAudits.join(' · ')}
+                      </div>
+                    ) : (
+                      <div className="rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-[11px] text-emerald-200">
+                        ✓ Wszystkie kluczowe audyty techniczne SEO w Google Lighthouse zaliczone.
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-xs text-rose-200">
+                    {externalSeoData.pageSpeed.error || 'Nie udało się odczytać wyników Google PageSpeed Insights.'}
+                  </p>
+                )}
+              </div>
+
+              {/* Google Suggest PL Live */}
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-emerald-300">
+                      {externalSeoData.googleSuggest.source}
+                    </p>
+                    <p className="text-[11px] opacity-70">
+                      Pokrycie żywych zapytań pacjentów z Google:{ ' '}
+                      <strong>
+                        {externalSeoData.googleSuggest.coveredInBlogCount} / {externalSeoData.googleSuggest.totalFetched} ({externalSeoData.googleSuggest.coveragePct}%)
+                      </strong>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="max-h-48 overflow-y-auto space-y-2 pr-1">
+                  {externalSeoData.googleSuggest.groups.map((grp) => (
+                    <div key={grp.seed} className="rounded-lg border border-white/10 bg-black/20 p-2.5 space-y-1.5">
+                      <div className="text-[11px] font-semibold text-white/90">
+                        Zapytanie bazowe: „{grp.seed}”
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {grp.suggestions.length === 0 ? (
+                          <span className="text-[11px] opacity-55">Brak podpowiedzi</span>
+                        ) : (
+                          grp.suggestions.map((sug) => (
+                            <button
+                              key={sug.phrase}
+                              type="button"
+                              onClick={() => {
+                                if (!selectedPhrases.includes(sug.phrase)) {
+                                  setSelectedPhrases((prev) => [...prev, sug.phrase]);
+                                }
+                              }}
+                              title={sug.covered ? 'Pokryte w artykułach bloga' : 'Kliknij, aby dodać lukę do fraz dla AI'}
+                              className={`rounded-md px-2 py-0.5 text-[10px] font-medium border transition cursor-pointer ${
+                                sug.covered
+                                  ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
+                                  : 'border-amber-400/40 bg-amber-500/15 text-amber-100 hover:bg-amber-500/25'
+                              }`}
+                            >
+                              {sug.covered ? '✓ ' : '+ '}
+                              {sug.phrase}
+                            </button>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Google Search Console Live Analytics (28 dni) */}
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-3 text-xs">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-semibold text-sky-300">
+                    {externalSeoData.googleSearchConsole.source || 'Google Search Console (bmclinic.co)'}
+                  </p>
+                  {externalSeoData.googleSearchConsole.dateRange && (
+                    <p className="text-[11px] opacity-65 font-mono">
+                      Okres: {externalSeoData.googleSearchConsole.dateRange}
+                    </p>
+                  )}
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    externalSeoData.googleSearchConsole.connected
+                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+                      : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+                  }`}
+                >
+                  {externalSeoData.googleSearchConsole.connected ? 'GSC LIVE OK' : 'WYMAGA GSC_SERVICE_ACCOUNT_JSON'}
+                </span>
+              </div>
+
+              {externalSeoData.googleSearchConsole.connected ? (
+                <div className="space-y-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                      <div className="text-[10px] uppercase opacity-70">Kliknięcia (28 dni)</div>
+                      <div className="mt-1 text-lg font-bold font-mono text-emerald-300">
+                        {externalSeoData.googleSearchConsole.totalClicks ?? 0}
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                      <div className="text-[10px] uppercase opacity-70">Wyświetlenia</div>
+                      <div className="mt-1 text-lg font-bold font-mono text-sky-300">
+                        {externalSeoData.googleSearchConsole.totalImpressions ?? 0}
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                      <div className="text-[10px] uppercase opacity-70">Średni CTR</div>
+                      <div className="mt-1 text-lg font-bold font-mono">
+                        {externalSeoData.googleSearchConsole.avgCtrPct ?? 0}%
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                      <div className="text-[10px] uppercase opacity-70">Śr. pozycja</div>
+                      <div className="mt-1 text-lg font-bold font-mono text-amber-300">
+                        {externalSeoData.googleSearchConsole.avgPosition ?? '—'}
+                      </div>
+                    </div>
+                  </div>
+
+                  {externalSeoData.googleSearchConsole.topQueries && externalSeoData.googleSearchConsole.topQueries.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {externalSeoData.googleSearchConsole.topQueries.map((q) => (
+                        <button
+                          key={q.query}
+                          type="button"
+                          onClick={() => {
+                            if (!selectedPhrases.includes(q.query)) {
+                              setSelectedPhrases((prev) => [...prev, q.query]);
+                            }
+                          }}
+                          className="rounded-lg border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20 px-2.5 py-1 text-[11px] text-sky-100 cursor-pointer"
+                          title="Kliknij, aby dodać prawdziwą frazę z Google Search Console do generatora AI"
+                        >
+                          <strong>{q.query}</strong> · {q.clicks} klik. / {q.impressions} wyśw. (poz. {q.position})
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <p className="text-[11px] opacity-80">{externalSeoData.googleSearchConsole.reason}</p>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+
+            {/* 2. POKRYCIE W 4 KLASTRACH KLINICZNYCH + LUKI O NAJWYŻSZYM PRIORYTECIE */}
       <section className="grid gap-5 lg:grid-cols-2">
         <div className="glass-card p-5 space-y-4">
           <div>
@@ -546,18 +930,47 @@ export function AdminEffectivenessAndArticlesClient({
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] opacity-80">
-                    <span>
-                      Odsłony: <strong>{art.metrics.views}</strong> · Kliknięcia zabiegu:{' '}
-                      <strong>{art.metrics.ctaClicks}</strong> ({ctr}%) · Rezerwacje:{' '}
-                      <strong className="text-emerald-300">{art.metrics.bookingTransitions}</strong>
+                    <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span>
+                        Czytelność:{' '}
+                        <strong
+                          className={
+                            art.readability.readabilityScore >= 60
+                              ? 'text-emerald-300'
+                              : 'text-amber-300'
+                          }
+                        >
+                          {art.readability.readabilityScore}/100
+                        </strong>{' '}
+                        ({art.readability.avgWordsPerSentence} sł./zd.)
+                      </span>
+                      <span>
+                        · AEO/SEO: <strong className="text-sky-300">{art.readability.aeoReadinessScore}/100</strong>
+                      </span>
+                      <span>
+                        · Słowa: <strong>{art.wordCount}</strong>
+                      </span>
+                      <span>
+                        · Odsłony: <strong>{art.metrics.views}</strong> · CTA: <strong>{art.metrics.ctaClicks}</strong> ({ctr}%) · Rez.: <strong>{art.metrics.bookingTransitions}</strong>
+                      </span>
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => loadArticleIntoStudio(art)}
-                      className="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 font-semibold text-sky-200 hover:bg-sky-500/25"
-                    >
-                      Edytuj / Rozwiń z AI
-                    </button>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        disabled={optimizingSlug === art.slug}
+                        onClick={() => void handleOptimizeArticleWithGemini(art)}
+                        className="rounded-lg border border-amber-400/45 bg-amber-500/20 px-2.5 py-1 font-semibold text-amber-200 hover:bg-amber-500/30 disabled:opacity-50"
+                      >
+                        {optimizingSlug === art.slug ? 'Optymalizuję…' : '✨ Ulepsz (Gemini Flash)'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => loadArticleIntoStudio(art)}
+                        className="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 font-semibold text-sky-200 hover:bg-sky-500/25"
+                      >
+                        Edytuj
+                      </button>
+                    </div>
                   </div>
                 </div>
               );

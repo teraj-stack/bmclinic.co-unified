@@ -462,7 +462,7 @@
 
     var rimCss = rimOn
       ? (
-          'button:not(#bmHapticWidget *):not(.rounded-full):not([class*="rounded-full"]):not([aria-label="Otwórz menu"]):not([class*="h-8 w-8"]):not([class*="h-9 w-9"]),' +
+          'button:not(#bmHapticWidget *):not(.brand):not(.bm-lp-kafel):not(.bm-lp-lang-btn):not([data-no-rim]):not([aria-label*="hasło"]):not([aria-label*="Hasło"]):not([aria-label*="Zamknij"]):not(.rounded-full):not([class*="rounded-full"]):not([aria-label="Otwórz menu"]):not([class*="h-8 w-8"]):not([class*="h-9 w-9"]),' +
           '.bm-horizon-rim{' +
           'border-radius:20px;' +
           'box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.82),inset 0 -2px 0 rgba(96,165,250,0.68),0 6px 20px -6px rgba(96,165,250,0.24);' +

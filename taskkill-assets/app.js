@@ -20,27 +20,48 @@
   }
 
   function resolveTeamUrl(rawUrl) {
-    const value = String(rawUrl || "").trim();
+    const value = String(rawUrl || "").trim().replace(/[).,;]+$/, "");
     if (!value) return "";
     try {
       const parsed = new URL(value, window.location.origin);
-      const isLoopback = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
-      const viewerHost = window.location.hostname;
-      if (isLoopback && viewerHost && viewerHost !== "localhost" && viewerHost !== "127.0.0.1") {
+      const isLoopback =
+        parsed.hostname === "localhost" ||
+        parsed.hostname === "127.0.0.1" ||
+        parsed.hostname === "0.0.0.0";
+      const isStaleTunnel =
+        parsed.hostname.endsWith(".trycloudflare.com") &&
+        !window.location.hostname.endsWith(".trycloudflare.com");
+      const isSameBrandDomain =
+        parsed.hostname === "bmclinic.co" ||
+        parsed.hostname === "www.bmclinic.co" ||
+        parsed.hostname === window.location.hostname;
+
+      if (isLoopback || isStaleTunnel || isSameBrandDomain) {
         const portKey = parsed.port || (parsed.protocol === "https:" ? "443" : "80");
-        const mappedTunnel = TEAM_TUNNELS[portKey];
-        if (mappedTunnel) {
+        const mappedTunnel = isLoopback && TEAM_TUNNELS[portKey];
+        if (mappedTunnel && window.location.hostname.endsWith(".trycloudflare.com")) {
           const tUrl = new URL(mappedTunnel);
           parsed.protocol = tUrl.protocol;
           parsed.hostname = tUrl.hostname;
           parsed.port = tUrl.port || "";
           return parsed.toString();
         }
-        parsed.hostname = viewerHost;
-        if (window.location.protocol === "https:" && parsed.port === "3030") {
-          parsed.protocol = "https:";
-          parsed.port = "3443";
+
+        // Map legacy standalone ports to unified BM Clinic routes
+        let pathname = parsed.pathname || "/";
+        if (isLoopback && parsed.port === "3022" && (pathname === "/" || pathname === "")) {
+          pathname = "/vault/";
+        } else if (isLoopback && parsed.port === "3016" && (pathname === "/" || pathname === "")) {
+          pathname = "/taskkill/";
+        } else if (isLoopback && parsed.port === "3030" && (pathname === "/" || pathname === "")) {
+          pathname = "/myskincode-ai/";
         }
+
+        const unified = new URL(window.location.origin);
+        unified.pathname = pathname;
+        unified.search = parsed.search;
+        unified.hash = parsed.hash;
+        return unified.toString();
       }
       return parsed.toString();
     } catch {
@@ -449,7 +470,8 @@
         line-height: 1.45;
       }
       .mn-node-task.is-preview-active {
-        box-shadow: 0 0 0 2.5px #38bdf8, 0 8px 22px rgba(56, 189, 248, 0.35) !important;
+        border-color: #f6dc88 !important;
+        box-shadow: 0 0 0 3px rgba(246, 220, 136, 0.72), 0 0 26px rgba(228, 190, 85, 0.4) !important;
       }
       .mn-preview-pill {
         margin-left: 6px;
@@ -505,12 +527,12 @@
           inset 0 -7px 0 rgba(0, 0, 0, 0.36),
           0 14px 28px rgba(0, 0, 0, 0.68) !important;
         transition:
-          transform var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          box-shadow var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          border-color 650ms var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)) !important;
+          box-shadow 180ms ease,
+          border-color 180ms ease,
+          filter 180ms ease !important;
       }
       .mn-node-root:active {
-        transform: translateY(3px) scale(0.98) !important;
+        transform: translate(-50%, -50%) !important;
       }
       .mn-node-root .mn-root-title,
       .mn-node-root .mn-title {
@@ -538,12 +560,12 @@
           inset 0 -5.5px 0 rgba(0, 0, 0, 0.34),
           0 10px 22px rgba(0, 0, 0, 0.58) !important;
         transition:
-          transform var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          box-shadow var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          border-color 650ms var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)) !important;
+          box-shadow 180ms ease,
+          border-color 180ms ease,
+          filter 180ms ease !important;
       }
       .mn-node-branch:active {
-        transform: translateY(2px) scale(0.98) !important;
+        transform: translate(-50%, -50%) !important;
       }
       .mn-node-branch .mn-branch-title {
         font-size: 62px !important;
@@ -566,12 +588,12 @@
           inset 0 -5px 0 rgba(0, 0, 0, 0.38),
           0 9px 18px rgba(0, 0, 0, 0.52) !important;
         transition:
-          transform var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          box-shadow var(--bm-duration, 1050ms) var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)),
-          border-color 650ms var(--bm-ease, cubic-bezier(0.16, 0.88, 0.24, 1)) !important;
+          box-shadow 180ms ease,
+          border-color 180ms ease,
+          filter 180ms ease !important;
       }
       .mn-node-task:active {
-        transform: translateY(2px) scale(0.985) !important;
+        transform: translate(-50%, -50%) !important;
       }
       .mn-task-title {
         font-size: 52px !important;
@@ -941,9 +963,10 @@
   }
 
   function openFullscreenPreview(task) {
-    if (!task || !task.url) return;
-    if (/\/(taskkill|vault)(\/|\?|$)/.test(task.url)) {
-      window.open(task.url, "_blank", "noopener");
+    const safeUrl = resolveTeamUrl(task && task.url);
+    if (!task || !safeUrl) return;
+    if (/\/(taskkill|vault)(\/|\?|$)/.test(safeUrl)) {
+      window.open(safeUrl, "_blank", "noopener");
       return;
     }
     const existing = document.getElementById("mm-fullscreen-modal");
@@ -954,13 +977,13 @@
     modal.innerHTML = `
       <div class="mm-fullscreen-box">
         <div class="mm-preview-bar">
-          <span><strong>${escapeHtml(task.title)}</strong> — ${escapeHtml(task.url)}</span>
+          <span><strong>${escapeHtml(task.title)}</strong> — ${escapeHtml(safeUrl)}</span>
           <div class="mm-preview-actions">
-            <a href="${escapeHtml(task.url)}" target="_blank" rel="noopener">↗ Nowa karta</a>
+            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">↗ Nowa karta</a>
             <button type="button" id="mm-fs-close">✕ Zamknij (Esc)</button>
           </div>
         </div>
-        <iframe src="${escapeHtml(task.url)}"></iframe>
+        <iframe src="${escapeHtml(safeUrl)}"></iframe>
       </div>
     `;
     const close = () => {
@@ -1552,6 +1575,101 @@
     return "Średni";
   }
 
+  function parseChecklistFromBody(body) {
+    const raw = String(body || "").replace(/\r/g, "");
+    if (!raw.trim()) return [];
+    const items = [];
+    const lines = raw.split("\n");
+    for (const line of lines) {
+      const cbMatch = line.match(/^\s*(?:[-*•–—]\s*)?\[([ xX✓])\]\s+(.+)$/);
+      if (cbMatch) {
+        items.push({ text: cbMatch[2].trim(), done: cbMatch[1].trim() !== "" });
+        continue;
+      }
+      const bulletMatch = line.match(/^\s*(?:[-*•–—]|\d+[.)])\s+(.+)$/);
+      if (bulletMatch && bulletMatch[1].trim().length >= 2) {
+        items.push({ text: bulletMatch[1].trim(), done: false });
+      }
+    }
+    return items.slice(0, 12);
+  }
+
+  function getTaskChecklist(t) {
+    if (Array.isArray(t.checklist) && t.checklist.length > 0) {
+      return t.checklist
+        .map((it) =>
+          typeof it === "string"
+            ? { text: it.trim(), done: false }
+            : { text: String(it && it.text ? it.text : "").trim(), done: Boolean(it && it.done) }
+        )
+        .filter((it) => it.text.length > 0);
+    }
+    return parseChecklistFromBody(t.body);
+  }
+
+  function syncChecklistIntoBody(bodyText, items) {
+    const cleanItems = (items || []).filter((it) => it && String(it.text || "").trim());
+    if (!cleanItems.length) return String(bodyText || "").trim();
+    const lines = String(bodyText || "").replace(/\r/g, "").split("\n");
+    const nonChecklist = lines.filter((line) => {
+      const tr = line.trim();
+      if (!tr) return false;
+      if (/^(?:[-*•–—]\s*)?\[[ xX✓]\]\s+/.test(tr)) return false;
+      if (/^(?:[-*•–—]|\d+[.)])\s+/.test(tr)) return false;
+      return true;
+    });
+    const checklistLines = cleanItems.map((it) => `- [${it.done ? "x" : " "}] ${String(it.text).trim()}`);
+    return nonChecklist.length
+      ? nonChecklist.join("\n") + "\n\n" + checklistLines.join("\n")
+      : checklistLines.join("\n");
+  }
+
+  function splitPolishCommandToChecklist(rawText) {
+    const clean = String(rawText || "").replace(/\r/g, "").trim();
+    if (!clean) return { suggestedTitle: "", items: [] };
+    const existing = parseChecklistFromBody(clean);
+    if (existing.length >= 2) {
+      const first = existing[0].text;
+      return {
+        suggestedTitle: first.length > 72 ? first.slice(0, 69).trimEnd() + "…" : first,
+        items: existing.map((x) => x.text),
+      };
+    }
+    const normalized = clean
+      .replace(/\b(?:po pierwsze|po drugie|po trzecie|po czwarte|po piąte|następnie|potem|a potem|kolejno|dodatkowo|jeszcze trzeba|trzeba też|a także|oraz dodatkowo|na koniec|i jeszcze)\b[:,]?\s*/gi, "\n")
+      .replace(/[;•]+/g, "\n")
+      .replace(/([.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])/g, "$1\n");
+
+    const rawParts = normalized
+      .split("\n")
+      .flatMap((part) => {
+        const trimmed = part.trim();
+        if (trimmed.length > 70) {
+          return trimmed.split(/,\s+(?=(?:zrobić|dodać|sprawdzić|wysłać|napisać|przygotować|ustawić|poprawić|zaktualizować|skontaktować|zadzwonić|wypchnąć|wdrożyć|przetestować|zweryfikować|utworzyć|usunąć|zmienić|podpiąć|skonfigurować))/i);
+        }
+        return [trimmed];
+      })
+      .map((x) => x.replace(/^[,\.\-–—\s]+|[,;\s]+$/g, "").trim())
+      .filter((x) => x.length >= 3);
+
+    const seen = new Set();
+    const items = [];
+    for (const part of rawParts) {
+      const formatted = part.charAt(0).toUpperCase() + part.slice(1);
+      const key = formatted.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        items.push(formatted.slice(0, 140));
+      }
+      if (items.length >= 10) break;
+    }
+    const first = items[0] || clean.slice(0, 72);
+    return {
+      suggestedTitle: first.length > 72 ? first.slice(0, 69).trimEnd() + "…" : first,
+      items,
+    };
+  }
+
   function renderBoard(list) {
     ensureBoardSignalsStyles();
 
@@ -1690,6 +1808,27 @@
             </button>
           </div>
           <div class="bm-card-title-compact" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</div>
+          ${(() => {
+            const items = getTaskChecklist(t);
+            if (!items.length) return "";
+            const doneCnt = items.filter((it) => it.done).length;
+            const visible = items.slice(0, 5);
+            const extra = items.length - visible.length;
+            return `<div class="bm-card-checklist" data-checklist-card="${t.id}">
+              <div class="bm-card-checklist-head">
+                <span>📋 Zadania</span>
+                <span>${doneCnt}/${items.length}</span>
+              </div>
+              <ul class="bm-card-checklist-list">
+                ${visible.map((it, idx) => `
+                  <li class="bm-card-checklist-item ${it.done ? "is-done" : ""}" data-check-idx="${idx}" title="Kliknij, aby odhaczyć punkt">
+                    <span class="bm-card-checklist-check" aria-hidden="true">${it.done ? "✓" : ""}</span>
+                    <span class="bm-card-checklist-text">${escapeHtml(it.text)}</span>
+                  </li>`).join("")}
+              </ul>
+              ${extra > 0 ? `<div class="bm-card-checklist-more">+${extra} więcej w szczegółach…</div>` : ""}
+            </div>`;
+          })()}
           ${labelsHtml}
           <div class="bm-card-actions-br">
             ${t.url ? `<button type="button" class="bm-quick-btn" data-action="preview" title="Podgląd strony">👁️</button>` : ""}
@@ -1698,6 +1837,22 @@
             <button type="button" class="bm-quick-btn bm-quick-play ${t.status === "In Progress" ? "active" : ""}" data-action="start" title="Uruchom / W trakcie ▶">▶</button>
           </div>
         `;
+
+        card.querySelectorAll(".bm-card-checklist-item").forEach((li) => {
+          li.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const idx = Number(li.dataset.checkIdx);
+            const listItems = getTaskChecklist(t);
+            if (!listItems[idx]) return;
+            listItems[idx].done = !listItems[idx].done;
+            t.checklist = listItems;
+            t.body = syncChecklistIntoBody(t.body, listItems);
+            saveTasks();
+            render();
+            const doneCount = listItems.filter((x) => x.done).length;
+            showToast(`#${t.id} punkt ${listItems[idx].done ? "odhaczony ✓" : "otwarty"} (${doneCount}/${listItems.length})`);
+          });
+        });
 
         card.querySelector('[data-action="prio"]').addEventListener("click", (ev) => {
           ev.stopPropagation();
@@ -3623,6 +3778,8 @@
     document.getElementById("field-assignee").value = t.assignee || "";
     document.getElementById("field-labels").value = (t.labels || []).join(", ");
     document.getElementById("field-body").value = t.body || "";
+    modalChecklistItems = getTaskChecklist(t).map((it) => ({ text: it.text, done: Boolean(it.done) }));
+    renderModalChecklist();
 
     const delBtn = document.getElementById("btn-delete-task");
     delBtn.classList.toggle("hidden", isNew);
@@ -3635,11 +3792,382 @@
       ghLink.classList.add("hidden");
     }
 
+    stopBodyVoiceDictation(true);
     modalEl.classList.remove("hidden");
     document.getElementById("field-title").focus();
   }
 
+  // Interactive checklist inside Task Modal (auto-populated from voice / text commands)
+  let modalChecklistItems = [];
+
+  function renderModalChecklist() {
+    const box = document.getElementById("modal-checklist-box");
+    if (!box) return;
+    if (!modalChecklistItems.length) {
+      box.innerHTML = '<div class="modal-checklist-empty">Brak punktów — podyktuj polecenie głosem lub kliknij „✨ Rozbij na punkty”, aby automatycznie utworzyć listę na kafelek Kanban.</div>';
+      return;
+    }
+    box.innerHTML = "";
+    modalChecklistItems.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "modal-checklist-row" + (item.done ? " is-done" : "");
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = Boolean(item.done);
+      cb.addEventListener("change", () => {
+        modalChecklistItems[idx].done = cb.checked;
+        row.classList.toggle("is-done", cb.checked);
+      });
+
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.value = item.text || "";
+      inp.placeholder = "Treść punktu zadania…";
+      inp.addEventListener("input", () => {
+        modalChecklistItems[idx].text = inp.value;
+      });
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "modal-checklist-del";
+      del.title = "Usuń punkt";
+      del.textContent = "✕";
+      del.addEventListener("click", () => {
+        modalChecklistItems.splice(idx, 1);
+        renderModalChecklist();
+      });
+
+      row.appendChild(cb);
+      row.appendChild(inp);
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  async function autoGenerateChecklistFromBody(autoTriggered = false) {
+    const bodyInput = document.getElementById("field-body");
+    const titleInput = document.getElementById("field-title");
+    const autoBtn = document.getElementById("btn-auto-checklist");
+    const rawText = String((bodyInput && bodyInput.value) || "").trim();
+    if (!rawText) {
+      if (!autoTriggered) {
+        setBodyVoiceStatus("Najpierw wpisz lub podyktuj treść polecenia w polu Opis.", "error");
+      }
+      return;
+    }
+
+    if (autoBtn) {
+      autoBtn.disabled = true;
+      autoBtn.textContent = "⏳ Tworzę punkty…";
+    }
+    setBodyVoiceStatus("Tworzę wypunktowaną listę zadań z polecenia…");
+
+    let extracted = null;
+    try {
+      const resp = await fetch("/api/ai/extract-checklist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: rawText,
+          existingTitle: titleInput ? titleInput.value.trim() : "",
+        }),
+      });
+      if (resp.ok) {
+        const data = await resp.json().catch(() => null);
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          extracted = data;
+        }
+      }
+    } catch (_) {}
+
+    if (!extracted) {
+      const local = splitPolishCommandToChecklist(rawText);
+      extracted = { ...local, provider: "local-nlp" };
+    }
+
+    if (extracted.items && extracted.items.length > 0) {
+      // Merge without duplicating existing points
+      const existingLower = new Set(modalChecklistItems.map((x) => x.text.trim().toLowerCase()));
+      for (const txt of extracted.items) {
+        const cleanTxt = String(txt || "").trim();
+        if (cleanTxt && !existingLower.has(cleanTxt.toLowerCase())) {
+          existingLower.add(cleanTxt.toLowerCase());
+          modalChecklistItems.push({ text: cleanTxt, done: false });
+        }
+      }
+      renderModalChecklist();
+
+      if (bodyInput) {
+        bodyInput.value = syncChecklistIntoBody(rawText, modalChecklistItems);
+      }
+      if (titleInput && !titleInput.value.trim() && extracted.suggestedTitle) {
+        titleInput.value = extracted.suggestedTitle;
+      }
+
+      const via = extracted.provider === "gemini" ? "AI Gemini" : "analiza PL";
+      setBodyVoiceStatus(
+        `Utworzono ${modalChecklistItems.length} wypunktowanych zadań (${via}) — wyświetlą się na kafelku Kanban.`,
+        "ok"
+      );
+    } else if (!autoTriggered) {
+      setBodyVoiceStatus("Nie udało się wyodrębnić punktów — możesz dodać je ręcznie przyciskiem „+ Dodaj punkt”.", "error");
+    }
+
+    if (autoBtn) {
+      autoBtn.disabled = false;
+      autoBtn.textContent = "✨ Rozbij na punkty";
+    }
+  }
+
+  // Hybrid Voice-to-Text for Task Description (#field-body): Web Speech PL + Gemini STT fallback
+  const bodyVoiceState = {
+    active: false,
+    processing: false,
+    recognition: null,
+    mediaRecorder: null,
+    mediaStream: null,
+    chunks: [],
+    baseText: "",
+    finalTranscript: "",
+    gotWebSpeechText: false,
+  };
+
+  function setBodyVoiceStatus(message, tone = "") {
+    const el = document.getElementById("voice-body-status");
+    if (!el) return;
+    el.textContent = message || "";
+    el.className = "voice-body-status" + (tone ? " is-" + tone : "");
+  }
+
+  function updateBodyVoiceButtonUI() {
+    const btn = document.getElementById("btn-voice-body");
+    if (!btn) return;
+    const label = btn.querySelector(".voice-btn-label");
+    btn.classList.toggle("is-recording", bodyVoiceState.active);
+    btn.classList.toggle("is-processing", bodyVoiceState.processing);
+    btn.disabled = bodyVoiceState.processing;
+    if (label) {
+      if (bodyVoiceState.processing) label.textContent = "⏳ Transkrybuję (AI Gemini)…";
+      else if (bodyVoiceState.active) label.textContent = "⏹ Zatrzymaj dyktowanie";
+      else label.textContent = "🎤 Dyktuj opis (mowa / AI)";
+    }
+  }
+
+  function releaseBodyVoiceStream() {
+    if (bodyVoiceState.mediaStream) {
+      try {
+        bodyVoiceState.mediaStream.getTracks().forEach((tr) => tr.stop());
+      } catch (_) {}
+      bodyVoiceState.mediaStream = null;
+    }
+  }
+
+  async function transcribeBodyWithGemini(chunks, mimeType) {
+    if (!chunks.length) return;
+    const blob = new Blob(chunks, { type: mimeType || "audio/webm" });
+    if (blob.size < 400) return;
+    bodyVoiceState.processing = true;
+    updateBodyVoiceButtonUI();
+    setBodyVoiceStatus("Przetwarzam nagranie przez model AI Gemini…");
+
+    try {
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || "");
+          const idx = res.indexOf(",");
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = () => reject(new Error("Nie udało się odczytać nagrania audio."));
+        reader.readAsDataURL(blob);
+      });
+
+      const resp = await fetch("/api/ai/transcribe-voice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ audioBase64: base64, mimeType: blob.type || "audio/webm" }),
+      });
+
+      const data = await resp.json().catch(() => ({}));
+      if (resp.status === 401) {
+        setBodyVoiceStatus("Zaloguj się w /logowanie, aby korzystać z transkrypcji AI Gemini (dyktowanie Chrome/Safari działa bez logowania).", "error");
+        return;
+      }
+      if (!resp.ok || !data.transcript) {
+        setBodyVoiceStatus(data.error || "Nie udało się rozpoznać mowy przez AI Gemini.", "error");
+        return;
+      }
+
+      const bodyInput = document.getElementById("field-body");
+      if (bodyInput) {
+        const prefix = bodyVoiceState.baseText ? bodyVoiceState.baseText.trimEnd() + "\n" : "";
+        bodyInput.value = (prefix + data.transcript.trim()).trim();
+        bodyInput.focus();
+      }
+      setBodyVoiceStatus("Opis zapisany z modelu AI Gemini — generuję wypunktowane zadania…", "ok");
+      await autoGenerateChecklistFromBody(true);
+    } catch (err) {
+      setBodyVoiceStatus("Błąd połączenia z AI STT: " + (err && err.message ? err.message : "spróbuj ponownie"), "error");
+    } finally {
+      bodyVoiceState.processing = false;
+      updateBodyVoiceButtonUI();
+    }
+  }
+
+  function stopBodyVoiceDictation(skipGeminiFallback = false) {
+    const wasActive = bodyVoiceState.active;
+    bodyVoiceState.active = false;
+    if (bodyVoiceState.recognition) {
+      try {
+        bodyVoiceState.recognition.onend = null;
+        bodyVoiceState.recognition.stop();
+      } catch (_) {}
+      bodyVoiceState.recognition = null;
+    }
+
+    const mr = bodyVoiceState.mediaRecorder;
+    bodyVoiceState.mediaRecorder = null;
+    if (mr && mr.state !== "inactive") {
+      if (skipGeminiFallback || bodyVoiceState.gotWebSpeechText) {
+        mr.onstop = () => releaseBodyVoiceStream();
+      }
+      try {
+        mr.stop();
+      } catch (_) {
+        releaseBodyVoiceStream();
+      }
+    } else {
+      releaseBodyVoiceStream();
+    }
+
+    updateBodyVoiceButtonUI();
+    if (wasActive && bodyVoiceState.gotWebSpeechText && !skipGeminiFallback) {
+      setBodyVoiceStatus("Zakończono dyktowanie — tworzę wypunktowane zadania…", "ok");
+      void autoGenerateChecklistFromBody(true);
+    } else if (skipGeminiFallback) {
+      setBodyVoiceStatus("");
+    }
+  }
+
+  async function toggleBodyVoiceDictation() {
+    if (bodyVoiceState.processing) return;
+    if (bodyVoiceState.active) {
+      stopBodyVoiceDictation(false);
+      return;
+    }
+
+    const bodyInput = document.getElementById("field-body");
+    if (!bodyInput) return;
+
+    bodyVoiceState.active = true;
+    bodyVoiceState.baseText = bodyInput.value || "";
+    bodyVoiceState.finalTranscript = "";
+    bodyVoiceState.gotWebSpeechText = false;
+    bodyVoiceState.chunks = [];
+    updateBodyVoiceButtonUI();
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let startedAny = false;
+
+    if (SpeechRec) {
+      try {
+        const rec = new SpeechRec();
+        rec.lang = "pl-PL";
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+
+        rec.onresult = (ev) => {
+          let interim = "";
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const txt = ev.results[i][0] ? ev.results[i][0].transcript : "";
+            if (ev.results[i].isFinal) {
+              bodyVoiceState.finalTranscript += (bodyVoiceState.finalTranscript ? " " : "") + txt.trim();
+            } else {
+              interim += txt;
+            }
+          }
+          const combinedSpeech = (bodyVoiceState.finalTranscript + (interim ? " " + interim.trim() : "")).trim();
+          if (combinedSpeech) {
+            bodyVoiceState.gotWebSpeechText = true;
+            const prefix = bodyVoiceState.baseText ? bodyVoiceState.baseText.trimEnd() + "\n" : "";
+            bodyInput.value = prefix + combinedSpeech;
+          }
+        };
+
+        rec.onerror = (ev) => {
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            setBodyVoiceStatus("Brak zgody na mikrofon — zezwól przeglądarce na dostęp do mikrofonu.", "error");
+            stopBodyVoiceDictation(true);
+          } else if (bodyVoiceState.mediaRecorder) {
+            setBodyVoiceStatus("Nagrywam głos do transkrypcji przez AI Gemini…");
+          }
+        };
+
+        rec.onend = () => {
+          if (bodyVoiceState.active) {
+            try { rec.start(); } catch (_) {}
+          }
+        };
+
+        bodyVoiceState.recognition = rec;
+        rec.start();
+        startedAny = true;
+        setBodyVoiceStatus("Słucham po polsku… Mów naturalnie, kliknij „Zatrzymaj dyktowanie”, gdy skończysz.");
+      } catch (_) {}
+    }
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== "undefined") {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!bodyVoiceState.active) {
+          stream.getTracks().forEach((tr) => tr.stop());
+          return;
+        }
+        bodyVoiceState.mediaStream = stream;
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : MediaRecorder.isTypeSupported("audio/mp4")
+            ? "audio/mp4"
+            : "";
+        const mr = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        mr.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) bodyVoiceState.chunks.push(ev.data);
+        };
+        mr.onstop = () => {
+          const captured = bodyVoiceState.chunks.slice();
+          const mt = mr.mimeType || mimeType || "audio/webm";
+          releaseBodyVoiceStream();
+          if (!bodyVoiceState.gotWebSpeechText && captured.length > 0) {
+            transcribeBodyWithGemini(captured, mt);
+          }
+        };
+        bodyVoiceState.mediaRecorder = mr;
+        mr.start(350);
+        startedAny = true;
+        if (!SpeechRec) {
+          setBodyVoiceStatus("Nagrywam głos (AI Gemini STT)… Kliknij „Zatrzymaj dyktowanie”, aby wpisać opis.");
+        }
+      } catch (err) {
+        if (!startedAny) {
+          bodyVoiceState.active = false;
+          updateBodyVoiceButtonUI();
+          setBodyVoiceStatus("Nie udało się uruchomić mikrofonu: " + (err && err.message ? err.message : "sprawdź uprawnienia"), "error");
+          return;
+        }
+      }
+    }
+
+    if (!startedAny) {
+      bodyVoiceState.active = false;
+      updateBodyVoiceButtonUI();
+      setBodyVoiceStatus("Ta przeglądarka nie obsługuje mikrofonu/dyktowania. Otwórz w Chrome lub Safari.", "error");
+    }
+  }
+
   function closeModal() {
+    stopBodyVoiceDictation(true);
     modalEl.classList.add("hidden");
   }
 
@@ -3667,6 +4195,23 @@
   });
 
   document.getElementById("btn-new-task").addEventListener("click", () => openModal(null));
+  const voiceBodyBtn = document.getElementById("btn-voice-body");
+  if (voiceBodyBtn) {
+    voiceBodyBtn.addEventListener("click", () => toggleBodyVoiceDictation());
+  }
+  const autoChecklistBtn = document.getElementById("btn-auto-checklist");
+  if (autoChecklistBtn) {
+    autoChecklistBtn.addEventListener("click", () => void autoGenerateChecklistFromBody(false));
+  }
+  const addChecklistBtn = document.getElementById("btn-add-checklist-item");
+  if (addChecklistBtn) {
+    addChecklistBtn.addEventListener("click", () => {
+      modalChecklistItems.push({ text: "", done: false });
+      renderModalChecklist();
+      const inputs = document.querySelectorAll("#modal-checklist-box input[type=text]");
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+  }
   document.getElementById("modal-close").addEventListener("click", closeModal);
   document.getElementById("btn-cancel-modal").addEventListener("click", closeModal);
   modalEl.addEventListener("click", (e) => {
@@ -3692,6 +4237,13 @@
       assignee: document.getElementById("field-assignee").value.trim(),
       labels,
       body: document.getElementById("field-body").value.trim(),
+      checklist: (() => {
+        const cleaned = modalChecklistItems
+          .map((it) => ({ text: String(it.text || "").trim(), done: Boolean(it.done) }))
+          .filter((it) => it.text.length > 0);
+        if (cleaned.length > 0) return cleaned;
+        return parseChecklistFromBody(document.getElementById("field-body").value.trim());
+      })(),
     };
 
     if (rawId) {
@@ -3925,7 +4477,8 @@
     const statusBox = document.getElementById("google-account-status");
     if (!openBtn || !gModal) return;
 
-    if (cidInput) cidInput.value = localStorage.getItem(GOOGLE_CID_KEY) || "";
+    const DEFAULT_GOOGLE_CID = "361501818409-imch7j0i9t45ju9ef8cln5jqhmp1dtid.apps.googleusercontent.com";
+    if (cidInput) cidInput.value = localStorage.getItem(GOOGLE_CID_KEY) || DEFAULT_GOOGLE_CID;
 
     openBtn.addEventListener("click", () => {
       if (icsInput) icsInput.value = `${location.origin}/api/calendar.ics`;

@@ -1,0 +1,36 @@
+# Kompletna lista 26 domen BM Clinic z SEOHOST — Wariant B (Przekierowania tematyczne 308)
+# Format: domena  sciezka_docelowa_na_www.bmclinic.co
+
+# 1. Marka BM Clinic / BM Beauty (8) -> Strona główna
+bmbeauty.com.pl    /
+bmbeauty.info      /
+bmc.lv             /
+bmclinic.eu        /
+bmclinic.net       /
+bmclinics.com.pl   /
+bmclinics.eu       /
+bmclinics.pl       /
+
+# 2. Proktologia / MCML (3) -> Landing Proktologia
+prokto.pl          /lp/proktologia
+mcml.pl            /lp/proktologia
+mcml.com.pl        /lp/proktologia
+
+# 3. Flebologia / Veno (6) -> Landing Flebologia
+flebolog.biz.pl    /lp/flebologia
+flebolog.de        /lp/flebologia
+flebolog.net.pl    /lp/flebologia
+veno.biz.pl        /lp/flebologia
+veno.com.pl        /lp/flebologia
+veno.net.pl        /lp/flebologia
+
+# 4. Medycyna Estetyczna / Skin / GlamClinic (9) -> Landing Medycyna Estetyczna
+glamclinic.com.pl  /lp/medycyna-estetyczna
+glamclinic.net     /lp/medycyna-estetyczna
+glamclinic.pl      /lp/medycyna-estetyczna
+skinbeauty.pl      /lp/medycyna-estetyczna
+skincare.edu.pl    /lp/medycyna-estetyczna
+skincare.info.pl   /lp/medycyna-estetyczna
+skincare.org.pl    /lp/medycyna-estetyczna
+skinclinic.biz     /lp/medycyna-estetyczna
+skinclinic.net.pl  /lp/medycyna-estetyczna

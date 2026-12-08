@@ -14,6 +14,13 @@ import {
   Check,
   X,
   AlertTriangle,
+  SlidersHorizontal,
+  FileText,
+  RefreshCw,
+  Search,
+  ChevronDown,
+  ChevronUp,
+  ZoomIn,
 } from 'lucide-react';
 import { formatLocalDateOnly } from '../lib/calendarSync';
 import {
@@ -43,6 +50,7 @@ interface ClinicEquipmentViewProps {
   onDeleteTreatment: (treatmentId: string) => Promise<void>;
   onLogTreatmentWearToDevice: (treatment: ClinicTreatmentRecord) => Promise<void>;
   onPromoteTreatmentToTask: (treatment: ClinicTreatmentRecord) => Promise<void>;
+  onSyncPdfCatalog?: () => Promise<number>;
 }
 
 const UNASSIGNED_LOCATION_KEY = '__UNASSIGNED_CLINIC__';
@@ -98,6 +106,7 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
   onDeleteTreatment,
   onLogTreatmentWearToDevice,
   onPromoteTreatmentToTask,
+  onSyncPdfCatalog,
 }) => {
   // Week Navigation State
   const [weekAnchorDate, setWeekAnchorDate] = useState<string>(() =>
@@ -132,6 +141,16 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
     formatLocalDateOnly(new Date(Date.now() + 86400000 * 60))
   );
   const [devWearNotes, setDevWearNotes] = useState('');
+  const [devCategory, setDevCategory] = useState('');
+  const [devTechSummary, setDevTechSummary] = useState('');
+  const [devParamSpecLine, setDevParamSpecLine] = useState('');
+
+  // Katalog aparatury i zakresy parametrów (z dokumentacji PDF)
+  const [catalogSearch, setCatalogSearch] = useState('');
+  const [catalogCategoryFilter, setCatalogCategoryFilter] = useState<string>('all');
+  const [expandedScheduleSpecIds, setExpandedScheduleSpecIds] = useState<Record<string, boolean>>({});
+  const [isCatalogCollapsed, setIsCatalogCollapsed] = useState<boolean>(false);
+  const [lightboxDevice, setLightboxDevice] = useState<ClinicDeviceRecord | null>(null);
 
   // Wear Increment Quick Inputs per device
   const [wearDeltaInputs, setWearDeltaInputs] = useState<
@@ -175,6 +194,36 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
     });
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'pl'));
   }, [devices, treatments]);
+
+  const catalogCategories = useMemo(() => {
+    const set = new Set<string>();
+    devices.forEach((d) => {
+      if (d.category?.trim()) set.add(d.category.trim());
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'pl'));
+  }, [devices]);
+
+  const filteredCatalogDevices = useMemo(() => {
+    const q = catalogSearch.trim().toLowerCase();
+    return devices.filter((d) => {
+      const catOk =
+        catalogCategoryFilter === 'all' || (d.category || '').trim() === catalogCategoryFilter;
+      if (!catOk) return false;
+      if (!q) return true;
+      const hay = [
+        d.name,
+        d.modelOrSerial,
+        d.category || '',
+        d.technologySummary || '',
+        d.handpiecesSummary || '',
+        d.indicationsSummary || '',
+        ...(d.parameterRanges || []).map((p) => `${p.label} ${p.value}`),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [devices, catalogSearch, catalogCategoryFilter]);
 
   const unassignedDevicesCount = useMemo(
     () => devices.filter((d) => !d.clinicLocation.trim()).length,
@@ -296,11 +345,28 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
       lastServiceDate: formatLocalDateOnly(new Date()),
       nextServiceDate: devNextService || formatLocalDateOnly(new Date(Date.now() + 86400000 * 60)),
       wearNotes: devWearNotes.trim().slice(0, 1000) || 'Urządzenie zarejestrowane — licznik początkowy 0.',
+      category: devCategory.trim().slice(0, 120) || undefined,
+      technologySummary: devTechSummary.trim().slice(0, 400) || undefined,
+      parameterRanges: devParamSpecLine.trim()
+        ? devParamSpecLine
+            .split(';')
+            .map((chunk) => chunk.trim())
+            .filter(Boolean)
+            .map((chunk) => {
+              const [label, ...rest] = chunk.split(':');
+              return rest.length > 0
+                ? { label: label.trim(), value: rest.join(':').trim() }
+                : { label: 'Parametr', value: chunk };
+            })
+        : undefined,
     });
 
     setDevName('');
     setDevSerial('');
     setDevWearNotes('');
+    setDevCategory('');
+    setDevTechSummary('');
+    setDevParamSpecLine('');
     setIsAddDeviceOpen(false);
     setFeedbackBanner('Dodano nowe urządzenie do grafiku kliniki.');
   };
@@ -405,6 +471,24 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          {onSyncPdfCatalog && (
+            <button
+              type="button"
+              onClick={async () => {
+                const added = await onSyncPdfCatalog();
+                setFeedbackBanner(
+                  added > 0
+                    ? `Uzupełniono ${added} brakujących urządzeń z dokumentacji PDF (pełny katalog BM Clinic).`
+                    : 'Wszystkie 10 urządzeń z dokumentacji PDF (wraz ze zdjęciami aparatury i zakresami parametrów) są już załadowane.'
+                );
+              }}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-300 dark:border-emerald-700/70 bg-emerald-50/80 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold text-emerald-900 dark:text-emerald-200 transition-colors whitespace-nowrap shrink-0"
+              title="Zsynchronizuj pełny katalog 10 urządzeń medycznych z załączonych instrukcji PDF"
+            >
+              <RefreshCw className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              Katalog z PDF (10 urządz.)
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -606,6 +690,48 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
               </div>
             </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  Kategoria technologii (opcjonalnie)
+                </label>
+                <input
+                  type="text"
+                  maxLength={120}
+                  value={devCategory}
+                  onChange={(e) => setDevCategory(e.target.value)}
+                  placeholder="Np. Laser tulowy 1927/1550 nm / RF mikroigłowa"
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs text-slate-900 dark:text-slate-100"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  Zakresy parametrów (Parametr: wartość; kolejny: wartość)
+                </label>
+                <input
+                  type="text"
+                  maxLength={400}
+                  value={devParamSpecLine}
+                  onChange={(e) => setDevParamSpecLine(e.target.value)}
+                  placeholder="Fala: 755+1064 nm; Impuls: 0.25–100 ms; Moc: 5000 W"
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-mono text-slate-900 dark:text-slate-100"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  Skrótowy opis działania i wskazań
+                </label>
+                <input
+                  type="text"
+                  maxLength={400}
+                  value={devTechSummary}
+                  onChange={(e) => setDevTechSummary(e.target.value)}
+                  placeholder="Krótki opis kliniczny urządzenia, głowic i zastosowań..."
+                  className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs text-slate-900 dark:text-slate-100"
+                />
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
               <div>
                 <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
@@ -789,19 +915,107 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
                           <tr key={device.id} className="align-top">
                             {/* Device & Inline Editable Clinic Location Column */}
                             <td className="py-3.5 pr-4 space-y-2">
-                              <div>
-                                <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-                                  {device.name}
-                                </div>
-                                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums mt-0.5">
-                                  {device.roomName}
-                                  {device.modelOrSerial ? ` · ${device.modelOrSerial}` : ''}
+                              <div className="flex items-start gap-2.5">
+                                {device.imageUrl && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setLightboxDevice(device)}
+                                    className="w-12 h-12 shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white p-1 overflow-hidden hover:border-blue-500 transition-colors"
+                                    title={`Powiększ zdjęcie: ${device.name}`}
+                                  >
+                                    <img
+                                      src={device.imageUrl}
+                                      alt={device.name}
+                                      width={800}
+                                      height={800}
+                                      loading="lazy"
+                                      decoding="async"
+                                      className="w-full h-full object-contain"
+                                    />
+                                  </button>
+                                )}
+                                <div className="min-w-0">
+                                  <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                                    {device.name}
+                                  </div>
+                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums mt-0.5">
+                                    {device.roomName}
+                                    {device.modelOrSerial ? ` · ${device.modelOrSerial}` : ''}
+                                  </div>
                                 </div>
                               </div>
 
-                              <div className="text-[11px]">
+                              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                                 <span className={statusMeta.textClass}>{statusMeta.label}</span>
+                                {device.category && (
+                                  <span className="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-sky-950/60 border border-blue-200/70 dark:border-sky-800/60 text-[10px] font-medium text-blue-700 dark:text-sky-300">
+                                    {device.category}
+                                  </span>
+                                )}
                               </div>
+
+                              {device.parameterRanges && device.parameterRanges.length > 0 && (
+                                <div className="space-y-1 pt-0.5">
+                                  <div className="flex flex-wrap gap-1">
+                                    {device.parameterRanges.slice(0, 2).map((param) => (
+                                      <span
+                                        key={param.label}
+                                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70 text-[10px] text-slate-700 dark:text-slate-200 max-w-full"
+                                        title={`${param.label}: ${param.value}`}
+                                      >
+                                        <span className="text-slate-500 dark:text-slate-400 shrink-0">
+                                          {param.label}:
+                                        </span>
+                                        <span className="font-mono font-medium truncate">
+                                          {param.value}
+                                        </span>
+                                      </span>
+                                    ))}
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setExpandedScheduleSpecIds((prev) => ({
+                                        ...prev,
+                                        [device.id]: !prev[device.id],
+                                      }))
+                                    }
+                                    className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+                                  >
+                                    <SlidersHorizontal className="w-3 h-3" />
+                                    {expandedScheduleSpecIds[device.id]
+                                      ? 'Ukryj pełny zakres parametrów'
+                                      : `Zakres parametrów (${device.parameterRanges.length})`}
+                                  </button>
+                                  {expandedScheduleSpecIds[device.id] && (
+                                    <div className="mt-1 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5 text-[10px]">
+                                      {device.technologySummary && (
+                                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                          {device.technologySummary}
+                                        </p>
+                                      )}
+                                      <div className="space-y-0.5">
+                                        {device.parameterRanges.map((param) => (
+                                          <div key={param.label} className="leading-snug">
+                                            <span className="font-semibold text-slate-700 dark:text-slate-200">
+                                              {param.label}:
+                                            </span>{' '}
+                                            <span className="font-mono text-slate-600 dark:text-sky-300">
+                                              {param.value}
+                                            </span>
+                                          </div>
+                                        ))}
+                                      </div>
+                                      {device.handpiecesSummary && (
+                                        <div className="pt-1 border-t border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                                          <strong className="text-slate-700 dark:text-slate-300">Głowice:</strong>{' '}
+                                          {device.handpiecesSummary}
+                                        </div>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
 
                               {/* Inline Fillable Clinic Location Control */}
                               {isEditingLoc ? (
@@ -915,6 +1129,218 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
               </div>
             ))}
           </div>
+        )}
+      </section>
+
+      {/* ===================================================================== */}
+      {/* KATALOG APARATURY I ZAKRESY PARAMETRÓW PRACY (Z DOKUMENTACJI PDF)     */}
+      {/* ===================================================================== */}
+      <section className="p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              Specyfikacja Techniczna i Zakresy Parametrów Pracy
+            </div>
+            <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-0.5">
+              Opisy Urządzeń Klinicznych i Zakresy Parametrów ({filteredCatalogDevices.length} / {devices.length})
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Skrótowa ściągawka parametrów roboczych (długości fal, energia/fluencja, moc, szerokość impulsu, głowice i wskazania) opracowana na podstawie instrukcji PDF.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={catalogSearch}
+                onChange={(e) => setCatalogSearch(e.target.value)}
+                placeholder="Szukaj np. 755 nm, RF, plazma, tatuaże..."
+                className="pl-8 pr-3 py-1.5 w-60 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsCatalogCollapsed((prev) => !prev)}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300"
+            >
+              {isCatalogCollapsed ? (
+                <>
+                  <ChevronDown className="w-3.5 h-3.5" />
+                  Rozwiń opisy
+                </>
+              ) : (
+                <>
+                  <ChevronUp className="w-3.5 h-3.5" />
+                  Zwiń opisy
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {!isCatalogCollapsed && (
+          <>
+            {catalogCategories.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setCatalogCategoryFilter('all')}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
+                    catalogCategoryFilter === 'all'
+                      ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  Wszystkie ({devices.length})
+                </button>
+                {catalogCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCatalogCategoryFilter(cat)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
+                      catalogCategoryFilter === cat
+                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              {filteredCatalogDevices.map((dev) => {
+                const statusMeta =
+                  DEVICE_STATUS_META[dev.status] || DEVICE_STATUS_META.operational;
+                return (
+                  <article
+                    key={dev.id}
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 p-4 flex flex-col justify-between gap-3.5 hover:border-blue-400/70 dark:hover:border-sky-500/60 transition-colors"
+                  >
+                    <div className="space-y-3">
+                      {dev.imageUrl && (
+                        <button
+                          type="button"
+                          onClick={() => setLightboxDevice(dev)}
+                          className="group relative w-full h-48 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white overflow-hidden flex items-center justify-center p-3 transition-colors hover:border-blue-400"
+                          title={`Powiększ zdjęcie aparatu: ${dev.name}`}
+                        >
+                          <img
+                            src={dev.imageUrl}
+                            alt={dev.name}
+                            width={800}
+                            height={800}
+                            loading="lazy"
+                            decoding="async"
+                            className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          />
+                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-slate-900/80 text-white px-2 py-0.5 text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                            <ZoomIn className="w-3 h-3" />
+                            Powiększ
+                          </span>
+                        </button>
+                      )}
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          {dev.category && (
+                            <span className="inline-block px-2 py-0.5 rounded-md bg-blue-100/80 dark:bg-sky-950 border border-blue-200 dark:border-sky-800 text-[10px] font-semibold text-blue-800 dark:text-sky-300 mb-1">
+                              {dev.category}
+                            </span>
+                          )}
+                          <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                            {dev.name}
+                          </h3>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5 truncate">
+                            {dev.roomName}
+                            {dev.modelOrSerial ? ` · ${dev.modelOrSerial}` : ''}
+                          </div>
+                        </div>
+                        <span className={`text-[10px] whitespace-nowrap shrink-0 ${statusMeta.textClass}`}>
+                          {statusMeta.label}
+                        </span>
+                      </div>
+
+                      {dev.technologySummary && (
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {dev.technologySummary}
+                        </p>
+                      )}
+
+                      {dev.parameterRanges && dev.parameterRanges.length > 0 ? (
+                        <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-2.5 space-y-1.5">
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Zakresy parametrów pracy
+                          </div>
+                          <dl className="space-y-1">
+                            {dev.parameterRanges.map((param) => (
+                              <div
+                                key={param.label}
+                                className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2 text-[11px] border-b border-slate-100 dark:border-slate-800/70 last:border-b-0 pb-1 last:pb-0"
+                              >
+                                <dt className="text-slate-500 dark:text-slate-400 shrink-0">
+                                  {param.label}
+                                </dt>
+                                <dd className="font-mono font-semibold text-slate-900 dark:text-sky-200 sm:text-right">
+                                  {param.value}
+                                </dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </div>
+                      ) : (
+                        <div className="rounded-lg bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 p-2.5 text-[11px] text-slate-500">
+                          Brak wprowadzonych zakresów parametrów dla tego urządzenia.
+                        </div>
+                      )}
+
+                      {dev.handpiecesSummary && (
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                          <span className="font-semibold text-slate-800 dark:text-slate-200">
+                            Głowice / Tryby:{' '}
+                          </span>
+                          {dev.handpiecesSummary}
+                        </div>
+                      )}
+
+                      {dev.indicationsSummary && (
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                          <span className="font-semibold text-slate-800 dark:text-slate-200">
+                            Wskazania:{' '}
+                          </span>
+                          {dev.indicationsSummary}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                      <span
+                        className="inline-flex items-center gap-1 text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate"
+                        title={dev.sourceDocument || 'Karta urządzenia'}
+                      >
+                        <FileText className="w-3 h-3 shrink-0 text-slate-400" />
+                        <span className="truncate">{dev.sourceDocument || 'Karta lokalna'}</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openScheduleSlotInTreatmentPlan(dev, formatLocalDateOnly(new Date()))
+                        }
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-sky-500 dark:text-slate-950 text-[11px] font-semibold text-white whitespace-nowrap shrink-0"
+                      >
+                        <CalendarPlus className="w-3 h-3" />
+                        Zaplanuj
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </>
         )}
       </section>
 
@@ -1061,7 +1487,26 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
                     className="p-5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4"
                   >
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-                      <div className="space-y-1">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {dev.imageUrl && (
+                          <button
+                            type="button"
+                            onClick={() => setLightboxDevice(dev)}
+                            className="w-16 h-16 shrink-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white p-1.5 overflow-hidden hover:border-blue-500 transition-colors"
+                            title={`Powiększ zdjęcie: ${dev.name}`}
+                          >
+                            <img
+                              src={dev.imageUrl}
+                              alt={dev.name}
+                              width={800}
+                              height={800}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-contain"
+                            />
+                          </button>
+                        )}
+                        <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                           <span className="font-semibold text-slate-800 dark:text-slate-200">
                             {dev.clinicLocation.trim() || 'Lokalizacja kliniki do uzupełnienia'}
@@ -1084,6 +1529,7 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
                             </span>
                           )}
                         </h3>
+                        </div>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
@@ -1128,6 +1574,34 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
                         </button>
                       </div>
                     </div>
+
+                    {(dev.technologySummary || (dev.parameterRanges && dev.parameterRanges.length > 0)) && (
+                      <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3 space-y-2">
+                        {dev.technologySummary && (
+                          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            {dev.category && (
+                              <span className="inline-block mr-2 px-1.5 py-0.5 rounded bg-blue-50 dark:bg-sky-950 text-[10px] font-semibold text-blue-700 dark:text-sky-300">
+                                {dev.category}
+                              </span>
+                            )}
+                            {dev.technologySummary}
+                          </p>
+                        )}
+                        {dev.parameterRanges && dev.parameterRanges.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5">
+                            {dev.parameterRanges.map((param) => (
+                              <span
+                                key={param.label}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-200"
+                              >
+                                <span className="text-slate-500 dark:text-slate-400">{param.label}:</span>
+                                <span className="font-mono font-semibold">{param.value}</span>
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     {/* Two Progress Meters: Operating Hours & Handpiece Pulses */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1641,6 +2115,49 @@ export const ClinicEquipmentView: React.FC<ClinicEquipmentViewProps> = ({
           </div>
         )}
       </section>
+      {lightboxDevice && lightboxDevice.imageUrl && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+          onClick={() => setLightboxDevice(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxDevice.name}
+        >
+          <div
+            className="relative max-w-2xl w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  {lightboxDevice.name}
+                </h3>
+                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  {lightboxDevice.modelOrSerial}
+                  {lightboxDevice.sourceDocument ? ` · ${lightboxDevice.sourceDocument}` : ''}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxDevice(null)}
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                aria-label="Zamknij podgląd"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="bg-white p-6 flex items-center justify-center max-h-[70vh]">
+              <img
+                src={lightboxDevice.imageUrl}
+                alt={lightboxDevice.name}
+                width={800}
+                height={800}
+                className="max-h-[60vh] w-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

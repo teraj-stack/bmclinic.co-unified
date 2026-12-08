@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 import { pathToFileURL } from 'url';
 import {
   inspectSuperagentRules,
@@ -34,6 +35,9 @@ export interface SuperagentStatusInfo {
   ollamaReady: boolean;
   ollamaModel: string | null;
   modelfileReady: boolean;
+  grokCliInstalled: boolean;
+  bunInstalled: boolean;
+  hasXaiKey: boolean;
   systemCoverage: string[];
 }
 
@@ -87,6 +91,25 @@ export async function getSuperagentStatus(): Promise<SuperagentStatusInfo> {
     fs.existsSync(path.join(process.cwd(), 'models', 'superagent-guard-1.7b.Modelfile')) ||
     fs.existsSync(path.join(process.cwd(), 'models', 'superagent-guard-local.Modelfile'));
   const ollamaModel = await detectLocalOllamaGuardModel();
+  const homeDir = os.homedir();
+  const grokBinCandidates = [
+    path.join(homeDir, '.bun', 'bin', 'grok'),
+    '/usr/local/bin/grok',
+    '/opt/homebrew/bin/grok',
+  ];
+  const bunBinCandidates = [
+    path.join(homeDir, '.bun', 'bin', 'bun'),
+    path.join(homeDir, '.gemini', 'antigravity', 'scratch', '.node', 'bin', 'bun'),
+    '/usr/local/bin/bun',
+    '/opt/homebrew/bin/bun',
+  ];
+  const grokCliInstalled = grokBinCandidates.some((p) => {
+    try { return fs.existsSync(p); } catch { return false; }
+  });
+  const bunInstalled = bunBinCandidates.some((p) => {
+    try { return fs.existsSync(p); } catch { return false; }
+  });
+  const hasXaiKey = Boolean(process.env.XAI_API_KEY || process.env.GROK_API_KEY);
 
   return {
     installed: sdkInstalled,
@@ -104,6 +127,9 @@ export async function getSuperagentStatus(): Promise<SuperagentStatusInfo> {
     ollamaReady: Boolean(ollamaModel),
     ollamaModel,
     modelfileReady,
+    grokCliInstalled,
+    bunInstalled,
+    hasXaiKey,
     systemCoverage: [
       'chronos-vault-module/server.ts (Express Body Guard)',
       'chronos-vault-module/src/server/securityHardening.ts (HTTP Gateway)',

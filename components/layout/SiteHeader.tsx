@@ -38,12 +38,12 @@ function PatientZoneHeartIcon({ className }: { className?: string }) {
 }
 
 const links = [
-  { href: '/uslugi/proktologia', label: 'Proktologia', metal: 'bg-[var(--metal-gold)]' },
-  { href: '/uslugi/zylaki-naczynka', label: 'Żylaki i naczynka', metal: 'led-dot-navy' },
-  { href: '/uslugi/chirurgia-ogolna', label: 'Chirurgia Ogólna', metal: 'led-dot-lavender' },
-  { href: '/medycyna-estetyczna', label: 'Medycyna Estetyczna', metal: 'bg-[var(--metal-champagne)]' },
-  { href: '/cennik', label: 'Zapłać online' },
-  { href: '/kontakt', label: 'Kontakt' },
+  { href: '/uslugi/proktologia', label: 'Proktologia', shortLabel: 'Proktologia', metal: 'bg-[var(--metal-gold)]' },
+  { href: '/uslugi/zylaki-naczynka', label: 'Żylaki i naczynka', shortLabel: 'Flebologia', metal: 'led-dot-navy' },
+  { href: '/uslugi/chirurgia-ogolna', label: 'Chirurgia Ogólna', shortLabel: 'Chirurgia', metal: 'led-dot-lavender' },
+  { href: '/medycyna-estetyczna', label: 'Medycyna Estetyczna', shortLabel: 'Estetyka', metal: 'bg-[var(--metal-champagne)]' },
+  { href: '/cennik', label: 'Zapłać online', shortLabel: 'Cennik' },
+  { href: '/kontakt', label: 'Kontakt', shortLabel: 'Kontakt' },
 ];
 
 export default function SiteHeader() {
@@ -81,7 +81,7 @@ export default function SiteHeader() {
               </Link>
             )}
             <Link href="/" className="shrink-0" aria-label="BM Clinic — strona główna">
-              <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} className="[&_.bm-wordmark]:hidden sm:[&_.bm-wordmark]:flex" />
+              <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} className="[&_.bm-wordmark]:hidden 2xl:[&_.bm-wordmark]:flex" />
             </Link>
           </div>
 
@@ -102,7 +102,7 @@ export default function SiteHeader() {
                     {link.metal && (
                       <span className={`h-1.5 w-1.5 rounded-full ${link.metal} opacity-80`} />
                     )}
-                    {link.label}
+                    <span className="hidden 2xl:inline">{link.label}</span><span className="2xl:hidden">{link.shortLabel}</span>
                   </span>
                 </Link>
               );
@@ -116,7 +116,7 @@ export default function SiteHeader() {
               title="SafeHeal — Aplikacja opieki pozabiegowej BM Clinic"
             >
               <span aria-hidden="true">😊</span>
-              <span className="hidden sm:inline">SafeHeal · Gojenie</span>
+              <span className="hidden 2xl:inline">SafeHeal · Gojenie</span><span className="hidden sm:inline 2xl:hidden">SafeHeal</span>
             </Link>
             <Link
               href="/strefa-pacjenta"
@@ -126,7 +126,7 @@ export default function SiteHeader() {
               <span className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]" aria-hidden>
                 <PatientZoneHeartIcon className="block h-full w-full" />
               </span>
-              <span className="hidden 2xl:inline">Strefa Pacjenta</span><span className="hidden sm:inline 2xl:hidden">Strefa</span>
+              <span className="hidden 2xl:inline">Strefa Pacjenta</span><span className="hidden xl:inline 2xl:hidden">Strefa</span>
             </Link>
 
             <LanguageTogglePill />
@@ -144,7 +144,7 @@ export default function SiteHeader() {
 
             <Link
               href="/rezerwacja"
-              className="btn-gold inline-flex min-h-[36px] xl:min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 sm:px-3 py-1.5 text-[11.5px] sm:text-[12px] 2xl:px-4 2xl:text-[13px] font-semibold"
+              className="btn-gold inline-flex min-h-[38px] xl:min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 sm:px-3.5 py-2 text-[12px] 2xl:px-4 2xl:text-[13px] font-semibold"
             >
               <Calendar className="h-4 w-4 shrink-0" />
               <span className="sm:hidden">Wizyta</span>

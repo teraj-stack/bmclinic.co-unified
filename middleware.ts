@@ -5,12 +5,11 @@ import { inspectSuperagentRules } from '@/lib/superagentEdgeGuard';
 const AUTH_SECRET = process.env.NEXTAUTH_SECRET;
 const PATIENT_COOKIE_NAME = 'bm_patient_session';
 
-function getPatientSecret(): string {
-  return (
-    process.env.NEXTAUTH_SECRET ||
-    process.env.PATIENT_SESSION_SECRET ||
-    'bm-clinic-local-patient-session-secret'
-  );
+function getPatientSecret(): string | null {
+  const configured = process.env.NEXTAUTH_SECRET || process.env.PATIENT_SESSION_SECRET;
+  if (configured) return configured;
+  if (process.env.NODE_ENV === 'production') return null;
+  return 'bm-clinic-local-patient-session-secret';
 }
 
 function base64UrlToUint8Array(b64u: string): Uint8Array {
@@ -27,11 +26,13 @@ async function hasValidPatientCookie(req: NextRequest): Promise<boolean> {
   if (!raw || !raw.includes('.')) return false;
   const [payload, sig] = raw.split('.');
   if (!payload || !sig) return false;
+  const secret = getPatientSecret();
+  if (!secret) return false;
   try {
     const enc = new TextEncoder();
     const key = await crypto.subtle.importKey(
       'raw',
-      enc.encode(getPatientSecret()),
+      enc.encode(secret),
       { name: 'HMAC', hash: 'SHA-256' },
       false,
       ['verify']
@@ -47,7 +48,54 @@ async function hasValidPatientCookie(req: NextRequest): Promise<boolean> {
   }
 }
 
+
+const CANONICAL_ORIGIN = 'https://www.bmclinic.co';
+
+const THEMED_DOMAIN_REDIRECTS: Record<string, string> = {
+  // 1. Marka BM Clinic / BM Beauty -> Strona główna
+  'bmbeauty.com.pl': '/',
+  'bmbeauty.info': '/',
+  'bmc.lv': '/',
+  'bmclinic.eu': '/',
+  'bmclinic.net': '/',
+  'bmclinics.com.pl': '/',
+  'bmclinics.eu': '/',
+  'bmclinics.pl': '/',
+  // 2. Proktologia / MCML -> Landing Proktologia
+  'prokto.pl': '/lp/proktologia',
+  'mcml.pl': '/lp/proktologia',
+  'mcml.com.pl': '/lp/proktologia',
+  // 3. Flebologia / Veno -> Landing Flebologia
+  'flebolog.biz.pl': '/lp/flebologia',
+  'flebolog.de': '/lp/flebologia',
+  'flebolog.net.pl': '/lp/flebologia',
+  'veno.biz.pl': '/lp/flebologia',
+  'veno.com.pl': '/lp/flebologia',
+  'veno.net.pl': '/lp/flebologia',
+  // 4. Medycyna Estetyczna / Skin / GlamClinic -> Landing Medycyna Estetyczna
+  'glamclinic.com.pl': '/lp/medycyna-estetyczna',
+  'glamclinic.net': '/lp/medycyna-estetyczna',
+  'glamclinic.pl': '/lp/medycyna-estetyczna',
+  'skinbeauty.pl': '/lp/medycyna-estetyczna',
+  'skincare.edu.pl': '/lp/medycyna-estetyczna',
+  'skincare.info.pl': '/lp/medycyna-estetyczna',
+  'skincare.org.pl': '/lp/medycyna-estetyczna',
+  'skinclinic.biz': '/lp/medycyna-estetyczna',
+  'skinclinic.net.pl': '/lp/medycyna-estetyczna',
+};
+
+function resolveThemedDomainRedirect(req: NextRequest): NextResponse | null {
+  const rawHost = (req.headers.get('host') || req.nextUrl.hostname || '').split(':')[0].toLowerCase().replace(/^www\./, '');
+  const targetPath = THEMED_DOMAIN_REDIRECTS[rawHost];
+  if (!targetPath) return null;
+  const search = req.nextUrl.search || '';
+  return NextResponse.redirect(new URL(targetPath + search, CANONICAL_ORIGIN), 308);
+}
+
 export async function middleware(req: NextRequest) {
+  const themedRedirect = resolveThemedDomainRedirect(req);
+  if (themedRedirect) return themedRedirect;
+
   const pathname = req.nextUrl.pathname;
 
   if (!pathname.startsWith('/api/superagent/')) {
@@ -92,17 +140,18 @@ export async function middleware(req: NextRequest) {
     '/spatial-3d/': '/spatial-3d/index.html',
     '/parallax-3d': '/parallax-3d/index.html',
     '/parallax-3d/': '/parallax-3d/index.html',
+    '/parallax-okno': '/parallax-okno/index.html',
+    '/parallax-okno/': '/parallax-okno/index.html',
     '/cml-wilanow': '/cml-wilanow/index.html',
     '/cml-wilanow/': '/cml-wilanow/index.html',
     '/ruta': '/ruta/index.html',
     '/ruta/': '/ruta/index.html',
-    '/bioelektryczna': '/bioelektryczna/index.html',
-    '/bioelektryczna/': '/bioelektryczna/index.html',
     '/aether': '/aether/index.html',
     '/aether/': '/aether/index.html',
-    '/holding': '/holding/index.html',
-    '/holding/': '/holding/index.html',
   };
+  if (pathname === '/bioelektryczna' || pathname === '/bioelektryczna/') {
+    return NextResponse.redirect(new URL('/relaks' + req.nextUrl.search, req.url), 308);
+  }
   if (nativePublicApps[pathname]) {
     return NextResponse.rewrite(new URL(nativePublicApps[pathname] + req.nextUrl.search, req.url));
   }

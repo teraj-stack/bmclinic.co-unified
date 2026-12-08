@@ -32,6 +32,8 @@ export default function AdminZnanyLekarzPage() {
   const [autoSchedule24hReminder, setAutoSchedule24hReminder] = useState(true);
   const [googleCalendarTwoWaySync, setGoogleCalendarTwoWaySync] = useState(true);
   const [syncedVisits, setSyncedVisits] = useState<SyncedVisit[]>([]);
+  const [storageBackend, setStorageBackend] = useState<string>("checking");
+  const [secretConfigured, setSecretConfigured] = useState<boolean>(false);
 
   useEffect(() => {
     fetch('/api/integrations/znanylekarz/config')
@@ -48,6 +50,8 @@ export default function AdminZnanyLekarzPage() {
           setGoogleCalendarTwoWaySync(Boolean(d.config.googleCalendarTwoWaySync));
         }
         if (Array.isArray(d?.syncedVisits)) setSyncedVisits(d.syncedVisits);
+        if (d?.storageBackend) setStorageBackend(String(d.storageBackend));
+        setSecretConfigured(Boolean(d?.secretConfigured));
       })
       .finally(() => setLoading(false));
   }, []);
@@ -140,7 +144,10 @@ export default function AdminZnanyLekarzPage() {
           <div>
             <h2 className="text-base font-semibold text-white">Parametry połączenia profilu i API</h2>
             <p className="text-xs text-slate-300">
-              Adres Webhooka dla panelu ZnanyLekarz Pro / Docplanner API: <code className="text-teal-300">https://bmclinic.net/api/integrations/znanylekarz/webhook</code>
+              Adres Webhooka dla panelu ZnanyLekarz Pro / Docplanner API: <code className="text-teal-300">https://www.bmclinic.co/api/integrations/znanylekarz/webhook</code>
+              <span className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-mono">
+                Baza: {storageBackend === 'postgres' ? 'PostgreSQL (trwały zapis ✓)' : 'Tryb lokalny (fallback JSON)'} · Sekret webhooka: {secretConfigured ? 'ustawiony ✓' : 'brak (tryb otwarty)'}
+              </span>
             </p>
           </div>
           <label className="inline-flex items-center gap-2 text-xs font-bold text-teal-200 cursor-pointer">

@@ -1,10 +1,11 @@
+import { denyUnauthorized } from '@/lib/authGuard';
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
 const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
+  'Vary': 'Origin',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, X-File-Name, X-Sub-Folder',
 };
@@ -14,6 +15,8 @@ export async function OPTIONS() {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
   try {
     const contentType = (req.headers.get('content-type') || '').toLowerCase();
     let rawName = '';

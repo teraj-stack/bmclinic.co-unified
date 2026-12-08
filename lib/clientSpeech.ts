@@ -220,10 +220,20 @@ export async function startHybridDictation(handlers: {
               mimeType: blob.type || 'audio/webm',
             }),
           });
-          const data = (await resp.json().catch(() => ({}))) as { transcript?: string };
+          const data = (await resp.json().catch(() => ({}))) as { transcript?: string; error?: string };
           if (resp.ok && data.transcript?.trim()) {
             deliveredResult = true;
             handlers.onFinalText(data.transcript.trim(), 'server-transcribe');
+            return;
+          }
+          if (resp.status === 401 || resp.status === 403) {
+            deliveredResult = true;
+            handlers.onError('Wymagane zalogowanie jako Admin (/logowanie), aby korzystać z dyktowania i czatu Agent LLM.');
+            return;
+          }
+          if (data.error) {
+            deliveredResult = true;
+            handlers.onError(data.error);
             return;
           }
         }
@@ -233,7 +243,7 @@ export async function startHybridDictation(handlers: {
     }
 
     handlers.onError(
-      'Nie rozpoznano mowy z mikrofonu (brak transkrypcji Web Speech ani klucza Gemini STT). Możesz wpisać lub przetestować lektora.'
+      'Nie rozpoznano mowy z mikrofonu (sprawdź zgodę przeglądarki na mikrofon lub wpisz polecenie w polu poniżej).'
     );
   };
 
@@ -245,7 +255,7 @@ export async function startHybridDictation(handlers: {
         recorder.ondataavailable = (ev) => {
           if (ev.data.size > 0) audioChunks.push(ev.data);
         };
-        recorder.start();
+        recorder.start(250);
       }
     } catch {
       // Continue with SpeechRecognition alone if microphone permission handled there

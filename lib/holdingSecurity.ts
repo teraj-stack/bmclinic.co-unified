@@ -235,12 +235,12 @@ export function getConfigScanPayload() {
       remediationHint: 'Sprawdź katalog prisma/.',
     },
     {
-      fileName: 'public/holding/index.html',
-      label: 'Zintegrowany Panel Holding (/holding)',
-      description: 'Zbudowany moduł SEO/AEO, GitHub, Dysku Google i skanera.',
+      fileName: 'public/vault/index.html',
+      label: 'Zintegrowany Chronos Vault (/vault)',
+      description: 'Zbudowany moduł zarządzania, grafików urządzeń i SEO/AEO.',
       severity: 'recommended',
-      missingMessage: 'Brak zbudowanego bundle public/holding/index.html.',
-      remediationHint: 'Zbuduj BM-Holding do public/holding.',
+      missingMessage: 'Brak zbudowanego bundle public/vault/index.html.',
+      remediationHint: 'Zbuduj chronos-vault-module do public/vault.',
     },
     {
       fileName: 'README.md',

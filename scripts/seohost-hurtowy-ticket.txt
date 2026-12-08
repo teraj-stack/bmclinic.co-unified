@@ -1,0 +1,45 @@
+Dzień dobry,
+
+proszę o hurtową konfigurację stref DNS dla moich 26 domen w SEOHOST, aby kierowały na mój projekt w Vercel (wszystkie domeny bez poczty MX):
+
+Dla każdej z 26 poniższych domen proszę ustawić delegację na serwery DNS SEOHOST (ns1.seohost.pl, ns2.seohost.pl) oraz w jej strefie DNS wpisać dokładnie te 2 rekordy:
+- Rekord A dla domeny głównej (@): 216.150.1.1
+- Rekord CNAME dla www: 18954345dbf01f54.vercel-dns-016.com.
+
+Lista 26 domen:
+bmbeauty.com.pl
+bmbeauty.info
+bmc.lv
+bmclinic.eu
+bmclinic.net
+bmclinics.com.pl
+bmclinics.eu
+bmclinics.pl
+prokto.pl
+mcml.pl
+mcml.com.pl
+flebolog.biz.pl
+flebolog.de
+flebolog.net.pl
+veno.biz.pl
+veno.com.pl
+veno.net.pl
+glamclinic.com.pl
+glamclinic.net
+glamclinic.pl
+skinbeauty.pl
+skincare.edu.pl
+skincare.info.pl
+skincare.org.pl
+skinclinic.biz
+skinclinic.net.pl
+
+Dodatkowo proszę o 3 drobne rzeczy w ramach tego samego zgłoszenia:
+1) Dla domeny prokto.pl (obecnie na ns1/ns2.vercel-dns.com): przełączenie na ns1/ns2.seohost.pl + powyższe A i CNAME + dodatkowy rekord TXT:
+   Nazwa: _vercel
+   Wartość: vc-domain-verify=prokto.pl,65a92100c2de804d2e41
+2) Dla domeny mcml.pl (obecnie przekierowanie URL na mcml.pro): wyłączenie przekierowania URL i ustawienie powyższej strefy DNS (A + CNAME).
+3) Dla 8 domen zagranicznych z blokadą emailverification.info (bmbeauty.info, bmc.lv, bmclinic.eu, bmclinic.net, bmclinics.eu, flebolog.de, glamclinic.net, skinclinic.biz): proszę o ponowne wysłanie linku weryfikacji RAA/ICANN na mój adres e-mail właściciela, abym mógł od razu je odblokować.
+
+Dziękuję i pozdrawiam,
+Jan Bujok / Bujok Medical Clinics

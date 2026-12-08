@@ -101,6 +101,7 @@ export default function AgentLlmPage() {
   const [streaming, setStreaming] = useState(false);
   const [warming, setWarming] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [authRequired, setAuthRequired] = useState(false);
   const [lastGuardMs, setLastGuardMs] = useState<number | null>(null);
 
   // Voice & TTS state
@@ -126,7 +127,13 @@ export default function AgentLlmPage() {
   const fetchStatus = useCallback(async () => {
     try {
       const res = await fetch('/api/agent-llm/status', { cache: 'no-store' });
+      if (res.status === 401 || res.status === 403) {
+        setAuthRequired(true);
+        setStatus(null);
+        return;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setAuthRequired(false);
       setStatus((await res.json()) as AgentLlmStatus);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Błąd statusu modelu');
@@ -345,6 +352,20 @@ export default function AgentLlmPage() {
   return (
     <div className="min-h-screen px-3 py-6 text-[#f5f4f1] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
+        {authRequired && (
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dfc6a7]/50 bg-[#1c1812]/95 px-5 py-4 text-sm text-[#f5e7c8] shadow-xl">
+            <div>
+              <strong className="font-semibold text-[#f3d48c]">Panel Agent LLM wymaga logowania administratora.</strong>{' '}
+              Zaloguj się hasłem właściciela, aby odblokować mikrofon (Gemini STT), czat i lektora.
+            </div>
+            <Link
+              href="/logowanie"
+              className="inline-flex items-center gap-2 rounded-full bg-[#dfc6a7] px-4 py-2 text-xs font-bold text-[#14120d] transition hover:bg-[#f0dbc0]"
+            >
+              🔐 Zaloguj się (/logowanie)
+            </Link>
+          </div>
+        )}
         {/* Header */}
         <section className="bm-bento-card mb-6 p-5 sm:p-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
