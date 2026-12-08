@@ -39,6 +39,9 @@ export interface SpeakResult {
 export class ClientVoiceOutput {
   private audioEl: HTMLAudioElement | null = null;
   private activeObjectUrl: string | null = null;
+  private activeUtterances: SpeechSynthesisUtterance[] = [];
+  private speechResumeTimer: ReturnType<typeof setInterval> | null = null;
+  private speakGen = 0;
   private unlocked = false;
 
   private ensureAudio(): HTMLAudioElement | null {
@@ -75,6 +78,12 @@ export class ClientVoiceOutput {
   }
 
   stop(): void {
+    this.speakGen += 1;
+    if (this.speechResumeTimer) {
+      clearInterval(this.speechResumeTimer);
+      this.speechResumeTimer = null;
+    }
+    this.activeUtterances = [];
     if (this.audioEl) {
       try {
         this.audioEl.pause();
@@ -131,30 +140,136 @@ export class ClientVoiceOutput {
       .slice(0, 1200);
   }
 
-  private speakWebSpeech(text: string): boolean {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
-    try {
-      window.speechSynthesis.cancel();
-      const cleaned = this.cleanTextForSpeech(text);
-      if (!cleaned) return false;
-      const utter = new SpeechSynthesisUtterance(cleaned);
-      utter.lang = 'pl-PL';
-      utter.rate = 1.0;
-      utter.pitch = 1.0;
-      const bestVoice = this.pickBestPolishVoice();
-      if (bestVoice) utter.voice = bestVoice;
-      window.speechSynthesis.speak(utter);
-      return true;
-    } catch {
-      return false;
+  private splitIntoShortChunks(text: string, maxLen = 150): string[] {
+    const sentences = text
+      .split(/(?<=[.!?…])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const chunks: string[] = [];
+    let current = '';
+    for (const s of sentences) {
+      if (s.length > maxLen) {
+        if (current) {
+          chunks.push(current);
+          current = '';
+        }
+        const words = s.split(/\s+/);
+        let sub = '';
+        for (const w of words) {
+          if ((sub + ' ' + w).trim().length > maxLen) {
+            if (sub) chunks.push(sub.trim());
+            sub = w;
+          } else {
+            sub = (sub + ' ' + w).trim();
+          }
+        }
+        if (sub) chunks.push(sub.trim());
+      } else if ((current + ' ' + s).trim().length > maxLen) {
+        if (current) chunks.push(current.trim());
+        current = s;
+      } else {
+        current = (current + ' ' + s).trim();
+      }
     }
+    if (current) chunks.push(current.trim());
+    return chunks.length > 0 ? chunks : [text.slice(0, maxLen)];
   }
 
-  async speak(text: string, voice = 'Ewa (Premium)'): Promise<SpeakResult> {
+  private speakWebSpeech(text: string): Promise<boolean> {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      return Promise.resolve(false);
+    }
+    const cleaned = this.cleanTextForSpeech(text);
+    if (!cleaned) return Promise.resolve(false);
+
+    const gen = this.speakGen;
+    const chunks = this.splitIntoShortChunks(cleaned, 150);
+
+    return new Promise<boolean>((resolve) => {
+      try {
+        window.speechSynthesis.cancel();
+        // Chrome macOS workaround: periodic resume() prevents silent 15s cutoff
+        this.speechResumeTimer = setInterval(() => {
+          if (this.speakGen !== gen) {
+            if (this.speechResumeTimer) clearInterval(this.speechResumeTimer);
+            return;
+          }
+          try {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          } catch {
+            // Ignore
+          }
+        }, 4000);
+
+        const bestVoice = this.pickBestPolishVoice();
+        let idx = 0;
+
+        const finish = (ok: boolean) => {
+          if (this.speechResumeTimer) {
+            clearInterval(this.speechResumeTimer);
+            this.speechResumeTimer = null;
+          }
+          if (this.speakGen === gen) {
+            this.activeUtterances = [];
+          }
+          resolve(ok);
+        };
+
+        const speakNext = () => {
+          if (this.speakGen !== gen) {
+            finish(false);
+            return;
+          }
+          if (idx >= chunks.length) {
+            finish(true);
+            return;
+          }
+          const utter = new SpeechSynthesisUtterance(chunks[idx]);
+          idx += 1;
+          utter.lang = 'pl-PL';
+          utter.rate = 1.0;
+          utter.pitch = 1.0;
+          if (bestVoice) utter.voice = bestVoice;
+
+          let settled = false;
+          const safety = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              speakNext();
+            }
+          }, 16000);
+
+          utter.onend = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(safety);
+            speakNext();
+          };
+          utter.onerror = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(safety);
+            speakNext();
+          };
+
+          // Keep strong reference so Chrome/Safari GC never aborts utterance mid-sentence
+          this.activeUtterances.push(utter);
+          window.speechSynthesis.speak(utter);
+        };
+
+        speakNext();
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  async speak(text: string, voice = 'Aoede'): Promise<SpeakResult> {
     const clean = text.trim();
     if (!clean) return { ok: false, engine: 'empty' };
 
     this.stop();
+    const gen = this.speakGen;
 
     try {
       const res = await fetch('/api/agent-llm/tts', {
@@ -163,8 +278,11 @@ export class ClientVoiceOutput {
         body: JSON.stringify({ text: clean, voice }),
       });
 
+      if (this.speakGen !== gen) return { ok: false, engine: 'empty' };
+
       if (res.ok) {
         const blob = await res.blob();
+        if (this.speakGen !== gen) return { ok: false, engine: 'empty' };
         const url = URL.createObjectURL(blob);
         this.activeObjectUrl = url;
         const audio = this.ensureAudio();
@@ -182,11 +300,11 @@ export class ClientVoiceOutput {
               audio.addEventListener('ended', done, { once: true });
               audio.addEventListener('error', done, { once: true });
               audio.addEventListener('pause', done, { once: true });
-              setTimeout(done, 45000);
+              setTimeout(done, 60000);
             });
             return { ok: true, engine: 'macos-tts', audioUrl: url };
           } catch (playErr) {
-            const fallbackOk = this.speakWebSpeech(clean);
+            const fallbackOk = await this.speakWebSpeech(clean);
             if (fallbackOk) {
               return { ok: true, engine: 'webspeech', audioUrl: url };
             }
@@ -206,7 +324,8 @@ export class ClientVoiceOutput {
       // Fall back to browser speechSynthesis
     }
 
-    const fallbackOk = this.speakWebSpeech(clean);
+    if (this.speakGen !== gen) return { ok: false, engine: 'empty' };
+    const fallbackOk = await this.speakWebSpeech(clean);
     return {
       ok: fallbackOk,
       engine: fallbackOk ? 'webspeech' : 'blocked',
@@ -347,7 +466,8 @@ export async function startHybridDictation(handlers: {
     );
   };
 
-  if (navigator.mediaDevices?.getUserMedia) {
+  const startMediaFallback = async (): Promise<boolean> => {
+    if (recorder || !navigator.mediaDevices?.getUserMedia) return Boolean(recorder);
     try {
       mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (typeof MediaRecorder !== 'undefined') {
@@ -356,10 +476,18 @@ export async function startHybridDictation(handlers: {
           if (ev.data.size > 0) audioChunks.push(ev.data);
         };
         recorder.start(250);
+        return true;
       }
     } catch {
-      // Continue with SpeechRecognition alone if microphone permission handled there
+      // Ignore
     }
+    return false;
+  };
+
+  // Avoid opening MediaRecorder + SpeechRecognition simultaneously (causes macOS/Safari mic lock on 2nd click).
+  // Use SpeechRecognition alone when available; open MediaRecorder only as fallback if SpeechRecognition is absent or fails.
+  if (!RecognitionCtor) {
+    await startMediaFallback();
   }
 
   if (RecognitionCtor) {
@@ -404,11 +532,13 @@ export async function startHybridDictation(handlers: {
       recognition.onerror = (ev) => {
         if (!stoppedManually && ev.error && ev.error !== 'no-speech' && ev.error !== 'aborted') {
           recognitionFailed = true;
-          if (recorder && recorder.state === 'recording') {
-            handlers.onInterim('Nagrywam audio (Web Speech offline — kliknij Stop po zakończeniu)...');
-          } else {
-            handlers.onError(`Mikrofon Web Speech: ${ev.error}`);
-          }
+          void startMediaFallback().then((started) => {
+            if (started) {
+              handlers.onInterim('Nagrywam audio (kliknij Stop po zakończeniu)...');
+            } else {
+              handlers.onError(`Mikrofon: ${ev.error}`);
+            }
+          });
         }
       };
 
@@ -426,13 +556,13 @@ export async function startHybridDictation(handlers: {
     } catch (err) {
       recognition = null;
       if (!recorder) {
-        mediaStream?.getTracks().forEach((t) => t.stop());
+        releaseMicrophone();
         handlers.onError(err instanceof Error ? err.message : 'Błąd uruchamiania mikrofonu.');
         return null;
       }
     }
   } else if (!recorder) {
-    mediaStream?.getTracks().forEach((t) => t.stop());
+    releaseMicrophone();
     handlers.onError('Przeglądarka blokuje mikrofon lub nie wspiera Web Speech / MediaRecorder.');
     return null;
   }
