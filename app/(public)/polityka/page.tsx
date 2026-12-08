@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ShieldCheck, ArrowLeft } from 'lucide-react';
 
 export const metadata = {
-  title: 'Polityka Prywatności & RODO | BM Clinic · Bujok Medical',
+  title: 'Polityka Prywatności i RODO · Bujok Medical',
   description: 'Informacje o przetwarzaniu danych osobowych pacjentów (RODO) w BM Clinic · Bujok Medical w Warszawie.',
 };
 

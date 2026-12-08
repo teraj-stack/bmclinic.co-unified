@@ -8,7 +8,7 @@ import PreOpEmailStudioClient from '@/components/pacjent/PreOpEmailStudioClient'
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Zestaw Maili Przedzabiegowych i Powitalnych | BM Clinic',
+  title: 'Zestaw Maili Przedzabiegowych i Powitalnych',
   description:
     'Zestaw gotowych wiadomości dla pacjentów zdecydowanych na zabieg z atrakcyjnymi przyciskami prowadzącymi bezpośrednio do wypełnienia ankiety i świadomych zgód.',
 };

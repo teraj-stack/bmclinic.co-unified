@@ -3,7 +3,7 @@ import FlebologiaPlatformClient from '@/components/patient-flow/FlebologiaPlatfo
 import { FLEBO_MEDICAL_METADATA } from '@/content/flebologia/flebologiaContent';
 
 export const metadata: Metadata = {
-  title: 'Flebologia — W czym możemy pomóc? Przewodnik objawów i diagnostyki żył | BM Clinic',
+  title: 'Flebologia — W czym możemy pomóc? Przewodnik objawów i diagnostyki żył',
   description:
     'Mobilny przewodnik pacjenta flebologicznego BM Clinic: 6 obszarów wejścia (pajączki, żylaki, ciężkość, obrzęki, ból, obawa przed zakrzepicą), mapa kończyn, priorytet bezpieczeństwa i przygotowanie do konsultacji.',
   alternates: {

@@ -4,7 +4,7 @@ import InventoryManagerClient from '@/components/admin/InventoryManagerClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Magazyn & Sklep CML · BM Clinic',
+  title: 'Magazyn i Sklep CML',
   description: 'Zarządzanie stanem magazynowym SKU, zestawami pooperacyjnymi, estetyką i cennikiem BM Clinic.',
 };
 

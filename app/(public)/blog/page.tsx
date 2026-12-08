@@ -3,7 +3,7 @@ import { getAllBlogSlugs, getBlogPost } from '@/lib/content';
 import { BookOpen, Calendar, ArrowLeft, ArrowRight, UserCheck } from 'lucide-react';
 
 export const metadata = {
-  title: 'Artykuły i Blog Medyczny · Strefa Pacjenta | BM Clinic',
+  title: 'Artykuły i Blog Medyczny · Strefa Pacjenta',
   description:
     'Praktyczne artykuły o chirurgii ambulatoryjnej, proktologii, flebologii i przygotowaniu do zabiegów pisane przez specjalistów BM Clinic.',
 };

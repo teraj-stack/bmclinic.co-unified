@@ -9,7 +9,7 @@ import { ShieldCheck, PhoneCall, ShoppingBag, ArrowRight } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Rezerwacja wizyty online · BM Clinic & ZnanyLekarz',
+  title: 'Rezerwacja wizyty online · ZnanyLekarz',
   description:
     'Zarezerwuj wizytę online w BM Clinic — wybierz usługę i dogodny termin bezpośrednio lub przez zintegrowany kalendarz ZnanyLekarz.pl.',
 };

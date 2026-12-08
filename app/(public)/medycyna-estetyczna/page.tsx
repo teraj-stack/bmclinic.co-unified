@@ -7,7 +7,7 @@ import AestheticTechnologiesClient, {
 } from '@/components/lovable/AestheticTechnologiesClient';
 
 export const metadata = {
-  title: 'Medycyna Estetyczna i Technologie Laserowe | BMClinics.ai · BM Clinic',
+  title: 'Medycyna Estetyczna i Technologie Laserowe · BMClinics.ai',
   description:
     'Certyfikowane zabiegi medycyny estetycznej i laserowej w BM Clinic: laser na przebarwienia, zamykanie naczynek, ujędrnianie skóry i opieka lekarza.',
 };
@@ -189,7 +189,7 @@ export default function MedycynaEstetycznaPage() {
             <div className="relative h-64 min-h-[290px] overflow-hidden border-t border-[#e4dacb] bg-[#19232a] sm:h-80 lg:col-span-5 lg:h-full lg:border-l lg:border-t-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/brand/shop/plaque-estetyka-twarz.webp"
+                src="/brand/shop/plaque-estetyka-twarz.webp?v=hd2"
                 alt="Medycyna estetyczna BM Clinic — Warszawa, ul. Targowa 44"
                 className="h-full w-full object-cover object-center"
               />

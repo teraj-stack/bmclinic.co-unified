@@ -9,6 +9,7 @@ import KillNextPortal from '@/components/dev/KillNextPortal';
 import LiveEditorToolbar from '@/components/cms/LiveEditorToolbar';
 import GlobalParallelogramParallax from '@/components/shared/GlobalParallelogramParallax';
 import GoogleAdsTagAndConsent from '@/components/analytics/GoogleAdsTagAndConsent';
+import EngagementTelemetryTracker from '@/components/analytics/EngagementTelemetryTracker';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </CartProvider>
         </AuthProvider>
         <GoogleAdsTagAndConsent />
+        <EngagementTelemetryTracker />
         <Script src="/bm-unified-shell.js" strategy="afterInteractive" />
         <Script src="/bm-haptic-sound.js" strategy="afterInteractive" />
         <Script src="/bm-i18n.js?v=2" strategy="afterInteractive" />

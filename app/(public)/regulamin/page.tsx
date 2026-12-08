@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { FileCheck2, ArrowLeft } from 'lucide-react';
 
 export const metadata = {
-  title: 'Regulamin Świadczenia Usług i Rezerwacji | BM Clinic',
+  title: 'Regulamin Świadczenia Usług i Rezerwacji',
   description: 'Zasady rezerwacji wizyt, płatności online oraz przygotowania do zabiegów w BM Clinic · Bujok Medical.',
 };
 

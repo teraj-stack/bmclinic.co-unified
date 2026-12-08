@@ -15,10 +15,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!theme) return {};
 
   return {
-    title: `${theme.label} – BM Clinics`,
+    title: `${theme.label}`,
     description: theme.seoSummary,
     openGraph: {
-      title: `${theme.label} – BM Clinics`,
+      title: `${theme.label}`,
       description: theme.seoSummary,
     },
   };

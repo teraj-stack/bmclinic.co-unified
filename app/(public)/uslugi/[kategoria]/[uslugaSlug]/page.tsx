@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {};
 
   return {
-    title: `${service.name} – cena, przebieg zabiegu | BM Clinics`,
+    title: `${service.name} – cena, przebieg zabiegu`,
     description: service.seoSummary,
     openGraph: { title: service.name, description: service.seoSummary },
   };

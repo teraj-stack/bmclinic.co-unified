@@ -8,7 +8,7 @@ import PatientZonePortalClient from '@/components/pacjent/PatientZonePortalClien
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Strefa Pacjenta — Wiedza, Prowadzenie Gojenia i Materiały | BM Clinic',
+  title: 'Strefa Pacjenta — Wiedza, Prowadzenie Gojenia i Materiały',
   description:
     'Pełna podstrona Strefy Pacjenta BM Clinic: aplikacja do prowadzenia gojenia, poradniki dla pacjentów, przygotowanie do zabiegów, zalecenia, e-booki PDF oraz dziennik pacjenta.',
 };

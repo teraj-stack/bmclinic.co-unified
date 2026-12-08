@@ -47,7 +47,7 @@
           return parsed.toString();
         }
 
-        // Map legacy standalone ports to unified BM Clinic routes
+        // Map legacy standalone ports & broken/API-only paths to visual BM Clinic routes
         let pathname = parsed.pathname || "/";
         if (isLoopback && parsed.port === "3022" && (pathname === "/" || pathname === "")) {
           pathname = "/vault/";
@@ -55,6 +55,19 @@
           pathname = "/taskkill/";
         } else if (isLoopback && parsed.port === "3030" && (pathname === "/" || pathname === "")) {
           pathname = "/myskincode-ai/";
+        } else if (pathname === "/o-nas" || pathname === "/o-nas/") {
+          pathname = "/lekarze";
+        } else if (
+          pathname === "/api/holding/telemetry" ||
+          pathname === "/api/github/status" ||
+          pathname === "/api/gdrive-sync/status" ||
+          pathname === "/api/system-readiness"
+        ) {
+          pathname = "/holding";
+        } else if (pathname === "/api/voice-notes") {
+          pathname = "/voice-builder";
+        } else if (pathname === "/api/system/control-plane") {
+          pathname = "/spatial-3d/";
         }
 
         const unified = new URL(window.location.origin);
@@ -468,6 +481,9 @@
         font-size: 12.5px;
         color: var(--muted, #cbd5e1);
         line-height: 1.45;
+        max-height: 220px;
+        overflow-y: auto;
+        padding-right: 4px;
       }
       .mn-node-task.is-preview-active {
         border-color: #f6dc88 !important;
@@ -965,7 +981,7 @@
   function openFullscreenPreview(task) {
     const safeUrl = resolveTeamUrl(task && task.url);
     if (!task || !safeUrl) return;
-    if (/\/(taskkill|vault)(\/|\?|$)/.test(safeUrl)) {
+    if (/\/taskkill(\/|\?|$)/.test(safeUrl)) {
       window.open(safeUrl, "_blank", "noopener");
       return;
     }
@@ -2565,13 +2581,19 @@
                   <a href="${escapeHtml(activePreviewTask.url)}" target="_blank" rel="noopener" title="Otwórz w nowej karcie">↗</a>
                 </div>
               </div>
-              ${/\/(taskkill|vault)(\/|\?|$)/.test(activePreviewTask.url || "") ? `
-                <div style="padding:18px;border:1px dashed rgba(255,255,255,0.22);border-radius:10px;background:rgba(15,23,42,0.55);font-size:12px;line-height:1.55;color:#cbd5e1">
-                  <strong>Podgląd chroniony przed zapętleniem</strong>
-                  <p style="margin:6px 0 12px">Ten moduł (${escapeHtml(activePreviewTask.url)}) nie jest zagnieżdżany wewnątrz samego siebie, aby uniknąć wielokrotnego menu i pomniejszania.</p>
-                  <a href="${escapeHtml(activePreviewTask.url)}" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-flex;text-decoration:none">↗ Otwórz bezpośrednio w nowej karcie</a>
+              ${/\/taskkill(\/|\?|$)/.test(activePreviewTask.url || "") ? `
+                <div style="padding:18px;border:1px dashed rgba(56,189,248,0.35);border-radius:10px;background:rgba(15,23,42,0.65);font-size:12.5px;line-height:1.55;color:#cbd5e1">
+                  <strong style="color:#f8fafc">🌲 Podgląd bieżącej mapy TaskKill</strong>
+                  <p style="margin:6px 0 10px">To zadanie wskazuje dokładnie ten moduł drzewa (<code style="color:#7dd3fc">${escapeHtml(activePreviewTask.url)}</code>), który masz teraz otwarty. Łącznie na mapie: <strong>${list.length}</strong> zadań.</p>
+                  <a href="${escapeHtml(activePreviewTask.url)}" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-flex;text-decoration:none">↗ Otwórz w osobnym oknie</a>
                 </div>
               ` : `
+              ${/\/admin(\/|\?|$)/.test(activePreviewTask.url || "") ? `
+                <div style="padding:8px 10px;border-bottom:1px solid rgba(56,189,248,0.2);background:rgba(14,165,233,0.1);font-size:11.5px;color:#bae6fd;display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <span>🔐 Widok chroniony Panelu Admina</span>
+                  <a href="${escapeHtml(resolveTeamUrl("/logowanie"))}" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:none;white-space:nowrap">Zaloguj się ↗</a>
+                </div>
+              ` : ""}
               <div class="mm-preview-dual">
                 <div class="mm-preview-frame-wrap" id="mm-prev-frame-wrap" title="Desktop — pinch = zoom, 2 palce = przesuwanie, klik = pełny ekran">
                   <iframe id="mm-prev-iframe" src="${escapeHtml(activePreviewTask.url)}${mindmapPreviewReloadNonce ? (activePreviewTask.url.includes("?") ? "&" : "?") + "_r=" + mindmapPreviewReloadNonce : ""}"></iframe>
@@ -2642,6 +2664,10 @@
           applyPreviewTransform();
         }, { passive: false });
         frameWrap.addEventListener("click", () => openFullscreenPreview(activePreviewTask));
+      }
+      const phoneWrap = shell.querySelector("#mm-prev-phone-wrap");
+      if (phoneWrap) {
+        phoneWrap.addEventListener("click", () => openFullscreenPreview(activePreviewTask));
       }
       const editBtn = shell.querySelector("#mm-prev-edit");
       if (editBtn) {
@@ -2971,7 +2997,7 @@
                   ${socialBtnHtml}
                   <span class="mn-prio-dot mn-prio-${escapeHtml(t.priority)}" title="Priorytet: ${escapeHtml(t.priority)}"></span>
                   <span>#${t.id}</span>
-                  ${t.url ? `<button type="button" class="mn-preview-pill" title="Pokaż miniaturkę na żywo">👁️ Podgląd</button><a href="${escapeHtml(t.url)}" target="_blank" rel="noopener" class="mn-open-link" style="margin-left:4px;color:#38bdf8;font-weight:700;text-decoration:none" title="Otwórz stronę ${escapeHtml(t.url)}">↗</a>` : ""}
+                  ${t.url ? `<button type="button" class="mn-preview-pill" title="Pokaż miniaturkę na żywo">👁️ Podgląd</button><a href="${escapeHtml(resolveTeamUrl(t.url))}" target="_blank" rel="noopener" class="mn-open-link" style="margin-left:4px;color:#38bdf8;font-weight:700;text-decoration:none" title="Otwórz stronę ${escapeHtml(resolveTeamUrl(t.url))}">↗</a>` : ""}
                 </div>
               </div>
             </div>

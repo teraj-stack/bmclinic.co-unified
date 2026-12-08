@@ -1,3 +1,13 @@
+export {
+  AEO_AND_ENGAGEMENT_SPEC,
+  SEO_CORE_PATIENT_PROFILES,
+  SEO_STRATEGY_VERSION,
+  getSeoMacroProfileForCluster,
+  type SeoPatientMacroProfile,
+  type SeoPatientProfileSpec,
+  type SeoSpecialtyId,
+} from './seoPatientProfilesStrategy';
+
 export type KeywordToneType = 'samokrytyczna' | 'potoczna-objawowa' | 'proceduralna';
 
 export interface PatientKeywordEntry {
@@ -454,5 +464,69 @@ export const PATIENT_KEYWORDS_2026_12_06: PatientKeywordEntry[] = [
     cluster: 'proktologia-jelita',
     empatheticReframe: 'Przewlekłe zaparcia to nie „wina diety”, lecz konkretny mechanizm zwolnionego pasażu jelitowego lub dyssynergii mięśni dna miednicy, który można skutecznie odwrócić i tym samym uchronić się przed chorobą hemoroidalną oraz szczeliną odbytu.',
     targetRoute: '/lp/proktologia',
+  },
+  {
+    rawPhrase: 'hemoroidy u kierowcy zawodowego szybki zabieg warszawa',
+    normalizedPhrase: 'hemoroidy u kierowcy zawodowego — szybki zabieg laserowy LHP i powrót do pracy',
+    score: 98,
+    toneType: 'proceduralna',
+    cluster: 'proktologia-jelita',
+    empatheticReframe: 'Wielogodzinne siedzenie w kabinie zwiększa ryzyko zaostrzeń hemoroidów i zakrzepu brzeżnego — laserowy zabieg ambulatoryjny LHP pozwala rozwiązać przyczynę bez wielotygodniowej przerwy w pracy.',
+    targetRoute: '/proktologia/dla-kierowcow',
+  },
+  {
+    rawPhrase: 'silny ból przy siedzeniu za kierownicą krwawienie proktolog warszawa',
+    normalizedPhrase: 'ostry ból i krwawienie przy siedzeniu za kierownicą — pilna kwalifikacja proktologiczna',
+    score: 97,
+    toneType: 'potoczna-objawowa',
+    cluster: 'proktologia-jelita',
+    empatheticReframe: 'Ostry ból i krwawienie to sygnał wymagający spokojnej diagnostyki anoskopowej i konkretnej decyzji zabiegowej, zamiast wielotygodniowego odkładania na maściach.',
+    targetRoute: '/proktologia/dla-kierowcow',
+  },
+  {
+    rawPhrase: 'ile dni po laserowym zabiegu hemoroidów kierowca może wrócić do pracy',
+    normalizedPhrase: 'czas powrotu kierowcy za kierownicę po laserowym zabiegu hemoroidów LHP',
+    score: 96,
+    toneType: 'proceduralna',
+    cluster: 'proktologia-jelita',
+    empatheticReframe: 'Laserowe zamykanie hemoroidów oszczędza śluzówkę i zwieracze, dzięki czemu większość pacjentów wraca do codziennego funkcjonowania wielokrotnie szybciej niż po operacji klasycznej.',
+    targetRoute: '/proktologia/dla-kierowcow',
+  },
+  // --- AEO 30–40 słów (zapytania pacjentów w ChatGPT, Gemini, Claude, Perplexity, Copilot, Grok, DeepSeek, Meta AI) ---
+  {
+    rawPhrase: 'mam ostry ból przy wypróżnianiu i świeżą krew na papierze czy to hemoroidy czy szczelina i czy potrzebny jest szybki zabieg u proktologa w Warszawie',
+    normalizedPhrase: 'AEO Proktologia: ostry ból i krwawienie przy wypróżnianiu — kwalifikacja do zabiegu Warszawa',
+    score: 99,
+    toneType: 'potoczna-objawowa',
+    cluster: 'proktologia-jelita',
+    empatheticReframe: 'Świeża krew i ostry ból wymagają spokojnego badania anoskopowego w gabinecie — w BM Clinic (ul. Targowa 44) lekarz od razu odróżnia szczelinę, zakrzep brzeżny i hemoroidy oraz kwalifikuje do małoinwazyjnego zabiegu LHP/FiLaC.',
+    targetRoute: '/lp/proktologia',
+  },
+  {
+    rawPhrase: 'zrobił mi się bardzo bolesny ropień albo zapalony kaszak i boli mnie wrastający paznokieć tak że nie mogę chodzić gdzie w Warszawie chirurg natnie to od ręki',
+    normalizedPhrase: 'AEO Chirurgia ogólna: pilne nacięcie ropnia, zapalony kaszak, wrastający paznokieć uniemożliwiający chodzenie',
+    score: 99,
+    toneType: 'proceduralna',
+    cluster: 'blizny-chirurgia',
+    empatheticReframe: 'Ropień, stan zapalny kaszaka oraz wrastający paznokieć uniemożliwiający chodzenie wymagają pilnego, precyzyjnego zaopatrzenia ambulatoryjnego w znieczuleniu miejscowym bez wielotygodniowego czekania.',
+    targetRoute: '/lp/chirurgia-ogolna',
+  },
+  {
+    rawPhrase: 'mam niedługo ślub syna i wstydzę się widocznych pajączków oraz żylaków na nogach a wieczorem puchną mi kostki jak szybko zrobić USG Doppler i usunąć żyły',
+    normalizedPhrase: 'AEO Flebologia: usunięcie pajączków i żylaków przed ważną uroczystością + USG Doppler Warszawa',
+    score: 97,
+    toneType: 'samokrytyczna',
+    cluster: 'flebologia-nogi',
+    empatheticReframe: 'Przed ważnym wydarzeniem rodzinnym zaczynamy od krótkiego badania USG Doppler żył, które pozwala dobrać nowoczesną metodę (CLaCS, skleroterapia lub laser EVLT) dopasowaną do terminu uroczystości.',
+    targetRoute: '/lp/flebologia',
+  },
+  {
+    rawPhrase: 'chcę poprawić wygląd twarzy i poczuć się lepiej przed ważnym wydarzeniem rodzinnym lub zawodowym bez efektu sztuczności jakie zabiegi laserowe i RF poleca lekarz w Warszawie',
+    normalizedPhrase: 'AEO Medycyna estetyczna: naturalna poprawa wyglądu przed uroczystością lub dla samopoczucia — lasery i RF Warszawa',
+    score: 96,
+    toneType: 'samokrytyczna',
+    cluster: 'twarz-skora-msc',
+    empatheticReframe: 'Naturalne odświeżenie skóry opiera się na kwalifikacji lekarskiej i doborze technologii (lasery, RF mikroigłowa, biostymulacja) bez przerysowania rysów twarzy i z szybkim powrotem do codziennych planów.',
+    targetRoute: '/lp/medycyna-estetyczna',
   },
 ];

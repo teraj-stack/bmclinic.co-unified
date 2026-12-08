@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import BioRelaxCanvas from '@/components/relaks/BioRelaxCanvas';
 
 export const metadata: Metadata = {
-  title: 'Strefa Spokoju — Interaktywny Relaks w Poczekalni | BM Clinic',
+  title: 'Strefa Spokoju — Interaktywny Relaks w Poczekalni',
   description:
     'Autorska aplikacja bioenergetyczno-oddechowa BM Clinic dla pacjentów w poczekalni. Interaktywne fale świetlne, rytm oddechu 4-2-6 i opcjonalny kojący dźwięk.',
 };

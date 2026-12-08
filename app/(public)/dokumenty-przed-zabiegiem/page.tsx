@@ -3,7 +3,7 @@ import PreOpDocumentPortalClient from '@/components/pacjent/PreOpDocumentPortalC
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Dokumenty i Ankieta Przed Zabiegiem | BM Clinic',
+  title: 'Dokumenty i Ankieta Przed Zabiegiem',
   description:
     'Szybkie uzupełnienie ankiety zdrowotnej online oraz pobranie dedykowanej świadomej zgody przed zabiegiem w BM Clinic.',
 };

@@ -542,9 +542,11 @@ tr:hover td {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.65);
-  display: grid;
-  place-items: center;
-  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow-y: auto;
   z-index: 100;
 }
 
@@ -554,8 +556,12 @@ tr:hover td {
   border-radius: 12px;
   width: 100%;
   max-width: 600px;
+  max-height: calc(100vh - 28px);
+  display: flex;
+  flex-direction: column;
   box-shadow: var(--shadow);
   overflow: hidden;
+  margin: auto;
 }
 
 .modal-header {
@@ -564,6 +570,7 @@ tr:hover td {
   justify-content: space-between;
   padding: 14px 18px;
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .modal-header h2 {
@@ -576,6 +583,20 @@ tr:hover td {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.modal-body > .field,
+.modal-body > .field-row,
+.modal-body > .modal-footer {
+  flex: 0 0 auto;
+}
+
+.modal-body .textarea {
+  min-height: 110px;
+  resize: vertical;
 }
 
 .field {
@@ -1493,8 +1514,21 @@ tr:hover td {
     min-width: 100% !important;
     width: 100% !important;
   }
-  .mm-preview-dock {
-    display: none !important;
+  .mm-workspace-row {
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+  .mm-workspace-row .mindmap-viewport {
+    min-height: 360px !important;
+  }
+  .mm-preview-dock:not(.hidden) {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    border-left: none !important;
+    border-top: 1px solid var(--border, #2e3d66) !important;
+    overflow-y: auto !important;
   }
   .mm-layout {
     grid-template-columns: 1fr !important;
@@ -1511,6 +1545,15 @@ tr:hover td {
   }
   .field-row {
     grid-template-columns: 1fr !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1180px) {
+  .mm-preview-dock:not(.hidden) {
+    width: 320px !important;
+    min-width: 260px !important;
+    max-width: 42vw !important;
+    overflow-y: auto !important;
   }
 }
 

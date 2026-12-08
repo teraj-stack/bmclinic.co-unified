@@ -6,7 +6,7 @@ import HealingChecklistClient, {
 } from '@/components/lovable/HealingChecklistClient';
 
 export const metadata = {
-  title: 'Akceleracja Gojenia i Opieka Pozabiegowa · Strefa Pacjenta | BM Clinic',
+  title: 'Akceleracja Gojenia i Opieka Pozabiegowa · Strefa Pacjenta',
   description:
     'Zintegrowany protokół akceleracji gojenia (PBM LED 630–680 + 830 nm, HBOT 1,5–3,0 ATA, HOCl, LADD) i interaktywna checklista pacjenta na 15 dni.',
 };

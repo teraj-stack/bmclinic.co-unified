@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return {};
-  return { title: `${post.title} | Strefa Pacjenta BM Clinic`, description: post.description };
+  return { title: `${post.title} · Strefa Pacjenta`, description: post.description };
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {

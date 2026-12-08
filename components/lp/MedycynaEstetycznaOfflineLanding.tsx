@@ -275,33 +275,33 @@ const NEED_GUIDANCE: Record<number, NeedGuidance> = {
 };
 
 const TILE_META: TileMeta[] = [
-  { icon: 'ikona-skora.webp', title: 'Sucha skóra', titleEn: 'Dry skin', tag: 'Skóra : Bariera', tagEn: 'Skin : Barrier', num: '01.1', need: 0 },
-  { icon: 'ikona-tekstura.webp', title: 'Blizny potrądzikowe i rozstępy', titleEn: 'Acne scars & stretch marks', tag: 'Skóra : Tekstura', tagEn: 'Skin : Texture', num: '01.2', need: 11 },
-  { icon: 'ikona-kontur.webp', title: 'Plamy na skórze', titleEn: 'Skin spots', tag: 'Skóra : Koloryt', tagEn: 'Skin : Tone', num: '01.3', need: 1 },
-  { icon: 'ikona-skora-tlusta.webp', title: 'Skóra tłusta ; wągry', titleEn: 'Oily skin & pores', tag: 'Skóra : Pory', tagEn: 'Skin : Pores', num: '01.4', need: 3 },
+  { icon: 'ikona-skora.webp', title: 'Sucha skóra', titleEn: 'Dry skin', tag: 'Skóra: Bariera', tagEn: 'Skin: Barrier', num: '01.1', need: 0 },
+  { icon: 'ikona-tekstura.webp', title: 'Blizny potrądzikowe i rozstępy', titleEn: 'Acne scars & stretch marks', tag: 'Skóra: Tekstura', tagEn: 'Skin: Texture', num: '01.2', need: 11 },
+  { icon: 'ikona-kontur.webp', title: 'Plamy na skórze', titleEn: 'Skin spots', tag: 'Skóra: Koloryt', tagEn: 'Skin: Tone', num: '01.3', need: 1 },
+  { icon: 'ikona-skora-tlusta.webp', title: 'Skóra tłusta, wągry', titleEn: 'Oily skin & pores', tag: 'Skóra: Pory', tagEn: 'Skin: Pores', num: '01.4', need: 3 },
   { icon: 'ikona-oko-cienie.webp', title: 'Worki pod oczami', titleEn: 'Under-eye bags', tag: 'Okolica oka', tagEn: 'Eye Area', num: '02.1', need: 6 },
   { icon: 'ikona-oko-mimika.webp', title: 'Kurze łapki', titleEn: 'Crow’s feet', tag: 'Okolica oka', tagEn: 'Eye Area', num: '02.2', need: 7 },
   { icon: 'ikona-powieka.webp', title: 'Opadająca powieka', titleEn: 'Drooping eyelid', tag: 'Okolica oka', tagEn: 'Eye Area', num: '02.3', need: 8 },
   { icon: 'ikona-dolina-lez2.webp', title: 'Dolina łez', titleEn: 'Tear trough', tag: 'Okolica oka', tagEn: 'Eye Area', num: '02.4', need: 9 },
   { icon: 'ikona-dlonie.webp', title: 'Stare dłonie', titleEn: 'Aged hands', tag: 'Dłonie', tagEn: 'Hands', num: '03.1', need: 5 },
   { icon: 'ikona-dlon-naczynia.webp', title: 'Widoczne naczynia i ścięgna', titleEn: 'Visible veins & tendons', tag: 'Dłonie', tagEn: 'Hands', num: '03.2', need: 16 },
-  { icon: 'ikona-dlonie-przebarwienia.webp', title: 'Przebarwienia na dłoniach ; plamy starcze', titleEn: 'Age spots on hands', tag: 'Dłonie', tagEn: 'Hands', num: '03.3', need: 17 },
-  { icon: 'ikona-dlonie-suchosc.webp', title: 'Sucha i popękana skóra ; cienka wiotka skóra', titleEn: 'Dry & thin hand skin', tag: 'Dłonie', tagEn: 'Hands', num: '03.4', need: 5 },
-  { icon: 'ikona-brzuch-wiotka.webp', title: 'Brzuch : wiotka skóra', titleEn: 'Abdomen : skin laxity', tag: 'Body Longevity', tagEn: 'Body Longevity', num: '04.1', need: 14 },
-  { icon: 'ikona-brzuch-opona.webp', title: 'Brzuch : opona', titleEn: 'Abdominal contour', tag: 'Body Longevity', tagEn: 'Body Longevity', num: '04.2', need: 14 },
+  { icon: 'ikona-dlonie-przebarwienia.webp', title: 'Przebarwienia na dłoniach, plamy starcze', titleEn: 'Age spots on hands', tag: 'Dłonie', tagEn: 'Hands', num: '03.3', need: 17 },
+  { icon: 'ikona-dlonie-suchosc.webp', title: 'Sucha i popękana skóra, cienka wiotka skóra', titleEn: 'Dry & thin hand skin', tag: 'Dłonie', tagEn: 'Hands', num: '03.4', need: 5 },
+  { icon: 'ikona-brzuch-wiotka.webp', title: 'Brzuch: wiotka skóra', titleEn: 'Abdomen: skin laxity', tag: 'Body Longevity', tagEn: 'Body Longevity', num: '04.1', need: 14 },
+  { icon: 'ikona-brzuch-opona.webp', title: 'Brzuch: opona', titleEn: 'Abdominal contour', tag: 'Body Longevity', tagEn: 'Body Longevity', num: '04.2', need: 14 },
   { icon: 'ikona-ramiona.webp', title: 'Otarcia skóry', titleEn: 'Skin chafing', tag: 'Body Longevity', tagEn: 'Body Longevity', num: '04.3', need: 15 },
-  { icon: 'ikona-ramiona-pelikany2.webp', title: 'Ramiona : pelikany', titleEn: 'Upper-arm laxity', tag: 'Body Longevity', tagEn: 'Body Longevity', num: '04.4', need: 15 },
-  { icon: 'ikona-rumien.webp', title: 'Rumień ; trądzik różowaty : naczynka na twarzy ; teleangiektazje', titleEn: 'Rosacea & facial redness', tag: 'Naczynka twarzy', tagEn: 'Facial Vascular', num: '05.1', need: 10 },
-  { icon: 'ikona-przebarwienia.webp', title: 'Przebarwienia pozapalne : plamy starcze', titleEn: 'PIH & age spots', tag: 'Przebarwienia', tagEn: 'Pigment', num: '05.2', need: 12 },
+  { icon: 'ikona-ramiona-pelikany2.webp', title: 'Ramiona: pelikany', titleEn: 'Upper-arm laxity', tag: 'Body Longevity', tagEn: 'Body Longevity', num: '04.4', need: 15 },
+  { icon: 'ikona-rumien.webp', title: 'Rumień, trądzik różowaty, naczynka na twarzy, teleangiektazje', titleEn: 'Rosacea & facial redness', tag: 'Naczynka twarzy', tagEn: 'Facial Vascular', num: '05.1', need: 10 },
+  { icon: 'ikona-przebarwienia.webp', title: 'Przebarwienia pozapalne, plamy starcze', titleEn: 'PIH & age spots', tag: 'Przebarwienia', tagEn: 'Pigment', num: '05.2', need: 12 },
   { icon: 'ikona-szyja14.webp', title: 'Szyja i dekolt', titleEn: 'Neck & décolleté', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.1', need: 13 },
-  { icon: 'ikona-szyja-zmarszczki.webp', title: 'Zmarszczki - dekolt ; plamy posłoneczne', titleEn: 'Décolleté lines & sun spots', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.2', need: 18 },
+  { icon: 'ikona-szyja-zmarszczki.webp', title: 'Zmarszczki – dekolt, plamy posłoneczne', titleEn: 'Décolleté lines & sun spots', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.2', need: 18 },
   { icon: 'ikona-naszyjnik-venus.webp', title: 'Naszyjnik Venus', titleEn: 'Venus rings', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.4', need: 18 },
-  { icon: 'ikona-bezpieczenstwo.webp', title: 'Bezpieczeństwo i opieka : Aplikacja Milenki ↗', titleEn: 'Safety & Care : Milenka App ↗', tag: '💐 Spokojne Gojenie', tagEn: '💐 Healing App', num: '00.1', need: 2 },
-  { icon: 'ikona-flebologia.webp', title: 'Naczynka na nogach, pajączki, kruche naczynka, sińce na nogach', titleEn: 'Spider veins & fragile capillaries', tag: 'Nogi : naczynka', tagEn: 'Legs : Veins', num: '07.1', need: 4 },
-  { icon: 'ikona-nogi-ciezkie.webp', title: 'Ciężkie nogi', titleEn: 'Heavy legs', tag: 'Nogi : Doppler', tagEn: 'Legs : Doppler', num: '07.2', need: 19 },
-  { icon: 'ikona-nogi-cellulit.webp', title: 'Cellulit', titleEn: 'Cellulite', tag: 'Nogi : tekstura', tagEn: 'Legs : Texture', num: '07.3', need: 20 },
-  { icon: 'ikona-cellulit-posladki.webp', title: 'Skórka pomarańczowa', titleEn: 'Orange-peel texture', tag: 'Nogi : pośladki', tagEn: 'Legs & Glutes', num: '07.4', need: 20 },
-  { icon: 'ikona-posladki-volumetria.webp', title: 'Modelowanie/volumetria pośladków', titleEn: 'Gluteal contouring', tag: 'Nogi : pośladki', tagEn: 'Legs & Glutes', num: '07.5', need: 20 },
+  { icon: 'ikona-bezpieczenstwo.webp', title: 'Bezpieczeństwo i opieka: Aplikacja Milenki ↗', titleEn: 'Safety & Care: Milenka App ↗', tag: '💐 Spokojne Gojenie', tagEn: '💐 Healing App', num: '00.1', need: 2 },
+  { icon: 'ikona-flebologia.webp', title: 'Naczynka na nogach, pajączki, kruche naczynka, sińce na nogach', titleEn: 'Spider veins & fragile capillaries', tag: 'Nogi: naczynka', tagEn: 'Legs: Veins', num: '07.1', need: 4 },
+  { icon: 'ikona-nogi-ciezkie.webp', title: 'Ciężkie nogi', titleEn: 'Heavy legs', tag: 'Nogi: Doppler', tagEn: 'Legs: Doppler', num: '07.2', need: 19 },
+  { icon: 'ikona-nogi-cellulit.webp', title: 'Cellulit', titleEn: 'Cellulite', tag: 'Nogi: tekstura', tagEn: 'Legs: Texture', num: '07.3', need: 20 },
+  { icon: 'ikona-cellulit-posladki.webp', title: 'Skórka pomarańczowa', titleEn: 'Orange-peel texture', tag: 'Nogi: pośladki', tagEn: 'Legs & Glutes', num: '07.4', need: 20 },
+  { icon: 'ikona-posladki-volumetria.webp', title: 'Modelowanie i wolumetria pośladków', titleEn: 'Gluteal contouring', tag: 'Nogi: pośladki', tagEn: 'Legs & Glutes', num: '07.5', need: 20 },
 ];
 
 const GROUP_DEFS: Array<[string, string, string]> = [
@@ -1074,7 +1074,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
                 Wiemy, czego pragną nasze pacjentki
               </div>
               <p style={{ fontSize: 15, fontWeight: 300, color: 'var(--ondark2)', marginBottom: 22 }}>
-                Uczymy się od najlepszych..
+                Uczymy się od najlepszych.
               </p>
               <figure style={{ paddingLeft: 20, borderLeft: '2px solid var(--accent)' }}>
                 <blockquote

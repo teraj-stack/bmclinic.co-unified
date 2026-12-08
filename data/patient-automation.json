@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T11:38:05.557Z",
+  "updatedAt": "2026-12-07T21:04:01.919Z",
   "otpChallenges": [
     {
       "id": "otp-65335af4",
@@ -294,6 +294,17 @@
   ],
   "emailOutbox": [
     {
+      "id": "mail-79e2f274",
+      "to": "katarzyna.test@bmclinic.net",
+      "recipientName": "Pani Katarzyna (Test)",
+      "accountScope": "reminder",
+      "subject": "BM Clinic — Przypomnienie o zbliżającej się wizycie (wtorek, 8 grudnia 2026 15:00)",
+      "previewText": "Przypominamy o Twojej wizycie (Konsultacja proktologiczna) w BM Clinic przy ul. Targowa 44 w Warszawie.",
+      "htmlBody": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head><meta charset=\"utf-8\" /></head>\n<body style=\"margin:0;padding:24px;background:#0e1116;font-family:Inter,Arial,sans-serif;color:#f3f4f6;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width:600px;margin:0 auto;background:#14171f;border:1px solid rgba(154,230,180,0.42);border-radius:18px;overflow:hidden;\">\n    <tr>\n      <td style=\"padding:28px 32px;background:linear-gradient(135deg,#0d1b18 0%,#16262e 100%);border-bottom:1px solid rgba(154,230,180,0.3);\">\n        <div style=\"font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#9ae6b4;font-weight:700;\">BM CLINIC · AUTOMATYCZNE PRZYPOMNIENIE O WIZYCIE</div>\n        <h1 style=\"margin:10px 0 0;font-size:22px;line-height:1.35;color:#f0fdf4;font-family:Georgia,serif;\">\n          Do zobaczenia wkrótce, Pani Katarzyna (Test)\n        </h1>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:28px 32px;font-size:14px;line-height:1.68;color:#d4d8e2;\">\n        <p style=\"margin:0 0 16px;\">\n          Ciepło przypominamy o Twojej nadchodzącej wizycie w <strong>BM Clinic</strong>:\n        </p>\n        <div style=\"margin:0 0 18px;padding:16px 20px;background:#192428;border:1px solid rgba(154,230,180,0.35);border-radius:14px;\">\n          <div style=\"margin-bottom:6px;\"><strong>Wizyta:</strong> Konsultacja proktologiczna</div>\n          <div style=\"margin-bottom:6px;\"><strong>Termin:</strong> wtorek, 8 grudnia 2026 15:00</div>\n          <div><strong>Lokalizacja:</strong> BM Clinic, ul. Targowa 44, Warszawa</div>\n        </div>\n        <p style=\"margin:0 0 10px;font-weight:700;color:#f3f4f6;\">Krótka lista spokojnego przygotowania:</p>\n        <ul style=\"margin:0 0 20px;padding-left:20px;color:#cbd5e1;\">\n          <li>Zabierz dokument tożsamości oraz dotychczasowe wyniki badań lub listę przyjmowanych leków.</li>\n          <li>Zapraszamy ok. 10 minut przed godziną wizyty, aby spokojnie odpocząć w poczekalni.</li>\n          <li>W razie pytań lub potrzeby zmiany godziny zadzwoń bezpośrednio do naszej rejestracji: <strong>+48 510 432 361</strong>.</li>\n        </ul>\n        <a href=\"https://bmclinic.net/strefa-pacjenta\" style=\"display:inline-block;padding:12px 20px;background:linear-gradient(180deg,#9ae6b4 0%,#48bb78 100%);color:#0a2618;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;\">\n          Sprawdź wskazówki przed wizytą →\n        </a>\n      </td>\n    </tr>\n    <tr>\n      <td style=\"padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;\">\n        BM Clinic · ul. Targowa 44, Warszawa · Tel. +48 510 432 361\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+      "status": "queued_offline",
+      "createdAt": "2026-12-07T21:04:01.919Z"
+    },
+    {
       "id": "mail-72e43f57",
       "to": "marek.zl@bmclinic.net",
       "recipientName": "Marek Nowak",
@@ -413,8 +424,9 @@
       "serviceName": "Konsultacja proktologiczna",
       "visitStart": "2026-12-08T14:00:00.000Z",
       "remindAt": "2026-12-07T14:00:00.000Z",
-      "status": "scheduled",
-      "createdAt": "2026-12-06T10:30:29.388Z"
+      "status": "queued_offline",
+      "createdAt": "2026-12-06T10:30:29.388Z",
+      "dispatchedAt": "2026-12-07T21:04:01.918Z"
     }
   ]
 }

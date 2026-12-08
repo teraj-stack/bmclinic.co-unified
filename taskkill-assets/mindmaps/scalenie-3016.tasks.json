@@ -237,7 +237,7 @@
     "assignee": "Janek",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/api/holding/telemetry"
+    "url": "http://localhost:3000/holding"
   },
   {
     "id": 203,
@@ -252,7 +252,7 @@
     "assignee": "Janek",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/api/github/status"
+    "url": "http://localhost:3000/holding"
   },
   {
     "id": 301,
@@ -282,7 +282,7 @@
     "assignee": "Janek",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/api/voice-notes"
+    "url": "http://localhost:3000/voice-builder"
   },
   {
     "id": 303,
@@ -297,7 +297,7 @@
     "assignee": "Milenka",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/api/system/control-plane"
+    "url": "http://localhost:3000/spatial-3d/"
   },
   {
     "id": 304,
@@ -312,7 +312,7 @@
     "assignee": "Janek",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/api/gdrive-sync/status"
+    "url": "http://localhost:3000/holding"
   },
   {
     "id": 401,
@@ -770,7 +770,7 @@
     "assignee": "BM Clinic",
     "startDate": "2026-12-04",
     "endDate": "2026-12-06",
-    "url": "http://localhost:3000/o-nas"
+    "url": "http://localhost:3000/lekarze"
   },
   {
     "id": 107,
@@ -830,7 +830,7 @@
     "assignee": "Krzysztof & Milenka",
     "startDate": "2026-12-04",
     "endDate": "2026-12-06",
-    "url": "https://incorporated-attractions-describes-helicopter.trycloudflare.com/taskkill/?map=scalenie-3016"
+    "url": "http://localhost:3000/taskkill/?map=scalenie-3016"
   },
   {
     "id": 510,
@@ -1120,7 +1120,7 @@
     "assignee": "dr Jan Bujok & Milenka",
     "startDate": "2026-12-06",
     "endDate": "2026-12-06",
-    "url": "http://localhost:3000/api/system-readiness"
+    "url": "http://localhost:3000/holding"
   },
   {
     "id": 835,
@@ -1188,5 +1188,107 @@
     "startDate": "2026-12-06",
     "endDate": "2026-12-06",
     "url": "http://localhost:3000/admin/znanylekarz"
+  },
+  {
+    "id": 850,
+    "title": "🎯 [BRIEF SEO] 4 Profile Pacjentów (Ból/Zabieg 50% vs Estetyka/Okoliczności) + Słowa Kluczowe",
+    "body": "CHECKLISTA (docs/STRATEGIA_SEO_4_PROFILE_PACJENTOW.md):\n1. Profil proktologiczno-chirurgiczny: cel to WYŁĄCZNIE pacjenci zakwalifikowani do zabiegu (skuteczność do 50%). Trigery: ból, krwawienie (strach), ropień, zapalenie kaszaka do nacięcia, wrastający paznokieć uniemożliwiający chodzenie.\n2. Profil estetyczno-flebologiczny: poprawa nastroju/wyglądu, kaprys/impuls, potrzeba prywatna/zawodowa, wydarzenia okolicznościowe (np. ślub syna).\n3. Milenka: przypilnować listę fraz kluczowych i spójność z długimi pytaniami AEO (30–40 słów).",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "SEO & AEO",
+      "Milenka"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-12",
+    "url": "http://localhost:3000/admin/artykuly-ai"
+  },
+  {
+    "id": 851,
+    "title": "🚛 [BRIEF SEO] Targetowanie Grup Zawodowych Ryzyka — Priorytet #1: Kierowcy (Proktologia)",
+    "body": "CHECKLISTA:\n1. Wydzielić grupę zawodową kierowców zawodowych w proktologii (mało czasu, długie siedzenie/jazda, wysokie ryzyko hemoroidów uniemożliwiających pracę).\n2. Komunikat wartości: szybki, profesjonalny zabieg = błyskawiczny powrót do pracy zarobkowej (gotowość zapłacenia ok. 6 tys. zł przy zarobkach ~20 tys. zł).\n3. Przygotować dedykowane frazy SEO, landing i targetowanie reklam dla kierowców, a następnie rozszerzyć o kolejne zawody ryzyka.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "SEO & AEO",
+      "Kampania FB / Social"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-14",
+    "url": "http://localhost:3000/proktologia/dla-kierowcow"
+  },
+  {
+    "id": 852,
+    "title": "📍 [BRIEF GSC] Rozbicie Lokalne: Dzielnice Warszawy vs Pod Warszawą + Planowanie Godzin",
+    "body": "CHECKLISTA:\n1. Rozbudować segmentację lokalną w Google Search Control na: Dzielnice Warszawy oraz Miejscowości pod Warszawą / spoza Warszawy (zamiast ruchu zagranicznego).\n2. Wykorzystać dane dzielnicowe do planowania z wyprzedzeniem tygodniowym i miesięcznym liczby godzin przyjęć w kilku początkowych lokalizacjach oraz zbierania pacjentów do docelowej placówki.\n3. Uwzględnić realną sezonowość (szczyt wyszukiwań: IV–V i X–XI; szczyt kwalifikacji zabiegowych: VI–VII).",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "SEO & AEO",
+      "Panel Admina"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-15",
+    "url": "http://localhost:3000/admin"
+  },
+  {
+    "id": 853,
+    "title": "📱 [BRIEF UX] Urządzenia według Podspecjalizacji (Mobile vs Desktop) i Dopasowanie Grafik",
+    "body": "CHECKLISTA:\n1. Śledzić udział urządzeń (telefon vs komputer) osobno dla każdej z 4 specjalizacji.\n2. Proktologia: spodziewana dominacja telefonów — priorytet dla szybkiego układu mobile-first i prostego kontaktu.\n3. Medycyna estetyczna: jeśli przeważa ruch z komputerów, rozwijać wysokiej jakości grafiki i rozbudowany profil estetyczny na desktopie.",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "UX & Grafika",
+      "Janek"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-15",
+    "url": "http://localhost:3000/medycyna-estetyczna"
+  },
+  {
+    "id": 854,
+    "title": "🗺️ [BRIEF DRZEWO] Końcowe Drzewo Myśli Przepływów: CTR Ścieżek, Czas Czytania i Rezygnacje",
+    "body": "CHECKLISTA (do osobnego rozrysowania po scaleniu całości):\n1. Zwizualizować na Drzewie Myśli pełne przepływy pacjenta i CTR poszczególnych ścieżek.\n2. Dodać metryki: czas przebywania na stronie (dwell time), czas skupienia i czytania artykułu, liczba kliknięć, elementy pomijane oraz moment rezygnacji/wyjścia.\n3. Wychwytywać nieczytelne lub nieangażujące etapy i artykuły wymagające poprawy.",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "Drzewo Myśli",
+      "UX & Analityka"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-18",
+    "url": "http://localhost:3000/taskkill/?map=scalenie-3016"
+  },
+  {
+    "id": 855,
+    "title": "🤖 [BRIEF GEMINI] Codzienny Raport 07:00 (Wzrost od 0, CTR, Uwaga, Pomijane, AEO 30–40 słów)",
+    "body": "CHECKLISTA:\n1. Zaprogramować/rozszerzyć wbudowanego Gemini w harmonogramie 07:00 (/api/cron/gsc-daily-report) o pełny codzienny raport od fazy startowej (wzrost od zera).\n2. Raport musi zawierać: liczbę wejść, co było klikalne (CTR ścieżek), co wzbudziło zainteresowanie, co było pomijane, czas utrzymania uwagi i momenty rezygnacji.\n3. Połączyć wnioski z obserwacją wiodących serwisów medycznych i optymalizacją cytowalności AEO (pytania 30–40 słów w ChatGPT, Gemini, Perplexity, Claude, Grok).",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "Gemini AI",
+      "Automatyzacja"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-14",
+    "url": "http://localhost:3000/admin"
   }
 ]

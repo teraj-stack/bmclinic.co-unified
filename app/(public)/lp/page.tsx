@@ -6,7 +6,7 @@ import { getCampaignSummary } from '@/lib/campaignTracker';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Landing Page — 4 Specjalizacje | Bujok Medical · BM Clinic',
+  title: '4 Specjalizacje — Bujok Medical',
   description:
     'Wybierz swój gabinet i poznaj objawy, badania oraz proste przygotowanie do wizyty w każdej ze specjalizacji.',
 };
