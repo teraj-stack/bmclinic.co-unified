@@ -25,9 +25,39 @@ function b64url(input: Buffer | string): string {
 
 async function getGscAccessTokenFromServiceAccount(rawJson: string): Promise<{ token?: string; error?: string }> {
   try {
-    const parsed = JSON.parse(rawJson) as { client_email?: string; private_key?: string; token_uri?: string };
+    const parsed = JSON.parse(rawJson) as {
+      type?: string;
+      client_id?: string;
+      client_secret?: string;
+      refresh_token?: string;
+      client_email?: string;
+      private_key?: string;
+      token_uri?: string;
+    };
+
+    // Support Google OAuth authorized_user credentials (refresh_token flow for Google Workspace owner accounts)
+    if (parsed.type === 'authorized_user' || (parsed.client_id && parsed.client_secret && parsed.refresh_token)) {
+      const res = await fetch(parsed.token_uri || 'https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          grant_type: 'refresh_token',
+          client_id: parsed.client_id || '',
+          client_secret: parsed.client_secret || '',
+          refresh_token: parsed.refresh_token || '',
+        }),
+        signal: AbortSignal.timeout(8000),
+        cache: 'no-store',
+      });
+      const data = (await res.json()) as { access_token?: string; error_description?: string; error?: string };
+      if (!res.ok || !data.access_token) {
+        return { error: data.error_description || data.error || `Google OAuth Refresh HTTP ${res.status}` };
+      }
+      return { token: data.access_token };
+    }
+
     if (!parsed.client_email || !parsed.private_key) {
-      return { error: 'Nieprawidłowy JSON konta serwisowego (brak client_email lub private_key).' };
+      return { error: 'Nieprawidłowy JSON poświadczeń Google (brak refresh_token lub client_email/private_key).' };
     }
     const now = Math.floor(Date.now() / 1000);
     const header = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
