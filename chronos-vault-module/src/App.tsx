@@ -462,7 +462,7 @@ export default function App() {
     {
       id: 'scalenie-3016',
       name: 'Raport Wdrożeniowy & Scalenie (:3016)',
-      description: 'Kompletne drzewo scalenia Chronos Vault + BM Clinic + BM Holding (grupy kompletne i braki)',
+      description: 'Kompletne drzewo scalenia Chronos Vault + BM Clinic (grupy kompletne i braki)',
       taskCount: 17,
       updatedAt: '',
       notes: '',
