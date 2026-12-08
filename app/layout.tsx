@@ -7,6 +7,7 @@ import AuthProvider from '@/components/auth/AuthProvider';
 import { CartProvider } from '@/components/cart/CartProvider';
 import KillNextPortal from '@/components/dev/KillNextPortal';
 import LiveEditorToolbar from '@/components/cms/LiveEditorToolbar';
+import GeminiPanelAssistant from '@/components/ai/GeminiPanelAssistant';
 import GlobalParallelogramParallax from '@/components/shared/GlobalParallelogramParallax';
 import GoogleAdsTagAndConsent from '@/components/analytics/GoogleAdsTagAndConsent';
 import './globals.css';
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div className="relative z-[2] flex-1">{children}</div>
             <div className="relative z-[2]"><SiteFooterSlot><SiteFooter /></SiteFooterSlot></div>
             <LiveEditorToolbar />
+            <GeminiPanelAssistant />
           </CartProvider>
         </AuthProvider>
         <GoogleAdsTagAndConsent />

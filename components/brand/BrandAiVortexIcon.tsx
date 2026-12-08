@@ -14,7 +14,7 @@ export default function BrandAiVortexIcon({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/brand/icons/ai-vortex-gold.webp?v=7"
+      src="/brand/social-icons/pearl-pave-couture/ai.webp?v=8"
       alt={alt}
       width={size}
       height={size}

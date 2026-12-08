@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 import {
   Mic,
   MicOff,
@@ -100,6 +101,9 @@ export function GeminiTriggerButton({
 }
 
 export default function GeminiPanelAssistant() {
+  const { data: session } = useSession();
+  const role = session?.user?.role;
+  const isStaff = role === 'ADMIN' || role === 'DOCTOR';
   const pathname = usePathname() || '/admin';
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -348,9 +352,11 @@ export default function GeminiPanelAssistant() {
     ];
   }, [pathname]);
 
+  if (!isStaff) return null;
+
   return (
     <>
-      {/* Floating Gemini Launch Button visible across all panels */}
+      {/* Floating Gemini Launch Button visible across all panels & pages for logged-in staff */}
       <button
         type="button"
         onClick={() => {
@@ -358,7 +364,7 @@ export default function GeminiPanelAssistant() {
           setOpen((v) => !v);
         }}
         aria-label="Otwórz asystenta Gemini (rozmowa tekstowa i głosowa)"
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-full border border-cyan-300/60 bg-[#0d1626]/95 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_12px_36px_rgba(6,182,212,0.35)] backdrop-blur-md transition hover:scale-[1.03] hover:border-amber-300/80"
+        className="fixed bottom-5 right-5 z-[9990] flex items-center gap-2.5 rounded-full border border-[#d4af37]/70 bg-[#0d1626]/95 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_12px_36px_rgba(6,182,212,0.4)] backdrop-blur-md transition hover:scale-[1.03] hover:border-amber-300"
       >
         <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500/30 to-amber-400/25">
           <BrandAiVortexIcon size={22} className="h-5 w-5" alt="Gemini" />
@@ -377,7 +383,7 @@ export default function GeminiPanelAssistant() {
 
       {/* Slide-over Conversational Gemini Drawer (Text + Voice) */}
       {open && (
-        <aside className="fixed bottom-20 right-4 z-50 flex h-[min(76vh,620px)] w-[min(94vw,430px)] flex-col overflow-hidden rounded-3xl border border-cyan-400/35 bg-[#0b1220]/98 text-slate-100 shadow-[0_28px_80px_rgba(0,0,0,0.72)] backdrop-blur-xl">
+        <aside className="fixed bottom-20 right-4 z-[9990] flex h-[min(76vh,620px)] w-[min(94vw,430px)] flex-col overflow-hidden rounded-3xl border border-cyan-400/35 bg-[#0b1220]/98 text-slate-100 shadow-[0_28px_80px_rgba(0,0,0,0.72)] backdrop-blur-xl">
           {/* Header */}
           <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
             <div className="flex items-center gap-2.5 min-w-0">
