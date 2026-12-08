@@ -42,8 +42,8 @@ async function sendClinicReceptionNotification(params: {
   const emailServer = process.env.EMAIL_SERVER?.trim();
   if (!emailServer || emailServer.includes('smtp.dostawca.pl')) return false;
 
-  const from = process.env.EMAIL_FROM || 'BM Clinic <rejestracja@bmclinic.net>';
-  const clinicTo = process.env.CONTACT_EMAIL || 'rejestracja@bmclinic.net';
+  const from = process.env.EMAIL_FROM || 'BM Clinic <kontakt@bmclinic.co>';
+  const clinicTo = process.env.CONTACT_EMAIL || 'kontakt@bmclinic.co';
   const startFormatted = new Date(params.start).toLocaleString('pl-PL', {
     dateStyle: 'medium',
     timeStyle: 'short',

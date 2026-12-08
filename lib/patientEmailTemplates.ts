@@ -63,7 +63,7 @@ async function trySendSmtp(params: {
   try {
     const transporter = nodemailer.createTransport(emailServer);
     await transporter.sendMail({
-      from: process.env.EMAIL_FROM || 'BM Clinic <rejestracja@bmclinic.net>',
+      from: process.env.EMAIL_FROM || 'BM Clinic <kontakt@bmclinic.co>',
       to: params.to,
       subject: params.subject,
       text: params.text,
@@ -113,7 +113,7 @@ export function buildPatientWelcomeEmail(input: WelcomeInput) {
         <p style="margin:0 0 22px;">
           Przed wizytą możesz pobrać także komplet aktualnych zgód świadomych w formacie DOCX oraz zapisać pytania do lekarza.
         </p>
-        <a href="${isShop ? 'https://bmclinic.net/cennik' : 'https://bmclinic.net/strefa-pacjenta'}" style="display:inline-block;padding:12px 22px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
+        <a href="${isShop ? 'https://www.bmclinic.co/cennik' : 'https://www.bmclinic.co/strefa-pacjenta'}" style="display:inline-block;padding:12px 22px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
           ${isShop ? 'Przejdź do Sklepu i Cennika →' : 'Otwórz swoją Strefę Pacjenta →'}
         </a>
       </td>
@@ -132,7 +132,7 @@ export function buildPatientWelcomeEmail(input: WelcomeInput) {
 }
 
 export function buildVisitBookingWelcomeEmail(input: VisitBookingEmailInput) {
-  const origin = (process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
+  const origin = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.bmclinic.co').replace(/\/$/, '');
   const safeName = input.patientName?.trim() || 'Pacjencie';
   const dateFormatted = formatVisitDatePl(input.start);
   const subject = `BM Clinic — Witamy i potwierdzamy zapis na wizytę (${dateFormatted})`;
@@ -164,10 +164,10 @@ export function buildVisitBookingWelcomeEmail(input: VisitBookingEmailInput) {
           <div style="font-size:12px;color:#9aa3b2;">Numer rezerwacji: ${input.visitId}</div>
         </div>
         <p style="margin:0 0 18px;">
-          Aby wizyta przebiegła w pełnym spokoju i bez pośpiechu, przygotowaliśmy dla Ciebie <strong>Strefę Pacjenta</strong> (przewodniki przygotowania i wzory zgód) oraz aplikację opieki pozabiegowej <strong>Spokojne Gojenie</strong> prowadzoną przez naszą opiekunkę pacjentów — Panią Milenkę.
+          Aby wizyta przebiegła w pełnym spokoju i bez pośpiechu, przygotowaliśmy dla Ciebie <strong>Strefę Pacjenta</strong> (przewodniki przygotowania i wzory zgód) oraz aplikację opieki pozabiegowej <strong>Spokojne Gojenie</strong> prowadzoną przez naszą opiekunkę pacjentów — Milenkę.
         </p>
         <div style="margin:0 0 10px;">
-          <a href="https://bmclinic.net/strefa-pacjenta" style="display:inline-block;margin:0 10px 10px 0;padding:12px 20px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
+          <a href="${origin}/strefa-pacjenta" style="display:inline-block;margin:0 10px 10px 0;padding:12px 20px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
             Przewodnik przed wizytą (Strefa Pacjenta) →
           </a>
           <a href="${origin}/prowadzenie-gojenia" style="display:inline-block;margin:0 0 10px 0;padding:12px 18px;background:#1c3d30;border:1px solid rgba(154,230,180,0.45);color:#d9f9e6;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
@@ -187,7 +187,7 @@ export function buildVisitBookingWelcomeEmail(input: VisitBookingEmailInput) {
     <tr>
       <td style="padding:18px 32px;background:#0d0f14;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#9aa3b2;">
         BM Clinic · ul. Targowa 44, Warszawa · Rejestracja i opiekun pacjenta: +48 510 432 361<br />
-        Z wyrazami troski, dr Jan Bujok, Pani Milenka i Zespół BM Clinic
+        Z wyrazami troski, dr Jan Bujok, Milenka i Zespół BM Clinic
       </td>
     </tr>
   </table>
@@ -237,7 +237,7 @@ export function buildVisitReminderEmail(input: {
           <li>Zapraszamy ok. 10 minut przed godziną wizyty, aby spokojnie odpocząć w poczekalni.</li>
           <li>W razie pytań lub potrzeby zmiany godziny zadzwoń bezpośrednio do naszej rejestracji: <strong>+48 510 432 361</strong>.</li>
         </ul>
-        <a href="https://bmclinic.net/strefa-pacjenta" style="display:inline-block;padding:12px 20px;background:linear-gradient(180deg,#9ae6b4 0%,#48bb78 100%);color:#0a2618;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
+        <a href="https://www.bmclinic.co/strefa-pacjenta" style="display:inline-block;padding:12px 20px;background:linear-gradient(180deg,#9ae6b4 0%,#48bb78 100%);color:#0a2618;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
           Sprawdź wskazówki przed wizytą →
         </a>
       </td>

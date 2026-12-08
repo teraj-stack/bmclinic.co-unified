@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
         meta: `SMS WebOTP do ${phone.slice(-4)}`,
       });
 
-      const host = req.headers.get('host') || 'bmclinic.net';
+      const host = req.headers.get('host') || 'www.bmclinic.co';
       const webOtpSmsPayload = `Twój kod dostępu BM Clinic: ${challenge.code}\n\n@${host.split(':')[0]} #${challenge.code}`;
 
       let smsDispatchedExternally = false;

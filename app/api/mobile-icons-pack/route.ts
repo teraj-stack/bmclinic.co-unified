@@ -35,7 +35,7 @@ function readTunnelOrigin(): string {
       return parsed['3000'].replace(/\/+$/, '');
     }
   } catch {}
-  return process.env.NEXT_PUBLIC_BASE_URL || 'https://bmclinic.net';
+  return (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.bmclinic.co').replace(/\/+$/, '');
 }
 
 export async function GET(req: NextRequest) {

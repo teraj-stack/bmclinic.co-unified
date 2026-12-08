@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
       try {
         const transporter = nodemailer.createTransport(emailServer);
         await transporter.sendMail({
-          from: process.env.EMAIL_FROM || 'BM Clinic <rejestracja@bmclinic.net>',
+          from: process.env.EMAIL_FROM || 'BM Clinic <kontakt@bmclinic.co>',
           to,
           subject: rendered.subject,
           text: rendered.previewText,

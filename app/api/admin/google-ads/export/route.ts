@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
   if (denied) return denied;
 
   const format = req.nextUrl.searchParams.get('format') || 'json';
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://bmclinic.net';
+  const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.bmclinic.co').replace(/\/+$/, '');
 
   if (format === 'editor-csv') {
     const header = [
