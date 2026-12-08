@@ -367,17 +367,17 @@ function RosetteCard({
     const dHexBowl = hexPath(cx, cy, 58, 5);
 
     return (
-      <article className="bm-rosette-plate-light rounded-[28px] p-3 sm:p-4">
+      <article className="bm-rosette-plate-light rounded-[24px] p-2.5 sm:p-3">
         <div className="mb-1 flex items-center justify-between gap-2">
-          <h3 className="font-[family-name:var(--font-fraunces)] text-lg font-medium text-slate-900">
+          <h3 className="font-[family-name:var(--font-fraunces)] text-sm sm:text-base font-medium text-slate-900 truncate">
             {rIdx + 1}. {rosette.name}
           </h3>
-          <span className="rounded-full bg-slate-900/6 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+          <span className="shrink-0 rounded-full bg-slate-900/6 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
             {rosette.subtitle}
           </span>
         </div>
 
-        <svg className="h-auto w-full overflow-visible select-none" viewBox="194 138 612 624" role="group" aria-label={rosette.name}>
+        <svg className="mx-auto h-auto w-full max-w-[340px] overflow-visible select-none" viewBox="194 138 612 624" role="group" aria-label={rosette.name}>
           <defs>
             {petalsData.map((pd, i) => (
               <Fragment key={`grad-${i}`}>
@@ -534,17 +534,17 @@ function RosetteCard({
   const dCenterBowl = hexPath(cx, cy, 63, 10);
 
   return (
-    <article className="bm-rosette-plate-dark rounded-[28px] p-3 sm:p-4">
+    <article className="bm-rosette-plate-dark rounded-[24px] p-2.5 sm:p-3">
       <div className="mb-1 flex items-center justify-between gap-2">
-        <h3 className="font-[family-name:var(--font-fraunces)] text-lg font-medium text-white">
+        <h3 className="font-[family-name:var(--font-fraunces)] text-sm sm:text-base font-medium text-white truncate">
           {rIdx + 1}. {rosette.name}
         </h3>
-        <span className="rounded-full bg-white/8 px-2.5 py-1 text-[11px] font-semibold text-slate-300">
+        <span className="shrink-0 rounded-full bg-white/8 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
           {rosette.subtitle}
         </span>
       </div>
 
-      <svg className="h-auto w-full overflow-visible select-none" viewBox="194 142 612 620" role="group" aria-label={rosette.name}>
+      <svg className="mx-auto h-auto w-full max-w-[340px] overflow-visible select-none" viewBox="194 142 612 620" role="group" aria-label={rosette.name}>
         <defs>
           <linearGradient id={`chassis-${uid}`} x1="92%" y1="10%" x2="8%" y2="90%">
             <stop offset="0%" stopColor="#485060" />
@@ -841,7 +841,7 @@ export default function AdminRosettesPanel() {
         }
       `}</style>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className={`font-[family-name:var(--font-fraunces)] text-xl font-semibold ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
             Centrum Modułów BM Clinic — 5 Rozet (30 funkcji)
@@ -909,14 +909,16 @@ export default function AdminRosettesPanel() {
         </div>
       </div>
 
-      {/* Large 5-rosette layout: 2 big top + 2 big middle + 1 big centered bottom */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        {ROSETTES.slice(0, 4).map((r, idx) => (
+      {/* Compact 5-rosette single-screen layout: 3 top + 2 centered bottom */}
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+        {ROSETTES.slice(0, 3).map((r, idx) => (
           <RosetteCard key={r.id} rosette={r} rIdx={idx} theme={theme} asymmetric={asymmetric} onNavigate={handleNavigate} />
         ))}
       </div>
-      <div className="mx-auto mt-5 max-w-3xl">
-        <RosetteCard rosette={ROSETTES[4]} rIdx={4} theme={theme} asymmetric={asymmetric} onNavigate={handleNavigate} />
+      <div className="mx-auto mt-3.5 grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:w-[66.6667%]">
+        {ROSETTES.slice(3, 5).map((r, idx) => (
+          <RosetteCard key={r.id} rosette={r} rIdx={idx + 3} theme={theme} asymmetric={asymmetric} onNavigate={handleNavigate} />
+        ))}
       </div>
     </section>
   );
