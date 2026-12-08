@@ -172,8 +172,24 @@ export class ClientVoiceOutput {
           audio.src = url;
           try {
             await audio.play();
+            await new Promise<void>((resolve) => {
+              const done = () => {
+                audio.removeEventListener('ended', done);
+                audio.removeEventListener('error', done);
+                audio.removeEventListener('pause', done);
+                resolve();
+              };
+              audio.addEventListener('ended', done, { once: true });
+              audio.addEventListener('error', done, { once: true });
+              audio.addEventListener('pause', done, { once: true });
+              setTimeout(done, 45000);
+            });
             return { ok: true, engine: 'macos-tts', audioUrl: url };
           } catch (playErr) {
+            const fallbackOk = this.speakWebSpeech(clean);
+            if (fallbackOk) {
+              return { ok: true, engine: 'webspeech', audioUrl: url };
+            }
             return {
               ok: false,
               engine: 'blocked',
@@ -226,6 +242,14 @@ export async function startHybridDictation(handlers: {
   let stoppedManually = false;
   let recognitionFailed = false;
   let deliveredResult = false;
+  let silenceTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const clearSilenceTimer = () => {
+    if (silenceTimer) {
+      clearTimeout(silenceTimer);
+      silenceTimer = null;
+    }
+  };
 
   const deliverIfNeeded = async () => {
     if (deliveredResult) return;
@@ -321,7 +345,21 @@ export async function startHybridDictation(handlers: {
           finalizedText = `${finalizedText} ${newlyFinal.trim()}`.trim();
         }
         latestInterim = interim.trim();
-        handlers.onInterim(`${finalizedText} ${latestInterim}`.trim());
+        const combinedNow = `${finalizedText} ${latestInterim}`.trim();
+        handlers.onInterim(combinedNow);
+        if (combinedNow.length > 0 && !stoppedManually) {
+          clearSilenceTimer();
+          silenceTimer = setTimeout(() => {
+            if (!stoppedManually && !deliveredResult) {
+              stoppedManually = true;
+              try {
+                recognition?.stop();
+              } catch {
+                // Ignore
+              }
+            }
+          }, 2200);
+        }
       };
 
       recognition.onerror = (ev) => {
@@ -336,6 +374,7 @@ export async function startHybridDictation(handlers: {
       };
 
       recognition.onend = () => {
+        clearSilenceTimer();
         // If Web Speech failed while MediaRecorder is still actively recording, keep recording until user clicks Stop
         if (recognitionFailed && !stoppedManually && recorder && recorder.state === 'recording') {
           return;
@@ -369,6 +408,7 @@ export async function startHybridDictation(handlers: {
 
   return {
     stop: () => {
+      clearSilenceTimer();
       stoppedManually = true;
       if (recognition) {
         try {
