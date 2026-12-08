@@ -3192,13 +3192,6 @@ export default function App() {
             ← Wróć do menu
           </a>
           <a
-            href="/holding/"
-            className="hidden xl:inline-flex items-center px-2.5 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/60 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 whitespace-nowrap shrink-0"
-            title="Otwórz panel BM Holding"
-          >
-            Holding ↗
-          </a>
-          <a
             href="/taskkill/?map=scalenie-3016"
             className="hidden lg:inline-flex items-center px-2.5 py-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300 border border-indigo-300/60 dark:border-indigo-700/60 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 whitespace-nowrap shrink-0"
             title="Otwórz pełnoekranowe drzewo raportu wdrożeniowego"

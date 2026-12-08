@@ -148,8 +148,6 @@ export async function middleware(req: NextRequest) {
     '/ruta/': '/ruta/index.html',
     '/aether': '/aether/index.html',
     '/aether/': '/aether/index.html',
-    '/holding': '/holding/index.html',
-    '/holding/': '/holding/index.html',
   };
   if (pathname === '/bioelektryczna' || pathname === '/bioelektryczna/') {
     return NextResponse.redirect(new URL('/relaks' + req.nextUrl.search, req.url), 308);

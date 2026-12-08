@@ -36,7 +36,6 @@ const nextConfig: NextConfig = {
       ],
       afterFiles: [],
       fallback: [
-        { source: '/holding/:path((?!assets/|.*\.).*)', destination: '/holding/index.html' },
         { source: '/mcml', destination: '/mcml/index.html' },
         { source: '/mcml/:path*', destination: '/mcml/index.html' },
         { source: '/myskincode-ai/:path((?!bundle/|.*\.).+)', destination: '/myskincode-ai/index.html' },

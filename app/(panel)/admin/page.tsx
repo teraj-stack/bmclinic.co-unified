@@ -128,12 +128,6 @@ export default async function AdminDashboard() {
           >
             🌿 Drzewo Raportu Wdrożenia ↗
           </a>
-          <a
-            href="/holding"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
-          >
-            Panel Holding (SEO / AEO / Skaner) ↗
-          </a>
           <Link
             href="/?edit=1"
             className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
