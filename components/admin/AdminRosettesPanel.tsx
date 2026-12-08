@@ -483,7 +483,7 @@ function RosetteCard({
                 <g
                   transform={
                     pd.isPink
-                      ? `translate(${pd.tx.toFixed(1)}, ${(pd.ty + 35).toFixed(1)}) scale(1.18)`
+                      ? `translate(${pd.tx.toFixed(1)}, ${(pd.ty + 52).toFixed(1)}) scale(1.18)`
                       : `translate(${pd.ix.toFixed(1)}, ${pd.iy.toFixed(1)})`
                   }
                   style={{ color: pd.isPink ? '#e11d48' : pd.col }}
@@ -662,7 +662,7 @@ function RosetteCard({
               <text x={px.toFixed(1)} y={(py + 18).toFixed(1)} textAnchor="middle" fill="#9aa5b6" fontSize="11.5" fontWeight="500">
                 {item.sub}
               </text>
-              <g transform={`translate(${px.toFixed(1)}, ${(py + (isPink ? 36 : 44)).toFixed(1)}) ${isPink ? 'scale(1.18)' : 'scale(0.95)'}`} style={{ color: isPink ? '#ef4444' : col }}>
+              <g transform={`translate(${px.toFixed(1)}, ${(py + 44).toFixed(1)}) ${isPink ? 'scale(1.18)' : 'scale(0.95)'}`} style={{ color: isPink ? '#ef4444' : col }}>
                 <PetalIcon idx={i} variant={item.variant} />
               </g>
             </g>
@@ -759,23 +759,27 @@ export default function AdminRosettesPanel() {
             radial-gradient(ellipse at 74% 16%, rgba(255, 255, 255, 0.82) 0%, rgba(246, 249, 252, 0.64) 48%, rgba(208, 220, 232, 0.58) 100%),
             linear-gradient(220deg, rgba(255, 255, 255, 0.72) 0%, rgba(232, 239, 246, 0.64) 55%, rgba(198, 212, 224, 0.62) 100%);
           backdrop-filter: blur(4px);
-          border: 1px solid rgba(255, 255, 255, 0.86);
+          border: 1.5px solid rgba(255, 255, 255, 0.9);
           box-shadow:
-            -16px 22px 46px rgba(20, 34, 48, 0.16),
-            -4px 8px 16px rgba(20, 34, 48, 0.08),
-            inset 1px 1px 0 rgba(255, 255, 255, 0.92),
-            inset -14px -16px 32px rgba(112, 134, 154, 0.2);
+            -3px 6px 0 rgba(196, 210, 224, 0.78),
+            -5px 9px 0 rgba(154, 174, 192, 0.44),
+            -18px 26px 52px rgba(20, 34, 48, 0.24),
+            -5px 10px 18px rgba(20, 34, 48, 0.12),
+            inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.95),
+            inset -16px -18px 34px rgba(112, 134, 154, 0.22);
         }
         .bm-rosette-plate-dark {
           background:
             radial-gradient(ellipse at 28% 18%, rgba(88, 99, 118, 0.42) 0%, rgba(44, 50, 62, 0.65) 48%, rgba(22, 26, 34, 0.92) 100%),
             linear-gradient(145deg, rgba(46,52,64,0.72) 0%, rgba(28,32,40,0.70) 55%, rgba(16,19,26,0.78) 100%);
           backdrop-filter: blur(4px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          border: 1.5px solid rgba(255, 255, 255, 0.14);
           box-shadow:
-            -16px 24px 56px rgba(0, 0, 0, 0.58),
-            inset 1px 1px 0 rgba(255, 255, 255, 0.12),
-            inset -14px -16px 32px rgba(0, 0, 0, 0.4);
+            -3px 6px 0 rgba(14, 17, 23, 0.88),
+            -5px 9px 0 rgba(6, 8, 12, 0.64),
+            -18px 28px 60px rgba(0, 0, 0, 0.68),
+            inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.16),
+            inset -16px -18px 34px rgba(0, 0, 0, 0.46);
         }
         .bm-rosette-petal {
           cursor: pointer;
