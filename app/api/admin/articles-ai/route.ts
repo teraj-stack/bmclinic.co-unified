@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { extractGeminiPartsText, fetchGeminiGenerateContent } from '@/lib/geminiChatStream';
 import { revalidatePath } from 'next/cache';
 import { denyUnauthorized } from '@/lib/authGuard';
 import {
@@ -247,21 +248,16 @@ Zwróć WYŁĄCZNIE poprawny JSON:
   "content": "Pełna zoptymalizowana treść Markdown (bez frontmatteru ---)"
 }`;
 
-      const gemRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+      const { response: gemRes, model: gemModel } = await fetchGeminiGenerateContent(
         {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: optPrompt }] }],
-            generationConfig: { responseMimeType: 'application/json', temperature: 0.45 },
-          }),
-          signal: AbortSignal.timeout(35000),
+          contents: [{ role: 'user', parts: [{ text: optPrompt }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.45 },
         },
+        { apiKey: geminiKey, timeoutMs: 35000 },
       );
       if (!gemRes.ok) {
         return NextResponse.json(
-          { error: `Gemini 2.5 Flash zwrócił HTTP ${gemRes.status}.` },
+          { error: `Gemini Flash (${gemModel}) zwrócił HTTP ${gemRes.status}.` },
           { status: 502 },
         );
       }
@@ -315,7 +311,7 @@ Zwróć WYŁĄCZNIE poprawny JSON:
 
       return NextResponse.json({
         ok: true,
-        providerUsed: 'gemini-2.5-flash',
+        providerUsed: gemModel,
         savedToDisk,
         assistantReply:
           typeof parsed.assistantReply === 'string' && parsed.assistantReply.trim()
@@ -424,25 +420,21 @@ Zwróć WYŁĄCZNIE poprawny obiekt JSON o strukturze:
       // 1. Gemini API (jeśli wybrany lub auto i skonfigurowany klucz)
       if ((preferredEngine === 'gemini' || preferredEngine === 'auto') && geminiKey) {
         try {
-          const gemRes = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+          const { response: gemRes, model: gemModel } = await fetchGeminiGenerateContent(
             {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                contents: [{ role: 'user', parts: [{ text: userPayload }] }],
-                generationConfig: { responseMimeType: 'application/json', temperature: 0.55 },
-              }),
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: 'user', parts: [{ text: userPayload }] }],
+              generationConfig: { responseMimeType: 'application/json', temperature: 0.55 },
             },
+            { apiKey: geminiKey, timeoutMs: 35000 },
           );
           if (gemRes.ok) {
             const gemJson = (await gemRes.json()) as {
               candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
             };
-            const text = gemJson.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const text = extractGeminiPartsText(gemJson.candidates?.[0]?.content?.parts);
             parsedLlm = extractJsonBlock(text);
-            if (parsedLlm) providerUsed = 'Google Gemini 2.5 Flash';
+            if (parsedLlm) providerUsed = `Google ${gemModel}`;
           }
         } catch {
           // fallback do lokalnego modelu Ollama

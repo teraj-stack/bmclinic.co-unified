@@ -5,8 +5,18 @@ import type { AgentChatMessage } from '@/lib/agentLlmEngine';
  * Strumień jest konwertowany do formatu NDJSON Ollamy ({message:{content}, done}),
  * dzięki czemu /api/agent-llm/chat działa bez zmian po stronie klienta.
  */
-const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
-export const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+export const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3-flash-preview';
+export const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+
+const GEMINI_FLASH_FALLBACK_MODELS = [
+  'gemini-3-flash-preview',
+  'gemini-3.5-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-3.7-flash',
+  'gemini-flash-latest',
+];
 
 const DEFAULT_SYSTEM_PROMPT =
   'Jesteś wbudowanym asystentem AI kliniki BM Clinic. Odpowiadaj po polsku, zwięźle i rzeczowo — tak, aby odpowiedź brzmiała naturalnie również po odczytaniu głosowym. ' +
@@ -19,6 +29,82 @@ const DEFAULT_SYSTEM_PROMPT =
 
 export function isGeminiEnabled(): boolean {
   return Boolean(process.env.GEMINI_API_KEY) && process.env.LLM_PROVIDER !== 'ollama';
+}
+
+export function getGeminiFlashCandidates(preferredModel?: string): string[] {
+  const raw = [preferredModel?.trim(), GEMINI_MODEL, ...GEMINI_FLASH_FALLBACK_MODELS].filter(
+    (m): m is string => Boolean(m)
+  );
+  return Array.from(new Set(raw));
+}
+
+function isRetryableGeminiStatus(status: number): boolean {
+  return status === 404 || status === 429 || status >= 500;
+}
+
+export function extractGeminiPartsText(
+  parts?: Array<{ text?: string; thought?: boolean }>,
+  separator = ''
+): string {
+  return (parts ?? [])
+    .filter((p) => !p.thought)
+    .map((p) => p.text ?? '')
+    .join(separator);
+}
+
+export async function fetchGeminiGenerateContent(
+  body: Record<string, unknown>,
+  options?: { apiKey?: string; model?: string; timeoutMs?: number }
+): Promise<{ response: Response; model: string }> {
+  const apiKey = options?.apiKey ?? process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return {
+      response: new Response('Brak GEMINI_API_KEY', { status: 500 }),
+      model: options?.model || GEMINI_MODEL,
+    };
+  }
+
+  const candidates = getGeminiFlashCandidates(options?.model);
+  const timeoutMs = options?.timeoutMs ?? 25000;
+  let lastResponse: Response | null = null;
+  let lastModel = candidates[0];
+  let lastError: unknown = null;
+
+  for (const model of candidates) {
+    lastModel = model;
+    try {
+      const response = await fetch(
+        `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(timeoutMs),
+        }
+      );
+
+      if (response.ok) {
+        return { response, model };
+      }
+
+      lastResponse = response;
+      if (!isRetryableGeminiStatus(response.status)) {
+        return { response, model };
+      }
+      console.warn(`[gemini] Model ${model} returned HTTP ${response.status}, trying fallback...`);
+    } catch (err) {
+      lastError = err;
+      console.warn(`[gemini] Model ${model} failed:`, err instanceof Error ? err.message : err);
+    }
+  }
+
+  if (lastResponse) {
+    return { response: lastResponse, model: lastModel };
+  }
+  throw lastError instanceof Error ? lastError : new Error('Gemini request failed');
 }
 
 export async function openGeminiChatStream(
@@ -36,31 +122,57 @@ export async function openGeminiChatStream(
       parts: [{ text: m.content.trim() }],
     }));
 
-  const upstream = await fetch(
-    `${GEMINI_BASE_URL}/models/${encodeURIComponent(GEMINI_MODEL)}:streamGenerateContent?alt=sse`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [
-            {
-              text: [
-                process.env.GEMINI_SYSTEM_PROMPT || DEFAULT_SYSTEM_PROMPT,
-                contextSummary?.trim()
-                  ? `Aktualny kontekst panelu i wykresów użytkownika (używaj tych liczb w odpowiedziach):\n${contextSummary.trim().slice(0, 2500)}`
-                  : '',
-              ]
-                .filter(Boolean)
-                .join('\n\n'),
-            },
-          ],
+  const payload = {
+    systemInstruction: {
+      parts: [
+        {
+          text: [
+            process.env.GEMINI_SYSTEM_PROMPT || DEFAULT_SYSTEM_PROMPT,
+            contextSummary?.trim()
+              ? `Aktualny kontekst panelu i wykresów użytkownika (używaj tych liczb w odpowiedziach):\n${contextSummary.trim().slice(0, 2500)}`
+              : '',
+          ]
+            .filter(Boolean)
+            .join('\n\n'),
         },
-        contents,
-      }),
-      signal: AbortSignal.timeout(45000),
+      ],
+    },
+    contents,
+  };
+
+  const candidates = getGeminiFlashCandidates();
+  let upstream: Response | null = null;
+
+  for (const model of candidates) {
+    try {
+      const res = await fetch(
+        `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(45000),
+        }
+      );
+
+      if (res.ok && res.body) {
+        upstream = res;
+        break;
+      }
+
+      upstream = res;
+      if (!isRetryableGeminiStatus(res.status)) {
+        break;
+      }
+      console.warn(`[gemini-stream] Model ${model} returned HTTP ${res.status}, trying fallback...`);
+    } catch (err) {
+      console.warn(`[gemini-stream] Model ${model} failed:`, err instanceof Error ? err.message : err);
     }
-  );
+  }
+
+  if (!upstream) {
+    return new Response('Nie udało się połączyć z Gemini', { status: 502 });
+  }
   if (!upstream.ok || !upstream.body) return upstream;
 
   const encoder = new TextEncoder();
@@ -86,9 +198,7 @@ export async function openGeminiChatStream(
         if (!line.startsWith('data:')) continue;
         try {
           const json = JSON.parse(line.slice(5).trim());
-          const text = (json.candidates?.[0]?.content?.parts ?? [])
-            .map((p: { text?: string }) => p.text ?? '')
-            .join('');
+          const text = extractGeminiPartsText(json.candidates?.[0]?.content?.parts);
           if (json.usageMetadata?.candidatesTokenCount) {
             outTokens = Number(json.usageMetadata.candidatesTokenCount);
           }

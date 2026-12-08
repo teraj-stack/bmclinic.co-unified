@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { denyUnauthorized } from '@/lib/authGuard';
-import { GEMINI_MODEL } from '@/lib/geminiChatStream';
-
-const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
+import { extractGeminiPartsText, fetchGeminiGenerateContent } from '@/lib/geminiChatStream';
 
 function splitPolishHeuristic(raw: string): { suggestedTitle: string; items: string[] } {
   const clean = String(raw || '').replace(/\r/g, '').trim();
@@ -94,25 +92,14 @@ export async function POST(req: NextRequest) {
       .filter(Boolean)
       .join('\n');
 
-    const res = await fetch(
-      `${GEMINI_BASE_URL}/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify({
+    const { response: res, model } = await fetchGeminiGenerateContent({
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
           generationConfig: {
             temperature: 0.2,
             maxOutputTokens: 512,
             responseMimeType: 'application/json',
           },
-        }),
-        signal: AbortSignal.timeout(15000),
-      }
-    );
+        }, { apiKey, timeoutMs: 15000 });
 
     if (!res.ok) {
       const fallback = splitPolishHeuristic(text);
@@ -126,9 +113,7 @@ export async function POST(req: NextRequest) {
     const data = (await res.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
     };
-    const rawJson = (data.candidates?.[0]?.content?.parts ?? [])
-      .map((p) => p.text ?? '')
-      .join('')
+    const rawJson = extractGeminiPartsText(data.candidates?.[0]?.content?.parts)
       .trim()
       .replace(/^```(?:json)?\s*/i, '')
       .replace(/\s*```$/, '');
@@ -157,7 +142,7 @@ export async function POST(req: NextRequest) {
       suggestedTitle: existingTitle || String(parsed.suggestedTitle || items[0]).trim().slice(0, 72),
       items,
       provider: 'gemini',
-      model: GEMINI_MODEL,
+      model,
     });
   } catch {
     const fallback = splitPolishHeuristic(text);

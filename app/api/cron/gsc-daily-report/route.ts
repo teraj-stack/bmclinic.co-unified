@@ -4,7 +4,7 @@ import { denyUnauthorized } from '@/lib/authGuard';
 import { fetchGoogleSearchConsole } from '@/lib/gscAnalytics';
 import { getPublicationEffectivenessSnapshot } from '@/lib/publicationAnalyticsStore';
 import { getEngagementReportSnapshot } from '@/lib/engagementTelemetryStore';
-import { GEMINI_MODEL } from '@/lib/geminiChatStream';
+import { extractGeminiPartsText, fetchGeminiGenerateContent } from '@/lib/geminiChatStream';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -28,15 +28,7 @@ async function generateGeminiDailyBriefing(payloadText: string): Promise<string>
   }
 
   try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify({
+    const { response: res } = await fetchGeminiGenerateContent({
           contents: [
             {
               role: 'user',
@@ -52,16 +44,13 @@ async function generateGeminiDailyBriefing(payloadText: string): Promise<string>
             },
           ],
           generationConfig: { temperature: 0.2, maxOutputTokens: 900 },
-        }),
-        signal: AbortSignal.timeout(20000),
-      }
-    );
+        }, { apiKey, timeoutMs: 20000 });
 
     if (!res.ok) return payloadText;
     const json = (await res.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
     };
-    const text = (json.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('').trim();
+    const text = extractGeminiPartsText(json.candidates?.[0]?.content?.parts).trim();
     return text || payloadText;
   } catch {
     return payloadText;
