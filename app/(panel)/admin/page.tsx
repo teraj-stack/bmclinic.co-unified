@@ -8,6 +8,7 @@ import { getAutomationSummary } from '@/lib/patientAutomationStore';
 import { processDueVisitReminders } from '@/lib/patientEmailTemplates';
 import AdminRosettesPanel from '@/components/admin/AdminRosettesPanel';
 import AdminGscChartsPanel from '@/components/admin/AdminGscChartsPanel';
+import AdminCoreTreePanel from '@/components/admin/AdminCoreTreePanel';
 
 export const dynamic = 'force-dynamic';
 
@@ -83,6 +84,25 @@ export default async function AdminDashboard() {
       </div>
 
       <AdminRosettesPanel />
+
+      <AdminCoreTreePanel
+        liveMetrics={{
+          visitsThisWeek,
+          patientsCount,
+          servicesCount: cms.services.length,
+          pendingOrders,
+          revenueZl: Number(revenueZl),
+          outboxCount: automation.outboxCount,
+          scheduledRemindersCount: automation.scheduledRemindersCount,
+          weightedCoveragePct: pubSnap.summary.weightedCoveragePct,
+          coveredCount: pubSnap.summary.coveredCount,
+          totalKeywords: pubSnap.summary.totalKeywords,
+          totalViews: pubSnap.summary.totalViews,
+          totalCtaClicks: pubSnap.summary.totalCtaClicks,
+          avgCtrPct: pubSnap.summary.avgCtrPct,
+          totalBookings: pubSnap.summary.totalBookings,
+        }}
+      />
 
       <AdminGscChartsPanel />
 
