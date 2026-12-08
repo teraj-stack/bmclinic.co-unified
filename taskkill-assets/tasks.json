@@ -1600,5 +1600,113 @@
     "url": "/vault/index.html",
     "flowDir": "out",
     "estMinutes": 20
+  },
+  {
+    "id": 917,
+    "title": "🎨 [TERAZ] Audyt umiejętności (skills) Web App + 3D o dużej głębi obrazu i animacji (Denzel & Alex)",
+    "body": "Zweryfikować wgrane skille projektowania aplikacji webowych, grafik 3D o dużej głębi, shaderów i animacji dla Denzela i Alexa; w razie braków uzupełnić biblioteki 3D (Three.js/R3F/Spline/Rive) i skille.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "🤖 Zespół AI",
+      "🎨 3D & Animacje"
+    ],
+    "assignee": "Denzel",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/design-studio",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 918,
+    "title": "🔑 [PRIORYTET #1 TERAZ] Autoryzacja Gemini Flash z konta mila.skrzynska@gmail.com",
+    "body": "Autoryzować dostęp Gemini Flash (klucz GEMINI_API_KEY z Google AI Studio na koncie mila.skrzynska@gmail.com -> .env.local + CLI gemini-api + weryfikacja Vercel), aby móc bezpośrednio zlecać zadania modelowi Flash.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "🤖 Zespół AI",
+      "🔐 Autoryzacja"
+    ],
+    "assignee": "Denzel",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 15
+  },
+  {
+    "id": 919,
+    "title": "🩺 [JUTRO RANO] Połączenie konta BM Clinic ze ZnanyLekarz.pl",
+    "body": "Uzupełnić ZNANYLEKARZ_FACILITY_ID, ZNANYLEKARZ_DOCTOR_ID oraz ZNANYLEKARZ_WEBHOOK_SECRET w /admin/znanylekarz i Vercel, przetestować synchronizację wizyt i podgląd w Google Search Control.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🩺 ZnanyLekarz"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin/znanylekarz",
+    "flowDir": "out",
+    "estMinutes": 30
+  },
+  {
+    "id": 920,
+    "title": "🦵 [JUTRO RANO] Skompletowanie sprzętu zabiegowego do flebologii",
+    "body": "Skompletować z rana pełny zestaw sprzętu i akcesoriów zabiegowych potrzebnych do procedur flebologicznych w gabinecie przy ul. Targowej 44.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🏥 Gabinet & Magazyn"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/magazyn",
+    "flowDir": "out",
+    "estMinutes": 30
+  },
+  {
+    "id": 921,
+    "title": "📡 [JUTRO RANO] Sprawdzenie i potwierdzenie oprogramowania do USG przenośnego",
+    "body": "Uruchomić przenośne USG, sprawdzić wersję i poprawność działania oprogramowania, łączność sondy oraz zapis obrazu przed przyjęciami pacjentów.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🏥 Gabinet & Magazyn"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/magazyn",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 922,
+    "title": "📦 Spis urządzeń + materiały zużywalne (światłowody) + zestawy ze zdjęcia (1 klik = zejście z magazynu)",
+    "body": "Potwierdzić i uzupełnić spis urządzeń klinicznych, dopisać elementy zużywalne (światłowody itp.) i zbudować ustandaryzowane zestawy narzędzi oraz materiałów jednorazowych (BOM: liczba strzykawek, igieł, opatrunków) na podstawie zdjęć stanowisk zabiegowych — tak, by przy zapisanym zabiegu jednym kliknięciem księgować realne zużycie.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "🏥 Gabinet & Magazyn",
+      "⚡ Automatyzacja"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-10",
+    "url": "/magazyn",
+    "flowDir": "out",
+    "estMinutes": 60
   }
 ]
