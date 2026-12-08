@@ -1645,5 +1645,41 @@
     "url": "/magazyn",
     "flowDir": "out",
     "estMinutes": 60
+  },
+  {
+    "id": 923,
+    "title": "🛡️ [JUTRO 09:00 SZTYWNO] Kontakt z panią Sekułą — wykupienie ubezpieczenia OC",
+    "body": "Zadzwonić jutro punktualnie o 09:00 do pani Sekuły w sprawie wykupienia niezbędnego ubezpieczenia OC (Ubezpieczenie Janeczka). Zapisane również w Kalendarzu Google na 09:00–09:30.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🛡️ OC & Formalności"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 30
+  },
+  {
+    "id": 924,
+    "title": "🏥 [JUTRO RANO] Telefon do Szpitala Bródnowskiego — warunki przyjęcia na SOR i powrót na dyżury",
+    "body": "Zadzwonić jutro z rana do Szpitala Bródnowskiego w celu ustalenia warunków przyjęcia do pracy na SOR i powrotu na dyżury.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🏥 Dyżury / SOR"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/lekarz/kalendarz",
+    "flowDir": "out",
+    "estMinutes": 20
   }
 ]
