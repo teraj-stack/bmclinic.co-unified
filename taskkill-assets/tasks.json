@@ -1780,5 +1780,96 @@
     "url": "/admin",
     "flowDir": "out",
     "estMinutes": 20
+  },
+  {
+    "id": 927,
+    "title": "🎬 [JUTRO PRIORYTET] Połączenie TikToka z bmclinic.co (domknięcie trójki: FB + IG + TikTok)",
+    "body": "Połączyć konto TikTok obok odzyskanego Facebooka i Instagrama oraz zintegrować wszystkie 3 kanały social media z aplikacją webową www.bmclinic.co.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "📱 Meta / IG + FB + TikTok"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 30
+  },
+  {
+    "id": 928,
+    "title": "📣 [JUTRO PRIORYTET] 12 kampanii reklamowych (4 specjalizacje × 3 konta: FB, IG, TikTok) → 4 Landing Page'e",
+    "body": "Dokończyć rozpoczęte i niepodpięte jeszcze do kont kampanie w Meta/FB oraz przygotować pełny zestaw 12 kampanii (Proktologia, Flebologia, Chirurgia ogólna, Medycyna estetyczna × 3 kanały: FB, IG, TikTok) spiętych z 4 dedykowanymi Landing Page'ami (/lp/proktologia, /lp/flebologia, /lp/chirurgia-ogolna, /lp/medycyna-estetyczna).",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro",
+      "📣 12 Kampanii Social",
+      "👩‍💼 Plan Milenki"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin/google-ads",
+    "flowDir": "out",
+    "estMinutes": 120
+  },
+  {
+    "id": 929,
+    "title": "🍎 [JUTRO 10:00 SZTYWNO] Wizyta Milenki w serwisie Apple na ul. Puławskiej",
+    "body": "Sztywny wyjazd/wizyta Milenki w serwisie Apple na ul. Puławskiej o 10:00 (wpisane również w obu Kalendarzach Google na 10:00–11:00). Uwzględnione jako blok bez kolizji w planie dnia Milenki.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro 10:00",
+      "👩‍💼 Plan Milenki"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 60
+  },
+  {
+    "id": 930,
+    "title": "🎓 [DZIŚ W NOCY] Szkolenie z Google Workspace i wgranych dodatków (1–2h)",
+    "body": "Przejść przez wszystkie wgrane dodatki i funkcje Google Workspace, żeby zespół mógł sprawnie z nich korzystać w codziennej pracy kliniki.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "🌙 Dziś w nocy",
+      "📚 Szkolenie Workspace"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 90
+  },
+  {
+    "id": 931,
+    "title": "🏙️ [PRIORYTET PR/UI] Widok zza okien 4 poczekalni: Rondo Daszyńskiego (wieżowce) + napis „Kocham Warszawę”",
+    "body": "Sky Lobby na stronie głównej OK; w pozostałych 4 poczekalniach specjalizacji zaktualizować widok za oknem na przygotowane grafiki okolic Ronda Daszyńskiego z charakterystycznymi wieżowcami Warszawy oraz wkomponować zdjęcie napisu „Kocham Warszawę” (kluczowy akcent wizerunkowy do lokalnej prasy warszawskiej).",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "🎨 3D & Grafiki",
+      "🏙️ Kocham Warszawę / PR"
+    ],
+    "assignee": "Denzel & Alex",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/design-studio",
+    "flowDir": "out",
+    "estMinutes": 60
   }
 ]
