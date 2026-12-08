@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { denyUnauthorized } from '@/lib/authGuard';
 import { getPublicationEffectivenessSnapshot } from '@/lib/publicationAnalyticsStore';
@@ -13,6 +14,146 @@ const SEED_QUERIES = [
   'laser frakcyjny skóra',
   'obrzęk łydek wieczorem',
 ];
+
+function b64url(input: Buffer | string): string {
+  return Buffer.from(input)
+    .toString('base64')
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+}
+
+async function getGscAccessTokenFromServiceAccount(rawJson: string): Promise<{ token?: string; error?: string }> {
+  try {
+    const parsed = JSON.parse(rawJson) as { client_email?: string; private_key?: string; token_uri?: string };
+    if (!parsed.client_email || !parsed.private_key) {
+      return { error: 'Nieprawidłowy JSON konta serwisowego (brak client_email lub private_key).' };
+    }
+    const now = Math.floor(Date.now() / 1000);
+    const header = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+    const payload = b64url(
+      JSON.stringify({
+        iss: parsed.client_email,
+        scope: 'https://www.googleapis.com/auth/webmasters.readonly',
+        aud: parsed.token_uri || 'https://oauth2.googleapis.com/token',
+        iat: now,
+        exp: now + 3600,
+      }),
+    );
+    const signingInput = `${header}.${payload}`;
+    const signature = crypto.sign('RSA-SHA256', Buffer.from(signingInput), parsed.private_key);
+    const assertion = `${signingInput}.${b64url(signature)}`;
+
+    const res = await fetch(parsed.token_uri || 'https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+        assertion,
+      }),
+      signal: AbortSignal.timeout(8000),
+      cache: 'no-store',
+    });
+    const data = (await res.json()) as { access_token?: string; error_description?: string; error?: string };
+    if (!res.ok || !data.access_token) {
+      return { error: data.error_description || data.error || `Google OAuth HTTP ${res.status}` };
+    }
+    return { token: data.access_token };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : 'Błąd autoryzacji konta serwisowego Google.' };
+  }
+}
+
+async function fetchGoogleSearchConsole() {
+  const saJson = process.env.GSC_SERVICE_ACCOUNT_JSON?.trim();
+  const staticToken = process.env.GSC_ACCESS_TOKEN?.trim();
+  if (!saJson && !staticToken) {
+    return {
+      connected: false,
+      reason: 'Dodaj zmienną GSC_SERVICE_ACCOUNT_JSON w Vercel i przypisz client_email w Google Search Console dla bmclinic.co.',
+    };
+  }
+
+  let accessToken = staticToken;
+  if (!accessToken && saJson) {
+    const auth = await getGscAccessTokenFromServiceAccount(saJson);
+    if (!auth.token) {
+      return { connected: false, reason: auth.error || 'Nie udało się uzyskać tokenu OAuth2 Google.' };
+    }
+    accessToken = auth.token;
+  }
+
+  const endDate = new Date(Date.now() - 86400000 * 2); // GSC ma ok. 2 dni opóźnienia
+  const startDate = new Date(endDate.getTime() - 86400000 * 28);
+  const fmt = (d: Date) => d.toISOString().slice(0, 10);
+
+  const configuredSite = process.env.GSC_SITE_URL?.trim();
+  const candidateSites = configuredSite
+    ? [configuredSite]
+    : ['sc-domain:bmclinic.co', 'https://www.bmclinic.co/', 'https://bmclinic.co/'];
+
+  let lastErr = 'Brak dostępu do usługi bmclinic.co w Google Search Console.';
+  for (const siteUrl of candidateSites) {
+    try {
+      const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          startDate: fmt(startDate),
+          endDate: fmt(endDate),
+          dimensions: ['query'],
+          rowLimit: 12,
+        }),
+        signal: AbortSignal.timeout(10000),
+        cache: 'no-store',
+      });
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        lastErr = `GSC (${siteUrl}) HTTP ${res.status}: ${errText.slice(0, 140)}`;
+        continue;
+      }
+
+      const json = (await res.json()) as {
+        rows?: Array<{ keys?: string[]; clicks?: number; impressions?: number; ctr?: number; position?: number }>;
+      };
+      const rows = json.rows || [];
+      const totalClicks = rows.reduce((sum, r) => sum + (r.clicks || 0), 0);
+      const totalImpressions = rows.reduce((sum, r) => sum + (r.impressions || 0), 0);
+      const avgCtrPct = totalImpressions > 0 ? Number(((totalClicks / totalImpressions) * 100).toFixed(2)) : 0;
+      const avgPosition =
+        rows.length > 0
+          ? Number((rows.reduce((sum, r) => sum + (r.position || 0), 0) / rows.length).toFixed(1))
+          : null;
+
+      return {
+        connected: true,
+        source: `Google Search Console API (live · 28 dni · ${siteUrl})`,
+        siteUrl,
+        dateRange: `${fmt(startDate)} – ${fmt(endDate)}`,
+        totalClicks,
+        totalImpressions,
+        avgCtrPct,
+        avgPosition,
+        topQueries: rows.slice(0, 10).map((r) => ({
+          query: r.keys?.[0] || '',
+          clicks: Math.round(r.clicks || 0),
+          impressions: Math.round(r.impressions || 0),
+          ctrPct: Number((((r.ctr || 0) * 100)).toFixed(1)),
+          position: Number((r.position || 0).toFixed(1)),
+        })),
+      };
+    } catch (err) {
+      lastErr = err instanceof Error ? err.message : 'Błąd zapytania GSC';
+    }
+  }
+
+  return { connected: false, reason: lastErr };
+}
 
 async function fetchGoogleSuggest(query: string): Promise<string[]> {
   try {
@@ -87,43 +228,6 @@ async function fetchPageSpeedInsights(targetUrl: string) {
   }
 }
 
-async function fetchSemrushDomainRanks() {
-  const key = process.env.SEMRUSH_API_KEY;
-  if (!key) {
-    return {
-      connected: false,
-      reason: 'Brak klucza SEMRUSH_API_KEY w zmiennych środowiskowych Vercel (nie podajemy danych z powietrza).',
-    };
-  }
-  try {
-    const url = `https://api.semrush.com/?type=domain_ranks&key=${encodeURIComponent(key)}&export_columns=Db,Dn,Rk,Or,Ot,Oc,Ad,At,Ac&domain=bmclinic.co&database=pl`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), cache: 'no-store' });
-    const text = (await res.text()).trim();
-    if (!res.ok || text.startsWith('ERROR')) {
-      return { connected: false, reason: text || `Semrush HTTP ${res.status}` };
-    }
-    const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
-    if (lines.length < 2) {
-      return { connected: true, domain: 'bmclinic.co', database: 'pl', organicKeywords: 0, organicTraffic: 0, rank: null };
-    }
-    const headers = lines[0].split(';');
-    const values = lines[1].split(';');
-    const row: Record<string, string> = {};
-    headers.forEach((h, i) => { row[h] = values[i] || ''; });
-    return {
-      connected: true,
-      source: 'Semrush API (live, database=pl)',
-      domain: row['Domain'] || 'bmclinic.co',
-      rank: Number(row['Rank'] || 0) || null,
-      organicKeywords: Number(row['Organic Keywords'] || 0),
-      organicTraffic: Number(row['Organic Traffic'] || 0),
-      organicCostUsd: Number(row['Organic Cost'] || 0),
-    };
-  } catch (err) {
-    return { connected: false, reason: err instanceof Error ? err.message : 'Błąd połączenia z Semrush API' };
-  }
-}
-
 export async function GET(req: NextRequest) {
   const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
   if (denied) return denied;
@@ -132,9 +236,9 @@ export async function GET(req: NextRequest) {
   const safePath = rawPath.startsWith('/') ? rawPath : '/blog';
   const targetUrl = `https://www.bmclinic.co${safePath}`;
 
-  const [pageSpeed, semrush, ...suggestLists] = await Promise.all([
+  const [pageSpeed, googleSearchConsole, ...suggestLists] = await Promise.all([
     fetchPageSpeedInsights(targetUrl),
-    fetchSemrushDomainRanks(),
+    fetchGoogleSearchConsole(),
     ...SEED_QUERIES.map((q) => fetchGoogleSuggest(q)),
   ]);
 
@@ -159,8 +263,6 @@ export async function GET(req: NextRequest) {
   const allSuggestions = liveSuggestions.flatMap((g) => g.suggestions);
   const coveredGoogleSuggestions = allSuggestions.filter((s) => s.covered).length;
 
-  const gscConnected = Boolean(process.env.GSC_SERVICE_ACCOUNT_JSON || process.env.GSC_ACCESS_TOKEN);
-
   return NextResponse.json({
     ok: true,
     checkedAt: new Date().toISOString(),
@@ -172,12 +274,6 @@ export async function GET(req: NextRequest) {
       coveragePct: allSuggestions.length > 0 ? Math.round((coveredGoogleSuggestions / allSuggestions.length) * 100) : 0,
       groups: liveSuggestions,
     },
-    semrush,
-    googleSearchConsole: {
-      connected: gscConnected,
-      reason: gscConnected
-        ? 'Skonfigurowano poświadczenia GSC.'
-        : 'Brak klucza GSC_SERVICE_ACCOUNT_JSON — podłącz konto Google Search Console dla bmclinic.co, aby pobierać realne wyświetlenia, kliknięcia i pozycje z Google.',
-    },
+    googleSearchConsole,
   });
 }

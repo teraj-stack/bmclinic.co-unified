@@ -125,8 +125,17 @@ export function AdminEffectivenessAndArticlesClient({
       coveragePct: number;
       groups: Array<{ seed: string; suggestions: Array<{ phrase: string; covered: boolean }> }>;
     };
-    semrush: { connected: boolean; reason?: string; organicKeywords?: number; organicTraffic?: number; rank?: number | null };
-    googleSearchConsole: { connected: boolean; reason?: string };
+    googleSearchConsole: {
+      connected: boolean;
+      reason?: string;
+      source?: string;
+      dateRange?: string;
+      totalClicks?: number;
+      totalImpressions?: number;
+      avgCtrPct?: number;
+      avgPosition?: number | null;
+      topQueries?: Array<{ query: string; clicks: number; impressions: number; ctrPct: number; position: number }>;
+    };
   } | null>(null);
 
   const runExternalSeoAudit = async () => {
@@ -596,22 +605,18 @@ export function AdminEffectivenessAndArticlesClient({
         </div>
 
         {!externalSeoData ? (
-          <div className="grid gap-3 md:grid-cols-4 text-xs">
+          <div className="grid gap-3 md:grid-cols-3 text-xs">
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              <p className="font-semibold text-emerald-300">Google PageSpeed v5</p>
-              <p className="mt-1 text-[11px] opacity-75">Gotowe bez klucza — kliknij „Pobierz audyt na żywo”, aby zmierzyć SEO, LCP, CLS i błędy Lighthouse Mobile.</p>
+              <p className="font-semibold text-emerald-300">Google PageSpeed Insights v5</p>
+              <p className="mt-1 text-[11px] opacity-75">Darmowe, bez klucza — mierzy na żywo SEO, LCP, CLS i błędy Lighthouse Mobile dla wybranej podstrony.</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
               <p className="font-semibold text-emerald-300">Google Suggest PL</p>
-              <p className="mt-1 text-[11px] opacity-75">Gotowe bez klucza — sprawdza żywe autouzupełnienia Google Polska pod kątem pokrycia na blogu.</p>
+              <p className="mt-1 text-[11px] opacity-75">Darmowe, bez klucza — sprawdza żywe autouzupełnienia pacjentów w Google Polska względem artykułów bloga.</p>
             </div>
-            <div className="rounded-xl border border-amber-400/25 bg-amber-500/10 p-3">
-              <p className="font-semibold text-amber-200">Semrush API (PL)</p>
-              <p className="mt-1 text-[11px] opacity-80">Kod gotowy — po dodaniu klucza <code className="font-mono">SEMRUSH_API_KEY</code> pokaże ruch organiczny i liczbę słów.</p>
-            </div>
-            <div className="rounded-xl border border-amber-400/25 bg-amber-500/10 p-3">
-              <p className="font-semibold text-amber-200">Google Search Console</p>
-              <p className="mt-1 text-[11px] opacity-80">Wymaga klucza <code className="font-mono">GSC_SERVICE_ACCOUNT_JSON</code> do pobierania pozycji i kliknięć z Google.</p>
+            <div className="rounded-xl border border-sky-400/25 bg-sky-500/10 p-3">
+              <p className="font-semibold text-sky-200">Google Search Console (28 dni)</p>
+              <p className="mt-1 text-[11px] opacity-80">Darmowe, oficjalne dane Google — po dodaniu <code className="font-mono">GSC_SERVICE_ACCOUNT_JSON</code> w Vercel pobiera kliknięcia, wyświetlenia, CTR i top frazy.</p>
             </div>
           </div>
         ) : (
@@ -762,34 +767,18 @@ export function AdminEffectivenessAndArticlesClient({
               </div>
             </div>
 
-            {/* Status Semrush & GSC */}
-            <div className="grid gap-3 md:grid-cols-2 text-xs">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 flex items-start justify-between gap-3">
+            {/* Google Search Console Live Analytics (28 dni) */}
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-3 text-xs">
+              <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-semibold">Semrush API (bmclinic.co · baza PL)</p>
-                  {externalSeoData.semrush.connected ? (
-                    <p className="mt-1 text-[11px] text-emerald-200">
-                      Słowa organiczne: <strong>{externalSeoData.semrush.organicKeywords ?? 0}</strong> · Ruch est.: <strong>{externalSeoData.semrush.organicTraffic ?? 0}</strong> · Rank: <strong>{externalSeoData.semrush.rank ?? '—'}</strong>
+                  <p className="font-semibold text-sky-300">
+                    {externalSeoData.googleSearchConsole.source || 'Google Search Console (bmclinic.co)'}
+                  </p>
+                  {externalSeoData.googleSearchConsole.dateRange && (
+                    <p className="text-[11px] opacity-65 font-mono">
+                      Okres: {externalSeoData.googleSearchConsole.dateRange}
                     </p>
-                  ) : (
-                    <p className="mt-1 text-[11px] opacity-75">{externalSeoData.semrush.reason}</p>
                   )}
-                </div>
-                <span
-                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                    externalSeoData.semrush.connected
-                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
-                      : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
-                  }`}
-                >
-                  {externalSeoData.semrush.connected ? 'POŁĄCZONO' : 'BRAK KLUCZA'}
-                </span>
-              </div>
-
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-semibold">Google Search Console (bmclinic.co)</p>
-                  <p className="mt-1 text-[11px] opacity-75">{externalSeoData.googleSearchConsole.reason}</p>
                 </div>
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
@@ -798,15 +787,68 @@ export function AdminEffectivenessAndArticlesClient({
                       : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
                   }`}
                 >
-                  {externalSeoData.googleSearchConsole.connected ? 'POŁĄCZONO' : 'BRAK KLUCZA'}
+                  {externalSeoData.googleSearchConsole.connected ? 'GSC LIVE OK' : 'WYMAGA GSC_SERVICE_ACCOUNT_JSON'}
                 </span>
               </div>
+
+              {externalSeoData.googleSearchConsole.connected ? (
+                <div className="space-y-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                      <div className="text-[10px] uppercase opacity-70">Kliknięcia (28 dni)</div>
+                      <div className="mt-1 text-lg font-bold font-mono text-emerald-300">
+                        {externalSeoData.googleSearchConsole.totalClicks ?? 0}
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                      <div className="text-[10px] uppercase opacity-70">Wyświetlenia</div>
+                      <div className="mt-1 text-lg font-bold font-mono text-sky-300">
+                        {externalSeoData.googleSearchConsole.totalImpressions ?? 0}
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                      <div className="text-[10px] uppercase opacity-70">Średni CTR</div>
+                      <div className="mt-1 text-lg font-bold font-mono">
+                        {externalSeoData.googleSearchConsole.avgCtrPct ?? 0}%
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                      <div className="text-[10px] uppercase opacity-70">Śr. pozycja</div>
+                      <div className="mt-1 text-lg font-bold font-mono text-amber-300">
+                        {externalSeoData.googleSearchConsole.avgPosition ?? '—'}
+                      </div>
+                    </div>
+                  </div>
+
+                  {externalSeoData.googleSearchConsole.topQueries && externalSeoData.googleSearchConsole.topQueries.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {externalSeoData.googleSearchConsole.topQueries.map((q) => (
+                        <button
+                          key={q.query}
+                          type="button"
+                          onClick={() => {
+                            if (!selectedPhrases.includes(q.query)) {
+                              setSelectedPhrases((prev) => [...prev, q.query]);
+                            }
+                          }}
+                          className="rounded-lg border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20 px-2.5 py-1 text-[11px] text-sky-100 cursor-pointer"
+                          title="Kliknij, aby dodać prawdziwą frazę z Google Search Console do generatora AI"
+                        >
+                          <strong>{q.query}</strong> · {q.clicks} klik. / {q.impressions} wyśw. (poz. {q.position})
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <p className="text-[11px] opacity-80">{externalSeoData.googleSearchConsole.reason}</p>
+              )}
             </div>
           </div>
         )}
       </section>
 
-      {/* 2. POKRYCIE W 4 KLASTRACH KLINICZNYCH + LUKI O NAJWYŻSZYM PRIORYTECIE */}
+            {/* 2. POKRYCIE W 4 KLASTRACH KLINICZNYCH + LUKI O NAJWYŻSZYM PRIORYTECIE */}
       <section className="grid gap-5 lg:grid-cols-2">
         <div className="glass-card p-5 space-y-4">
           <div>
