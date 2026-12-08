@@ -64,6 +64,7 @@ interface GscPayload {
   devices?: DeviceRow[];
   devicesBySpecialty?: SpecialtyDevicesGroup[];
   warsawDistricts?: WarsawDistrictRow[];
+  warsawSuburbs?: WarsawDistrictRow[];
 }
 
 const DEVICE_COLORS: Record<string, string> = {
@@ -204,6 +205,9 @@ export default function AdminGscChartsPanel() {
           ? gsc.warsawDistricts
           : [
               { district: 'Praga-Północ (Targowa 44)', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Praga-Południe (Saska Kępa / Grochów / Gocław)', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Bródno / Targówek', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Białołęka', clicks: 0, impressions: 0, ctrPct: 0 },
               { district: 'Śródmieście', clicks: 0, impressions: 0, ctrPct: 0 },
               { district: 'Mokotów', clicks: 0, impressions: 0, ctrPct: 0 },
               { district: 'Wola', clicks: 0, impressions: 0, ctrPct: 0 },
@@ -211,6 +215,20 @@ export default function AdminGscChartsPanel() {
               { district: 'Wilanów', clicks: 0, impressions: 0, ctrPct: 0 },
               { district: 'Bemowo', clicks: 0, impressions: 0, ctrPct: 0 },
               { district: 'Żoliborz / Bielany', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Ochota / Włochy / Ursus', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Wawer / Rembertów / Wesoła', clicks: 0, impressions: 0, ctrPct: 0 },
+            ],
+      warsawSuburbs:
+        gsc?.warsawSuburbs && gsc.warsawSuburbs.length > 0
+          ? gsc.warsawSuburbs
+          : [
+              { district: 'Marki / Ząbki / Zielonka', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Legionowo / Jabłonna / Nieporęt', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Łomianki / Izabelin / Stare Babice', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Pruszków / Piastów / Ożarów Maz.', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Raszyn / Michałowice / Janki', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Piaseczno / Konstancin / Józefosław', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Otwock / Józefów / Sulejówek', clicks: 0, impressions: 0, ctrPct: 0 },
             ],
       devices:
         liveDevices.length > 0
@@ -799,6 +817,30 @@ export default function AdminGscChartsPanel() {
               </span>
             </div>
           ))}
+        </div>
+
+        <div className="mt-4 border-t border-white/10 pt-3">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-sky-300">
+              Pod Warszawą (klastry do ~20 km wokół Warszawy)
+            </h4>
+            <span className="text-[11px] text-slate-400">
+              Planowanie godzin przyjęć (tydzień / miesiąc) i konsolidacja pacjentów
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+            {active.warsawSuburbs.map((d) => (
+              <div
+                key={d.district}
+                className="flex items-center justify-between gap-2 rounded-xl border border-sky-400/15 bg-sky-500/[0.04] px-3 py-2.5"
+              >
+                <span className="truncate font-medium text-slate-200">{d.district}</span>
+                <span className="shrink-0 font-mono text-slate-300">
+                  <strong className="text-sky-300">{d.clicks}</strong> kl. · {d.impressions} wyśw.
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
