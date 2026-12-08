@@ -665,12 +665,15 @@ function RosetteCard({
 export default function AdminRosettesPanel() {
   const router = useRouter();
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [lightBg, setLightBg] = useState<'facets' | 'silk' | 'clean'>('facets');
   const [asymmetric, setAsymmetric] = useState(true);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem('bm-admin-rosette-theme');
       if (saved === 'light' || saved === 'dark') setTheme(saved);
+      const savedBg = localStorage.getItem('bm-admin-rosette-bg');
+      if (savedBg === 'facets' || savedBg === 'silk' || savedBg === 'clean') setLightBg(savedBg);
     } catch {}
   }, []);
 
@@ -678,6 +681,14 @@ export default function AdminRosettesPanel() {
     setTheme(next);
     try {
       localStorage.setItem('bm-admin-rosette-theme', next);
+    } catch {}
+  };
+
+  const setAndSaveLightBg = (next: 'facets' | 'silk' | 'clean') => {
+    setLightBg(next);
+    setAndSaveTheme('light');
+    try {
+      localStorage.setItem('bm-admin-rosette-bg', next);
     } catch {}
   };
 
@@ -692,20 +703,33 @@ export default function AdminRosettesPanel() {
   const topRow = ROSETTES.slice(0, 3);
   const bottomRow = ROSETTES.slice(3, 5);
 
+  const lightBgStyle =
+    theme === 'light' && lightBg !== 'clean'
+      ? {
+          backgroundImage: `linear-gradient(155deg, rgba(255,255,255,0.42) 0%, rgba(244,247,250,0.34) 55%, rgba(226,234,242,0.46) 100%), url('${
+            lightBg === 'facets' ? '/assets/admin-bg/white-facets.jpg' : '/assets/admin-bg/white-gold-silk.jpg'
+          }')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }
+      : undefined;
+
   return (
     <section
-      className={`rounded-3xl border p-4 sm:p-6 transition-colors ${
+      style={lightBgStyle}
+      className={`rounded-3xl border p-4 sm:p-6 transition-all ${
         theme === 'light'
-          ? 'border-white/70 bg-gradient-to-br from-[#f2f6fa] via-[#e2eaf1] to-[#cbd7e2] text-slate-900 shadow-2xl'
+          ? 'border-white/80 bg-gradient-to-br from-[#f4f7fa] via-[#e6edf4] to-[#d0dce6] text-slate-900 shadow-2xl'
           : 'border-white/10 bg-gradient-to-br from-[#2a303b] via-[#1f242d] to-[#15181f] text-white shadow-2xl'
       }`}
     >
       <style jsx global>{`
         .bm-rosette-plate-light {
           background:
-            radial-gradient(ellipse at 74% 16%, rgba(255, 255, 255, 0.88) 0%, rgba(242, 247, 251, 0.54) 44%, rgba(182, 198, 211, 0.45) 100%),
-            linear-gradient(220deg, #f9fbfc 0%, #dbe4ec 52%, #b7c6d2 100%);
-          border: 1px solid rgba(255, 255, 255, 0.78);
+            radial-gradient(ellipse at 74% 16%, rgba(255, 255, 255, 0.82) 0%, rgba(246, 249, 252, 0.64) 48%, rgba(208, 220, 232, 0.58) 100%),
+            linear-gradient(220deg, rgba(255, 255, 255, 0.72) 0%, rgba(232, 239, 246, 0.64) 55%, rgba(198, 212, 224, 0.62) 100%);
+          backdrop-filter: blur(4px);
+          border: 1px solid rgba(255, 255, 255, 0.86);
           box-shadow:
             -16px 22px 46px rgba(20, 34, 48, 0.16),
             -4px 8px 16px rgba(20, 34, 48, 0.08),
@@ -809,6 +833,32 @@ export default function AdminRosettesPanel() {
               Ciemny 3D (sześciokąty)
             </button>
           </div>
+
+          {theme === 'light' && (
+            <div className="inline-flex rounded-xl bg-slate-900/8 p-1 text-xs font-semibold backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={() => setAndSaveLightBg('facets')}
+                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'facets' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+              >
+                Tło: Kryształ 3D
+              </button>
+              <button
+                type="button"
+                onClick={() => setAndSaveLightBg('silk')}
+                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'silk' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+              >
+                Tło: Jedwab &amp; Złoto
+              </button>
+              <button
+                type="button"
+                onClick={() => setAndSaveLightBg('clean')}
+                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'clean' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+              >
+                Gładkie
+              </button>
+            </div>
+          )}
 
           <button
             type="button"
