@@ -110,78 +110,11 @@ export const DEFAULT_SITE_CONFIG: CmsSiteConfig = {
 };
 
 function createDefaultVisits(): CmsVisit[] {
-  const today10 = new Date();
-  today10.setHours(10, 30, 0, 0);
-  const today13 = new Date();
-  today13.setHours(13, 0, 0, 0);
-  const tomorrow11 = new Date();
-  tomorrow11.setDate(tomorrow11.getDate() + 1);
-  tomorrow11.setHours(11, 0, 0, 0);
-
-  return [
-    {
-      id: 'vis-1',
-      doctorId: 'dr-jan-bujok',
-      doctorName: 'Jan Bujok',
-      patientName: 'Anna Kowalska',
-      patientEmail: 'anna.kowalska@example.com',
-      serviceId: 'srv-konsultacja-proktologiczna',
-      serviceName: 'Konsultacja proktologiczna',
-      startTime: today10.toISOString(),
-      status: 'CONFIRMED',
-    },
-    {
-      id: 'vis-2',
-      doctorId: 'dr-jan-bujok',
-      doctorName: 'Jan Bujok',
-      patientName: 'Piotr Nowak',
-      patientEmail: 'piotr.nowak@example.com',
-      serviceId: 'srv-usg-doppler-zyl-konczyn',
-      serviceName: 'USG Doppler żył kończyn dolnych',
-      startTime: today13.toISOString(),
-      status: 'CONFIRMED',
-    },
-    {
-      id: 'vis-3',
-      doctorId: 'dr-jan-bujok',
-      doctorName: 'Jan Bujok',
-      patientName: 'Katarzyna Wiśniewska',
-      patientEmail: 'k.wisniewska@example.com',
-      serviceId: 'srv-usuwanie-znamion-chirurgiczne',
-      serviceName: 'Chirurgiczne usuwanie znamion',
-      startTime: tomorrow11.toISOString(),
-      status: 'CONFIRMED',
-    },
-  ];
+  return [];
 }
 
 function createDefaultOrders(): CmsOrder[] {
-  return [
-    {
-      id: 'ord-1',
-      createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-      customerEmail: 'anna.kowalska@example.com',
-      amountGrosze: 35000,
-      status: 'PAID',
-      items: [{ quantity: 1, serviceName: 'Konsultacja proktologiczna' }],
-    },
-    {
-      id: 'ord-2',
-      createdAt: new Date(Date.now() - 86400000).toISOString(),
-      customerEmail: 'piotr.nowak@example.com',
-      amountGrosze: 40000,
-      status: 'PAID',
-      items: [{ quantity: 1, serviceName: 'USG Doppler żył kończyn dolnych' }],
-    },
-    {
-      id: 'ord-3',
-      createdAt: new Date().toISOString(),
-      customerEmail: 'marek.zielinski@example.com',
-      amountGrosze: 45000,
-      status: 'PENDING',
-      items: [{ quantity: 1, serviceName: 'Skleroterapia żylaków' }],
-    },
-  ];
+  return [];
 }
 
 const REPO_CMS_PATH = path.join(process.cwd(), 'content', 'cms-state.json');

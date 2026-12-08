@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T22:47:52.710Z",
+  "updatedAt": "2026-12-08T17:32:57.934Z",
   "siteConfig": {
     "clinicName": "BM Clinics — Klinika Chirurgiczna",
     "doctorName": "Jan Bujok",
@@ -311,82 +311,8 @@
       "workEndHour": 19
     }
   ],
-  "visits": [
-    {
-      "id": "vis-1",
-      "doctorId": "dr-jan-bujok",
-      "doctorName": "Jan Bujok",
-      "patientName": "Anna Kowalska",
-      "patientEmail": "anna.kowalska@example.com",
-      "serviceId": "srv-konsultacja-proktologiczna",
-      "serviceName": "Konsultacja proktologiczna",
-      "startTime": "2026-11-27T09:30:00.000Z",
-      "status": "CONFIRMED"
-    },
-    {
-      "id": "vis-2",
-      "doctorId": "dr-jan-bujok",
-      "doctorName": "Jan Bujok",
-      "patientName": "Piotr Nowak",
-      "patientEmail": "piotr.nowak@example.com",
-      "serviceId": "srv-usg-doppler-zyl-konczyn",
-      "serviceName": "USG Doppler żył kończyn dolnych",
-      "startTime": "2026-11-27T12:00:00.000Z",
-      "status": "CONFIRMED"
-    },
-    {
-      "id": "vis-3",
-      "doctorId": "dr-jan-bujok",
-      "doctorName": "Jan Bujok",
-      "patientName": "Katarzyna Wiśniewska",
-      "patientEmail": "k.wisniewska@example.com",
-      "serviceId": "srv-usuwanie-znamion-chirurgiczne",
-      "serviceName": "Chirurgiczne usuwanie znamion",
-      "startTime": "2026-11-28T10:00:00.000Z",
-      "status": "CONFIRMED"
-    }
-  ],
-  "orders": [
-    {
-      "id": "ord-1",
-      "createdAt": "2026-11-25T11:08:11.534Z",
-      "customerEmail": "anna.kowalska@example.com",
-      "amountGrosze": 35000,
-      "status": "PAID",
-      "items": [
-        {
-          "quantity": 1,
-          "serviceName": "Konsultacja proktologiczna"
-        }
-      ]
-    },
-    {
-      "id": "ord-2",
-      "createdAt": "2026-11-26T11:08:11.534Z",
-      "customerEmail": "piotr.nowak@example.com",
-      "amountGrosze": 40000,
-      "status": "PAID",
-      "items": [
-        {
-          "quantity": 1,
-          "serviceName": "USG Doppler żył kończyn dolnych"
-        }
-      ]
-    },
-    {
-      "id": "ord-3",
-      "createdAt": "2026-11-27T11:08:11.534Z",
-      "customerEmail": "marek.zielinski@example.com",
-      "amountGrosze": 45000,
-      "status": "PENDING",
-      "items": [
-        {
-          "quantity": 1,
-          "serviceName": "Skleroterapia żylaków"
-        }
-      ]
-    }
-  ],
+  "visits": [],
+  "orders": [],
   "inlineOverrides": {
     "/uslugi/chirurgia-ogolna::p::148": "Pilnej oceny dermatoskopowej i ewentualnego wycięcia wymagają znamiona wykazujące cechy ABCDE: asymetrię, nierówne lub poszarpane brzegi oraz niejednolity kolor. Niepokój powinny wzbudzić też średnica powyżej 6 mm i szybka zmiana wyglądu, swędzenie lub krwawienie. Takie pieprzyki najlepiej zbadać.",
     "/cennik::p::403": "Bezbolesne usunięcie zmian skórnych okolicy odbytu w znieczuleniu miejscowym bez pobytu w szpitalu.",

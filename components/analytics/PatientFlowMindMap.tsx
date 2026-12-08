@@ -70,6 +70,8 @@ type FilterMode =
   | 'strefa_cennik'
   | 'dropoffs';
 
+type AnchorSide = 'left' | 'right' | 'top' | 'bottom';
+
 interface MindNodeDef {
   id: FlowStageKey;
   label: string;
@@ -77,6 +79,7 @@ interface MindNodeDef {
   role: string;
   x: number;
   y: number;
+  isStart?: boolean;
   routes: Array<{ href: string; label: string }>;
   uxHint: string;
 }
@@ -85,35 +88,32 @@ interface MindEdgeDef {
   id: string;
   from: FlowStageKey;
   to: FlowStageKey;
+  fromAnchor: AnchorSide;
+  toAnchor: AnchorSide;
   bidirectional?: boolean;
   label: string;
   category: 'lp_sklep' | 'sklep_strefa' | 'strefa_cennik' | 'core';
   priorityHighlight?: boolean;
+  curveBendY?: number;
+  labelOffsetX?: number;
+  labelOffsetY?: number;
   description: string;
 }
 
+const NODE_W = 192;
+const NODE_H = 110;
+const HALF_W = NODE_W / 2;
+const HALF_H = NODE_H / 2;
+
 const FLOW_NODES: MindNodeDef[] = [
   {
-    id: 'home',
-    label: 'Strona Główna & Klinika',
-    shortLabel: 'Start / Klinika',
-    role: 'Wejście markowe',
-    x: 115,
-    y: 120,
-    routes: [
-      { href: '/', label: '/ (Strona główna)' },
-      { href: '/bmclinics', label: '/bmclinics' },
-      { href: '/klinika', label: '/klinika' },
-    ],
-    uxHint: 'Pierwszy ekran marki — sprawdź, czy pacjenci przechodzą dalej do specjalizacji, LP lub cennika zamiast zamykać kartę.',
-  },
-  {
     id: 'landing_pages',
-    label: 'Landing Pages (4 + Kierowcy)',
+    label: 'Landing Pages (START)',
     shortLabel: 'Landing Pages',
-    role: 'Ruch z reklam & SEO',
-    x: 115,
-    y: 315,
+    role: 'START · WEJŚCIE 1',
+    x: 130,
+    y: 120,
+    isStart: true,
     routes: [
       { href: '/lp', label: '/lp (Hub 4 LP)' },
       { href: '/lp/proktologia', label: '/lp/proktologia' },
@@ -122,48 +122,48 @@ const FLOW_NODES: MindNodeDef[] = [
       { href: '/lp/medycyna-estetyczna', label: '/lp/medycyna-estetyczna' },
       { href: '/proktologia/dla-kierowcow', label: '/proktologia/dla-kierowcow' },
     ],
-    uxHint: 'Kluczowe przejście: Landing Page ↔ Sklep oraz Landing Page → Rezerwacja. Wysoka rezygnacja poniżej 20s oznacza niedopasowanie nagłówka lub utratę uwagi.',
+    uxHint: 'Punkt startowy przepływu (ruch z reklam Google Ads i SEO). Kieruje pacjentów do Sklepu CML (konsultacje/zestawy) lub do Bloga po pogłębioną wiedzę.',
   },
   {
-    id: 'specjalizacje',
-    label: 'Specjalizacje, Blog & Wiedza',
-    shortLabel: 'Specjalizacje & Blog',
-    role: 'Edukacja & AEO',
-    x: 410,
-    y: 105,
+    id: 'blog',
+    label: 'Blog & Artykuły Pacjenckie',
+    shortLabel: 'Blog & Artykuły',
+    role: 'WEJŚCIE 2 · BLOG',
+    x: 130,
+    y: 345,
     routes: [
+      { href: '/blog', label: '/blog (Artykuły)' },
+      { href: '/wiedza', label: '/wiedza' },
       { href: '/proktologia', label: '/proktologia' },
       { href: '/flebologia', label: '/flebologia' },
       { href: '/chirurgia', label: '/chirurgia' },
       { href: '/medycyna-estetyczna', label: '/medycyna-estetyczna' },
-      { href: '/blog', label: '/blog' },
-      { href: '/wiedza', label: '/wiedza' },
       { href: '/diagnostyka-skory-warszawa', label: '/diagnostyka-skory-warszawa' },
     ],
-    uxHint: 'Artykuły pacjenckie (hemoroidy LHP, przetoka okołoodbytnicza, mikrobiom) budują zaufanie przed przejściem do cennika i rezerwacji.',
+    uxHint: 'Logiczny przepływ z Bloga prowadzi bezpośrednio do Strefy Pacjenta (przygotowanie, gojenie, dokumenty), a nie bezpośrednio do cennika.',
   },
   {
     id: 'sklep',
     label: 'Sklep CML & Koszyk',
     shortLabel: 'Sklep CML',
-    role: 'Pakiety & Preparaty',
-    x: 410,
-    y: 315,
+    role: 'ETAP 2A · SKLEP',
+    x: 470,
+    y: 120,
     routes: [
       { href: '/sklep', label: '/sklep (Katalog CML)' },
       { href: '/sklep/koszyk', label: '/sklep/koszyk' },
       { href: '/sklep/podsumowanie', label: '/sklep/podsumowanie' },
       { href: '/magazyn', label: '/magazyn' },
     ],
-    uxHint: 'Monitoruje przejścia z Landing Pages do Sklepu oraz ze Sklepu do Strefy Pacjenta (zestawy pooperacyjne i konsultacje przedpłacone).',
+    uxHint: 'Przejścia LP ↔ Sklep (pakiety i zestawy pooperacyjne) oraz Sklep ↔ Strefa Pacjenta. Z Cennika pacjenci również wracają do koszyka (/sklep/koszyk).',
   },
   {
     id: 'strefa_pacjenta',
     label: 'Strefa Pacjenta & Gojenie',
     shortLabel: 'Strefa Pacjenta',
-    role: 'Przygotowanie & Opieka',
-    x: 705,
-    y: 315,
+    role: 'ETAP 2B · OPIEKA',
+    x: 470,
+    y: 345,
     routes: [
       { href: '/strefa-pacjenta', label: '/strefa-pacjenta' },
       { href: '/pacjent', label: '/pacjent' },
@@ -171,25 +171,25 @@ const FLOW_NODES: MindNodeDef[] = [
       { href: '/akceleracja-gojenia', label: '/akceleracja-gojenia' },
       { href: '/dokumenty-przed-zabiegiem', label: '/dokumenty-przed-zabiegiem' },
     ],
-    uxHint: 'Most pomiędzy Sklepem a Cennikiem — tutaj pacjent sprawdza gojenie, przygotowanie i dokumenty przed decyzją o wizycie.',
+    uxHint: 'Centralny węzeł zaufania: łączy Blog → Strefa Pacjenta oraz Sklep ↔ Strefa Pacjenta, a dalej prowadzi do Cennika (26 usług) lub bezpośrednio do Rezerwacji.',
   },
   {
     id: 'cennik',
     label: 'Cennik (26 usług)',
     shortLabel: 'Cenniki',
-    role: 'Weryfikacja kosztu',
-    x: 705,
-    y: 105,
+    role: 'ETAP 3 · KOSZT',
+    x: 785,
+    y: 232,
     routes: [{ href: '/cennik', label: '/cennik (26 pozycji)' }],
-    uxHint: 'Krytyczny punkt decyzyjny: jeśli pacjenci rezygnują na /cennik, warto doprecyzować opis tego, co zawiera cena konsultacji lub zabiegu.',
+    uxHint: 'Punkt weryfikacji ceny: pacjenci wchodzą ze Strefy Pacjenta, a wychodzą do Rezerwacji (/rezerwacja, /e-wizyty) lub do Sklepu/Koszyka (/sklep/koszyk).',
   },
   {
     id: 'rezerwacja',
     label: 'Rezerwacja & ZnanyLekarz',
-    shortLabel: 'Rezerwacja / Kontakt',
-    role: 'Konwersja wizyty',
-    x: 965,
-    y: 210,
+    shortLabel: 'Rezerwacja / Wizyta',
+    role: 'ETAP 4 · KONWERSJA',
+    x: 1030,
+    y: 232,
     routes: [
       { href: '/rezerwacja', label: '/rezerwacja' },
       { href: '/konsultacja', label: '/konsultacja' },
@@ -197,7 +197,7 @@ const FLOW_NODES: MindNodeDef[] = [
       { href: '/teleporady', label: '/teleporady' },
       { href: '/kontakt', label: '/kontakt' },
     ],
-    uxHint: 'Cel końcowy przepływu (rezerwacja wizyty, formularz lub kliknięcie telefonu / ZnanyLekarz).',
+    uxHint: 'Cel końcowy przepływu: umówienie wizyty (ZnanyLekarz / formularz / e-wizyta / telefon).',
   },
 ];
 
@@ -206,93 +206,139 @@ const FLOW_EDGES: MindEdgeDef[] = [
     id: 'edge-lp-sklep',
     from: 'landing_pages',
     to: 'sklep',
+    fromAnchor: 'right',
+    toAnchor: 'left',
     bidirectional: true,
     label: 'LP ↔ Sklep',
     category: 'lp_sklep',
     priorityHighlight: true,
-    description: 'Przejścia pomiędzy Landing Page (Proktologia, Flebologia, Chirurgia, Estetyka) a Sklepem CML i koszykiem.',
+    labelOffsetY: -18,
+    description: 'Przejścia pomiędzy Landing Page (start przepływu) a Sklepem CML i koszykiem zabiegowym.',
+  },
+  {
+    id: 'edge-lp-blog',
+    from: 'landing_pages',
+    to: 'blog',
+    fromAnchor: 'bottom',
+    toAnchor: 'top',
+    label: 'LP → Blog',
+    category: 'core',
+    labelOffsetX: -52,
+    description: 'Pacjenci z Landing Page przechodzący na Blog po szczegółowe wyjaśnienie zabiegu przed decyzją.',
+  },
+  {
+    id: 'edge-blog-strefa',
+    from: 'blog',
+    to: 'strefa_pacjenta',
+    fromAnchor: 'right',
+    toAnchor: 'left',
+    label: 'Blog → Strefa Pacjenta',
+    category: 'core',
+    priorityHighlight: true,
+    labelOffsetY: 18,
+    description: 'Realny przepływ z artykułów Bloga (/blog/[slug] → /strefa-pacjenta): przygotowanie do zabiegu i protokół gojenia.',
   },
   {
     id: 'edge-sklep-strefa',
     from: 'sklep',
     to: 'strefa_pacjenta',
+    fromAnchor: 'bottom',
+    toAnchor: 'top',
     bidirectional: true,
-    label: 'Sklep ↔ Strefa Pacjenta',
+    label: 'Sklep ↔ Strefa',
     category: 'sklep_strefa',
     priorityHighlight: true,
+    labelOffsetX: 64,
     description: 'Przejścia pomiędzy Sklepem (zestawy pooperacyjne i konsultacje) a Strefą Pacjenta i prowadzeniem gojenia.',
   },
   {
     id: 'edge-strefa-cennik',
     from: 'strefa_pacjenta',
     to: 'cennik',
+    fromAnchor: 'right',
+    toAnchor: 'left',
     bidirectional: true,
-    label: 'Strefa Pacjenta ↔ Cennik',
+    label: 'Strefa ↔ Cennik',
     category: 'strefa_cennik',
     priorityHighlight: true,
+    curveBendY: 22,
+    labelOffsetY: 20,
     description: 'Przejścia pomiędzy Strefą Pacjenta (przygotowanie, dokumenty, gojenie) a Cennikiem 26 usług.',
   },
   {
-    id: 'edge-home-spec',
-    from: 'home',
-    to: 'specjalizacje',
-    label: 'Start → Specjalizacje',
-    category: 'core',
-    description: 'Ruch ze strony głównej do kart specjalizacji i artykułów pacjenckich.',
-  },
-  {
-    id: 'edge-home-lp',
-    from: 'home',
-    to: 'landing_pages',
-    label: 'Start → LP',
-    category: 'core',
-    description: 'Przejście z ekranu głównego do dedykowanych stron docelowych.',
-  },
-  {
-    id: 'edge-lp-spec',
-    from: 'landing_pages',
-    to: 'specjalizacje',
-    label: 'LP → Wiedza / Blog',
-    category: 'core',
-    description: 'Pacjenci z kampanii poszukujący głębszych informacji medycznych.',
-  },
-  {
-    id: 'edge-spec-cennik',
-    from: 'specjalizacje',
-    to: 'cennik',
-    label: 'Specjalizacje → Cennik',
-    category: 'core',
-    description: 'Przejście po lekturze artykułu lub opisu zabiegu do weryfikacji cen.',
+    id: 'edge-cennik-sklep',
+    from: 'cennik',
+    to: 'sklep',
+    fromAnchor: 'left',
+    toAnchor: 'right',
+    label: 'Cennik → Sklep/Koszyk',
+    category: 'lp_sklep',
+    curveBendY: -22,
+    labelOffsetY: -20,
+    description: 'Realny link z /cennik do /sklep/koszyk (przedpłata konsultacji lub pakietu zabiegowego).',
   },
   {
     id: 'edge-cennik-rez',
     from: 'cennik',
     to: 'rezerwacja',
+    fromAnchor: 'right',
+    toAnchor: 'left',
     label: 'Cennik → Rezerwacja',
     category: 'core',
-    description: 'Konwersja z Cennika bezpośrednio do kalendarza rezerwacji / ZnanyLekarz.',
+    priorityHighlight: true,
+    labelOffsetY: -20,
+    description: 'Konwersja z Cennika bezpośrednio do kalendarza Rezerwacji / e-wizyt / ZnanyLekarz.',
   },
   {
     id: 'edge-strefa-rez',
     from: 'strefa_pacjenta',
     to: 'rezerwacja',
+    fromAnchor: 'bottom',
+    toAnchor: 'bottom',
     label: 'Strefa → Rezerwacja',
     category: 'core',
-    description: 'Przejście ze Strefy Pacjenta do rezerwacji konsultacji lub e-wizyty.',
+    curveBendY: 66,
+    labelOffsetY: 46,
+    description: 'Realny link ze Strefy Pacjenta bezpośrednio do rezerwacji wizyty kontrolnej lub konsultacji.',
   },
 ];
 
-function computeCurve(from: MindNodeDef, to: MindNodeDef): { path: string; midX: number; midY: number } {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  const cx1 = from.x + dx * 0.45;
-  const cy1 = from.y + dy * 0.12;
-  const cx2 = from.x + dx * 0.55;
-  const cy2 = to.y - dy * 0.12;
+function getAnchorPoint(node: MindNodeDef, side: AnchorSide, pad = 9): { x: number; y: number } {
+  switch (side) {
+    case 'right':
+      return { x: node.x + HALF_W + pad, y: node.y };
+    case 'left':
+      return { x: node.x - HALF_W - pad, y: node.y };
+    case 'top':
+      return { x: node.x, y: node.y - HALF_H - pad };
+    case 'bottom':
+      return { x: node.x, y: node.y + HALF_H + pad };
+  }
+}
+
+function buildEdgePath(from: MindNodeDef, to: MindNodeDef, edge: MindEdgeDef): { path: string; midX: number; midY: number } {
+  const p1 = getAnchorPoint(from, edge.fromAnchor, 8);
+  const p2 = getAnchorPoint(to, edge.toAnchor, 10);
+  const bendY = edge.curveBendY ?? 0;
+
+  let path: string;
+  if (edge.fromAnchor === 'bottom' && edge.toAnchor === 'bottom') {
+    const controlY = Math.max(p1.y, p2.y) + Math.max(55, bendY);
+    path = `M ${p1.x} ${p1.y} C ${p1.x + 60} ${controlY}, ${p2.x - 60} ${controlY}, ${p2.x} ${p2.y}`;
+  } else if (edge.fromAnchor === 'bottom' && edge.toAnchor === 'top') {
+    const midY = (p1.y + p2.y) / 2;
+    path = `M ${p1.x} ${p1.y} C ${p1.x} ${midY}, ${p2.x} ${midY}, ${p2.x} ${p2.y}`;
+  } else {
+    const dx = p2.x - p1.x;
+    const c1x = p1.x + dx * 0.42;
+    const c2x = p2.x - dx * 0.42;
+    path = `M ${p1.x} ${p1.y} C ${c1x} ${p1.y + bendY}, ${c2x} ${p2.y + bendY}, ${p2.x} ${p2.y}`;
+  }
+
   return {
-    path: `M ${from.x} ${from.y} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${to.x} ${to.y}`,
-    midX: (from.x + to.x) / 2,
-    midY: (from.y + to.y) / 2 - (Math.abs(dy) < 20 ? 16 : 0),
+    path,
+    midX: (p1.x + p2.x) / 2 + (edge.labelOffsetX ?? 0),
+    midY: (p1.y + p2.y) / 2 + (edge.labelOffsetY ?? 0),
   };
 }
 
@@ -312,7 +358,7 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
         setTelemetry(data);
       }
     } catch {
-      // keep zero baseline
+      // keep true-0 baseline
     } finally {
       setLoading(false);
     }
@@ -362,8 +408,8 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
   };
 
   const lpToSklep = getEdgeCount(FLOW_EDGES[0]);
-  const sklepToStrefa = getEdgeCount(FLOW_EDGES[1]);
-  const strefaToCennik = getEdgeCount(FLOW_EDGES[2]);
+  const sklepToStrefa = getEdgeCount(FLOW_EDGES[3]);
+  const strefaToCennik = getEdgeCount(FLOW_EDGES[4]);
 
   return (
     <section className={`shop-stage-bg rounded-3xl ${compact ? 'p-4 sm:p-5' : 'p-5 sm:p-6'} text-[#f1f3f5] space-y-5`}>
@@ -382,10 +428,10 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             </span>
           </div>
           <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-xl font-semibold text-white">
-            Realne przepływy na stronie BM Clinic: LP ↔ Sklep ↔ Strefa Pacjenta ↔ Cennik
+            Realne przepływy: Landing Pages → Sklep / Blog → Strefa Pacjenta → Cennik → Rezerwacja
           </h2>
           <p className="mt-1 text-xs text-slate-300">
-            Wyłącznie aktywne gałęzie obecne na serwerze (usunięto nieistniejące ścieżki). Kliknij dowolny węzeł lub strzałkę przepływu, aby zobaczyć przejścia, głębokość scrollu, czas skupienia i miejsca rezygnacji pacjentów.
+            Start od Landing Pages i Bloga (z Bloga logiczne przejście do Strefy Pacjenta, bez nielogicznego skoku do Cennika). Wyraźne strzałki wskazują kierunek przepływu, a wskaźniki na węzłach pokazują rezygnacje i utratę uwagi.
           </p>
         </div>
 
@@ -525,17 +571,17 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
 
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#e7c667]" /> Kluczowe przejście (LP/Sklep/Strefa/Cennik)
+            <span className="h-2.5 w-2.5 rounded-full bg-[#e7c667]" /> Kierunek przepływu (strzałki + animowane punkty)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-400" /> Wysokie ryzyko rezygnacji / spadku uwagi
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-400" /> Ryzyko rezygnacji / spadku uwagi
           </span>
         </div>
       </div>
 
       {/* Interactive SVG Flow MindMap */}
       <div className="shop-alu-card overflow-x-auto rounded-2xl p-3 sm:p-4">
-        <svg viewBox="0 0 1100 430" className="min-w-[820px] w-full h-auto">
+        <svg viewBox="0 0 1160 495" className="min-w-[880px] w-full h-auto">
           <defs>
             <linearGradient id="mmBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#060910" />
@@ -544,105 +590,51 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             </linearGradient>
             <linearGradient id="mmGoldEdge" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#c89f37" />
-              <stop offset="50%" stopColor="#f3dc92" />
+              <stop offset="50%" stopColor="#f8e49c" />
               <stop offset="100%" stopColor="#e7c667" />
             </linearGradient>
             <linearGradient id="mmNodeBg" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#0d111a" />
+              <stop offset="0%" stopColor="#0f1420" />
               <stop offset="100%" stopColor="#04060b" />
             </linearGradient>
-            <marker id="mmArrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e7c667" />
+            <linearGradient id="mmStartBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#1b160a" />
+              <stop offset="60%" stopColor="#0a0d14" />
+              <stop offset="100%" stopColor="#04060b" />
+            </linearGradient>
+            <marker id="mmArrowGoldEnd" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+              <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#f3dc92" />
             </marker>
-            <marker id="mmArrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+            <marker id="mmArrowGoldStart" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+              <path d="M 11 1.5 L 1 6 L 11 10.5 L 8.8 6 Z" fill="#e7c667" />
+            </marker>
+            <marker id="mmArrowSilverEnd" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#cbd5e1" />
             </marker>
           </defs>
 
-          <rect x="4" y="4" width="1092" height="422" rx="18" fill="url(#mmBgGrad)" stroke="rgba(212,175,55,0.18)" />
+          <rect x="4" y="4" width="1152" height="487" rx="18" fill="url(#mmBgGrad)" stroke="rgba(212,175,55,0.22)" />
 
-          {/* Subtle stage lane captions */}
-          <text x="115" y="34" textAnchor="middle" fill="#94a3b8" fontSize="10" letterSpacing="1.6">
-            ETAP 1 · WEJŚCIE &amp; LP
+          {/* Stage lane headers */}
+          <text x="130" y="34" textAnchor="middle" fill="#e7c667" fontSize="10.5" fontWeight="700" letterSpacing="1.6">
+            ETAP 1 · START (LP &amp; BLOG)
           </text>
-          <text x="410" y="34" textAnchor="middle" fill="#94a3b8" fontSize="10" letterSpacing="1.6">
-            ETAP 2 · WIEDZA &amp; SKLEP
+          <text x="470" y="34" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontWeight="600" letterSpacing="1.6">
+            ETAP 2 · SKLEP &amp; STREFA PACJENTA
           </text>
-          <text x="705" y="34" textAnchor="middle" fill="#94a3b8" fontSize="10" letterSpacing="1.6">
-            ETAP 3 · STREFA &amp; CENNIK
+          <text x="785" y="34" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontWeight="600" letterSpacing="1.6">
+            ETAP 3 · CENNIK (26 USŁUG)
           </text>
-          <text x="965" y="34" textAnchor="middle" fill="#e7c667" fontSize="10" letterSpacing="1.6">
+          <text x="1030" y="34" textAnchor="middle" fill="#e7c667" fontSize="10.5" fontWeight="700" letterSpacing="1.6">
             ETAP 4 · REZERWACJA
           </text>
 
-          {/* Flow transition edges */}
-          {FLOW_EDGES.map((edge) => {
-            const fromNode = nodeById.get(edge.from)!;
-            const toNode = nodeById.get(edge.to)!;
-            const { path, midX, midY } = computeCurve(fromNode, toNode);
-            const counts = getEdgeCount(edge);
-            const isHighlighted =
-              selectedEdgeId === edge.id ||
-              (filter === 'all' && edge.priorityHighlight) ||
-              (filter !== 'all' && filter !== 'dropoffs' && edge.category === filter);
-            const isDimmed =
-              (filter !== 'all' && filter !== 'dropoffs' && edge.category !== filter) ||
-              filter === 'dropoffs';
+          {/* Subtle vertical lane dividers */}
+          <line x1="295" y1="48" x2="295" y2="472" stroke="rgba(212,175,55,0.08)" strokeDasharray="4 6" />
+          <line x1="630" y1="48" x2="630" y2="472" stroke="rgba(212,175,55,0.08)" strokeDasharray="4 6" />
+          <line x1="905" y1="48" x2="905" y2="472" stroke="rgba(212,175,55,0.08)" strokeDasharray="4 6" />
 
-            return (
-              <g
-                key={edge.id}
-                onClick={() => {
-                  setSelectedEdgeId(edge.id);
-                  setSelectedNodeId(null);
-                }}
-                className="cursor-pointer"
-                opacity={isDimmed ? 0.22 : 1}
-              >
-                <path
-                  d={path}
-                  fill="none"
-                  stroke={isHighlighted ? 'url(#mmGoldEdge)' : 'rgba(148,163,184,0.38)'}
-                  strokeWidth={isHighlighted ? 3 : 1.7}
-                  strokeDasharray={counts.total > 0 ? undefined : '6 5'}
-                  markerEnd={isHighlighted ? 'url(#mmArrowGold)' : 'url(#mmArrowMuted)'}
-                  markerStart={
-                    edge.bidirectional
-                      ? isHighlighted
-                        ? 'url(#mmArrowGold)'
-                        : 'url(#mmArrowMuted)'
-                      : undefined
-                  }
-                />
-                <path d={path} fill="none" stroke="transparent" strokeWidth="18" />
-
-                <g transform={`translate(${midX}, ${midY})`}>
-                  <rect
-                    x="-62"
-                    y="-12"
-                    width="124"
-                    height="24"
-                    rx="12"
-                    fill={isHighlighted ? '#120f07' : '#080b12'}
-                    stroke={isHighlighted ? '#e7c667' : 'rgba(148,163,184,0.32)'}
-                    strokeWidth={selectedEdgeId === edge.id ? 1.8 : 1}
-                  />
-                  <text
-                    x="0"
-                    y="4"
-                    textAnchor="middle"
-                    fill={isHighlighted ? '#f3dc92' : '#cbd5e1'}
-                    fontSize="9.5"
-                    fontWeight="600"
-                  >
-                    {edge.label} · {counts.total}
-                  </text>
-                </g>
-              </g>
-            );
-          })}
-
-          {/* Flow MindMap Nodes */}
+          {/* Flow MindMap Nodes (rendered first, edges connect to outer borders with clear arrowheads) */}
           {FLOW_NODES.map((node) => {
             const st = stageMap.get(node.id);
             const visits = st?.visits ?? 0;
@@ -653,14 +645,14 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             const isSelected = selectedNodeId === node.id;
             const borderStroke = isRisk
               ? '#fb7185'
-              : isSelected
+              : isSelected || node.isStart
                 ? '#f3dc92'
-                : 'rgba(212,175,55,0.42)';
+                : 'rgba(212,175,55,0.44)';
 
             return (
               <g
                 key={node.id}
-                transform={`translate(${node.x - 92}, ${node.y - 54})`}
+                transform={`translate(${node.x - HALF_W}, ${node.y - HALF_H})`}
                 onClick={() => {
                   setSelectedNodeId(node.id);
                   setSelectedEdgeId(null);
@@ -670,59 +662,131 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                 <rect
                   x="0"
                   y="0"
-                  width="184"
-                  height="108"
+                  width={NODE_W}
+                  height={NODE_H}
                   rx="16"
-                  fill="url(#mmNodeBg)"
+                  fill={node.isStart ? 'url(#mmStartBg)' : 'url(#mmNodeBg)'}
                   stroke={borderStroke}
-                  strokeWidth={isSelected || isRisk ? 2 : 1.2}
+                  strokeWidth={isSelected || isRisk || node.isStart ? 2.1 : 1.3}
                 />
-                <line x1="16" y1="1.5" x2="168" y2="1.5" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+                <line x1="16" y1="1.5" x2={NODE_W - 16} y2="1.5" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
 
                 <text x="12" y="20" fill="#e7c667" fontSize="8.5" fontWeight="700" letterSpacing="0.8">
-                  {node.role.toUpperCase()}
+                  {node.role}
                 </text>
 
                 <circle
-                  cx="168"
+                  cx={NODE_W - 16}
                   cy="17"
                   r="4.5"
                   fill={isRisk ? '#fb7185' : visits > 0 ? '#34d399' : '#64748b'}
                 />
 
-                <text x="12" y="38" fill="#f8fafc" fontSize="12" fontWeight="700">
+                <text x="12" y="40" fill="#f8fafc" fontSize="12.5" fontWeight="700">
                   {node.shortLabel}
                 </text>
 
-                <text x="12" y="56" fill="#cbd5e1" fontSize="9.5">
+                <text x="12" y="58" fill="#cbd5e1" fontSize="9.5">
                   Wejścia: {visits} · Skupienie: {avgAtt}s
                 </text>
 
-                <rect x="12" y="66" width="160" height="5" rx="2.5" fill="rgba(255,255,255,0.08)" />
+                <rect x="12" y="68" width={NODE_W - 24} height="5" rx="2.5" fill="rgba(255,255,255,0.09)" />
                 <rect
                   x="12"
-                  y="66"
-                  width={Math.max(visits > 0 ? 8 : 0, Math.round((avgScroll / 100) * 160))}
+                  y="68"
+                  width={Math.max(visits > 0 ? 8 : 0, Math.round((avgScroll / 100) * (NODE_W - 24)))}
                   height="5"
                   rx="2.5"
                   fill={isRisk ? '#fb7185' : '#e7c667'}
                 />
 
-                <text x="12" y="88" fill={isRisk ? '#fda4af' : '#94a3b8'} fontSize="9">
+                <text x="12" y="90" fill={isRisk ? '#fda4af' : '#94a3b8'} fontSize="9">
                   {isRisk
                     ? `⚠ Rezygnacja ${dropPct}% · Scroll ${avgScroll}%`
                     : `Rezygnacje: ${dropPct}% · Scroll: ${avgScroll}%`}
                 </text>
-                <text x="12" y="100" fill="#64748b" fontSize="8">
+                <text x="12" y="102" fill="#64748b" fontSize="8">
                   {node.routes.length} aktywnych tras na serwerze
                 </text>
+              </g>
+            );
+          })}
+
+          {/* Flow Transition Edges with clearly visible arrowheads & animated direction dots */}
+          {FLOW_EDGES.map((edge, idx) => {
+            const fromNode = nodeById.get(edge.from)!;
+            const toNode = nodeById.get(edge.to)!;
+            const { path, midX, midY } = buildEdgePath(fromNode, toNode, edge);
+            const counts = getEdgeCount(edge);
+            const isHighlighted =
+              selectedEdgeId === edge.id ||
+              (filter === 'all' && edge.priorityHighlight) ||
+              (filter !== 'all' && filter !== 'dropoffs' && edge.category === filter);
+            const isDimmed =
+              (filter !== 'all' && filter !== 'dropoffs' && edge.category !== filter) ||
+              filter === 'dropoffs';
+            const pathDomId = `mm-flow-path-${edge.id}`;
+
+            return (
+              <g
+                key={edge.id}
+                onClick={() => {
+                  setSelectedEdgeId(edge.id);
+                  setSelectedNodeId(null);
+                }}
+                className="cursor-pointer"
+                opacity={isDimmed ? 0.2 : 1}
+              >
+                <path
+                  id={pathDomId}
+                  d={path}
+                  fill="none"
+                  stroke={isHighlighted ? 'url(#mmGoldEdge)' : '#94a3b8'}
+                  strokeWidth={isHighlighted ? 2.8 : 1.9}
+                  markerEnd={isHighlighted ? 'url(#mmArrowGoldEnd)' : 'url(#mmArrowSilverEnd)'}
+                  markerStart={edge.bidirectional && isHighlighted ? 'url(#mmArrowGoldStart)' : undefined}
+                />
+                {/* Animated directional pulse traveling along the exact flow direction */}
+                {!isDimmed && (
+                  <circle r={isHighlighted ? '3.4' : '2.4'} fill={isHighlighted ? '#f8e49c' : '#cbd5e1'}>
+                    <animateMotion dur={`${3.2 + (idx % 3) * 0.6}s`} repeatCount="indefinite">
+                      <mpath href={`#${pathDomId}`} />
+                    </animateMotion>
+                  </circle>
+                )}
+                {/* Wide transparent hit target */}
+                <path d={path} fill="none" stroke="transparent" strokeWidth="18" />
+
+                {/* Interactive label pill */}
+                <g transform={`translate(${midX}, ${midY})`}>
+                  <rect
+                    x="-70"
+                    y="-12"
+                    width="140"
+                    height="24"
+                    rx="12"
+                    fill={isHighlighted ? '#151108' : '#080b12'}
+                    stroke={isHighlighted ? '#e7c667' : 'rgba(148,163,184,0.42)'}
+                    strokeWidth={selectedEdgeId === edge.id ? 2 : 1.1}
+                  />
+                  <text
+                    x="0"
+                    y="3.5"
+                    textAnchor="middle"
+                    fill={isHighlighted ? '#f8e49c' : '#e2e8f0'}
+                    fontSize="9.5"
+                    fontWeight="700"
+                  >
+                    {edge.label} · {counts.total}
+                  </text>
+                </g>
               </g>
             );
           })}
         </svg>
       </div>
 
-      {/* Interactive Inspector Panel (Node or Transition) */}
+      {/* Interactive Inspector Panel */}
       <div className="shop-alu-card rounded-2xl p-4 sm:p-5">
         {selectedEdge ? (
           <div className="space-y-3">

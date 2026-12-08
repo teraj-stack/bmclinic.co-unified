@@ -41,12 +41,10 @@ export default async function AdminSeoAnalyticsPage() {
         prisma.patient.count(),
         prisma.order.count({ where: { status: 'PENDING' } }),
       ]);
-      if (dbVisits > 0 || dbPatients > 0) {
-        visitsThisWeek = dbVisits;
-        paidGrosze = dbRevenue._sum.amountGrosze ?? 0;
-        patientsCount = Math.max(dbPatients, patientLeads.length);
-        pendingOrders = dbPending;
-      }
+      visitsThisWeek = dbVisits;
+      paidGrosze = dbRevenue._sum.amountGrosze ?? 0;
+      patientsCount = Math.max(dbPatients, patientLeads.length);
+      pendingOrders = dbPending;
     } catch {
       // Fallback to CMS state when DB is unreachable
     }

@@ -5,9 +5,8 @@ import { classifyUrlToSpecialty, type SpecialtyKey } from '@/lib/gscAnalytics';
 export type TelemetryDevice = 'MOBILE' | 'DESKTOP' | 'TABLET';
 
 export type FlowStageKey =
-  | 'home'
   | 'landing_pages'
-  | 'specjalizacje'
+  | 'blog'
   | 'sklep'
   | 'strefa_pacjenta'
   | 'cennik'
@@ -56,8 +55,7 @@ let memoryStore: TelemetryDiskStore | null = null;
 
 export function classifyPathToFlowStage(routePath: string): FlowStageKey {
   const p = routePath.toLowerCase();
-  if (p === '/' || p === '/bmclinics' || p === '/klinika') return 'home';
-  if (p.startsWith('/lp')) return 'landing_pages';
+  if (p === '/' || p.startsWith('/lp') || p.startsWith('/proktologia/dla-kierowcow')) return 'landing_pages';
   if (p.startsWith('/sklep') || p.startsWith('/magazyn')) return 'sklep';
   if (
     p.startsWith('/strefa-pacjenta') ||
@@ -79,22 +77,24 @@ export function classifyPathToFlowStage(routePath: string): FlowStageKey {
     return 'rezerwacja';
   }
   if (
+    p.startsWith('/blog') ||
+    p.startsWith('/wiedza') ||
+    p.startsWith('/faq') ||
     p.startsWith('/proktologia') ||
     p.startsWith('/flebologia') ||
     p.startsWith('/chirurgia') ||
     p.startsWith('/medycyna-estetyczna') ||
     p.startsWith('/uslugi') ||
-    p.startsWith('/blog') ||
-    p.startsWith('/wiedza') ||
-    p.startsWith('/faq') ||
     p.startsWith('/technologie') ||
     p.startsWith('/wskazania') ||
     p.startsWith('/diagnostyka') ||
     p.startsWith('/twoj-problem') ||
     p.startsWith('/lekarze') ||
-    p.startsWith('/mcml')
+    p.startsWith('/mcml') ||
+    p === '/bmclinics' ||
+    p === '/klinika'
   ) {
-    return 'specjalizacje';
+    return 'blog';
   }
   return 'inne';
 }
@@ -227,9 +227,8 @@ export function recordEngagementEvent(input: EngagementEventInput) {
 }
 
 const FLOW_STAGES: FlowStageKey[] = [
-  'home',
   'landing_pages',
-  'specjalizacje',
+  'blog',
   'sklep',
   'strefa_pacjenta',
   'cennik',
