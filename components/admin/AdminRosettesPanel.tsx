@@ -717,7 +717,14 @@ export default function AdminRosettesPanel() {
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }
-        : undefined;
+        : theme === 'dark'
+          ? {
+              backgroundImage:
+                "linear-gradient(155deg, rgba(16,19,26,0.48) 0%, rgba(12,15,21,0.40) 55%, rgba(8,10,15,0.58) 100%), url('/assets/admin-bg/dark-facets.jpg')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }
+          : undefined;
 
   return (
     <section
@@ -744,7 +751,8 @@ export default function AdminRosettesPanel() {
         .bm-rosette-plate-dark {
           background:
             radial-gradient(ellipse at 28% 18%, rgba(88, 99, 118, 0.42) 0%, rgba(44, 50, 62, 0.65) 48%, rgba(22, 26, 34, 0.92) 100%),
-            linear-gradient(145deg, #3a414f 0%, #262b35 55%, #191d24 100%);
+            linear-gradient(145deg, rgba(46,52,64,0.72) 0%, rgba(28,32,40,0.70) 55%, rgba(16,19,26,0.78) 100%);
+          backdrop-filter: blur(4px);
           border: 1px solid rgba(255, 255, 255, 0.1);
           box-shadow:
             -16px 24px 56px rgba(0, 0, 0, 0.58),
