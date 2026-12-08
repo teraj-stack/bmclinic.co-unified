@@ -104,6 +104,72 @@ export function AdminEffectivenessAndArticlesClient({
   const [chatBusy, setChatBusy] = useState(false);
   const [publishBusy, setPublishBusy] = useState(false);
   const [lastPublishedUrl, setLastPublishedUrl] = useState<string | null>(null);
+  const [optimizingSlug, setOptimizingSlug] = useState<string | null>(null);
+  const [externalBusy, setExternalBusy] = useState(false);
+  const [externalSeoData, setExternalSeoData] = useState<{
+    checkedAt: string;
+    pageSpeed: {
+      ok: boolean;
+      source?: string;
+      targetUrl: string;
+      error?: string;
+      scores?: { seo: number | null; performance: number | null; accessibility: number | null; bestPractices: number | null };
+      cwv?: { lcp: string | null; cls: string | null; fcp: string | null; tbt: string | null };
+      failedSeoAudits?: string[];
+    };
+    googleSuggest: {
+      source: string;
+      totalFetched: number;
+      coveredInBlogCount: number;
+      coveragePct: number;
+      groups: Array<{ seed: string; suggestions: Array<{ phrase: string; covered: boolean }> }>;
+    };
+    semrush: { connected: boolean; reason?: string; organicKeywords?: number; organicTraffic?: number; rank?: number | null };
+    googleSearchConsole: { connected: boolean; reason?: string };
+  } | null>(null);
+
+  const runExternalSeoAudit = async () => {
+    setExternalBusy(true);
+    setStatusBanner(null);
+    try {
+      const res = await fetch('/api/admin/seo-external?path=/blog');
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Błąd pobierania danych zewnętrznych Google.');
+      setExternalSeoData(data);
+    } catch (err) {
+      setStatusBanner({ tone: 'err', text: (err as Error).message || 'Nie udało się pobrać danych zewnętrznych.' });
+    } finally {
+      setExternalBusy(false);
+    }
+  };
+
+  const handleOptimizeArticleWithGemini = async (art: EditorialArticleItem) => {
+    setOptimizingSlug(art.slug);
+    setStatusBanner(null);
+    try {
+      const res = await fetch('/api/admin/articles-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'optimize_article', slug: art.slug, autoSave: false }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Błąd optymalizacji Gemini Flash.');
+      setDraftSlug(data.draft.slug);
+      setDraftTitle(data.draft.title);
+      setDraftDescription(data.draft.description);
+      setDraftTargetRoute(data.draft.targetRoute);
+      setDraftKeywordsText((data.draft.keywords || []).join(', '));
+      setDraftContent(data.draft.content);
+      setStatusBanner({
+        tone: 'ok',
+        text: `Gemini 2.5 Flash zoptymalizował „${art.title}”: Czytelność ${data.before.readabilityScore} → ${data.after.readabilityScore}/100, AEO/SEO ${data.before.aeoReadinessScore} → ${data.after.aeoReadinessScore}/100. Wersja robocza wczytana do edytora poniżej.`,
+      });
+    } catch (err) {
+      setStatusBanner({ tone: 'err', text: (err as Error).message || 'Nie udało się zoptymalizować artykułu.' });
+    } finally {
+      setOptimizingSlug(null);
+    }
+  };
   const [statusBanner, setStatusBanner] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
 
   const [messages, setMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string; provider?: string }>>([
@@ -586,13 +652,23 @@ export function AdminEffectivenessAndArticlesClient({
                         · Odsłony: <strong>{art.metrics.views}</strong> · CTA: <strong>{art.metrics.ctaClicks}</strong> ({ctr}%) · Rez.: <strong>{art.metrics.bookingTransitions}</strong>
                       </span>
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => loadArticleIntoStudio(art)}
-                      className="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 font-semibold text-sky-200 hover:bg-sky-500/25"
-                    >
-                      Edytuj / Rozwiń z AI
-                    </button>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        disabled={optimizingSlug === art.slug}
+                        onClick={() => void handleOptimizeArticleWithGemini(art)}
+                        className="rounded-lg border border-amber-400/45 bg-amber-500/20 px-2.5 py-1 font-semibold text-amber-200 hover:bg-amber-500/30 disabled:opacity-50"
+                      >
+                        {optimizingSlug === art.slug ? 'Optymalizuję…' : '✨ Ulepsz (Gemini Flash)'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => loadArticleIntoStudio(art)}
+                        className="rounded-lg border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 font-semibold text-sky-200 hover:bg-sky-500/25"
+                      >
+                        Edytuj
+                      </button>
+                    </div>
                   </div>
                 </div>
               );

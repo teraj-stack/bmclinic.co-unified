@@ -21,7 +21,8 @@ export interface ClinicDeviceRecord {
   wearNotes: string;
   ownerId: string;
   collaboratorEmails: string[];
-  // Specyfikacja kliniczna i zakresy parametrów pracy (z dokumentacji PDF)
+  // Specyfikacja kliniczna, zdjęcie aparatu i zakresy parametrów pracy (z dokumentacji PDF)
+  imageUrl?: string;
   category?: string;
   technologySummary?: string;
   parameterRanges?: ClinicParameterRange[];
@@ -114,6 +115,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
       wearNotes: 'Smooth Needling™ skalibrowane. Zapasy kartridży 10/25/64 pin oraz końcówek SmartCure™ w normie.',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
+      imageUrl: '/devices/secret-rf-2.webp',
       category: 'RF Mikroigłowa + Mono-Polar RF',
       technologySummary:
         'System frakcyjnej radiofrekwencji mikroigłowej (Smooth Needling™) z modułem Mono-Polar RF i termokoagulacją SmartCure™ do liftingu, redukcji blizn i przebudowy kolagenu.',
@@ -126,14 +128,48 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
         { label: 'Repetycja', value: '0.2 / 0.5 / 0.8 / 1 / 2 s / single' },
       ],
       handpiecesSummary:
-        '2× głowica RF mikroigłowa (kartridże 10 / 25 / 64 pin izolowane i nieizolowane), Mono-Polar RF (ø 15 mm), SmartCure™ (igły K3i ø 0.075 mm, AC-01 1.5 mm, kaniule 27G/22G/19G).',
+        '2× głowica RF mikroigłowa (kartridże 10 / 25 / 64 pin półizolowane i nieizolowane), Mono-Polar RF (ø 15 mm), SmartCure™ (igły K3i ø 0.075 mm, AC-01 1.5 mm, kaniule 27G/22G/19G).',
       indicationsSummary:
         'Lifting niechirurgiczny, zmarszczki, blizny potrądzikowe, rozstępy, nadpotliwość, ujędrnianie skóry, zmiany naczyniowe i trądzik.',
       sourceDocument: 'Secret_20.pdf',
     },
     {
+      id: 'dev_angieultra_hifu_6in1',
+      name: 'ANGIEULTRA 6-in-1 HIFU (FU5)',
+      modelOrSerial: 'ANGIE-FU5-6IN1',
+      clinicLocation: mainClinic,
+      roomName: 'Gabinet Estetyki i RF 1',
+      status: 'operational',
+      usedHours: 112,
+      maxServiceHours: 600,
+      usedPulses: 26400,
+      maxPulses: 200000,
+      lastServiceDate: daysAgo(16),
+      nextServiceDate: daysFromNow(74),
+      wearNotes: 'Komplet 14 kartridży (1.5–13 mm), głowice 12D, HI 360°, Lipohifu, DEP, Fractional RF i ginekologiczna sprawdzone.',
+      ownerId: 'local_owner',
+      collaboratorEmails: ['biuro@bmclinic.co'],
+      imageUrl: '/devices/angieultra-hifu-6in1.webp',
+      category: 'Ultradźwięki HIFU 6-w-1 + Lipohifu + DEP + RF',
+      technologySummary:
+        'Pionowa platforma 6-w-1 łącząca skupione ultradźwięki HIFU (single-line i multi-line 12D do warstwy SMAS), Lipohifu 24×24, precyzyjną głowicę HI 360°, bezigłową elektroporację DEP, Fractional RF oraz głowicę ginekologiczną.',
+      parameterRanges: [
+        { label: 'Częstotliwość kartridży', value: '4–7 MHz (silnik Japan Motor)' },
+        { label: 'Energia HIFU', value: '0.1–3.0 J (twarz 0.7–1.5 J · ciało 1.0–2.0 J)' },
+        { label: 'Głębokości twarz / ciało', value: '1.5 / 2.0 / 3.0 / 4.5 mm · 6.0 / 8.0 / 9.0 / 12.0 / 13.0 mm' },
+        { label: 'Kartridże / Linie', value: '14 szt. · Multi-row maks. 12 linii · HI 360° (40 000 strz.)' },
+        { label: 'Tryb ginekologiczny', value: '3.0 / 4.5 mm · 0.7–1.2 J · 360° (144 strzały)' },
+        { label: 'Ekran / Zasilanie / Waga', value: '12.1" dotykowy · 110/220 V · 92 kg' },
+      ],
+      handpiecesSummary:
+        '6 głowic: 12D HIFU (single + multi-line), Lipohifu (24×24, 8/13 mm), HI 360° (okolice oczu/ust/nosa), DEP (bezigłowe wprowadzanie substancji), Fractional RF (S/M/L, 0.5–1.2 mm), Vaginal HIFU 360°.',
+      indicationsSummary:
+        'Nieoperacyjny lifting twarzy (SMAS), szyi i dekoltu, modelowanie owalu i linii żuchwy, okolica oka, redukcja tkanki tłuszczowej brzucha/ud/ramion, ujędrnianie po ciąży, ginekologia estetyczna.',
+      sourceDocument: 'Vertical_6_in_1_HIFU_machine_catalog.pdf + Kocham Milenkę/HiFu',
+    },
+    {
       id: 'dev_plasmapro_ps30',
-      name: 'PlasmaPro™ PS30',
+      name: 'PlasmaPro™ PS30 (Fusion Plasma)',
       modelOrSerial: 'WKL-PS30-FUSION',
       clinicLocation: mainClinic,
       roomName: 'Gabinet Estetyki i RF 1',
@@ -147,6 +183,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
       wearNotes: 'Sprawdzić ciśnienie reduktora Argonu/Helu (0.1–0.2 MPa) oraz czystość gazu ≥ 99.9% przed sesją.',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
+      imageUrl: '/devices/plasmapro-ps30.webp',
       category: 'Zimna i Ciepła Plazma 2-w-1',
       technologySummary:
         'System Fusion Cold & Hot Plasma jonizujący argon lub hel (lub w trybie bezgazowym) do sterylizacji, leczenia trądziku, liftingu powiek, redukcji przebarwień i blizn.',
@@ -162,7 +199,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
         '1 rękojeść + 11 sond wielorazowych: Hyper Plasma A/B, Plasma Roller/Derma, Diamond Plasma, Plasma Jet, Ozone Plasma.',
       indicationsSummary:
         'Odmładzanie, lifting powiek/szyi/brzucha, trądzik i dezynfekcja skóry oraz skóry głowy, przebarwienia/melasma, blizny, rozstępy, usuwanie punktowych zmian.',
-      sourceDocument: 'English_PS30_user_manual_2.pdf + 等离子PS30.pdf',
+      sourceDocument: 'PS30_CATALOGUE_2.pdf + English_PS30_user_manual_2.pdf',
     },
     {
       id: 'dev_lavclear_1927_1550',
@@ -180,6 +217,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
       wearNotes: 'Optyka tulowa 1927/1550 nm czysta, skaner frakcyjny i końcówki ginekologiczne po przeglądzie.',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
+      imageUrl: '/devices/cocoon-lavclear-1927-1550.webp',
       category: 'Laser Tulowy Dualny 1927/1550 nm',
       technologySummary:
         'Dualny frakcyjny laser tulowy (ablacyjny i nieablacyjny) łączący głęboką przebudowę skóry właściwej (1550 nm) z redukcją przebarwień naskórkowych (1927 nm), bezpieczny dla ciemniejszych fototypów.',
@@ -213,6 +251,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
       wearNotes: '7-przegubowe ramię optyczne wyjustowane, profil wiązki Flat-Top w normie.',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
+      imageUrl: '/devices/picoking-el950.webp',
       category: 'Laser Pikosekundowy Nd:YAG / Aleksandrytowy',
       technologySummary:
         'Laser pikosekundowy z 7-przegubowym ramieniem optycznym i wiązką Flat-Top (efekt fotoakustyczny PressureWave) do usuwania tatuaży wszystkich kolorów, przebarwień i blizn.',
@@ -228,7 +267,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
         'Głowice: 1064/532 nm, Honeycomb 755 nm, Round Honeycomb, Square Lattice, Big Spot, Carbon Peel 1320 nm (opc. 650 nm / 585 nm).',
       indicationsSummary:
         'Tatuaże wszystkich kolorów, melasma, przebarwienia, blizny potrądzikowe, zmarszczki, peeling węglowy Hollywood, fotoodmładzanie.',
-      sourceDocument: 'EL950catalogue(1).pdf',
+      sourceDocument: 'EL950catalogue(1).pdf + English_EL950_user_manual_2.pdf',
     },
     {
       id: 'dev_cl300_dual',
@@ -246,6 +285,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
       wearNotes: 'Światłowód i chłodzenie wodne sprawdzone; weryfikować poziom kriogenu R134a dla opcji DCD (10–50 ms).',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
+      imageUrl: '/devices/cl300-long-pulse.webp',
       category: 'Laser Długopulsowy Aleksandryt + Nd:YAG',
       technologySummary:
         'Dwufalowy światłowodowy laser długopulsowy Aleksandrytowy (755 nm) + Nd:YAG (1064 nm) do depilacji wszystkich fototypów, zamykania naczyń i leczenia grzybicy paznokci.',
@@ -279,6 +319,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
       wearNotes: 'Pasek USA Coherent stabilny, zbiornik wody 6 L wymieniony. 4 magnetyczne końcówki + sonda mieszków gotowe.',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
+      imageUrl: '/devices/dm60-areslite.webp',
       category: 'Laser Diodowy Depilacyjny 4-Falowy',
       technologySummary:
         'Bez-kryształowy laser diodowy dużej mocy (USA Coherent) z 4 długościami fal (755+808+940+1064 nm) i 4 magnetycznymi końcówkami do szybkiej depilacji fototypów I–VI.',
@@ -298,8 +339,8 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
     },
     {
       id: 'dev_ipl_bm14',
-      name: 'System IPL BM14',
-      modelOrSerial: 'BM14-IPL-2000W',
+      name: 'System Vertical IPL (BM14)',
+      modelOrSerial: 'BM14-VIPL-2000W',
       clinicLocation: mainClinic,
       roomName: 'Gabinet Fototerapii & IPL',
       status: 'operational',
@@ -309,25 +350,26 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
       maxPulses: 300000,
       lastServiceDate: daysAgo(28),
       nextServiceDate: daysFromNow(62),
-      wearNotes: 'Chłodzenie kontaktowe do -15°C (5 poziomów) sprawne, komplet 3 filtrów wymiennych (530–1200 nm) wyczyszczony.',
+      wearNotes: 'Chłodzenie kontaktowe do -15°C sprawne, zestaw filtrów (480 / 550 / 640 nm standard + opcjonalne 430–750 nm) czysty.',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
-      category: 'Intensywne Światło Pulsacyjne (IPL)',
+      imageUrl: '/devices/vertical-ipl-bm14.webp',
+      category: 'Intensywne Światło Pulsacyjne (Vertical IPL + RF)',
       technologySummary:
-        'Wielofunkcyjna platforma IPL z aktywnym chłodzeniem kontaktowym do -15°C i 6 trybami zabiegowymi (HR, SR, AR, VR, WR, PR) do fotoodmładzania, depilacji i terapii naczyń/trądziku.',
+        'Wielofunkcyjna platforma Vertical IPL + RF z aktywnym chłodzeniem kontaktowym do -15°C i wymiennymi filtrami falowymi (430–750 / 1200 nm) do fotoodmładzania, depilacji i terapii naczyń/trądziku.',
       parameterRanges: [
-        { label: 'Zakres fal', value: '530–1200 nm (3 filtry wymienne)' },
+        { label: 'Filtry falowe', value: '480 / 550 / 640 nm (std) · 9 filtrów 430–750 / 1200 nm' },
         { label: 'Gęstość energii', value: '1–50 J/cm²' },
-        { label: 'Częstotliwość', value: '1–10 Hz' },
-        { label: 'Rozmiar plamki', value: '12×30 mm' },
-        { label: 'Moc całkowita', value: '2000 W (zasilacz 1000 W, AC 110/220 V)' },
+        { label: 'Częstotliwość / Impuls', value: '1–10 Hz · szerokość 1–15 ms · interwał 1–5 s' },
+        { label: 'Rozmiar plamki', value: '10×40 mm / 12×30 mm' },
+        { label: 'Moc wyjściowa', value: '2000 W (zasilacz impulsowy 1500 W)' },
         { label: 'Chłodzenie / Ekran', value: 'do -15°C (5 poziomów) · ekran 12.1" · 37 kg' },
       ],
       handpiecesSummary:
-        'Głowica IPL 12×30 mm z 3 wymiennymi filtrami i 6 programami: HR (depilacja), SR (odmładzanie), AR (trądzik), VR (naczynka/rumień), WR (zmarszczki/lifting), PR (przebarwienia).',
+        'Głowica Vertical IPL + RF z wymiennymi filtrami (430/480/515/550/560/590/640/695/750 nm) i programami HR, SR, AR, VR, WR, PR.',
       indicationsSummary:
         'Fotoepilacja, fotoodmładzanie, redukcja rumienia i pajączków, leczenie trądziku, redukcja przebarwień i zmarszczek.',
-      sourceDocument: 'English_User_Manual-IPL.pdf',
+      sourceDocument: 'IPL_Catalog.pdf + English_User_Manual-IPL.pdf',
     },
     {
       id: 'dev_ems_emt_rf_sculpt',
@@ -345,6 +387,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
       wearNotes: 'System bez materiałów eksploatacyjnych (4 kanały, 5 głowic). Chłodzenie wodno-powietrzne w normie.',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
+      imageUrl: '/devices/ems-emt-rf-sculpt.webp',
       category: 'Modelowanie Sylwetki 3-w-1 (HIEMT + EMS + RF)',
       technologySummary:
         'Czterokanałowy system nieinwazyjnego budowania mięśni i lipolizy łączący pole elektromagnetyczne HIEMT, stymulację EMS oraz radiofrekwencję RF (bez materiałów eksploatacyjnych).',
@@ -378,6 +421,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
       wearNotes: 'Pierścień PMST oraz uchwyt NIRS sprawne (możliwa praca równoczesna). Kontrola statywu i chłodzenia OK.',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
+      imageUrl: '/devices/pmst-neo.webp',
       category: 'Magnetoterapia PMST + Fototerapia NIRS',
       technologySummary:
         'Dwumodułowy aparat do fizjoterapii i regeneracji łączący pulsacyjne pole magnetyczne wysokiej/niskiej częstotliwości (ST/MT) ze spektroskopią bliskiej podczerwieni NIRS (praca osobna lub równoczesna).',
@@ -393,7 +437,7 @@ export function createInitialDemoDevices(): ClinicDeviceRecord[] {
         'Uchwyt pierścieniowy PM na ramieniu statywowym + uchwyt NIRS (możliwy montaż współosiowy wewnątrz pierścienia PM).',
       indicationsSummary:
         'Bóle mięśni i stawów, urazy i obrzęki stawowe, zapalenia ścięgien (Achilles, łokieć, bark, cieśń nadgarstka), dyskopatie szyjne/lędźwiowe, regeneracja tkanek i poprawa krążenia.',
-      sourceDocument: 'Instrukcja_obsługi_w_języku_polskim_(1).pdf + English-user_manual_(1).pdf',
+      sourceDocument: 'Instrukcja_obsługi_w_języku_polskim.pdf',
     },
   ];
 }
@@ -421,17 +465,19 @@ export function upgradeOrEnrichClinicDevices(existing: ClinicDeviceRecord[]): {
     const match =
       catalogById.get(device.id) || catalogByName.get((device.name || '').trim().toLowerCase());
     if (!match) return device;
-    if (
-      device.parameterRanges &&
-      device.parameterRanges.length > 0 &&
-      device.technologySummary &&
-      device.category
-    ) {
+    const needsEnrich =
+      !device.imageUrl ||
+      !device.parameterRanges ||
+      device.parameterRanges.length === 0 ||
+      !device.technologySummary ||
+      !device.category;
+    if (!needsEnrich) {
       return device;
     }
     changed = true;
     return {
       ...device,
+      imageUrl: device.imageUrl || match.imageUrl,
       category: device.category || match.category,
       technologySummary: device.technologySummary || match.technologySummary,
       parameterRanges:
@@ -443,6 +489,19 @@ export function upgradeOrEnrichClinicDevices(existing: ClinicDeviceRecord[]): {
       sourceDocument: device.sourceDocument || match.sourceDocument,
     };
   });
+
+  // Automatyczne dołączenie ANGIEULTRA 6-in-1 HIFU, jeśli w pamięci jest poprzedni 9-elementowy katalog PDF
+  const hasHifu = enriched.some((d) => d.id === 'dev_angieultra_hifu_6in1');
+  const hasSecretAndPico =
+    enriched.some((d) => d.id === 'dev_secret_rf2') &&
+    enriched.some((d) => d.id === 'dev_picoking_el950');
+  if (!hasHifu && hasSecretAndPico) {
+    const hifuItem = catalogById.get('dev_angieultra_hifu_6in1');
+    if (hifuItem) {
+      enriched.splice(1, 0, hifuItem);
+      changed = true;
+    }
+  }
 
   return { devices: enriched, changed };
 }
@@ -513,20 +572,20 @@ export function createInitialDemoTreatments(): ClinicTreatmentRecord[] {
     },
     {
       id: 'trt_demo_3',
-      deviceId: 'dev_dm60_areslite',
-      deviceName: 'Winkonlaser DM60 (AresLite®)',
+      deviceId: 'dev_angieultra_hifu_6in1',
+      deviceName: 'ANGIEULTRA 6-in-1 HIFU (FU5)',
       clinicLocation: mainClinic,
-      procedureName: 'Depilacja laserowa 4-falowa FHR (nogi)',
+      procedureName: 'Lifting bezoperacyjny owalu i szyi HIFU 12D (SMAS 3.0 + 4.5 mm)',
       patientRef: 'Karta #BM-452',
-      operatorName: 'Zespół Laseroterapii BM Clinic',
+      operatorName: 'dr Jan Bujok',
       scheduledDate: plusTwoStr,
       startTime: '14:00',
       endTime: '15:00',
-      plannedPulses: 3200,
+      plannedPulses: 380,
       durationMinutes: 60,
       status: 'planned',
       usageLogged: false,
-      notes: 'Końcówka magnetyczna 12×36 mm, FHR 10 Hz, 12 J/cm², chłodzenie szafirowe.',
+      notes: 'Kartridż 3.0 mm (0.8–1.2 J) + 4.5 mm (1.0–1.5 J), okolica oka HI 360° 1.5 mm.',
       ownerId: 'local_owner',
       collaboratorEmails: ['biuro@bmclinic.co'],
     },
