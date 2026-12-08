@@ -1,19 +1,71 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { signIn as nextAuthSignIn, signOut as nextAuthSignOut, useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import { CheckCircle2, LogOut } from 'lucide-react';
 import { useFirebaseAuth } from './FirebaseAuthProvider';
+import type { User } from '@/lib/firebase';
 
 export function GoogleSignInCard() {
   const { user, loading, configured, error, signInWithGoogle, signOut, clearError } =
     useFirebaseAuth();
+  const { status: sessionStatus } = useSession();
+  const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
+  const [bridgeError, setBridgeError] = useState<string | null>(null);
+  const autoSyncedUidRef = useRef<string | null>(null);
+
+  const syncNextAuthSession = useCallback(
+    async (firebaseUser: User) => {
+      setBridgeError(null);
+      try {
+        const idToken = await firebaseUser.getIdToken(true);
+        const result = await nextAuthSignIn('firebase-google', {
+          idToken,
+          redirect: false,
+        });
+        if (result?.ok) {
+          router.refresh();
+          return true;
+        }
+        setBridgeError(
+          'Zalogowano w Google, ale nie udało się uruchomić sesji panelu BM Clinic.'
+        );
+        return false;
+      } catch {
+        setBridgeError('Błąd synchronizacji sesji Google z panelem BM Clinic.');
+        return false;
+      }
+    },
+    [router]
+  );
+
+  // If user is already authenticated in Firebase Google but NextAuth session is missing, sync automatically once
+  useEffect(() => {
+    if (
+      user &&
+      sessionStatus === 'unauthenticated' &&
+      autoSyncedUidRef.current !== user.uid
+    ) {
+      autoSyncedUidRef.current = user.uid;
+      void syncNextAuthSession(user);
+    }
+    if (!user) {
+      autoSyncedUidRef.current = null;
+    }
+  }, [user, sessionStatus, syncNextAuthSession]);
 
   async function handleGoogleLogin() {
     clearError();
+    setBridgeError(null);
     setSubmitting(true);
     try {
-      await signInWithGoogle();
+      const signedInUser = await signInWithGoogle();
+      if (signedInUser) {
+        autoSyncedUidRef.current = signedInUser.uid;
+        await syncNextAuthSession(signedInUser);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -21,12 +73,17 @@ export function GoogleSignInCard() {
 
   async function handleGoogleLogout() {
     setSubmitting(true);
+    setBridgeError(null);
     try {
       await signOut();
+      await nextAuthSignOut({ redirect: false });
+      router.refresh();
     } finally {
       setSubmitting(false);
     }
   }
+
+  const displayError = error || bridgeError;
 
   return (
     <section className="space-y-4 rounded-2xl border border-[#d4af37]/35 bg-[#14161d] p-6 text-white shadow-xl">
@@ -118,9 +175,9 @@ export function GoogleSignInCard() {
         </button>
       )}
 
-      {error && (
+      {displayError && (
         <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
-          {error}
+          {displayError}
         </p>
       )}
     </section>
