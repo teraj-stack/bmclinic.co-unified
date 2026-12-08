@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RefreshCw, TrendingUp, Search, Smartphone, Globe, CheckCircle2, AlertCircle, Bell } from 'lucide-react';
+import { RefreshCw, TrendingUp, Search, Smartphone, PieChart, CheckCircle2, AlertCircle, Bell } from 'lucide-react';
 import { GeminiTriggerButton } from '@/components/ai/GeminiPanelAssistant';
 import { openGeminiAssistant, registerGeminiPanelContext, subscribeGeminiAction, unregisterGeminiPanelContext } from '@/lib/geminiPanelBus';
 
@@ -41,13 +41,6 @@ interface SpecialtyDevicesGroup {
   devices: DeviceRow[];
 }
 
-interface CountryRow {
-  country: string;
-  clicks: number;
-  impressions: number;
-  ctrPct: number;
-}
-
 interface GscPayload {
   connected: boolean;
   source?: string;
@@ -63,7 +56,6 @@ interface GscPayload {
   topPages?: PageRow[];
   devices?: DeviceRow[];
   devicesBySpecialty?: SpecialtyDevicesGroup[];
-  countries?: CountryRow[];
 }
 
 const DEVICE_COLORS: Record<string, string> = {
@@ -71,6 +63,8 @@ const DEVICE_COLORS: Record<string, string> = {
   DESKTOP: '#3b82f6',
   TABLET: '#a855f7',
 };
+
+const PAGE_PIE_COLORS = ['#14b8a6', '#38bdf8', '#f59e0b', '#a855f7', '#fb7185', '#22c55e'];
 
 const LAST_SEEN_KEY = 'bm_gsc_last_seen_traffic_v1';
 const EXCLUDED_QUERIES_KEY = 'bm_gsc_excluded_queries_v1';
@@ -254,10 +248,6 @@ export default function AdminGscChartsPanel() {
                 ],
               },
             ],
-      countries:
-        (gsc?.countries?.length ?? 0) > 0
-          ? gsc!.countries!
-          : [{ country: 'POL', clicks: 0, impressions: 0, ctrPct: 0 }],
     };
   }, [gsc, zeroTrend]);
 
@@ -666,47 +656,100 @@ export default function AdminGscChartsPanel() {
         </div>
       </div>
 
-      {/* Row 4: Top Pages + Countries */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-3">
-          <h3 className="text-sm font-semibold text-white">5. Top podstrony BM Clinic</h3>
-          {active.topPages.length === 0 ? (
-            <div className="flex h-28 flex-col items-center justify-center rounded-xl border border-dashed border-white/10 text-center text-xs text-slate-400">
-              <p className="text-lg font-bold text-slate-200">0</p>
-              <p>Brak danych o podstronach z GSC</p>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              {active.topPages.slice(0, 6).map((pg) => (
-                <div key={pg.page} className="space-y-1 text-xs">
-                  <div className="flex justify-between gap-2">
-                    <span className="truncate font-mono text-slate-200">{pg.page}</span>
-                    <span className="shrink-0 text-teal-300 font-semibold">{pg.clicks} kl.</span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/6">
-                    <div className="h-full rounded-full bg-amber-400" style={{ width: `${Math.max(8, Math.round((pg.clicks / maxPageClicks) * 100))}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+      {/* Chart 5: Top podstrony BM Clinic — Wykres kołowy */}
+      <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <PieChart className="h-4 w-4 text-amber-400" />
+            <h3 className="text-sm font-semibold text-white">5. Top podstrony BM Clinic (wykres kołowy)</h3>
+          </div>
+          <span className="text-[11px] text-slate-400">Udział kliknięć wg podstron serwisu</span>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-3">
-          <div className="flex items-center gap-2">
-            <Globe className="h-4 w-4 text-violet-400" />
-            <h3 className="text-sm font-semibold text-white">6. Kraje (ruch organiczny)</h3>
+        {active.topPages.length === 0 ? (
+          <div className="flex flex-col sm:flex-row items-center gap-6 rounded-xl border border-dashed border-white/10 p-5">
+            <svg viewBox="0 0 140 140" className="h-32 w-32 shrink-0 -rotate-90">
+              <circle cx="70" cy="70" r="48" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="28" />
+              <text
+                x="70"
+                y="75"
+                textAnchor="middle"
+                fill="#94a3b8"
+                fontSize="16"
+                fontWeight="700"
+                transform="rotate(90 70 70)"
+              >
+                0
+              </text>
+            </svg>
+            <div className="text-xs text-slate-400">
+              <p className="font-semibold text-slate-200">0 kliknięć podstron w Google Search Console</p>
+              <p className="mt-1">
+                Gdy pojawią się pierwsze wejścia z wyszukiwarki, wykres kołowy automatycznie pokaże procentowy udział podstron (np. /proktologia, /flebologia, /chirurgia, /medycyna-estetyczna).
+              </p>
+            </div>
           </div>
-          <div className="space-y-2 text-xs">
-            {active.countries.slice(0, 5).map((c) => (
-              <div key={c.country} className="flex items-center justify-between rounded-xl border border-white/6 bg-white/[0.02] px-3 py-2">
-                <span className="font-semibold text-white">{c.country}</span>
-                <span className="text-slate-300">{c.clicks} kl. · {c.impressions} wyśw.</span>
-                <span className="font-semibold text-amber-300">{c.ctrPct}%</span>
-              </div>
-            ))}
+        ) : (
+          <div className="flex flex-col sm:flex-row items-center gap-6">
+            {(() => {
+              const pages = active.topPages.slice(0, 6);
+              const total = Math.max(1, pages.reduce((s, pg) => s + pg.clicks, 0));
+              const r = 48;
+              const c = 2 * Math.PI * r;
+              let offset = 0;
+              const pieSegs = pages.map((pg, idx) => {
+                const pct = pg.clicks / total;
+                const len = pct * c;
+                const seg = {
+                  ...pg,
+                  color: PAGE_PIE_COLORS[idx % PAGE_PIE_COLORS.length],
+                  pct: Math.round(pct * 100),
+                  dash: `${len.toFixed(1)} ${(c - len).toFixed(1)}`,
+                  offset: -offset,
+                };
+                offset += len;
+                return seg;
+              });
+
+              return (
+                <>
+                  <svg viewBox="0 0 140 140" className="h-36 w-36 shrink-0 -rotate-90">
+                    <circle cx="70" cy="70" r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="28" />
+                    {pieSegs.map((seg) => (
+                      <circle
+                        key={seg.page}
+                        cx="70"
+                        cy="70"
+                        r={r}
+                        fill="none"
+                        stroke={seg.color}
+                        strokeWidth="28"
+                        strokeDasharray={seg.dash}
+                        strokeDashoffset={seg.offset}
+                      />
+                    ))}
+                  </svg>
+                  <div className="grid w-full flex-1 grid-cols-1 gap-2 sm:grid-cols-2 text-xs">
+                    {pieSegs.map((seg) => (
+                      <div
+                        key={seg.page}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2"
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: seg.color }} />
+                          <span className="truncate font-mono text-slate-200">{seg.page}</span>
+                        </span>
+                        <span className="shrink-0 font-semibold text-white">
+                          {seg.clicks} kl. ({seg.pct}%)
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              );
+            })()}
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
