@@ -33,6 +33,14 @@ interface DeviceRow {
   ctrPct: number;
   position: number;
 }
+interface SpecialtyDevicesGroup {
+  key: 'proktologia' | 'flebologia' | 'chirurgia' | 'estetyka';
+  label: string;
+  totalClicks: number;
+  totalImpressions: number;
+  devices: DeviceRow[];
+}
+
 interface CountryRow {
   country: string;
   clicks: number;
@@ -54,6 +62,7 @@ interface GscPayload {
   topQueries?: QueryRow[];
   topPages?: PageRow[];
   devices?: DeviceRow[];
+  devicesBySpecialty?: SpecialtyDevicesGroup[];
   countries?: CountryRow[];
 }
 
@@ -196,6 +205,55 @@ export default function AdminGscChartsPanel() {
               { device: 'DESKTOP', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
               { device: 'TABLET', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
             ],
+      devicesBySpecialty:
+        gsc?.devicesBySpecialty && gsc.devicesBySpecialty.length === 4
+          ? gsc.devicesBySpecialty
+          : [
+              {
+                key: 'proktologia' as const,
+                label: 'Proktologia',
+                totalClicks: 0,
+                totalImpressions: 0,
+                devices: [
+                  { device: 'MOBILE', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                  { device: 'DESKTOP', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                  { device: 'TABLET', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                ],
+              },
+              {
+                key: 'flebologia' as const,
+                label: 'Flebologia',
+                totalClicks: 0,
+                totalImpressions: 0,
+                devices: [
+                  { device: 'MOBILE', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                  { device: 'DESKTOP', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                  { device: 'TABLET', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                ],
+              },
+              {
+                key: 'chirurgia' as const,
+                label: 'Chirurgia ogólna',
+                totalClicks: 0,
+                totalImpressions: 0,
+                devices: [
+                  { device: 'MOBILE', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                  { device: 'DESKTOP', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                  { device: 'TABLET', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                ],
+              },
+              {
+                key: 'estetyka' as const,
+                label: 'Medycyna estetyczna',
+                totalClicks: 0,
+                totalImpressions: 0,
+                devices: [
+                  { device: 'MOBILE', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                  { device: 'DESKTOP', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                  { device: 'TABLET', clicks: 0, impressions: 0, ctrPct: 0, position: 0 },
+                ],
+              },
+            ],
       countries:
         (gsc?.countries?.length ?? 0) > 0
           ? gsc!.countries!
@@ -273,7 +331,7 @@ export default function AdminGscChartsPanel() {
       active.topQueries.length > 0
         ? `Top zapytania: ${active.topQueries.slice(0, 5).map((q) => `"${q.query}" (${q.clicks} kl., ${q.impressions} wyśw., poz. ${q.position})`).join('; ')}`
         : 'Top zapytania: 0',
-      `Urządzenia: ${active.devices.map((d) => `${d.device} ${d.clicks} kl.`).join(', ')}`,
+      `Urządzenia wg 4 podspecjalizacji: ${active.devicesBySpecialty.map((sp) => `${sp.label} (${sp.devices.map((d) => `${d.device} ${d.clicks}kl/${d.impressions}wyśw`).join(', ')})`).join(' | ')}`,
       active.topPages.length > 0
         ? `Top podstrony: ${active.topPages.slice(0, 4).map((p) => `${p.page} (${p.clicks} kl.)`).join(', ')}`
         : 'Top podstrony: 0',
@@ -515,44 +573,101 @@ export default function AdminGscChartsPanel() {
         </div>
       </div>
 
-      {/* Row 3: Devices Donut + Top Pages + Countries */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-3">
+      {/* Chart 4: 4 separate Device Donut Charts — 1 per sub-specialty */}
+      <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Smartphone className="h-4 w-4 text-sky-400" />
-            <h3 className="text-sm font-semibold text-white">4. Urządzenia (Mobile / Desktop)</h3>
+            <h3 className="text-sm font-semibold text-white">
+              4. Urządzenia wg podspecjalizacji (Mobile / Desktop / Tablet)
+            </h3>
           </div>
-          <div className="flex items-center gap-4">
-            <svg viewBox="0 0 140 140" className="h-32 w-32 shrink-0 -rotate-90">
-              <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="16" />
-              {donutSegments.map((seg) => (
-                <circle
-                  key={seg.device}
-                  cx="70"
-                  cy="70"
-                  r="54"
-                  fill="none"
-                  stroke={DEVICE_COLORS[seg.device] || '#94a3b8'}
-                  strokeWidth="16"
-                  strokeDasharray={seg.dash}
-                  strokeDashoffset={seg.offset}
-                />
-              ))}
-            </svg>
-            <div className="flex-1 space-y-2 text-xs">
-              {donutSegments.map((seg) => (
-                <div key={seg.device} className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-2 text-slate-200">
-                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: DEVICE_COLORS[seg.device] || '#94a3b8' }} />
-                    {seg.device}
-                  </span>
-                  <span className="font-semibold text-white">{seg.clicks} kl. ({seg.pct}%)</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <span className="text-[11px] text-slate-400">
+            4 osobne wykresy do planowania materiałów pacjentek · Raport 07:00 → kontakt@bmclinic.co
+          </span>
         </div>
 
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {active.devicesBySpecialty.map((sp) => {
+            const spTotal = sp.devices.reduce((s, d) => s + d.clicks, 0);
+            const r = 42;
+            const c = 2 * Math.PI * r;
+            let offset = 0;
+            const segs = sp.devices.map((d) => {
+              const pct = spTotal > 0 ? d.clicks / spTotal : 0;
+              const len = pct * c;
+              const seg = {
+                ...d,
+                pct: Math.round(pct * 100),
+                dash: `${len.toFixed(1)} ${(c - len).toFixed(1)}`,
+                offset: -offset,
+              };
+              offset += len;
+              return seg;
+            });
+
+            return (
+              <div
+                key={sp.key}
+                className="rounded-xl border border-white/8 bg-white/[0.02] p-3.5 space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-white">{sp.label}</p>
+                  <span className="font-mono text-[11px] text-slate-400">
+                    {sp.totalClicks} kl. · {sp.totalImpressions} wyśw.
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <svg viewBox="0 0 112 112" className="h-24 w-24 shrink-0 -rotate-90">
+                    <circle
+                      cx="56"
+                      cy="56"
+                      r={r}
+                      fill="none"
+                      stroke="rgba(255,255,255,0.07)"
+                      strokeWidth="12"
+                    />
+                    {segs.map((seg) => (
+                      <circle
+                        key={seg.device}
+                        cx="56"
+                        cy="56"
+                        r={r}
+                        fill="none"
+                        stroke={DEVICE_COLORS[seg.device] || '#94a3b8'}
+                        strokeWidth="12"
+                        strokeDasharray={seg.dash}
+                        strokeDashoffset={seg.offset}
+                      />
+                    ))}
+                  </svg>
+
+                  <div className="flex-1 space-y-1.5 text-[11px]">
+                    {segs.map((seg) => (
+                      <div key={seg.device} className="flex items-center justify-between gap-1.5">
+                        <span className="flex items-center gap-1.5 text-slate-200">
+                          <span
+                            className="h-2 w-2 rounded-full"
+                            style={{ background: DEVICE_COLORS[seg.device] || '#94a3b8' }}
+                          />
+                          {seg.device}
+                        </span>
+                        <span className="font-semibold text-white">
+                          {seg.clicks} ({seg.pct}%)
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Row 4: Top Pages + Countries */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-3">
           <h3 className="text-sm font-semibold text-white">5. Top podstrony BM Clinic</h3>
           {active.topPages.length === 0 ? (
