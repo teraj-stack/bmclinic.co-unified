@@ -14,6 +14,11 @@ interface SnapshotData {
     coveredCount: number;
     uncoveredCount: number;
     weightedCoveragePct: number;
+    avgReadabilityScore: number;
+    avgWordsPerSentence: number;
+    avgComplexWordPct: number;
+    avgAeoReadinessScore: number;
+    totalWordsAllArticles: number;
     totalViews: number;
     totalCtaClicks: number;
     totalBookings: number;
@@ -417,52 +422,63 @@ export function AdminEffectivenessAndArticlesClient({
         </div>
       )}
 
-      {/* 1. KARTY KPI EFEKTYWNOŚCI DZIAŁAŃ I PUBLIKACJI */}
+      {/* 1. KARTY KPI — RZECZYWISTE METRYKI (ZERO DANYCH DEMO) */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Pokrycie potencjału wyszukiwań</p>
+          <p className="text-xs opacity-70">Czytelność i prostota języka (0–100)</p>
           <p className="mt-1.5 text-2xl font-bold text-emerald-300">
-            {snapshot.summary.weightedCoveragePct}%
+            {snapshot.summary.avgReadabilityScore}{' '}
+            <span className="text-sm font-normal opacity-70">/ 100</span>
           </p>
           <p className="mt-1 text-[11px] opacity-70">
-            {snapshot.summary.coveredCount} z {snapshot.summary.totalKeywords} fraz pacjentek pokrytych
+            Śr. {snapshot.summary.avgWordsPerSentence} słów/zdanie · {snapshot.summary.avgComplexWordPct}% trudnych słów (FOG-PL)
           </p>
         </div>
         <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Czytelność publikacji (/blog)</p>
+          <p className="text-xs opacity-70">Gotowość AEO / Struktura SEO (0–100)</p>
+          <p className="mt-1.5 text-2xl font-bold text-amber-300">
+            {snapshot.summary.avgAeoReadinessScore}{' '}
+            <span className="text-sm font-normal opacity-70">/ 100</span>
+          </p>
+          <p className="mt-1 text-[11px] opacity-70">
+            Nagłówki H2/H3, meta, listy, FAQ i CTA ({snapshot.summary.articlesCount} art. MDX)
+          </p>
+        </div>
+        <div className="glass-card p-4">
+          <p className="text-xs opacity-70">Pokrycie słownika fraz gabinetowych</p>
+          <p className="mt-1.5 text-2xl font-bold text-sky-300">
+            {snapshot.summary.coveredCount} / {snapshot.summary.totalKeywords}{' '}
+            <span className="text-sm font-normal opacity-75">({snapshot.summary.weightedCoveragePct}%)</span>
+          </p>
+          <p className="mt-1 text-[11px] opacity-70">
+            Własna lista pytań z gabinetu (nie jest to udział w całym Google)
+          </p>
+        </div>
+        <div className="glass-card p-4">
+          <p className="text-xs opacity-70">Zarejestrowane odsłony (/blog)</p>
           <p className="mt-1.5 text-2xl font-bold">{snapshot.summary.totalViews}</p>
           <p className="mt-1 text-[11px] opacity-70">
-            {snapshot.summary.articlesCount} aktywnych artykułów MDX
+            Rzeczywisty licznik lokalny (bez sztucznych liczb startowych)
           </p>
         </div>
         <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Przejścia na ścieżki zabiegowe (CTR)</p>
-          <p className="mt-1.5 text-2xl font-bold text-amber-300">
-            {snapshot.summary.avgCtrPct}%
+          <p className="text-xs opacity-70">Kliknięcia CTA i rezerwacje z treści</p>
+          <p className="mt-1.5 text-2xl font-bold">
+            {snapshot.summary.totalCtaClicks}{' '}
+            <span className="text-sm font-normal opacity-70">/ {snapshot.summary.totalBookings} rez.</span>
           </p>
           <p className="mt-1 text-[11px] opacity-70">
-            {snapshot.summary.totalCtaClicks} kliknięć w karty procedur
-          </p>
-        </div>
-        <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Konwersje do rezerwacji z treści</p>
-          <p className="mt-1.5 text-2xl font-bold text-sky-300">
-            {snapshot.summary.totalBookings}
-          </p>
-          <p className="mt-1 text-[11px] opacity-70">
-            Bezpośrednie przejścia do /rezerwacja
-          </p>
-        </div>
-        <div className="glass-card p-4">
-          <p className="text-xs opacity-70">Struktura zapytań pacjentek</p>
-          <p className="mt-1.5 text-lg font-bold">
-            {snapshot.toneBreakdown.samokrytyczna} samokryt. · {snapshot.toneBreakdown.potocznaObjawowa} objaw.
-          </p>
-          <p className="mt-1 text-[11px] opacity-70">
-            Tylko {snapshot.toneBreakdown.proceduralna} fraza czysto zabiegowa!
+            CTR lokalny: {snapshot.summary.avgCtrPct}% · pełny ruch organiczny w GSC/Semrush
           </p>
         </div>
       </section>
+
+      <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[11px] opacity-80 leading-relaxed">
+        <strong>Metodologia pomiaru (Semrush SEO/AEO + polski indeks czytelności FOG-PL):</strong>{' '}
+        <strong>Czytelność (0–100)</strong> liczy rzeczywistą prostotę języka każdego artykułu (długość zdań + odsetek trudnych słów 4+ sylabowych, cel: ≥60).{' '}
+        <strong>Gotowość AEO (0–100)</strong> sprawdza strukturę ważną dla Google i silników AI (tytuł, opis meta, nagłówki H2/H3, listy, pytania FAQ, głębia ≥550 słów, CTA).{' '}
+        <strong>Pokrycie fraz</strong> dotyczy wyłącznie naszej lokalnej listy {snapshot.summary.totalKeywords} zapytań pacjentów — rzeczywisty udział w rynku wyszukiwań sprawdza się w Google Search Console / Semrush.
+      </div>
 
       {/* 2. POKRYCIE W 4 KLASTRACH KLINICZNYCH + LUKI O NAJWYŻSZYM PRIORYTECIE */}
       <section className="grid gap-5 lg:grid-cols-2">
@@ -546,10 +562,29 @@ export function AdminEffectivenessAndArticlesClient({
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] opacity-80">
-                    <span>
-                      Odsłony: <strong>{art.metrics.views}</strong> · Kliknięcia zabiegu:{' '}
-                      <strong>{art.metrics.ctaClicks}</strong> ({ctr}%) · Rezerwacje:{' '}
-                      <strong className="text-emerald-300">{art.metrics.bookingTransitions}</strong>
+                    <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span>
+                        Czytelność:{' '}
+                        <strong
+                          className={
+                            art.readability.readabilityScore >= 60
+                              ? 'text-emerald-300'
+                              : 'text-amber-300'
+                          }
+                        >
+                          {art.readability.readabilityScore}/100
+                        </strong>{' '}
+                        ({art.readability.avgWordsPerSentence} sł./zd.)
+                      </span>
+                      <span>
+                        · AEO/SEO: <strong className="text-sky-300">{art.readability.aeoReadinessScore}/100</strong>
+                      </span>
+                      <span>
+                        · Słowa: <strong>{art.wordCount}</strong>
+                      </span>
+                      <span>
+                        · Odsłony: <strong>{art.metrics.views}</strong> · CTA: <strong>{art.metrics.ctaClicks}</strong> ({ctr}%) · Rez.: <strong>{art.metrics.bookingTransitions}</strong>
+                      </span>
                     </span>
                     <button
                       type="button"

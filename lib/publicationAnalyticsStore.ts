@@ -19,6 +19,17 @@ export interface ArticleMetricsRecord {
   updatedCount: number;
 }
 
+export interface EditorialReadabilityMetrics {
+  readabilityScore: number;
+  readabilityLabel: string;
+  avgWordsPerSentence: number;
+  complexWordPct: number;
+  aeoReadinessScore: number;
+  h2Count: number;
+  hasBulletList: boolean;
+  hasFaqOrQuestions: boolean;
+}
+
 export interface EditorialArticleItem {
   slug: string;
   title: string;
@@ -28,6 +39,7 @@ export interface EditorialArticleItem {
   keywords: string[];
   content: string;
   wordCount: number;
+  readability: EditorialReadabilityMetrics;
   metrics: ArticleMetricsRecord;
 }
 
@@ -41,36 +53,101 @@ const REPO_ANALYTICS_PATH = path.join(process.cwd(), 'data', 'publication-analyt
 const TMP_ANALYTICS_PATH = '/tmp/bmclinic-publication-analytics.json';
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog');
 
-function seedBaselineMetrics(): Record<string, ArticleMetricsRecord> {
-  const now = new Date().toISOString();
+function countPolishSyllables(word: string): number {
+  const clean = word.toLowerCase().replace(/[^a-ząćęłńóśźż]/g, '');
+  if (!clean) return 0;
+  const normalized = clean.replace(/i(?=[aąeęoóuy])/g, '');
+  const vowels = normalized.match(/[aąeęioóuy]/g);
+  return Math.max(1, vowels ? vowels.length : 1);
+}
+
+export function analyzePolishReadabilityAndAeo(input: {
+  slug: string;
+  title: string;
+  description: string;
+  targetRoute: string;
+  content: string;
+}): EditorialReadabilityMetrics {
+  const md = String(input.content || '');
+  const h2Count = (md.match(/^#{2,3}\s+/gm) || []).length;
+  const hasBulletList = /^(\s*[-*+]\s+|\s*\d+\.\s+)/m.test(md);
+  const hasFaqOrQuestions =
+    /(?:faq|najczęstsze pytania|pytania pacjent)/i.test(md) ||
+    (md.match(/^#{2,3}[^\n]*\?/gm) || []).length >= 2;
+
+  const plain = md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/[*_`>~|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const sentences = plain
+    .split(/[.!?]+/)
+    .map((s) => s.trim())
+    .filter((s) => s.split(/\s+/).filter(Boolean).length >= 3);
+
+  const words = plain
+    .split(/\s+/)
+    .map((w) => w.replace(/^[^a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ0-9]+|[^a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ0-9]+$/g, ''))
+    .filter((w) => /[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(w));
+
+  const wordCount = words.length;
+  const sentenceCount = Math.max(1, sentences.length);
+  const avgWordsPerSentence = Math.round((wordCount / sentenceCount) * 10) / 10;
+
+  // Polski indeks mglistości FOG-PL: słowa trudne to wyrazy 4+ sylabowe
+  const complexWords = words.filter((w) => countPolishSyllables(w) >= 4).length;
+  const complexWordPct = wordCount > 0 ? Math.round((complexWords / wordCount) * 1000) / 10 : 0;
+
+  const fogPl = 0.4 * (avgWordsPerSentence + complexWordPct);
+  let rawReadability = 112 - fogPl * 3.2;
+  if (hasBulletList) rawReadability += 4;
+  if (h2Count >= 3) rawReadability += 4;
+  const readabilityScore = wordCount === 0 ? 0 : Math.max(10, Math.min(100, Math.round(rawReadability)));
+
+  const readabilityLabel =
+    readabilityScore >= 75
+      ? 'Bardzo przystępny (język pacjenta)'
+      : readabilityScore >= 58
+        ? 'Przystępny (dobry tekst medyczny)'
+        : readabilityScore >= 42
+          ? 'Średnio trudny (skróć zdania)'
+          : 'Trudny / akademicki (wymaga uproszczenia)';
+
+  // Struktura SEO + AEO (0–100) wg wytycznych Semrush dla Google + AI Search
+  let aeo = 0;
+  const titleLen = input.title.trim().length;
+  if (titleLen >= 25 && titleLen <= 72) aeo += 15;
+  else if (titleLen >= 12) aeo += 8;
+
+  const descLen = input.description.trim().length;
+  if (descLen >= 100 && descLen <= 175) aeo += 15;
+  else if (descLen >= 50) aeo += 8;
+
+  if (h2Count >= 4) aeo += 20;
+  else if (h2Count >= 2) aeo += 12;
+
+  if (hasBulletList) aeo += 15;
+  if (hasFaqOrQuestions) aeo += 15;
+
+  if (wordCount >= 550) aeo += 10;
+  else if (wordCount >= 300) aeo += 5;
+
+  if (input.targetRoute && input.targetRoute.startsWith('/')) aeo += 5;
+  if (input.slug.length > 0 && input.slug.length <= 68) aeo += 5;
+
   return {
-    'dlaczego-wpisujemy-brzydka-skora-zamiast-nazwy-zabiegu': {
-      slug: 'dlaczego-wpisujemy-brzydka-skora-zamiast-nazwy-zabiegu',
-      views: 148,
-      uniqueReads: 119,
-      ctaClicks: 34,
-      bookingTransitions: 11,
-      lastViewedAt: now,
-      updatedCount: 1,
-    },
-    'ulany-brzuch-boczki-galaretka-bez-poczucia-winy': {
-      slug: 'ulany-brzuch-boczki-galaretka-bez-poczucia-winy',
-      views: 184,
-      uniqueReads: 146,
-      ctaClicks: 41,
-      bookingTransitions: 14,
-      lastViewedAt: now,
-      updatedCount: 1,
-    },
-    'opuchniete-ciezkie-brzydkie-nogi-kiedy-to-uklad-zylny': {
-      slug: 'opuchniete-ciezkie-brzydkie-nogi-kiedy-to-uklad-zylny',
-      views: 162,
-      uniqueReads: 131,
-      ctaClicks: 38,
-      bookingTransitions: 15,
-      lastViewedAt: now,
-      updatedCount: 1,
-    },
+    readabilityScore,
+    readabilityLabel,
+    avgWordsPerSentence,
+    complexWordPct,
+    aeoReadinessScore: Math.min(100, aeo),
+    h2Count,
+    hasBulletList,
+    hasFaqOrQuestions,
   };
 }
 
@@ -81,7 +158,7 @@ function readPersistedAnalytics(): AnalyticsPersistState {
         const parsed = JSON.parse(fs.readFileSync(p, 'utf8')) as Partial<AnalyticsPersistState>;
         return {
           updatedAt: parsed.updatedAt || new Date().toISOString(),
-          articles: { ...seedBaselineMetrics(), ...(parsed.articles || {}) },
+          articles: { ...(parsed.articles || {}) },
           customKeywords: Array.isArray(parsed.customKeywords) ? parsed.customKeywords : [],
         };
       }
@@ -91,7 +168,7 @@ function readPersistedAnalytics(): AnalyticsPersistState {
   }
   return {
     updatedAt: new Date().toISOString(),
-    articles: seedBaselineMetrics(),
+    articles: {},
     customKeywords: [],
   };
 }
@@ -215,15 +292,27 @@ export function listAllEditorialArticles(): EditorialArticleItem[] {
       updatedCount: 1,
     };
 
+    const titleStr = String(parsed.data.title || slug);
+    const descStr = String(parsed.data.description || '');
+    const targetRouteStr = String(parsed.data.targetRoute || '/rezerwacja');
+    const readability = analyzePolishReadabilityAndAeo({
+      slug,
+      title: titleStr,
+      description: descStr,
+      targetRoute: targetRouteStr,
+      content,
+    });
+
     return {
       slug,
-      title: String(parsed.data.title || slug),
-      description: String(parsed.data.description || ''),
+      title: titleStr,
+      description: descStr,
       date: String(parsed.data.date || new Date().toISOString().slice(0, 10)),
-      targetRoute: String(parsed.data.targetRoute || '/rezerwacja'),
+      targetRoute: targetRouteStr,
       keywords: fmKeywords,
       content,
       wordCount: words,
+      readability,
       metrics,
     };
   });
@@ -321,6 +410,24 @@ export function getPublicationEffectivenessSnapshot() {
     },
   );
 
+  const avgReadabilityScore =
+    articles.length > 0
+      ? Math.round(articles.reduce((s, a) => s + a.readability.readabilityScore, 0) / articles.length)
+      : 0;
+  const avgWordsPerSentence =
+    articles.length > 0
+      ? Math.round((articles.reduce((s, a) => s + a.readability.avgWordsPerSentence, 0) / articles.length) * 10) / 10
+      : 0;
+  const avgComplexWordPct =
+    articles.length > 0
+      ? Math.round((articles.reduce((s, a) => s + a.readability.complexWordPct, 0) / articles.length) * 10) / 10
+      : 0;
+  const avgAeoReadinessScore =
+    articles.length > 0
+      ? Math.round(articles.reduce((s, a) => s + a.readability.aeoReadinessScore, 0) / articles.length)
+      : 0;
+  const totalWordsAllArticles = articles.reduce((s, a) => s + a.wordCount, 0);
+
   const totalViews = articles.reduce((s, a) => s + a.metrics.views, 0);
   const totalCtaClicks = articles.reduce((s, a) => s + a.metrics.ctaClicks, 0);
   const totalBookings = articles.reduce((s, a) => s + a.metrics.bookingTransitions, 0);
@@ -347,6 +454,11 @@ export function getPublicationEffectivenessSnapshot() {
       coveredCount: coveredKeywords.length,
       uncoveredCount: uncoveredKeywords.length,
       weightedCoveragePct,
+      avgReadabilityScore,
+      avgWordsPerSentence,
+      avgComplexWordPct,
+      avgAeoReadinessScore,
+      totalWordsAllArticles,
       totalViews,
       totalCtaClicks,
       totalBookings,
