@@ -7,13 +7,17 @@ runConfig:
   concurrency: 80
 
 env:
+  - variable: NODE_OPTIONS
+    value: --max-old-space-size=4096
+    availability:
+      - BUILD
   - variable: NEXT_PUBLIC_BASE_URL
-    value: https://bmclinic-web--robotic-tract-515115-n9.europe-west4.hosted.app
+    value: https://bmclinicapp--robotic-tract-515115-n9.us-east4.hosted.app
     availability:
       - BUILD
       - RUNTIME
   - variable: NEXTAUTH_URL
-    value: https://bmclinic-web--robotic-tract-515115-n9.europe-west4.hosted.app
+    value: https://bmclinicapp--robotic-tract-515115-n9.us-east4.hosted.app
     availability:
       - BUILD
       - RUNTIME
