@@ -26,6 +26,7 @@ import {
   type OrbitalSliceSample,
   type VolumetryComputation,
 } from '@/modules/myskincode-cdss/src/lib/orbitalFluidVolumetry';
+import { evaluateChfFluidRisk } from '@/lib/chfFluidRiskEngine';
 
 interface SavedFluidScanSession {
   id: string;
@@ -33,6 +34,7 @@ interface SavedFluidScanSession {
   zone: BodyZoneId;
   timeSlot: DayTimeSlot;
   patientNote: string;
+  weightKg?: number;
   segmentHeightCm: number;
   samples: OrbitalSliceSample[];
   result: VolumetryComputation;
@@ -56,6 +58,7 @@ export default function FluidRetentionOrbitalScanner() {
   const [zone, setZone] = useState<BodyZoneId>('calf_right');
   const [timeSlot, setTimeSlot] = useState<DayTimeSlot>('morning_baseline');
   const [patientNote, setPatientNote] = useState<string>('');
+  const [weightKgInput, setWeightKgInput] = useState<string>('');
   const [segmentHeightCm, setSegmentHeightCm] = useState<number>(
     BODY_ZONE_CONFIG.calf_right.defaultSegmentHeightCm
   );
@@ -375,6 +378,10 @@ export default function FluidRetentionOrbitalScanner() {
       zone,
       timeSlot,
       patientNote: patientNote.trim() || BODY_ZONE_CONFIG[zone].labelPl,
+      weightKg: (() => {
+        const w = Number.parseFloat(weightKgInput.replace(',', '.'));
+        return Number.isFinite(w) && w > 20 && w < 300 ? w : undefined;
+      })(),
       segmentHeightCm,
       samples,
       result: currentComputation,
@@ -407,6 +414,22 @@ export default function FluidRetentionOrbitalScanner() {
     if (!target) return null;
     return evaluateDiurnalFluidRetention(morningBaseline.result, target);
   }, [morningBaseline, currentComputation, zoneSessions]);
+
+  const chfAssessment = useMemo(
+    () =>
+      evaluateChfFluidRisk(
+        savedSessions.map((s) => ({
+          id: s.id,
+          timestamp: s.createdAt,
+          zone: s.zone,
+          slot: s.timeSlot === 'morning_baseline' ? 'morning' : s.timeSlot === 'midday' ? 'midday' : 'evening',
+          volumeMl: s.result.volumeMl,
+          circumferenceCm: s.result.meanCircumferenceCm,
+          weightKg: s.weightKg,
+        })),
+      ),
+    [savedSessions],
+  );
 
   const isLevelOk = Math.abs(gyroState.pitch) <= 18 && Math.abs(gyroState.roll) <= 15;
 
@@ -792,8 +815,19 @@ export default function FluidRetentionOrbitalScanner() {
                     type="text"
                     value={patientNote}
                     onChange={(e) => setPatientNote(e.target.value)}
-                    placeholder="Notatka (np. po 8h pracy stojącej, bez pończochy)"
+                    placeholder="Notatka (np. po przebudzeniu / przed snem)"
                     className="flex-1 rounded-xl border border-white/15 bg-[#070b14] px-3 py-2 text-xs text-white placeholder:text-slate-500"
+                  />
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="25"
+                    max="250"
+                    value={weightKgInput}
+                    onChange={(e) => setWeightKgInput(e.target.value)}
+                    placeholder="Waga kg"
+                    aria-label="Masa ciała w kilogramach (opcjonalnie)"
+                    className="w-24 rounded-xl border border-white/15 bg-[#070b14] px-2.5 py-2 text-xs text-white placeholder:text-slate-500"
                   />
                   <button
                     type="button"
@@ -839,6 +873,82 @@ export default function FluidRetentionOrbitalScanner() {
                 </p>
               </div>
             )}
+
+            {/* Ocena Ryzyka Zaostrzenia Niewydolności Serca (CHF · Rano vs Wieczór) */}
+            <div
+              className={`rounded-xl border p-4 space-y-2.5 ${
+                chfAssessment.riskLevel === 'red'
+                  ? 'border-rose-500/60 bg-rose-950/40'
+                  : chfAssessment.riskLevel === 'yellow'
+                    ? 'border-amber-500/55 bg-amber-950/35'
+                    : chfAssessment.riskLevel === 'green'
+                      ? 'border-emerald-500/40 bg-emerald-950/25'
+                      : 'border-white/12 bg-[#070b14]'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                <span className="uppercase tracking-wider text-slate-100">
+                  Ryzyko Zaostrzenia CHF (T_AM / T_PM)
+                </span>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    chfAssessment.riskLevel === 'red'
+                      ? 'bg-rose-400 text-slate-950'
+                      : chfAssessment.riskLevel === 'yellow'
+                        ? 'bg-amber-300 text-slate-950'
+                        : chfAssessment.riskLevel === 'green'
+                          ? 'bg-emerald-400 text-slate-950'
+                          : 'bg-white/15 text-slate-200'
+                  }`}
+                >
+                  {chfAssessment.riskLabelPl}
+                </span>
+              </div>
+
+              {chfAssessment.unilateralAsymmetryFlag && chfAssessment.asymmetryPct !== null && (
+                <div className="rounded-lg border border-rose-400/60 bg-rose-950/70 px-3 py-2 text-[11px] font-semibold text-rose-100">
+                  ⚠️ Asymetria jednostronna {chfAssessment.asymmetryPct}% (strona: {chfAssessment.asymmetrySidePl}) — wyklucz przyczynę naczyniową / DVT.
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-2 text-[11px] font-mono">
+                <div className="rounded-lg bg-black/35 px-2.5 py-1.5">
+                  <div className="text-[10px] text-slate-400 font-sans">ΔV_AM (poranna kumulacja)</div>
+                  <div className="text-slate-100 font-bold">
+                    {chfAssessment.morningCumulationPct !== null
+                      ? `${chfAssessment.morningCumulationPct >= 0 ? '+' : ''}${chfAssessment.morningCumulationPct}% (${chfAssessment.morningCumulationMl && chfAssessment.morningCumulationMl >= 0 ? '+' : ''}${chfAssessment.morningCumulationMl} ml)`
+                      : 'Brak bazy'}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-black/35 px-2.5 py-1.5">
+                  <div className="text-[10px] text-slate-400 font-sans">R_noc (nocna rezolucja)</div>
+                  <div className="text-slate-100 font-bold">
+                    {chfAssessment.overnightResolutionPct !== null ? `${chfAssessment.overnightResolutionPct}%` : 'Brak pary PM→AM'}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-black/35 px-2.5 py-1.5">
+                  <div className="text-[10px] text-slate-400 font-sans">Asymetria L / P</div>
+                  <div className="text-slate-100 font-bold">
+                    {chfAssessment.asymmetryPct !== null ? `${chfAssessment.asymmetryPct}%` : 'Wymaga L + P'}
+                  </div>
+                </div>
+                <div className="rounded-lg bg-black/35 px-2.5 py-1.5">
+                  <div className="text-[10px] text-slate-400 font-sans">Δ Masa 72h / Talia</div>
+                  <div className="text-slate-100 font-bold">
+                    {chfAssessment.weightDelta72hKg !== null
+                      ? `${chfAssessment.weightDelta72hKg >= 0 ? '+' : ''}${chfAssessment.weightDelta72hKg} kg`
+                      : chfAssessment.waistDeltaPct !== null
+                        ? `Talia ${chfAssessment.waistDeltaPct >= 0 ? '+' : ''}${chfAssessment.waistDeltaPct}%`
+                        : 'Brak danych'}
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-slate-200 leading-relaxed">
+                {chfAssessment.clinicalSummaryPl} <strong>{chfAssessment.recommendedActionPl}</strong>
+              </p>
+              <p className="text-[10px] text-slate-400">{chfAssessment.mdrDisclaimerPl}</p>
+            </div>
           </div>
 
           {/* Saved Diurnal History List */}

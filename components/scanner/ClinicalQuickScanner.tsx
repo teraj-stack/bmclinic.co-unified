@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { evaluateChfFluidRisk } from '@/lib/chfFluidRiskEngine';
 
 type ScanMode = 'skin' | 'wound' | 'retention';
 type RetentionZone = 'calf_left' | 'calf_right' | 'waist';
@@ -52,6 +53,7 @@ interface RetentionReading {
   estimatedCircumferenceCm: number;
   estimatedSegmentVolumeCm3: number;
   calibratedWithCard: boolean;
+  weightKg?: number;
 }
 
 interface QrPayload {
@@ -66,7 +68,7 @@ const RETENTION_STORAGE_KEY = 'bmclinic_retention_readings_v1';
 const ZONE_LABELS: Record<RetentionZone, string> = {
   calf_left: 'Łydka lewa (poniżej kolana)',
   calf_right: 'Łydka prawa (poniżej kolana)',
-  waist: 'Obwód talii',
+  waist: 'Talia (nad grzebieniem biodrowym)',
 };
 
 function clamp(v: number, min: number, max: number) {
@@ -525,6 +527,7 @@ export default function ClinicalQuickScanner() {
     new Date().getHours() < 14 ? 'morning' : 'evening',
   );
   const [retentionReadings, setRetentionReadings] = useState<RetentionReading[]>([]);
+  const [retentionWeightKg, setRetentionWeightKg] = useState<string>('');
 
   const [qrOpen, setQrOpen] = useState(false);
   const [qrData, setQrData] = useState<QrPayload | null>(null);
@@ -616,6 +619,7 @@ export default function ClinicalQuickScanner() {
         setWoundResult(analyzeWoundPixels(imgData));
       } else {
         const res = analyzeRetentionSilhouette(imgData, retentionZone, showColorCardGuide);
+        const parsedWeight = Number.parseFloat(retentionWeightKg.replace(',', '.'));
         const entry: RetentionReading = {
           id: `ret_${Date.now()}`,
           timestamp: new Date().toISOString(),
@@ -623,6 +627,7 @@ export default function ClinicalQuickScanner() {
           slot: retentionSlot,
           ...res,
           calibratedWithCard: showColorCardGuide,
+          weightKg: Number.isFinite(parsedWeight) && parsedWeight > 20 && parsedWeight < 300 ? parsedWeight : undefined,
         };
         setRetentionReadings((prev) => {
           const next = [entry, ...prev].slice(0, 40);
@@ -633,7 +638,7 @@ export default function ClinicalQuickScanner() {
         });
       }
     },
-    [mode, retentionZone, retentionSlot, showColorCardGuide],
+    [mode, retentionZone, retentionSlot, showColorCardGuide, retentionWeightKg],
   );
 
   const handleCapturePhoto = () => {
@@ -702,6 +707,22 @@ export default function ClinicalQuickScanner() {
     const deltaPct = Number(((deltaCm3 / Math.max(1, latestMorning.estimatedSegmentVolumeCm3)) * 100).toFixed(1));
     return { latestMorning, latestEvening, deltaPct, deltaCm3 };
   }, [retentionReadings, retentionZone]);
+
+  const chfAssessment = useMemo(
+    () =>
+      evaluateChfFluidRisk(
+        retentionReadings.map((r) => ({
+          id: r.id,
+          timestamp: r.timestamp,
+          zone: r.zone,
+          slot: r.slot,
+          volumeMl: r.estimatedSegmentVolumeCm3,
+          circumferenceCm: r.estimatedCircumferenceCm,
+          weightKg: r.weightKg,
+        })),
+      ),
+    [retentionReadings],
+  );
 
   const shutterUnlocked = !liveGate || liveGate.overall !== 'blocked' || allowManualOverride;
 
@@ -809,7 +830,7 @@ export default function ClinicalQuickScanner() {
                     </button>
                   ))}
                 </div>
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {(['morning', 'evening'] as RetentionSlot[]).map((slot) => (
                     <button
                       key={slot}
@@ -819,9 +840,20 @@ export default function ClinicalQuickScanner() {
                         retentionSlot === slot ? 'bg-amber-300 text-slate-950' : 'bg-white/10 text-slate-200'
                       }`}
                     >
-                      {slot === 'morning' ? '☀️ Rano' : '🌙 Wieczór'}
+                      {slot === 'morning' ? '☀️ Rano (po przebudzeniu)' : '🌙 Wieczór (przed snem)'}
                     </button>
                   ))}
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="25"
+                    max="250"
+                    value={retentionWeightKg}
+                    onChange={(e) => setRetentionWeightKg(e.target.value)}
+                    placeholder="Waga kg (opc.)"
+                    aria-label="Masa ciała w kilogramach (opcjonalnie)"
+                    className="w-28 rounded-lg border border-white/20 bg-slate-950/70 px-2 py-1 text-xs text-white placeholder:text-slate-400"
+                  />
                 </div>
               </div>
             )}
@@ -1139,6 +1171,89 @@ export default function ClinicalQuickScanner() {
                       Wykonaj pomiar <strong>rano</strong> i <strong>wieczorem</strong> z tej samej odległości na jednolitym tle, aby automatycznie wyliczyć dobowy przyrost objętości tkanek.
                     </p>
                   )}
+                </div>
+
+                {/* Ocena ryzyka zaostrzenia przewlekłej niewydolności serca (CHF) */}
+                <div
+                  className={`rounded-2xl border p-3.5 space-y-2.5 text-xs ${
+                    chfAssessment.riskLevel === 'red'
+                      ? 'border-rose-400/55 bg-rose-500/15'
+                      : chfAssessment.riskLevel === 'yellow'
+                        ? 'border-amber-400/50 bg-amber-500/15'
+                        : chfAssessment.riskLevel === 'green'
+                          ? 'border-emerald-400/40 bg-emerald-500/10'
+                          : 'border-white/15 bg-white/[0.03]'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-semibold text-white">Ryzyko zaostrzenia CHF (T_AM / T_PM)</div>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                        chfAssessment.riskLevel === 'red'
+                          ? 'bg-rose-400 text-slate-950'
+                          : chfAssessment.riskLevel === 'yellow'
+                            ? 'bg-amber-300 text-slate-950'
+                            : chfAssessment.riskLevel === 'green'
+                              ? 'bg-emerald-400 text-slate-950'
+                              : 'bg-white/15 text-slate-200'
+                      }`}
+                    >
+                      {chfAssessment.riskLabelPl}
+                    </span>
+                  </div>
+
+                  {chfAssessment.unilateralAsymmetryFlag && chfAssessment.asymmetryPct !== null && (
+                    <div className="rounded-xl border border-rose-400/60 bg-rose-950/60 px-3 py-2 text-[11px] font-semibold text-rose-100">
+                      ⚠️ Flaga różnicowa (wyklucz DVT): asymetria podudzi {chfAssessment.asymmetryPct}% (większa strona: {chfAssessment.asymmetrySidePl}). Nagły obrzęk jednostronny wymaga pilnej oceny naczyniowej.
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="rounded-xl bg-black/35 px-2.5 py-2">
+                      <div className="text-[10px] text-slate-400">Kumulacja poranna (ΔV_AM)</div>
+                      <div className="font-mono font-bold text-white">
+                        {chfAssessment.morningCumulationPct !== null
+                          ? `${chfAssessment.morningCumulationPct > 0 ? '+' : ''}${chfAssessment.morningCumulationPct}% (${chfAssessment.morningCumulationMl && chfAssessment.morningCumulationMl > 0 ? '+' : ''}${chfAssessment.morningCumulationMl} ml)`
+                          : 'Brak bazy'}
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-black/35 px-2.5 py-2">
+                      <div className="text-[10px] text-slate-400">Nocna rezolucja (R_noc)</div>
+                      <div className="font-mono font-bold text-white">
+                        {chfAssessment.overnightResolutionPct !== null ? `${chfAssessment.overnightResolutionPct}%` : 'Wymaga pary PM→AM'}
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-black/35 px-2.5 py-2">
+                      <div className="text-[10px] text-slate-400">Asymetria L / P</div>
+                      <div className="font-mono font-bold text-white">
+                        {chfAssessment.asymmetryPct !== null ? `${chfAssessment.asymmetryPct}%` : 'Zeskanuj obie łydki'}
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-black/35 px-2.5 py-2">
+                      <div className="text-[10px] text-slate-400">Masa (72h) / Talia</div>
+                      <div className="font-mono font-bold text-white">
+                        {chfAssessment.weightDelta72hKg !== null
+                          ? `${chfAssessment.weightDelta72hKg > 0 ? '+' : ''}${chfAssessment.weightDelta72hKg} kg`
+                          : chfAssessment.waistDeltaPct !== null
+                            ? `Talia ${chfAssessment.waistDeltaPct > 0 ? '+' : ''}${chfAssessment.waistDeltaPct}%`
+                            : 'Brak danych'}
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] text-slate-200 leading-relaxed">
+                    {chfAssessment.clinicalSummaryPl} <strong>{chfAssessment.recommendedActionPl}</strong>
+                  </p>
+
+                  {chfAssessment.triggersPl.length > 0 && (
+                    <ul className="space-y-1 text-[11px] text-slate-200 list-disc pl-4">
+                      {chfAssessment.triggersPl.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <p className="text-[10px] text-slate-400">{chfAssessment.mdrDisclaimerPl}</p>
                 </div>
 
                 {retentionReadings.length > 0 && (
