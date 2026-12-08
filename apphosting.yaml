@@ -56,3 +56,7 @@ env:
     availability:
       - BUILD
       - RUNTIME
+  - variable: GSC_SERVICE_ACCOUNT_JSON
+    secret: gsc-service-account-json
+    availability:
+      - RUNTIME
