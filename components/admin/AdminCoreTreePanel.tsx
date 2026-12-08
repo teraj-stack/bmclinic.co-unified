@@ -280,8 +280,12 @@ export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveC
       const ctx = cv.getContext('2d');
       if (!ctx) return;
 
-      ctx.setTransform(dpr * (rect.width / W), 0, 0, dpr * (rect.height / H), 0, 0);
-      ctx.clearRect(0, 0, W, H);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const scale = Math.min(rect.width / W, rect.height / H);
+      const offsetX = (rect.width - W * scale) / 2;
+      const offsetY = (rect.height - H * scale) / 2;
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
 
       const [cr, cg, cb] = pal.coralRgb;
       const [br, bg, bb] = pal.cyanRgb;
@@ -556,8 +560,13 @@ export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveC
     };
 
     draw();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(draw) : null;
+    if (ro && stageRef.current) ro.observe(stageRef.current);
     window.addEventListener('resize', draw);
-    return () => window.removeEventListener('resize', draw);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', draw);
+    };
   }, [pal, profile, params, hoveredIdx]);
 
   const activeParam = hoveredIdx >= 0 ? params[hoveredIdx] : null;

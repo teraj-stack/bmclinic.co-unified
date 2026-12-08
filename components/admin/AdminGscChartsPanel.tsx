@@ -280,7 +280,7 @@ export default function AdminGscChartsPanel() {
 
       {usingPreview && (
         <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
-          <strong>Tryb podglądu układu wykresów:</strong> poniższe liczby są przykładowe, żebyś mógł od razu ocenić wszystkie 5 typów wykresów. Gdy tylko Google Search Console zindeksuje pierwsze kliknięcia (24–48h po weryfikacji), wykresy automatycznie przełączą się na prawdziwe dane.
+          <strong>Tryb podglądu układu wykresów:</strong> poniższe liczby są przykładowe, żebyś mógł od razu ocenić wszystkie 6 typów wykresów. Gdy tylko Google Search Console zindeksuje pierwsze kliknięcia (24–48h po weryfikacji), wykresy automatycznie przełączą się na prawdziwe dane.
         </div>
       )}
 
