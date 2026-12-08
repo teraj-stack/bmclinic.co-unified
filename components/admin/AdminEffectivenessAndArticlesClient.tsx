@@ -106,6 +106,7 @@ export function AdminEffectivenessAndArticlesClient({
   const [lastPublishedUrl, setLastPublishedUrl] = useState<string | null>(null);
   const [optimizingSlug, setOptimizingSlug] = useState<string | null>(null);
   const [externalBusy, setExternalBusy] = useState(false);
+  const [externalAuditPath, setExternalAuditPath] = useState<string>('/blog');
   const [externalSeoData, setExternalSeoData] = useState<{
     checkedAt: string;
     pageSpeed: {
@@ -132,7 +133,7 @@ export function AdminEffectivenessAndArticlesClient({
     setExternalBusy(true);
     setStatusBanner(null);
     try {
-      const res = await fetch('/api/admin/seo-external?path=/blog');
+      const res = await fetch(`/api/admin/seo-external?path=${encodeURIComponent(externalAuditPath)}`);
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || 'Błąd pobierania danych zewnętrznych Google.');
       setExternalSeoData(data);
@@ -545,6 +546,265 @@ export function AdminEffectivenessAndArticlesClient({
         <strong>Gotowość AEO (0–100)</strong> sprawdza strukturę ważną dla Google i silników AI (tytuł, opis meta, nagłówki H2/H3, listy, pytania FAQ, głębia ≥550 słów, CTA).{' '}
         <strong>Pokrycie fraz</strong> dotyczy wyłącznie naszej lokalnej listy {snapshot.summary.totalKeywords} zapytań pacjentów — rzeczywisty udział w rynku wyszukiwań sprawdza się w Google Search Console / Semrush.
       </div>
+
+      {/* 1B. KARTA ZEWNĘTRZNEGO AUDYTU LIVE (GOOGLE PAGESPEED + GOOGLE SUGGEST + STATUS SEMRUSH/GSC) */}
+      <section className="glass-card p-5 space-y-4 border border-sky-400/25">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Dane zewnętrzne LIVE (Google)
+              </span>
+              {externalSeoData?.checkedAt && (
+                <span className="text-[11px] opacity-65">
+                  Ostatni odczyt: {new Date(externalSeoData.checkedAt).toLocaleTimeString('pl-PL')}
+                </span>
+              )}
+            </div>
+            <h2 className="mt-1 text-lg font-semibold">
+              Weryfikacja na żywo: Google PageSpeed Insights (Lighthouse) &amp; Google Suggest PL
+            </h2>
+            <p className="text-xs opacity-75">
+              Pobiera realne wyniki techniczne SEO, Core Web Vitals i żywe podpowiedzi pacjentów bezpośrednio z serwerów Google — bez danych szacunkowych.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <select
+              value={externalAuditPath}
+              onChange={(e) => setExternalAuditPath(e.target.value)}
+              aria-label="Ścieżka do audytu Google PageSpeed"
+              className="rounded-xl border border-white/15 bg-black/30 px-3 py-2 text-xs text-white"
+            >
+              <option value="/blog">www.bmclinic.co/blog</option>
+              <option value="/">www.bmclinic.co/ (główna)</option>
+              <option value="/medycyna-estetyczna">www.bmclinic.co/medycyna-estetyczna</option>
+              <option value="/proktologia">www.bmclinic.co/proktologia</option>
+              <option value="/flebologia">www.bmclinic.co/flebologia</option>
+              <option value="/chirurgia">www.bmclinic.co/chirurgia</option>
+            </select>
+            <button
+              type="button"
+              disabled={externalBusy}
+              onClick={() => void runExternalSeoAudit()}
+              className="rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-50 px-4 py-2 text-xs font-bold text-slate-950 transition cursor-pointer whitespace-nowrap"
+            >
+              {externalBusy ? 'Łączę z Google (10–25 s)…' : 'Pobierz audyt na żywo →'}
+            </button>
+          </div>
+        </div>
+
+        {!externalSeoData ? (
+          <div className="grid gap-3 md:grid-cols-4 text-xs">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <p className="font-semibold text-emerald-300">Google PageSpeed v5</p>
+              <p className="mt-1 text-[11px] opacity-75">Gotowe bez klucza — kliknij „Pobierz audyt na żywo”, aby zmierzyć SEO, LCP, CLS i błędy Lighthouse Mobile.</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <p className="font-semibold text-emerald-300">Google Suggest PL</p>
+              <p className="mt-1 text-[11px] opacity-75">Gotowe bez klucza — sprawdza żywe autouzupełnienia Google Polska pod kątem pokrycia na blogu.</p>
+            </div>
+            <div className="rounded-xl border border-amber-400/25 bg-amber-500/10 p-3">
+              <p className="font-semibold text-amber-200">Semrush API (PL)</p>
+              <p className="mt-1 text-[11px] opacity-80">Kod gotowy — po dodaniu klucza <code className="font-mono">SEMRUSH_API_KEY</code> pokaże ruch organiczny i liczbę słów.</p>
+            </div>
+            <div className="rounded-xl border border-amber-400/25 bg-amber-500/10 p-3">
+              <p className="font-semibold text-amber-200">Google Search Console</p>
+              <p className="mt-1 text-[11px] opacity-80">Wymaga klucza <code className="font-mono">GSC_SERVICE_ACCOUNT_JSON</code> do pobierania pozycji i kliknięć z Google.</p>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="grid gap-4 lg:grid-cols-2">
+              {/* Google PageSpeed Insights v5 */}
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-sky-300">
+                      {externalSeoData.pageSpeed.source || 'Google PageSpeed Insights v5'}
+                    </p>
+                    <p className="text-[11px] opacity-65 font-mono truncate">
+                      {externalSeoData.pageSpeed.targetUrl}
+                    </p>
+                  </div>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                      externalSeoData.pageSpeed.ok
+                        ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+                        : 'bg-rose-500/20 text-rose-200 border border-rose-400/40'
+                    }`}
+                  >
+                    {externalSeoData.pageSpeed.ok ? 'LIVE OK' : 'BŁĄD / LIMIT'}
+                  </span>
+                </div>
+
+                {externalSeoData.pageSpeed.ok && externalSeoData.pageSpeed.scores ? (
+                  <>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {(
+                        [
+                          ['SEO', externalSeoData.pageSpeed.scores.seo],
+                          ['Performance', externalSeoData.pageSpeed.scores.performance],
+                          ['Accessibility', externalSeoData.pageSpeed.scores.accessibility],
+                          ['Best Practices', externalSeoData.pageSpeed.scores.bestPractices],
+                        ] as const
+                      ).map(([label, val]) => (
+                        <div key={label} className="rounded-lg border border-white/10 bg-black/25 p-2.5 text-center">
+                          <div className="text-[10px] uppercase tracking-wider opacity-70">{label}</div>
+                          <div
+                            className={`mt-1 text-xl font-bold font-mono ${
+                              val === null
+                                ? 'text-slate-400'
+                                : val >= 90
+                                  ? 'text-emerald-300'
+                                  : val >= 50
+                                    ? 'text-amber-300'
+                                    : 'text-rose-300'
+                            }`}
+                          >
+                            {val !== null ? `${val}` : '—'}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {externalSeoData.pageSpeed.cwv && (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                        <div className="rounded-lg bg-black/20 px-2.5 py-1.5 border border-white/5">
+                          <span className="opacity-65">LCP: </span>
+                          <strong className="font-mono">{externalSeoData.pageSpeed.cwv.lcp || '—'}</strong>
+                        </div>
+                        <div className="rounded-lg bg-black/20 px-2.5 py-1.5 border border-white/5">
+                          <span className="opacity-65">CLS: </span>
+                          <strong className="font-mono">{externalSeoData.pageSpeed.cwv.cls || '—'}</strong>
+                        </div>
+                        <div className="rounded-lg bg-black/20 px-2.5 py-1.5 border border-white/5">
+                          <span className="opacity-65">FCP: </span>
+                          <strong className="font-mono">{externalSeoData.pageSpeed.cwv.fcp || '—'}</strong>
+                        </div>
+                        <div className="rounded-lg bg-black/20 px-2.5 py-1.5 border border-white/5">
+                          <span className="opacity-65">TBT: </span>
+                          <strong className="font-mono">{externalSeoData.pageSpeed.cwv.tbt || '—'}</strong>
+                        </div>
+                      </div>
+                    )}
+
+                    {externalSeoData.pageSpeed.failedSeoAudits && externalSeoData.pageSpeed.failedSeoAudits.length > 0 ? (
+                      <div className="rounded-lg border border-amber-400/30 bg-amber-500/10 p-2.5 text-[11px] text-amber-100">
+                        <strong>Uwagi SEO z Lighthouse:</strong>{' '}
+                        {externalSeoData.pageSpeed.failedSeoAudits.join(' · ')}
+                      </div>
+                    ) : (
+                      <div className="rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-[11px] text-emerald-200">
+                        ✓ Wszystkie kluczowe audyty techniczne SEO w Google Lighthouse zaliczone.
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <p className="text-xs text-rose-200">
+                    {externalSeoData.pageSpeed.error || 'Nie udało się odczytać wyników Google PageSpeed Insights.'}
+                  </p>
+                )}
+              </div>
+
+              {/* Google Suggest PL Live */}
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-emerald-300">
+                      {externalSeoData.googleSuggest.source}
+                    </p>
+                    <p className="text-[11px] opacity-70">
+                      Pokrycie żywych zapytań pacjentów z Google:{ ' '}
+                      <strong>
+                        {externalSeoData.googleSuggest.coveredInBlogCount} / {externalSeoData.googleSuggest.totalFetched} ({externalSeoData.googleSuggest.coveragePct}%)
+                      </strong>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="max-h-48 overflow-y-auto space-y-2 pr-1">
+                  {externalSeoData.googleSuggest.groups.map((grp) => (
+                    <div key={grp.seed} className="rounded-lg border border-white/10 bg-black/20 p-2.5 space-y-1.5">
+                      <div className="text-[11px] font-semibold text-white/90">
+                        Zapytanie bazowe: „{grp.seed}”
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {grp.suggestions.length === 0 ? (
+                          <span className="text-[11px] opacity-55">Brak podpowiedzi</span>
+                        ) : (
+                          grp.suggestions.map((sug) => (
+                            <button
+                              key={sug.phrase}
+                              type="button"
+                              onClick={() => {
+                                if (!selectedPhrases.includes(sug.phrase)) {
+                                  setSelectedPhrases((prev) => [...prev, sug.phrase]);
+                                }
+                              }}
+                              title={sug.covered ? 'Pokryte w artykułach bloga' : 'Kliknij, aby dodać lukę do fraz dla AI'}
+                              className={`rounded-md px-2 py-0.5 text-[10px] font-medium border transition cursor-pointer ${
+                                sug.covered
+                                  ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
+                                  : 'border-amber-400/40 bg-amber-500/15 text-amber-100 hover:bg-amber-500/25'
+                              }`}
+                            >
+                              {sug.covered ? '✓ ' : '+ '}
+                              {sug.phrase}
+                            </button>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Status Semrush & GSC */}
+            <div className="grid gap-3 md:grid-cols-2 text-xs">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-semibold">Semrush API (bmclinic.co · baza PL)</p>
+                  {externalSeoData.semrush.connected ? (
+                    <p className="mt-1 text-[11px] text-emerald-200">
+                      Słowa organiczne: <strong>{externalSeoData.semrush.organicKeywords ?? 0}</strong> · Ruch est.: <strong>{externalSeoData.semrush.organicTraffic ?? 0}</strong> · Rank: <strong>{externalSeoData.semrush.rank ?? '—'}</strong>
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-[11px] opacity-75">{externalSeoData.semrush.reason}</p>
+                  )}
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    externalSeoData.semrush.connected
+                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+                      : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+                  }`}
+                >
+                  {externalSeoData.semrush.connected ? 'POŁĄCZONO' : 'BRAK KLUCZA'}
+                </span>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-semibold">Google Search Console (bmclinic.co)</p>
+                  <p className="mt-1 text-[11px] opacity-75">{externalSeoData.googleSearchConsole.reason}</p>
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    externalSeoData.googleSearchConsole.connected
+                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+                      : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+                  }`}
+                >
+                  {externalSeoData.googleSearchConsole.connected ? 'POŁĄCZONO' : 'BRAK KLUCZA'}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
 
       {/* 2. POKRYCIE W 4 KLASTRACH KLINICZNYCH + LUKI O NAJWYŻSZYM PRIORYTECIE */}
       <section className="grid gap-5 lg:grid-cols-2">
