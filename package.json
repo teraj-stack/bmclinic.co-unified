@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "npm run db:generate && NODE_OPTIONS='--max-old-space-size=4096' next build",
+    "build": "npm run db:generate && NODE_OPTIONS='--max-old-space-size=4096' next build && node scripts/copy-standalone-public.mjs",
     "start": "next start",
     "lint": "eslint",
     "db:generate": "prisma generate --schema=prisma/schema.prisma && prisma generate --schema=prisma/seo-aeo-baza1.prisma && prisma generate --schema=prisma/healing-care-baza2.prisma",

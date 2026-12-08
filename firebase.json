@@ -6,7 +6,6 @@
         "supportEmail": "mlasers0110@gmail.com",
         "authorizedRedirectUris": [
           "https://robotic-tract-515115-n9.firebaseapp.com/__/auth/handler",
-          "https://bmclinic-web--robotic-tract-515115-n9.europe-west4.hosted.app",
           "http://localhost",
           "https://bmclinicapp--robotic-tract-515115-n9.us-east4.hosted.app"
         ]
