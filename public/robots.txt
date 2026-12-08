@@ -1,22 +1,41 @@
 User-agent: *
 Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
 Disallow: /admin
 Disallow: /lekarz
 Disallow: /pacjent
 Disallow: /api
 Disallow: /demo
 
-Sitemap: https://bmclinic.net/sitemap.xml
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /lekarz
+Disallow: /pacjent
+Disallow: /api
+Disallow: /demo
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /lekarz
+Disallow: /pacjent
+Disallow: /api
+Disallow: /demo
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /lekarz
+Disallow: /pacjent
+Disallow: /api
+Disallow: /demo
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /lekarz
+Disallow: /pacjent
+Disallow: /api
+Disallow: /demo
+
+Sitemap: https://www.bmclinic.co/sitemap.xml

@@ -39,7 +39,7 @@ export default async function FlebologiaSubpage({ params }: RouteProps) {
     '@type': 'MedicalWebPage',
     name: page.h1,
     description: page.metaDescription,
-    url: `https://bmclinic.net/flebologia/${page.slug}`,
+    url: `https://www.bmclinic.co/flebologia/${page.slug}`,
     inLanguage: 'pl-PL',
     dateModified: FLEBO_MEDICAL_METADATA.reviewDate,
     author: {

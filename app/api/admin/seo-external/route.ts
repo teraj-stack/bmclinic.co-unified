@@ -15,6 +15,7 @@ const SEED_QUERIES = [
 ];
 
 import { fetchGoogleSearchConsole } from '@/lib/gscAnalytics';
+import { getZnanyLekarzAnalyticsSummary } from '@/lib/znanyLekarzStore';
 
 async function fetchGoogleSuggest(query: string): Promise<string[]> {
   try {
@@ -97,9 +98,10 @@ export async function GET(req: NextRequest) {
   const safePath = rawPath.startsWith('/') ? rawPath : '/blog';
   const targetUrl = `https://www.bmclinic.co${safePath}`;
 
-  const [pageSpeed, googleSearchConsole, ...suggestLists] = await Promise.all([
+  const [pageSpeed, googleSearchConsole, znanyLekarz, ...suggestLists] = await Promise.all([
     fetchPageSpeedInsights(targetUrl),
     fetchGoogleSearchConsole(),
+    getZnanyLekarzAnalyticsSummary(28),
     ...SEED_QUERIES.map((q) => fetchGoogleSuggest(q)),
   ]);
 
@@ -136,5 +138,7 @@ export async function GET(req: NextRequest) {
       groups: liveSuggestions,
     },
     googleSearchConsole,
+    gsc: googleSearchConsole,
+    znanyLekarz,
   });
 }

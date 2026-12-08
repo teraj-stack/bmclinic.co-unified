@@ -431,3 +431,112 @@ export async function ingestZnanyLekarzBookingEvent(input: {
   writeFileFallbackState(state);
   return visit;
 }
+
+export interface ZnanyLekarzSpecialtyCount {
+  key: 'proktologia' | 'flebologia' | 'chirurgia' | 'estetyka' | 'inne';
+  label: string;
+  confirmed: number;
+  total: number;
+}
+
+export interface ZnanyLekarzAnalyticsSummary {
+  enabled: boolean;
+  storageBackend: 'postgres' | 'file_fallback';
+  facilityIdConfigured: boolean;
+  doctorIdConfigured: boolean;
+  webhookSecretConfigured: boolean;
+  apiTokenConfigured: boolean;
+  readyForProductionSync: boolean;
+  totalVisits: number;
+  confirmedCount: number;
+  movedCount: number;
+  cancelledCount: number;
+  last28dConfirmed: number;
+  last7dConfirmed: number;
+  bySpecialty: ZnanyLekarzSpecialtyCount[];
+  lastReceivedAt: string | null;
+}
+
+function classifyZnanyLekarzSpecialty(
+  serviceName: string
+): ZnanyLekarzSpecialtyCount['key'] {
+  const s = serviceName.toLowerCase();
+  if (/proktolog|hemoroid|szczelin|przetok|anoskop|odbyt/.test(s)) return 'proktologia';
+  if (/flebolog|żylak|zylak|doppler|naczyn|evlt|clacs|skleroterap|pajączk|pajaczk/.test(s))
+    return 'flebologia';
+  if (/chirurg|znamion|tłuszczak|tluszczak|kaszak|paznok|szw|przepukl/.test(s))
+    return 'chirurgia';
+  if (/estet|laser|botoks|kwas|skór|skor|mezoterap|stymulator|wolumetr/.test(s))
+    return 'estetyka';
+  return 'inne';
+}
+
+export async function getZnanyLekarzAnalyticsSummary(
+  days = 28
+): Promise<ZnanyLekarzAnalyticsSummary> {
+  const snap = await getZnanyLekarzSnapshot();
+  const now = Date.now();
+  const ms28d = days * 86400 * 1000;
+  const ms7d = 7 * 86400 * 1000;
+
+  let confirmedCount = 0;
+  let movedCount = 0;
+  let cancelledCount = 0;
+  let last28dConfirmed = 0;
+  let last7dConfirmed = 0;
+
+  const buckets: Record<ZnanyLekarzSpecialtyCount['key'], ZnanyLekarzSpecialtyCount> = {
+    proktologia: { key: 'proktologia', label: 'Proktologia', confirmed: 0, total: 0 },
+    flebologia: { key: 'flebologia', label: 'Flebologia', confirmed: 0, total: 0 },
+    chirurgia: { key: 'chirurgia', label: 'Chirurgia ogólna', confirmed: 0, total: 0 },
+    estetyka: { key: 'estetyka', label: 'Medycyna estetyczna', confirmed: 0, total: 0 },
+    inne: { key: 'inne', label: 'Pozostałe konsultacje', confirmed: 0, total: 0 },
+  };
+
+  for (const v of snap.syncedVisits) {
+    const spec = classifyZnanyLekarzSpecialty(v.serviceName || '');
+    buckets[spec].total += 1;
+
+    if (v.status === 'CANCELLED') {
+      cancelledCount += 1;
+    } else if (v.status === 'MOVED') {
+      movedCount += 1;
+    } else {
+      confirmedCount += 1;
+      buckets[spec].confirmed += 1;
+      const ts = Date.parse(v.receivedAt || v.startAt);
+      if (Number.isFinite(ts)) {
+        if (now - ts <= ms28d) last28dConfirmed += 1;
+        if (now - ts <= ms7d) last7dConfirmed += 1;
+      }
+    }
+  }
+
+  const facilityIdConfigured = Boolean(
+    snap.config.zlFacilityId?.trim() || process.env.ZNANYLEKARZ_FACILITY_ID?.trim()
+  );
+  const doctorIdConfigured = Boolean(
+    snap.config.zlDoctorId?.trim() || process.env.ZNANYLEKARZ_DOCTOR_ID?.trim()
+  );
+  const webhookSecretConfigured = Boolean(process.env.ZNANYLEKARZ_WEBHOOK_SECRET?.trim());
+  const apiTokenConfigured = Boolean(process.env.ZNANYLEKARZ_API_TOKEN?.trim());
+
+  return {
+    enabled: snap.config.enabled,
+    storageBackend: snap.storageBackend || 'file_fallback',
+    facilityIdConfigured,
+    doctorIdConfigured,
+    webhookSecretConfigured,
+    apiTokenConfigured,
+    readyForProductionSync:
+      snap.config.enabled && facilityIdConfigured && doctorIdConfigured && webhookSecretConfigured,
+    totalVisits: snap.syncedVisits.length,
+    confirmedCount,
+    movedCount,
+    cancelledCount,
+    last28dConfirmed,
+    last7dConfirmed,
+    bySpecialty: Object.values(buckets),
+    lastReceivedAt: snap.syncedVisits[0]?.receivedAt || null,
+  };
+}

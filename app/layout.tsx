@@ -14,7 +14,7 @@ import EngagementTelemetryTracker from '@/components/analytics/EngagementTelemet
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? 'https://bmclinic.net'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.bmclinic.co'),
   title: {
     default: 'BM Clinic — Klinika Chirurgiczna',
     template: '%s | BM Clinic',

@@ -16,7 +16,7 @@ export default function FlebologiaMainPage() {
     '@context': 'https://schema.org',
     '@type': 'MedicalWebPage',
     name: 'BM Clinic — Flebologia: Przewodnik objawów, diagnostyki USG Doppler i procedur',
-    url: 'https://bmclinic.net/flebologia',
+    url: 'https://www.bmclinic.co/flebologia',
     inLanguage: 'pl-PL',
     dateModified: FLEBO_MEDICAL_METADATA.reviewDate,
     specialty: 'Phlebology',

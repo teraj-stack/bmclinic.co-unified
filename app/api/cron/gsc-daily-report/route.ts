@@ -4,6 +4,7 @@ import { denyUnauthorized } from '@/lib/authGuard';
 import { fetchGoogleSearchConsole } from '@/lib/gscAnalytics';
 import { getPublicationEffectivenessSnapshot } from '@/lib/publicationAnalyticsStore';
 import { getEngagementReportSnapshot } from '@/lib/engagementTelemetryStore';
+import { getZnanyLekarzAnalyticsSummary } from '@/lib/znanyLekarzStore';
 import { extractGeminiPartsText, fetchGeminiGenerateContent } from '@/lib/geminiChatStream';
 
 export const runtime = 'nodejs';
@@ -37,7 +38,7 @@ async function generateGeminiDailyBriefing(payloadText: string): Promise<string>
                   text:
                     'Jesteś asystentem Gemini w klinice BM Clinic (Warszawa). Przygotuj poranny raport e-mail (07:00) po polsku na podstawie poniższych REALNYCH danych z Google Search Console, telemetrii uwagi/CTR ścieżek i panelu publikacji. ' +
                     'Zasady bezwzględne: nigdy nie wymyślaj liczb — jeśli jest 0, napisz wprost 0 i wskaż status indeksowania (faza startowa od zera). ' +
-                    'Uwzględnij 5 sekcji: (1) Wzrost ruchu od zera, wejścia i CTR ścieżek, (2) Co wzbudziło zainteresowanie, czas skupienia na artykułach, elementy pomijane i momenty rezygnacji, (3) Urządzenia Mobile vs Desktop dla każdej z 4 podspecjalizacji (Proktologia, Flebologia, Chirurgia ogólna, Medycyna estetyczna), (4) Lokalny popyt: Dzielnice Warszawy vs Pod Warszawą + rekomendacja planowania godzin przyjęć, (5) 2–3 konkretne priorytety SEO/AEO na dziś (w tym profil bólowo-zabiegowy 50%, kierowcy w proktologii oraz długie pytania AEO 30–40 słów).\n\n' +
+                    'Uwzględnij 6 sekcji: (1) Wzrost ruchu od zera, wejścia i CTR ścieżek, (2) Co wzbudziło zainteresowanie, czas skupienia na artykułach, elementy pomijane i momenty rezygnacji, (3) Urządzenia Mobile vs Desktop dla każdej z 4 podspecjalizacji (Proktologia, Flebologia, Chirurgia ogólna, Medycyna estetyczna), (4) Lokalny popyt: Dzielnice Warszawy vs Pod Warszawą + rekomendacja planowania godzin przyjęć, (5) Rezerwacje ZnanyLekarz.pl (liczba wizyt 7d/28d, specjalizacje i gotowość Facility ID / Doctor ID / webhooka), (6) 2–3 konkretne priorytety SEO/AEO na dziś (w tym profil bólowo-zabiegowy 50%, kierowcy w proktologii oraz długie pytania AEO 30–40 słów).\n\n' +
                     payloadText,
                 },
               ],
@@ -64,9 +65,13 @@ async function handleReport(req: NextRequest, isManualPost: boolean) {
   if (isManualPost) {
     const denied = await denyUnauthorized('ADMIN');
     if (denied) return denied;
-  } else if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    const denied = await denyUnauthorized('ADMIN');
-    if (denied) return denied;
+  } else {
+    // Fail-closed: require valid Vercel Cron Bearer token OR authenticated ADMIN session
+    const hasValidCronAuth = Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);
+    if (!hasValidCronAuth) {
+      const denied = await denyUnauthorized('ADMIN');
+      if (denied) return denied;
+    }
   }
 
   const force = req.nextUrl.searchParams.get('force') === '1';
@@ -77,10 +82,11 @@ async function handleReport(req: NextRequest, isManualPost: boolean) {
     return NextResponse.json({ skipped: true, reason: `warsawHour=${warsawHour} (target 7)` });
   }
 
-  const [gsc, pubSnap, engSnap] = await Promise.all([
+  const [gsc, pubSnap, engSnap, zlSummary] = await Promise.all([
     fetchGoogleSearchConsole(),
     Promise.resolve(getPublicationEffectivenessSnapshot()),
     Promise.resolve(getEngagementReportSnapshot()),
+    getZnanyLekarzAnalyticsSummary(28),
   ]);
 
   const specLines = gsc.devicesBySpecialty
@@ -105,11 +111,16 @@ async function handleReport(req: NextRequest, isManualPost: boolean) {
     ? engSnap.topIgnoredSections.map((i) => `${i.section} (${i.count}×)`).join(', ')
     : 'brak (0)';
 
+  const zlSpecLines = zlSummary.bySpecialty
+    .map((sp) => `${sp.label}: ${sp.confirmed}`)
+    .join(', ');
+
   const rawFacts = [
     `Data raportu: ${new Date().toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' })}`,
     `GSC Połączenie: ${gsc.connected ? `TAK (${gsc.siteUrl})` : `NIE (${gsc.reason || 'brak'})`}`,
     `Zakres GSC: ${'dateRange' in gsc && gsc.dateRange ? gsc.dateRange : 'ostatnie 28 dni'}`,
     `Realne KPI GSC: kliknięcia=${'totalClicks' in gsc ? gsc.totalClicks ?? 0 : 0}, wyświetlenia=${'totalImpressions' in gsc ? gsc.totalImpressions ?? 0 : 0}, CTR=${'avgCtrPct' in gsc ? gsc.avgCtrPct ?? 0 : 0}%, śr. pozycja=${'avgPosition' in gsc && gsc.avgPosition != null ? gsc.avgPosition : 0}`,
+    `ZnanyLekarz.pl (wizyty i gotowość): potwierdzone 28d=${zlSummary.last28dConfirmed}, 7d=${zlSummary.last7dConfirmed}, łącznie=${zlSummary.totalVisits} (przesunięte=${zlSummary.movedCount}, odwołane=${zlSummary.cancelledCount}) | wg specjalizacji: ${zlSpecLines} | FacilityID=${zlSummary.facilityIdConfigured ? 'OK' : 'BRAK'}, DoctorID=${zlSummary.doctorIdConfigured ? 'OK' : 'BRAK'}, WebhookSecret=${zlSummary.webhookSecretConfigured ? 'OK' : 'BRAK'}, Baza=${zlSummary.storageBackend}`,
     `Telemetria uwagi i CTR ścieżek (faza od 0): wejścia=${engSnap.summary.totalVisits}, kliknięcia=${engSnap.summary.totalClicks}, CTR ścieżek=${engSnap.summary.overallPathCtrPct}%, śr. czas przebywania=${engSnap.summary.avgDwellSec}s, śr. skupienie=${engSnap.summary.avgAttentionSec}s, śr. rezygnacja=${engSnap.summary.avgExitSec}s`,
     `Najważniejsze ścieżki:\n${topPathLines}`,
     `Elementy pomijane: ${ignoredLines}`,
@@ -127,6 +138,7 @@ async function handleReport(req: NextRequest, isManualPost: boolean) {
       recipient: REPORT_RECIPIENT,
       warsawHour,
       gscConnected: gsc.connected,
+      znanyLekarz: zlSummary,
       engagement: engSnap.summary,
       clinicHoursPlan: gsc.clinicHoursPlan,
       deviceUxRecommendations: gsc.deviceUxRecommendations,
@@ -145,18 +157,30 @@ async function handleReport(req: NextRequest, isManualPost: boolean) {
   const from = process.env.EMAIL_FROM?.trim() || 'BM Clinic Gemini <kontakt@bmclinic.co>';
   const todayPl = new Date().toLocaleDateString('pl-PL', { timeZone: 'Europe/Warsaw' });
 
-  await transporter.sendMail({
-    from,
-    to: REPORT_RECIPIENT,
-    subject: `[BM Clinic · Gemini 07:00] Raport Google Search Control (${todayPl})`,
-    text: `${briefing}\n\n---\nPanel na żywo: https://www.bmclinic.co/admin/seo-analityka`,
-  });
+  try {
+    await transporter.sendMail({
+      from,
+      to: REPORT_RECIPIENT,
+      subject: `[BM Clinic · Gemini 07:00] Raport Google Search Control + ZnanyLekarz (${todayPl})`,
+      text: `${briefing}\n\n---\nPanel SEO: https://www.bmclinic.co/admin/seo-analityka\nPanel ZnanyLekarz: https://www.bmclinic.co/admin/znanylekarz`,
+    });
+  } catch (err) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: `Błąd wysyłki SMTP: ${err instanceof Error ? err.message : 'nieznany błąd'}`,
+        recipient: REPORT_RECIPIENT,
+      },
+      { status: 502 }
+    );
+  }
 
   return NextResponse.json({
     ok: true,
     sentTo: REPORT_RECIPIENT,
     warsawHour,
     gscConnected: gsc.connected,
+    znanyLekarzConfirmed28d: zlSummary.last28dConfirmed,
   });
 }
 

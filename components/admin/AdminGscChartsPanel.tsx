@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RefreshCw, TrendingUp, Search, Smartphone, PieChart, MapPin, CheckCircle2, AlertCircle, Bell } from 'lucide-react';
+import Link from 'next/link';
+import { RefreshCw, TrendingUp, Search, Smartphone, PieChart, MapPin, CheckCircle2, AlertCircle, Bell, CalendarCheck2 } from 'lucide-react';
 import { GeminiTriggerButton } from '@/components/ai/GeminiPanelAssistant';
 import { openGeminiAssistant, registerGeminiPanelContext, subscribeGeminiAction, unregisterGeminiPanelContext } from '@/lib/geminiPanelBus';
 
@@ -46,6 +47,31 @@ interface SpecialtyDevicesGroup {
   totalClicks: number;
   totalImpressions: number;
   devices: DeviceRow[];
+}
+
+interface ZnanyLekarzSpecialtyCount {
+  key: 'proktologia' | 'flebologia' | 'chirurgia' | 'estetyka' | 'inne';
+  label: string;
+  confirmed: number;
+  total: number;
+}
+
+interface ZnanyLekarzSummary {
+  enabled: boolean;
+  storageBackend: 'postgres' | 'file_fallback';
+  facilityIdConfigured: boolean;
+  doctorIdConfigured: boolean;
+  webhookSecretConfigured: boolean;
+  apiTokenConfigured: boolean;
+  readyForProductionSync: boolean;
+  totalVisits: number;
+  confirmedCount: number;
+  movedCount: number;
+  cancelledCount: number;
+  last28dConfirmed: number;
+  last7dConfirmed: number;
+  bySpecialty: ZnanyLekarzSpecialtyCount[];
+  lastReceivedAt: string | null;
 }
 
 interface GscPayload {
@@ -93,6 +119,7 @@ function buildZeroDailyTrend(): DailyPoint[] {
 
 export default function AdminGscChartsPanel() {
   const [gsc, setGsc] = useState<GscPayload | null>(null);
+  const [zlSummary, setZlSummary] = useState<ZnanyLekarzSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [metric, setMetric] = useState<'clicks' | 'impressions' | 'ctrPct' | 'position'>('clicks');
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -125,15 +152,23 @@ export default function AdminGscChartsPanel() {
     setLoading(true);
     try {
       const res = await fetch('/api/admin/seo-external', { cache: 'no-store' });
-      const data = (await res.json()) as { gsc?: GscPayload };
-      if (data.gsc) {
-        setGsc(data.gsc);
+      const data = (await res.json()) as {
+        gsc?: GscPayload;
+        googleSearchConsole?: GscPayload;
+        znanyLekarz?: ZnanyLekarzSummary;
+      };
+      const liveGsc = data.googleSearchConsole ?? data.gsc;
+      if (data.znanyLekarz) {
+        setZlSummary(data.znanyLekarz);
+      }
+      if (liveGsc) {
+        setGsc(liveGsc);
 
-        const realClicks = data.gsc.totalClicks ?? 0;
-        const realImps = data.gsc.totalImpressions ?? 0;
+        const realClicks = liveGsc.totalClicks ?? 0;
+        const realImps = liveGsc.totalImpressions ?? 0;
         const totalSignal = realClicks + realImps;
 
-        if (typeof window !== 'undefined' && data.gsc.connected && !notifiedRef.current) {
+        if (typeof window !== 'undefined' && liveGsc.connected && !notifiedRef.current) {
           const prev = Number(window.localStorage.getItem(LAST_SEEN_KEY) || '0');
           if (totalSignal > 0 && totalSignal > prev) {
             notifiedRef.current = true;
@@ -143,7 +178,7 @@ export default function AdminGscChartsPanel() {
             );
             openGeminiAssistant({
               autoSend: true,
-              prompt: `Poinformuj mnie zwięźle o nowo wykrytym realnym ruchu w Google Search Console dla bmclinic.co: ${realClicks} kliknięć, ${realImps} wyświetleń, CTR ${data.gsc.avgCtrPct ?? 0}%.`,
+              prompt: `Poinformuj mnie zwięźle o nowo wykrytym realnym ruchu w Google Search Console dla bmclinic.co: ${realClicks} kliknięć, ${realImps} wyświetleń, CTR ${liveGsc.avgCtrPct ?? 0}%.`,
             });
           }
         }
@@ -841,6 +876,82 @@ export default function AdminGscChartsPanel() {
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Chart 7: Wizyty ZnanyLekarz.pl ↔ Google Search Control */}
+      <div className="rounded-2xl border border-teal-400/20 bg-[#0d1419] p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <CalendarCheck2 className="h-4 w-4 text-teal-400" />
+            <h3 className="text-sm font-semibold text-white">
+              7. Rezerwacje ZnanyLekarz.pl ↔ Google Search Control
+            </h3>
+          </div>
+          <Link
+            href="/admin/znanylekarz"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-teal-400/35 bg-teal-500/10 px-3 py-1.5 text-[11px] font-semibold text-teal-200 hover:bg-teal-500/20"
+          >
+            Konfiguracja ZnanyLekarz (ID i webhooki) ↗
+          </Link>
+        </div>
+
+        <div className="flex flex-wrap gap-2 text-[11px]">
+          <span className={`rounded-full border px-2.5 py-0.5 font-mono ${zlSummary?.facilityIdConfigured ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200' : 'border-amber-400/35 bg-amber-500/10 text-amber-200'}`}>
+            Facility ID: {zlSummary?.facilityIdConfigured ? 'skonfigurowany ✓' : 'do uzupełnienia'}
+          </span>
+          <span className={`rounded-full border px-2.5 py-0.5 font-mono ${zlSummary?.doctorIdConfigured ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200' : 'border-amber-400/35 bg-amber-500/10 text-amber-200'}`}>
+            Doctor ID: {zlSummary?.doctorIdConfigured ? 'skonfigurowany ✓' : 'do uzupełnienia'}
+          </span>
+          <span className={`rounded-full border px-2.5 py-0.5 font-mono ${zlSummary?.webhookSecretConfigured ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200' : 'border-amber-400/35 bg-amber-500/10 text-amber-200'}`}>
+            Sekret webhooka: {zlSummary?.webhookSecretConfigured ? 'ustawiony ✓' : 'brak w Vercel'}
+          </span>
+          <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-slate-300">
+            Baza: {zlSummary?.storageBackend === 'postgres' ? 'PostgreSQL ✓' : 'fallback JSON'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 text-xs">
+          <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+            <div className="text-[11px] text-slate-400">Potwierdzone (28 dni)</div>
+            <div className="mt-1 text-lg font-bold text-teal-300">{zlSummary?.last28dConfirmed ?? 0}</div>
+          </div>
+          <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+            <div className="text-[11px] text-slate-400">Potwierdzone (7 dni)</div>
+            <div className="mt-1 text-lg font-bold text-emerald-300">{zlSummary?.last7dConfirmed ?? 0}</div>
+          </div>
+          <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+            <div className="text-[11px] text-slate-400">Przesunięte / Odwołane</div>
+            <div className="mt-1 text-lg font-bold text-slate-200">
+              {zlSummary?.movedCount ?? 0} / {zlSummary?.cancelledCount ?? 0}
+            </div>
+          </div>
+          <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+            <div className="text-[11px] text-slate-400">Konwersja GSC → Wizyta</div>
+            <div className="mt-1 text-lg font-bold text-sky-300">
+              {active.totalClicks > 0 && zlSummary
+                ? `${((zlSummary.last28dConfirmed / active.totalClicks) * 100).toFixed(1)}%`
+                : '0.0%'}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5 text-xs">
+          {(zlSummary?.bySpecialty ?? [
+            { key: 'proktologia', label: 'Proktologia', confirmed: 0, total: 0 },
+            { key: 'flebologia', label: 'Flebologia', confirmed: 0, total: 0 },
+            { key: 'chirurgia', label: 'Chirurgia ogólna', confirmed: 0, total: 0 },
+            { key: 'estetyka', label: 'Medycyna estetyczna', confirmed: 0, total: 0 },
+            { key: 'inne', label: 'Pozostałe konsultacje', confirmed: 0, total: 0 },
+          ]).map((sp) => (
+            <div
+              key={sp.key}
+              className="flex items-center justify-between gap-2 rounded-xl border border-teal-400/15 bg-teal-500/[0.04] px-3 py-2"
+            >
+              <span className="truncate font-medium text-slate-200">{sp.label}</span>
+              <span className="shrink-0 font-mono text-teal-300 font-semibold">{sp.confirmed}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
