@@ -37,7 +37,7 @@ export const GOOGLE_ADS_CAMPAIGNS: GoogleAdsCampaignBlueprint[] = [
     adGroupName: 'Konsultacja Proktologiczna & Laser LHP/FiLaC',
     finalPath: '/lp/proktologia',
     utmCampaign: 'bm_proktologia_search_waw',
-    defaultValuePln: 350,
+    defaultValuePln: 400,
     conversionEnvKey: 'NEXT_PUBLIC_GADS_LABEL_PROKTOLOGIA',
     rsaHeadlines: [
       'Proktolog Warszawa — BM Clinic',
@@ -79,7 +79,7 @@ export const GOOGLE_ADS_CAMPAIGNS: GoogleAdsCampaignBlueprint[] = [
     adGroupName: 'Flebolog z USG Doppler & Laser EVLT / CLaCS',
     finalPath: '/lp/flebologia',
     utmCampaign: 'bm_flebologia_search_waw',
-    defaultValuePln: 350,
+    defaultValuePln: 400,
     conversionEnvKey: 'NEXT_PUBLIC_GADS_LABEL_FLEBOLOGIA',
     rsaHeadlines: [
       'Flebolog Warszawa + USG Doppler',
@@ -118,7 +118,7 @@ export const GOOGLE_ADS_CAMPAIGNS: GoogleAdsCampaignBlueprint[] = [
     adGroupName: 'Znamiona, Kaszaki, Paznokcie i Leczenie Ran',
     finalPath: '/lp/chirurgia-ogolna',
     utmCampaign: 'bm_chirurgia_search_waw',
-    defaultValuePln: 270,
+    defaultValuePln: 400,
     conversionEnvKey: 'NEXT_PUBLIC_GADS_LABEL_CHIRURGIA',
     rsaHeadlines: [
       'Chirurg Ogólny Warszawa',
@@ -189,6 +189,80 @@ export const GOOGLE_ADS_CAMPAIGNS: GoogleAdsCampaignBlueprint[] = [
     ],
     healthcarePolicyNote:
       'UWAGA POLITYKA LEKÓW RX GOOGLE ADS: w tekstach reklam RSA celowo pominięto zastrzeżone nazwy leków na receptę (np. „Botox” / „toksyna botulinowa”), co chroni konto przed automatyczną blokadą apteczną w UE.',
+  },
+  {
+    id: 'BM-GADS-05',
+    specialty: 'proktologia',
+    campaignName: '[BM-05] Search · E-Wizyty i Teleporady Telefoniczne BM Clinic',
+    adGroupName: 'Teleporada Proktolog / Flebolog Doppler / Chirurg Online',
+    finalPath: '/e-wizyty',
+    utmCampaign: 'bm_ewizyty_teleporada_pl',
+    defaultValuePln: 250,
+    conversionEnvKey: 'NEXT_PUBLIC_GADS_LABEL_PROKTOLOGIA',
+    rsaHeadlines: [
+      'E-Wizyta Telefoniczna · BM Clinic',
+      'Teleporada Proktolog i Flebolog',
+      'Omówienie USG Doppler · 300 zł',
+      'Lekarz Dzwoni o Wybranej Godzinie',
+      'Bez Aplikacji · Cała Polska',
+      'Kwalifikacja do Zabiegu Online',
+    ],
+    rsaDescriptions: [
+      'Umów dyskretną teleporadę telefoniczną w BM Clinic (Proktologia 250 zł, Flebologia z USG Doppler 300 zł, Chirurgia 220 zł).',
+      'Wywiad lekarski, omówienie wyników badań oraz e-recepta lub kwalifikacja do zabiegu laserowego wg wskazań bez wychodzenia z domu.',
+    ],
+    keywordsPhrase: [
+      '"teleporada proktolog"',
+      '"e-wizyta proktologiczna"',
+      '"flebolog konsultacja online doppler"',
+      '"chirurg teleporada kwalifikacja"',
+      '"lekarz proktolog online polska"',
+    ],
+    negativeKeywords: [
+      'nfz',
+      'za darmo',
+      'receptomat',
+      'l4 na życzenie',
+      'bez rozmowy',
+    ],
+    healthcarePolicyNote:
+      'Zgodne z Google Ads Healthcare Policy i polskim prawem telemedycznym: wyraźna informacja, że e-recepta i e-zwolnienie są wystawiane wyłącznie po wywiadzie i przy wskazaniach medycznych.',
+  },
+  {
+    id: 'BM-GADS-06',
+    specialty: 'proktologia',
+    campaignName: '[BM-06] Search · Proktologia dla Kierowców Zawodowych (Warszawa + 20 km)',
+    adGroupName: 'Szybka Kwalifikacja i Laser LHP dla Kierowców',
+    finalPath: '/proktologia/dla-kierowcow',
+    utmCampaign: 'bm_proktologia_kierowcy_waw',
+    defaultValuePln: 400,
+    conversionEnvKey: 'NEXT_PUBLIC_GADS_LABEL_PROKTOLOGIA',
+    rsaHeadlines: [
+      'Proktolog dla Kierowców · Warszawa',
+      'Szybki Zabieg Laserowy LHP',
+      'Bez Pobytu w Szpitalu · 1 Dzień',
+      'Krótki Powrót do Pracy za Kółkiem',
+      'BM Clinic · ul. Targowa 44',
+      'Umów Pilną Konsultację Online',
+    ],
+    rsaDescriptions: [
+      'Szybka kwalifikacja i laserowe leczenie hemoroidów (LHP) w BM Clinic Warszawa (ul. Targowa 44) dla kierowców zawodowych i osób w trasie.',
+      'Małoinwazyjna procedura ambulatoryjna 30–45 min bez hospitalizacji, z szybkim powrotem do codziennej aktywności i opieki w SafeHeal.',
+    ],
+    keywordsPhrase: [
+      '"proktolog dla kierowców warszawa"',
+      '"hemoroidy u kierowcy leczenie laserowe"',
+      '"szybki zabieg na hemoroidy bez szpitala warszawa"',
+      '"laser lhp hemoroidy warszawa"',
+    ],
+    negativeKeywords: [
+      'nfz',
+      'domowe sposoby',
+      'maść z apteki',
+      'za darmo',
+    ],
+    healthcarePolicyNote:
+      'Zgodne z Google Ads Healthcare Policy: neutralny opis procedury LHP i kwalifikacji lekarskiej bez obietnicy gwarantowanego terminu powrotu do pracy.',
   },
 ];
 

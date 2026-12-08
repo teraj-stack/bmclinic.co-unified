@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import PurchaseConversionBeacon from '@/components/analytics/PurchaseConversionBeacon';
 import { CheckCircle2, Clock, ArrowRight, Calendar } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -54,6 +55,9 @@ export default async function PodsumowaniePage({
 
   return (
     <main className="py-10 flex items-center justify-center">
+      {isPaid && sessionId && (
+        <PurchaseConversionBeacon sessionId={sessionId} amountGrosze={order.amountGrosze} />
+      )}
       <div className="shop-alu-card max-w-lg w-full rounded-3xl p-8 sm:p-10 text-center space-y-6">
         <div className="flex items-center justify-center gap-3">
           <BujokMonogramLogo variant="dark" size="sm" showWordmark={false} />

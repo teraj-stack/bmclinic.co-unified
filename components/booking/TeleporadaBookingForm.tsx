@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { TELEPORADY_OFFERS, type TeleporadaOffer } from '@/lib/teleporadyCatalog';
 import { useCart } from '@/components/cart/CartProvider';
+import { trackGoogleAdsConversion } from '@/components/analytics/GoogleAdsTagAndConsent';
+import type { CampaignSpecialty } from '@/lib/campaignTracker';
 
 interface DoctorOption {
   id: string;
@@ -144,6 +146,15 @@ export default function TeleporadaBookingForm({
         serviceId: `teleporada-${visitId}`,
         name: `E-Wizyta telefoniczna: ${selectedOffer.name} (${slotFormatted})`,
         priceGrosze: selectedOffer.priceGrosze,
+      });
+
+      const mappedSpec: CampaignSpecialty =
+        selectedOffer.specialty === 'kontynuacja' ? 'proktologia' : selectedOffer.specialty;
+      trackGoogleAdsConversion({
+        specialty: mappedSpec,
+        action: 'book_consultation',
+        valuePln: Math.round(selectedOffer.priceGrosze / 100),
+        transactionId: visitId,
       });
 
       try {

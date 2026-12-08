@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { User, CreditCard, ShieldCheck, ArrowRight, Clock } from 'lucide-react';
 import { useCart } from '@/components/cart/CartProvider';
+import { trackGoogleAdsConversion } from '@/components/analytics/GoogleAdsTagAndConsent';
+import type { CampaignSpecialty } from '@/lib/campaignTracker';
 
 interface Service {
   id: string;
@@ -134,6 +136,24 @@ export default function BookingForm({
         serviceId: `deposit-${visitId}`,
         name: `Przedpłata za rezerwację: ${serviceLabel} (${slotFormatted})`,
         priceGrosze: BOOKING_DEPOSIT_GROSZE,
+      });
+
+      const cat = selectedServiceObj?.categorySlug || '';
+      const mappedSpecialty: CampaignSpecialty =
+        cat === 'proktologia'
+          ? 'proktologia'
+          : cat === 'zylaki-naczynka'
+            ? 'flebologia'
+            : cat === 'chirurgia-ogolna'
+              ? 'chirurgia'
+              : 'estetyka';
+      trackGoogleAdsConversion({
+        specialty: mappedSpecialty,
+        action: 'book_consultation',
+        valuePln: selectedServiceObj?.priceGrosze
+          ? Math.round(selectedServiceObj.priceGrosze / 100)
+          : 400,
+        transactionId: visitId,
       });
 
       try {
