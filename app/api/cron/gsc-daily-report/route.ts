@@ -128,6 +128,7 @@ async function handleReport(req: NextRequest, isManualPost: boolean) {
     `Lokalny popyt (Warszawa vs Pod Warszawą): Warszawa=${gsc.clinicHoursPlan.warsawTotalClicks} kl. / ${gsc.clinicHoursPlan.warsawTotalImpressions} wyśw., Pod Warszawą=${gsc.clinicHoursPlan.suburbsTotalClicks} kl. / ${gsc.clinicHoursPlan.suburbsTotalImpressions} wyśw.`,
     `Planowanie godzin przyjęć: ${gsc.clinicHoursPlan.weeklyRecommendation} | ${gsc.clinicHoursPlan.seasonalityNote}`,
     `Pokrycie fraz pacjentek: ${pubSnap.summary.weightedCoveragePct}% (${pubSnap.summary.coveredCount}/${pubSnap.summary.totalKeywords}), odsłony artykułów: ${pubSnap.summary.totalViews}`,
+    `Porównanie Google Ads / konwersje skonfigurowane: ${Boolean(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID) ? 'TAK' : 'BRAK NEXT_PUBLIC_GOOGLE_ADS_ID'}`,
   ].join('\n');
 
   const briefing = await generateGeminiDailyBriefing(rawFacts);

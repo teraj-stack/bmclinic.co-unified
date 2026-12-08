@@ -64,22 +64,37 @@ export function trackGoogleAdsConversion(params: {
         ? process.env.NEXT_PUBLIC_GADS_LABEL_PHONE || SPECIALTY_LABELS[params.specialty]
         : SPECIALTY_LABELS[params.specialty];
 
-  if (typeof window.gtag === 'function') {
-    if (ADS_ID && label) {
-      window.gtag('event', 'conversion', {
-        send_to: `${ADS_ID}/${label}`,
-        value: params.valuePln ?? 300,
-        currency: 'PLN',
-        transaction_id: params.transactionId || `bm-${Date.now()}`,
-      });
-    }
-    window.gtag('event', params.action, {
-      event_category: 'bm_clinic_lead',
-      specialty: params.specialty,
-      value: params.valuePln ?? 300,
+  const valuePln = params.valuePln ?? 300;
+  const transactionId = params.transactionId || `bm-${Date.now()}`;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function (...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+  }
+  if (ADS_ID && label) {
+    window.gtag('event', 'conversion', {
+      send_to: `${ADS_ID}/${label}`,
+      value: valuePln,
       currency: 'PLN',
+      transaction_id: transactionId,
     });
   }
+  window.gtag('event', params.action, {
+    event_category: 'bm_clinic_lead',
+    specialty: params.specialty,
+    value: valuePln,
+    currency: 'PLN',
+    transaction_id: transactionId,
+  });
+  window.dataLayer.push({
+    event: 'bm_conversion',
+    conversion_action: params.action,
+    specialty: params.specialty,
+    value: valuePln,
+    currency: 'PLN',
+    transaction_id: transactionId,
+  });
 }
 
 function inferSpecialtyFromPath(pathname: string): CampaignSpecialty {
@@ -202,11 +217,21 @@ export default function GoogleAdsTagAndConsent() {
             'analytics_storage': 'denied',
             'wait_for_update': 500
           });
+          try {
+            if (window.localStorage.getItem('bm_consent_mode_v2') === 'granted') {
+              gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'ad_user_data': 'granted',
+                'ad_personalization': 'granted',
+                'analytics_storage': 'granted'
+              });
+            }
+          } catch {}
           gtag('set', 'ads_data_redaction', true);
           gtag('set', 'url_passthrough', true);
           gtag('js', new Date());
-          ${ADS_ID ? `gtag('config', '${ADS_ID}', { allow_enhanced_conversions: true });` : ''}
-          ${GA4_ID ? `gtag('config', '${GA4_ID}', { anonymize_ip: true });` : ''}
+          ${ADS_ID ? `gtag('config', ${JSON.stringify(ADS_ID)}, { allow_enhanced_conversions: true });` : ''}
+          ${GA4_ID ? `gtag('config', ${JSON.stringify(GA4_ID)}, { anonymize_ip: true });` : ''}
         `}
       </Script>
 

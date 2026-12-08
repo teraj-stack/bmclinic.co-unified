@@ -81,5 +81,38 @@ export async function GET() {
       outboxCount: autoEmails.outboxCount,
       scheduled24hReminders: autoEmails.scheduledRemindersCount,
     },
+    envAudit: {
+      gemini: {
+        apiKeyConfigured: Boolean(process.env.GEMINI_API_KEY),
+        model: process.env.GEMINI_MODEL || 'gemini-3-flash-preview',
+      },
+      znanyLekarz: {
+        facilityIdConfigured: Boolean(process.env.ZNANYLEKARZ_FACILITY_ID || zlSnap.config.zlFacilityId),
+        doctorIdConfigured: Boolean(process.env.ZNANYLEKARZ_DOCTOR_ID || zlSnap.config.zlDoctorId),
+        webhookSecretConfigured: Boolean(process.env.ZNANYLEKARZ_WEBHOOK_SECRET),
+      },
+      googleAdsAndConversions: {
+        googleAdsIdConfigured: Boolean(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID),
+        ga4MeasurementIdConfigured: Boolean(process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID),
+        specialtyLabelsConfigured: [
+          process.env.NEXT_PUBLIC_GADS_LABEL_PROKTOLOGIA,
+          process.env.NEXT_PUBLIC_GADS_LABEL_FLEBOLOGIA,
+          process.env.NEXT_PUBLIC_GADS_LABEL_CHIRURGIA,
+          process.env.NEXT_PUBLIC_GADS_LABEL_ESTETYKA,
+        ].filter(Boolean).length,
+      },
+      gscAndDailyReport: {
+        gscCredentialsConfigured: Boolean(process.env.GSC_SERVICE_ACCOUNT_JSON || process.env.GSC_ACCESS_TOKEN),
+        emailServerConfigured: Boolean(process.env.EMAIL_SERVER),
+        cronSecretConfigured: Boolean(process.env.CRON_SECRET),
+        reportRecipient: process.env.GSC_REPORT_EMAIL || 'kontakt@bmclinic.co',
+      },
+      authAndDb: {
+        databaseUrlConfigured: Boolean(process.env.DATABASE_URL),
+        nextAuthSecretConfigured: Boolean(process.env.NEXTAUTH_SECRET),
+        nextAuthUrlConfigured: Boolean(process.env.NEXTAUTH_URL),
+        adminPasswordConfigured: Boolean(process.env.ADMIN_PASSWORD),
+      },
+    },
   });
 }
