@@ -354,7 +354,7 @@ function RosetteCard({
     const dHexBowl = hexPath(cx, cy, 58, 5);
 
     return (
-      <article className="bm-rosette-plate-light rounded-[28px] p-4 sm:p-5">
+      <article className="bm-rosette-plate-light rounded-[28px] p-3 sm:p-4">
         <div className="mb-1 flex items-center justify-between gap-2">
           <h3 className="font-[family-name:var(--font-fraunces)] text-lg font-medium text-slate-900">
             {rIdx + 1}. {rosette.name}
@@ -364,7 +364,7 @@ function RosetteCard({
           </span>
         </div>
 
-        <svg className="h-auto w-full overflow-visible select-none" viewBox="175 118 650 664" role="group" aria-label={rosette.name}>
+        <svg className="h-auto w-full overflow-visible select-none" viewBox="194 138 612 624" role="group" aria-label={rosette.name}>
           <defs>
             {petalsData.map((pd, i) => (
               <Fragment key={`grad-${i}`}>
@@ -514,7 +514,7 @@ function RosetteCard({
   const dCenterBowl = hexPath(cx, cy, 63, 10);
 
   return (
-    <article className="bm-rosette-plate-dark rounded-[28px] p-4 sm:p-5">
+    <article className="bm-rosette-plate-dark rounded-[28px] p-3 sm:p-4">
       <div className="mb-1 flex items-center justify-between gap-2">
         <h3 className="font-[family-name:var(--font-fraunces)] text-lg font-medium text-white">
           {rIdx + 1}. {rosette.name}
@@ -524,7 +524,7 @@ function RosetteCard({
         </span>
       </div>
 
-      <svg className="h-auto w-full overflow-visible select-none" viewBox="175 125 650 655" role="group" aria-label={rosette.name}>
+      <svg className="h-auto w-full overflow-visible select-none" viewBox="194 142 612 620" role="group" aria-label={rosette.name}>
         <defs>
           <linearGradient id={`chassis-${uid}`} x1="92%" y1="10%" x2="8%" y2="90%">
             <stop offset="0%" stopColor="#485060" />
@@ -665,7 +665,7 @@ function RosetteCard({
 export default function AdminRosettesPanel() {
   const router = useRouter();
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [lightBg, setLightBg] = useState<'facets' | 'silk' | 'clean'>('facets');
+  const [lightBg, setLightBg] = useState<'split' | 'facets' | 'silk' | 'clean'>('split');
   const [asymmetric, setAsymmetric] = useState(true);
 
   useEffect(() => {
@@ -673,7 +673,7 @@ export default function AdminRosettesPanel() {
       const saved = localStorage.getItem('bm-admin-rosette-theme');
       if (saved === 'light' || saved === 'dark') setTheme(saved);
       const savedBg = localStorage.getItem('bm-admin-rosette-bg');
-      if (savedBg === 'facets' || savedBg === 'silk' || savedBg === 'clean') setLightBg(savedBg);
+      if (savedBg === 'split' || savedBg === 'facets' || savedBg === 'silk' || savedBg === 'clean') setLightBg(savedBg);
     } catch {}
   }, []);
 
@@ -684,7 +684,7 @@ export default function AdminRosettesPanel() {
     } catch {}
   };
 
-  const setAndSaveLightBg = (next: 'facets' | 'silk' | 'clean') => {
+  const setAndSaveLightBg = (next: 'split' | 'facets' | 'silk' | 'clean') => {
     setLightBg(next);
     setAndSaveTheme('light');
     try {
@@ -700,19 +700,24 @@ export default function AdminRosettesPanel() {
     }
   };
 
-  const topRow = ROSETTES.slice(0, 3);
-  const bottomRow = ROSETTES.slice(3, 5);
-
   const lightBgStyle =
-    theme === 'light' && lightBg !== 'clean'
+    theme === 'light' && lightBg === 'split'
       ? {
-          backgroundImage: `linear-gradient(155deg, rgba(255,255,255,0.42) 0%, rgba(244,247,250,0.34) 55%, rgba(226,234,242,0.46) 100%), url('${
-            lightBg === 'facets' ? '/assets/admin-bg/white-facets.jpg' : '/assets/admin-bg/white-gold-silk.jpg'
-          }')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          backgroundImage:
+            "linear-gradient(90deg, transparent 49.85%, rgba(15,23,42,0.18) 50%, transparent 50.15%), linear-gradient(155deg, rgba(255,255,255,0.34) 0%, rgba(244,247,250,0.26) 55%, rgba(226,234,242,0.36) 100%), url('/assets/admin-bg/white-facets.jpg'), url('/assets/admin-bg/white-gold-silk.jpg')",
+          backgroundSize: '100% 100%, 100% 100%, 50% 100%, 50% 100%',
+          backgroundPosition: 'center, center, left top, right top',
+          backgroundRepeat: 'no-repeat',
         }
-      : undefined;
+      : theme === 'light' && lightBg !== 'clean'
+        ? {
+            backgroundImage: `linear-gradient(155deg, rgba(255,255,255,0.42) 0%, rgba(244,247,250,0.34) 55%, rgba(226,234,242,0.46) 100%), url('${
+              lightBg === 'facets' ? '/assets/admin-bg/white-facets.jpg' : '/assets/admin-bg/white-gold-silk.jpg'
+            }')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }
+        : undefined;
 
   return (
     <section
@@ -838,6 +843,13 @@ export default function AdminRosettesPanel() {
             <div className="inline-flex rounded-xl bg-slate-900/8 p-1 text-xs font-semibold backdrop-blur-sm">
               <button
                 type="button"
+                onClick={() => setAndSaveLightBg('split')}
+                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'split' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+              >
+                50/50
+              </button>
+              <button
+                type="button"
                 onClick={() => setAndSaveLightBg('facets')}
                 className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'facets' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
               >
@@ -874,18 +886,14 @@ export default function AdminRosettesPanel() {
         </div>
       </div>
 
-      {/* Top row: 3 rosettes */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        {topRow.map((r, idx) => (
+      {/* Large 5-rosette layout: 2 big top + 2 big middle + 1 big centered bottom */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+        {ROSETTES.slice(0, 4).map((r, idx) => (
           <RosetteCard key={r.id} rosette={r} rIdx={idx} theme={theme} asymmetric={asymmetric} onNavigate={handleNavigate} />
         ))}
       </div>
-
-      {/* Bottom row: 2 rosettes centered symmetrically under the 3 above */}
-      <div className="mx-auto mt-5 grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2">
-        {bottomRow.map((r, idx) => (
-          <RosetteCard key={r.id} rosette={r} rIdx={idx + 3} theme={theme} asymmetric={asymmetric} onNavigate={handleNavigate} />
-        ))}
+      <div className="mx-auto mt-5 max-w-3xl">
+        <RosetteCard rosette={ROSETTES[4]} rIdx={4} theme={theme} asymmetric={asymmetric} onNavigate={handleNavigate} />
       </div>
     </section>
   );
