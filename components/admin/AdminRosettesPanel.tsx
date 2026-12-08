@@ -71,7 +71,7 @@ const ROSETTES: RosetteGroup[] = [
       { num: '02', title: 'Szuflada CMS', sub: 'Zarządzanie CMS', href: '/?cms=1' },
       { num: '03', title: 'Google Ads', sub: 'Kampanie EEA', href: '/admin/google-ads' },
       { num: '04', title: 'Landingi LP', sub: '4 specjalizacje', href: '/lp' },
-      { num: '05', title: 'Blog & Wiedza', sub: 'Publikacje SEO', href: '/blog' },
+      { num: '05', title: 'SEO & AEO', sub: 'Wykresy 3D + GSC', href: '/admin/seo-analityka' },
       { num: '06', title: 'Design Studio', sub: 'Układy i szablony', href: '/design-studio' },
     ],
   },
@@ -729,8 +729,8 @@ export default function AdminRosettesPanel() {
   const lightBgStyle =
     theme === 'light' && lightBg !== 'clean'
         ? {
-            backgroundImage: `linear-gradient(155deg, rgba(255,255,255,0.42) 0%, rgba(244,247,250,0.34) 55%, rgba(226,234,242,0.46) 100%), url('${
-              lightBg === 'facets' ? '/assets/admin-bg/white-facets.jpg' : '/assets/admin-bg/white-gold-silk.jpg'
+            backgroundImage: `linear-gradient(155deg, rgba(255,255,255,0.18) 0%, rgba(248,250,252,0.12) 55%, rgba(235,241,247,0.22) 100%), url('${
+              lightBg === 'facets' ? '/assets/admin-bg/white-facets.svg' : '/assets/admin-bg/white-gold-silk.svg'
             }')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
@@ -738,7 +738,7 @@ export default function AdminRosettesPanel() {
         : theme === 'dark'
           ? {
               backgroundImage:
-                "linear-gradient(155deg, rgba(16,19,26,0.48) 0%, rgba(12,15,21,0.40) 55%, rgba(8,10,15,0.58) 100%), url('/assets/admin-bg/dark-facets.jpg')",
+                "linear-gradient(155deg, rgba(16,19,26,0.48) 0%, rgba(12,15,21,0.40) 55%, rgba(8,10,15,0.58) 100%), url('/assets/admin-bg/dark-facets.svg')",
               backgroundSize: 'cover',
               backgroundPosition: 'center',
             }
