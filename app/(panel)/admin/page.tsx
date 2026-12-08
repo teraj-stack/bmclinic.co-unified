@@ -6,6 +6,7 @@ import { listPatientLeads } from '@/lib/patientZoneStore';
 import { getPublicationEffectivenessSnapshot } from '@/lib/publicationAnalyticsStore';
 import { getAutomationSummary } from '@/lib/patientAutomationStore';
 import { processDueVisitReminders } from '@/lib/patientEmailTemplates';
+import AdminRosettesPanel from '@/components/admin/AdminRosettesPanel';
 
 export const dynamic = 'force-dynamic';
 
@@ -75,91 +76,12 @@ export default async function AdminDashboard() {
         <div>
           <h1 className="text-2xl font-semibold text-white">Pulpit Administratora &amp; CMS BM Clinic</h1>
           <p className="text-sm text-slate-300">
-            Wysokokontrastowy panel zarządzania — wszystkie moduły działają zarówno lokalnie, jak i na drugim komputerze.
+            Wszystkie 30 modułów kliniki pogrupowane w 5 interaktywnych rozet (3 u góry + 2 na dole) z przełącznikiem jasnego i ciemnego panelu.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2.5">
-          <a
-            href="/vault/"
-            className="rounded-xl border border-indigo-400/70 bg-indigo-500/25 px-4 py-2.5 text-sm font-bold text-indigo-100 hover:bg-indigo-500/35 transition"
-          >
-            🏛️ Chronos Vault (Kalendarz, Głos &amp; Zadania) ↗
-          </a>
-          <Link
-            href="/admin/holo/1"
-            className="rounded-xl border border-cyan-400/70 bg-cyan-500/25 px-4 py-2.5 text-sm font-bold text-cyan-100 hover:bg-cyan-500/35 transition"
-          >
-            🌐 Centrum Holograficzne 3D (Scena 1 / 2 / 3)
-          </Link>
-          <Link
-            href="/admin/opieka-gojenie"
-            className="rounded-xl border border-emerald-400/70 bg-emerald-500/25 px-4 py-2.5 text-sm font-bold text-emerald-100 hover:bg-emerald-500/35 transition"
-          >
-            😊 Baza 2 · Opieka Pozabiegowa Milenki
-          </Link>
-          <Link
-            href="/admin/artykuly-ai"
-            className="btn-gold rounded-xl px-4 py-2.5 text-sm font-semibold text-black"
-          >
-            ✨ Baza 1 · Artykuły AI (44 frazy)
-          </Link>
-          <a
-            href="/myskincode-tool"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-semibold text-emerald-200"
-          >
-            📱 Baza 3 · MySkinCode QR &amp; Kamera ↗
-          </a>
-          <Link
-            href="/prowadzenie-gojenia"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-semibold text-emerald-100"
-          >
-            🩹 Aplikacja Pacjenta: Spokojne Gojenie ↗
-          </Link>
-          <a
-            href="/lumadepth/"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-semibold text-amber-200"
-          >
-            ✨ Nakładka LumaDepth 3D (/lumadepth/) ↗
-          </a>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a
-            href="/taskkill/index.html?map=scalenie-3016"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
-          >
-            🌿 Drzewo Raportu Wdrożenia ↗
-          </a>
-          <Link
-            href="/?edit=1"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
-          >
-            Edytuj teksty na stronie głównej (Live)
-          </Link>
-          <Link
-            href="/?cms=1"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
-          >
-            Otwórz Szufladę CMS &amp; CLI
-          </Link>
-          <Link
-            href="/admin/magazyn"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
-          >
-            Magazyn &amp; Sklep CML ↗
-          </Link>
-          <Link
-            href="/admin/bezpieczenstwo"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
-          >
-            2FA &amp; Raporty Kliniki ↗
-          </Link>
-          <a
-            href="/superagent"
-            className="metal-chrome-edge rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100"
-          >
-            Superagent AI Safety ↗
-          </a>
-        </div>
       </div>
+
+      <AdminRosettesPanel />
 
       {/* Sekcja Automatycznego Cyklu Mailowego dla Pacjentów */}
       <section className="glass-card p-5 space-y-4 border border-emerald-400/40">
