@@ -122,44 +122,72 @@ async function fetchGoogleSearchConsole() {
     ? [configuredSite]
     : ['sc-domain:bmclinic.co', 'https://www.bmclinic.co/', 'https://bmclinic.co/'];
 
+  type GscRow = { keys?: string[]; clicks?: number; impressions?: number; ctr?: number; position?: number };
+  const quotaProject = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID || '';
+  const authHeaders: Record<string, string> = {
+    Authorization: `Bearer ${accessToken}`,
+    'Content-Type': 'application/json',
+    ...(quotaProject ? { 'X-Goog-User-Project': quotaProject } : {}),
+  };
+
+  async function queryDim(endpoint: string, dim: string, rowLimit: number): Promise<GscRow[]> {
+    const r = await fetch(endpoint, {
+      method: 'POST',
+      headers: authHeaders,
+      body: JSON.stringify({
+        startDate: fmt(startDate),
+        endDate: fmt(endDate),
+        dimensions: [dim],
+        rowLimit,
+      }),
+      signal: AbortSignal.timeout(10000),
+      cache: 'no-store',
+    });
+    if (!r.ok) return [];
+    const j = (await r.json()) as { rows?: GscRow[] };
+    return j.rows || [];
+  }
+
   let lastErr = 'Brak dostępu do usługi bmclinic.co w Google Search Console.';
   for (const siteUrl of candidateSites) {
     try {
       const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
-      const quotaProject = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID || '';
-      const res = await fetch(endpoint, {
+      const probe = await fetch(endpoint, {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-          ...(quotaProject ? { 'X-Goog-User-Project': quotaProject } : {}),
-        },
+        headers: authHeaders,
         body: JSON.stringify({
           startDate: fmt(startDate),
           endDate: fmt(endDate),
           dimensions: ['query'],
-          rowLimit: 12,
+          rowLimit: 15,
         }),
         signal: AbortSignal.timeout(10000),
         cache: 'no-store',
       });
 
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        lastErr = `GSC (${siteUrl}) HTTP ${res.status}: ${errText.slice(0, 140)}`;
+      if (!probe.ok) {
+        const errText = await probe.text().catch(() => '');
+        lastErr = `GSC (${siteUrl}) HTTP ${probe.status}: ${errText.slice(0, 140)}`;
         continue;
       }
 
-      const json = (await res.json()) as {
-        rows?: Array<{ keys?: string[]; clicks?: number; impressions?: number; ctr?: number; position?: number }>;
-      };
-      const rows = json.rows || [];
-      const totalClicks = rows.reduce((sum, r) => sum + (r.clicks || 0), 0);
-      const totalImpressions = rows.reduce((sum, r) => sum + (r.impressions || 0), 0);
+      const qJson = (await probe.json()) as { rows?: GscRow[] };
+      const queryRows = qJson.rows || [];
+
+      const [dateRows, pageRows, deviceRows, countryRows] = await Promise.all([
+        queryDim(endpoint, 'date', 31),
+        queryDim(endpoint, 'page', 12),
+        queryDim(endpoint, 'device', 5),
+        queryDim(endpoint, 'country', 8),
+      ]);
+
+      const aggSource = dateRows.length > 0 ? dateRows : queryRows;
+      const totalClicks = Math.round(aggSource.reduce((sum, r) => sum + (r.clicks || 0), 0));
+      const totalImpressions = Math.round(aggSource.reduce((sum, r) => sum + (r.impressions || 0), 0));
       const avgCtrPct = totalImpressions > 0 ? Number(((totalClicks / totalImpressions) * 100).toFixed(2)) : 0;
       const avgPosition =
-        rows.length > 0
-          ? Number((rows.reduce((sum, r) => sum + (r.position || 0), 0) / rows.length).toFixed(1))
+        aggSource.length > 0
+          ? Number((aggSource.reduce((sum, r) => sum + (r.position || 0), 0) / aggSource.length).toFixed(1))
           : null;
 
       return {
@@ -171,12 +199,39 @@ async function fetchGoogleSearchConsole() {
         totalImpressions,
         avgCtrPct,
         avgPosition,
-        topQueries: rows.slice(0, 10).map((r) => ({
+        dailyTrend: dateRows.map((r) => ({
+          date: r.keys?.[0] || '',
+          clicks: Math.round(r.clicks || 0),
+          impressions: Math.round(r.impressions || 0),
+          ctrPct: Number(((r.ctr || 0) * 100).toFixed(2)),
+          position: Number((r.position || 0).toFixed(1)),
+        })),
+        topQueries: queryRows.slice(0, 15).map((r) => ({
           query: r.keys?.[0] || '',
           clicks: Math.round(r.clicks || 0),
           impressions: Math.round(r.impressions || 0),
-          ctrPct: Number((((r.ctr || 0) * 100)).toFixed(1)),
+          ctrPct: Number(((r.ctr || 0) * 100).toFixed(1)),
           position: Number((r.position || 0).toFixed(1)),
+        })),
+        topPages: pageRows.slice(0, 10).map((r) => ({
+          page: (r.keys?.[0] || '').replace(/^https?:\/\/(www\.)?bmclinic\.co/, '') || '/',
+          clicks: Math.round(r.clicks || 0),
+          impressions: Math.round(r.impressions || 0),
+          ctrPct: Number(((r.ctr || 0) * 100).toFixed(1)),
+          position: Number((r.position || 0).toFixed(1)),
+        })),
+        devices: deviceRows.map((r) => ({
+          device: r.keys?.[0] || 'OTHER',
+          clicks: Math.round(r.clicks || 0),
+          impressions: Math.round(r.impressions || 0),
+          ctrPct: Number(((r.ctr || 0) * 100).toFixed(1)),
+          position: Number((r.position || 0).toFixed(1)),
+        })),
+        countries: countryRows.slice(0, 6).map((r) => ({
+          country: (r.keys?.[0] || '').toUpperCase(),
+          clicks: Math.round(r.clicks || 0),
+          impressions: Math.round(r.impressions || 0),
+          ctrPct: Number(((r.ctr || 0) * 100).toFixed(1)),
         })),
       };
     } catch (err) {

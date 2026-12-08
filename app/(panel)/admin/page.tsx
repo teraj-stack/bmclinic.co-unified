@@ -7,6 +7,7 @@ import { getPublicationEffectivenessSnapshot } from '@/lib/publicationAnalyticsS
 import { getAutomationSummary } from '@/lib/patientAutomationStore';
 import { processDueVisitReminders } from '@/lib/patientEmailTemplates';
 import AdminRosettesPanel from '@/components/admin/AdminRosettesPanel';
+import AdminGscChartsPanel from '@/components/admin/AdminGscChartsPanel';
 
 export const dynamic = 'force-dynamic';
 
@@ -82,6 +83,8 @@ export default async function AdminDashboard() {
       </div>
 
       <AdminRosettesPanel />
+
+      <AdminGscChartsPanel />
 
       {/* Sekcja Automatycznego Cyklu Mailowego dla Pacjentów */}
       <section className="glass-card p-5 space-y-4 border border-emerald-400/40">
