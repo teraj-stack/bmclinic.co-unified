@@ -9,6 +9,7 @@ type RosetteItem = {
   sub: string;
   href: string;
   external?: boolean;
+  variant?: 'pink-heart';
 };
 
 type RosetteGroup = {
@@ -39,7 +40,7 @@ const ROSETTES: RosetteGroup[] = [
       { num: '03', title: 'LumaDepth 3D', sub: 'Nakładka 3D', href: '/lumadepth/', external: true },
       { num: '04', title: 'Skaner 3D', sub: 'DepthSender', href: '/diagnostyka-3d' },
       { num: '05', title: 'Holo Sceny', sub: 'Centrum Holo 1–3', href: '/admin/holo/1' },
-      { num: '06', title: 'Gojenie App', sub: 'Spokojne Gojenie', href: '/prowadzenie-gojenia' },
+      { num: '06', title: 'Gojenie App', sub: 'Spokojne Gojenie', href: '/prowadzenie-gojenia', variant: 'pink-heart' },
     ],
   },
   {
@@ -187,7 +188,17 @@ function rightLitEdges(pts: [number, number][], radii: number[]): { primary80: s
   return { primary80: rightParts.join(' '), secondary20: leftParts.join(' ') };
 }
 
-function PetalIcon({ idx }: { idx: number }) {
+function PetalIcon({ idx, variant }: { idx: number; variant?: 'pink-heart' }) {
+  if (variant === 'pink-heart') {
+    return (
+      <path
+        d="M0,8.2 C-0.5,7.8 -9.5,1.8 -9.5,-3.6 C-9.5,-6.9 -6.9,-9.2 -3.8,-9.2 C-1.9,-9.2 -0.6,-8.2 0,-6.9 C0.6,-8.2 1.9,-9.2 3.8,-9.2 C6.9,-9.2 9.5,-6.9 9.5,-3.6 C9.5,1.8 0.5,7.8 0,8.2 Z"
+        fill="#e11d48"
+        stroke="#be123c"
+        strokeWidth="1.1"
+      />
+    );
+  }
   switch (idx % 6) {
     case 0:
       return (
@@ -347,7 +358,9 @@ function RosetteCard({
       const midY = (Math.min(...pts.map((p) => p[1])) + Math.max(...pts.map((p) => p[1]))) / 2;
       const dTile = polyWithRadii(pts, cornerRadii);
       const { primary80, secondary20 } = rightLitEdges(pts, cornerRadii);
-      return { pts, tx, ty, ix, iy, nx, ny, minX, maxX, midY, dTile, primary80, secondary20, col: LIGHT_GLOWS[i], item: rosette.items[i] };
+      const item = rosette.items[i];
+      const isPink = item.variant === 'pink-heart';
+      return { pts, tx, ty, ix, iy, nx, ny, minX, maxX, midY, dTile, primary80, secondary20, col: isPink ? '#ec4899' : LIGHT_GLOWS[i], isPink, item };
     });
 
     const dHex = hexPath(cx, cy, 66, 6);
@@ -369,10 +382,10 @@ function RosetteCard({
             {petalsData.map((pd, i) => (
               <Fragment key={`grad-${i}`}>
                 <linearGradient id={`surf-${uid}-${i}`} gradientUnits="userSpaceOnUse" x1={pd.maxX} y1={pd.midY - 24} x2={pd.minX} y2={pd.midY + 24}>
-                  <stop offset="0%" stopColor="#ffffff" />
-                  <stop offset="36%" stopColor="#f7fafc" />
-                  <stop offset="76%" stopColor="#e4ecf2" />
-                  <stop offset="100%" stopColor="#d4dfe8" />
+                  <stop offset="0%" stopColor={pd.isPink ? '#fff1f5' : '#ffffff'} />
+                  <stop offset="36%" stopColor={pd.isPink ? '#ffe0eb' : '#f7fafc'} />
+                  <stop offset="76%" stopColor={pd.isPink ? '#fbcfe0' : '#e4ecf2'} />
+                  <stop offset="100%" stopColor={pd.isPink ? '#f5b8cf' : '#d4dfe8'} />
                 </linearGradient>
                 <radialGradient id={`sheen-${uid}-${i}`} gradientUnits="userSpaceOnUse" cx={pd.maxX - 18} cy={pd.midY - 18} r="165">
                   <stop offset="0%" stopColor="#ffffff" stopOpacity="0.88" />
@@ -467,16 +480,16 @@ function RosetteCard({
                 <path className="bm-rim-20" d={pd.secondary20} fill="none" stroke={pd.col} strokeWidth="1" strokeLinecap="round" />
                 <path d={pd.dTile} fill="none" stroke={`url(#rimShade-${uid})`} strokeWidth="1.1" />
 
-                <g transform={`translate(${pd.ix.toFixed(1)}, ${pd.iy.toFixed(1)})`} style={{ color: pd.col }}>
-                  <PetalIcon idx={i} />
+                <g transform={`translate(${pd.ix.toFixed(1)}, ${pd.iy.toFixed(1)}) ${pd.isPink ? 'scale(1.18)' : ''}`} style={{ color: pd.isPink ? '#e11d48' : pd.col }}>
+                  <PetalIcon idx={i} variant={pd.item.variant} />
                 </g>
-                <text x={pd.nx.toFixed(1)} y={(pd.ny + 5).toFixed(1)} textAnchor="middle" fill={pd.col} fontSize="18" fontWeight="800">
+                <text x={pd.nx.toFixed(1)} y={(pd.ny + 5).toFixed(1)} textAnchor="middle" fill={pd.isPink ? '#db2777' : pd.col} fontSize="18" fontWeight="800">
                   {pd.item.num}
                 </text>
-                <text x={pd.tx.toFixed(1)} y={(pd.ty - 3).toFixed(1)} textAnchor="middle" fill="#0f172a" fontSize="15.5" fontWeight="700">
+                <text x={pd.tx.toFixed(1)} y={(pd.ty - 3).toFixed(1)} textAnchor="middle" fill={pd.isPink ? '#831843' : '#0f172a'} fontSize="15.5" fontWeight="700">
                   {pd.item.title}
                 </text>
-                <text x={pd.tx.toFixed(1)} y={(pd.ty + 16).toFixed(1)} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="500">
+                <text x={pd.tx.toFixed(1)} y={(pd.ty + 16).toFixed(1)} textAnchor="middle" fill={pd.isPink ? '#9d174d' : '#475569'} fontSize="12" fontWeight="500">
                   {pd.item.sub}
                 </text>
               </g>
@@ -536,6 +549,11 @@ function RosetteCard({
             <stop offset="48%" stopColor="#2c323e" />
             <stop offset="100%" stopColor="#191d26" />
           </linearGradient>
+          <linearGradient id={`dhexPink-${uid}`} x1="92%" y1="12%" x2="8%" y2="88%">
+            <stop offset="0%" stopColor="#6b2746" />
+            <stop offset="48%" stopColor="#46192e" />
+            <stop offset="100%" stopColor="#270e1a" />
+          </linearGradient>
           <linearGradient id={`dconcave-${uid}`} x1="86%" y1="10%" x2="14%" y2="90%">
             <stop offset="0%" stopColor="#11141b" />
             <stop offset="48%" stopColor="#212631" />
@@ -586,7 +604,8 @@ function RosetteCard({
 
         {hexAngles.map((deg, i) => {
           const item = rosette.items[i];
-          const col = DARK_GLOWS[i];
+          const isPink = item.variant === 'pink-heart';
+          const col = isPink ? '#f472b6' : DARK_GLOWS[i];
           const [px, py] = rotPt(0, -186, deg + 90, cx, cy);
           const dSocket = hexPath(px, py + 5, 102, 15);
           const dTop = hexPath(px, py, 94, 14);
@@ -621,7 +640,7 @@ function RosetteCard({
               <path className="bm-glow-tight" d={dTop} fill="none" stroke={col} strokeWidth="9" transform="translate(3, 1)" filter={`url(#dglow-${uid})`} />
               <path className="bm-edge-80" d={primary80} fill="none" stroke={col} strokeWidth="10" strokeLinecap="round" transform="translate(3, 1)" filter={`url(#dglow-${uid})`} />
               <path className="bm-edge-20" d={secondary20} fill="none" stroke={col} strokeWidth="4" strokeLinecap="round" filter={`url(#dglow-${uid})`} />
-              <path d={dTop} fill={`url(#dhex-${uid})`} stroke={col} strokeOpacity="0.28" strokeWidth="1.3" />
+              <path d={dTop} fill={isPink ? `url(#dhexPink-${uid})` : `url(#dhex-${uid})`} stroke={col} strokeOpacity={isPink ? '0.55' : '0.28'} strokeWidth="1.4" />
               <path d={dTop} fill={`url(#dsheen-${uid})`} />
               <path d={primary80} fill="none" stroke={col} strokeWidth="2.4" strokeLinecap="round" />
               <path d={secondary20} fill="none" stroke={col} strokeOpacity="0.32" strokeWidth="1.2" strokeLinecap="round" />
@@ -636,8 +655,8 @@ function RosetteCard({
               <text x={px.toFixed(1)} y={(py + 18).toFixed(1)} textAnchor="middle" fill="#9aa5b6" fontSize="11.5" fontWeight="500">
                 {item.sub}
               </text>
-              <g transform={`translate(${px.toFixed(1)}, ${(py + 44).toFixed(1)}) scale(0.95)`} style={{ color: col }}>
-                <PetalIcon idx={i} />
+              <g transform={`translate(${px.toFixed(1)}, ${(py + 44).toFixed(1)}) ${isPink ? 'scale(1.18)' : 'scale(0.95)'}`} style={{ color: isPink ? '#ef4444' : col }}>
+                <PetalIcon idx={i} variant={item.variant} />
               </g>
             </g>
           );
@@ -665,7 +684,7 @@ function RosetteCard({
 export default function AdminRosettesPanel() {
   const router = useRouter();
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [lightBg, setLightBg] = useState<'split' | 'facets' | 'silk' | 'clean'>('split');
+  const [lightBg, setLightBg] = useState<'silk' | 'facets' | 'clean'>('silk');
   const [asymmetric, setAsymmetric] = useState(true);
 
   useEffect(() => {
@@ -673,7 +692,7 @@ export default function AdminRosettesPanel() {
       const saved = localStorage.getItem('bm-admin-rosette-theme');
       if (saved === 'light' || saved === 'dark') setTheme(saved);
       const savedBg = localStorage.getItem('bm-admin-rosette-bg');
-      if (savedBg === 'split' || savedBg === 'facets' || savedBg === 'silk' || savedBg === 'clean') setLightBg(savedBg);
+      if (savedBg === 'facets' || savedBg === 'silk' || savedBg === 'clean') setLightBg(savedBg);
     } catch {}
   }, []);
 
@@ -684,7 +703,7 @@ export default function AdminRosettesPanel() {
     } catch {}
   };
 
-  const setAndSaveLightBg = (next: 'split' | 'facets' | 'silk' | 'clean') => {
+  const setAndSaveLightBg = (next: 'silk' | 'facets' | 'clean') => {
     setLightBg(next);
     setAndSaveTheme('light');
     try {
@@ -701,15 +720,7 @@ export default function AdminRosettesPanel() {
   };
 
   const lightBgStyle =
-    theme === 'light' && lightBg === 'split'
-      ? {
-          backgroundImage:
-            "linear-gradient(90deg, transparent 49.85%, rgba(15,23,42,0.18) 50%, transparent 50.15%), linear-gradient(155deg, rgba(255,255,255,0.34) 0%, rgba(244,247,250,0.26) 55%, rgba(226,234,242,0.36) 100%), url('/assets/admin-bg/white-facets.jpg'), url('/assets/admin-bg/white-gold-silk.jpg')",
-          backgroundSize: '100% 100%, 100% 100%, 50% 100%, 50% 100%',
-          backgroundPosition: 'center, center, left top, right top',
-          backgroundRepeat: 'no-repeat',
-        }
-      : theme === 'light' && lightBg !== 'clean'
+    theme === 'light' && lightBg !== 'clean'
         ? {
             backgroundImage: `linear-gradient(155deg, rgba(255,255,255,0.42) 0%, rgba(244,247,250,0.34) 55%, rgba(226,234,242,0.46) 100%), url('${
               lightBg === 'facets' ? '/assets/admin-bg/white-facets.jpg' : '/assets/admin-bg/white-gold-silk.jpg'
@@ -849,13 +860,6 @@ export default function AdminRosettesPanel() {
 
           {theme === 'light' && (
             <div className="inline-flex rounded-xl bg-slate-900/8 p-1 text-xs font-semibold backdrop-blur-sm">
-              <button
-                type="button"
-                onClick={() => setAndSaveLightBg('split')}
-                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'split' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
-              >
-                50/50
-              </button>
               <button
                 type="button"
                 onClick={() => setAndSaveLightBg('facets')}
