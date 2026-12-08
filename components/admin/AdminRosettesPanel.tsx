@@ -84,7 +84,7 @@ const ROSETTES: RosetteGroup[] = [
     mirror: true,
     items: [
       { num: '01', title: 'ZnanyLekarz', sub: 'Terminy i webhooki', href: '/admin/znanylekarz' },
-      { num: '02', title: 'Opieka Milenki', sub: 'Baza 2 · gojenie', href: '/admin/opieka-gojenie' },
+      { num: '02', title: 'Opieka Milenki', sub: 'Baza 2 · gojenie', href: '/admin/opieka-gojenie', variant: 'pink-heart' },
       { num: '03', title: 'Usługi i Cennik', sub: 'Oferta zabiegów', href: '/admin/uslugi' },
       { num: '04', title: 'Lekarze', sub: 'Grafiki i profile', href: '/admin/lekarze' },
       { num: '05', title: 'Zamówienia', sub: 'Płatności P24', href: '/admin/zamowienia' },
