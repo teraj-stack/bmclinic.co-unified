@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { GeminiTriggerButton } from '@/components/ai/GeminiPanelAssistant';
+import { registerGeminiPanelContext, unregisterGeminiPanelContext } from '@/lib/geminiPanelBus';
 import { RefreshCw, TrendingUp, Search, Smartphone, Globe, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
 
 interface DailyPoint {
@@ -117,7 +119,7 @@ export default function AdminGscChartsPanel() {
   const [loading, setLoading] = useState(true);
   const [metric, setMetric] = useState<'clicks' | 'impressions' | 'ctrPct' | 'position'>('clicks');
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const [showPreview, setShowPreview] = useState(true);
+  const [showPreview, setShowPreview] = useState(false);
 
   async function loadGsc() {
     setLoading(true);
@@ -220,6 +222,19 @@ export default function AdminGscChartsPanel() {
     });
   }, [active.devices, totalDeviceClicks]);
 
+  useEffect(() => {
+    const modeLabel = usingPreview ? 'tryb podglądu (dane przykładowe)' : gsc?.connected ? 'dane na żywo GSC' : 'brak danych';
+    const summary = [
+      `Status GSC: ${modeLabel}, site=${gsc?.siteUrl || 'bmclinic.co'}, zakres=${gsc?.dateRange || '28 dni'}`,
+      `KPI: kliknięcia=${active.totalClicks}, wyświetlenia=${active.totalImpressions}, CTR=${active.avgCtrPct}%, śr. pozycja=${active.avgPosition ?? 'brak'}`,
+      `Top zapytania: ${active.topQueries.slice(0, 5).map((q) => `"${q.query}" (${q.clicks} kl., poz. ${q.position})`).join('; ')}`,
+      `Urządzenia: ${active.devices.map((d) => `${d.device} ${d.clicks} kl.`).join(', ')}`,
+      `Top podstrony: ${active.topPages.slice(0, 4).map((p) => `${p.page} (${p.clicks} kl.)`).join(', ')}`,
+    ].join('\n');
+    registerGeminiPanelContext('gsc-charts', 'Google Search Control (6 wykresów)', summary);
+    return () => unregisterGeminiPanelContext('gsc-charts');
+  }, [active, gsc, usingPreview]);
+
   const activePoint = hoveredIdx !== null ? trendPoints[hoveredIdx] : trendPoints[trendPoints.length - 1];
 
   return (
@@ -252,6 +267,10 @@ export default function AdminGscChartsPanel() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <GeminiTriggerButton
+            label="Zapytaj Gemini"
+            prompt="Przeanalizuj 6 wykresów Google Search Control i wskaż 3 najważniejsze wnioski oraz szybkie wygrane SEO."
+          />
           {!hasLiveRows && (
             <button
               type="button"
@@ -263,7 +282,7 @@ export default function AdminGscChartsPanel() {
               }`}
             >
               <Sparkles className="mr-1.5 inline h-3.5 w-3.5" />
-              {usingPreview ? 'Podgląd wykresów (dane przykładowe)' : 'Pokaż podgląd wykresów'}
+              {usingPreview ? 'Wyłącz symulację (pokaż realne dane)' : 'Symulacja układu (demo)'}
             </button>
           )}
           <button

@@ -23,7 +23,7 @@ function b64url(input: Buffer | string): string {
     .replace(/\//g, '_');
 }
 
-async function getGscAccessTokenFromServiceAccount(rawJson: string): Promise<{ token?: string; error?: string }> {
+async function getGscAccessTokenFromServiceAccount(rawJson: string): Promise<{ token?: string; isAuthorizedUser?: boolean; error?: string }> {
   try {
     const parsed = JSON.parse(rawJson) as {
       type?: string;
@@ -53,7 +53,7 @@ async function getGscAccessTokenFromServiceAccount(rawJson: string): Promise<{ t
       if (!res.ok || !data.access_token) {
         return { error: data.error_description || data.error || `Google OAuth Refresh HTTP ${res.status}` };
       }
-      return { token: data.access_token };
+      return { token: data.access_token, isAuthorizedUser: true };
     }
 
     if (!parsed.client_email || !parsed.private_key) {
@@ -105,15 +105,17 @@ async function fetchGoogleSearchConsole() {
   }
 
   let accessToken = staticToken;
+  let useQuotaHeader = false;
   if (!accessToken && saJson) {
     const auth = await getGscAccessTokenFromServiceAccount(saJson);
     if (!auth.token) {
       return { connected: false, reason: auth.error || 'Nie udało się uzyskać tokenu OAuth2 Google.' };
     }
     accessToken = auth.token;
+    useQuotaHeader = Boolean(auth.isAuthorizedUser);
   }
 
-  const endDate = new Date(Date.now() - 86400000 * 2); // GSC ma ok. 2 dni opóźnienia
+  const endDate = new Date(); // dataState: 'all' zwraca też najświeższe niepełne dni z GSC
   const startDate = new Date(endDate.getTime() - 86400000 * 28);
   const fmt = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -127,7 +129,7 @@ async function fetchGoogleSearchConsole() {
   const authHeaders: Record<string, string> = {
     Authorization: `Bearer ${accessToken}`,
     'Content-Type': 'application/json',
-    ...(quotaProject ? { 'X-Goog-User-Project': quotaProject } : {}),
+    ...(useQuotaHeader && quotaProject ? { 'X-Goog-User-Project': quotaProject } : {}),
   };
 
   async function queryDim(endpoint: string, dim: string, rowLimit: number): Promise<GscRow[]> {
@@ -139,6 +141,7 @@ async function fetchGoogleSearchConsole() {
         endDate: fmt(endDate),
         dimensions: [dim],
         rowLimit,
+        dataState: 'all',
       }),
       signal: AbortSignal.timeout(10000),
       cache: 'no-store',
@@ -160,6 +163,7 @@ async function fetchGoogleSearchConsole() {
           endDate: fmt(endDate),
           dimensions: ['query'],
           rowLimit: 15,
+          dataState: 'all',
         }),
         signal: AbortSignal.timeout(10000),
         cache: 'no-store',

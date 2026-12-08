@@ -9,7 +9,7 @@ import { runSuperagentGuard } from '@/lib/superagentEngine';
 import { isGeminiEnabled, openGeminiChatStream } from '@/lib/geminiChatStream';
 
 export async function POST(req: NextRequest) {
-  const denied = await denyUnauthorized('ADMIN');
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
   if (denied) return denied;
 
   try {
@@ -70,9 +70,15 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const contextSummary =
+      typeof body?.context === 'string' ? body.context.trim().slice(0, 2500) : '';
     const ollamaRes = isGeminiEnabled()
-      ? await openGeminiChatStream(messagesInput)
-      : await openOllamaChatStream(messagesInput);
+      ? await openGeminiChatStream(messagesInput, contextSummary)
+      : await openOllamaChatStream(
+          contextSummary
+            ? [{ role: 'user', content: `[Kontekst ekranu]\n${contextSummary}` }, ...messagesInput]
+            : messagesInput
+        );
     if (!ollamaRes.ok || !ollamaRes.body) {
       return NextResponse.json(
         { error: `${isGeminiEnabled() ? 'Gemini' : 'Ollama'} zwróciła HTTP ${ollamaRes.status}` },

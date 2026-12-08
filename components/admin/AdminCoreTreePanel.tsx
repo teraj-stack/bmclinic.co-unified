@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { GeminiTriggerButton } from '@/components/ai/GeminiPanelAssistant';
+import { registerGeminiPanelContext, unregisterGeminiPanelContext } from '@/lib/geminiPanelBus';
 
 export interface LiveCoreMetrics {
   visitsThisWeek: number;
@@ -261,6 +263,15 @@ export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveC
     () => Math.round(params.reduce((acc, p) => acc + p.score, 0) / params.length),
     [params]
   );
+
+  useEffect(() => {
+    const summary = [
+      `Profil: ${profile}, Indeks Rdzenia: ${coreIndex}/100`,
+      ...params.map((p) => `${p.code} ${p.name}: ${p.displayVal} (indeks ${p.score}/100, norma ${p.normMin}-${p.normMax}, ${p.subLabel})`),
+    ].join('\n');
+    registerGeminiPanelContext('core-tree-3d', 'Drzewo Rdzenia 3D', summary);
+    return () => unregisterGeminiPanelContext('core-tree-3d');
+  }, [profile, coreIndex, params]);
 
   // Paint the high-DPI organic luminous tree onto the Retina Canvas whenever palette/profile/hover/resize changes
   useEffect(() => {
@@ -605,8 +616,12 @@ export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveC
           </p>
         </div>
 
-        {/* Profile & Palette Switchers */}
+        {/* Profile & Palette Switchers + Gemini 3D Button */}
         <div className="flex flex-wrap items-center gap-2">
+          <GeminiTriggerButton
+            label="Zapytaj Gemini"
+            prompt="Przeanalizuj aktualne Drzewo Rdzenia 3D (wszystkie 8 parametrów) i powiedz krótko, co wymaga priorytetowej poprawy."
+          />
           <div className="inline-flex rounded-xl border border-white/15 bg-black/35 p-1 text-xs">
             {(
               [

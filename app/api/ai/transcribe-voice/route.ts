@@ -5,7 +5,7 @@ import { GEMINI_MODEL } from '@/lib/geminiChatStream';
 const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
 
 export async function POST(req: NextRequest) {
-  const denied = await denyUnauthorized('ADMIN');
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
   if (denied) return denied;
 
   const apiKey = process.env.GEMINI_API_KEY;

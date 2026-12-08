@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import GeminiPanelAssistant, { GeminiTriggerButton } from '@/components/ai/GeminiPanelAssistant';
 
 export default function AdminShellClient({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -23,6 +24,7 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
         <main className="mx-auto w-full max-w-[1780px] px-2 py-2 sm:px-3.5 sm:py-3">
           {children}
         </main>
+        <GeminiPanelAssistant />
       </div>
     );
   }
@@ -71,6 +73,7 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
             <span className="hidden text-xs text-slate-400 sm:inline font-mono">{pathname}</span>
           </div>
           <div className="flex items-center gap-2 text-xs">
+            <GeminiTriggerButton label="Gemini · Głos" autoSend={false} />
             <Link
               href="/admin/seo-analityka"
               className={`rounded-xl border px-3 py-1.5 font-semibold transition ${
@@ -92,6 +95,7 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
       </header>
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6">{children}</main>
+      <GeminiPanelAssistant />
     </div>
   );
 }
