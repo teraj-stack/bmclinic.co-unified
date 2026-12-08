@@ -18,6 +18,33 @@ export interface SpecialtyDevicesGroup {
   devices: DeviceMetricRow[];
 }
 
+export interface WarsawDistrictRow {
+  district: string;
+  clicks: number;
+  impressions: number;
+  ctrPct: number;
+}
+
+const WARSAW_DISTRICTS: Array<{ label: string; regex: RegExp }> = [
+  { label: 'Praga-Północ (Targowa 44)', regex: /praga|targow/i },
+  { label: 'Śródmieście', regex: /srodmiesci|śródmieści|centrum/i },
+  { label: 'Mokotów', regex: /mokotow|mokotów/i },
+  { label: 'Wola', regex: /\bwol[iaąe]\b|wola/i },
+  { label: 'Ursynów', regex: /ursynow|ursynów/i },
+  { label: 'Wilanów', regex: /wilanow|wilanów/i },
+  { label: 'Bemowo', regex: /bemow/i },
+  { label: 'Żoliborz / Bielany', regex: /zoliborz|żoliborz|bielan/i },
+];
+
+export function buildEmptyWarsawDistricts(): WarsawDistrictRow[] {
+  return WARSAW_DISTRICTS.map((d) => ({
+    district: d.label,
+    clicks: 0,
+    impressions: 0,
+    ctrPct: 0,
+  }));
+}
+
 export const SPECIALTY_META: Array<{ key: SpecialtyKey; label: string }> = [
   { key: 'proktologia', label: 'Proktologia' },
   { key: 'flebologia', label: 'Flebologia' },
@@ -134,6 +161,7 @@ export async function fetchGoogleSearchConsole() {
       connected: false,
       reason: 'Dodaj zmienną GSC_SERVICE_ACCOUNT_JSON w Vercel i przypisz client_email w Google Search Console dla bmclinic.co.',
       devicesBySpecialty: buildEmptyDevicesBySpecialty(),
+      warsawDistricts: buildEmptyWarsawDistricts(),
     };
   }
 
@@ -146,6 +174,7 @@ export async function fetchGoogleSearchConsole() {
         connected: false,
         reason: auth.error || 'Nie udało się uzyskać tokenu OAuth2 Google.',
         devicesBySpecialty: buildEmptyDevicesBySpecialty(),
+        warsawDistricts: buildEmptyWarsawDistricts(),
       };
     }
     accessToken = auth.token;
@@ -215,13 +244,36 @@ export async function fetchGoogleSearchConsole() {
       const qJson = (await probe.json()) as { rows?: GscRow[] };
       const queryRows = qJson.rows || [];
 
-      const [dateRows, pageRows, deviceRows, countryRows, pageDeviceRows] = await Promise.all([
+      const [dateRows, pageRows, deviceRows, countryRows, pageDeviceRows, districtQueryRows] = await Promise.all([
         queryDims(endpoint, ['date'], 31),
         queryDims(endpoint, ['page'], 12),
         queryDims(endpoint, ['device'], 5),
         queryDims(endpoint, ['country'], 8),
         queryDims(endpoint, ['page', 'device'], 400),
+        queryDims(endpoint, ['query'], 250),
       ]);
+
+      const districtMap = new Map<string, { clicks: number; impressions: number }>();
+      for (const d of WARSAW_DISTRICTS) districtMap.set(d.label, { clicks: 0, impressions: 0 });
+      for (const row of [...districtQueryRows, ...pageRows]) {
+        const text = row.keys?.[0] || '';
+        for (const d of WARSAW_DISTRICTS) {
+          if (d.regex.test(text)) {
+            const cur = districtMap.get(d.label)!;
+            cur.clicks += Math.round(row.clicks || 0);
+            cur.impressions += Math.round(row.impressions || 0);
+          }
+        }
+      }
+      const warsawDistricts: WarsawDistrictRow[] = WARSAW_DISTRICTS.map((d) => {
+        const cur = districtMap.get(d.label)!;
+        return {
+          district: d.label,
+          clicks: cur.clicks,
+          impressions: cur.impressions,
+          ctrPct: cur.impressions > 0 ? Number(((cur.clicks / cur.impressions) * 100).toFixed(1)) : 0,
+        };
+      });
 
       const aggSource = dateRows.length > 0 ? dateRows : queryRows;
       const totalClicks = Math.round(aggSource.reduce((sum, r) => sum + (r.clicks || 0), 0));
@@ -316,6 +368,7 @@ export async function fetchGoogleSearchConsole() {
           position: Number((r.position || 0).toFixed(1)),
         })),
         devicesBySpecialty,
+        warsawDistricts,
         countries: countryRows.slice(0, 6).map((r) => ({
           country: (r.keys?.[0] || '').toUpperCase(),
           clicks: Math.round(r.clicks || 0),
@@ -328,5 +381,5 @@ export async function fetchGoogleSearchConsole() {
     }
   }
 
-  return { connected: false, reason: lastErr, devicesBySpecialty: buildEmptyDevicesBySpecialty() };
+  return { connected: false, reason: lastErr, devicesBySpecialty: buildEmptyDevicesBySpecialty(), warsawDistricts: buildEmptyWarsawDistricts() };
 }

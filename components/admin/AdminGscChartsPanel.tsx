@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RefreshCw, TrendingUp, Search, Smartphone, PieChart, CheckCircle2, AlertCircle, Bell } from 'lucide-react';
+import { RefreshCw, TrendingUp, Search, Smartphone, PieChart, MapPin, CheckCircle2, AlertCircle, Bell } from 'lucide-react';
 import { GeminiTriggerButton } from '@/components/ai/GeminiPanelAssistant';
 import { openGeminiAssistant, registerGeminiPanelContext, subscribeGeminiAction, unregisterGeminiPanelContext } from '@/lib/geminiPanelBus';
 
@@ -33,6 +33,13 @@ interface DeviceRow {
   ctrPct: number;
   position: number;
 }
+interface WarsawDistrictRow {
+  district: string;
+  clicks: number;
+  impressions: number;
+  ctrPct: number;
+}
+
 interface SpecialtyDevicesGroup {
   key: 'proktologia' | 'flebologia' | 'chirurgia' | 'estetyka';
   label: string;
@@ -56,6 +63,7 @@ interface GscPayload {
   topPages?: PageRow[];
   devices?: DeviceRow[];
   devicesBySpecialty?: SpecialtyDevicesGroup[];
+  warsawDistricts?: WarsawDistrictRow[];
 }
 
 const DEVICE_COLORS: Record<string, string> = {
@@ -191,6 +199,19 @@ export default function AdminGscChartsPanel() {
         (q) => !excludedQueries.some((ex) => q.query.toLowerCase().includes(ex))
       ),
       topPages: gsc?.topPages ?? [],
+      warsawDistricts:
+        gsc?.warsawDistricts && gsc.warsawDistricts.length > 0
+          ? gsc.warsawDistricts
+          : [
+              { district: 'Praga-Północ (Targowa 44)', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Śródmieście', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Mokotów', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Wola', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Ursynów', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Wilanów', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Bemowo', clicks: 0, impressions: 0, ctrPct: 0 },
+              { district: 'Żoliborz / Bielany', clicks: 0, impressions: 0, ctrPct: 0 },
+            ],
       devices:
         liveDevices.length > 0
           ? liveDevices
@@ -325,6 +346,7 @@ export default function AdminGscChartsPanel() {
       active.topPages.length > 0
         ? `Top podstrony: ${active.topPages.slice(0, 4).map((p) => `${p.page} (${p.clicks} kl.)`).join(', ')}`
         : 'Top podstrony: 0',
+      `Dzielnice Warszawy: ${active.warsawDistricts.map((d) => `${d.district} (${d.clicks}kl/${d.impressions}wyśw)`).join(', ')}`,
     ].join('\n');
     registerGeminiPanelContext('gsc-charts', 'Google Search Control (dane realne)', summary);
     return () => unregisterGeminiPanelContext('gsc-charts');
@@ -750,6 +772,34 @@ export default function AdminGscChartsPanel() {
             })()}
           </div>
         )}
+      </div>
+      {/* Chart 6: Dzielnice Warszawy (lokalne planowanie gabinetów) */}
+      <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 text-emerald-400" />
+            <h3 className="text-sm font-semibold text-white">
+              6. Dzielnice Warszawy (zainteresowanie lokalne)
+            </h3>
+          </div>
+          <span className="text-[11px] text-slate-400">
+            Zliczane z lokalnych zapytań i podstron w Google Search Console (pomoc przy planowaniu miejsc przyjęć)
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+          {active.warsawDistricts.map((d) => (
+            <div
+              key={d.district}
+              className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2.5"
+            >
+              <span className="truncate font-medium text-slate-200">{d.district}</span>
+              <span className="shrink-0 font-mono text-slate-300">
+                <strong className="text-emerald-300">{d.clicks}</strong> kl. · {d.impressions} wyśw.
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
