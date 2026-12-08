@@ -1,0 +1,54 @@
+# Firebase App Hosting configuration for BM Clinic
+runConfig:
+  cpu: 1
+  memoryMiB: 1024
+  minInstances: 0
+  maxInstances: 10
+  concurrency: 80
+
+env:
+  - variable: NEXT_PUBLIC_BASE_URL
+    value: https://bmclinic-web--robotic-tract-515115-n9.europe-west4.hosted.app
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXTAUTH_URL
+    value: https://bmclinic-web--robotic-tract-515115-n9.europe-west4.hosted.app
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXTAUTH_SECRET
+    secret: nextauth-secret
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: AIzaSyBjpB8caiAMYYX0nDTThgoqchRZolIBKp8
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: robotic-tract-515115-n9.firebaseapp.com
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: robotic-tract-515115-n9
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    value: robotic-tract-515115-n9.firebasestorage.app
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    value: "359720064494"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: 1:359720064494:web:4cd7cd5694e36f0a1d6aff
+    availability:
+      - BUILD
+      - RUNTIME

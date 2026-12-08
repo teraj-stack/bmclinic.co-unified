@@ -1,0 +1,40 @@
+{
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "BM Clinic",
+        "supportEmail": "mlasers0110@gmail.com",
+        "authorizedRedirectUris": [
+          "https://robotic-tract-515115-n9.firebaseapp.com/__/auth/handler",
+          "https://bmclinic-web--robotic-tract-515115-n9.europe-west4.hosted.app",
+          "http://localhost"
+        ]
+      }
+    }
+  },
+  "apphosting": {
+    "backendId": "bmclinic-web",
+    "rootDir": "/",
+    "ignore": [
+      "node_modules",
+      "**/node_modules",
+      ".git",
+      ".next",
+      "**/.next",
+      ".vercel",
+      ".cache",
+      ".env",
+      ".env.*",
+      "chronos-vault-module/public",
+      "modules/myskincode-cdss/public",
+      "taskkill-assets",
+      "ios",
+      "refs",
+      "docs",
+      "tsconfig.tsbuildinfo",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "functions"
+    ]
+  }
+}

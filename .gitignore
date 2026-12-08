@@ -69,3 +69,7 @@ release/
 chronos-vault-module/data/voice-notes/
 data/voice-notes/
 *.gguf
+
+# Firebase CLI debug logs
+firebase-debug.log
+firebase-debug.*.log
