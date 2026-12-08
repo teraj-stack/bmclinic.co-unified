@@ -94,12 +94,12 @@ interface GscPayload {
 }
 
 const DEVICE_COLORS: Record<string, string> = {
-  MOBILE: '#14b8a6',
-  DESKTOP: '#3b82f6',
-  TABLET: '#a855f7',
+  MOBILE: '#e7c667',
+  DESKTOP: '#94a3b8',
+  TABLET: '#a98221',
 };
 
-const PAGE_PIE_COLORS = ['#14b8a6', '#38bdf8', '#f59e0b', '#a855f7', '#fb7185', '#22c55e'];
+const PAGE_PIE_COLORS = ['#e7c667', '#c89f37', '#94a3b8', '#8b6d29', '#cbd5e1', '#64748b'];
 
 const LAST_SEEN_KEY = 'bm_gsc_last_seen_traffic_v1';
 const EXCLUDED_QUERIES_KEY = 'bm_gsc_excluded_queries_v1';
@@ -408,7 +408,7 @@ export default function AdminGscChartsPanel() {
   const activePoint = hoveredIdx !== null ? trendPoints[hoveredIdx] : trendPoints[trendPoints.length - 1];
 
   return (
-    <section className="rounded-3xl border border-[#d4af37]/30 bg-[#121620] p-5 sm:p-6 text-slate-100 shadow-2xl space-y-6">
+    <section className="shop-stage-bg rounded-3xl p-5 sm:p-6 text-[#f1f3f5] space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -445,7 +445,7 @@ export default function AdminGscChartsPanel() {
             type="button"
             disabled={loading}
             onClick={() => void loadGsc()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 disabled:opacity-50"
+            className="shop-alu-btn inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Odśwież z Google
@@ -459,8 +459,8 @@ export default function AdminGscChartsPanel() {
           <span>{geminiAlertNote}</span>
         </div>
       ) : (
-        <div className="flex items-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-4 py-2.5 text-xs text-cyan-100">
-          <Bell className="h-4 w-4 shrink-0 text-cyan-300" />
+        <div className="shop-alu-inset flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs text-slate-200">
+          <Bell className="h-4 w-4 shrink-0 text-[#e7c667]" />
           <span>
             <strong>Monitoring Gemini aktywny:</strong> wszystkie poniższe wskaźniki pokazują wyłącznie prawdziwe dane z Google Search Console (aktualnie {active.totalImpressions} wyświetleń i {active.totalClicks} kliknięć). Gdy pojawią się pierwsze realne wejścia, Gemini automatycznie wyświetli i odczyta powiadomienie.
           </span>
@@ -469,40 +469,40 @@ export default function AdminGscChartsPanel() {
 
       {/* 4 KPI summary cards (100% real values — 0 when no traffic yet) */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-xs text-slate-400">Kliknięcia (28 dni)</p>
-          <p className="mt-1 text-2xl font-bold text-teal-300">{active.totalClicks.toLocaleString('pl-PL')}</p>
+        <div className="shop-alu-card rounded-2xl p-4">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-slate-400">Kliknięcia (28 dni)</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#e7c667]">{active.totalClicks.toLocaleString('pl-PL')}</p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-xs text-slate-400">Wyświetlenia (28 dni)</p>
-          <p className="mt-1 text-2xl font-bold text-sky-300">{active.totalImpressions.toLocaleString('pl-PL')}</p>
+        <div className="shop-alu-card rounded-2xl p-4">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-slate-400">Wyświetlenia (28 dni)</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-100">{active.totalImpressions.toLocaleString('pl-PL')}</p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-xs text-slate-400">Średni CTR</p>
-          <p className="mt-1 text-2xl font-bold text-amber-300">{active.avgCtrPct}%</p>
+        <div className="shop-alu-card rounded-2xl p-4">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-slate-400">Średni CTR</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#e7c667]">{active.avgCtrPct}%</p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-xs text-slate-400">Średnia pozycja</p>
-          <p className="mt-1 text-2xl font-bold text-violet-300">{active.avgPosition}</p>
+        <div className="shop-alu-card rounded-2xl p-4">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-slate-400">Średnia pozycja</p>
+          <p className="mt-1.5 text-2xl font-bold text-slate-200">{active.avgPosition}</p>
         </div>
       </div>
 
       {/* Chart 1: 28-day Area/Line trend */}
-      <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5">
+      <div className="shop-alu-card rounded-2xl p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-teal-400" />
+            <TrendingUp className="h-4 w-4 text-[#e7c667]" />
             <h3 className="text-sm font-semibold text-white">1. Trend dzienny (28 dni)</h3>
             {activePoint && (
-              <span className="rounded-lg bg-white/8 px-2.5 py-0.5 text-xs text-slate-300">
+              <span className="shop-alu-inset rounded-lg px-2.5 py-0.5 text-xs text-slate-300">
                 {activePoint.date}: <strong className="text-white">{activePoint.clicks}</strong> kl. ·{' '}
-                <strong className="text-sky-300">{activePoint.impressions}</strong> wyśw. · CTR{' '}
-                <strong className="text-amber-300">{activePoint.ctrPct}%</strong> · poz.{' '}
-                <strong className="text-violet-300">{activePoint.position}</strong>
+                <strong className="text-slate-100">{activePoint.impressions}</strong> wyśw. · CTR{' '}
+                <strong className="text-[#e7c667]">{activePoint.ctrPct}%</strong> · poz.{' '}
+                <strong className="text-slate-200">{activePoint.position}</strong>
               </span>
             )}
           </div>
-          <div className="inline-flex rounded-xl bg-white/5 p-1 text-xs font-semibold">
+          <div className="shop-alu-inset inline-flex rounded-xl p-1 text-xs font-semibold">
             {(
               [
                 ['clicks', 'Kliknięcia'],
@@ -515,7 +515,7 @@ export default function AdminGscChartsPanel() {
                 key={k}
                 type="button"
                 onClick={() => setMetric(k)}
-                className={`rounded-lg px-2.5 py-1 transition ${metric === k ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-white'}`}
+                className={`rounded-lg px-2.5 py-1 transition ${metric === k ? 'shop-gold-cta text-[#14120d]' : 'text-slate-400 hover:text-[#f0cf7b]'}`}
               >
                 {label}
               </button>
@@ -525,11 +525,23 @@ export default function AdminGscChartsPanel() {
 
         <svg viewBox={`0 0 ${chartW} ${chartH}`} className="h-52 w-full overflow-visible">
           <defs>
+            <linearGradient id="gscPanelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#080b12" stopOpacity="0.95" />
+              <stop offset="55%" stopColor="#05070c" stopOpacity="0.98" />
+              <stop offset="100%" stopColor="#0d111a" stopOpacity="0.95" />
+            </linearGradient>
             <linearGradient id="gscAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#e7c667" stopOpacity="0.42" />
+              <stop offset="55%" stopColor="#c89f37" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#05080e" stopOpacity="0.0" />
+            </linearGradient>
+            <linearGradient id="gscLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#c89f37" />
+              <stop offset="50%" stopColor="#e7c667" />
+              <stop offset="100%" stopColor="#f3dc92" />
             </linearGradient>
           </defs>
+          <rect x={padL} y={padT} width={innerW} height={innerH} rx="10" fill="url(#gscPanelBg)" stroke="rgba(212,175,55,0.16)" />
           {[0, 0.25, 0.5, 0.75, 1].map((t, idx) => {
             const y = padT + t * innerH;
             const labelVal =
@@ -542,7 +554,7 @@ export default function AdminGscChartsPanel() {
                   : Math.round(maxVal * (1 - t));
             return (
               <g key={idx}>
-                <line x1={padL} y1={y} x2={chartW - padR} y2={y} stroke="rgba(255,255,255,0.07)" strokeDasharray="3 4" />
+                <line x1={padL} y1={y} x2={chartW - padR} y2={y} stroke="rgba(212,175,55,0.10)" strokeDasharray="3 4" />
                 <text x={padL - 8} y={y + 4} textAnchor="end" fill="#64748b" fontSize="10">
                   {labelVal}
                 </text>
@@ -550,10 +562,10 @@ export default function AdminGscChartsPanel() {
             );
           })}
           {areaPath && <path d={areaPath} fill="url(#gscAreaGrad)" />}
-          {linePath && <path d={linePath} fill="none" stroke="#2dd4bf" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />}
+          {linePath && <path d={linePath} fill="none" stroke="url(#gscLineGrad)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />}
           {trendPoints.map((pt, i) => (
             <g key={pt.date} onMouseEnter={() => setHoveredIdx(i)} onMouseLeave={() => setHoveredIdx(null)} className="cursor-pointer">
-              <circle cx={pt.x} cy={pt.y} r={hoveredIdx === i ? 5.5 : 3} fill={hoveredIdx === i ? '#facc15' : '#2dd4bf'} />
+              <circle cx={pt.x} cy={pt.y} r={hoveredIdx === i ? 5.5 : 3} fill={hoveredIdx === i ? '#f8e49c' : '#e7c667'} />
               <circle cx={pt.x} cy={pt.y} r="12" fill="transparent" />
               {i % 6 === 0 && (
                 <text x={pt.x} y={chartH - 6} textAnchor="middle" fill="#64748b" fontSize="10">
@@ -567,13 +579,13 @@ export default function AdminGscChartsPanel() {
 
       {/* Row 2: Top Queries Bar Chart + SEO Opportunity Scatter Matrix */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-3">
+        <div className="shop-alu-card rounded-2xl p-4 sm:p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <Search className="h-4 w-4 text-amber-400" />
+            <Search className="h-4 w-4 text-[#e7c667]" />
             <h3 className="text-sm font-semibold text-white">2. Top zapytania SEO (kliknięcia, CTR i pozycja)</h3>
           </div>
           {active.topQueries.length === 0 ? (
-            <div className="flex h-44 flex-col items-center justify-center rounded-xl border border-dashed border-white/10 text-center text-xs text-slate-400">
+            <div className="shop-alu-inset flex h-44 flex-col items-center justify-center rounded-xl text-center text-xs text-slate-400">
               <p className="text-lg font-bold text-slate-200">0</p>
               <p className="mt-1">Brak zarejestrowanych zapytań w Google Search Console</p>
             </div>
@@ -581,7 +593,7 @@ export default function AdminGscChartsPanel() {
             <div className="space-y-2.5">
               {active.topQueries.slice(0, 8).map((q) => {
                 const barPct = Math.max(6, Math.round((q.impressions / maxQueryImp) * 100));
-                const posColor = q.position <= 3.5 ? 'text-amber-300 bg-amber-400/15' : q.position <= 10 ? 'text-teal-300 bg-teal-400/15' : 'text-sky-300 bg-sky-400/15';
+                const posColor = q.position <= 3.5 ? 'text-[#e7c667] bg-[#d4af37]/15 border border-[#d4af37]/30' : q.position <= 10 ? 'text-slate-100 bg-white/10 border border-white/15' : 'text-slate-300 bg-white/5 border border-white/10';
                 return (
                   <div key={q.query} className="space-y-1">
                     <div className="flex items-center justify-between gap-2 text-xs">
@@ -591,8 +603,8 @@ export default function AdminGscChartsPanel() {
                         <span className={`rounded-md px-1.5 py-0.5 font-semibold ${posColor}`}>#{q.position}</span>
                       </div>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-white/6">
-                      <div className="h-full rounded-full bg-gradient-to-r from-teal-400 via-sky-400 to-violet-400" style={{ width: `${barPct}%` }} />
+                    <div className="h-2 w-full overflow-hidden rounded-full border border-[#d4af37]/15 bg-[#05080e]">
+                      <div className="h-full rounded-full bg-gradient-to-r from-[#a98221] via-[#e7c667] to-[#cbd5e1]" style={{ width: `${barPct}%` }} />
                     </div>
                   </div>
                 );
@@ -602,13 +614,20 @@ export default function AdminGscChartsPanel() {
         </div>
 
         {/* Chart 3: Opportunity Bubble Matrix (Position vs Impressions) */}
-        <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-3">
+        <div className="shop-alu-card rounded-2xl p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-white">3. Macierz Szans SEO (Pozycja vs Wyświetlenia)</h3>
-            <span className="text-[11px] text-amber-300">Strefa szybkich wzrostów: poz. 4–12</span>
+            <span className="text-[11px] text-[#e7c667]">Strefa szybkich wzrostów: poz. 4–12</span>
           </div>
           <svg viewBox="0 0 420 225" className="h-56 w-full">
-            <rect x="115" y="16" width="175" height="105" rx="8" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.28)" strokeDasharray="4 4" />
+            <defs>
+              <linearGradient id="gscMatrixBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#070a11" />
+                <stop offset="100%" stopColor="#03050a" />
+              </linearGradient>
+            </defs>
+            <rect x="42" y="14" width="362" height="178" rx="10" fill="url(#gscMatrixBg)" stroke="rgba(212,175,55,0.18)" />
+            <rect x="115" y="16" width="175" height="105" rx="8" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.34)" strokeDasharray="4 4" />
             <text x="202" y="32" textAnchor="middle" fill="#e7c667" fontSize="9.5">Szybkie wygrane (dużo wyświetleń, poz. 4–12)</text>
             <line x1="42" y1="192" x2="404" y2="192" stroke="rgba(255,255,255,0.18)" />
             <line x1="42" y1="14" x2="42" y2="192" stroke="rgba(255,255,255,0.18)" />
@@ -623,7 +642,7 @@ export default function AdminGscChartsPanel() {
                 const bx = 46 + (Math.min(15, Math.max(1, q.position)) / 15) * 348;
                 const by = 186 - (q.impressions / maxQueryImp) * 158;
                 const br = Math.max(6, Math.min(18, 5 + (q.clicks / Math.max(1, active.totalClicks)) * 60));
-                const fill = q.position <= 3.5 ? '#f59e0b' : q.position <= 10 ? '#14b8a6' : '#818cf8';
+                const fill = q.position <= 3.5 ? '#e7c667' : q.position <= 10 ? '#c89f37' : '#94a3b8';
                 return (
                   <g key={q.query}>
                     <circle cx={bx} cy={by} r={br} fill={fill} fillOpacity="0.32" stroke={fill} strokeWidth="1.6" />
@@ -639,16 +658,16 @@ export default function AdminGscChartsPanel() {
       </div>
 
       {/* Chart 4: 4 separate Device Donut Charts — 1 per sub-specialty */}
-      <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-4">
+      <div className="shop-alu-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Smartphone className="h-4 w-4 text-sky-400" />
+            <Smartphone className="h-4 w-4 text-[#e7c667]" />
             <h3 className="text-sm font-semibold text-white">
               4. Urządzenia wg podspecjalizacji (Mobile / Desktop / Tablet)
             </h3>
           </div>
           <span className="text-[11px] text-slate-400">
-            4 osobne wykresy do planowania materiałów pacjentek · Raport 07:00 → kontakt@bmclinic.co
+            4 osobne wykresy do planowania materiałów pacjentek · Raport 07:00 → kontakt@bmclinic.co, milenka@bmclinic.co
           </span>
         </div>
 
@@ -674,7 +693,7 @@ export default function AdminGscChartsPanel() {
             return (
               <div
                 key={sp.key}
-                className="rounded-xl border border-white/8 bg-white/[0.02] p-3.5 space-y-3"
+                className="shop-alu-inset rounded-xl p-3.5 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-semibold text-white">{sp.label}</p>
@@ -690,7 +709,7 @@ export default function AdminGscChartsPanel() {
                       cy="56"
                       r={r}
                       fill="none"
-                      stroke="rgba(255,255,255,0.07)"
+                      stroke="rgba(212,175,55,0.12)"
                       strokeWidth="12"
                     />
                     {segs.map((seg) => (
@@ -732,19 +751,19 @@ export default function AdminGscChartsPanel() {
       </div>
 
       {/* Chart 5: Top podstrony BM Clinic — Wykres kołowy */}
-      <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-4">
+      <div className="shop-alu-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <PieChart className="h-4 w-4 text-amber-400" />
+            <PieChart className="h-4 w-4 text-[#e7c667]" />
             <h3 className="text-sm font-semibold text-white">5. Top podstrony BM Clinic (wykres kołowy)</h3>
           </div>
           <span className="text-[11px] text-slate-400">Udział kliknięć wg podstron serwisu</span>
         </div>
 
         {active.topPages.length === 0 ? (
-          <div className="flex flex-col sm:flex-row items-center gap-6 rounded-xl border border-dashed border-white/10 p-5">
+          <div className="shop-alu-inset flex flex-col sm:flex-row items-center gap-6 rounded-xl p-5">
             <svg viewBox="0 0 140 140" className="h-32 w-32 shrink-0 -rotate-90">
-              <circle cx="70" cy="70" r="48" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="28" />
+              <circle cx="70" cy="70" r="48" fill="none" stroke="rgba(212,175,55,0.14)" strokeWidth="28" />
               <text
                 x="70"
                 y="75"
@@ -789,7 +808,7 @@ export default function AdminGscChartsPanel() {
               return (
                 <>
                   <svg viewBox="0 0 140 140" className="h-36 w-36 shrink-0 -rotate-90">
-                    <circle cx="70" cy="70" r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="28" />
+                    <circle cx="70" cy="70" r={r} fill="none" stroke="rgba(212,175,55,0.12)" strokeWidth="28" />
                     {pieSegs.map((seg) => (
                       <circle
                         key={seg.page}
@@ -808,7 +827,7 @@ export default function AdminGscChartsPanel() {
                     {pieSegs.map((seg) => (
                       <div
                         key={seg.page}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2"
+                        className="shop-alu-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: seg.color }} />
@@ -827,10 +846,10 @@ export default function AdminGscChartsPanel() {
         )}
       </div>
       {/* Chart 6: Dzielnice Warszawy (lokalne planowanie gabinetów) */}
-      <div className="rounded-2xl border border-white/10 bg-[#0d1018] p-4 sm:p-5 space-y-3">
+      <div className="shop-alu-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-emerald-400" />
+            <MapPin className="h-4 w-4 text-[#e7c667]" />
             <h3 className="text-sm font-semibold text-white">
               6. Dzielnice Warszawy (zainteresowanie lokalne)
             </h3>
@@ -844,19 +863,19 @@ export default function AdminGscChartsPanel() {
           {active.warsawDistricts.map((d) => (
             <div
               key={d.district}
-              className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2.5"
+              className="shop-alu-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2.5"
             >
               <span className="truncate font-medium text-slate-200">{d.district}</span>
               <span className="shrink-0 font-mono text-slate-300">
-                <strong className="text-emerald-300">{d.clicks}</strong> kl. · {d.impressions} wyśw.
+                <strong className="text-[#e7c667]">{d.clicks}</strong> kl. · {d.impressions} wyśw.
               </span>
             </div>
           ))}
         </div>
 
-        <div className="mt-4 border-t border-white/10 pt-3">
+        <div className="mt-4 border-t border-[#d4af37]/20 pt-3">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-sky-300">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#e7c667]">
               Pod Warszawą (klastry do ~20 km wokół Warszawy)
             </h4>
             <span className="text-[11px] text-slate-400">
@@ -867,11 +886,11 @@ export default function AdminGscChartsPanel() {
             {active.warsawSuburbs.map((d) => (
               <div
                 key={d.district}
-                className="flex items-center justify-between gap-2 rounded-xl border border-sky-400/15 bg-sky-500/[0.04] px-3 py-2.5"
+                className="shop-alu-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2.5"
               >
                 <span className="truncate font-medium text-slate-200">{d.district}</span>
                 <span className="shrink-0 font-mono text-slate-300">
-                  <strong className="text-sky-300">{d.clicks}</strong> kl. · {d.impressions} wyśw.
+                  <strong className="text-slate-100">{d.clicks}</strong> kl. · {d.impressions} wyśw.
                 </span>
               </div>
             ))}
@@ -880,17 +899,17 @@ export default function AdminGscChartsPanel() {
       </div>
 
       {/* Chart 7: Wizyty ZnanyLekarz.pl ↔ Google Search Control */}
-      <div className="rounded-2xl border border-teal-400/20 bg-[#0d1419] p-4 sm:p-5 space-y-4">
+      <div className="shop-alu-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <CalendarCheck2 className="h-4 w-4 text-teal-400" />
+            <CalendarCheck2 className="h-4 w-4 text-[#e7c667]" />
             <h3 className="text-sm font-semibold text-white">
               7. Rezerwacje ZnanyLekarz.pl ↔ Google Search Control
             </h3>
           </div>
           <Link
             href="/admin/znanylekarz"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-teal-400/35 bg-teal-500/10 px-3 py-1.5 text-[11px] font-semibold text-teal-200 hover:bg-teal-500/20"
+            className="shop-alu-btn inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition"
           >
             Konfiguracja ZnanyLekarz (ID i webhooki) ↗
           </Link>
@@ -912,23 +931,23 @@ export default function AdminGscChartsPanel() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 text-xs">
-          <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+          <div className="shop-alu-inset rounded-xl px-3 py-2.5">
             <div className="text-[11px] text-slate-400">Potwierdzone (28 dni)</div>
-            <div className="mt-1 text-lg font-bold text-teal-300">{zlSummary?.last28dConfirmed ?? 0}</div>
+            <div className="mt-1 text-lg font-bold text-[#e7c667]">{zlSummary?.last28dConfirmed ?? 0}</div>
           </div>
-          <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+          <div className="shop-alu-inset rounded-xl px-3 py-2.5">
             <div className="text-[11px] text-slate-400">Potwierdzone (7 dni)</div>
-            <div className="mt-1 text-lg font-bold text-emerald-300">{zlSummary?.last7dConfirmed ?? 0}</div>
+            <div className="mt-1 text-lg font-bold text-slate-100">{zlSummary?.last7dConfirmed ?? 0}</div>
           </div>
-          <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+          <div className="shop-alu-inset rounded-xl px-3 py-2.5">
             <div className="text-[11px] text-slate-400">Przesunięte / Odwołane</div>
             <div className="mt-1 text-lg font-bold text-slate-200">
               {zlSummary?.movedCount ?? 0} / {zlSummary?.cancelledCount ?? 0}
             </div>
           </div>
-          <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+          <div className="shop-alu-inset rounded-xl px-3 py-2.5">
             <div className="text-[11px] text-slate-400">Konwersja GSC → Wizyta</div>
-            <div className="mt-1 text-lg font-bold text-sky-300">
+            <div className="mt-1 text-lg font-bold text-[#e7c667]">
               {active.totalClicks > 0 && zlSummary
                 ? `${((zlSummary.last28dConfirmed / active.totalClicks) * 100).toFixed(1)}%`
                 : '0.0%'}
@@ -946,10 +965,10 @@ export default function AdminGscChartsPanel() {
           ]).map((sp) => (
             <div
               key={sp.key}
-              className="flex items-center justify-between gap-2 rounded-xl border border-teal-400/15 bg-teal-500/[0.04] px-3 py-2"
+              className="shop-alu-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2"
             >
               <span className="truncate font-medium text-slate-200">{sp.label}</span>
-              <span className="shrink-0 font-mono text-teal-300 font-semibold">{sp.confirmed}</span>
+              <span className="shrink-0 font-mono text-[#e7c667] font-semibold">{sp.confirmed}</span>
             </div>
           ))}
         </div>

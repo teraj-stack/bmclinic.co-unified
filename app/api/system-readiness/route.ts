@@ -105,7 +105,7 @@ export async function GET() {
         gscCredentialsConfigured: Boolean(process.env.GSC_SERVICE_ACCOUNT_JSON || process.env.GSC_ACCESS_TOKEN),
         emailServerConfigured: Boolean(process.env.EMAIL_SERVER),
         cronSecretConfigured: Boolean(process.env.CRON_SECRET),
-        reportRecipient: process.env.GSC_REPORT_EMAIL || 'kontakt@bmclinic.co',
+        reportRecipient: process.env.GSC_REPORT_EMAIL || 'kontakt@bmclinic.co, milenka@bmclinic.co',
       },
       authAndDb: {
         databaseUrlConfigured: Boolean(process.env.DATABASE_URL),

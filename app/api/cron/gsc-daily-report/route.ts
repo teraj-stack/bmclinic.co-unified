@@ -11,7 +11,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-const REPORT_RECIPIENT = process.env.GSC_REPORT_EMAIL?.trim() || 'kontakt@bmclinic.co';
+const REPORT_RECIPIENT = process.env.GSC_REPORT_EMAIL?.trim() || 'kontakt@bmclinic.co, milenka@bmclinic.co';
 
 function getWarsawHour(): number {
   const parts = new Intl.DateTimeFormat('en-GB', {

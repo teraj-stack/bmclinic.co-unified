@@ -78,17 +78,17 @@ const PALETTES: Record<
     cardEnd: '#080517',
   },
   'ice-gold': {
-    label: 'Lód + Złoto',
-    swatch: 'linear-gradient(135deg,#56c2ff,#f5a638)',
-    coral: '#f5a638',
-    coralRgb: [245, 166, 56],
-    cyan: '#56c2ff',
-    cyanRgb: [86, 194, 255],
-    c3: '#38e2c7',
-    c3Rgb: [56, 226, 199],
-    bgCss: 'radial-gradient(ellipse 68% 68% at 50% 52%, rgba(245,166,56,0.16), rgba(14,26,48,0.52) 48%, rgba(5,9,18,0.96) 100%)',
-    cardStart: '#111e38',
-    cardEnd: '#060c18',
+    label: 'Obsydian + Złoto (Sklep)',
+    swatch: 'linear-gradient(135deg,#05080e,#c89f37,#e7c667)',
+    coral: '#e7c667',
+    coralRgb: [231, 198, 103],
+    cyan: '#cbd5e1',
+    cyanRgb: [203, 213, 225],
+    c3: '#c89f37',
+    c3Rgb: [200, 159, 55],
+    bgCss: 'radial-gradient(ellipse 68% 54% at 50% 42%, rgba(212,175,55,0.12), rgba(5,7,11,0.92) 55%, rgba(1,2,4,0.98) 100%)',
+    cardStart: '#0b0e14',
+    cardEnd: '#030508',
   },
   'emerald-glass': {
     label: 'Szkło + Szmaragd',
@@ -127,7 +127,7 @@ function roundRectPath(
 }
 
 export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveCoreMetrics }) {
-  const [paletteKey, setPaletteKey] = useState<TreePaletteKey>('sapphire-coral');
+  const [paletteKey, setPaletteKey] = useState<TreePaletteKey>('ice-gold');
   const [profile, setProfile] = useState<TreeProfileKey>('live');
   const [hoveredIdx, setHoveredIdx] = useState<number>(-1);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -588,11 +588,7 @@ export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveC
 
   return (
     <section
-      className="relative overflow-hidden rounded-[26px] border p-5 sm:p-6 shadow-[0_28px_80px_rgba(0,0,0,0.62)]"
-      style={{
-        borderColor: `${pal.cyan}48`,
-        background: 'linear-gradient(155deg, rgba(10,19,40,0.86) 0%, rgba(5,10,22,0.95) 100%)',
-      }}
+      className="shop-stage-bg relative overflow-hidden rounded-[26px] p-5 sm:p-6"
     >
       {/* Top Header */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">

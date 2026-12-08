@@ -54,29 +54,29 @@ export default async function AdminSeoAnalyticsPage() {
   const revenueZl = Number((paidGrosze / 100).toFixed(2));
 
   return (
-    <div className="space-y-8 text-slate-100">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="shop-graphite-canvas space-y-8 text-[#f1f3f5]">
+      <div className="shop-alu-card rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#e7c667]">
             Google Search Control · Centrum Analizy Danych BM Clinic
           </p>
-          <h1 className="mt-1 text-2xl font-semibold text-white">
+          <h1 className="mt-1 font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-white">
             Google Search Control: Drzewo Rdzenia 3D &amp; Wykresy SEO / AEO
           </h1>
-          <p className="text-sm text-slate-300">
-            Pokrycie fraz pacjentek: <strong>{pubSnap.summary.weightedCoveragePct}%</strong> ({pubSnap.summary.coveredCount}/{pubSnap.summary.totalKeywords}) · Odsłony artykułów: <strong>{pubSnap.summary.totalViews}</strong> · Rezerwacje z treści: <strong>{pubSnap.summary.totalBookings}</strong>.
+          <p className="mt-1 text-sm text-slate-300">
+            Pokrycie fraz pacjentek: <strong className="text-[#e7c667]">{pubSnap.summary.weightedCoveragePct}%</strong> ({pubSnap.summary.coveredCount}/{pubSnap.summary.totalKeywords}) · Odsłony artykułów: <strong className="text-white">{pubSnap.summary.totalViews}</strong> · Rezerwacje z treści: <strong className="text-[#e7c667]">{pubSnap.summary.totalBookings}</strong>.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/artykuly-ai"
-            className="metal-chrome-edge rounded-xl px-3.5 py-2 text-xs font-semibold text-amber-200"
+            className="shop-gold-cta rounded-xl px-3.5 py-2 text-xs font-bold transition hover:brightness-105"
           >
             Artykuły AI (44 frazy) →
           </Link>
           <Link
             href="/blog"
-            className="metal-chrome-edge rounded-xl px-3.5 py-2 text-xs font-medium text-slate-200"
+            className="shop-alu-btn rounded-xl px-3.5 py-2 text-xs font-medium transition"
           >
             Blog &amp; Wiedza ↗
           </Link>
