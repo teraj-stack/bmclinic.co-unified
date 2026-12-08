@@ -12,6 +12,7 @@ import {
   Search,
   Sparkles,
 } from 'lucide-react';
+import PatientFlowMindMap from '@/components/analytics/PatientFlowMindMap';
 
 export interface SitemapSegmentDef {
   id: string;
@@ -46,7 +47,7 @@ export const INITIAL_SEGMENTS: SitemapSegmentDef[] = [
     id: 'seg-chronos',
     number: '02',
     title: 'Chronos Vault, Kalendarz, Sklep, Magazyn & Panele Ról',
-    desc: 'Połączony system Chronos Vault (/vault/), Rezerwacje, Cennik 21 usług, Sklep CML, Magazyn SKU i panele Pacjenta / Lekarza / Admina.',
+    desc: 'Połączony system Chronos Vault (/vault/), Rezerwacje, Cennik 26 usług, Sklep CML, Magazyn SKU i panele Pacjenta / Lekarza / Admina.',
     accent: '#22c55e',
   },
   {
@@ -172,31 +173,9 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     connections: ['Drzewo Zadań', 'Panel Admina', 'Kalendarz'],
   },
   {
-    id: 'chronos-admin',
-    defaultSegmentId: 'seg-chronos',
-    title: 'Chronos Lite — Admin (Kalendarz / PDF / AI)',
-    subtitle: 'Zintegrowany kokpit Chronos dla zarządu: synchronizacja kalendarza, notatki głosowe i raporty PDF.',
-    href: '/vault',
-    thumb: '/assets/hd_040.webp',
-    badge: '/admin/chronos',
-    spec: 'Synchronizacja + PDF',
-    connections: ['Chronos Vault', 'Chronos Lekarza'],
-  },
-  {
-    id: 'chronos-lekarz',
-    defaultSegmentId: 'seg-chronos',
-    title: 'Chronos Lite — Lekarz + Kalendarz',
-    subtitle: 'Grafik lekarski, notatki głosowe z dyktowaniem pl-PL i szybkie przejście do zadań klinicznych.',
-    href: '/vault',
-    thumb: '/assets/hd_036.webp',
-    badge: '/lekarz/chronos',
-    spec: 'Panel Lekarza',
-    connections: ['Protokoły Laserowe', 'Chronos Vault'],
-  },
-  {
     id: 'rezerwacja-cennik',
     defaultSegmentId: 'seg-chronos',
-    title: 'Rezerwacja Wizyt & Cennik 21 Usług',
+    title: 'Rezerwacja Wizyt & Cennik 26 Usług',
     subtitle: 'Wybór specjalisty, zabiegu i wolnego terminu wraz z powiadomieniem SMTP i rejestrem wizyt.',
     href: '/rezerwacja',
     thumb: '/assets/hd_027.webp',
@@ -464,17 +443,6 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     connections: ['Spatial 3D', 'Sky Lobby'],
   },
   {
-    id: 'cml-wilanow-3d',
-    defaultSegmentId: 'seg-design-3d',
-    title: 'BM Clinic Proktologia 3D',
-    subtitle: 'Dedykowana trójwymiarowa prezentacja ścieżki leczenia proktologicznego w Warszawie przy ul. Targowej 44.',
-    href: '/cml-wilanow',
-    thumb: '/assets/hd_033.webp',
-    badge: '/cml-wilanow/',
-    spec: 'Proktologia 3D',
-    connections: ['Proktologia', 'Rezerwacja'],
-  },
-  {
     id: 'ruta-offline',
     defaultSegmentId: 'seg-design-3d',
     title: 'BM Clinic — RUTA Interactive',
@@ -497,17 +465,6 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     badge: '/myskincode-ai/',
     spec: 'Vision & Skin AI',
     connections: ['Diagnostyka Skóry', 'Medycyna Estetyczna'],
-  },
-  {
-    id: 'taskkill-map',
-    defaultSegmentId: 'seg-ai-holding',
-    title: 'Drzewo Zadań & Raport Wdrożeniowy',
-    subtitle: 'Wizualna mapa zadań scalenia :3016 oraz statusy wykonania zsynchronizowane z Chronos Vault.',
-    href: '/taskkill?map=scalenie-3016',
-    thumb: '/assets/hd_042.webp',
-    badge: '/taskkill/',
-    spec: 'MindMap + Tasks',
-    connections: ['Chronos Vault', 'Admin Chronos'],
   },
   {
     id: 'ai-studio-app',
@@ -541,6 +498,72 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     badge: '/voice-builder · /agent-llm',
     spec: 'Ollama M1 Pro',
     connections: ['Chronos Voice', 'Superagent'],
+  },
+  {
+    id: 'cennik-26',
+    defaultSegmentId: 'seg-chronos',
+    title: 'Cennik 26 Usług BM Clinic',
+    subtitle: 'Oficjalny cennik Proktologii (11), Flebologii (8) i Chirurgii ogólnej (7) spięty ze Strefą Pacjenta i Rezerwacją.',
+    href: '/cennik',
+    thumb: '/assets/hd_014.webp',
+    badge: '/cennik',
+    spec: '26 Pozycji',
+    connections: ['Strefa Pacjenta', 'Rezerwacja', 'Sklep CML'],
+  },
+  {
+    id: 'strefa-pacjenta-hub',
+    defaultSegmentId: 'seg-chronos',
+    title: 'Strefa Pacjenta & Prowadzenie Gojenia',
+    subtitle: 'Przygotowanie do zabiegu, dokumenty przedoperacyjne, artykuły pacjenckie i dzienniki gojenia po zabiegu.',
+    href: '/strefa-pacjenta',
+    thumb: '/assets/hd_016.webp',
+    badge: '/strefa-pacjenta',
+    spec: 'Przepływ Pacjenta',
+    connections: ['Sklep CML', 'Cennik', 'Prowadzenie Gojenia'],
+  },
+  {
+    id: 'proktologia-kierowcy',
+    defaultSegmentId: 'seg-klinika',
+    title: 'Proktologia dla Kierowców (Landing SEO)',
+    subtitle: 'Dedykowana ścieżka dla kierowców z problemami hemoroidów i przetok okołoodbytniczych — szybki powrót do jazdy.',
+    href: '/proktologia/dla-kierowcow',
+    thumb: '/assets/hd_005.webp',
+    badge: '/proktologia/dla-kierowcow',
+    spec: 'Landing Specjalistyczny',
+    connections: ['Proktologia', 'Cennik', 'Rezerwacja'],
+  },
+  {
+    id: 'admin-seo-analityka-hub',
+    defaultSegmentId: 'seg-ai-holding',
+    title: 'Google Search Control & Mapa Myśli Przepływów',
+    subtitle: 'Wykresy GSC (28 dni), Drzewo Rdzenia 3D, telemetria przejść LP ↔ Sklep ↔ Strefa ↔ Cennik oraz monitoring ZnanyLekarz.',
+    href: '/admin/seo-analityka',
+    thumb: '/assets/hd_035.webp',
+    badge: '/admin/seo-analityka',
+    spec: 'GSC + Telemetria',
+    connections: ['ZnanyLekarz', 'Google Ads', 'Artykuły AI'],
+  },
+  {
+    id: 'admin-znanylekarz-hub',
+    defaultSegmentId: 'seg-ai-holding',
+    title: 'Panel Integracji ZnanyLekarz.pl',
+    subtitle: 'Konfiguracja Facility ID / Doctor ID, webhooków rezerwacji oraz licznika wizyt spiętego z porannym raportem 07:00.',
+    href: '/admin/znanylekarz',
+    thumb: '/assets/hd_036.webp',
+    badge: '/admin/znanylekarz',
+    spec: 'Webhook + Sync',
+    connections: ['Google Search Control', 'Rezerwacja'],
+  },
+  {
+    id: 'admin-google-ads-hub',
+    defaultSegmentId: 'seg-ai-holding',
+    title: 'Panel Google Ads & Konwersje Consent Mode v2',
+    subtitle: 'Konfiguracja 4 kampanii specjalizacyjnych, testów GCLID i śledzenia konwersji reklamowych.',
+    href: '/admin/google-ads',
+    thumb: '/assets/hd_037.webp',
+    badge: '/admin/google-ads',
+    spec: 'Google Ads + GA4',
+    connections: ['Landing Pages', 'Sklep CML', 'Rezerwacja'],
   },
 ];
 
@@ -614,7 +637,7 @@ export default function InteractiveSitemapClient() {
   const hasCustomOverrides = Object.keys(segmentOverrides).length > 0;
 
   return (
-    <div className="min-h-screen bg-[#060a09] text-[#f4f1ea] px-4 py-8 sm:px-8">
+    <div className="shop-graphite-canvas min-h-screen px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-7xl space-y-8">
         {/* Top Architectural Header */}
         <header className="rounded-3xl border border-amber-400/25 bg-gradient-to-br from-[#091512] via-[#070d0c] to-[#0a1019] p-6 sm:p-8 aether-fresnel-top space-y-5">
@@ -751,6 +774,9 @@ export default function InteractiveSitemapClient() {
             </div>
           </div>
         </header>
+
+        {/* Interactive Patient Flow MindMap with live telemetry & drop-off indicators */}
+        <PatientFlowMindMap compact />
 
         {/* Segmented Architectural Grid */}
         <div className="space-y-10">

@@ -96,16 +96,53 @@ export class ClientVoiceOutput {
     }
   }
 
+  private pickBestPolishVoice(): SpeechSynthesisVoice | null {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    const plVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('pl'));
+    if (plVoices.length === 0) return null;
+
+    const scoreVoice = (v: SpeechSynthesisVoice): number => {
+      const n = v.name.toLowerCase();
+      if (n.includes('ewa') && n.includes('premium')) return 100;
+      if (n.includes('premium')) return 95;
+      if (n.includes('ewa') && n.includes('enhanced')) return 90;
+      if (n.includes('zosia') && n.includes('enhanced')) return 88;
+      if (n.includes('krzysztof') && n.includes('enhanced')) return 85;
+      if (n.includes('enhanced') || n.includes('natural')) return 80;
+      if (n.includes('google polski')) return 75;
+      if (n.includes('ewa')) return 60;
+      if (n.includes('zosia')) return 55;
+      return 40;
+    };
+
+    return [...plVoices].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] ?? null;
+  }
+
+  private cleanTextForSpeech(raw: string): string {
+    return raw
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/https?:\/\/\S+/g, '')
+      .replace(/[*_#>|•]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 1200);
+  }
+
   private speakWebSpeech(text: string): boolean {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
     try {
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
+      const cleaned = this.cleanTextForSpeech(text);
+      if (!cleaned) return false;
+      const utter = new SpeechSynthesisUtterance(cleaned);
       utter.lang = 'pl-PL';
-      utter.rate = 1.02;
-      const voices = window.speechSynthesis.getVoices();
-      const plVoice = voices.find((v) => v.lang.toLowerCase().startsWith('pl'));
-      if (plVoice) utter.voice = plVoice;
+      utter.rate = 1.0;
+      utter.pitch = 1.0;
+      const bestVoice = this.pickBestPolishVoice();
+      if (bestVoice) utter.voice = bestVoice;
       window.speechSynthesis.speak(utter);
       return true;
     } catch {
@@ -113,7 +150,7 @@ export class ClientVoiceOutput {
     }
   }
 
-  async speak(text: string, voice = 'Zosia (Enhanced)'): Promise<SpeakResult> {
+  async speak(text: string, voice = 'Ewa (Premium)'): Promise<SpeakResult> {
     const clean = text.trim();
     if (!clean) return { ok: false, engine: 'empty' };
 

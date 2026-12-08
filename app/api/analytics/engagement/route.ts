@@ -9,10 +9,22 @@ import {
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
-  const denied = await denyUnauthorized('ADMIN');
+export async function GET(req: NextRequest) {
+  const scope = req.nextUrl.searchParams.get('scope');
+  const snapshot = getEngagementReportSnapshot();
+  // Public aggregated stage flow stats (no PII) for /mapa-strony mindmap visualization
+  if (scope === 'mindmap') {
+    return NextResponse.json({
+      updatedAt: snapshot.updatedAt,
+      summary: snapshot.summary,
+      stageStats: snapshot.stageStats,
+      stageTransitions: snapshot.stageTransitions,
+      topIgnoredSections: snapshot.topIgnoredSections,
+    });
+  }
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
   if (denied) return denied;
-  return NextResponse.json(getEngagementReportSnapshot());
+  return NextResponse.json(snapshot);
 }
 
 export async function POST(req: NextRequest) {
@@ -23,9 +35,11 @@ export async function POST(req: NextRequest) {
     }
     const result = recordEngagementEvent({
       path: body.path,
+      fromPath: body.fromPath,
       device: body.device,
       dwellSec: body.dwellSec,
       attentionSec: body.attentionSec,
+      maxScrollPct: body.maxScrollPct,
       clicks: body.clicks,
       ctaClicks: body.ctaClicks,
       ignoredSections: body.ignoredSections,

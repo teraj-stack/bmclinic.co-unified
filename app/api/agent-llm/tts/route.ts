@@ -57,20 +57,28 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Brak tekstu do syntezy mowy.' }, { status: 400 });
     }
 
-    const requestedVoice = String(body?.voice || 'Zosia (Enhanced)');
+    const requestedVoice = String(body?.voice || 'Ewa (Premium)');
     const primaryVoice = ALLOWED_VOICES.has(requestedVoice)
       ? requestedVoice
-      : 'Zosia (Enhanced)';
+      : 'Ewa (Premium)';
+    const voiceChain = Array.from(
+      new Set([primaryVoice, 'Ewa (Premium)', 'Ewa (Enhanced)', 'Zosia (Enhanced)', 'Krzysztof (Enhanced)', 'Zosia'])
+    );
 
-    try {
-      await execFileAsync('/usr/bin/say', ['-v', primaryVoice, '-r', '185', '-o', aiffPath, cleanText], {
-        timeout: 15000,
-      });
-    } catch {
-      await execFileAsync('/usr/bin/say', ['-v', 'Zosia', '-r', '185', '-o', aiffPath, cleanText], {
-        timeout: 15000,
-      });
+    let synthesized = false;
+    let lastErr: unknown = null;
+    for (const candidate of voiceChain) {
+      try {
+        await execFileAsync('/usr/bin/say', ['-v', candidate, '-r', '180', '-o', aiffPath, cleanText], {
+          timeout: 15000,
+        });
+        synthesized = true;
+        break;
+      } catch (e) {
+        lastErr = e;
+      }
     }
+    if (!synthesized) throw lastErr instanceof Error ? lastErr : new Error('Brak dostępnego głosu TTS');
 
     await execFileAsync(
       '/usr/bin/afconvert',

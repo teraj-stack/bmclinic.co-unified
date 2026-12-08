@@ -6,6 +6,7 @@ import { getPublicationEffectivenessSnapshot } from '@/lib/publicationAnalyticsS
 import { getAutomationSummary } from '@/lib/patientAutomationStore';
 import AdminCoreTreePanel from '@/components/admin/AdminCoreTreePanel';
 import AdminGscChartsPanel from '@/components/admin/AdminGscChartsPanel';
+import PatientFlowMindMap from '@/components/analytics/PatientFlowMindMap';
 
 export const dynamic = 'force-dynamic';
 
@@ -101,6 +102,8 @@ export default async function AdminSeoAnalyticsPage() {
           totalBookings: pubSnap.summary.totalBookings,
         }}
       />
+
+      <PatientFlowMindMap />
 
       <AdminGscChartsPanel />
     </div>
