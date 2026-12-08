@@ -1,9 +1,69 @@
-import { createHash } from 'node:crypto';
-import { getApps, initializeApp } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
+import { createHash, createVerify } from 'node:crypto';
 import { NextRequest } from 'next/server';
 import { cloudPool, initializeStore, namespace } from './cloudStore';
 import config from '../../chronos-vault-module/firebase-applet-config.json';
+
+const FIREBASE_CERTS_URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
+let cachedCerts: { certs: Record<string, string>; expiresAt: number } | null = null;
+
+async function getFirebasePublicCerts(): Promise<Record<string, string>> {
+  if (cachedCerts && Date.now() < cachedCerts.expiresAt) return cachedCerts.certs;
+  const res = await fetch(FIREBASE_CERTS_URL, { cache: 'no-store' });
+  if (!res.ok) throw new Error('certs_fetch_failed');
+  const certs = (await res.json()) as Record<string, string>;
+  const cc = res.headers.get('cache-control') || '';
+  const maxAgeMatch = /max-age=(\d+)/.exec(cc);
+  const ttlMs = maxAgeMatch ? Math.max(60, Number(maxAgeMatch[1])) * 1000 : 3600_000;
+  cachedCerts = { certs, expiresAt: Date.now() + ttlMs };
+  return certs;
+}
+
+function decodeBase64UrlJson<T>(segment: string): T {
+  const normalized = segment.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
+  return JSON.parse(Buffer.from(padded, 'base64').toString('utf8')) as T;
+}
+
+async function verifyFirebaseIdToken(idToken: string, projectId: string): Promise<{ uid: string; email_verified?: boolean }> {
+  const parts = idToken.split('.');
+  if (parts.length !== 3) throw new Error('malformed_jwt');
+  const [headerB64, payloadB64, sigB64] = parts;
+  const header = decodeBase64UrlJson<{ alg?: string; kid?: string }>(headerB64);
+  if (header.alg !== 'RS256' || !header.kid) throw new Error('invalid_header');
+
+  const certs = await getFirebasePublicCerts();
+  const cert = certs[header.kid];
+  if (!cert) throw new Error('unknown_kid');
+
+  const normalizedSig = sigB64.replace(/-/g, '+').replace(/_/g, '/');
+  const paddedSig = normalizedSig + '='.repeat((4 - (normalizedSig.length % 4)) % 4);
+  const signature = Buffer.from(paddedSig, 'base64');
+
+  const verifier = createVerify('RSA-SHA256');
+  verifier.update(`${headerB64}.${payloadB64}`);
+  verifier.end();
+  if (!verifier.verify(cert, signature)) throw new Error('invalid_signature');
+
+  const payload = decodeBase64UrlJson<{
+    exp?: number;
+    iat?: number;
+    auth_time?: number;
+    aud?: string;
+    iss?: string;
+    sub?: string;
+    email_verified?: boolean;
+  }>(payloadB64);
+
+  const now = Math.floor(Date.now() / 1000);
+  if (typeof payload.exp !== 'number' || payload.exp <= now) throw new Error('expired');
+  if (typeof payload.iat !== 'number' || payload.iat > now + 60) throw new Error('invalid_iat');
+  if (typeof payload.auth_time === 'number' && payload.auth_time > now + 60) throw new Error('invalid_auth_time');
+  if (payload.aud !== projectId) throw new Error('invalid_aud');
+  if (payload.iss !== `https://securetoken.google.com/${projectId}`) throw new Error('invalid_iss');
+  if (typeof payload.sub !== 'string' || !payload.sub || payload.sub.length > 128) throw new Error('invalid_sub');
+
+  return { uid: payload.sub, email_verified: payload.email_verified };
+}
 
 export class CloudError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -21,8 +81,7 @@ export async function cloudIdentity(req: NextRequest) {
   const bearer = req.headers.get('authorization');
   if (bearer?.startsWith('Bearer ')) {
     try {
-      const app = getApps().find(app => app.name === 'chronos-verifier') || initializeApp({ projectId: config.projectId }, 'chronos-verifier');
-      const token = await getAuth(app).verifyIdToken(bearer.slice(7));
+      const token = await verifyFirebaseIdToken(bearer.slice(7), config.projectId);
       if (!token.email_verified) throw new Error('unverified');
       return { owner: `firebase:${token.uid}`, sandbox: false };
     } catch { throw new CloudError(401, 'Zaloguj się ponownie przez Google (zweryfikowane konto).'); }

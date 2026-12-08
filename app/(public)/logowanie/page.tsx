@@ -16,6 +16,7 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
+import { GoogleSignInCard } from '@/components/auth/GoogleSignInCard';
 
 export default function LogowaniePage() {
   const { data: session, status: sessionStatus } = useSession();
@@ -70,6 +71,8 @@ export default function LogowaniePage() {
           panelu lekarza, zarządzania cennikiem oraz edycji strony na żywo.
         </p>
       </div>
+
+      <GoogleSignInCard />
 
       {sessionStatus === 'authenticated' && session?.user ? (
         <div className="metal-gold-edge space-y-5 rounded-2xl bg-[#181612] p-6 text-white shadow-xl">

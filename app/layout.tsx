@@ -7,6 +7,7 @@ import AuthProvider from '@/components/auth/AuthProvider';
 import { CartProvider } from '@/components/cart/CartProvider';
 import KillNextPortal from '@/components/dev/KillNextPortal';
 import LiveEditorToolbar from '@/components/cms/LiveEditorToolbar';
+import GeminiPanelAssistant from '@/components/ai/GeminiPanelAssistant';
 import GlobalParallelogramParallax from '@/components/shared/GlobalParallelogramParallax';
 import GoogleAdsTagAndConsent from '@/components/analytics/GoogleAdsTagAndConsent';
 import EngagementTelemetryTracker from '@/components/analytics/EngagementTelemetryTracker';
@@ -20,6 +21,9 @@ export const metadata: Metadata = {
   },
   description:
     'Precyzyjna proktologia, leczenie żylaków i naczynek oraz chirurgia ogólna. Rezerwacja wizyt online i sklep z zabiegami.',
+  verification: {
+    google: 'JT7XPMte0s1yBvBXYCdzz6nZXLCNFPuSxHzj09fsJdE',
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -34,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div className="relative z-[2] flex-1">{children}</div>
             <div className="relative z-[2]"><SiteFooterSlot><SiteFooter /></SiteFooterSlot></div>
             <LiveEditorToolbar />
+            <GeminiPanelAssistant />
           </CartProvider>
         </AuthProvider>
         <GoogleAdsTagAndConsent />

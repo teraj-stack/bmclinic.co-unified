@@ -32,7 +32,7 @@ function stripMarkdownForSpeech(raw: string): string {
 }
 
 export async function POST(req: NextRequest) {
-  const denied = await denyUnauthorized('ADMIN');
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
   if (denied) return denied;
 
   if (process.platform !== 'darwin') {

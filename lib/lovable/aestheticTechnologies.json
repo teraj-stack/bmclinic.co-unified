@@ -287,6 +287,40 @@
     "faq": []
   },
   {
+    "slug": "dm60-areslite",
+    "name": "Winkonlaser DM60 (AresLite®) — 4-falowy laser diodowy",
+    "category": "skóra",
+    "shortDesc": "Bez-kryształowy laser diodowy dużej mocy (5000 W, bar USA Coherent) z 4 długościami fal (755 + 808 + 940 + 1064 nm) i aktywnym chłodzeniem szafirowym do szybkiej, komfortowej depilacji wszystkich fototypów skóry (I–VI).",
+    "mechanism": "Cztery zsynchronizowane długości fali penetrują jednocześnie wszystkie głębokości mieszków włosowych (755 nm dla jasnych/cienkich włosów, 808 nm jako złoty standard epilacji, 940 nm na unaczynienie brodawki włosa oraz 1064 nm dla głębokich korzeni i ciemniejszych fototypów). 4 magnetyczne końcówki zabiegowe (ø 6 mm, 12×12, 12×24, 12×36 mm) oraz tryb FHR 10 Hz zapewniają wysoką precyzję i krótkie sesje zabiegowe.",
+    "applicators": [
+      "Końcówka magnetyczna ø 6 mm (uszy, nos, przestrzeń międzybrwiowa)",
+      "Końcówka 12×12 mm (twarz, wąsik, broda)",
+      "Końcówka 12×24 mm (pachy, bikini)",
+      "Końcówka 12×36 mm (nogi, plecy, duże partie ciała)"
+    ],
+    "indications": [
+      "Trwała depilacja laserowa wszystkich fototypów skóry (I–VI)",
+      "Szybka epilacja dużych partii (nogi, plecy) w trybie FHR 10 Hz",
+      "Precyzyjna depilacja delikatnych obszarów twarzy i bikini",
+      "Fotoodmładzanie i zwężanie porów w trybie SR"
+    ],
+    "pricing": [
+      {
+        "label": "Wąsik / broda / okolice drobne",
+        "price": 250
+      },
+      {
+        "label": "Pachy lub bikini",
+        "price": 400
+      },
+      {
+        "label": "Łydki / całe nogi",
+        "price": null,
+        "note": "wycena ind. / pakiet"
+      }
+    ]
+  },
+  {
     "slug": "peeling-weglowy-laserowy",
     "name": "Peeling węglowy laserowy (Carbon Peel / Hollywood Peel)",
     "category": "skóra",

@@ -8,6 +8,8 @@ import {
   ThermometerSnowflake,
   Crosshair,
   AlertTriangle,
+  Image as ImageIcon,
+  Box,
 } from 'lucide-react';
 import type { ClinicDeviceRecord, ClinicTreatmentRecord } from '../lib/clinicModels';
 
@@ -128,6 +130,7 @@ export const ClinicDeviceTwin3D: React.FC<ClinicDeviceTwin3DProps> = ({
 
   const [selectedDeviceId, setSelectedDeviceId] = useState<string>(() => devices[0]?.id || '');
   const [selectedPart, setSelectedPart] = useState<SubAssemblyId>('all');
+  const [viewportMode, setViewportMode] = useState<'photo' | '3d'>('photo');
 
   const activeDevice = useMemo(
     () => devices.find((d) => d.id === selectedDeviceId) || devices[0] || null,
@@ -543,8 +546,22 @@ export const ClinicDeviceTwin3D: React.FC<ClinicDeviceTwin3DProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
-        {/* 3D WebGL Viewport */}
+        {/* Real PDF Device Photo + 3D WebGL Digital Twin Viewport */}
         <div className="lg:col-span-2 relative rounded-xl overflow-hidden border border-emerald-500/30 bg-[#050914] shadow-[0_0_36px_rgba(16,185,129,0.14)]">
+          {viewportMode === 'photo' && activeDevice?.imageUrl && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-br from-slate-100 via-white to-slate-200 p-6">
+              <img
+                src={activeDevice.imageUrl}
+                alt={activeDevice.name}
+                width={800}
+                height={800}
+                className="max-h-full max-w-full object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.18)]"
+              />
+              <div className="absolute bottom-3 right-3 rounded-lg bg-slate-950/85 backdrop-blur-md border border-slate-700/80 px-2.5 py-1 text-[10px] font-mono text-slate-200">
+                {activeDevice.sourceDocument || 'Dokumentacja PDF'}
+              </div>
+            </div>
+          )}
           <div
             ref={mountRef}
             onMouseDown={(e) => {
@@ -571,10 +588,33 @@ export const ClinicDeviceTwin3D: React.FC<ClinicDeviceTwin3DProps> = ({
             aria-label="Cyfrowy bliźniak 3D urządzenia klinicznego"
           />
 
-          <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-            <span className="rounded-full bg-slate-950/80 backdrop-blur-md border border-emerald-400/35 px-2.5 py-0.5 text-[10px] font-mono text-emerald-300">
-              THREE.JS DIGITAL TWIN · PRZECIĄGNIJ BY OBRÓCIĆ
-            </span>
+          <div className="absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
+            <div className="pointer-events-auto inline-flex items-center gap-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-400/35 p-0.5 text-[10px] font-mono">
+              <button
+                type="button"
+                onClick={() => setViewportMode('photo')}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 transition-colors ${
+                  viewportMode === 'photo'
+                    ? 'bg-emerald-500 text-slate-950 font-bold'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <ImageIcon className="w-3 h-3" />
+                Zdjęcie z PDF
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewportMode('3d')}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 transition-colors ${
+                  viewportMode === '3d'
+                    ? 'bg-emerald-500 text-slate-950 font-bold'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Box className="w-3 h-3" />
+                Model 3D WebGL
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => {
@@ -635,7 +675,30 @@ export const ClinicDeviceTwin3D: React.FC<ClinicDeviceTwin3DProps> = ({
 
           {activeDevice ? (
             <div className="space-y-2.5 border-t border-slate-800 pt-3 text-xs">
-              <div className="font-semibold text-white truncate">{activeDevice.name}</div>
+              <div className="space-y-1">
+                <div className="font-semibold text-white truncate">{activeDevice.name}</div>
+                {activeDevice.category && (
+                  <div className="text-[10px] font-mono text-emerald-300/90 truncate">
+                    {activeDevice.category}
+                  </div>
+                )}
+              </div>
+
+              {activeDevice.parameterRanges && activeDevice.parameterRanges.length > 0 && (
+                <div className="grid grid-cols-1 gap-1 pt-0.5">
+                  {activeDevice.parameterRanges.slice(0, 3).map((param) => (
+                    <div
+                      key={param.label}
+                      className="flex items-baseline justify-between gap-2 rounded bg-slate-900/90 border border-slate-800 px-2 py-1 text-[10px]"
+                    >
+                      <span className="text-slate-400 shrink-0">{param.label}:</span>
+                      <span className="font-mono text-sky-200 text-right truncate" title={param.value}>
+                        {param.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="space-y-1">
                 <div className="flex justify-between font-mono text-[11px]">

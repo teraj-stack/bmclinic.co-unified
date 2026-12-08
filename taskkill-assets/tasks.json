@@ -210,51 +210,6 @@
     "url": "http://localhost:3000/myskincode-ai/"
   },
   {
-    "id": 201,
-    "title": "🏢 Panel Holding",
-    "body": "Pełny panel /holding/ z przyciskiem powrotu #holding-back-home-btn na stronę główną /, konfiguracją SEO/AEO i publikacją.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "Holding — Gotowe"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-11-26",
-    "endDate": "2026-11-26",
-    "url": "http://localhost:3000/holding"
-  },
-  {
-    "id": 202,
-    "title": "📊 Monitor CPU",
-    "body": "API /api/holding/telemetry (live delta CPU OS + RSS), /api/config-scan, /api/code-analyze oraz /api/security/scan-url (skanowanie 477+ plików źródłowych).",
-    "status": "Done",
-    "priority": "Wysoki",
-    "type": "Feature",
-    "labels": [
-      "Holding — Gotowe"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-11-26",
-    "endDate": "2026-11-26",
-    "url": "http://localhost:3000/holding"
-  },
-  {
-    "id": 203,
-    "title": "🔗 GitHub API",
-    "body": "Natywne endpointy /api/github/status, /api/github/accounts, /api/github/auth/url, /api/seo-aeo-config i /api/security/webhook/scan-result.",
-    "status": "Done",
-    "priority": "Średni",
-    "type": "Feature",
-    "labels": [
-      "Holding — Gotowe"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-11-26",
-    "endDate": "2026-11-26",
-    "url": "http://localhost:3000/holding"
-  },
-  {
     "id": 301,
     "title": "⏳ Chronos Vault",
     "body": "Kompletny Chronos Vault pod /vault/: Panel Sterowania, Tablica Kanban, Kalendarz Tygodniowy + /api/calendar/feed.ics, Raporty PDF, Analityka 3D.",
@@ -467,7 +422,7 @@
   {
     "id": 61,
     "title": "🧠 Baza CRM i SEO",
-    "body": "Prisma/SQLite CRM + pętla optymalizująca treści na stronie i zewnętrznych portalach (/api/seo-aeo-config, /holding/, /pacjent).",
+    "body": "Prisma/SQLite CRM + pętla optymalizująca treści na stronie i zewnętrznych portalach (/api/seo-aeo-config, /admin, /pacjent).",
     "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
@@ -477,7 +432,7 @@
     "assignee": "Janek + Milenka",
     "startDate": "2026-11-27",
     "endDate": "2026-11-27",
-    "url": "http://localhost:3000/holding"
+    "url": "/admin"
   },
   {
     "id": 62,
@@ -665,22 +620,6 @@
     "startDate": "2026-12-01",
     "endDate": "2026-12-01",
     "url": "http://localhost:3000/vault/"
-  },
-  {
-    "id": 809,
-    "parentId": 800,
-    "title": "🏢 Holding",
-    "body": "Przeniesiony z głównej aplikacji klinicznej panel BM Holding, telemetria CPU/RAM, skaner bezpieczeństwa oraz konfigurator SEO/AEO na serwer :3022.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-12-03",
-    "endDate": "2026-12-03",
-    "url": "http://localhost:3000/holding"
   },
   {
     "id": 44,
@@ -1188,6 +1127,67 @@
     "startDate": "2026-12-06",
     "endDate": "2026-12-06",
     "url": "http://localhost:3000/admin/znanylekarz"
+  },
+  {
+    "id": 201,
+    "title": "🏢 Panel Holding",
+    "body": "Pełny panel /holding/ z przyciskiem powrotu #holding-back-home-btn na stronę główną /, konfiguracją SEO/AEO i publikacją.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Holding — Gotowe"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-26",
+    "url": "http://localhost:3000/holding"
+  },
+  {
+    "id": 202,
+    "title": "📊 Monitor CPU",
+    "body": "API /api/holding/telemetry (live delta CPU OS + RSS), /api/config-scan, /api/code-analyze oraz /api/security/scan-url (skanowanie 477+ plików źródłowych).",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Holding — Gotowe"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-26",
+    "url": "http://localhost:3000/holding"
+  },
+  {
+    "id": 203,
+    "title": "🔗 GitHub API",
+    "body": "Natywne endpointy /api/github/status, /api/github/accounts, /api/github/auth/url, /api/seo-aeo-config i /api/security/webhook/scan-result.",
+    "status": "Done",
+    "priority": "Średni",
+    "type": "Feature",
+    "labels": [
+      "Holding — Gotowe"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-26",
+    "url": "http://localhost:3000/holding"
+  },
+  {
+    "id": 809,
+    "parentId": 800,
+    "title": "🏢 Holding",
+    "body": "Przeniesiony z głównej aplikacji klinicznej panel BM Holding, telemetria CPU/RAM, skaner bezpieczeństwa oraz konfigurator SEO/AEO na serwer :3022.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "✂️ SEPARACJA MODUŁÓW (:3022)"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-03",
+    "url": "http://localhost:3000/holding"
   },
   {
     "id": 839,

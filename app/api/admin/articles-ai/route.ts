@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { denyUnauthorized } from '@/lib/authGuard';
 import {
   addCustomPatientKeyword,
+  analyzePolishReadabilityAndAeo,
   getPublicationEffectivenessSnapshot,
   sanitizeArticleSlug,
   saveOrUpdateMdxArticle,
@@ -193,6 +194,143 @@ export async function POST(req: Request) {
         article: saved,
         publicUrl: `/blog/${saved.slug}`,
         snapshot: getPublicationEffectivenessSnapshot(),
+      });
+    }
+
+
+    if (action === 'optimize_article') {
+      const targetSlug = String(body.slug || '').trim();
+      const snapshot = getPublicationEffectivenessSnapshot();
+      const article = snapshot.articles.find((a) => a.slug === targetSlug);
+      if (!article) {
+        return NextResponse.json({ error: 'Nie znaleziono artykułu o podanym slug.' }, { status: 404 });
+      }
+      const geminiKey =
+        process.env.GEMINI_API_KEY ||
+        process.env.GOOGLE_API_KEY ||
+        process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+      if (!geminiKey) {
+        return NextResponse.json(
+          { error: 'Brak klucza GEMINI_API_KEY na serwerze — nie można uruchomić Gemini Flash.' },
+          { status: 503 },
+        );
+      }
+
+      const beforeScore = article.readability;
+      const optPrompt = `Jesteś redaktorem medycznym SEO/AEO kliniki BM Clinic (ul. Targowa 44, Warszawa, dr Jan Bujok).
+Zoptymalizuj poniższy artykuł medyczny po polsku, aby maksymalnie poprawić:
+1. Czytelność FOG-PL (>= 85/100): krótsze, naturalne zdania (średnio 11–15 słów), mniej żargonu, proste wyjaśnienia dla pacjenta.
+2. Gotowość AEO / SEO (>= 90/100):
+   - Tytuł 32–70 znaków,
+   - Opis meta 130–160 znaków,
+   - Minimum 3–4 nagłówki H2 (##) w formie pytań pacjentów + 1–2 podnagłówki H3 (###),
+   - Bezpośrednia, konkretna odpowiedź w 1–2 zdaniach tuż pod każdym nagłówkiem H2 (AEO),
+   - Przynajmniej 1–2 listy punktowane (-),
+   - Głębia tematyczna minimum 600–750 słów,
+   - Krótka sekcja FAQ (## Najczęstsze pytania pacjentów).
+3. ZAKAZY REDAKCYJNE BM CLINIC: nigdy nie używaj słów „analny/analne/analna” (zawsze: „przetoka okołoodbytnicza”, „okolica odbytu”). Empatyczny, spokojny, lekarski ton.
+
+Obecny stan artykułu:
+- Tytuł: ${article.title}
+- Opis meta: ${article.description}
+- Slug: ${article.slug}
+- Obecne wyniki: Czytelność ${beforeScore.readabilityScore}/100 (śr. ${beforeScore.avgWordsPerSentence} sł./zd., ${beforeScore.complexWordPct}% trudnych słów), AEO/SEO ${beforeScore.aeoReadinessScore}/100, ${article.wordCount} słów.
+- Treść:
+${article.content}
+
+Zwróć WYŁĄCZNIE poprawny JSON:
+{
+  "assistantReply": "2-3 zdania po polsku co dokładnie poprawiono w tekście.",
+  "title": "...",
+  "description": "...",
+  "keywords": ["..."],
+  "content": "Pełna zoptymalizowana treść Markdown (bez frontmatteru ---)"
+}`;
+
+      const gemRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: optPrompt }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.45 },
+          }),
+          signal: AbortSignal.timeout(35000),
+        },
+      );
+      if (!gemRes.ok) {
+        return NextResponse.json(
+          { error: `Gemini 2.5 Flash zwrócił HTTP ${gemRes.status}.` },
+          { status: 502 },
+        );
+      }
+      const gemJson = (await gemRes.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      };
+      const rawText = gemJson.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\\n') || '';
+      const parsed = extractJsonBlock(rawText);
+      if (!parsed || typeof parsed.content !== 'string' || parsed.content.trim().length < 200) {
+        return NextResponse.json(
+          { error: 'Gemini Flash nie zwrócił kompletnej treści JSON. Spróbuj ponownie.' },
+          { status: 502 },
+        );
+      }
+
+      const nextTitle = typeof parsed.title === 'string' && parsed.title.trim() ? parsed.title.trim() : article.title;
+      const nextDesc = typeof parsed.description === 'string' && parsed.description.trim() ? parsed.description.trim() : article.description;
+      const nextContent = parsed.content.trim();
+      const nextKeywords = Array.isArray(parsed.keywords)
+        ? parsed.keywords.map(String).filter(Boolean)
+        : article.keywords;
+
+      const afterScore = analyzePolishReadabilityAndAeo({
+        title: nextTitle,
+        description: nextDesc,
+        slug: article.slug,
+        content: nextContent,
+        targetRoute: article.targetRoute,
+      });
+
+      let savedToDisk = false;
+      if (body.autoSave === true) {
+        try {
+          saveOrUpdateMdxArticle({
+            slug: article.slug,
+            title: nextTitle,
+            description: nextDesc,
+            targetRoute: article.targetRoute,
+            keywords: nextKeywords,
+            content: nextContent,
+          });
+          revalidatePath('/blog');
+          revalidatePath(`/blog/${article.slug}`);
+          revalidatePath('/admin/artykuly-ai');
+          savedToDisk = true;
+        } catch {
+          // Vercel serverless filesystem is read-only; return optimized draft cleanly for review/commit
+          savedToDisk = false;
+        }
+      }
+
+      return NextResponse.json({
+        ok: true,
+        providerUsed: 'gemini-2.5-flash',
+        savedToDisk,
+        assistantReply:
+          typeof parsed.assistantReply === 'string' && parsed.assistantReply.trim()
+            ? parsed.assistantReply.trim()
+            : 'Zoptymalizowano artykuł pod kątem czytelności FOG-PL i struktury AEO.',
+        before: beforeScore,
+        after: afterScore,
+        draft: {
+          slug: article.slug,
+          title: nextTitle,
+          description: nextDesc,
+          targetRoute: article.targetRoute,
+          keywords: nextKeywords,
+          content: nextContent,
+        },
       });
     }
 

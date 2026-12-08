@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="dbg" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222834"/>
+      <stop offset="55%" stop-color="#151922"/>
+      <stop offset="100%" stop-color="#0c0f15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#dbg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.1">
+    <polygon points="0,0 520,0 340,340 0,260" fill="#181d26"/>
+    <polygon points="520,0 1080,0 860,310 340,340" fill="#1f2531"/>
+    <polygon points="1080,0 1600,0 1420,350 860,310" fill="#1b202b"/>
+    <polygon points="1600,0 1920,0 1920,390 1420,350" fill="#252c3a"/>
+    <polygon points="0,260 340,340 240,720 0,640" fill="#12161e"/>
+    <polygon points="340,340 860,310 700,700 240,720" fill="#1a202b"/>
+    <polygon points="860,310 1420,350 1240,740 700,700" fill="#141821"/>
+    <polygon points="1420,350 1920,390 1920,780 1240,740" fill="#1d2330"/>
+    <polygon points="0,640 240,720 440,1080 0,1080" fill="#0d1017"/>
+    <polygon points="240,720 700,700 960,1080 440,1080" fill="#151a23"/>
+    <polygon points="700,700 1240,740 1500,1080 960,1080" fill="#10141c"/>
+    <polygon points="1240,740 1920,780 1920,1080 1500,1080" fill="#171d28"/>
+  </g>
+</svg>

@@ -488,17 +488,6 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
 
   // SEGMENT 06: HOLDING, BEZPIECZEŃSTWO & AGENCI AI
   {
-    id: 'holding-seo',
-    defaultSegmentId: 'seg-ai-holding',
-    title: 'BM Holding — SEO/AEO, GitHub, Google Drive & Skaner',
-    subtitle: 'Telemetria CPU, skaner plików i integralności, konfiguracja SEO/AEO oraz integracja z dyskiem.',
-    href: '/holding',
-    thumb: '/assets/hd_041.webp',
-    badge: '/holding',
-    spec: 'Security & SEO',
-    connections: ['Chronos Vault', 'Superagent'],
-  },
-  {
     id: 'myskincode-ai',
     defaultSegmentId: 'seg-ai-holding',
     title: 'MySkinCode AI — MSC-MATRIX V2',

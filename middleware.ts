@@ -140,14 +140,14 @@ export async function middleware(req: NextRequest) {
     '/spatial-3d/': '/spatial-3d/index.html',
     '/parallax-3d': '/parallax-3d/index.html',
     '/parallax-3d/': '/parallax-3d/index.html',
+    '/parallax-okno': '/parallax-okno/index.html',
+    '/parallax-okno/': '/parallax-okno/index.html',
     '/cml-wilanow': '/cml-wilanow/index.html',
     '/cml-wilanow/': '/cml-wilanow/index.html',
     '/ruta': '/ruta/index.html',
     '/ruta/': '/ruta/index.html',
     '/aether': '/aether/index.html',
     '/aether/': '/aether/index.html',
-    '/holding': '/holding/index.html',
-    '/holding/': '/holding/index.html',
   };
   if (pathname === '/bioelektryczna' || pathname === '/bioelektryczna/') {
     return NextResponse.redirect(new URL('/relaks' + req.nextUrl.search, req.url), 308);

@@ -51,28 +51,36 @@ function getLanIPv4(): string | null {
 }
 
 export async function GET(req: NextRequest) {
-  const pathParam = req.nextUrl.searchParams.get('path') || '/';
+  const pathParam = req.nextUrl.searchParams.get('path') || '/skaner';
   const safePath = pathParam.startsWith('/') ? pathParam : `/${pathParam}`;
-  const tunnelOrigin = readCloudflareTunnel3000();
-  const lanIp = getLanIPv4();
-  const hostHeader = req.headers.get('host') || 'localhost:3000';
+  const hostHeader = (req.headers.get('x-forwarded-host') || req.headers.get('host') || 'localhost:3000').split(',')[0].trim();
+  const protoHeader = (req.headers.get('x-forwarded-proto') || '').split(',')[0].trim();
+
+  const isPublicHost =
+    process.env.VERCEL === '1' ||
+    hostHeader.includes('bmclinic.co') ||
+    hostHeader.includes('vercel.app') ||
+    hostHeader.endsWith('.trycloudflare.com');
+
+  const tunnelOrigin = isPublicHost ? null : readCloudflareTunnel3000();
+  const lanIp = isPublicHost ? null : getLanIPv4();
   const portMatch = hostHeader.match(/:(\d+)$/);
   const port = portMatch ? portMatch[1] : '3000';
 
-  // Prefer public HTTPS Cloudflare Tunnel so iPhone/Android opens immediately even with macOS Firewall ON!
-  const origin = tunnelOrigin
-    ? tunnelOrigin
-    : hostHeader.endsWith('.trycloudflare.com')
-      ? `https://${hostHeader}`
+  const origin = isPublicHost
+    ? `${protoHeader || 'https'}://${hostHeader}`
+    : tunnelOrigin
+      ? tunnelOrigin
       : lanIp
         ? `http://${lanIp}:${port}`
         : `http://${hostHeader}`;
+
   const targetUrl = `${origin}${safePath}`;
   const lanUrl = lanIp ? `http://${lanIp}:${port}${safePath}` : null;
 
   const svg = await QRCode.toString(targetUrl, {
     type: 'svg',
-    width: 204,
+    width: 220,
     margin: 1,
     color: {
       dark: '#0f172a',
@@ -88,6 +96,7 @@ export async function GET(req: NextRequest) {
     lanUrl,
     lanIp,
     port,
+    isPublicHost,
     svg,
   });
 }

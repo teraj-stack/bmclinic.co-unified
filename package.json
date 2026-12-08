@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "npm run db:generate && next build",
+    "build": "npm run db:generate && NODE_OPTIONS='--max-old-space-size=4096' next build && node scripts/copy-standalone-public.mjs",
     "start": "next start",
     "lint": "eslint",
     "db:generate": "prisma generate --schema=prisma/schema.prisma && prisma generate --schema=prisma/seo-aeo-baza1.prisma && prisma generate --schema=prisma/healing-care-baza2.prisma",
@@ -29,6 +29,7 @@
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
     "ai": "^7.1.1",
+    "firebase": "^13.4.0",
     "firebase-admin": "^14.5.1",
     "framer-motion": "^12.43.0",
     "googleapis": "^173.0.0",
@@ -45,6 +46,7 @@
     "qrcode": "^1.5.4",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "workflow": "^5.9.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
