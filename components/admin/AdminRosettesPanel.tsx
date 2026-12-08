@@ -480,7 +480,14 @@ function RosetteCard({
                 <path className="bm-rim-20" d={pd.secondary20} fill="none" stroke={pd.col} strokeWidth="1" strokeLinecap="round" />
                 <path d={pd.dTile} fill="none" stroke={`url(#rimShade-${uid})`} strokeWidth="1.1" />
 
-                <g transform={`translate(${pd.ix.toFixed(1)}, ${pd.iy.toFixed(1)}) ${pd.isPink ? 'scale(1.18)' : ''}`} style={{ color: pd.isPink ? '#e11d48' : pd.col }}>
+                <g
+                  transform={
+                    pd.isPink
+                      ? `translate(${pd.tx.toFixed(1)}, ${(pd.ty + 35).toFixed(1)}) scale(1.18)`
+                      : `translate(${pd.ix.toFixed(1)}, ${pd.iy.toFixed(1)})`
+                  }
+                  style={{ color: pd.isPink ? '#e11d48' : pd.col }}
+                >
                   <PetalIcon idx={i} variant={pd.item.variant} />
                 </g>
                 <text x={pd.nx.toFixed(1)} y={(pd.ny + 5).toFixed(1)} textAnchor="middle" fill={pd.isPink ? '#db2777' : pd.col} fontSize="18" fontWeight="800">
@@ -655,7 +662,7 @@ function RosetteCard({
               <text x={px.toFixed(1)} y={(py + 18).toFixed(1)} textAnchor="middle" fill="#9aa5b6" fontSize="11.5" fontWeight="500">
                 {item.sub}
               </text>
-              <g transform={`translate(${px.toFixed(1)}, ${(py + 44).toFixed(1)}) ${isPink ? 'scale(1.18)' : 'scale(0.95)'}`} style={{ color: isPink ? '#ef4444' : col }}>
+              <g transform={`translate(${px.toFixed(1)}, ${(py + (isPink ? 36 : 44)).toFixed(1)}) ${isPink ? 'scale(1.18)' : 'scale(0.95)'}`} style={{ color: isPink ? '#ef4444' : col }}>
                 <PetalIcon idx={i} variant={item.variant} />
               </g>
             </g>
