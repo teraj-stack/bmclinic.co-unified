@@ -8,9 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TaskKill Studio" />
   <title>TaskKill Studio — Live Board</title>
-  <link rel="stylesheet" href="styles.css?v=taskkill-v21" />
-  <link rel="stylesheet" href="/bm-unified-theme.css" />
-  <script src="/bm-unified-shell.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=taskkill-v28" />
 </head>
 <body>
   <header class="topbar">
@@ -40,6 +38,10 @@
     <div class="topbar-actions">
       <a id="bm-back-to-menu" href="/" class="btn btn-secondary" style="text-decoration:none" title="Wróć do głównego menu BM Clinic">← Wróć do menu</a>
       <button id="btn-new-task" class="btn btn-primary">+ Nowe zadanie</button>
+      <button id="btn-mm-voice" class="btn btn-teal-comm" title="Dyktuj zadanie lub notatkę głosem (AI)">🎤 Dyktuj głosowo</button>
+      <button id="btn-mm-comms" class="btn btn-teal-comm" title="Otwórz panel komunikacji zespołu, wspólnych notatek, WhatsApp i e-mail">💬 Komunikacja &amp; Czat</button>
+      <button id="btn-mm-speak" class="btn btn-teal-comm" title="Odsłuchaj podsumowanie Mapy Myśli (VoiceOver Ewa)">🔊 Odsłuchaj (Ewa)</button>
+      <button id="btn-mm-share" class="btn btn-teal-comm" title="Skopiuj link do tej Mapy Myśli">📋 Kopiuj link</button>
       <button id="btn-google-sync" class="btn btn-secondary" title="Połącz konto Google i synchronizuj z Kalendarzem Google / iPhone">📅 Google / Kalendarz</button>
       <button id="btn-export" class="btn btn-secondary" title="Eksportuj do pliku JSON">Eksport JSON</button>
       <label class="btn btn-secondary file-btn" title="Importuj z pliku JSON">
@@ -221,7 +223,7 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="data.js?v=taskkill-v5"></script>
-  <script src="app.js?v=taskkill-v23"></script>
+  <script src="app.js?v=taskkill-v28"></script>
   <script>
     (function () {
       // Łagodne odświeżanie danych drzewa co 5 minut (300 000 ms) bez gwałtownego przeładowania strony
@@ -232,6 +234,155 @@
         if (modalOpen) return;
         window.dispatchEvent(new CustomEvent('taskkill:soft-sync', { detail: { ts: Date.now() } }));
       }, 300000);
+    })();
+  </script>
+
+  <!-- Panel Komunikacji Zespołu na Dużej Mapie Myśli (Aksamitny Turkus #0B3037 <-> #134E5E) -->
+  <aside id="mm-comms-drawer" class="mm-comms-drawer hidden" aria-label="Centrum Komunikacji Mapy Myśli">
+    <div class="mm-comms-header">
+      <div>
+        <div class="mm-comms-kicker">CENTRUM KOMUNIKACJI MAPY MYŚLI</div>
+        <h3>💬 Czat, Notatki i Zespół</h3>
+      </div>
+      <button type="button" id="btn-mm-comms-close" class="btn btn-ghost icon-only" aria-label="Zamknij panel komunikacji">✕</button>
+    </div>
+    <div class="mm-comms-quick">
+      <button type="button" class="mm-chip" data-mention="@Milenka ">👋 @Milenka</button>
+      <button type="button" class="mm-chip" data-mention="@Zespół ">👥 @Zespół</button>
+      <button type="button" class="mm-chip" data-mention="[PILNE] ">⚡ Pilne</button>
+      <button type="button" class="mm-chip" data-mention="[DO AKCEPTACJI] ">✅ Akceptacja</button>
+    </div>
+    <div id="mm-comms-feed" class="mm-comms-feed"></div>
+    <div class="mm-comms-composer">
+      <textarea id="mm-comms-input" rows="3" class="input textarea" placeholder="Wpisz wiadomość, decyzję lub notatkę dla zespołu (zapisywane lokalnie i synchronizowane)..."></textarea>
+      <div class="mm-comms-actions">
+        <button type="button" id="btn-mm-comms-send" class="btn btn-primary">Wyślij notatkę</button>
+        <button type="button" id="btn-mm-comms-wa" class="btn btn-secondary">📱 WhatsApp</button>
+        <button type="button" id="btn-mm-comms-mail" class="btn btn-secondary">✉️ E-mail</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('mm-comms-drawer');
+      var feed = document.getElementById('mm-comms-feed');
+      var input = document.getElementById('mm-comms-input');
+      var params = new URLSearchParams(window.location.search);
+      var mapId = params.get('map') || 'bmclinic';
+      var storeKey = 'bm_mindmap_comms_' + mapId;
+
+      function loadMsgs() {
+        try { return JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) { return []; }
+      }
+      function saveMsgs(list) {
+        try { localStorage.setItem(storeKey, JSON.stringify(list)); } catch (e) {}
+      }
+      function renderMsgs() {
+        if (!feed) return;
+        var list = loadMsgs();
+        if (!list.length) {
+          feed.innerHTML = '<div class="mm-comms-empty">Brak wpisów w tej mapie myśli. Napisz pierwszą wiadomość dla Milenki lub zespołu albo podyktuj zadanie głosem.</div>';
+          return;
+        }
+        feed.innerHTML = list.map(function (m) {
+          var safe = String(m.text || '').replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; });
+          return '<div class="mm-comms-item"><div class="mm-comms-meta"><span>' + (m.author || 'Zespół BM Clinic') + '</span><span>' + (m.time || '') + '</span></div><div class="mm-comms-body">' + safe + '</div></div>';
+        }).join('');
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      var btnComms = document.getElementById('btn-mm-comms');
+      var btnClose = document.getElementById('btn-mm-comms-close');
+      if (btnComms && drawer) {
+        btnComms.addEventListener('click', function () {
+          drawer.classList.toggle('hidden');
+          renderMsgs();
+        });
+      }
+      if (btnClose && drawer) {
+        btnClose.addEventListener('click', function () { drawer.classList.add('hidden'); });
+      }
+
+      document.querySelectorAll('.mm-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (!input) return;
+          input.value = (input.value ? input.value + ' ' : '') + chip.getAttribute('data-mention');
+          input.focus();
+        });
+      });
+
+      var btnSend = document.getElementById('btn-mm-comms-send');
+      if (btnSend && input) {
+        btnSend.addEventListener('click', function () {
+          var text = input.value.trim();
+          if (!text) return;
+          var list = loadMsgs();
+          list.push({ author: 'Koordynacja BM Clinic', time: new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }), text: text });
+          saveMsgs(list);
+          input.value = '';
+          renderMsgs();
+          // Sync into shared notes endpoint if available
+          fetch('/api/mindmaps/' + encodeURIComponent(mapId) + '/notes', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ notes: list.map(function (x) { return '[' + x.time + '] ' + x.text; }).join('\n') })
+          }).catch(function () {});
+        });
+      }
+
+      var btnWa = document.getElementById('btn-mm-comms-wa');
+      if (btnWa) {
+        btnWa.addEventListener('click', function () {
+          var msg = (input && input.value.trim()) || ('Mapa Myśli BM Clinic (' + mapId + '): ' + window.location.href);
+          window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        });
+      }
+
+      var btnMail = document.getElementById('btn-mm-comms-mail');
+      if (btnMail) {
+        btnMail.addEventListener('click', function () {
+          var msg = (input && input.value.trim()) || ('Ustalenia z Mapy Myśli BM Clinic (' + mapId + '):\n' + window.location.href);
+          window.location.href = 'mailto:kontakt@bmclinic.co,milenka@bmclinic.co?subject=' + encodeURIComponent('Mapa Myśli BM Clinic — ' + mapId) + '&body=' + encodeURIComponent(msg);
+        });
+      }
+
+      var btnVoice = document.getElementById('btn-mm-voice');
+      if (btnVoice) {
+        btnVoice.addEventListener('click', function () {
+          var newBtn = document.getElementById('btn-new-task');
+          if (newBtn) newBtn.click();
+          setTimeout(function () {
+            var dictBtn = document.getElementById('btn-voice-body');
+            if (dictBtn) dictBtn.click();
+          }, 260);
+        });
+      }
+
+      var btnShare = document.getElementById('btn-mm-share');
+      if (btnShare) {
+        btnShare.addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
+          btnShare.textContent = '✓ Skopiowano link';
+          setTimeout(function () { btnShare.textContent = '📋 Kopiuj link'; }, 2000);
+        });
+      }
+
+      var btnSpeak = document.getElementById('btn-mm-speak');
+      if (btnSpeak) {
+        btnSpeak.addEventListener('click', function () {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          var titles = Array.prototype.slice.call(document.querySelectorAll('.mn-node-branch, .mn-node-task h4, .task-title')).slice(0, 8).map(function (el) { return el.textContent.trim(); }).filter(Boolean);
+          var summary = 'Mapa myśli ' + mapId + '. Aktywne gałęzie i zadania: ' + (titles.length ? titles.join('. ') : 'brak widocznych zadań.');
+          var u = new SpeechSynthesisUtterance(summary);
+          u.lang = 'pl-PL';
+          var voices = window.speechSynthesis.getVoices() || [];
+          var ewa = voices.find(function (v) { return /ewa/i.test(v.name) && /premium|enhanced/i.test(v.name); }) || voices.find(function (v) { return /ewa|zosia/i.test(v.name); }) || voices.find(function (v) { return /^pl/i.test(v.lang); });
+          if (ewa) u.voice = ewa;
+          window.speechSynthesis.speak(u);
+        });
+      }
     })();
   </script>
 </body>

@@ -13,7 +13,15 @@ interface RouteFacetTheme {
 function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null {
   const path = pathname ?? '/';
   // Strona główna posiada własną pełnoekranową scenę recepcji
-  if (path === '/') return null;
+  if (
+    path === '/' ||
+    path.startsWith('/admin') ||
+    path.startsWith('/lekarz') ||
+    path.startsWith('/vault') ||
+    path.startsWith('/taskkill') ||
+    path.startsWith('/sentinel-shield') ||
+    path.startsWith('/e-wizyty')
+  ) return null;
 
   // Landing Pages z motywem wektorowym 3D ze Sklepu (Obsydian + Czarne Szkło)
   if (

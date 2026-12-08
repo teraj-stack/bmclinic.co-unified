@@ -152,6 +152,11 @@ export default function SiteFooter() {
                     </Link>
                   </li>
                   <li>
+                    <a href="/bioelektryczna" className="site-footer-link transition">
+                      ⚡ Aplikacja Bioelektryczna (Poczekalnia)
+                    </a>
+                  </li>
+                  <li>
                     <Link href="/faq" className="site-footer-link transition">
                       FAQ — Pytania pacjentów
                     </Link>

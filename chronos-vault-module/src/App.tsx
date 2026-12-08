@@ -99,6 +99,8 @@ import {
   type ClinicTreatmentRecord,
 } from './lib/clinicModels';
 import { CentralControlPanelView } from './components/CentralControlPanelView';
+import { RunTaskEvolutionModal } from './components/RunTaskEvolutionModal';
+import { SentinelUnifiedCommandCenter } from './components/SentinelUnifiedCommandCenter';
 import {
   MobileInviteOnboardingOverlay,
   WorkspaceInviteGeneratorModal,
@@ -340,6 +342,99 @@ export default function App() {
   const [showInviteModal, setShowInviteModal] = useState<boolean>(false);
   const [mobileKanbanCol, setMobileKanbanCol] = useState<StoredTaskRecord['status']>('in_progress');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
+  const [kanbanCardTheme, setKanbanCardTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('chronos_kanban_card_theme_v1') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
+  });
+  const [runTaskTarget, setRunTaskTarget] = useState<StoredTaskRecord | null>(null);
+
+  type KanbanCloudColor = 'cream' | 'lavender' | 'mint' | 'peach' | 'obsidian';
+  interface KanbanCloudNote {
+    id: string;
+    text: string;
+    author: string;
+    color: KanbanCloudColor;
+    columnId: 'all' | StoredTaskRecord['status'];
+    createdAt: string;
+  }
+  const DEFAULT_KANBAN_CLOUD_NOTES: KanbanCloudNote[] = [
+    {
+      id: 'cloud_seed_1',
+      text: 'Milenka: potwierdzić konsultacje wideo i zaktualizować wolne okienka na czwartek.',
+      author: 'Milenka',
+      color: 'lavender',
+      columnId: 'all',
+      createdAt: 'Dzisiaj',
+    },
+    {
+      id: 'cloud_seed_2',
+      text: 'Uwaga na przepływ: sprawdzić gdzie pacjenci zatrzymują się na etapie /cennik przed przejściem do /rezerwacja.',
+      author: 'Audyt UX',
+      color: 'cream',
+      columnId: 'todo',
+      createdAt: 'Dzisiaj',
+    },
+  ];
+  const [kanbanCloudNotes, setKanbanCloudNotes] = useState<KanbanCloudNote[]>(() => {
+    try {
+      const raw = localStorage.getItem('chronos_kanban_cloud_notes_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {}
+    return DEFAULT_KANBAN_CLOUD_NOTES;
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem('chronos_kanban_cloud_notes_v1', JSON.stringify(kanbanCloudNotes));
+    } catch {}
+  }, [kanbanCloudNotes]);
+  const [showCloudNoteForm, setShowCloudNoteForm] = useState(false);
+  const [cloudNoteDraftText, setCloudNoteDraftText] = useState('');
+  const [cloudNoteDraftAuthor, setCloudNoteDraftAuthor] = useState('Milenka');
+  const [cloudNoteDraftColor, setCloudNoteDraftColor] = useState<KanbanCloudColor>('cream');
+  const [cloudNoteDraftColumn, setCloudNoteDraftColumn] = useState<'all' | StoredTaskRecord['status']>('all');
+  const [editingCloudNoteId, setEditingCloudNoteId] = useState<string | null>(null);
+  const [editingCloudNoteText, setEditingCloudNoteText] = useState('');
+
+  const handleAddKanbanCloudNote = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const trimmed = cloudNoteDraftText.trim();
+    if (!trimmed) return;
+    const nowLabel = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+    const nextNote: KanbanCloudNote = {
+      id: `cloud_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      text: trimmed,
+      author: cloudNoteDraftAuthor.trim() || 'Zespół',
+      color: cloudNoteDraftColor,
+      columnId: cloudNoteDraftColumn,
+      createdAt: nowLabel,
+    };
+    setKanbanCloudNotes((prev) => [nextNote, ...prev]);
+    setCloudNoteDraftText('');
+    setShowCloudNoteForm(false);
+  };
+
+  const handleCycleCloudNoteColor = (id: string) => {
+    const order: KanbanCloudColor[] = ['cream', 'lavender', 'mint', 'peach', 'obsidian'];
+    setKanbanCloudNotes((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, color: order[(order.indexOf(n.color) + 1) % order.length] } : n))
+    );
+  };
+
+  const handleDeleteCloudNote = (id: string) => {
+    setKanbanCloudNotes((prev) => prev.filter((n) => n.id !== id));
+    if (editingCloudNoteId === id) setEditingCloudNoteId(null);
+  };
+
+  const handleSaveCloudNoteEdit = (id: string) => {
+    const trimmed = editingCloudNoteText.trim();
+    if (trimmed) {
+      setKanbanCloudNotes((prev) => prev.map((n) => (n.id === id ? { ...n, text: trimmed } : n)));
+    }
+    setEditingCloudNoteId(null);
+    setEditingCloudNoteText('');
+  };
 
   // Navigation & Theme
   type ActiveViewId =
@@ -349,7 +444,6 @@ export default function App() {
     | 'kanban'
     | 'calendar'
     | 'clinic_devices'
-    | 'parallax_studio'
     | 'analytics'
     | 'ai_security'
     | 'team';
@@ -362,7 +456,6 @@ export default function App() {
       'kanban',
       'calendar',
       'clinic_devices',
-      'parallax_studio',
       'analytics',
       'ai_security',
       'team',
@@ -372,12 +465,12 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('chronos_active_view_v1', activeView);
   }, [activeView]);
-  const [sentinelSubApp, setSentinelSubApp] = useState<'shield' | 'toolkit'>(() => {
-    const saved = localStorage.getItem('chronos_sentinel_subapp_v1');
-    return saved === 'toolkit' ? 'toolkit' : 'shield';
+  const [sentinelSubApp, setSentinelSubApp] = useState<'unified' | 'shield' | 'toolkit'>(() => {
+    const saved = localStorage.getItem('chronos_sentinel_subapp_v2');
+    return saved === 'toolkit' || saved === 'shield' ? saved : 'unified';
   });
   useEffect(() => {
-    localStorage.setItem('chronos_sentinel_subapp_v1', sentinelSubApp);
+    localStorage.setItem('chronos_sentinel_subapp_v2', sentinelSubApp);
   }, [sentinelSubApp]);
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -428,12 +521,120 @@ export default function App() {
     }
   });
 
+  const PLAN_NEXT_2H_TASKS: StoredTaskRecord[] = [
+    {
+      id: 'plan_2h_1',
+      listId: TASKKILL_LIST_ID,
+      title: '⏱️ [00–20 min] Audyt produkcji Vercel: nawigacja 5 rozet, Chronos Vault i kontrast /lekarz',
+      description: '1. Sprawdzić otwieranie wszystkich 5 rozet admina na domenie produkcyjnej\n2. Zweryfikować jasne karty na /lekarz i /e-wizyty\n3. Potwierdzić brak paralaksy za oknem',
+      status: 'in_progress',
+      priority: 'urgent',
+      dueDate: formatLocalDateTimeInput(new Date(Date.now() + 20 * 60000)),
+      reminderAt: formatLocalDateTimeInput(new Date(Date.now() + 10 * 60000)),
+      estimatedMinutes: 20,
+      tags: ['Plan 2h', 'Vercel Live', 'Audyt UX'],
+      sourceType: 'manual',
+      isEncrypted: false,
+      assigneeEmail: 'milenka@bmclinic.co',
+      ownerId: 'local_owner',
+      collaboratorEmails: ['milenka@bmclinic.co'],
+    },
+    {
+      id: 'plan_2h_2',
+      listId: TASKKILL_LIST_ID,
+      title: '⏱️ [20–40 min] Przegląd szlaków pacjenta na Mapie Myśli (LP → Blog → Strefa → Cennik → Rezerwacja)',
+      description: '1. Zakreślić słabe punkty rezygnacji pacjentów na /cennik i /e-wizyty\n2. Postawić notatki-chmurki na newralgicznych przejściach\n3. Oznaczyć 2 priorytetowe kroki poprawy konwersji',
+      status: 'todo',
+      priority: 'urgent',
+      dueDate: formatLocalDateTimeInput(new Date(Date.now() + 40 * 60000)),
+      reminderAt: formatLocalDateTimeInput(new Date(Date.now() + 25 * 60000)),
+      estimatedMinutes: 20,
+      tags: ['Plan 2h', 'Szlak Pacjenta', 'Mapa Myśli'],
+      sourceType: 'manual',
+      isEncrypted: false,
+      assigneeEmail: 'milenka@bmclinic.co',
+      ownerId: 'local_owner',
+      collaboratorEmails: ['milenka@bmclinic.co'],
+    },
+    {
+      id: 'plan_2h_3',
+      listId: TASKKILL_LIST_ID,
+      title: '⏱️ [40–60 min] Weryfikacja E-Wizyt (/e-wizyty) i poczekalni Bioelektrycznej na telefonie',
+      description: '1. Przejść formularz teleporady w stylistyce Proktologii na smartfonie\n2. Sprawdzić wejście do Aplikacji Bioelektrycznej w poczekalniach pacjentów\n3. Potwierdzić spójność CTA z rezerwacją',
+      status: 'todo',
+      priority: 'high',
+      dueDate: formatLocalDateTimeInput(new Date(Date.now() + 60 * 60000)),
+      reminderAt: formatLocalDateTimeInput(new Date(Date.now() + 45 * 60000)),
+      estimatedMinutes: 20,
+      tags: ['Plan 2h', 'E-Wizyty', 'Poczekalnia'],
+      sourceType: 'manual',
+      isEncrypted: false,
+      assigneeEmail: 'milenka@bmclinic.co',
+      ownerId: 'local_owner',
+      collaboratorEmails: ['milenka@bmclinic.co'],
+    },
+    {
+      id: 'plan_2h_4',
+      listId: TASKKILL_LIST_ID,
+      title: '⏱️ [60–80 min] Test Sentinel Shield (drony + GROM desant + analizator RF Wi-Fi/BT)',
+      description: '1. Otworzyć /sentinel-shield po publikacji na Vercel\n2. Sprawdzić działanie dronów patrolowych i modułu zdrowia RF Wi-Fi/BT\n3. Potwierdzić brak migających okręgów stroboskopowych',
+      status: 'todo',
+      priority: 'high',
+      dueDate: formatLocalDateTimeInput(new Date(Date.now() + 80 * 60000)),
+      reminderAt: formatLocalDateTimeInput(new Date(Date.now() + 65 * 60000)),
+      estimatedMinutes: 20,
+      tags: ['Plan 2h', 'Sentinel Shield', 'Bezpieczeństwo'],
+      sourceType: 'manual',
+      isEncrypted: true,
+      assigneeEmail: 'milenka@bmclinic.co',
+      ownerId: 'local_owner',
+      collaboratorEmails: ['milenka@bmclinic.co'],
+    },
+    {
+      id: 'plan_2h_5',
+      listId: TASKKILL_LIST_ID,
+      title: '⏱️ [80–100 min] Kontrola wykresów SEO/AEO/GSC oraz RunTask 01→05 i chmurek Kanban',
+      description: '1. Sprawdzić płynne gradienty na wykresach w Centralnym Panelu SEO i AEO\n2. Przetestować pionowe kafle RunTask 01→05 z podświetleniem obwodowym\n3. Dopiąć notatki-chmurki 3D do kolumn Kanban',
+      status: 'review',
+      priority: 'high',
+      dueDate: formatLocalDateTimeInput(new Date(Date.now() + 100 * 60000)),
+      reminderAt: formatLocalDateTimeInput(new Date(Date.now() + 85 * 60000)),
+      estimatedMinutes: 20,
+      tags: ['Plan 2h', 'RunTask', 'SEO/AEO'],
+      sourceType: 'manual',
+      isEncrypted: false,
+      assigneeEmail: 'milenka@bmclinic.co',
+      ownerId: 'local_owner',
+      collaboratorEmails: ['milenka@bmclinic.co'],
+    },
+    {
+      id: 'plan_2h_6',
+      listId: TASKKILL_LIST_ID,
+      title: '⏱️ [100–120 min] Podsumowanie 2-godzinnego sprintu i synchronizacja listy zadań z Milenką',
+      description: '1. Zebrać uwagi z testów poza siecią lokalną (LTE / 5G)\n2. Wyeksportować raport PDF/CSV z postępu\n3. Ustalić priorytety na jutrzejszy poranek dla gabinetu',
+      status: 'todo',
+      priority: 'medium',
+      dueDate: formatLocalDateTimeInput(new Date(Date.now() + 120 * 60000)),
+      reminderAt: formatLocalDateTimeInput(new Date(Date.now() + 105 * 60000)),
+      estimatedMinutes: 20,
+      tags: ['Plan 2h', 'Milenka', 'Raport'],
+      sourceType: 'manual',
+      isEncrypted: false,
+      assigneeEmail: 'milenka@bmclinic.co',
+      ownerId: 'local_owner',
+      collaboratorEmails: ['milenka@bmclinic.co'],
+    },
+  ];
+
   const [rawTasks, setRawTasks] = useState<StoredTaskRecord[]>(() => {
     try {
       const cached = localStorage.getItem('chronos_offline_tasks');
-      return cached ? JSON.parse(cached) : INITIAL_DEMO_TASKS;
+      const base: StoredTaskRecord[] = cached ? JSON.parse(cached) : INITIAL_DEMO_TASKS;
+      const existingIds = new Set(base.map((t) => t.id));
+      const missing2h = PLAN_NEXT_2H_TASKS.filter((t) => !existingIds.has(t.id));
+      return missing2h.length > 0 ? [...missing2h, ...base] : base;
     } catch {
-      return INITIAL_DEMO_TASKS;
+      return [...PLAN_NEXT_2H_TASKS, ...INITIAL_DEMO_TASKS];
     }
   });
 
@@ -701,7 +902,7 @@ export default function App() {
   // Central Control Panel State: SEO/AEO Assets, Shared Profiles & Cyclical Report Schedule
   const [seoAssets, setSeoAssets] = useState<SeoContentAssetRecord[]>(() => {
     try {
-      const cached = localStorage.getItem('chronos_offline_seo_assets');
+      const cached = localStorage.getItem('chronos_offline_seo_assets_v2');
       return cached ? JSON.parse(cached) : createInitialSeoAssets();
     } catch {
       return createInitialSeoAssets();
@@ -856,7 +1057,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('chronos_offline_seo_assets', JSON.stringify(seoAssets));
+      localStorage.setItem('chronos_offline_seo_assets_v2', JSON.stringify(seoAssets));
     } catch {
       // ignore storage quota errors
     }
@@ -3074,7 +3275,7 @@ export default function App() {
   const exportScopeMode = selectedTaskIds.length > 0 ? 'selected' : 'all';
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="chronos-pearl-shell min-h-screen flex flex-col">
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="flex items-center justify-between gap-8 px-6 py-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
         {/* Zone 1: Single text element wordmark */}
@@ -3156,17 +3357,6 @@ export default function App() {
             }`}
           >
             Grafiki Urządzeń
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveView('parallax_studio')}
-            className={`hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 pb-0.5 ${
-              activeView === 'parallax_studio'
-                ? 'text-slate-900 dark:text-white underline underline-offset-8 decoration-2 decoration-blue-600 dark:decoration-sky-400 font-semibold'
-                : ''
-            }`}
-          >
-            🪟 Paralaksa Oknem
           </button>
           <button
             type="button"
@@ -3457,21 +3647,6 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setActiveView('parallax_studio')}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-xs font-medium transition-colors ${
-                  activeView === 'parallax_studio'
-                    ? 'border-blue-600 dark:border-sky-400 bg-blue-50/70 dark:bg-sky-950/40 text-slate-900 dark:text-white'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
-                  <span className="truncate">Paralaksa Oknem (3D Studio)</span>
-                </span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              </button>
-              <button
-                type="button"
                 onClick={() => setActiveView('team')}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-xs font-medium transition-colors ${
                   activeView === 'team'
@@ -3579,7 +3754,6 @@ export default function App() {
               { id: 'kanban', label: 'Tablica Kanban' },
               { id: 'calendar', label: 'Kalendarz Tygodniowy' },
               { id: 'clinic_devices', label: 'Grafiki Urządzeń' },
-              { id: 'parallax_studio', label: '🪟 Paralaksa Oknem' },
               { id: 'analytics', label: 'Analityka i Eksport' },
               { id: 'ai_security', label: 'Audyt AI i Skaner' },
               { id: 'team', label: 'Zespół i E2EE' },
@@ -3617,58 +3791,103 @@ export default function App() {
           {/* Integrated Multi-MindMap Workspace (TaskKill Studio + Shared Project Notes) */}
           {activeView === 'mindmap' && (
             <div className="space-y-3">
-              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+              <div
+                className="p-4 sm:p-5 rounded-2xl border border-[#8ce0e8]/35 text-[#e8f8fa] space-y-3 shadow-[0_20px_44px_-12px_rgba(3,20,24,0.72)]"
+                style={{
+                  background: 'linear-gradient(135deg, #0B3037 0%, #134E5E 56%, #09262C 100%)',
+                }}
+              >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                      <GitBranch className="w-4 h-4 text-indigo-500" />
-                      Mapy Myśli ({mindMaps.length}) — {activeMindMap?.name}
+                    <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2 tracking-wide">
+                      <GitBranch className="w-4 h-4 text-[#7ee8f0]" />
+                      <span>Duża Mapa Myśli ({mindMaps.length}) — {activeMindMap?.name}</span>
                     </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      Dwukierunkowa synchronizacja na żywo ({taskKillSyncCount} zadań w wybranej mapie)
+                    <p className="text-xs text-[#a8dfe6] mt-0.5">
+                      Aksamitny Turkus · Dwukierunkowa synchronizacja na żywo ({taskKillSyncCount} zadań) + pełny pakiet komunikacji zespołu
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={() => setShowNewMindMapForm((v) => !v)}
-                      className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition-colors"
+                      onClick={() => setAiModalConfig({ open: true, tab: 'voice' })}
+                      className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#134E5E] hover:bg-[#196579] text-white border border-[#8ce0e8]/45 shadow transition-all cursor-pointer"
+                      title="Dyktuj nowe zadania i ustalenia głosem prosto na Mapę Myśli"
                     >
-                      + Nowa Mapa Myśli
+                      🎤 Notatka Głosowa
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAiModalConfig({ open: true, tab: 'handwriting' })}
+                      className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#134E5E] hover:bg-[#196579] text-white border border-[#8ce0e8]/45 shadow transition-all cursor-pointer"
+                      title="Dodaj szkic odręczny OCR na Mapę Myśli"
+                    >
+                      ✍️ Szkic OCR
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowMindMapNotes((v) => !v)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                         showMindMapNotes
-                          ? 'border-sky-500 bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          ? 'border-[#8ce0e8] bg-[#1b6d82] text-white shadow'
+                          : 'border-[#8ce0e8]/40 bg-[#08252b]/80 text-[#d4f5f8] hover:bg-[#134E5E]'
                       }`}
                     >
-                      📝 Wspólna Notatka
+                      💬 Czat &amp; Wspólna Notatka
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowInviteModal(true)}
+                      className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#08252b]/85 hover:bg-[#134E5E] text-[#d4f5f8] border border-[#8ce0e8]/40 transition-all cursor-pointer"
+                      title="Wyślij zaproszenie PWA do zespołu"
+                    >
+                      📲 Zaproś (PWA)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveView('team')}
+                      className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#08252b]/85 hover:bg-[#134E5E] text-[#d4f5f8] border border-[#8ce0e8]/40 transition-all cursor-pointer"
+                      title="Zespół i szyfrowana komunikacja E2EE"
+                    >
+                      👥 Zespół E2EE
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowNewMindMapForm((v) => !v)}
+                      className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1a7086] hover:bg-[#2086a0] text-white border border-[#a5eef5]/55 shadow transition-all cursor-pointer"
+                    >
+                      + Nowa Mapa
+                    </button>
+                    <a
+                      href={`/taskkill/index.html?map=${encodeURIComponent(activeMindMapId)}&title=${encodeURIComponent(activeMindMap?.name || activeMindMapId)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#061c21] hover:bg-[#0f3d47] text-[#a5eef5] border border-[#8ce0e8]/40 transition-all no-underline"
+                    >
+                      ↗ Pełny ekran
+                    </a>
                     <button
                       type="button"
                       onClick={() => {
                         setActiveListId(TASKKILL_LIST_ID);
                         setActiveView('kanban');
                       }}
-                      className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors"
+                      className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 text-[#0B3037] hover:bg-white shadow transition-all cursor-pointer"
                     >
-                      Otwórz w Kanbanie →
+                      Kanban →
                     </button>
                   </div>
                 </div>
 
-                {/* Multi-MindMap Switcher Pills */}
+                {/* Multi-MindMap Switcher Pills (Velvet Deep Teal Silk) */}
                 <div className="flex flex-wrap items-center gap-2">
                   {mindMaps.map((m) => (
                     <div
                       key={m.id}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all ${
                         m.id === activeMindMapId
-                          ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-200'
-                          : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          ? 'border-[#9ef0f7] bg-[#176275] text-white shadow'
+                          : 'border-[#8ce0e8]/30 bg-[#072228]/75 text-[#b7e8ee] hover:bg-[#114654]'
                       }`}
                     >
                       <button
@@ -3744,74 +3963,141 @@ export default function App() {
                 </div>
 
                 {showMindMapNotes && (
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col h-[calc(100vh-260px)] min-h-[600px]">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-xs font-semibold text-slate-900 dark:text-white">
-                        📝 Wspólna Notatka — {activeMindMap?.name}
+                  <div
+                    className="rounded-2xl border border-[#8ce0e8]/35 p-4 flex flex-col gap-3 h-[calc(100vh-260px)] min-h-[600px] text-[#e8f8fa] shadow-xl"
+                    style={{
+                      background: 'linear-gradient(160deg, #134E5E 0%, #0B3037 58%, #061C21 100%)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between border-b border-[#8ce0e8]/25 pb-2">
+                      <h3 className="text-xs font-bold text-white tracking-wide">
+                        💬 Czat &amp; Wspólna Notatka — {activeMindMap?.name}
                       </h3>
-                      <span className="text-[11px] text-slate-400">{mindMapNotesStatus || 'Auto-zapis'}</span>
+                      <span className="text-[11px] text-[#9be4ec]">{mindMapNotesStatus || 'Live Sync'}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['@Milenka ', '@Zespół ', '[PILNE] ', '[AKCEPTACJA] '].map((tag) => (
+                        <button
+                          key={tag}
+                          type="button"
+                          onClick={() => handleSaveMindMapNotes(`${mindMapNotesDraft ? mindMapNotesDraft + '\n' : ''}${tag}`)}
+                          className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#061d22]/80 hover:bg-[#176175] text-[#c7f3f7] border border-[#8ce0e8]/35 cursor-pointer"
+                        >
+                          {tag.trim()}
+                        </button>
+                      ))}
                     </div>
                     <textarea
                       value={mindMapNotesDraft}
                       onChange={(e) => handleSaveMindMapNotes(e.target.value)}
-                      placeholder="Zapisuj tutaj ustalenia, linki, decyzje i wspólne notatki dla tego projektu..."
-                      className="flex-1 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 text-xs text-slate-900 dark:text-slate-100 font-mono resize-none focus:outline-none focus:ring-1 focus:ring-sky-500"
+                      placeholder="Zapisuj tutaj ustalenia, wiadomości dla Milenki i zespołu, linki oraz decyzje projektowe..."
+                      className="flex-1 w-full rounded-xl border border-[#8ce0e8]/30 bg-[#05181d]/85 p-3 text-xs text-[#e8f8fa] placeholder:text-[#7dbbc4] font-mono resize-none focus:outline-none focus:ring-1 focus:ring-[#8ce0e8]"
                     />
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#8ce0e8]/20">
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent(`Mapa Myśli ${activeMindMap?.name || ''}: ${mindMapNotesDraft || window.location.href}`)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-600/80 hover:bg-emerald-500 text-white no-underline"
+                      >
+                        📱 WhatsApp
+                      </a>
+                      <a
+                        href={`mailto:kontakt@bmclinic.co,milenka@bmclinic.co?subject=${encodeURIComponent(`Mapa Myśli: ${activeMindMap?.name || 'BM Clinic'}`)}&body=${encodeURIComponent(mindMapNotesDraft || window.location.href)}`}
+                        className="px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-[#176275] hover:bg-[#1e7b93] text-white border border-[#8ce0e8]/40 no-underline"
+                      >
+                        ✉️ E-mail
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!('speechSynthesis' in window)) return;
+                          window.speechSynthesis.cancel();
+                          const u = new SpeechSynthesisUtterance(mindMapNotesDraft || `Mapa myśli ${activeMindMap?.name || 'BM Clinic'} jest gotowa.`);
+                          u.lang = 'pl-PL';
+                          const vs = window.speechSynthesis.getVoices();
+                          const ewa = vs.find((v) => /ewa/i.test(v.name) && /premium|enhanced/i.test(v.name)) || vs.find((v) => /ewa|zosia/i.test(v.name));
+                          if (ewa) u.voice = ewa;
+                          window.speechSynthesis.speak(u);
+                        }}
+                        className="px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-[#061d22] hover:bg-[#134E5E] text-[#a5eef5] border border-[#8ce0e8]/35 cursor-pointer"
+                      >
+                        🔊 Odsłuchaj (Ewa)
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
             </div>
           )}
 
-          {/* Central Control Panel View */}
+          {/* Unified Sentinel Shield Command Center */}
           {activeView === 'sentinel_shield' && (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/80 bg-white/70 px-4 py-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setSentinelSubApp('shield')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                      sentinelSubApp === 'shield'
-                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    onClick={() => setSentinelSubApp('unified')}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                      sentinelSubApp === 'unified'
+                        ? 'amber-pill-cta text-white'
+                        : 'bg-white/80 text-slate-800 hover:bg-white'
                     }`}
                   >
-                    🛡️ Sentinel Shield (Full 107)
+                    ⚡ Sentinel Shield · Zbiorcza Aplikacja (3D + Skrypty + RF)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSentinelSubApp('shield')}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                      sentinelSubApp === 'shield'
+                        ? 'amber-pill-cta text-white'
+                        : 'bg-white/70 text-slate-700 hover:bg-white'
+                    }`}
+                  >
+                    Archiwum: Full 107
                   </button>
                   <button
                     type="button"
                     onClick={() => setSentinelSubApp('toolkit')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       sentinelSubApp === 'toolkit'
-                        ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        ? 'amber-pill-cta text-white'
+                        : 'bg-white/70 text-slate-700 hover:bg-white'
                     }`}
                   >
-                    ⚡ Process Killer Toolkit (Remix 52)
+                    Archiwum: Toolkit 52
                   </button>
                 </div>
-                <a
-                  href={sentinelSubApp === 'toolkit' ? '/sentinel-toolkit/index.html' : '/sentinel-shield/index.html'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950 hover:opacity-90 transition-opacity"
-                >
-                  Otwórz na pełnym ekranie ↗
-                </a>
+                {sentinelSubApp !== 'unified' && (
+                  <a
+                    href={sentinelSubApp === 'toolkit' ? '/sentinel-toolkit/index.html' : '/sentinel-shield/index.html'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="amber-pill-cta px-3.5 py-1.5 text-xs font-semibold"
+                  >
+                    Otwórz na pełnym ekranie ↗
+                  </a>
+                )}
               </div>
-              <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 h-[calc(100vh-220px)] min-h-[640px]">
-                <iframe
-                  key={sentinelSubApp}
-                  src={sentinelSubApp === 'toolkit' ? '/sentinel-toolkit/index.html' : '/sentinel-shield/index.html'}
-                  title={
-                    sentinelSubApp === 'toolkit'
-                      ? 'Process Killer Toolkit — Remix (52)'
-                      : 'Sentinel Shield — Full Command Center (107)'
-                  }
-                  className="w-full h-full border-0"
-                />
-              </div>
+
+              {sentinelSubApp === 'unified' ? (
+                <SentinelUnifiedCommandCenter />
+              ) : (
+                <div className="chronos-iframe-frame rounded-xl overflow-hidden border border-slate-200 bg-slate-950 h-[calc(100vh-220px)] min-h-[640px]">
+                  <iframe
+                    key={sentinelSubApp}
+                    src={sentinelSubApp === 'toolkit' ? '/sentinel-toolkit/index.html' : '/sentinel-shield/index.html'}
+                    title={
+                      sentinelSubApp === 'toolkit'
+                        ? 'Process Killer Toolkit — Remix (52)'
+                        : 'Sentinel Shield — Full Command Center (107)'
+                    }
+                    className="w-full h-full border-0"
+                  />
+                </div>
+              )}
             </div>
           )}
 
@@ -3926,6 +4212,54 @@ export default function App() {
                       <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
                       CSV ({selectedTaskIds.length > 0 ? `Zaznaczone: ${selectedTaskIds.length}` : 'Wszystkie'})
                     </button>
+                    <div className="inline-flex items-center rounded-full border border-white/70 bg-white/60 p-0.5 text-[11px] font-semibold">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setKanbanCardTheme('light');
+                          try { localStorage.setItem('chronos_kanban_card_theme_v1', 'light'); } catch {}
+                        }}
+                        className={`px-2.5 py-1 rounded-full transition ${kanbanCardTheme === 'light' ? 'bg-violet-700 text-white shadow' : 'text-slate-600'}`}
+                      >
+                        Karty: Jasne Clay 3D
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setKanbanCardTheme('dark');
+                          try { localStorage.setItem('chronos_kanban_card_theme_v1', 'dark'); } catch {}
+                        }}
+                        className={`px-2.5 py-1 rounded-full transition ${kanbanCardTheme === 'dark' ? 'bg-slate-950 text-amber-300 shadow' : 'text-slate-600'}`}
+                      >
+                        Wariant Ciemny 3D
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCloudNoteDraftColumn('all');
+                        setShowCloudNoteForm((v) => !v);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#9d7cff] to-[#6a24d8] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_10px_20px_-6px_rgba(106,36,216,0.55)] hover:brightness-110 transition whitespace-nowrap shrink-0 cursor-pointer"
+                      title="Dodaj przyklejaną notatkę-chmurkę 3D na tablicę Kanban"
+                    >
+                      ☁️ + Notatka-Chmurka ({kanbanCloudNotes.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const target =
+                          filteredTasks.find((t) => t.status === 'in_progress') ||
+                          filteredTasks[0] ||
+                          rawTasks[0] ||
+                          null;
+                        if (target) setRunTaskTarget(target);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/80 bg-gradient-to-r from-emerald-950 via-emerald-800 to-teal-700 px-3.5 py-1.5 text-xs font-extrabold text-emerald-100 shadow-[0_0_20px_rgba(16,185,129,0.52)] hover:brightness-115 transition whitespace-nowrap shrink-0 cursor-pointer"
+                      title="Otwórz RunTask 01→05 — pionowe kafle z obwodowym podświetleniem i grafikami informacyjnymi"
+                    >
+                      ▶ RunTask 01→05
+                    </button>
                     {selectedTaskIds.length > 0 && (
                       <button
                         type="button"
@@ -3938,6 +4272,173 @@ export default function App() {
                   </div>
                 </div>
               </div>
+
+              {/* Inline 3D Cloud Note Creator ("Notatka-Chmurka") */}
+              {showCloudNoteForm && (
+                <form
+                  onSubmit={handleAddKanbanCloudNote}
+                  className="rounded-2xl border border-violet-300/60 bg-white/85 backdrop-blur-xl p-4 shadow-[0_18px_38px_-14px_rgba(106,36,216,0.28)] space-y-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-violet-800">
+                      ☁️ Nowa notatka-chmurka 3D na tablicy Kanban
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowCloudNoteForm(false)}
+                      className="text-xs text-slate-500 hover:text-slate-900"
+                    >
+                      Zamknij ✕
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+                    <input
+                      type="text"
+                      value={cloudNoteDraftText}
+                      onChange={(e) => setCloudNoteDraftText(e.target.value)}
+                      placeholder="Wpisz treść chmurki (np. przypomnienie, uwaga UX, komentarz do kolumny)..."
+                      autoFocus
+                      className="md:col-span-5 px-3 py-2 rounded-xl border border-violet-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    />
+                    <input
+                      type="text"
+                      value={cloudNoteDraftAuthor}
+                      onChange={(e) => setCloudNoteDraftAuthor(e.target.value)}
+                      placeholder="Autor / tag"
+                      className="md:col-span-2 px-3 py-2 rounded-xl border border-violet-200 bg-white text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    />
+                    <select
+                      value={cloudNoteDraftColumn}
+                      onChange={(e) => setCloudNoteDraftColumn(e.target.value as 'all' | StoredTaskRecord['status'])}
+                      className="md:col-span-2 px-2.5 py-2 rounded-xl border border-violet-200 bg-white text-xs text-slate-900"
+                    >
+                      <option value="all">☁️ Nad tablicą (główna)</option>
+                      <option value="todo">📌 Kolumna: Do zrobienia</option>
+                      <option value="in_progress">📌 Kolumna: W trakcie</option>
+                      <option value="review">📌 Kolumna: Weryfikacja</option>
+                      <option value="done">📌 Kolumna: Gotowe</option>
+                    </select>
+                    <div className="md:col-span-2 flex items-center gap-1.5">
+                      {(
+                        [
+                          { id: 'cream', bg: '#f7e6c4', label: 'Krem' },
+                          { id: 'lavender', bg: '#ddd6fe', label: 'Lawenda' },
+                          { id: 'mint', bg: '#bcedda', label: 'Mięta' },
+                          { id: 'peach', bg: '#fbd6ae', label: 'Brzoskwinia' },
+                          { id: 'obsidian', bg: '#111622', label: 'Obsydian 3D' },
+                        ] as const
+                      ).map((sw) => (
+                        <button
+                          key={sw.id}
+                          type="button"
+                          onClick={() => setCloudNoteDraftColor(sw.id)}
+                          title={sw.label}
+                          className={`w-6 h-6 rounded-full border-2 transition-transform cursor-pointer ${
+                            cloudNoteDraftColor === sw.id ? 'scale-115 border-violet-700 ring-2 ring-violet-400' : 'border-white shadow'
+                          }`}
+                          style={{ background: sw.bg }}
+                        />
+                      ))}
+                    </div>
+                    <button
+                      type="submit"
+                      className="md:col-span-1 px-3 py-2 rounded-xl bg-violet-700 hover:bg-violet-600 text-white text-xs font-bold shadow cursor-pointer"
+                    >
+                      Przypnij
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* Board-Wide 3D Speech-Bubble Cloud Notes ("Notatki-Chmurki") */}
+              {kanbanCloudNotes.some((n) => n.columnId === 'all') && (
+                <div className="flex flex-wrap gap-4 pb-2 pt-1">
+                  {kanbanCloudNotes
+                    .filter((n) => n.columnId === 'all')
+                    .map((note, idx) => {
+                      const clipCol =
+                        note.color === 'obsidian'
+                          ? '#a78bfa'
+                          : note.color === 'mint'
+                            ? '#10b981'
+                            : note.color === 'peach'
+                              ? '#f97316'
+                              : note.color === 'lavender'
+                                ? '#7c3aed'
+                                : '#d97706';
+                      const isEditing = editingCloudNoteId === note.id;
+                      return (
+                        <div
+                          key={note.id}
+                          style={{ animationDelay: `${idx * 70}ms` }}
+                          className={`kb-cloud-note kb-cloud-${note.color} w-full sm:w-[290px] space-y-2`}
+                        >
+                          <span className="kb-paperclip" style={{ borderColor: clipCol, color: clipCol }} aria-hidden="true" />
+                          <div className="flex items-center justify-between gap-2 pr-6 text-[10px] font-extrabold uppercase tracking-wider opacity-80">
+                            <span>☁️ {note.author} · {note.createdAt}</span>
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => handleCycleCloudNoteColor(note.id)}
+                                title="Zmień kolor chmurki"
+                                className="px-1.5 py-0.5 rounded-full bg-black/10 hover:bg-black/20 text-[10px] cursor-pointer"
+                              >
+                                🎨
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingCloudNoteId(note.id);
+                                  setEditingCloudNoteText(note.text);
+                                }}
+                                title="Edytuj notatkę"
+                                className="px-1.5 py-0.5 rounded-full bg-black/10 hover:bg-black/20 text-[10px] cursor-pointer"
+                              >
+                                ✎
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteCloudNote(note.id)}
+                                title="Usuń notatkę-chmurkę"
+                                className="px-1.5 py-0.5 rounded-full bg-rose-500/20 hover:bg-rose-500/40 text-[10px] cursor-pointer"
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          </div>
+                          {isEditing ? (
+                            <div className="space-y-1.5">
+                              <textarea
+                                value={editingCloudNoteText}
+                                onChange={(e) => setEditingCloudNoteText(e.target.value)}
+                                rows={2}
+                                className="w-full rounded-lg border border-violet-300 bg-white/90 px-2 py-1 text-xs text-slate-900 focus:outline-none"
+                              />
+                              <div className="flex justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingCloudNoteId(null)}
+                                  className="px-2 py-0.5 rounded-md bg-black/10 text-[10px] font-semibold"
+                                >
+                                  Anuluj
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleSaveCloudNoteEdit(note.id)}
+                                  className="px-2.5 py-0.5 rounded-md bg-violet-700 text-white text-[10px] font-bold"
+                                >
+                                  Zapisz
+                                </button>
+                              </div>
+                            </div>
+                          ) : (
+                            <p className="text-xs font-semibold leading-relaxed">{note.text}</p>
+                          )}
+                        </div>
+                      );
+                    })}
+                </div>
+              )}
 
               {/* Mobile-First 1-Column Switcher (visible on smartphones < md) */}
               <div className="grid grid-cols-4 gap-1.5 md:hidden sticky top-14 z-20 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur py-2 -mx-1 px-1">
@@ -3997,10 +4498,109 @@ export default function App() {
                             {col.subtitle}
                           </p>
                         </div>
-                        <span className="text-xs font-mono tabular-nums text-slate-600 dark:text-slate-400">
-                          {colTasks.length} · {colMinutes}m
-                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCloudNoteDraftColumn(col.id);
+                              setShowCloudNoteForm(true);
+                            }}
+                            title={`Przypnij notatkę-chmurkę do kolumny ${col.title}`}
+                            className="px-2 py-0.5 rounded-full bg-violet-100 hover:bg-violet-200 text-violet-800 text-[10px] font-bold transition cursor-pointer"
+                          >
+                            + ☁️
+                          </button>
+                          <span className="text-xs font-mono tabular-nums text-slate-600 dark:text-slate-400">
+                            {colTasks.length} · {colMinutes}m
+                          </span>
+                        </div>
                       </div>
+
+                      {/* Column-pinned 3D Cloud Notes */}
+                      {kanbanCloudNotes
+                        .filter((n) => n.columnId === col.id)
+                        .map((note, idx) => {
+                          const clipCol =
+                            note.color === 'obsidian'
+                              ? '#a78bfa'
+                              : note.color === 'mint'
+                                ? '#10b981'
+                                : note.color === 'peach'
+                                  ? '#f97316'
+                                  : note.color === 'lavender'
+                                    ? '#7c3aed'
+                                    : '#d97706';
+                          const isEditing = editingCloudNoteId === note.id;
+                          return (
+                            <div
+                              key={note.id}
+                              style={{ animationDelay: `${idx * 65}ms` }}
+                              className={`kb-cloud-note kb-cloud-${note.color} mb-3 space-y-1.5`}
+                            >
+                              <span className="kb-paperclip" style={{ borderColor: clipCol, color: clipCol }} aria-hidden="true" />
+                              <div className="flex items-center justify-between gap-1.5 pr-6 text-[10px] font-extrabold uppercase tracking-wider opacity-80">
+                                <span>☁️ {note.author}</span>
+                                <div className="flex items-center gap-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCycleCloudNoteColor(note.id)}
+                                    title="Zmień kolor chmurki"
+                                    className="px-1 py-0.5 rounded-full bg-black/10 hover:bg-black/20 text-[10px] cursor-pointer"
+                                  >
+                                    🎨
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setEditingCloudNoteId(note.id);
+                                      setEditingCloudNoteText(note.text);
+                                    }}
+                                    title="Edytuj notatkę"
+                                    className="px-1 py-0.5 rounded-full bg-black/10 hover:bg-black/20 text-[10px] cursor-pointer"
+                                  >
+                                    ✎
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteCloudNote(note.id)}
+                                    title="Usuń notatkę"
+                                    className="px-1 py-0.5 rounded-full bg-rose-500/20 hover:bg-rose-500/40 text-[10px] cursor-pointer"
+                                  >
+                                    ✕
+                                  </button>
+                                </div>
+                              </div>
+                              {isEditing ? (
+                                <div className="space-y-1.5">
+                                  <textarea
+                                    value={editingCloudNoteText}
+                                    onChange={(e) => setEditingCloudNoteText(e.target.value)}
+                                    rows={2}
+                                    className="w-full rounded-lg border border-violet-300 bg-white/90 px-2 py-1 text-xs text-slate-900 focus:outline-none"
+                                  />
+                                  <div className="flex justify-end gap-1">
+                                    <button
+                                      type="button"
+                                      onClick={() => setEditingCloudNoteId(null)}
+                                      className="px-2 py-0.5 rounded bg-black/10 text-[10px]"
+                                    >
+                                      Anuluj
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleSaveCloudNoteEdit(note.id)}
+                                      className="px-2 py-0.5 rounded bg-violet-700 text-white text-[10px] font-bold"
+                                    >
+                                      Zapisz
+                                    </button>
+                                  </div>
+                                </div>
+                              ) : (
+                                <p className="text-xs font-semibold leading-relaxed">{note.text}</p>
+                              )}
+                            </div>
+                          );
+                        })}
 
                       {colTasks.length === 0 ? (
                         <div className="py-12 text-center text-xs text-slate-400 dark:text-slate-500 border border-dashed border-slate-200 dark:border-slate-800 rounded-lg">
@@ -4011,17 +4611,75 @@ export default function App() {
                           {colTasks.map((task) => {
                             const prio = PRIORITY_META[task.priority] || PRIORITY_META.medium;
                             const isSelected = selectedTaskIds.includes(task.id);
+                            const isHigh = task.priority === 'high' || task.priority === 'urgent';
+                            const variantClass =
+                              task.status === 'done'
+                                ? 'kb-variant-approved'
+                                : task.status === 'review'
+                                  ? 'kb-variant-review'
+                                  : isHigh
+                                    ? 'kb-variant-high'
+                                    : task.status === 'in_progress'
+                                      ? 'kb-variant-task'
+                                      : 'kb-variant-todo';
+                            const clipColor =
+                              task.status === 'done'
+                                ? '#59c273'
+                                : task.status === 'review'
+                                  ? '#4ade80'
+                                  : isHigh
+                                    ? '#f27c55'
+                                    : task.status === 'in_progress'
+                                      ? '#5d94ea'
+                                      : '#9333ea';
+                            const pillClass =
+                              task.status === 'done'
+                                ? 'kb-pill-approved'
+                                : task.status === 'review'
+                                  ? 'kb-pill-review'
+                                  : isHigh
+                                    ? 'kb-pill-high'
+                                    : task.status === 'in_progress'
+                                      ? 'kb-pill-task'
+                                      : 'kb-pill-todo';
+                            const pillLabel =
+                              task.status === 'done'
+                                ? '✓ APPROVED'
+                                : task.status === 'review'
+                                  ? 'REVIEW'
+                                  : isHigh
+                                    ? 'HIGH'
+                                    : task.status === 'in_progress'
+                                      ? 'TASK'
+                                      : 'PLAN';
                             return (
                               <article
                                 key={task.id}
                                 draggable
                                 onDragStart={() => setDraggedTaskId(task.id)}
-                                className={`p-4 rounded-lg bg-white dark:bg-slate-900 border transition-colors space-y-2.5 cursor-grab active:cursor-grabbing ${
-                                  isSelected
-                                    ? 'border-blue-600 dark:border-sky-400 ring-1 ring-blue-600/30'
-                                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                                className={`kb-bubble-card ${kanbanCardTheme === 'dark' ? 'kb-theme-dark' : 'kb-theme-light'} ${variantClass} p-4 space-y-2.5 cursor-grab active:cursor-grabbing ${
+                                  isSelected ? 'ring-2 ring-violet-500' : ''
                                 }`}
                               >
+                                <span className="kb-paperclip" style={{ borderColor: clipColor, color: clipColor }} aria-hidden="true" />
+                                {task.status === 'in_progress' && (
+                                  <span
+                                    className="kb-paperclip kb-paperclip-second"
+                                    style={{ borderColor: '#facc15', color: '#facc15' }}
+                                    aria-hidden="true"
+                                  />
+                                )}
+                                <div className="flex items-center justify-between gap-2 pr-6">
+                                  <span className={`kb-pill ${pillClass}`}>{pillLabel}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setRunTaskTarget(task)}
+                                    className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 hover:bg-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-slate-950 shadow transition cursor-pointer"
+                                    title="Otwórz RunTask — obrazkowy przebieg wykonania zadania (01→05)"
+                                  >
+                                    ▶ RunTask
+                                  </button>
+                                </div>
                                 {/* Unboxed clean metadata kicker + Selection Checkbox */}
                                 <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                                   <div className="flex items-center gap-2 truncate">
@@ -4143,9 +4801,37 @@ export default function App() {
                                   )}
                                 </div>
 
+                                {/* 3D Tactile Visual Accents (Progress Beads + Mini Calendar + 3D Avatar Beads) */}
+                                <div className="pt-1.5 flex items-center justify-between gap-2">
+                                  <div className="flex items-center gap-2">
+                                    {task.dueDate && (
+                                      <span className="kb-mini-cal" title={`Termin: ${new Date(task.dueDate).toLocaleDateString('pl-PL')}`}>
+                                        <span className="kb-mini-cal-top">
+                                          {new Date(task.dueDate).toLocaleDateString('pl-PL', { month: 'short' }).replace('.', '')}
+                                        </span>
+                                        <span className="kb-mini-cal-day">{new Date(task.dueDate).getDate()}</span>
+                                      </span>
+                                    )}
+                                    <span className="inline-flex items-center gap-1" aria-hidden="true">
+                                      <span className="kb-3d-dot" style={{ background: '#4ade80' }} />
+                                      <span className="kb-3d-dot" style={{ background: task.status === 'todo' ? '#cbd5e1' : '#fb7185' }} />
+                                      <span className="kb-3d-dot" style={{ background: task.status === 'review' || task.status === 'done' ? '#facc15' : '#cbd5e1' }} />
+                                      <span className="kb-3d-dot" style={{ background: task.status === 'done' ? '#38bdf8' : '#cbd5e1' }} />
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center -space-x-1.5" aria-hidden="true">
+                                    <span className="kb-3d-avatar" style={{ background: 'linear-gradient(145deg, #fb7185, #e11d48)' }}>
+                                      {(task.assigneeEmail || 'BM').slice(0, 1).toUpperCase()}
+                                    </span>
+                                    <span className="kb-3d-avatar" style={{ background: 'linear-gradient(145deg, #60a5fa, #2563eb)' }}>
+                                      3D
+                                    </span>
+                                  </div>
+                                </div>
+
                                 {/* Quick Stage Transition Controls & Assignee */}
-                                <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                                  <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[130px]">
+                                <div className="pt-2 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
+                                  <span className="text-[11px] opacity-80 truncate max-w-[130px]">
                                     {task.assigneeEmail || 'Nieprzypisane'}
                                   </span>
 
@@ -4191,6 +4877,8 @@ export default function App() {
           {activeView === 'calendar' && (
             <CalendarSyncView
               tasks={resolvedTasks}
+              cardTheme={kanbanCardTheme}
+              onChangeCardTheme={setKanbanCardTheme}
               clinicTreatments={clinicTreatments}
               activeListName={activeList.name}
               googleAccessToken={googleAccessToken}
@@ -4223,7 +4911,6 @@ export default function App() {
             />
           )}
 
-          {activeView === 'parallax_studio' && <WindowParallaxToolView />}
 
           {activeView === 'analytics' && (
             <AnalyticsAndReportsView
@@ -4659,6 +5346,17 @@ export default function App() {
         onClose={() => setAiModalConfig((prev) => ({ ...prev, open: false }))}
         onCreateTasks={handleCreateAIExtractedTasks}
       />
+
+      {/* Modal: RunTask 01→05 Vertical Illuminated Tiles & Task-Focused Infographics */}
+      {runTaskTarget && (
+        <RunTaskEvolutionModal
+          task={runTaskTarget}
+          allTasks={filteredTasks.length ? filteredTasks : rawTasks}
+          onSelectTask={(next) => setRunTaskTarget(next as StoredTaskRecord)}
+          onClose={() => setRunTaskTarget(null)}
+          onAdvanceStatus={(taskId, nextStatus) => handleUpdateTaskStatus(taskId, nextStatus)}
+        />
+      )}
 
       {/* Offline Mode Indicator Banner */}
       <OfflineIndicator />

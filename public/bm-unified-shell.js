@@ -89,6 +89,26 @@
   }
 
   function mountUnifiedShell() {
+    var curPath = (window.location && window.location.pathname) || '/';
+    // Never hijack dedicated styled portals/panels with bm-unified-theme.css or dark backdrop overrides
+    if (
+      curPath.indexOf('/e-wizyty') === 0 ||
+      curPath.indexOf('/admin') === 0 ||
+      curPath.indexOf('/lekarz') === 0 ||
+      curPath.indexOf('/vault') === 0 ||
+      curPath.indexOf('/taskkill') === 0 ||
+      curPath.indexOf('/sentinel-shield') === 0 ||
+      curPath.indexOf('/sentinel-toolkit') === 0 ||
+      curPath.indexOf('/relaks') === 0 ||
+      curPath.indexOf('/strefa-pacjenta') === 0 ||
+      curPath.indexOf('/bioelektryczna') === 0 ||
+      curPath.indexOf('/uslugi/') === 0
+    ) {
+      document.body.classList.remove('bm-dark-surface', 'bm-has-backdrop');
+      var staleBg = document.getElementById('bm-unified-backdrop');
+      if (staleBg) staleBg.remove();
+      return;
+    }
     ensureUnifiedStylesheet();
     var skinId = getSavedSkin();
     applySkin(skinId);

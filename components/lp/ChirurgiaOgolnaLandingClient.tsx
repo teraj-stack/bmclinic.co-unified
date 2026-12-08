@@ -1,4 +1,5 @@
 'use client';
+import BioelectricWaitingRoomBadge from '@/components/pacjent/BioelectricWaitingRoomBadge';
 
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
@@ -527,6 +528,7 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
                   <span>Zobacz zabiegi</span>
                   <ArrowRight className="h-4 w-4 text-[#746359]" />
                 </a>
+                <BioelectricWaitingRoomBadge variant="icon" />
               </div>
             </div>
 

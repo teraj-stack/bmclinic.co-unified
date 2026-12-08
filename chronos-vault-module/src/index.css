@@ -1,159 +1,656 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@layer base {
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background:
-      radial-gradient(ellipse 68% 54% at 18% 12%, rgba(255, 224, 245, 0.72), transparent 62%),
-      radial-gradient(ellipse 64% 58% at 84% 18%, rgba(206, 220, 255, 0.75), transparent 64%),
-      radial-gradient(ellipse 72% 62% at 50% 88%, rgba(226, 206, 250, 0.68), transparent 68%),
-      linear-gradient(135deg, #f3e8f8 0%, #e1e8fb 38%, #c7d4f2 72%, #e6daf5 100%);
-    background-attachment: fixed;
-    color: #211547;
-  }
-
-  .dark body,
-  html.dark body {
-    background:
-      radial-gradient(ellipse 68% 54% at 18% 12%, rgba(255, 224, 245, 0.64), transparent 62%),
-      radial-gradient(ellipse 64% 58% at 84% 18%, rgba(206, 220, 255, 0.68), transparent 64%),
-      radial-gradient(ellipse 72% 62% at 50% 88%, rgba(226, 206, 250, 0.62), transparent 68%),
-      linear-gradient(135deg, #f0e4f7 0%, #dde5fa 40%, #c3d1f0 74%, #e2d5f3 100%);
-    background-attachment: fixed;
-    color: #211547;
-  }
-
-  code, pre, .font-mono {
-    font-family: 'JetBrains Mono', monospace;
-    font-variant-numeric: tabular-nums;
-  }
+/* Hide any injected dark backdrop */
+#bm-unified-backdrop {
+  display: none !important;
 }
 
 /* ==========================================================================
-   PEARL LAVENDER LIQUID GLASS + GLOSSY AMETHYST PURPLE (Chronos Vault Theme)
-   Applies to every Chronos Vault panel EXCEPT [data-gsc-dark-zone="true"]
+   LUMINOUS PEARL LAVENDER + BLUSH-PINK + PERIWINKLE SILK CANVAS
+   Matches reference image pixel-accurately (every panel except Google Search)
    ========================================================================== */
+html,
+body,
+html.dark,
+html.dark body,
+.chronos-pearl-shell {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    radial-gradient(ellipse 62% 52% at 12% 10%, rgba(255, 212, 240, 0.94), transparent 62%),
+    radial-gradient(ellipse 66% 58% at 88% 14%, rgba(186, 210, 255, 0.92), transparent 64%),
+    radial-gradient(ellipse 74% 62% at 48% 92%, rgba(224, 198, 255, 0.88), transparent 68%),
+    linear-gradient(135deg, #fbe8f6 0%, #e7ebff 36%, #cbd8fb 72%, #ecdcf9 100%) !important;
+  background-attachment: fixed !important;
+  color: #231546 !important;
+}
 
-body header:not([data-gsc-dark-zone="true"] *),
-body aside:not([data-gsc-dark-zone="true"] *) {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(235, 232, 254, 0.48) 100%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
-  backdrop-filter: blur(22px) saturate(165%) !important;
-  border-color: rgba(255, 255, 255, 0.78) !important;
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Topbar & Sidebar — Frosted Luminous Pearl Liquid Glass */
+.chronos-pearl-shell header:not([data-gsc-dark-zone="true"] *),
+.chronos-pearl-shell aside:not([data-gsc-dark-zone="true"] *) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(240, 236, 255, 0.52) 100%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
+  backdrop-filter: blur(24px) saturate(175%) !important;
+  border-color: rgba(255, 255, 255, 0.88) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 12px 30px -12px rgba(64, 38, 128, 0.22) !important;
-  color: #211547 !important;
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    0 12px 32px -12px rgba(72, 42, 148, 0.22) !important;
+  color: #231546 !important;
 }
 
-/* Translucent Liquid Crystal Cards & Panels */
-body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *) > .rounded-xl.bg-white,
-body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *) > .rounded-2xl.bg-white,
-body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *) > article.bg-white,
-body .rounded-xl.bg-white:not([data-gsc-dark-zone="true"] *),
-body .rounded-2xl.bg-white:not([data-gsc-dark-zone="true"] *),
-body article.bg-white:not([data-gsc-dark-zone="true"] *),
-html.dark .dark\:bg-slate-900:not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *),
-html.dark .bg-slate-900:not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *) {
-  border-radius: 22px !important;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(235, 231, 253, 0.40) 100%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+/* Floating Milky-White 3D Liquid Crystal Cards & Panels */
+.chronos-pearl-shell .rounded-xl.bg-white:not([data-gsc-dark-zone="true"] *):not(.kb-bubble-card),
+.chronos-pearl-shell .rounded-2xl.bg-white:not([data-gsc-dark-zone="true"] *):not(.kb-bubble-card),
+.chronos-pearl-shell .rounded-xl.bg-slate-100\/80:not([data-gsc-dark-zone="true"] *),
+.chronos-pearl-shell .bg-slate-50:not([data-gsc-dark-zone="true"] *):not(.kb-bubble-card),
+.chronos-pearl-shell .bg-slate-900:not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-bubble-card):not(button),
+.chronos-pearl-shell .dark\:bg-slate-900:not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-bubble-card):not(button),
+.chronos-pearl-shell .bg-slate-950:not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-bubble-card):not(.chronos-iframe-frame):not(button),
+.chronos-pearl-shell .dark\:bg-slate-950:not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-bubble-card):not(.chronos-iframe-frame):not(button),
+.chronos-pearl-shell .bg-slate-800:not([data-gsc-dark-zone="true"] *):not(.kb-bubble-card):not(button) {
+  border-radius: 24px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(242, 238, 255, 0.44) 100%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
+  backdrop-filter: blur(24px) saturate(175%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.88),
-    inset 0 -2px 6px rgba(96, 65, 165, 0.14),
-    0 14px 32px -10px rgba(58, 35, 115, 0.22) !important;
-  color: #211547 !important;
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -3px 8px rgba(102, 74, 184, 0.16),
+    0 16px 36px -12px rgba(64, 38, 128, 0.22) !important;
+  color: #231546 !important;
 }
 
-/* Crisp Deep Plum-Indigo Typography on Pearl Glass */
-html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-white,
-html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-slate-100,
-html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-slate-200 {
-  color: #211547 !important;
+/* Crisp Deep Royal Plum Typography on Pearl Glass (zero faint green/white text on light!) */
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).text-white,
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).dark\:text-white,
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).text-slate-900,
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).dark\:text-slate-100,
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).dark\:text-slate-200 {
+  color: #231546 !important;
 }
 
-html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-slate-300,
-html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-slate-400 {
-  color: #544778 !important;
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).text-slate-500,
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).text-slate-400,
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).dark\:text-slate-400 {
+  color: #54467a !important;
+}
+
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).text-emerald-300,
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).text-teal-300,
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).text-cyan-300,
+.chronos-pearl-shell :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *):not(.kb-theme-dark):not(.kb-theme-dark *):not(button).text-sky-300 {
+  color: #5b259f !important;
 }
 
 /* Frosted Pearl Inputs & Search Pills */
-body input:not([type="checkbox"]):not([type="radio"]):not([data-gsc-dark-zone="true"] *),
-body textarea:not([data-gsc-dark-zone="true"] *),
-body select:not([data-gsc-dark-zone="true"] *) {
-  background: rgba(255, 255, 255, 0.64) !important;
-  border: 1px solid rgba(255, 255, 255, 0.85) !important;
-  color: #211547 !important;
+.chronos-pearl-shell input:not([type="checkbox"]):not([type="radio"]):not([data-gsc-dark-zone="true"] *),
+.chronos-pearl-shell textarea:not([data-gsc-dark-zone="true"] *),
+.chronos-pearl-shell select:not([data-gsc-dark-zone="true"] *) {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.94) !important;
+  color: #231546 !important;
+  border-radius: 9999px !important;
   box-shadow:
     inset 0 2px 5px rgba(82, 54, 145, 0.10),
-    0 4px 12px rgba(64, 38, 128, 0.08) !important;
+    0 6px 14px rgba(64, 38, 128, 0.08) !important;
 }
 
-/* Glossy 3D Amethyst Purple Pill CTAs */
+.chronos-pearl-shell textarea:not([data-gsc-dark-zone="true"] *) {
+  border-radius: 20px !important;
+}
+
+/* Glossy 3D Amethyst-Violet Pill CTAs with Specular Glass Reflection */
 .amber-pill-cta,
-body button.bg-indigo-600:not([data-gsc-dark-zone="true"] *),
-body button.bg-slate-900:not([data-gsc-dark-zone="true"] *),
-body button.bg-sky-600:not([data-gsc-dark-zone="true"] *),
-body button.bg-emerald-600:not([data-gsc-dark-zone="true"] *) {
+.chronos-pearl-shell button.bg-indigo-600:not([data-gsc-dark-zone="true"] *),
+.chronos-pearl-shell button.bg-slate-900:not([data-gsc-dark-zone="true"] *),
+.chronos-pearl-shell button.bg-sky-600:not([data-gsc-dark-zone="true"] *),
+.chronos-pearl-shell button.bg-emerald-600:not([data-gsc-dark-zone="true"] *),
+.chronos-pearl-shell button.bg-violet-600:not([data-gsc-dark-zone="true"] *),
+.chronos-pearl-shell button.bg-violet-700:not([data-gsc-dark-zone="true"] *) {
   border-radius: 9999px !important;
-  background: linear-gradient(180deg, #8b56c8 0%, #5b259f 48%, #3c1276 100%) !important;
+  background: linear-gradient(180deg, #9862dc 0%, #5e22a6 48%, #3c1078 100%) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.44) !important;
+  border: 1px solid rgba(255, 255, 255, 0.56) !important;
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.62),
-    inset 0 -3px 6px rgba(20, 5, 48, 0.52),
-    0 10px 24px -6px rgba(82, 26, 138, 0.54) !important;
+    inset 0 2.5px 3px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 6px rgba(20, 5, 48, 0.56),
+    0 12px 26px -6px rgba(82, 26, 138, 0.56) !important;
   transition: transform 0.16s ease, filter 0.16s ease !important;
 }
 
 .amber-pill-cta:hover,
-body button.bg-indigo-600:not([data-gsc-dark-zone="true"] *):hover,
-body button.bg-slate-900:not([data-gsc-dark-zone="true"] *):hover,
-body button.bg-sky-600:not([data-gsc-dark-zone="true"] *):hover,
-body button.bg-emerald-600:not([data-gsc-dark-zone="true"] *):hover {
+.chronos-pearl-shell button.bg-indigo-600:not([data-gsc-dark-zone="true"] *):hover,
+.chronos-pearl-shell button.bg-slate-900:not([data-gsc-dark-zone="true"] *):hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
 .amber-outline-btn {
   border-radius: 9999px !important;
-  background: linear-gradient(180deg, #b86db8 0%, #7d2f87 52%, #521a66 100%) !important;
+  background: linear-gradient(180deg, #cb7bc2 0%, #8a348f 52%, #561b69 100%) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  border: 1px solid rgba(255, 255, 255, 0.56) !important;
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.58),
-    0 10px 22px -6px rgba(108, 32, 122, 0.46) !important;
+    inset 0 2.5px 3px rgba(255, 255, 255, 0.65),
+    0 12px 24px -6px rgba(108, 32, 122, 0.48) !important;
 }
 
 /* ==========================================================================
-   EXCEPTION: Google Search / SEO Control Section keeps Dark Obsidian + Gold
+   3D SCULPTURAL CLAYMORPHIC (LIGHT) & GLOSSY OBSIDIAN (DARK) SPEECH-BUBBLE CARDS
+   (Shared across Tablica Kanban & Kalendarz Tygodniowy)
+   ========================================================================== */
+.kb-bubble-card {
+  position: relative;
+  border-radius: 28px !important;
+  margin-top: 16px;
+  margin-bottom: 18px;
+  overflow: visible !important;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: kbNotePopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.kb-bubble-card:hover {
+  transform: translateY(-6px) scale(1.015) rotateZ(-0.35deg);
+}
+
+.kb-bubble-card:active {
+  transform: translateY(-2px) scale(0.992);
+}
+
+@keyframes kbNotePopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kbCloudFloat {
+  0%, 100% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+  50% {
+    transform: translateY(-3.5px) rotateZ(0.35deg);
+  }
+}
+
+/* Sculpted 3D speech-bubble curved beak at bottom-left (matched solid tone per variant) */
+.kb-bubble-card::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  bottom: -13px;
+  width: 24px;
+  height: 15px;
+  background: var(--kb-tail-bg, #e8cd9d);
+  border-bottom-left-radius: 14px;
+  clip-path: polygon(0 0, 100% 0, 44% 64%, 4% 100%, 10% 34%);
+  filter: drop-shadow(0 7px 6px rgba(24, 16, 44, 0.26));
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kb-bubble-card:hover::after {
+  transform: translateY(1px) scale(1.04);
+}
+
+/* Glossy 3D Metallic Paperclip overhanging top-right edge */
+.kb-paperclip {
+  position: absolute;
+  top: -15px;
+  right: 18px;
+  width: 15px;
+  height: 36px;
+  border-radius: 999px;
+  border: 3px solid currentColor;
+  background: transparent;
+  box-shadow:
+    inset 1px 1px 1px rgba(255, 255, 255, 0.72),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.35),
+    3px 8px 10px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.kb-paperclip::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 7px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  opacity: 0.9;
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.kb-paperclip::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: -1px;
+  width: 3px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  filter: blur(0.4px);
+}
+
+.kb-paperclip-second {
+  right: 38px;
+  top: -13px;
+  height: 33px;
+}
+
+/* LIGHT VARIANT: Plump Sculpted 3D Pastel Clay with Deep Directional Shading */
+.kb-theme-light.kb-variant-high {
+  --kb-tail-bg: #e7cc9c;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(155deg, #fff8e6 0%, #f7e6c4 52%, #e6cb99 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 4px solid rgba(186, 144, 72, 0.36) !important;
+  box-shadow:
+    inset 0 8px 14px rgba(255, 255, 255, 0.98),
+    inset 5px 0 10px rgba(255, 255, 255, 0.65),
+    inset 0 -11px 18px rgba(176, 126, 48, 0.26),
+    inset -5px 0 10px rgba(176, 126, 48, 0.14),
+    0 24px 44px -10px rgba(102, 68, 18, 0.34),
+    0 10px 18px -6px rgba(102, 68, 18, 0.22) !important;
+  color: #2b2114 !important;
+}
+.kb-theme-light.kb-variant-todo {
+  --kb-tail-bg: #c6b8fb;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(155deg, #f3f0ff 0%, #ddd6fe 52%, #c3b5fb 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 4px solid rgba(112, 82, 198, 0.34) !important;
+  box-shadow:
+    inset 0 8px 14px rgba(255, 255, 255, 0.98),
+    inset 5px 0 10px rgba(255, 255, 255, 0.65),
+    inset 0 -11px 18px rgba(98, 68, 184, 0.26),
+    inset -5px 0 10px rgba(98, 68, 184, 0.14),
+    0 24px 44px -10px rgba(64, 42, 134, 0.32),
+    0 10px 18px -6px rgba(64, 42, 134, 0.20) !important;
+  color: #211547 !important;
+}
+.kb-theme-light.kb-variant-task {
+  --kb-tail-bg: #98dbc2;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(155deg, #e2fbf2 0%, #bcedda 52%, #94d9bf 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 4px solid rgba(36, 138, 108, 0.34) !important;
+  box-shadow:
+    inset 0 8px 14px rgba(255, 255, 255, 0.98),
+    inset 5px 0 10px rgba(255, 255, 255, 0.65),
+    inset 0 -11px 18px rgba(34, 132, 102, 0.26),
+    inset -5px 0 10px rgba(34, 132, 102, 0.14),
+    0 24px 44px -10px rgba(20, 88, 68, 0.32),
+    0 10px 18px -6px rgba(20, 88, 68, 0.20) !important;
+  color: #13352c !important;
+}
+.kb-theme-light.kb-variant-review {
+  --kb-tail-bg: #f1b97f;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(155deg, #fff0dd 0%, #fbd6ae 52%, #f1b77c 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 4px solid rgba(196, 118, 42, 0.36) !important;
+  box-shadow:
+    inset 0 8px 14px rgba(255, 255, 255, 0.98),
+    inset 5px 0 10px rgba(255, 255, 255, 0.65),
+    inset 0 -11px 18px rgba(188, 112, 36, 0.28),
+    inset -5px 0 10px rgba(188, 112, 36, 0.14),
+    0 24px 44px -10px rgba(112, 62, 16, 0.34),
+    0 10px 18px -6px rgba(112, 62, 16, 0.22) !important;
+  color: #35210e !important;
+}
+.kb-theme-light.kb-variant-approved {
+  --kb-tail-bg: #d9e1ef;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(155deg, #ffffff 0%, #eef2f9 55%, #d6deec 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 1) !important;
+  border-bottom: 4px solid rgba(112, 128, 160, 0.32) !important;
+  box-shadow:
+    inset 0 8px 14px rgba(255, 255, 255, 1),
+    inset 5px 0 10px rgba(255, 255, 255, 0.8),
+    inset 0 -11px 18px rgba(96, 112, 146, 0.24),
+    inset -5px 0 10px rgba(96, 112, 146, 0.12),
+    0 24px 44px -10px rgba(34, 46, 76, 0.30),
+    0 10px 18px -6px rgba(34, 46, 76, 0.18) !important;
+  color: #1e2436 !important;
+}
+
+/* DARK VARIANT: Mirror-Gloss Jet-Black Obsidian 3D Glass with Colored Rim Backlight */
+.kb-theme-dark {
+  --kb-tail-bg: #0f141e;
+  background:
+    radial-gradient(ellipse 75% 40% at 22% 8%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, #272d39 0%, #0a0d13 28%, #030407 74%, #121722 100%) !important;
+  color: #f3f4f6 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.24) !important;
+  border-bottom: 4px solid rgba(0, 0, 0, 0.92) !important;
+  box-shadow:
+    inset 0 2.5px 3px rgba(255, 255, 255, 0.44),
+    inset 2px 0 4px rgba(255, 255, 255, 0.20),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.96),
+    0 24px 44px -8px rgba(0, 0, 0, 0.88),
+    0 10px 18px -4px rgba(0, 0, 0, 0.65) !important;
+}
+.kb-theme-dark.kb-variant-high {
+  border-color: rgba(242, 124, 85, 0.62) !important;
+  box-shadow: inset 0 2.5px 3px rgba(255,255,255,0.42), inset 0 -10px 18px rgba(0,0,0,0.96), 0 24px 46px -8px rgba(242,124,85,0.34), 0 0 22px -6px rgba(242,124,85,0.28) !important;
+}
+.kb-theme-dark.kb-variant-todo {
+  border-color: rgba(168, 132, 248, 0.62) !important;
+  box-shadow: inset 0 2.5px 3px rgba(255,255,255,0.42), inset 0 -10px 18px rgba(0,0,0,0.96), 0 24px 46px -8px rgba(139,92,246,0.34), 0 0 22px -6px rgba(139,92,246,0.28) !important;
+}
+.kb-theme-dark.kb-variant-task {
+  border-color: rgba(93, 148, 234, 0.62) !important;
+  box-shadow: inset 0 2.5px 3px rgba(255,255,255,0.42), inset 0 -10px 18px rgba(0,0,0,0.96), 0 24px 46px -8px rgba(59,130,246,0.34), 0 0 22px -6px rgba(59,130,246,0.28) !important;
+}
+.kb-theme-dark.kb-variant-review {
+  border-color: rgba(246, 196, 69, 0.62) !important;
+  box-shadow: inset 0 2.5px 3px rgba(255,255,255,0.42), inset 0 -10px 18px rgba(0,0,0,0.96), 0 24px 46px -8px rgba(234,179,8,0.34), 0 0 22px -6px rgba(234,179,8,0.28) !important;
+}
+.kb-theme-dark.kb-variant-approved {
+  border-color: rgba(89, 194, 115, 0.68) !important;
+  box-shadow: inset 0 2.5px 3px rgba(255,255,255,0.42), inset 0 -10px 18px rgba(0,0,0,0.96), 0 24px 46px -8px rgba(34,197,94,0.36), 0 0 22px -6px rgba(34,197,94,0.30) !important;
+}
+
+.kb-theme-dark * {
+  color: inherit;
+}
+
+/* Compact 3D Speech-Bubble variant for Weekly Calendar Hourly Grid */
+.kb-bubble-compact {
+  border-radius: 16px !important;
+  margin-top: 7px !important;
+  margin-bottom: 9px !important;
+  border-bottom-width: 3px !important;
+}
+.kb-bubble-compact::after {
+  left: 11px !important;
+  bottom: -8px !important;
+  width: 14px !important;
+  height: 10px !important;
+}
+.kb-bubble-compact .kb-paperclip {
+  top: -8px !important;
+  right: 8px !important;
+  width: 9px !important;
+  height: 20px !important;
+  border-width: 2px !important;
+}
+.kb-bubble-compact .kb-paperclip::before {
+  border-width: 1.4px !important;
+  top: 1px !important;
+  bottom: 4px !important;
+}
+
+/* 3D Sculpted Tactile Status Pill Badges */
+.kb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 11px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #ffffff !important;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.24);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.58),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.24),
+    0 6px 12px rgba(0, 0, 0, 0.28);
+}
+.kb-pill-high { background: linear-gradient(180deg, #ff9973 0%, #e04d34 100%); }
+.kb-pill-task { background: linear-gradient(180deg, #7eb5ff 0%, #2f6ee0 100%); }
+.kb-pill-review { background: linear-gradient(180deg, #ffe078 0%, #d49212 100%); color: #1c1406 !important; }
+.kb-pill-approved { background: linear-gradient(180deg, #72e28d 0%, #229c49 100%); }
+.kb-pill-todo { background: linear-gradient(180deg, #b395ff 0%, #6a24d8 100%); }
+
+/* 3D Miniature Calendar Date Badge (OCT 14 style) */
+.kb-mini-cal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 34px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #e6eaf2 100%);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.14), 0 5px 10px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  line-height: 1;
+}
+.kb-mini-cal-top {
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(180deg, #ff7b57 0%, #dc432b 100%);
+  color: #ffffff !important;
+  font-size: 7.5px;
+  font-weight: 800;
+  padding: 2px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.kb-mini-cal-day {
+  padding: 3px 4px 4px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #1f2937 !important;
+}
+
+/* 3D Glossy Clay/Obsidian Progress Dots & Spherical Avatar Beads */
+.kb-3d-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  display: inline-block;
+  box-shadow: inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.72), inset -1.5px -1.5px 2px rgba(0, 0, 0, 0.26), 0 3px 5px rgba(0, 0, 0, 0.24);
+}
+.kb-3d-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.55), inset -2px -2px 4px rgba(0, 0, 0, 0.28), 0 5px 10px rgba(0, 0, 0, 0.28);
+}
+
+/* ==========================================================================
+   EXCEPTION: Google Search / SEO Control & RunTask — High-Contrast Dark Obsidian + Gold
    ========================================================================== */
 [data-gsc-dark-zone="true"] {
   background:
-    radial-gradient(ellipse 68% 54% at 50% 0%, rgba(212, 175, 55, 0.09), transparent 72%),
+    radial-gradient(ellipse 68% 54% at 50% 0%, rgba(212, 175, 55, 0.10), transparent 72%),
     linear-gradient(180deg, #05080e 0%, #090d16 55%, #04060b 100%) !important;
-  border: 1px solid rgba(212, 175, 55, 0.24) !important;
-  color: #f1f3f5 !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+  color: #f8fafc !important;
 }
 
 [data-gsc-dark-zone="true"] section,
+[data-gsc-dark-zone="true"] article,
 [data-gsc-dark-zone="true"] .rounded-xl,
 [data-gsc-dark-zone="true"] .rounded-2xl {
-  background: linear-gradient(180deg, rgba(6, 9, 15, 0.92) 0%, rgba(11, 15, 24, 0.95) 100%) !important;
-  border-color: rgba(212, 175, 55, 0.22) !important;
-  color: #f1f3f5 !important;
+  background: linear-gradient(180deg, rgba(8, 12, 20, 0.94) 0%, rgba(13, 18, 28, 0.96) 100%) !important;
+  border-color: rgba(212, 175, 55, 0.24) !important;
+  color: #f1f5f9 !important;
 }
 
 [data-gsc-dark-zone="true"] h1,
 [data-gsc-dark-zone="true"] h2,
 [data-gsc-dark-zone="true"] h3,
-[data-gsc-dark-zone="true"] h4 {
+[data-gsc-dark-zone="true"] h4,
+[data-gsc-dark-zone="true"] strong {
   color: #ffffff !important;
+}
+
+[data-gsc-dark-zone="true"] p,
+[data-gsc-dark-zone="true"] span,
+[data-gsc-dark-zone="true"] label,
+[data-gsc-dark-zone="true"] td,
+[data-gsc-dark-zone="true"] th,
+[data-gsc-dark-zone="true"] div {
+  color: #e2e8f0;
+}
+
+[data-gsc-dark-zone="true"] svg text {
+  fill: #e2e8f0 !important;
+}
+
+[data-gsc-dark-zone="true"] input,
+[data-gsc-dark-zone="true"] select {
+  background: #0d1320 !important;
+  border-color: rgba(212, 175, 55, 0.34) !important;
+  color: #f8fafc !important;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   3D Speech-Bubble Sticky Cloud Notes ("Notatki-Chmurki") on Kanban Board
+   ========================================================================== */
+.kb-cloud-note {
+  position: relative;
+  border-radius: 26px 26px 26px 10px !important;
+  padding: 14px 16px 14px 16px;
+  overflow: visible !important;
+  will-change: transform;
+  animation:
+    kbNotePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both,
+    kbCloudFloat 6.4s ease-in-out 0.6s infinite;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease;
+}
+
+.kb-cloud-note:hover {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.022) rotateZ(-0.6deg) !important;
+  z-index: 12;
+}
+
+.kb-cloud-note::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  bottom: -12px;
+  width: 22px;
+  height: 14px;
+  background: var(--kb-cloud-tail, #f3dcab);
+  clip-path: polygon(0 0, 100% 0, 42% 65%, 2% 100%, 10% 32%);
+  filter: drop-shadow(0 6px 5px rgba(24, 16, 44, 0.24));
+  pointer-events: none;
+}
+
+.kb-cloud-cream {
+  --kb-cloud-tail: #ebd09b;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, #fff9ea 0%, #f8e6c2 55%, #e8cc98 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 4px solid rgba(186, 144, 72, 0.38) !important;
+  color: #2b2114 !important;
+  box-shadow:
+    inset 0 7px 12px rgba(255, 255, 255, 0.96),
+    inset 0 -10px 16px rgba(176, 126, 48, 0.22),
+    0 20px 36px -10px rgba(102, 68, 18, 0.30) !important;
+}
+
+.kb-cloud-lavender {
+  --kb-cloud-tail: #c6b7fb;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, #f5f2ff 0%, #dfd7fe 55%, #c4b5fb 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 4px solid rgba(112, 82, 198, 0.36) !important;
+  color: #211547 !important;
+  box-shadow:
+    inset 0 7px 12px rgba(255, 255, 255, 0.96),
+    inset 0 -10px 16px rgba(98, 68, 184, 0.22),
+    0 20px 36px -10px rgba(64, 42, 134, 0.28) !important;
+}
+
+.kb-cloud-mint {
+  --kb-cloud-tail: #99dcc3;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, #e5fcf4 0%, #beeedc 55%, #96dac0 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 4px solid rgba(36, 138, 108, 0.36) !important;
+  color: #13352c !important;
+  box-shadow:
+    inset 0 7px 12px rgba(255, 255, 255, 0.96),
+    inset 0 -10px 16px rgba(34, 132, 102, 0.22),
+    0 20px 36px -10px rgba(20, 88, 68, 0.28) !important;
+}
+
+.kb-cloud-peach {
+  --kb-cloud-tail: #f1ba80;
+  background:
+    radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, #fff1df 0%, #fcd8b2 55%, #f1b87d 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 4px solid rgba(196, 118, 42, 0.38) !important;
+  color: #35210e !important;
+  box-shadow:
+    inset 0 7px 12px rgba(255, 255, 255, 0.96),
+    inset 0 -10px 16px rgba(188, 112, 36, 0.24),
+    0 20px 36px -10px rgba(112, 62, 16, 0.30) !important;
+}
+
+.kb-cloud-obsidian {
+  --kb-cloud-tail: #101521;
+  background:
+    radial-gradient(ellipse 75% 42% at 22% 10%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, #272d39 0%, #0b0e15 32%, #04060a 76%, #141a26 100%) !important;
+  border: 1.5px solid rgba(168, 132, 248, 0.56) !important;
+  border-bottom: 4px solid rgba(0, 0, 0, 0.92) !important;
+  color: #f3f4f6 !important;
+  box-shadow:
+    inset 0 2.5px 4px rgba(255, 255, 255, 0.40),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.92),
+    0 22px 40px -8px rgba(0, 0, 0, 0.78),
+    0 0 22px -6px rgba(139, 92, 246, 0.32) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-bubble-card,
+  .kb-cloud-note {
+    animation: none !important;
+    transition: none !important;
+  }
 }

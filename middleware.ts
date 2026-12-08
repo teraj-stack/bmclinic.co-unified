@@ -150,7 +150,10 @@ export async function middleware(req: NextRequest) {
     '/aether/': '/aether/index.html',
   };
   if (pathname === '/bioelektryczna' || pathname === '/bioelektryczna/') {
-    return NextResponse.redirect(new URL('/relaks' + req.nextUrl.search, req.url), 308);
+    return NextResponse.rewrite(new URL('/bioelektryczna/index.html' + req.nextUrl.search, req.url));
+  }
+  if (pathname === '/sentinel-shield' || pathname === '/sentinel-shield/') {
+    return NextResponse.rewrite(new URL('/sentinel-shield/index.html' + req.nextUrl.search, req.url));
   }
   if (nativePublicApps[pathname]) {
     return NextResponse.rewrite(new URL(nativePublicApps[pathname] + req.nextUrl.search, req.url));

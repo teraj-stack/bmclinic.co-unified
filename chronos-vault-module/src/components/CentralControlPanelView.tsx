@@ -1074,15 +1074,17 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
         {activeTab === 'seo_aeo_dashboard' && (
           <motion.div
             key="tab-seo-aeo"
-            data-gsc-dark-zone="true"
             initial={syncCardVariants.initial}
             animate={syncCardVariants.animate}
             exit={syncCardVariants.exit}
             transition={syncTransition}
-            className="space-y-6 rounded-3xl p-4 sm:p-5"
+            className="space-y-6"
           >
-            {/* Lekkie wykresy 2D (SVG/CSS) – bez three.js i canvas */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* Wykresy Google Search (ciemny panel kontrastowy) — natomiast karty Landing Page'y BM Clinic poniżej dziedziczą jednolitą perłowo-lawendową szatę Chronos Vault */}
+            <div
+              data-gsc-dark-zone="true"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-4 rounded-3xl p-4 sm:p-5"
+            >
               <section className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Zasięg według kanałów</h3>
                 <ChannelReachChart2D rows={channelReachBars} />

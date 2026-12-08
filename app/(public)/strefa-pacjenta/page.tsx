@@ -1,3 +1,4 @@
+import BioelectricWaitingRoomBadge from '@/components/pacjent/BioelectricWaitingRoomBadge';
 import Link from 'next/link';
 import { Activity, ArrowRight, Calendar, ShieldCheck, Sparkles } from 'lucide-react';
 import { getPatientSession } from '@/lib/patientSession';
@@ -103,6 +104,7 @@ export default async function StrefaPacjentaPage() {
                 <span>Uruchom Strefę Spokoju</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
+              <BioelectricWaitingRoomBadge variant="icon" />
             </div>
           </div>
         </section>

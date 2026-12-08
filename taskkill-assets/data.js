@@ -1,3 +1,4 @@
+// Auto-synced with taskkill-assets/tasks.json (includes Patient Flow Trails & 2h Sprint Plan)
 window.INITIAL_TASKS = [
   {
     "id": 11,
@@ -237,7 +238,7 @@ window.INITIAL_TASKS = [
     "assignee": "Janek",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/api/voice-notes"
+    "url": "http://localhost:3000/voice-builder"
   },
   {
     "id": 303,
@@ -252,7 +253,7 @@ window.INITIAL_TASKS = [
     "assignee": "Milenka",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/api/system/control-plane"
+    "url": "http://localhost:3000/spatial-3d/"
   },
   {
     "id": 304,
@@ -267,7 +268,7 @@ window.INITIAL_TASKS = [
     "assignee": "Janek",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/api/gdrive-sync/status"
+    "url": "http://localhost:3000/holding"
   },
   {
     "id": 401,
@@ -709,7 +710,7 @@ window.INITIAL_TASKS = [
     "assignee": "BM Clinic",
     "startDate": "2026-12-04",
     "endDate": "2026-12-06",
-    "url": "http://localhost:3000/o-nas"
+    "url": "http://localhost:3000/lekarze"
   },
   {
     "id": 107,
@@ -769,7 +770,7 @@ window.INITIAL_TASKS = [
     "assignee": "Krzysztof & Milenka",
     "startDate": "2026-12-04",
     "endDate": "2026-12-06",
-    "url": "https://incorporated-attractions-describes-helicopter.trycloudflare.com/taskkill/?map=scalenie-3016"
+    "url": "http://localhost:3000/taskkill/?map=scalenie-3016"
   },
   {
     "id": 510,
@@ -1059,7 +1060,7 @@ window.INITIAL_TASKS = [
     "assignee": "dr Jan Bujok & Milenka",
     "startDate": "2026-12-06",
     "endDate": "2026-12-06",
-    "url": "http://localhost:3000/api/system-readiness"
+    "url": "http://localhost:3000/holding"
   },
   {
     "id": 835,
@@ -1127,5 +1128,478 @@ window.INITIAL_TASKS = [
     "startDate": "2026-12-06",
     "endDate": "2026-12-06",
     "url": "http://localhost:3000/admin/znanylekarz"
+  },
+  {
+    "id": 201,
+    "title": "🏢 Panel Holding",
+    "body": "Pełny panel /holding/ z przyciskiem powrotu #holding-back-home-btn na stronę główną /, konfiguracją SEO/AEO i publikacją.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Holding — Gotowe"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-26",
+    "url": "http://localhost:3000/holding"
+  },
+  {
+    "id": 202,
+    "title": "📊 Monitor CPU",
+    "body": "API /api/holding/telemetry (live delta CPU OS + RSS), /api/config-scan, /api/code-analyze oraz /api/security/scan-url (skanowanie 477+ plików źródłowych).",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Holding — Gotowe"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-26",
+    "url": "http://localhost:3000/holding"
+  },
+  {
+    "id": 203,
+    "title": "🔗 GitHub API",
+    "body": "Natywne endpointy /api/github/status, /api/github/accounts, /api/github/auth/url, /api/seo-aeo-config i /api/security/webhook/scan-result.",
+    "status": "Done",
+    "priority": "Średni",
+    "type": "Feature",
+    "labels": [
+      "Holding — Gotowe"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-26",
+    "url": "http://localhost:3000/holding"
+  },
+  {
+    "id": 809,
+    "parentId": 800,
+    "title": "🏢 Holding",
+    "body": "Przeniesiony z głównej aplikacji klinicznej panel BM Holding, telemetria CPU/RAM, skaner bezpieczeństwa oraz konfigurator SEO/AEO na serwer :3022.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "✂️ SEPARACJA MODUŁÓW (:3022)"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-03",
+    "url": "http://localhost:3000/holding"
+  },
+  {
+    "id": 839,
+    "title": "📈 [PRZED VERCEL] Google Ads — podpięcie AW-ID, etykiet konwersji i start 4 kampanii Search",
+    "body": "Consent Mode v2 (EEA), trwałe przechwytywanie GCLID oraz eksport CSV do Google Ads Editor gotowe w /admin/google-ads. Przed publikacją na Vercel wpisać NEXT_PUBLIC_GOOGLE_ADS_ID (AW-...) oraz etykiety konwersji.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Publikacja Vercel",
+      "Google Ads"
+    ],
+    "assignee": "BM Clinic",
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-06",
+    "url": "http://localhost:3000/admin/google-ads"
+  },
+  {
+    "id": 840,
+    "title": "📍 [PRZED VERCEL] Doprecyzowanie docelowego adresu (tymczasowo: ul. Targowa 44, Warszawa)",
+    "body": "Usunięto wszystkie wystąpienia ul. Branickiego 10 (0 w kodzie). Przed publikacją na Vercel potwierdzić pełne dane adresowe ul. Targowa 44.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "Publikacja Vercel"
+    ],
+    "assignee": "Dr Jan Bujok",
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-06",
+    "url": "http://localhost:3000/kontakt"
+  },
+  {
+    "id": 841,
+    "title": "🖼️ [PRZED VERCEL] Zatwierdzenie obrazu Hero w sekcji „Harmonijne piękno. Precyzja diagnostyki skóry.”",
+    "body": "Na /bmclinics-ai oraz /medycyna-estetyczna podmieniono stary obraz i oznaczono etykietą wymagającą akceptacji przed wdrożeniem na Vercel.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "Publikacja Vercel",
+      "1. Landingi"
+    ],
+    "assignee": "Dr Jan Bujok",
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-06",
+    "url": "http://localhost:3000/bmclinics-ai"
+  },
+  {
+    "id": 842,
+    "title": "🦵 [DO AKCEPTACJI LEKARSKIEJ] Platforma Flebologia v1.0 wg Master Briefu (F01–F10 + 9 podstron + testy)",
+    "body": "Zbudowano lokalny prototyp mobile-first wg BM_Clinic_Flebologia_Master_Brief.md (F01–F10, brak pikseli w konfiguratorze, priorytet F04 112/DVT, 9 podstron SEO). Oczekuje na przegląd kliniczny Dr. Jana Bujoka przed wysłaniem na zewnętrzne serwery.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "1. Landingi",
+      "Publikacja Vercel"
+    ],
+    "assignee": "Dr Jan Bujok",
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-06",
+    "url": "http://localhost:3000/flebologia"
+  },
+  {
+    "id": 850,
+    "title": "🎯 [BRIEF SEO] 4 Profile Pacjentów (Ból/Zabieg 50% vs Estetyka/Okoliczności) + Słowa Kluczowe",
+    "body": "CHECKLISTA (docs/STRATEGIA_SEO_4_PROFILE_PACJENTOW.md):\n1. Profil proktologiczno-chirurgiczny: cel to WYŁĄCZNIE pacjenci zakwalifikowani do zabiegu (skuteczność do 50%). Trigery: ból, krwawienie (strach), ropień, zapalenie kaszaka do nacięcia, wrastający paznokieć uniemożliwiający chodzenie.\n2. Profil estetyczno-flebologiczny: poprawa nastroju/wyglądu, kaprys/impuls, potrzeba prywatna/zawodowa, wydarzenia okolicznościowe (np. ślub syna).\n3. Milenka: przypilnować listę fraz kluczowych i spójność z długimi pytaniami AEO (30–40 słów).",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "SEO & AEO",
+      "Milenka"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-12",
+    "url": "http://localhost:3000/admin/artykuly-ai"
+  },
+  {
+    "id": 851,
+    "title": "🚛 [BRIEF SEO] Targetowanie Grup Zawodowych Ryzyka — Priorytet #1: Kierowcy (Proktologia)",
+    "body": "CHECKLISTA:\n1. Wydzielić grupę zawodową kierowców zawodowych w proktologii (mało czasu, długie siedzenie/jazda, wysokie ryzyko hemoroidów uniemożliwiających pracę).\n2. Komunikat wartości: szybki, profesjonalny zabieg = błyskawiczny powrót do pracy zarobkowej (gotowość zapłacenia ok. 6 tys. zł przy zarobkach ~20 tys. zł).\n3. Przygotować dedykowane frazy SEO, landing i targetowanie reklam dla kierowców, a następnie rozszerzyć o kolejne zawody ryzyka.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "SEO & AEO",
+      "Kampania FB / Social"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-14",
+    "url": "http://localhost:3000/proktologia/dla-kierowcow"
+  },
+  {
+    "id": 852,
+    "title": "📍 [BRIEF GSC] Rozbicie Lokalne: Dzielnice Warszawy vs Pod Warszawą + Planowanie Godzin",
+    "body": "CHECKLISTA:\n1. Rozbudować segmentację lokalną w Google Search Control na: Dzielnice Warszawy oraz Miejscowości pod Warszawą / spoza Warszawy (zamiast ruchu zagranicznego).\n2. Wykorzystać dane dzielnicowe do planowania z wyprzedzeniem tygodniowym i miesięcznym liczby godzin przyjęć w kilku początkowych lokalizacjach oraz zbierania pacjentów do docelowej placówki.\n3. Uwzględnić realną sezonowość (szczyt wyszukiwań: IV–V i X–XI; szczyt kwalifikacji zabiegowych: VI–VII).",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "SEO & AEO",
+      "Panel Admina"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-15",
+    "url": "http://localhost:3000/admin"
+  },
+  {
+    "id": 853,
+    "title": "📱 [BRIEF UX] Urządzenia według Podspecjalizacji (Mobile vs Desktop) i Dopasowanie Grafik",
+    "body": "CHECKLISTA:\n1. Śledzić udział urządzeń (telefon vs komputer) osobno dla każdej z 4 specjalizacji.\n2. Proktologia: spodziewana dominacja telefonów — priorytet dla szybkiego układu mobile-first i prostego kontaktu.\n3. Medycyna estetyczna: jeśli przeważa ruch z komputerów, rozwijać wysokiej jakości grafiki i rozbudowany profil estetyczny na desktopie.",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "UX & Grafika",
+      "Janek"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-15",
+    "url": "http://localhost:3000/medycyna-estetyczna"
+  },
+  {
+    "id": 854,
+    "title": "🗺️ [BRIEF DRZEWO] Końcowe Drzewo Myśli Przepływów: CTR Ścieżek, Czas Czytania i Rezygnacje",
+    "body": "CHECKLISTA (do osobnego rozrysowania po scaleniu całości):\n1. Zwizualizować na Drzewie Myśli pełne przepływy pacjenta i CTR poszczególnych ścieżek.\n2. Dodać metryki: czas przebywania na stronie (dwell time), czas skupienia i czytania artykułu, liczba kliknięć, elementy pomijane oraz moment rezygnacji/wyjścia.\n3. Wychwytywać nieczytelne lub nieangażujące etapy i artykuły wymagające poprawy.",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "Drzewo Myśli",
+      "UX & Analityka"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-18",
+    "url": "http://localhost:3000/taskkill/?map=scalenie-3016"
+  },
+  {
+    "id": 855,
+    "title": "🤖 [BRIEF GEMINI] Codzienny Raport 07:00 (Wzrost od 0, CTR, Uwaga, Pomijane, AEO 30–40 słów)",
+    "body": "CHECKLISTA:\n1. Zaprogramować/rozszerzyć wbudowanego Gemini w harmonogramie 07:00 (/api/cron/gsc-daily-report) o pełny codzienny raport od fazy startowej (wzrost od zera).\n2. Raport musi zawierać: liczbę wejść, co było klikalne (CTR ścieżek), co wzbudziło zainteresowanie, co było pomijane, czas utrzymania uwagi i momenty rezygnacji.\n3. Połączyć wnioski z obserwacją wiodących serwisów medycznych i optymalizacją cytowalności AEO (pytania 30–40 słów w ChatGPT, Gemini, Perplexity, Claude, Grok).",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "Brief Strategiczny 08.12",
+      "Gemini AI",
+      "Automatyzacja"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-14",
+    "url": "http://localhost:3000/admin"
+  },
+  {
+    "id": 901,
+    "title": "🧭 SZLAK 1: Landing Pages (/lp/*) → Blog & Wiedza (/blog)",
+    "body": "Główny szlak wejściowy z reklam Google Ads i SEO: pacjent z /lp/proktologia, /lp/flebologia, /lp/chirurgia-ogolna lub /lp/medycyna-estetyczna przechodzi po szczegóły zabiegu na /blog.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/lp",
+    "flowDir": "out",
+    "flowTrailOrder": 1,
+    "estMinutes": 15
+  },
+  {
+    "id": 902,
+    "title": "🧭 SZLAK 2: Blog & Wiedza (/blog) → Strefa Pacjenta & Gojenie (/strefa-pacjenta)",
+    "body": "Logiczne przejście z artykułów edukacyjnych do Strefy Pacjenta: przygotowanie przed zabiegiem, protokół gojenia i dokumenty (bez nagłego skoku do cennika).",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/strefa-pacjenta",
+    "flowDir": "out",
+    "flowTrailOrder": 2,
+    "estMinutes": 15
+  },
+  {
+    "id": 903,
+    "title": "🧭 SZLAK 3: Landing Pages (/lp/*) ⇄ Sklep CML & Koszyk (/sklep)",
+    "body": "Dwukierunkowy szlak zakupowy: pacjenci zdecydowani na pakiet pooperacyjny lub konsultację przechodzą bezpośrednio między LP a /sklep i /sklep/koszyk.",
+    "status": "In Progress",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/sklep",
+    "flowDir": "both",
+    "flowTrailOrder": 3,
+    "estMinutes": 15
+  },
+  {
+    "id": 904,
+    "title": "🧭 SZLAK 4: Sklep CML (/sklep) ⇄ Strefa Pacjenta (/strefa-pacjenta)",
+    "body": "Powiązanie opieki pooperacyjnej z zestawami do akceleracji gojenia oraz poczekalnią Bioelektryczną (/bioelektryczna).",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/bioelektryczna",
+    "flowDir": "both",
+    "flowTrailOrder": 4,
+    "estMinutes": 15
+  },
+  {
+    "id": 905,
+    "title": "🧭 SZLAK 5: Strefa Pacjenta (/strefa-pacjenta) ⇄ Cennik 26 usług (/cennik)",
+    "body": "Kluczowy punkt weryfikacji kosztów — wysokie ryzyko rezygnacji (drop-off), jeśli brakuje jasnego przycisku do rezerwacji lub e-wizyty.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/cennik",
+    "flowDir": "both",
+    "flowTrailOrder": 5,
+    "weakSpot": true,
+    "estMinutes": 20
+  },
+  {
+    "id": 906,
+    "title": "🧭 SZLAK 6: Cennik (/cennik) → Rezerwacja & ZnanyLekarz (/rezerwacja)",
+    "body": "Główny szlak konwersji: przejście z wyceny zabiegu do kalendarza wizyt stacjonarnych w BM Clinic (ul. Targowa 44, Warszawa).",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/rezerwacja",
+    "flowDir": "out",
+    "flowTrailOrder": 6,
+    "estMinutes": 20
+  },
+  {
+    "id": 907,
+    "title": "🧭 SZLAK 7: Cennik & Strefa → E-Wizyty / Teleporada (/e-wizyty)",
+    "body": "Alternatywna ścieżka dla pacjentów spoza Warszawy lub przed kwalifikacją zabiegową: formularz w spokojnej stylistyce Proktologii + wejście do poczekalni Bioelektrycznej.",
+    "status": "In Progress",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/e-wizyty",
+    "flowDir": "out",
+    "flowTrailOrder": 7,
+    "estMinutes": 15
+  },
+  {
+    "id": 908,
+    "title": "🧭 SZLAK 8: Poczekalnie Usług → Aplikacja Bioelektryczna (/bioelektryczna)",
+    "body": "Dedykowana ścieżka relaksacji pacjenta dostępna wyłącznie w poczekalniach (Proktologia, Flebologia, Estetyka, Chirurgia, Strefa Pacjenta, E-Wizyty, Rezerwacja).",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/bioelektryczna",
+    "flowDir": "out",
+    "flowTrailOrder": 8,
+    "estMinutes": 10
+  },
+  {
+    "id": 911,
+    "title": "⏱️ [00–20 min] Audyt produkcji Vercel: 5 rozet admina, Chronos Vault i /lekarz",
+    "body": "Po publikacji poza siecią lokalną: sprawdź otwieranie wszystkich 5 rozet, kontrast /lekarz oraz brak paralaksy za oknem.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 912,
+    "title": "⏱️ [20–40 min] Przegląd szlaków pacjenta i zakreślenie słabych punktów (Drop-off)",
+    "body": "Użyj narzędzia ✏️ Zakreśl i 📌 Postaw Notatkę na Mapie Myśli oraz /admin/seo-analityka, aby oznaczyć etapy utraty uwagi na /cennik i /e-wizyty.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/admin/seo-analityka",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 913,
+    "title": "⏱️ [40–60 min] Test /e-wizyty i poczekalni Bioelektrycznej na telefonie (LTE/5G)",
+    "body": "Zweryfikuj formularz teleporady w stylistyce Proktologii oraz działanie Aplikacji Bioelektrycznej poza siecią lokalną.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/e-wizyty",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 914,
+    "title": "⏱️ [60–80 min] Kontrola Sentinel Shield (drony, GROM desant, RF Wi-Fi/BT)",
+    "body": "Sprawdź /sentinel-shield na produkcji: latające drony, moduł analizy zdrowia RF Wi-Fi/BT i brak migających okręgów.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/sentinel-shield",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 915,
+    "title": "⏱️ [80–100 min] Weryfikacja RunTask 01→05, notatek-chmurek Kanban i gradientów SEO",
+    "body": "Otwórz /vault/index.html: sprawdź pionowe kafle RunTask z podświetleniem obwodowym, chmurki 3D na Kanbanie i gradienty wykresów GSC/SEO.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/vault/index.html",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 916,
+    "title": "⏱️ [100–120 min] Raport z 2-godzinnego sprintu i lista priorytetów dla gabinetu",
+    "body": "Zapisz wnioski z testów na żywo, wyeksportuj raport PDF/CSV i zsynchronizuj kolejne zadania z Milenką.",
+    "status": "Todo",
+    "priority": "Średni",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/vault/index.html",
+    "flowDir": "out",
+    "estMinutes": 20
   }
 ];

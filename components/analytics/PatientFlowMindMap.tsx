@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -342,12 +342,163 @@ function buildEdgePath(from: MindNodeDef, to: MindNodeDef, edge: MindEdgeDef): {
   };
 }
 
+type FlowAnnotMode = 'inspect' | 'draw' | 'pin';
+type FlowPinKind = 'dropoff' | 'attention' | 'flow' | 'note';
+
+interface FlowStroke {
+  id: string;
+  color: string;
+  points: Array<[number, number]>;
+}
+
+interface FlowPinNote {
+  id: string;
+  x: number;
+  y: number;
+  kind: FlowPinKind;
+  text: string;
+}
+
+const FLOW_ANNOT_STORAGE_KEY = 'bm_patient_flow_annotations_v1';
+
+const FLOW_PIN_META: Record<FlowPinKind, { label: string; bg: string; border: string; text: string }> = {
+  dropoff: { label: '🚨 Rezygnacja', bg: '#fff1f2', border: '#fb7185', text: '#881337' },
+  attention: { label: '⚠️ Utrata uwagi', bg: '#fffbeb', border: '#fbbf24', text: '#78350f' },
+  flow: { label: '🔁 Przepływ', bg: '#ecfdf5', border: '#34d399', text: '#065f46' },
+  note: { label: '💡 Uwaga', bg: '#f5f3ff', border: '#a78bfa', text: '#4c1d95' },
+};
+
+function strokePointsToPath(pts: Array<[number, number]>): string {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const prev = pts[i - 1];
+    const cur = pts[i];
+    const mx = ((prev[0] + cur[0]) / 2).toFixed(1);
+    const my = ((prev[1] + cur[1]) / 2).toFixed(1);
+    d += ` Q ${prev[0].toFixed(1)} ${prev[1].toFixed(1)}, ${mx} ${my}`;
+  }
+  const last = pts[pts.length - 1];
+  return `${d} L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+}
+
 export default function PatientFlowMindMap({ compact = false }: { compact?: boolean }) {
   const [telemetry, setTelemetry] = useState<MindMapTelemetryPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<FilterMode>('all');
   const [selectedNodeId, setSelectedNodeId] = useState<FlowStageKey | null>('landing_pages');
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [annotMode, setAnnotMode] = useState<FlowAnnotMode>('inspect');
+  const [penColor, setPenColor] = useState<string>('#fb7185');
+  const [strokes, setStrokes] = useState<FlowStroke[]>([]);
+  const [draftStroke, setDraftStroke] = useState<FlowStroke | null>(null);
+  const [pins, setPins] = useState<FlowPinNote[]>([]);
+  const [editingPinId, setEditingPinId] = useState<string | null>(null);
+  const [manualWeakStages, setManualWeakStages] = useState<FlowStageKey[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(FLOW_ANNOT_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as {
+          strokes?: FlowStroke[];
+          pins?: FlowPinNote[];
+          manualWeakStages?: FlowStageKey[];
+        };
+        if (Array.isArray(parsed.strokes)) setStrokes(parsed.strokes);
+        if (Array.isArray(parsed.pins)) setPins(parsed.pins);
+        if (Array.isArray(parsed.manualWeakStages)) setManualWeakStages(parsed.manualWeakStages);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const persistAnnotations = useCallback(
+    (nextStrokes: FlowStroke[], nextPins: FlowPinNote[], nextWeak: FlowStageKey[]) => {
+      try {
+        localStorage.setItem(
+          FLOW_ANNOT_STORAGE_KEY,
+          JSON.stringify({ strokes: nextStrokes, pins: nextPins, manualWeakStages: nextWeak })
+        );
+      } catch {
+        // ignore storage errors
+      }
+    },
+    []
+  );
+
+  const getSvgCoords = useCallback((clientX: number, clientY: number): [number, number] | null => {
+    const svg = svgRef.current;
+    if (!svg) return null;
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const x = ((clientX - rect.left) / rect.width) * 1160;
+    const y = ((clientY - rect.top) / rect.height) * 495;
+    return [Math.max(10, Math.min(1150, x)), Math.max(10, Math.min(485, y))];
+  }, []);
+
+  const toggleManualWeakStage = useCallback(
+    (stage: FlowStageKey) => {
+      setManualWeakStages((prev) => {
+        const next = prev.includes(stage) ? prev.filter((s) => s !== stage) : [...prev, stage];
+        persistAnnotations(strokes, pins, next);
+        return next;
+      });
+    },
+    [persistAnnotations, pins, strokes]
+  );
+
+  const handleSvgPointerDown = useCallback(
+    (e: React.PointerEvent<SVGSVGElement>) => {
+      if (annotMode === 'inspect') return;
+      const pt = getSvgCoords(e.clientX, e.clientY);
+      if (!pt) return;
+      if (annotMode === 'draw') {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setDraftStroke({ id: `fs_${Date.now()}`, color: penColor, points: [pt] });
+      } else if (annotMode === 'pin') {
+        const newPin: FlowPinNote = {
+          id: `fp_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          x: pt[0],
+          y: pt[1],
+          kind: 'dropoff',
+          text: '',
+        };
+        const nextPins = [...pins, newPin];
+        setPins(nextPins);
+        setEditingPinId(newPin.id);
+        persistAnnotations(strokes, nextPins, manualWeakStages);
+      }
+    },
+    [annotMode, getSvgCoords, manualWeakStages, penColor, persistAnnotations, pins, strokes]
+  );
+
+  const handleSvgPointerMove = useCallback(
+    (e: React.PointerEvent<SVGSVGElement>) => {
+      if (!draftStroke || annotMode !== 'draw') return;
+      const pt = getSvgCoords(e.clientX, e.clientY);
+      if (!pt) return;
+      setDraftStroke((prev) => {
+        if (!prev) return null;
+        const last = prev.points[prev.points.length - 1];
+        if (last && Math.hypot(pt[0] - last[0], pt[1] - last[1]) < 4) return prev;
+        return { ...prev, points: [...prev.points, pt] };
+      });
+    },
+    [annotMode, draftStroke, getSvgCoords]
+  );
+
+  const handleSvgPointerUp = useCallback(() => {
+    if (!draftStroke) return;
+    if (draftStroke.points.length >= 2) {
+      const nextStrokes = [...strokes, draftStroke];
+      setStrokes(nextStrokes);
+      persistAnnotations(nextStrokes, pins, manualWeakStages);
+    }
+    setDraftStroke(null);
+  }, [draftStroke, manualWeakStages, persistAnnotations, pins, strokes]);
 
   const loadTelemetry = useCallback(async () => {
     setLoading(true);
@@ -579,9 +730,112 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
         </div>
       </div>
 
+      {/* Interactive Flow Circling & Drop-off Audit Toolbar */}
+      <div className="shop-alu-inset flex flex-wrap items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs">
+        <span className="font-bold uppercase tracking-wider text-[#9be5ee] text-[11px]">
+          Narzędzia zaznaczania przepływów i rezygnacji:
+        </span>
+        <button
+          type="button"
+          onClick={() => setAnnotMode('inspect')}
+          className={`rounded-full px-3 py-1 font-semibold transition cursor-pointer ${
+            annotMode === 'inspect'
+              ? 'bg-sky-500 text-slate-950 shadow'
+              : 'bg-slate-800/80 text-slate-200 hover:bg-slate-700'
+          }`}
+        >
+          ✋ Inspektor
+        </button>
+        <button
+          type="button"
+          onClick={() => setAnnotMode((m) => (m === 'draw' ? 'inspect' : 'draw'))}
+          className={`rounded-full px-3 py-1 font-semibold transition cursor-pointer ${
+            annotMode === 'draw'
+              ? 'bg-rose-500 text-white shadow-[0_0_16px_rgba(244,63,94,0.6)]'
+              : 'bg-slate-800/80 text-slate-200 hover:bg-slate-700'
+          }`}
+        >
+          ✏️ Zakreśl słaby przepływ
+        </button>
+        <div className="inline-flex items-center gap-1.5 px-1" title="Kolor zakreślacza">
+          {[
+            { hex: '#fb7185', title: '🔴 Rezygnacja / Drop-off' },
+            { hex: '#fbbf24', title: '🟠 Utrata zainteresowania' },
+            { hex: '#34d399', title: '🟢 Dobry przepływ' },
+          ].map((c) => (
+            <button
+              key={c.hex}
+              type="button"
+              title={c.title}
+              onClick={() => {
+                setPenColor(c.hex);
+                setAnnotMode('draw');
+              }}
+              className={`h-5 w-5 rounded-full border-2 transition-transform cursor-pointer ${
+                penColor === c.hex ? 'scale-120 border-white ring-2 ring-white/40' : 'border-white/50'
+              }`}
+              style={{ background: c.hex }}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => setAnnotMode((m) => (m === 'pin' ? 'inspect' : 'pin'))}
+          className={`rounded-full px-3 py-1 font-semibold transition cursor-pointer ${
+            annotMode === 'pin'
+              ? 'bg-violet-500 text-white shadow-[0_0_16px_rgba(139,92,246,0.6)]'
+              : 'bg-slate-800/80 text-slate-200 hover:bg-slate-700'
+          }`}
+        >
+          📌 Postaw notatkę-chmurkę
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (!strokes.length) return;
+            const next = strokes.slice(0, -1);
+            setStrokes(next);
+            persistAnnotations(next, pins, manualWeakStages);
+          }}
+          className="rounded-full bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 hover:bg-slate-700 cursor-pointer"
+        >
+          ↩️ Cofnij kreskę
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setStrokes([]);
+            setPins([]);
+            setEditingPinId(null);
+            persistAnnotations([], [], manualWeakStages);
+          }}
+          className="rounded-full bg-slate-800/80 px-2.5 py-1 font-semibold text-slate-200 hover:bg-rose-600/80 cursor-pointer"
+        >
+          🧹 Wyczyść ({strokes.length + pins.length})
+        </button>
+        <span className="ml-auto font-mono text-[11px] text-slate-400">
+          {annotMode === 'draw'
+            ? 'Rysuj myszką / palcem po mapie, aby zakreślić słabe punkty'
+            : annotMode === 'pin'
+              ? 'Kliknij w dowolnym miejscu mapy, aby przypiąć notatkę'
+              : `Słabe punkty: ${manualWeakStages.length} · Notatki: ${pins.length}`}
+        </span>
+      </div>
+
       {/* Interactive SVG Flow MindMap */}
       <div className="shop-alu-card overflow-x-auto rounded-2xl p-3 sm:p-4">
-        <svg viewBox="0 0 1160 495" className="min-w-[880px] w-full h-auto">
+        <div className="relative min-w-[880px]">
+        <svg
+          ref={svgRef}
+          viewBox="0 0 1160 495"
+          onPointerDown={handleSvgPointerDown}
+          onPointerMove={handleSvgPointerMove}
+          onPointerUp={handleSvgPointerUp}
+          onPointerCancel={handleSvgPointerUp}
+          className={`w-full h-auto select-none ${
+            annotMode === 'draw' ? 'cursor-crosshair touch-none' : annotMode === 'pin' ? 'cursor-copy' : ''
+          }`}
+        >
           <defs>
             <filter id="mmTealShadow" x="-16%" y="-18%" width="132%" height="150%">
               <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#021216" floodOpacity="0.72" />
@@ -643,7 +897,8 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             const dropPct = st?.dropOffRatePct ?? 0;
             const avgAtt = st?.avgAttentionSec ?? 0;
             const avgScroll = st?.avgScrollPct ?? 0;
-            const isRisk = Boolean(st?.attentionLossRisk);
+            const isManualWeak = manualWeakStages.includes(node.id);
+            const isRisk = Boolean(st?.attentionLossRisk) || isManualWeak;
             const isSelected = selectedNodeId === node.id;
             const borderStroke = isRisk
               ? '#fb7185'
@@ -656,6 +911,7 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                 key={node.id}
                 transform={`translate(${node.x - HALF_W}, ${node.y - HALF_H})`}
                 onClick={() => {
+                  if (annotMode !== 'inspect') return;
                   setSelectedNodeId(node.id);
                   setSelectedEdgeId(null);
                 }}
@@ -786,7 +1042,112 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
               </g>
             );
           })}
+          {/* User Freehand Circling Strokes (Drop-offs / Flows) */}
+          {[...strokes, ...(draftStroke ? [draftStroke] : [])].map((st) => (
+            <path
+              key={st.id}
+              d={strokePointsToPath(st.points)}
+              fill="none"
+              stroke={st.color}
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeOpacity="0.92"
+              style={{ filter: `drop-shadow(0 0 6px ${st.color})`, pointerEvents: 'none' }}
+            />
+          ))}
         </svg>
+
+        {/* Interactive 3D Speech-Bubble Drop-off Notes Overlay */}
+        {pins.map((pin) => {
+          const meta = FLOW_PIN_META[pin.kind];
+          const isEditing = editingPinId === pin.id;
+          return (
+            <div
+              key={pin.id}
+              style={{
+                left: `${(pin.x / 1160) * 100}%`,
+                top: `${(pin.y / 495) * 100}%`,
+                background: meta.bg,
+                borderColor: meta.border,
+                color: meta.text,
+              }}
+              className="absolute z-20 -translate-x-1/2 -translate-y-full w-56 rounded-[18px_18px_18px_5px] border-2 px-3 py-2 shadow-[0_14px_30px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:-translate-y-[104%] hover:scale-[1.02]"
+            >
+              <div className="flex items-center justify-between gap-1 text-[10px] font-extrabold mb-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const order: FlowPinKind[] = ['dropoff', 'attention', 'flow', 'note'];
+                    const nextKind = order[(order.indexOf(pin.kind) + 1) % order.length];
+                    const nextPins = pins.map((p) => (p.id === pin.id ? { ...p, kind: nextKind } : p));
+                    setPins(nextPins);
+                    persistAnnotations(strokes, nextPins, manualWeakStages);
+                  }}
+                  className="rounded-full bg-black/10 px-2 py-0.5 cursor-pointer"
+                  title="Kliknij, aby zmienić kategorię notatki"
+                >
+                  {meta.label}
+                </button>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setEditingPinId(isEditing ? null : pin.id)}
+                    className="rounded-full bg-black/10 px-1.5 py-0.5 cursor-pointer"
+                    title="Edytuj notatkę"
+                  >
+                    ✎
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextPins = pins.filter((p) => p.id !== pin.id);
+                      setPins(nextPins);
+                      if (editingPinId === pin.id) setEditingPinId(null);
+                      persistAnnotations(strokes, nextPins, manualWeakStages);
+                    }}
+                    className="rounded-full bg-rose-500/20 px-1.5 py-0.5 cursor-pointer"
+                    title="Usuń notatkę"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+              {isEditing ? (
+                <div className="space-y-1.5">
+                  <textarea
+                    value={pin.text}
+                    autoFocus
+                    rows={2}
+                    placeholder="Opisz gdzie pacjent rezygnuje..."
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setPins((prev) => prev.map((p) => (p.id === pin.id ? { ...p, text: val } : p)));
+                    }}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-900 focus:outline-none"
+                  />
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingPinId(null);
+                        persistAnnotations(strokes, pins, manualWeakStages);
+                      }}
+                      className="rounded-full bg-violet-700 px-2.5 py-0.5 text-[10px] font-bold text-white cursor-pointer"
+                    >
+                      Zapisz
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-[11px] font-semibold leading-snug">
+                  {pin.text || 'Kliknij ✎, aby dodać komentarz do tego miejsca...'}
+                </p>
+              )}
+            </div>
+          );
+        })}
+        </div>
       </div>
 
       {/* Interactive Inspector Panel */}
@@ -845,6 +1206,20 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                   <LogOut className="h-3.5 w-3.5 text-rose-300" />
                   Rezygnacje: <strong className="text-rose-200">{selectedNodeStats?.dropOffRatePct ?? 0}%</strong>
                 </span>
+                <button
+                  type="button"
+                  onClick={() => toggleManualWeakStage(selectedNode.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-bold transition cursor-pointer ${
+                    manualWeakStages.includes(selectedNode.id)
+                      ? 'bg-rose-500 text-white shadow-[0_0_16px_rgba(244,63,94,0.55)]'
+                      : 'border border-rose-400/40 bg-rose-500/15 text-rose-200 hover:bg-rose-500/30'
+                  }`}
+                >
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  {manualWeakStages.includes(selectedNode.id)
+                    ? 'Słaby punkt: OZNACZONY ✓'
+                    : 'Oznacz jako słaby punkt (rezygnacja)'}
+                </button>
               </div>
             </div>
 

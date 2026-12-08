@@ -1,3 +1,4 @@
+import BioelectricWaitingRoomBadge from '@/components/pacjent/BioelectricWaitingRoomBadge';
 import Link from 'next/link';
 import { Calendar, Clock } from 'lucide-react';
 import { getPatientSession } from '@/lib/patientSession';
@@ -100,6 +101,8 @@ export default async function PacjentDashboard() {
           </ul>
         )}
       </section>
+
+      <BioelectricWaitingRoomBadge variant="card" />
 
       <section className="strefa-pearl-card rounded-[26px] p-6 sm:p-8 space-y-4">
         <div className="flex items-center gap-2.5">

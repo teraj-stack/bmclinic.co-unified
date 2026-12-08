@@ -1,4 +1,5 @@
 'use client';
+import BioelectricWaitingRoomBadge from '@/components/pacjent/BioelectricWaitingRoomBadge';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -674,6 +675,7 @@ export default function BioRelaxCanvas() {
             />
             <span>BM Clinic · Strefa Spokoju w Poczekalni</span>
           </div>
+          <BioelectricWaitingRoomBadge variant="hud" />
         </div>
 
         <div className="pointer-events-auto flex items-center gap-2">

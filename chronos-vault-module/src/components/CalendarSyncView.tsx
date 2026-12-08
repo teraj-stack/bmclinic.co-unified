@@ -80,6 +80,8 @@ interface CalendarSyncViewProps {
   onMarkTaskSyncedWithPlatform: (taskId: string, platformTag: string) => Promise<void>;
   onQuickAddDateTask: (dateIso: string) => void;
   onOpenClinicDevicesView?: () => void;
+  cardTheme?: 'light' | 'dark';
+  onChangeCardTheme?: (theme: 'light' | 'dark') => void;
 }
 
 interface PendingGoogleMutation {
@@ -101,7 +103,59 @@ export const CalendarSyncView: React.FC<CalendarSyncViewProps> = ({
   onMarkTaskSyncedWithPlatform,
   onQuickAddDateTask,
   onOpenClinicDevicesView,
+  cardTheme: externalCardTheme,
+  onChangeCardTheme,
 }) => {
+  const [localCardTheme, setLocalCardTheme] = useState<'light' | 'dark'>('light');
+  const activeCardTheme = externalCardTheme ?? localCardTheme;
+  const setCardTheme = (t: 'light' | 'dark') => {
+    setLocalCardTheme(t);
+    onChangeCardTheme?.(t);
+  };
+  const getTaskBubbleMeta = (task: ExportableTask) => {
+    const isHigh = task.priority === 'critical' || task.priority === 'high';
+    const variant =
+      task.status === 'done'
+        ? 'kb-variant-approved'
+        : task.status === 'review'
+          ? 'kb-variant-review'
+          : isHigh
+            ? 'kb-variant-high'
+            : task.status === 'in_progress'
+              ? 'kb-variant-task'
+              : 'kb-variant-todo';
+    const clip =
+      task.status === 'done'
+        ? '#59c273'
+        : task.status === 'review'
+          ? '#4ade80'
+          : isHigh
+            ? '#f27c55'
+            : task.status === 'in_progress'
+              ? '#5d94ea'
+              : '#9333ea';
+    const pillClass =
+      task.status === 'done'
+        ? 'kb-pill-approved'
+        : task.status === 'review'
+          ? 'kb-pill-review'
+          : isHigh
+            ? 'kb-pill-high'
+            : task.status === 'in_progress'
+              ? 'kb-pill-task'
+              : 'kb-pill-todo';
+    const pillLabel =
+      task.status === 'done'
+        ? '✓ APPROVED'
+        : task.status === 'review'
+          ? 'REVIEW'
+          : isHigh
+            ? 'HIGH'
+            : task.status === 'in_progress'
+              ? 'TASK'
+              : 'PLAN';
+    return { variant, clip, pillClass, pillLabel };
+  };
   const [calendarMode, setCalendarMode] = useState<'week' | 'month'>('week');
   const [currentMonthDate, setCurrentMonthDate] = useState(() => new Date());
   const [selectedDayStr, setSelectedDayStr] = useState(() => formatLocalDateOnly(new Date()));
@@ -704,6 +758,26 @@ export const CalendarSyncView: React.FC<CalendarSyncViewProps> = ({
               >
                 Dzisiaj
               </button>
+              <div className="inline-flex items-center rounded-full border border-violet-300/60 bg-white/75 p-0.5 text-[11px] font-semibold shadow-sm">
+                <button
+                  type="button"
+                  onClick={() => setCardTheme('light')}
+                  className={`px-2.5 py-1 rounded-full transition cursor-pointer ${
+                    activeCardTheme === 'light' ? 'bg-violet-600 text-white shadow' : 'text-slate-700 hover:text-violet-700'
+                  }`}
+                >
+                  ☀️ Clay 3D
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCardTheme('dark')}
+                  className={`px-2.5 py-1 rounded-full transition cursor-pointer ${
+                    activeCardTheme === 'dark' ? 'bg-slate-900 text-white shadow' : 'text-slate-700 hover:text-slate-900'
+                  }`}
+                >
+                  🌙 Obsidian 3D
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => (calendarMode === 'week' ? shiftWeek(7) : nextMonth())}
@@ -781,14 +855,18 @@ export const CalendarSyncView: React.FC<CalendarSyncViewProps> = ({
                         onClick={() => setSelectedDayStr(day.dateStr)}
                         className="min-h-[34px] p-1 rounded bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/70 space-y-1 cursor-pointer"
                       >
-                        {otherHourTasks.map((t) => (
-                          <div
-                            key={t.id}
-                            className="truncate text-[10px] px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium"
-                          >
-                            {t.title}
-                          </div>
-                        ))}
+                        {otherHourTasks.map((t) => {
+                          const meta = getTaskBubbleMeta(t);
+                          return (
+                            <div
+                              key={t.id}
+                              className={`kb-bubble-card kb-bubble-compact ${activeCardTheme === 'dark' ? 'kb-theme-dark' : 'kb-theme-light'} ${meta.variant} px-2 py-1.5 text-[10px] font-semibold`}
+                            >
+                              <span className="kb-paperclip" style={{ borderColor: meta.clip, color: meta.clip }} aria-hidden="true" />
+                              <div className="truncate pr-3">{t.title}</div>
+                            </div>
+                          );
+                        })}
                       </div>
                     );
                   })}
@@ -816,29 +894,36 @@ export const CalendarSyncView: React.FC<CalendarSyncViewProps> = ({
                             className="group min-h-[46px] p-1.5 rounded-md border border-slate-200/70 dark:border-slate-800/80 bg-slate-50/40 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700 flex flex-col justify-between gap-1 cursor-pointer"
                           >
                             <div className="space-y-1">
-                              {slotTasks.map((t) => (
-                                <div
-                                  key={t.id}
-                                  className="px-1.5 py-1 rounded bg-blue-50 dark:bg-sky-950/60 border border-blue-200/80 dark:border-sky-800/80 text-[10px] text-slate-900 dark:text-slate-100 leading-tight"
-                                >
-                                  <div className="font-mono tabular-nums text-blue-700 dark:text-sky-300">
-                                    {t.dueDate.slice(11, 16)}
+                              {slotTasks.map((t) => {
+                                const meta = getTaskBubbleMeta(t);
+                                return (
+                                  <div
+                                    key={t.id}
+                                    className={`kb-bubble-card kb-bubble-compact ${activeCardTheme === 'dark' ? 'kb-theme-dark' : 'kb-theme-light'} ${meta.variant} px-2 py-1.5 text-[10px] leading-tight`}
+                                  >
+                                    <span className="kb-paperclip" style={{ borderColor: meta.clip, color: meta.clip }} aria-hidden="true" />
+                                    <div className="flex items-center justify-between gap-1 pr-3">
+                                      <span className="font-mono font-bold tabular-nums opacity-85">{t.dueDate.slice(11, 16)}</span>
+                                      <span className={`kb-pill ${meta.pillClass} !text-[8px] !px-1.5 !py-0`}>{meta.pillLabel}</span>
+                                    </div>
+                                    <div className="font-bold truncate mt-0.5">{t.title}</div>
                                   </div>
-                                  <div className="font-medium truncate">{t.title}</div>
-                                </div>
-                              ))}
+                                );
+                              })}
 
                               {slotTreatments.map((tr) => (
                                 <div
                                   key={tr.id}
-                                  className="px-1.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 text-[10px] text-slate-900 dark:text-slate-100 leading-tight"
+                                  className={`kb-bubble-card kb-bubble-compact ${activeCardTheme === 'dark' ? 'kb-theme-dark' : 'kb-theme-light'} kb-variant-task px-2 py-1.5 text-[10px] leading-tight`}
                                 >
-                                  <div className="font-mono tabular-nums text-emerald-700 dark:text-emerald-300">
-                                    {tr.startTime} · Zabieg
+                                  <span className="kb-paperclip" style={{ borderColor: '#22c55e', color: '#22c55e' }} aria-hidden="true" />
+                                  <div className="flex items-center justify-between gap-1 pr-3">
+                                    <span className="font-mono font-bold tabular-nums opacity-85">{tr.startTime}</span>
+                                    <span className="kb-pill kb-pill-approved !text-[8px] !px-1.5 !py-0">ZABIEG</span>
                                   </div>
-                                  <div className="font-medium truncate">{tr.procedureName}</div>
-                                  <div className="text-[9px] text-slate-500 dark:text-slate-400 truncate">
-                                    {tr.clinicLocation.trim() || 'Lokalizacja do uzupełnienia'}
+                                  <div className="font-bold truncate mt-0.5">{tr.procedureName}</div>
+                                  <div className="text-[9px] opacity-75 truncate">
+                                    {tr.clinicLocation.trim() || 'BM Clinic'}
                                   </div>
                                 </div>
                               ))}
@@ -995,16 +1080,27 @@ export const CalendarSyncView: React.FC<CalendarSyncViewProps> = ({
                   const isOutlookSynced = task.externalCalendarPlatform?.startsWith('outlook');
                   const isLocalOnly = task.externalCalendarPlatform === 'local';
 
+                  const meta = getTaskBubbleMeta(task);
                   return (
                     <div
                       key={task.id}
-                      className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2.5"
+                      className={`kb-bubble-card ${activeCardTheme === 'dark' ? 'kb-theme-dark' : 'kb-theme-light'} ${meta.variant} p-4 space-y-2.5`}
                     >
+                      <span className="kb-paperclip" style={{ borderColor: meta.clip, color: meta.clip }} aria-hidden="true" />
+                      <div className="flex items-center justify-between gap-2 pr-6">
+                        <span className={`kb-pill ${meta.pillClass}`}>{meta.pillLabel}</span>
+                        <span className="kb-mini-cal">
+                          <span className="kb-mini-cal-top">
+                            {new Date(selectedDayStr + 'T12:00:00').toLocaleDateString('pl-PL', { month: 'short' }).replace('.', '')}
+                          </span>
+                          <span className="kb-mini-cal-day">{new Date(selectedDayStr + 'T12:00:00').getDate()}</span>
+                        </span>
+                      </div>
                       <div className="flex items-start justify-between gap-2">
-                        <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        <div className="text-sm font-bold">
                           {task.title}
                         </div>
-                        <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
+                        <span className="text-xs font-mono font-bold tabular-nums opacity-80 shrink-0">
                           {task.dueDate.slice(11, 16) || 'Cały dzień'}
                         </span>
                       </div>

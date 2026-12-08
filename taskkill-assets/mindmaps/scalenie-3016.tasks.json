@@ -33,7 +33,7 @@
     "id": 13,
     "title": "▶ Landing Page Proktologia — 2 warianty do wyboru / dopasowania grafik",
     "body": "Dwie wgrane strony proktologiczne (/lp/proktologia oraz /uslugi/proktologia + /cml-wilanow/) — wybór docelowego wariantu lub dopasowanie oprawy do obu.",
-    "status": "In Progress",
+    "status": "On Hold",
     "priority": "Krytyczny",
     "type": "Feature",
     "labels": [
@@ -1290,5 +1290,252 @@
     "startDate": "2026-12-08",
     "endDate": "2026-12-14",
     "url": "http://localhost:3000/admin"
+  },
+  {
+    "id": 901,
+    "title": "🧭 SZLAK 1: Landing Pages (/lp/*) → Blog & Wiedza (/blog)",
+    "body": "Główny szlak wejściowy z reklam Google Ads i SEO: pacjent z /lp/proktologia, /lp/flebologia, /lp/chirurgia-ogolna lub /lp/medycyna-estetyczna przechodzi po szczegóły zabiegu na /blog.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/lp",
+    "flowDir": "out",
+    "flowTrailOrder": 1,
+    "estMinutes": 15
+  },
+  {
+    "id": 902,
+    "title": "🧭 SZLAK 2: Blog & Wiedza (/blog) → Strefa Pacjenta & Gojenie (/strefa-pacjenta)",
+    "body": "Logiczne przejście z artykułów edukacyjnych do Strefy Pacjenta: przygotowanie przed zabiegiem, protokół gojenia i dokumenty (bez nagłego skoku do cennika).",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/strefa-pacjenta",
+    "flowDir": "out",
+    "flowTrailOrder": 2,
+    "estMinutes": 15
+  },
+  {
+    "id": 903,
+    "title": "🧭 SZLAK 3: Landing Pages (/lp/*) ⇄ Sklep CML & Koszyk (/sklep)",
+    "body": "Dwukierunkowy szlak zakupowy: pacjenci zdecydowani na pakiet pooperacyjny lub konsultację przechodzą bezpośrednio między LP a /sklep i /sklep/koszyk.",
+    "status": "In Progress",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/sklep",
+    "flowDir": "both",
+    "flowTrailOrder": 3,
+    "estMinutes": 15
+  },
+  {
+    "id": 904,
+    "title": "🧭 SZLAK 4: Sklep CML (/sklep) ⇄ Strefa Pacjenta (/strefa-pacjenta)",
+    "body": "Powiązanie opieki pooperacyjnej z zestawami do akceleracji gojenia oraz poczekalnią Bioelektryczną (/bioelektryczna).",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/bioelektryczna",
+    "flowDir": "both",
+    "flowTrailOrder": 4,
+    "estMinutes": 15
+  },
+  {
+    "id": 905,
+    "title": "🧭 SZLAK 5: Strefa Pacjenta (/strefa-pacjenta) ⇄ Cennik 26 usług (/cennik)",
+    "body": "Kluczowy punkt weryfikacji kosztów — wysokie ryzyko rezygnacji (drop-off), jeśli brakuje jasnego przycisku do rezerwacji lub e-wizyty.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/cennik",
+    "flowDir": "both",
+    "flowTrailOrder": 5,
+    "weakSpot": true,
+    "estMinutes": 20
+  },
+  {
+    "id": 906,
+    "title": "🧭 SZLAK 6: Cennik (/cennik) → Rezerwacja & ZnanyLekarz (/rezerwacja)",
+    "body": "Główny szlak konwersji: przejście z wyceny zabiegu do kalendarza wizyt stacjonarnych w BM Clinic (ul. Targowa 44, Warszawa).",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/rezerwacja",
+    "flowDir": "out",
+    "flowTrailOrder": 6,
+    "estMinutes": 20
+  },
+  {
+    "id": 907,
+    "title": "🧭 SZLAK 7: Cennik & Strefa → E-Wizyty / Teleporada (/e-wizyty)",
+    "body": "Alternatywna ścieżka dla pacjentów spoza Warszawy lub przed kwalifikacją zabiegową: formularz w spokojnej stylistyce Proktologii + wejście do poczekalni Bioelektrycznej.",
+    "status": "In Progress",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/e-wizyty",
+    "flowDir": "out",
+    "flowTrailOrder": 7,
+    "estMinutes": 15
+  },
+  {
+    "id": 908,
+    "title": "🧭 SZLAK 8: Poczekalnie Usług → Aplikacja Bioelektryczna (/bioelektryczna)",
+    "body": "Dedykowana ścieżka relaksacji pacjenta dostępna wyłącznie w poczekalniach (Proktologia, Flebologia, Estetyka, Chirurgia, Strefa Pacjenta, E-Wizyty, Rezerwacja).",
+    "status": "Done",
+    "priority": "Wysoki",
+    "type": "Feature",
+    "labels": [
+      "🧭 Szlaki Przepływu Pacjentów"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/bioelektryczna",
+    "flowDir": "out",
+    "flowTrailOrder": 8,
+    "estMinutes": 10
+  },
+  {
+    "id": 911,
+    "title": "⏱️ [00–20 min] Audyt produkcji Vercel: 5 rozet admina, Chronos Vault i /lekarz",
+    "body": "Po publikacji poza siecią lokalną: sprawdź otwieranie wszystkich 5 rozet, kontrast /lekarz oraz brak paralaksy za oknem.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 912,
+    "title": "⏱️ [20–40 min] Przegląd szlaków pacjenta i zakreślenie słabych punktów (Drop-off)",
+    "body": "Użyj narzędzia ✏️ Zakreśl i 📌 Postaw Notatkę na Mapie Myśli oraz /admin/seo-analityka, aby oznaczyć etapy utraty uwagi na /cennik i /e-wizyty.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/admin/seo-analityka",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 913,
+    "title": "⏱️ [40–60 min] Test /e-wizyty i poczekalni Bioelektrycznej na telefonie (LTE/5G)",
+    "body": "Zweryfikuj formularz teleporady w stylistyce Proktologii oraz działanie Aplikacji Bioelektrycznej poza siecią lokalną.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/e-wizyty",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 914,
+    "title": "⏱️ [60–80 min] Kontrola Sentinel Shield (drony, GROM desant, RF Wi-Fi/BT)",
+    "body": "Sprawdź /sentinel-shield na produkcji: latające drony, moduł analizy zdrowia RF Wi-Fi/BT i brak migających okręgów.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/sentinel-shield",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 915,
+    "title": "⏱️ [80–100 min] Weryfikacja RunTask 01→05, notatek-chmurek Kanban i gradientów SEO",
+    "body": "Otwórz /vault/index.html: sprawdź pionowe kafle RunTask z podświetleniem obwodowym, chmurki 3D na Kanbanie i gradienty wykresów GSC/SEO.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/vault/index.html",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 916,
+    "title": "⏱️ [100–120 min] Raport z 2-godzinnego sprintu i lista priorytetów dla gabinetu",
+    "body": "Zapisz wnioski z testów na żywo, wyeksportuj raport PDF/CSV i zsynchronizuj kolejne zadania z Milenką.",
+    "status": "Todo",
+    "priority": "Średni",
+    "type": "Task",
+    "labels": [
+      "⏱️ Plan na 2 godziny"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/vault/index.html",
+    "flowDir": "out",
+    "estMinutes": 20
   }
 ]

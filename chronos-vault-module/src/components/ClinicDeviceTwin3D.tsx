@@ -639,7 +639,7 @@ export const ClinicDeviceTwin3D: React.FC<ClinicDeviceTwin3DProps> = ({
         </div>
 
         {/* Interactive HUD Telemetry & Sub-Assembly Inspector */}
-        <div className="rounded-xl border border-slate-800 bg-slate-950 p-4 flex flex-col justify-between space-y-3 text-slate-200">
+        <div className="rounded-2xl border border-violet-200/85 bg-white/80 backdrop-blur-md p-4 flex flex-col justify-between space-y-3 text-slate-800 shadow-sm">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
@@ -661,7 +661,7 @@ export const ClinicDeviceTwin3D: React.FC<ClinicDeviceTwin3DProps> = ({
                   className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium transition-colors ${
                     selectedPart === part.id
                       ? 'bg-emerald-500/20 border-emerald-400/60 text-white'
-                      : 'bg-slate-900 border-slate-800 text-slate-400 hover:border-sky-500/40'
+                      : 'bg-violet-50/80 border-violet-200/80 text-slate-700 hover:border-violet-400'
                   }`}
                 >
                   {part.icon}
@@ -689,7 +689,7 @@ export const ClinicDeviceTwin3D: React.FC<ClinicDeviceTwin3DProps> = ({
                   {activeDevice.parameterRanges.slice(0, 3).map((param) => (
                     <div
                       key={param.label}
-                      className="flex items-baseline justify-between gap-2 rounded bg-slate-900/90 border border-slate-800 px-2 py-1 text-[10px]"
+                      className="flex items-baseline justify-between gap-2 rounded-lg bg-violet-50/90 border border-violet-200/75 px-2.5 py-1.5 text-[11px] text-slate-800"
                     >
                       <span className="text-slate-400 shrink-0">{param.label}:</span>
                       <span className="font-mono text-sky-200 text-right truncate" title={param.value}>

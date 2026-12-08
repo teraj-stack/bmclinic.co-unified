@@ -72,6 +72,25 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
             <span className="hidden text-xs text-slate-400 sm:inline font-mono">{pathname}</span>
           </div>
           <div className="flex items-center gap-2 text-xs">
+            <a
+              href="/vault/index.html"
+              className="rounded-xl border border-violet-400/60 bg-violet-700/90 px-3 py-1.5 font-bold text-white hover:bg-violet-600 transition no-underline"
+            >
+              🟣 Chronos Vault
+            </a>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a
+              href="/taskkill/index.html?map=scalenie-3016"
+              className="rounded-xl border border-teal-400/50 bg-[#0B3037] px-3 py-1.5 font-bold text-teal-100 hover:bg-[#134E5E] transition no-underline"
+            >
+              🌿 Mapa Myśli
+            </a>
+            <a
+              href="/sentinel-shield"
+              className="rounded-xl border border-amber-400/50 bg-zinc-900 px-3 py-1.5 font-bold text-amber-200 hover:bg-zinc-800 transition no-underline"
+            >
+              🛡️ Sentinel Shield
+            </a>
             <GeminiTriggerButton label="Gemini · Głos" autoSend={false} />
             <Link
               href="/admin/seo-analityka"

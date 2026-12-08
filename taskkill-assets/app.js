@@ -141,7 +141,26 @@
     { key: "Done", label: "Gotowe", css: "status-Done", color: "#22c55e" },
   ];
 
-  let tasks = loadTasks();
+  const BM_PATIENT_FLOW_AND_2H_SEED = [{"id": 901, "title": "🧭 SZLAK 1: Landing Pages (/lp/*) → Blog & Wiedza (/blog)", "body": "Główny szlak wejściowy z reklam Google Ads i SEO: pacjent z /lp/proktologia, /lp/flebologia, /lp/chirurgia-ogolna lub /lp/medycyna-estetyczna przechodzi po szczegóły zabiegu na /blog.", "status": "In Progress", "priority": "Krytyczny", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/lp", "flowDir": "out", "flowTrailOrder": 1, "estMinutes": 15}, {"id": 902, "title": "🧭 SZLAK 2: Blog & Wiedza (/blog) → Strefa Pacjenta & Gojenie (/strefa-pacjenta)", "body": "Logiczne przejście z artykułów edukacyjnych do Strefy Pacjenta: przygotowanie przed zabiegiem, protokół gojenia i dokumenty (bez nagłego skoku do cennika).", "status": "In Progress", "priority": "Krytyczny", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/strefa-pacjenta", "flowDir": "out", "flowTrailOrder": 2, "estMinutes": 15}, {"id": 903, "title": "🧭 SZLAK 3: Landing Pages (/lp/*) ⇄ Sklep CML & Koszyk (/sklep)", "body": "Dwukierunkowy szlak zakupowy: pacjenci zdecydowani na pakiet pooperacyjny lub konsultację przechodzą bezpośrednio między LP a /sklep i /sklep/koszyk.", "status": "In Progress", "priority": "Wysoki", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Janek", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/sklep", "flowDir": "both", "flowTrailOrder": 3, "estMinutes": 15}, {"id": 904, "title": "🧭 SZLAK 4: Sklep CML (/sklep) ⇄ Strefa Pacjenta (/strefa-pacjenta)", "body": "Powiązanie opieki pooperacyjnej z zestawami do akceleracji gojenia oraz poczekalnią Bioelektryczną (/bioelektryczna).", "status": "Todo", "priority": "Wysoki", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Wspólne", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/bioelektryczna", "flowDir": "both", "flowTrailOrder": 4, "estMinutes": 15}, {"id": 905, "title": "🧭 SZLAK 5: Strefa Pacjenta (/strefa-pacjenta) ⇄ Cennik 26 usług (/cennik)", "body": "Kluczowy punkt weryfikacji kosztów — wysokie ryzyko rezygnacji (drop-off), jeśli brakuje jasnego przycisku do rezerwacji lub e-wizyty.", "status": "In Progress", "priority": "Krytyczny", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/cennik", "flowDir": "both", "flowTrailOrder": 5, "weakSpot": true, "estMinutes": 20}, {"id": 906, "title": "🧭 SZLAK 6: Cennik (/cennik) → Rezerwacja & ZnanyLekarz (/rezerwacja)", "body": "Główny szlak konwersji: przejście z wyceny zabiegu do kalendarza wizyt stacjonarnych w BM Clinic (ul. Targowa 44, Warszawa).", "status": "In Progress", "priority": "Krytyczny", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/rezerwacja", "flowDir": "out", "flowTrailOrder": 6, "estMinutes": 20}, {"id": 907, "title": "🧭 SZLAK 7: Cennik & Strefa → E-Wizyty / Teleporada (/e-wizyty)", "body": "Alternatywna ścieżka dla pacjentów spoza Warszawy lub przed kwalifikacją zabiegową: formularz w spokojnej stylistyce Proktologii + wejście do poczekalni Bioelektrycznej.", "status": "In Progress", "priority": "Wysoki", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/e-wizyty", "flowDir": "out", "flowTrailOrder": 7, "estMinutes": 15}, {"id": 908, "title": "🧭 SZLAK 8: Poczekalnie Usług → Aplikacja Bioelektryczna (/bioelektryczna)", "body": "Dedykowana ścieżka relaksacji pacjenta dostępna wyłącznie w poczekalniach (Proktologia, Flebologia, Estetyka, Chirurgia, Strefa Pacjenta, E-Wizyty, Rezerwacja).", "status": "Done", "priority": "Wysoki", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Wspólne", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/bioelektryczna", "flowDir": "out", "flowTrailOrder": 8, "estMinutes": 10}, {"id": 911, "title": "⏱️ [00–20 min] Audyt produkcji Vercel: 5 rozet admina, Chronos Vault i /lekarz", "body": "Po publikacji poza siecią lokalną: sprawdź otwieranie wszystkich 5 rozet, kontrast /lekarz oraz brak paralaksy za oknem.", "status": "In Progress", "priority": "Krytyczny", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Wspólne", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/admin", "flowDir": "out", "estMinutes": 20}, {"id": 912, "title": "⏱️ [20–40 min] Przegląd szlaków pacjenta i zakreślenie słabych punktów (Drop-off)", "body": "Użyj narzędzia ✏️ Zakreśl i 📌 Postaw Notatkę na Mapie Myśli oraz /admin/seo-analityka, aby oznaczyć etapy utraty uwagi na /cennik i /e-wizyty.", "status": "Todo", "priority": "Krytyczny", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/admin/seo-analityka", "flowDir": "out", "estMinutes": 20}, {"id": 913, "title": "⏱️ [40–60 min] Test /e-wizyty i poczekalni Bioelektrycznej na telefonie (LTE/5G)", "body": "Zweryfikuj formularz teleporady w stylistyce Proktologii oraz działanie Aplikacji Bioelektrycznej poza siecią lokalną.", "status": "Todo", "priority": "Wysoki", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/e-wizyty", "flowDir": "out", "estMinutes": 20}, {"id": 914, "title": "⏱️ [60–80 min] Kontrola Sentinel Shield (drony, GROM desant, RF Wi-Fi/BT)", "body": "Sprawdź /sentinel-shield na produkcji: latające drony, moduł analizy zdrowia RF Wi-Fi/BT i brak migających okręgów.", "status": "Todo", "priority": "Wysoki", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Janek", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/sentinel-shield", "flowDir": "out", "estMinutes": 20}, {"id": 915, "title": "⏱️ [80–100 min] Weryfikacja RunTask 01→05, notatek-chmurek Kanban i gradientów SEO", "body": "Otwórz /vault/index.html: sprawdź pionowe kafle RunTask z podświetleniem obwodowym, chmurki 3D na Kanbanie i gradienty wykresów GSC/SEO.", "status": "Todo", "priority": "Wysoki", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Wspólne", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/vault/index.html", "flowDir": "out", "estMinutes": 20}, {"id": 916, "title": "⏱️ [100–120 min] Raport z 2-godzinnego sprintu i lista priorytetów dla gabinetu", "body": "Zapisz wnioski z testów na żywo, wyeksportuj raport PDF/CSV i zsynchronizuj kolejne zadania z Milenką.", "status": "Todo", "priority": "Średni", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/vault/index.html", "flowDir": "out", "estMinutes": 20}];
+  let mmShowPatientTrails = true;
+
+  function ensurePatientFlowAnd2hNodes(list) {
+    if (!Array.isArray(list)) return list;
+    const ids = new Set(list.map((t) => t && t.id));
+    let changed = false;
+    BM_PATIENT_FLOW_AND_2H_SEED.forEach((seed) => {
+      if (!ids.has(seed.id)) {
+        list.push(structuredClone(seed));
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+    }
+    return list;
+  }
+
+  let tasks = ensurePatientFlowAnd2hNodes(loadTasks());
   let currentView = "mindmap";
   let sortField = "id";
   let sortAsc = true;
@@ -528,91 +547,120 @@
         border: none;
         background: #fff;
       }
-      /* Pure black tree canvas + puffy 3D cartoon tiles (lightweight CSS, zero CPU load) */
-      .mindmap-viewport.bg-dark {
-        background: #03050a !important;
-        background-image: radial-gradient(circle at 50% 45%, #0c1222 0%, #03050a 72%) !important;
+      /* Velvety Deep Teal Silk (#0B3037 <-> #134E5E) Tree Canvas + Sculptural 3D Speech-Bubble Task Cards */
+      .mindmap-viewport,
+      .mindmap-viewport.bg-dark,
+      .mindmap-viewport.bg-photo {
+        background: #072228 !important;
+        background-image: radial-gradient(ellipse 72% 62% at 50% 44%, #134E5E 0%, #0B3037 54%, #05181C 100%) !important;
+      }
+      .mindmap-viewport.is-light-canvas {
+        background: #edf5f6 !important;
+        background-image: radial-gradient(ellipse 75% 60% at 50% 42%, #ffffff 0%, #e4f2f4 58%, #cde4e8 100%) !important;
       }
       .mn-node-root {
-        padding: 40px 58px !important;
-        min-width: 420px !important;
-        border-radius: 26px !important;
-        border: 3px solid #020617 !important;
+        padding: 20px 34px !important;
+        min-width: 260px !important;
+        border-radius: 9999px !important;
+        background: linear-gradient(90deg, #134E5E 0%, #0B3037 100%) !important;
+        border: 2px solid rgba(165, 234, 242, 0.55) !important;
+        color: #effcfd !important;
         box-shadow:
-          inset 0 4px 0 rgba(255, 255, 255, 0.42),
-          inset 0 -7px 0 rgba(0, 0, 0, 0.36),
-          0 14px 28px rgba(0, 0, 0, 0.68) !important;
-        transition:
-          box-shadow 180ms ease,
-          border-color 180ms ease,
-          filter 180ms ease !important;
+          inset 0 4px 8px rgba(215, 248, 252, 0.28),
+          inset 0 -8px 16px rgba(3, 18, 22, 0.65),
+          0 24px 48px rgba(2, 14, 18, 0.80) !important;
+        transition: box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease !important;
       }
-      .mn-node-root:active {
-        transform: translate(-50%, -50%) !important;
-      }
+      .mn-node-root:active { transform: translate(-50%, -50%) !important; }
       .mn-node-root .mn-root-title,
       .mn-node-root .mn-title {
-        font-size: 76px !important;
+        font-size: 34px !important;
         font-weight: 900 !important;
         line-height: 1.08 !important;
-        letter-spacing: -0.015em;
-        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+        letter-spacing: 0.04em;
+        color: #ffffff !important;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
       }
       .mn-node-root .mn-root-sub,
       .mn-node-root .mn-subtitle {
-        font-size: 32px !important;
+        font-size: 16px !important;
         font-weight: 700 !important;
-        opacity: 0.94 !important;
+        color: #9be5ee !important;
+        opacity: 0.96 !important;
       }
       .mn-node-branch {
-        padding: 28px 40px !important;
-        border-radius: 22px !important;
-        border: 2.5px solid #020617 !important;
-        font-size: 62px !important;
+        padding: 15px 26px !important;
+        border-radius: 9999px !important;
+        background: linear-gradient(90deg, #0B3037 0%, #134E5E 100%) !important;
+        border: 2px solid rgba(155, 232, 240, 0.45) !important;
+        color: #eaf9fb !important;
+        font-size: 24px !important;
         font-weight: 900 !important;
         line-height: 1.12 !important;
         box-shadow:
-          inset 0 3.5px 0 rgba(255, 255, 255, 0.36),
-          inset 0 -5.5px 0 rgba(0, 0, 0, 0.34),
-          0 10px 22px rgba(0, 0, 0, 0.58) !important;
-        transition:
-          box-shadow 180ms ease,
-          border-color 180ms ease,
-          filter 180ms ease !important;
+          inset 0 3px 6px rgba(210, 246, 250, 0.24),
+          inset 0 -7px 14px rgba(3, 18, 22, 0.58),
+          0 18px 36px rgba(2, 16, 20, 0.72) !important;
+        transition: box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease !important;
       }
-      .mn-node-branch:active {
-        transform: translate(-50%, -50%) !important;
+      .mn-node-branch.is-active-branch,
+      .mn-node-branch:hover {
+        background: linear-gradient(90deg, #165e71 0%, #0d3a43 100%) !important;
+        border-color: rgba(195, 246, 252, 0.80) !important;
       }
+      .mn-node-branch:active { transform: translate(-50%, -50%) !important; }
       .mn-node-branch .mn-branch-title {
-        font-size: 62px !important;
+        font-size: 24px !important;
         font-weight: 900 !important;
         line-height: 1.12 !important;
-        text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.3);
+        color: #ffffff !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
       }
       .mn-node-branch .mn-branch-count {
-        font-size: 26px !important;
+        font-size: 14px !important;
         font-weight: 800 !important;
-        padding: 3px 9px !important;
+        padding: 3px 11px !important;
         border-radius: 999px !important;
+        color: #a5eef5 !important;
       }
-      .mn-node-task {
-        padding: 26px 34px !important;
-        border-radius: 18px !important;
-        border: 2.5px solid #020617 !important;
+      /* Sculptural 3D Glossy Obsidian & Pastel Clay Speech-Bubble Task Cards ("dymki") */
+      .mn-node-task,
+      .mn-node-task.owner-milenka,
+      .mn-node-task.owner-janek {
+        position: absolute !important;
+        padding: 15px 20px !important;
+        border-radius: 30px !important;
+        background:
+          radial-gradient(ellipse 75% 42% at 20% 10%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%),
+          linear-gradient(155deg, #272d39 0%, #0a0d13 30%, #030407 75%, #121722 100%) !important;
+        border: 2px solid rgba(165, 225, 232, 0.48) !important;
+        border-bottom: 6px solid rgba(0, 0, 0, 0.92) !important;
+        color: #f4f7fa !important;
         box-shadow:
-          inset 0 3px 0 rgba(255, 255, 255, 0.24),
-          inset 0 -5px 0 rgba(0, 0, 0, 0.38),
-          0 9px 18px rgba(0, 0, 0, 0.52) !important;
-        transition:
-          box-shadow 180ms ease,
-          border-color 180ms ease,
-          filter 180ms ease !important;
+          inset 0 3px 5px rgba(255, 255, 255, 0.42),
+          inset 2px 0 4px rgba(255, 255, 255, 0.18),
+          inset 0 -12px 20px rgba(0, 0, 0, 0.95),
+          0 28px 50px -8px rgba(0, 0, 0, 0.88),
+          0 10px 22px -4px rgba(19, 78, 94, 0.42) !important;
+        overflow: visible !important;
+        transition: box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease !important;
       }
-      .mn-node-task:active {
-        transform: translate(-50%, -50%) !important;
+      .mindmap-viewport.is-light-canvas .mn-node-task,
+      [data-theme="light"] .mn-node-task {
+        background:
+          radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0) 58%),
+          linear-gradient(155deg, #fff8e6 0%, #f7e6c4 52%, #e6cb99 100%) !important;
+        border: 2px solid rgba(255, 255, 255, 0.98) !important;
+        border-bottom: 6px solid rgba(186, 144, 72, 0.40) !important;
+        color: #211547 !important;
+        box-shadow:
+          inset 0 8px 16px rgba(255, 255, 255, 0.98),
+          inset 0 -12px 18px rgba(176, 126, 48, 0.28),
+          0 24px 46px -10px rgba(82, 56, 18, 0.36) !important;
       }
+      .mn-node-task:active { transform: translate(-50%, -50%) !important; }
       .mn-task-title {
-        font-size: 52px !important;
+        font-size: 19px !important;
         font-weight: 900 !important;
         line-height: 1.14 !important;
         letter-spacing: -0.02em !important;
@@ -623,7 +671,7 @@
         overflow: hidden !important;
       }
       .mn-task-meta {
-        font-size: 18px !important;
+        font-size: 12px !important;
         font-weight: 600 !important;
         margin-top: 5px !important;
         gap: 6px !important;
@@ -635,39 +683,236 @@
         min-width: 28px !important;
         font-size: 16px !important;
       }
-      .mn-preview-pill {
-        font-size: 15px !important;
-        padding: 4px 12px !important;
-      }
-      .mn-open-link {
-        font-size: 15px !important;
-      }
+      .mn-preview-pill { font-size: 15px !important; padding: 4px 12px !important; }
+      .mn-open-link { font-size: 15px !important; }
       .mindmap-edges path.mindmap-edge {
         vector-effect: non-scaling-stroke;
         stroke-linecap: round;
+        stroke: rgba(135, 226, 236, 0.62) !important;
         opacity: 0.94 !important;
-        filter: drop-shadow(0 0 3px rgba(15, 23, 42, 0.55));
+        filter: drop-shadow(0 0 4px rgba(19, 78, 94, 0.65));
       }
-      .mindmap-edges path.mindmap-edge-depth-1 {
-        stroke-width: 5.5px !important;
+      .mindmap-edges path.mindmap-edge-depth-1 { stroke-width: 5.5px !important; }
+      .mindmap-edges path.mindmap-edge-depth-2 { stroke-width: 3.8px !important; }
+      .mindmap-edges path.mindmap-edge-depth-3 { stroke-width: 3.2px !important; }
+      /* Mind Map Task Management Quick Bar + Weak-Spot Drop-off Alerts + Freehand Circling & 3D Audit Pins */
+      .mm-audit-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        background: linear-gradient(90deg, rgba(11, 48, 55, 0.94) 0%, rgba(19, 78, 94, 0.92) 100%);
+        border-bottom: 1px solid rgba(155, 232, 240, 0.24);
+        font-size: 12px;
+        color: #e6f9fb;
       }
-      .mindmap-edges path.mindmap-edge-depth-2 {
-        stroke-width: 3.8px !important;
+      .mm-audit-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(165, 234, 242, 0.34);
+        background: rgba(5, 24, 28, 0.56);
+        color: #e2f8fa;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 180ms cubic-bezier(0.22,1,0.36,1), background 180ms ease, border-color 180ms ease;
       }
-      .mindmap-edges path.mindmap-edge-depth-3 {
-        stroke-width: 3.2px !important;
+      .mm-audit-pill:hover {
+        background: rgba(19, 78, 94, 0.85);
+        border-color: rgba(195, 246, 252, 0.72);
+        transform: translateY(-1px);
       }
-      /* Milenka = miękkie poduszeczki | Janek = precyzyjny kryształ */
-      .mn-node-task.owner-milenka {
-        border-radius: 22px !important;
+      .mm-audit-pill.is-active {
+        background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+        border-color: #fda4af;
+        color: #ffffff;
+        box-shadow: 0 0 18px rgba(244, 63, 94, 0.52);
       }
-      .mn-node-task.owner-janek {
-        border-radius: 4px !important;
-        border: 1.5px solid rgba(212, 175, 106, 0.58) !important;
+      .mm-audit-pill.is-active-pin {
+        background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        border-color: #ddd6fe;
+        color: #ffffff;
+        box-shadow: 0 0 18px rgba(139, 92, 246, 0.52);
+      }
+      .mm-audit-pill.is-active-pan {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        border-color: #bae6fd;
+        color: #ffffff;
+      }
+      .mm-color-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        border: 2px solid rgba(255,255,255,0.65);
+        cursor: pointer;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+      .mm-color-dot.is-active {
+        transform: scale(1.22);
+        border-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(255,255,255,0.35);
+      }
+      .mindmap-viewport.mm-mode-draw { cursor: crosshair !important; }
+      .mindmap-viewport.mm-mode-pin { cursor: copy !important; }
+      .mm-annotate-svg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1px;
+        height: 1px;
+        overflow: visible !important;
+        pointer-events: none;
+        z-index: 18;
+      }
+      .mm-pins-layer {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1px;
+        height: 1px;
+        overflow: visible !important;
+        z-index: 24;
+        pointer-events: none;
+      }
+      @keyframes mmPinPop {
+        0% { opacity: 0; transform: translate(-50%, -88%) scale(0.82); }
+        70% { opacity: 1; transform: translate(-50%, -103%) scale(1.03); }
+        100% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+      }
+      .mm-audit-pin {
+        position: absolute;
+        pointer-events: auto;
+        min-width: 225px;
+        max-width: 295px;
+        padding: 12px 14px 12px 14px;
+        border-radius: 22px 22px 22px 6px;
+        transform: translate(-50%, -100%);
+        animation: mmPinPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+        background:
+          radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 60%),
+          linear-gradient(155deg, #fff8e6 0%, #f8e4be 55%, #e8c78f 100%);
+        border: 2px solid rgba(255, 255, 255, 0.96);
+        border-bottom: 5px solid rgba(180, 122, 42, 0.48);
+        color: #261a0e;
         box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.28),
-          inset 0 -2px 0 rgba(0, 0, 0, 0.45),
-          0 8px 20px rgba(0, 0, 0, 0.62) !important;
+          inset 0 6px 12px rgba(255,255,255,0.95),
+          0 20px 38px rgba(0, 0, 0, 0.58);
+        transition: transform 240ms cubic-bezier(0.22,1,0.36,1), box-shadow 240ms ease;
+      }
+      .mm-audit-pin:hover {
+        transform: translate(-50%, -104%) scale(1.025);
+        z-index: 40;
+      }
+      .mm-audit-pin.pin-dropoff {
+        background:
+          radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 60%),
+          linear-gradient(155deg, #fff1f2 0%, #fecdd3 55%, #fda4af 100%);
+        border-bottom-color: rgba(190, 18, 60, 0.45);
+        color: #4c0519;
+      }
+      .mm-audit-pin.pin-flow {
+        background:
+          radial-gradient(ellipse 85% 60% at 18% 12%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 60%),
+          linear-gradient(155deg, #ecfdf5 0%, #a7f3d0 55%, #6ee7b7 100%);
+        border-bottom-color: rgba(4, 120, 87, 0.45);
+        color: #064e3b;
+      }
+      .mm-audit-pin::after {
+        content: "";
+        position: absolute;
+        left: 16px;
+        bottom: -12px;
+        width: 18px;
+        height: 13px;
+        background: inherit;
+        clip-path: polygon(0 0, 100% 0, 35% 100%, 8% 36%);
+        pointer-events: none;
+      }
+      .mm-pin-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 800;
+        margin-bottom: 6px;
+        cursor: grab;
+      }
+      .mm-pin-text {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.35;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .mm-pin-input {
+        width: 100%;
+        border-radius: 10px;
+        border: 1.5px solid rgba(15, 23, 42, 0.25);
+        background: rgba(255,255,255,0.92);
+        color: #0f172a;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 6px 8px;
+        resize: vertical;
+        min-height: 48px;
+      }
+      .mn-quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 7px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(165, 225, 232, 0.18);
+      }
+      .mn-qa-btn {
+        border: 1px solid rgba(165, 225, 232, 0.34);
+        background: rgba(11, 48, 55, 0.72);
+        color: #d7f6fa;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 150ms ease, background 150ms ease;
+      }
+      .mn-qa-btn:hover {
+        background: rgba(19, 78, 94, 0.95);
+        transform: translateY(-1px);
+      }
+      .mn-qa-btn.is-weak-active {
+        background: linear-gradient(135deg, #f43f5e, #be123c);
+        border-color: #fda4af;
+        color: #ffffff;
+        box-shadow: 0 0 12px rgba(244, 63, 94, 0.55);
+      }
+      .mn-qa-btn.is-del:hover {
+        background: #be123c;
+        border-color: #fda4af;
+        color: #ffffff;
+      }
+      .mn-node-task.is-weak-spot {
+        border: 2.5px solid #fb7185 !important;
+        box-shadow:
+          0 0 0 5px rgba(244, 63, 94, 0.28),
+          0 24px 48px rgba(190, 18, 60, 0.45) !important;
+      }
+      .mn-weak-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #f43f5e, #be123c);
+        color: #ffffff;
+        font-size: 10.5px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        margin-bottom: 4px;
       }
       .mn-flow-btn {
         display: inline-flex;
@@ -2572,6 +2817,49 @@
     showToast("Wyeksportowano mapę myśli (SVG)");
   }
 
+  let mmAnnotMode = "pan"; // "pan" | "draw" | "pin"
+  let mmPenColor = "#fb7185"; // crimson drop-off default
+  let mmEditingPinId = null;
+
+  function getMmStrokesKey() {
+    return `bm_mm_strokes_${ACTIVE_MAP_ID}`;
+  }
+  function getMmPinsKey() {
+    return `bm_mm_pins_${ACTIVE_MAP_ID}`;
+  }
+  function loadMmStrokes() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(getMmStrokesKey()) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch { return []; }
+  }
+  function saveMmStrokes(strokes) {
+    try { localStorage.setItem(getMmStrokesKey(), JSON.stringify(strokes)); } catch {}
+  }
+  function loadMmPins() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(getMmPinsKey()) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch { return []; }
+  }
+  function saveMmPins(pins) {
+    try { localStorage.setItem(getMmPinsKey(), JSON.stringify(pins)); } catch {}
+  }
+  function pointsToSvgPath(pts) {
+    if (!pts || pts.length < 2) return "";
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      const prev = pts[i - 1];
+      const cur = pts[i];
+      const mx = ((prev[0] + cur[0]) / 2).toFixed(1);
+      const my = ((prev[1] + cur[1]) / 2).toFixed(1);
+      d += ` Q ${prev[0].toFixed(1)} ${prev[1].toFixed(1)}, ${mx} ${my}`;
+    }
+    const last = pts[pts.length - 1];
+    d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+    return d;
+  }
+
   function renderMindMap(list) {
     ensureLivePreviewStyles();
     const tree = buildMindMapTree(list);
@@ -2664,7 +2952,10 @@
           <button type="button" id="mm-toggle-all" class="btn btn-secondary">
             ${mindmapFocusOnly ? (mindmapActiveBranchId ? "Zwiń do przeglądu" : "Pokaż wszystkie") : (mindmapCollapsed.size ? "Rozwiń wszystko" : "Zwiń gałęzie")}
           </button>
-          <button type="button" id="mm-reset-pos" class="btn btn-secondary" title="Przywróć automatyczne wyrównanie węzłów">Wyrównaj układ</button>
+          <button type="button" id="mm-reset-pos" class="btn btn-teal-comm" title="Automatycznie uporządkuj i ściśnij układ mapy myśli">📐 Auto-Układ Kompakt</button>
+          <button type="button" id="mm-find-dead" class="btn btn-secondary" title="Podświetl punkty bez linku, puste lub duplikaty prowadzące donikąd">🔍 Ślepe punkty</button>
+          <button type="button" id="mm-clean-dead" class="btn btn-secondary" title="Usuń puste, zduplikowane i ślepe punkty (z możliwością cofnięcia)">🧹 Usuń ślepe</button>
+          <button type="button" id="mm-undo-clean" class="btn btn-ghost hidden" title="Przywróć punkty usunięte podczas porządkowania">↩️ Cofnij</button>
         </div>
 
         <div class="mindmap-controls-right">
@@ -2685,13 +2976,33 @@
         </div>
       </div>
 
+      <div class="mm-audit-bar" id="mm-audit-bar">
+        <button type="button" id="mm-quick-add-branch" class="mm-audit-pill" style="background:linear-gradient(135deg,#0f766e,#0d9488);border-color:#5eead4;color:#fff" title="Dodaj nowe zadanie bezpośrednio w aktywnej gałęzi mapy myśli">➕ Zadanie w gałęzi</button>
+        <span style="opacity:0.45">|</span>
+        <span style="font-weight:800;color:#9be5ee">Audyt przepływów i rezygnacji:</span>
+        <button type="button" id="mm-mode-pan" class="mm-audit-pill ${mmAnnotMode === "pan" ? "is-active-pan" : ""}" title="Normalne przesuwanie i przeciąganie węzłów">✋ Przesuwaj</button>
+        <button type="button" id="mm-mode-draw" class="mm-audit-pill ${mmAnnotMode === "draw" ? "is-active" : ""}" title="Zakreśl odręcznie słaby przepływ lub miejsce rezygnacji pacjentów">✏️ Zakreśl (Drop-off)</button>
+        <div style="display:inline-flex;align-items:center;gap:5px;padding:0 4px" title="Kolor zakreślacza">
+          <button type="button" class="mm-color-dot ${mmPenColor === "#fb7185" ? "is-active" : ""}" data-pen="#fb7185" style="background:#fb7185" title="🔴 Rezygnacja / Drop-off"></button>
+          <button type="button" class="mm-color-dot ${mmPenColor === "#fbbf24" ? "is-active" : ""}" data-pen="#fbbf24" style="background:#fbbf24" title="🟠 Tarcie / Utrata zainteresowania"></button>
+          <button type="button" class="mm-color-dot ${mmPenColor === "#34d399" ? "is-active" : ""}" data-pen="#34d399" style="background:#34d399" title="🟢 Mocny przepływ"></button>
+        </div>
+        <button type="button" id="mm-mode-pin" class="mm-audit-pill ${mmAnnotMode === "pin" ? "is-active-pin" : ""}" title="Kliknij w dowolne miejsce mapy, aby postawić notatkę-chmurkę 3D">📌 Postaw Notatkę</button>
+        <button type="button" id="mm-undo-stroke" class="mm-audit-pill" title="Cofnij ostatnie zakreślenie">↩️ Cofnij kreskę</button>
+        <button type="button" id="mm-clear-annot" class="mm-audit-pill" title="Wyczyść wszystkie zakreślenia i notatki na tej mapie">🧹 Wyczyść zaznaczenia</button>
+        <button type="button" id="mm-toggle-trails" class="mm-audit-pill ${mmShowPatientTrails ? "is-active-pan" : ""}" title="Pokaż lub ukryj złote szlaki przepływu pacjentów między sekcjami">🧭 Szlaki pacjentów: ${mmShowPatientTrails ? "WŁ" : "WYŁ"}</button>
+        <span id="mm-annot-counter" style="margin-left:auto;font-size:11.5px;color:#a5eef5;font-weight:700"></span>
+      </div>
+
       <div class="mm-workspace-row">
-        <div class="mindmap-viewport ${mindmapBg === "dark" ? "bg-dark" : `bg-${mindmapBg} is-light-canvas`}" id="mm-viewport">
+        <div class="mindmap-viewport ${mindmapBg === "dark" ? "bg-dark" : `bg-${mindmapBg} is-light-canvas`} ${mmAnnotMode === "draw" ? "mm-mode-draw" : mmAnnotMode === "pin" ? "mm-mode-pin" : ""}" id="mm-viewport">
           <div class="mindmap-stage" id="mm-stage">
             <svg class="mindmap-edges" id="mm-edges" width="1" height="1"></svg>
             <div class="mindmap-nodes" id="mm-nodes"></div>
+            <svg class="mm-annotate-svg" id="mm-annotate-svg" width="1" height="1"></svg>
+            <div class="mm-pins-layer" id="mm-pins-layer"></div>
           </div>
-          <div class="mindmap-hint">Kliknij poduszkę segmentu = zaznacz, przybliż i rozwiń tylko tę część • Checkbox na poduszce = aktywny segment • Scroll = zoom</div>
+          <div class="mindmap-hint">${mmAnnotMode === "draw" ? "✏️ TRYB ZAKREŚLANIA: przytrzymaj lewy przycisk i zakreśl słaby punkt lub przepływ pacjentów" : mmAnnotMode === "pin" ? "📌 TRYB NOTATKI: kliknij w dowolnym miejscu mapy, aby postawić notatkę-chmurkę" : "Kliknij poduszkę segmentu = rozwiń • Użyj ✏️ Zakreśl lub 📌 Postaw Notatkę na górnym pasku • Scroll = zoom"}</div>
         </div>
 
         <aside class="mm-preview-dock ${mindmapPreviewXl ? "is-xl" : ""} ${!mindmapPreviewOpen || !activePreviewTask ? "hidden" : ""}" id="mm-preview-dock">
@@ -2936,6 +3247,7 @@
 
       el.addEventListener("mousedown", (ev) => {
         if (ev.button !== 0) return;
+        if (mmAnnotMode === "draw" || mmAnnotMode === "pin") return;
         if (ev.target.closest("button, input")) return;
         ev.stopPropagation();
         const moveSubtree = !ev.altKey && n.kind !== "root";
@@ -3114,7 +3426,8 @@
         const estMin = getTaskEstMinutes(t);
         const estPill = `<span class="est-time-pill ${isDone ? "is-done" : ""}" title="Szacowany realny czas">${isDone ? "✓" : "⏱"} ${estMin} min</span>`;
         const isSeparationTask = Array.isArray(t.labels) && t.labels.some((l) => String(l).includes("SEPARACJA MODUŁÓW"));
-        el.className = `mn-node mn-node-task owner-${ownerKey} ${isSeparationTask ? "mn-node-separation" : ""} ${n.dir < 0 ? "dir-left" : ""} ${isDone ? "is-done" : ""} ${isPreviewActive ? "is-preview-active" : ""}`;
+        const isWeakSpot = Boolean(t.weakSpot);
+        el.className = `mn-node mn-node-task owner-${ownerKey} ${isSeparationTask ? "mn-node-separation" : ""} ${isWeakSpot ? "is-weak-spot" : ""} ${n.dir < 0 ? "dir-left" : ""} ${isDone ? "is-done" : ""} ${isPreviewActive ? "is-preview-active" : ""}`;
         el.innerHTML = `
           <div class="mn-node-media-wrap">
             ${imageHtml}
@@ -3122,6 +3435,7 @@
               <button type="button" class="mn-check ${isDone ? "checked" : ""}" title="${isDone ? "Oznacz jako do zrobienia" : "Oznacz jako gotowe"}">${isDone ? "✓" : ""}</button>
               ${mediaPrefix}
               <div class="mn-task-body">
+                ${isWeakSpot ? `<div class="mn-weak-ribbon">🚨 SŁABY PUNKT · REZYGNACJA / SPADEK UWAGI</div>` : ""}
                 <div class="mn-task-title" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</div>
                 <div class="mn-task-meta">
                   ${isDone ? `<span class="mn-done-ribbon">✓ UKOŃCZONE</span>` : ""}${isSeparationTask ? `<span class="mn-sep-badge">✂️ ZINTEGROWANY</span>` : ""}${ownerBadgeHtml}
@@ -3130,6 +3444,13 @@
                   <span class="mn-prio-dot mn-prio-${escapeHtml(t.priority)}" title="Priorytet: ${escapeHtml(t.priority)}"></span>
                   <span>#${t.id}</span>
                   ${t.url ? `<button type="button" class="mn-preview-pill" title="Pokaż miniaturkę na żywo">👁️ Podgląd</button><a href="${escapeHtml(resolveTeamUrl(t.url))}" target="_blank" rel="noopener" class="mn-open-link" style="margin-left:4px;color:#38bdf8;font-weight:700;text-decoration:none" title="Otwórz stronę ${escapeHtml(resolveTeamUrl(t.url))}">↗</a>` : ""}
+                </div>
+                <div class="mn-quick-actions">
+                  <button type="button" class="mn-qa-btn mn-quick-status" title="Przełącz status zadania (Todo → W trakcie → Pauza → Gotowe)">⚡ ${escapeHtml(t.status || "Todo")}</button>
+                  <button type="button" class="mn-qa-btn mn-quick-prio" title="Zmień priorytet zadania">★ ${escapeHtml(t.priority || "Średni")}</button>
+                  <button type="button" class="mn-qa-btn mn-weak-btn ${isWeakSpot ? "is-weak-active" : ""}" title="Oznacz lub odznacz jako słaby punkt (rezygnacje / spadek zainteresowania pacjentów)">${isWeakSpot ? "🚨 Słaby punkt: TAK" : "🚨 Słaby punkt"}</button>
+                  <button type="button" class="mn-qa-btn mn-quick-edit" title="Edytuj szczegóły zadania">✎</button>
+                  <button type="button" class="mn-qa-btn is-del mn-quick-del" title="Usuń zadanie z mapy (można cofnąć)">🗑️</button>
                 </div>
               </div>
             </div>
@@ -3207,6 +3528,70 @@
         if (openLinkEl) {
           openLinkEl.addEventListener("mousedown", (ev) => ev.stopPropagation());
           openLinkEl.addEventListener("click", (ev) => ev.stopPropagation());
+        }
+
+        const qStatusBtn = el.querySelector(".mn-quick-status");
+        if (qStatusBtn) {
+          qStatusBtn.addEventListener("mousedown", (ev) => ev.stopPropagation());
+          qStatusBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const target = tasks.find((x) => x.id === t.id);
+            if (!target) return;
+            const order = ["Todo", "In Progress", "Paused", "Done"];
+            const idx = order.indexOf(target.status || "Todo");
+            target.status = order[(idx + 1) % order.length];
+            saveTasks();
+            render();
+            showToast(`#${t.id} status → ${target.status}`);
+          });
+        }
+        const qPrioBtn = el.querySelector(".mn-quick-prio");
+        if (qPrioBtn) {
+          qPrioBtn.addEventListener("mousedown", (ev) => ev.stopPropagation());
+          qPrioBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const target = tasks.find((x) => x.id === t.id);
+            if (!target) return;
+            const order = ["Niski", "Średni", "Wysoki", "Krytyczny"];
+            const idx = order.indexOf(target.priority || "Średni");
+            target.priority = order[(idx + 1) % order.length];
+            saveTasks();
+            render();
+            showToast(`#${t.id} priorytet → ${target.priority}`);
+          });
+        }
+        const qWeakBtn = el.querySelector(".mn-weak-btn");
+        if (qWeakBtn) {
+          qWeakBtn.addEventListener("mousedown", (ev) => ev.stopPropagation());
+          qWeakBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const target = tasks.find((x) => x.id === t.id);
+            if (!target) return;
+            target.weakSpot = !target.weakSpot;
+            saveTasks();
+            render();
+            showToast(target.weakSpot ? `🚨 Oznaczono #${t.id} jako słaby punkt (rezygnacje pacjentów)` : `Zdjęto alert słabego punktu z #${t.id}`);
+          });
+        }
+        const qEditBtn = el.querySelector(".mn-quick-edit");
+        if (qEditBtn) {
+          qEditBtn.addEventListener("mousedown", (ev) => ev.stopPropagation());
+          qEditBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            openModal(t.id);
+          });
+        }
+        const qDelBtn = el.querySelector(".mn-quick-del");
+        if (qDelBtn) {
+          qDelBtn.addEventListener("mousedown", (ev) => ev.stopPropagation());
+          qDelBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            try { localStorage.setItem("bm_mm_clean_backup", JSON.stringify(tasks)); } catch {}
+            tasks = tasks.filter((x) => x.id !== t.id);
+            saveTasks();
+            render();
+            showToast(`🗑️ Usunięto #${t.id} (użyj ↩️ Cofnij, aby przywrócić)`);
+          });
         }
 
         el.querySelector(".mn-check").addEventListener("click", (ev) => {
@@ -3541,8 +3926,277 @@
     let startTx = 0;
     let startTy = 0;
 
+    // --- Flow Circling (SVG Freehand) & 3D Speech-Bubble Audit Pins Engine ---
+    const annotSvg = shell.querySelector("#mm-annotate-svg");
+    const pinsLayer = shell.querySelector("#mm-pins-layer");
+    const annotCounterEl = shell.querySelector("#mm-annot-counter");
+    let mmStrokes = loadMmStrokes();
+    let mmPins = loadMmPins();
+    let activeStroke = null;
+    let activeStrokePathEl = null;
+    let draggingPin = null;
+
+    function clientToStageCoords(clientX, clientY) {
+      const rect = viewport.getBoundingClientRect();
+      return [
+        (clientX - rect.left - mindmapTransform.x) / mindmapTransform.scale,
+        (clientY - rect.top - mindmapTransform.y) / mindmapTransform.scale,
+      ];
+    }
+
+    function updateAnnotCounter() {
+      if (!annotCounterEl) return;
+      const weakCount = (tasks || []).filter((t) => t.weakSpot).length;
+      annotCounterEl.textContent = `Zakreślenia: ${mmStrokes.length} · Notatki: ${mmPins.length} · Słabe punkty: ${weakCount}`;
+    }
+
+    function renderAnnotStrokes() {
+      if (!annotSvg) return;
+      annotSvg.innerHTML = "";
+      if (mmShowPatientTrails) {
+        const trailNodes = layout.nodes
+          .filter((n) => n.task && typeof n.task.flowTrailOrder === "number")
+          .sort((a, b) => a.task.flowTrailOrder - b.task.flowTrailOrder);
+        if (trailNodes.length >= 2) {
+          const defsT = document.createElementNS(svgNS, "defs");
+          defsT.innerHTML = `<marker id="mm-trail-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#fbbf24"/></marker>`;
+          annotSvg.appendChild(defsT);
+          for (let i = 0; i < trailNodes.length - 1; i++) {
+            const a = trailNodes[i];
+            const b = trailNodes[i + 1];
+            const mx = (a.x + b.x) / 2;
+            const my = (a.y + b.y) / 2 - 42;
+            const tp = document.createElementNS(svgNS, "path");
+            tp.setAttribute("d", `M ${a.x} ${a.y} Q ${mx} ${my}, ${b.x} ${b.y}`);
+            tp.setAttribute("fill", "none");
+            tp.setAttribute("stroke", "#fbbf24");
+            tp.setAttribute("stroke-width", "4.5");
+            tp.setAttribute("stroke-dasharray", "12 8");
+            tp.setAttribute("stroke-linecap", "round");
+            tp.setAttribute("stroke-opacity", "0.88");
+            tp.setAttribute("marker-end", "url(#mm-trail-arrow)");
+            tp.style.filter = "drop-shadow(0 0 8px rgba(251,191,36,0.65))";
+            annotSvg.appendChild(tp);
+          }
+        }
+      }
+      mmStrokes.forEach((st) => {
+        const p = document.createElementNS(svgNS, "path");
+        p.setAttribute("d", pointsToSvgPath(st.points));
+        p.setAttribute("fill", "none");
+        p.setAttribute("stroke", st.color || "#fb7185");
+        p.setAttribute("stroke-width", String(st.width || 6));
+        p.setAttribute("stroke-linecap", "round");
+        p.setAttribute("stroke-linejoin", "round");
+        p.setAttribute("stroke-opacity", "0.92");
+        p.style.filter = `drop-shadow(0 0 8px ${st.color || "#fb7185"})`;
+        annotSvg.appendChild(p);
+      });
+      updateAnnotCounter();
+    }
+
+    const PIN_TAGS = [
+      { id: "dropoff", label: "🚨 Rezygnacja pacjenta" },
+      { id: "attention", label: "⚠️ Utrata zainteresowania" },
+      { id: "flow", label: "🔁 Przepływ" },
+      { id: "note", label: "💡 Uwaga" },
+    ];
+
+    function renderAnnotPins() {
+      if (!pinsLayer) return;
+      pinsLayer.innerHTML = "";
+      mmPins.forEach((pin) => {
+        const card = document.createElement("div");
+        const pinCls = pin.kind === "dropoff" ? "pin-dropoff" : pin.kind === "flow" ? "pin-flow" : "";
+        card.className = `mm-audit-pin ${pinCls}`;
+        card.style.left = `${pin.x}px`;
+        card.style.top = `${pin.y}px`;
+        const tagMeta = PIN_TAGS.find((t) => t.id === pin.kind) || PIN_TAGS[0];
+        const isEditing = mmEditingPinId === pin.id;
+        card.innerHTML = `
+          <div class="mm-pin-head">
+            <button type="button" class="mm-pin-tag-btn" style="border:none;background:rgba(0,0,0,0.08);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;color:inherit;cursor:pointer" title="Kliknij, aby zmienić kategorię notatki">${escapeHtml(tagMeta.label)}</button>
+            <div style="display:flex;gap:4px">
+              <button type="button" class="mm-pin-edit-btn" style="border:none;background:rgba(0,0,0,0.10);border-radius:999px;padding:2px 6px;font-size:11px;font-weight:800;color:inherit;cursor:pointer" title="Edytuj treść">✎</button>
+              <button type="button" class="mm-pin-del-btn" style="border:none;background:rgba(225,29,72,0.18);border-radius:999px;padding:2px 6px;font-size:11px;font-weight:800;color:inherit;cursor:pointer" title="Usuń notatkę">✕</button>
+            </div>
+          </div>
+          ${
+            isEditing
+              ? `<textarea class="mm-pin-input" placeholder="Opisz gdzie pacjent rezygnuje lub co poprawić...">${escapeHtml(pin.text || "")}</textarea>
+                 <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:6px">
+                   <button type="button" class="mm-pin-save-btn" style="border:none;background:#6d28d9;color:#fff;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:800;cursor:pointer">Zapisz</button>
+                 </div>`
+              : `<div class="mm-pin-text">${escapeHtml(pin.text || "Kliknij ✎, aby dodać treść notatki...")}</div>`
+          }
+        `;
+
+        card.addEventListener("mousedown", (ev) => {
+          ev.stopPropagation();
+          if (ev.target.closest("button, textarea")) return;
+          draggingPin = {
+            pin,
+            el: card,
+            startClientX: ev.clientX,
+            startClientY: ev.clientY,
+            origX: pin.x,
+            origY: pin.y,
+          };
+        });
+        card.addEventListener("click", (ev) => ev.stopPropagation());
+
+        const tagBtn = card.querySelector(".mm-pin-tag-btn");
+        if (tagBtn) {
+          tagBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const curIdx = PIN_TAGS.findIndex((t) => t.id === pin.kind);
+            pin.kind = PIN_TAGS[(curIdx + 1) % PIN_TAGS.length].id;
+            saveMmPins(mmPins);
+            renderAnnotPins();
+          });
+        }
+        const editBtn = card.querySelector(".mm-pin-edit-btn");
+        if (editBtn) {
+          editBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            mmEditingPinId = isEditing ? null : pin.id;
+            renderAnnotPins();
+          });
+        }
+        const delBtn = card.querySelector(".mm-pin-del-btn");
+        if (delBtn) {
+          delBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            mmPins = mmPins.filter((p) => p.id !== pin.id);
+            if (mmEditingPinId === pin.id) mmEditingPinId = null;
+            saveMmPins(mmPins);
+            renderAnnotPins();
+          });
+        }
+        const saveBtn = card.querySelector(".mm-pin-save-btn");
+        const textarea = card.querySelector(".mm-pin-input");
+        if (textarea) {
+          setTimeout(() => textarea.focus(), 10);
+          textarea.addEventListener("keydown", (ev) => {
+            if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter") {
+              pin.text = textarea.value.trim() || "Notatka przepływu";
+              mmEditingPinId = null;
+              saveMmPins(mmPins);
+              renderAnnotPins();
+            }
+          });
+        }
+        if (saveBtn && textarea) {
+          saveBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            pin.text = textarea.value.trim() || "Notatka przepływu";
+            mmEditingPinId = null;
+            saveMmPins(mmPins);
+            renderAnnotPins();
+          });
+        }
+        pinsLayer.appendChild(card);
+      });
+      updateAnnotCounter();
+    }
+
+    renderAnnotStrokes();
+    renderAnnotPins();
+
+    // Wire audit sub-bar buttons
+    const quickAddBranchBtn = shell.querySelector("#mm-quick-add-branch");
+    if (quickAddBranchBtn) {
+      quickAddBranchBtn.addEventListener("click", () => {
+        const targetBranch = activeBranchNode || tree.children[0] || null;
+        const defaults = targetBranch && targetBranch.quickDefaults ? { ...targetBranch.quickDefaults } : { status: "Todo", priority: "Wysoki", type: "Task" };
+        mindmapQuickAdd = {
+          targetLabel: targetBranch ? `Gałąź: ${targetBranch.label}` : "Nowe zadanie na Mapie Myśli",
+          defaults,
+        };
+        render();
+      });
+    }
+    shell.querySelector("#mm-mode-pan")?.addEventListener("click", () => {
+      mmAnnotMode = "pan";
+      render();
+    });
+    shell.querySelector("#mm-mode-draw")?.addEventListener("click", () => {
+      mmAnnotMode = mmAnnotMode === "draw" ? "pan" : "draw";
+      render();
+      if (mmAnnotMode === "draw") showToast("✏️ Tryb zakreślania WŁ — zaznacz odręcznie słabe punkty i przepływy");
+    });
+    shell.querySelector("#mm-mode-pin")?.addEventListener("click", () => {
+      mmAnnotMode = mmAnnotMode === "pin" ? "pan" : "pin";
+      render();
+      if (mmAnnotMode === "pin") showToast("📌 Tryb notatki WŁ — kliknij w dowolnym miejscu mapy, aby postawić chmurkę");
+    });
+    shell.querySelectorAll(".mm-color-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        mmPenColor = dot.getAttribute("data-pen") || "#fb7185";
+        mmAnnotMode = "draw";
+        render();
+      });
+    });
+    shell.querySelector("#mm-undo-stroke")?.addEventListener("click", () => {
+      if (!mmStrokes.length) { showToast("Brak zakreśleń do cofnięcia"); return; }
+      mmStrokes.pop();
+      saveMmStrokes(mmStrokes);
+      renderAnnotStrokes();
+      showToast("↩️ Cofnięto ostatnie zakreślenie");
+    });
+    shell.querySelector("#mm-clear-annot")?.addEventListener("click", () => {
+      if (!mmStrokes.length && !mmPins.length) { showToast("Brak zaznaczeń do wyczyszczenia"); return; }
+      mmStrokes = [];
+      mmPins = [];
+      mmEditingPinId = null;
+      saveMmStrokes(mmStrokes);
+      saveMmPins(mmPins);
+      renderAnnotStrokes();
+      renderAnnotPins();
+      showToast("🧹 Wyczyszczono zakreślenia i notatki na tej mapie");
+    });
+    shell.querySelector("#mm-toggle-trails")?.addEventListener("click", () => {
+      mmShowPatientTrails = !mmShowPatientTrails;
+      render();
+      showToast(mmShowPatientTrails ? "🧭 Włączono szlaki przepływu pacjentów między sekcjami" : "Ukryto szlaki przepływu pacjentów");
+    });
+
     viewport.addEventListener("mousedown", (ev) => {
-      if (ev.target.closest(".mn-node, .mindmap-quickadd")) return;
+      if (ev.button !== 0) return;
+      if (ev.target.closest(".mm-audit-pin, .mindmap-quickadd, .mm-media-popover")) return;
+      if (mmAnnotMode === "draw") {
+        ev.preventDefault();
+        const pt = clientToStageCoords(ev.clientX, ev.clientY);
+        activeStroke = { id: `st_${Date.now()}`, color: mmPenColor, width: 6, points: [pt] };
+        const pathEl = document.createElementNS(svgNS, "path");
+        pathEl.setAttribute("fill", "none");
+        pathEl.setAttribute("stroke", mmPenColor);
+        pathEl.setAttribute("stroke-width", "6");
+        pathEl.setAttribute("stroke-linecap", "round");
+        pathEl.setAttribute("stroke-linejoin", "round");
+        pathEl.setAttribute("stroke-opacity", "0.94");
+        pathEl.style.filter = `drop-shadow(0 0 8px ${mmPenColor})`;
+        annotSvg.appendChild(pathEl);
+        activeStrokePathEl = pathEl;
+        return;
+      }
+      if (mmAnnotMode === "pin") {
+        ev.preventDefault();
+        const [sx, sy] = clientToStageCoords(ev.clientX, ev.clientY);
+        const newPin = {
+          id: `pin_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          x: sx,
+          y: sy,
+          kind: "dropoff",
+          text: "",
+        };
+        mmPins.push(newPin);
+        mmEditingPinId = newPin.id;
+        saveMmPins(mmPins);
+        renderAnnotPins();
+        return;
+      }
+      if (ev.target.closest(".mn-node")) return;
       isPanning = true;
       viewport.classList.add("panning");
       panStartX = ev.clientX;
@@ -3554,6 +4208,24 @@
     if (renderMindMap._cleanup) renderMindMap._cleanup();
 
     const onMouseMove = (ev) => {
+      if (activeStroke && activeStrokePathEl) {
+        const pt = clientToStageCoords(ev.clientX, ev.clientY);
+        const last = activeStroke.points[activeStroke.points.length - 1];
+        if (!last || Math.hypot(pt[0] - last[0], pt[1] - last[1]) >= 4) {
+          activeStroke.points.push(pt);
+          activeStrokePathEl.setAttribute("d", pointsToSvgPath(activeStroke.points));
+        }
+        return;
+      }
+      if (draggingPin) {
+        const dx = (ev.clientX - draggingPin.startClientX) / mindmapTransform.scale;
+        const dy = (ev.clientY - draggingPin.startClientY) / mindmapTransform.scale;
+        draggingPin.pin.x = draggingPin.origX + dx;
+        draggingPin.pin.y = draggingPin.origY + dy;
+        draggingPin.el.style.left = `${draggingPin.pin.x}px`;
+        draggingPin.el.style.top = `${draggingPin.pin.y}px`;
+        return;
+      }
       if (dragState) {
         const dxScreen = ev.clientX - dragState.startMouseX;
         const dyScreen = ev.clientY - dragState.startMouseY;
@@ -3581,6 +4253,23 @@
       applyTransform();
     };
     const onMouseUp = () => {
+      if (activeStroke) {
+        if (activeStroke.points.length >= 2) {
+          mmStrokes.push(activeStroke);
+          saveMmStrokes(mmStrokes);
+          updateAnnotCounter();
+        } else if (activeStrokePathEl && activeStrokePathEl.parentNode) {
+          activeStrokePathEl.parentNode.removeChild(activeStrokePathEl);
+        }
+        activeStroke = null;
+        activeStrokePathEl = null;
+        return;
+      }
+      if (draggingPin) {
+        saveMmPins(mmPins);
+        draggingPin = null;
+        return;
+      }
       if (dragState) {
         dragState.primaryEl.classList.remove("is-dragging");
         if (dragState.moved) {
@@ -3713,12 +4402,97 @@
       render();
     });
 
+    const findDeadTaskIds = () => {
+      const seenTitles = new Set();
+      const deadIds = new Set();
+      (tasks || []).forEach((t) => {
+        const title = String(t.title || "").trim();
+        const url = String(t.url || "").trim();
+        const body = String(t.body || "").trim();
+        const norm = title.toLowerCase();
+        const isDup = norm && seenTitles.has(norm);
+        if (norm) seenTitles.add(norm);
+        const isDeadLink = !url || url === "#" || url === "/" || url === "http://localhost:3000/";
+        const isEmptyOrBroken = title.length < 3 || (isDeadLink && body.length < 8);
+        if (isDup || isEmptyOrBroken) deadIds.add(t.id);
+      });
+      return deadIds;
+    };
+
+    const undoCleanBtn = shell.querySelector("#mm-undo-clean");
+    if (undoCleanBtn && localStorage.getItem("bm_mm_clean_backup")) {
+      undoCleanBtn.classList.remove("hidden");
+    }
+
     shell.querySelector("#mm-reset-pos").addEventListener("click", () => {
       clearMindMapPositions();
+      mindmapCollapsed.clear();
+      tree.children.forEach((b, idx) => { if (idx > 0) mindmapCollapsed.add(b.id); });
       mindmapTransform.initialized = false;
       render();
-      showToast("Wyrównano układ mapy myśli");
+      showToast("📐 Uporządkowano mapę w zwartym układzie kompaktowym");
     });
+
+    const findDeadBtn = shell.querySelector("#mm-find-dead");
+    if (findDeadBtn) {
+      const initialDead = findDeadTaskIds();
+      findDeadBtn.textContent = `🔍 Ślepe punkty (${initialDead.size})`;
+      findDeadBtn.addEventListener("click", () => {
+        const deadIds = findDeadTaskIds();
+        findDeadBtn.textContent = `🔍 Ślepe punkty (${deadIds.size})`;
+        let marked = 0;
+        nodesEl.querySelectorAll(".mn-node-task").forEach((el) => {
+          const idMatch = el.textContent && el.textContent.match(/#(\d+)/);
+          const tid = idMatch ? Number(idMatch[1]) : null;
+          if (tid && deadIds.has(tid)) {
+            el.style.outline = "4px solid #f43f5e";
+            el.style.boxShadow = "0 0 0 8px rgba(244,63,94,0.35), 0 18px 36px rgba(0,0,0,0.85)";
+            marked++;
+          } else {
+            el.style.outline = "";
+          }
+        });
+        showToast(deadIds.size ? `🔍 Wykryto ${deadIds.size} ślepych/pustych lub zduplikowanych punktów (podświetlono ${marked} widocznych)` : "✅ Brak ślepych punktów — mapa jest czysta!");
+      });
+    }
+
+    const cleanDeadBtn = shell.querySelector("#mm-clean-dead");
+    if (cleanDeadBtn) {
+      cleanDeadBtn.addEventListener("click", () => {
+        const deadIds = findDeadTaskIds();
+        if (!deadIds.size) {
+          showToast("✅ Brak ślepych lub zduplikowanych punktów do usunięcia.");
+          return;
+        }
+        try {
+          localStorage.setItem("bm_mm_clean_backup", JSON.stringify(tasks));
+        } catch {}
+        tasks = tasks.filter((t) => !deadIds.has(t.id));
+        saveTasks();
+        clearMindMapPositions();
+        mindmapTransform.initialized = false;
+        render();
+        showToast(`🧹 Usunięto ${deadIds.size} ślepych/zduplikowanych punktów (kliknij ↩️ Cofnij, aby przywrócić)`);
+      });
+    }
+
+    if (undoCleanBtn) {
+      undoCleanBtn.addEventListener("click", () => {
+        try {
+          const raw = localStorage.getItem("bm_mm_clean_backup");
+          if (!raw) return;
+          const restored = JSON.parse(raw);
+          if (Array.isArray(restored) && restored.length) {
+            tasks = restored;
+            localStorage.removeItem("bm_mm_clean_backup");
+            saveTasks();
+            mindmapTransform.initialized = false;
+            render();
+            showToast("↩️ Przywrócono stan mapy sprzed porządkowania");
+          }
+        } catch {}
+      });
+    }
 
     shell.querySelector("#mm-zoom-in").addEventListener("click", () => {
       const rect = viewport.getBoundingClientRect();

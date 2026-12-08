@@ -9,6 +9,7 @@ type RosetteItem = {
   sub: string;
   href: string;
   external?: boolean;
+  staticApp?: boolean;
   variant?: 'pink-heart';
 };
 
@@ -18,6 +19,8 @@ type RosetteGroup = {
   subtitle: string;
   centerLine1: string;
   centerLine2: string;
+  centerHref: string;
+  centerStatic?: boolean;
   mirror: boolean; // inward-sweeping asymmetric pairing
   items: RosetteItem[];
 };
@@ -31,13 +34,15 @@ const ROSETTES: RosetteGroup[] = [
     id: 'apps',
     name: 'Aplikacje & 3D',
     subtitle: '6 modułów wizualnych',
-    centerLine1: 'Aplikacje',
-    centerLine2: 'Moduły 3D',
+    centerLine1: 'Chronos',
+    centerLine2: 'Vault & 3D',
+    centerHref: '/vault/index.html',
+    centerStatic: true,
     mirror: true,
     items: [
-      { num: '01', title: 'Chronos Vault', sub: 'Kalendarz i głos', href: '/vault/', external: true },
-      { num: '02', title: 'MySkinCode', sub: 'QR i kamera CDSS', href: '/myskincode-tool', external: true },
-      { num: '03', title: 'LumaDepth 3D', sub: 'Nakładka 3D', href: '/lumadepth/', external: true },
+      { num: '01', title: 'Chronos Vault', sub: 'Pełny panel i głos', href: '/vault/index.html', staticApp: true },
+      { num: '02', title: 'MySkinCode', sub: 'QR i kamera CDSS', href: '/myskincode-ai/index.html', staticApp: true },
+      { num: '03', title: 'LumaDepth 3D', sub: 'Nakładka 3D', href: '/lumadepth/index.html', staticApp: true },
       { num: '04', title: 'Skaner 3D', sub: 'DepthSender', href: '/diagnostyka-3d' },
       { num: '05', title: 'Holo Sceny', sub: 'Centrum Holo 1–3', href: '/admin/holo/1' },
       { num: '06', title: 'Gojenie App', sub: 'Spokojne Gojenie', href: '/prowadzenie-gojenia', variant: 'pink-heart' },
@@ -47,12 +52,14 @@ const ROSETTES: RosetteGroup[] = [
     id: 'taskkill',
     name: 'TaskKill & AI',
     subtitle: '6 modułów automatyzacji',
-    centerLine1: 'TaskKill',
+    centerLine1: 'Mapa Myśli',
     centerLine2: 'AI i nadzór',
+    centerHref: '/taskkill/index.html?map=scalenie-3016',
+    centerStatic: true,
     mirror: false,
     items: [
-      { num: '01', title: 'Drzewo Myśli', sub: 'Mapa TaskKill', href: '/taskkill/index.html?map=scalenie-3016', external: true },
-      { num: '02', title: 'Superagent AI', sub: 'Bezpieczeństwo', href: '/superagent', external: true },
+      { num: '01', title: 'Drzewo Myśli', sub: 'Duża Mapa TaskKill', href: '/taskkill/index.html?map=scalenie-3016', staticApp: true },
+      { num: '02', title: 'Superagent AI', sub: 'Bezpieczeństwo', href: '/superagent' },
       { num: '03', title: 'Agent LLM', sub: 'Asystent kliniczny', href: '/agent-llm' },
       { num: '04', title: 'Artykuły AI', sub: 'Baza 1 · 44 frazy', href: '/admin/artykuly-ai' },
       { num: '05', title: 'Voice Builder', sub: 'Kreator głosowy', href: '/voice-builder' },
@@ -64,11 +71,12 @@ const ROSETTES: RosetteGroup[] = [
     name: 'CMS & Marketing',
     subtitle: '6 narzędzi wzrostu',
     centerLine1: 'Marketing',
-    centerLine2: 'CMS i SEO',
+    centerLine2: 'SEO i Studio',
+    centerHref: '/admin/seo-analityka',
     mirror: false,
     items: [
-      { num: '01', title: 'Edytor Live', sub: 'Teksty na żywo', href: '/?edit=1' },
-      { num: '02', title: 'Szuflada CMS', sub: 'Zarządzanie CMS', href: '/?cms=1' },
+      { num: '01', title: 'Sentinel Shield', sub: 'Wojskowe centrum', href: '/sentinel-shield', staticApp: true },
+      { num: '02', title: 'E-Wizyty', sub: 'Teleporada z domu', href: '/e-wizyty' },
       { num: '03', title: 'Google Ads', sub: 'Kampanie EEA', href: '/admin/google-ads' },
       { num: '04', title: 'Landingi LP', sub: '4 specjalizacje', href: '/lp' },
       { num: '05', title: 'Search Control', sub: 'Google · 3D + GSC', href: '/admin/seo-analityka' },
@@ -81,6 +89,7 @@ const ROSETTES: RosetteGroup[] = [
     subtitle: '6 procesów medycznych',
     centerLine1: 'Klinika',
     centerLine2: 'Wizyty i sklep',
+    centerHref: '/admin/lekarze',
     mirror: true,
     items: [
       { num: '01', title: 'ZnanyLekarz', sub: 'Terminy i webhooki', href: '/admin/znanylekarz' },
@@ -97,13 +106,14 @@ const ROSETTES: RosetteGroup[] = [
     subtitle: '6 funkcji zaplecza',
     centerLine1: 'System',
     centerLine2: 'Zaplecze',
+    centerHref: '/admin/bezpieczenstwo',
     mirror: false,
     items: [
       { num: '01', title: '2FA & Raporty', sub: 'Audyt dostępu', href: '/admin/bezpieczenstwo' },
-      { num: '02', title: 'Panel Lekarza', sub: 'Widok gabinetu', href: '/lekarz' },
-      { num: '03', title: 'Strefa Pacjenta', sub: 'Konto i zgody', href: '/pacjent' },
-      { num: '04', title: 'Mail Powitalny', sub: 'Podgląd wysyłki', href: '/api/booking/reminders?preview=welcome', external: true },
-      { num: '05', title: 'Przypomnienia', sub: 'Automat 24h', href: '/api/booking/reminders?preview=reminder', external: true },
+      { num: '02', title: 'Panel Lekarza', sub: 'Wizyty gabinetu', href: '/lekarz' },
+      { num: '03', title: 'Strefa Pacjenta', sub: 'Konto i poczekalnia', href: '/strefa-pacjenta' },
+      { num: '04', title: 'Mail Powitalny', sub: 'Podgląd wysyłki', href: '/api/booking/reminders?preview=welcome', staticApp: true },
+      { num: '05', title: 'Przypomnienia', sub: 'Automat 24h', href: '/api/booking/reminders?preview=reminder', staticApp: true },
       { num: '06', title: 'Pakiet Ikon', sub: 'Skróty na telefon', href: '/ikony-telefon' },
     ],
   },
@@ -315,12 +325,16 @@ function RosetteCard({
     setPressingKey(key);
     playTactileClick(false);
   };
-  const handleRelease = (key: string, item?: RosetteItem) => {
+  const handleRelease = (key: string) => {
     if (pressingKey === key) {
       setPressingKey(null);
       playTactileClick(true);
-      if (item) onNavigate(item);
     }
+  };
+  const handleActivate = (item: RosetteItem) => {
+    setPressingKey(null);
+    playTactileClick(true);
+    onNavigate(item);
   };
 
   if (!dark) {
@@ -453,7 +467,8 @@ function RosetteCard({
                 aria-label={`${pd.item.title} — ${pd.item.sub}`}
                 className={`bm-rosette-petal ${pressingKey === key ? 'is-pressing' : ''}`}
                 onPointerDown={() => handlePress(key)}
-                onPointerUp={() => handleRelease(key, pd.item)}
+                onPointerUp={() => handleRelease(key)}
+                onClick={() => handleActivate(pd.item)}
                 onPointerLeave={() => setPressingKey(null)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -504,7 +519,7 @@ function RosetteCard({
           })}
 
           {/* Compact sculpted concave central hexagon */}
-          <g className="bm-rosette-petal" onPointerDown={() => playTactileClick(false)} onPointerUp={() => playTactileClick(true)}>
+          <g role="button" tabIndex={0} aria-label={`${rosette.centerLine1} ${rosette.centerLine2}`} className="bm-rosette-petal" onPointerDown={() => playTactileClick(false)} onPointerUp={() => playTactileClick(true)} onClick={() => onNavigate({ num: '00', title: rosette.centerLine1, sub: rosette.centerLine2, href: rosette.centerHref, staticApp: rosette.centerStatic })}>
             <path d={dHex} fill="#2b3d4f" fillOpacity="0.22" transform="translate(-12, 16)" filter={`url(#shadFar-${uid})`} />
             <path d={dHex} fill="#1e2d3d" fillOpacity="0.14" transform="translate(-4, 6)" filter={`url(#shadNear-${uid})`} />
             <path className="bm-glow-tight" d={dHex} fill={`url(#hexHalo-${uid})`} transform="translate(3, 3)" filter={`url(#glow-${uid})`} />
@@ -632,7 +647,8 @@ function RosetteCard({
               aria-label={`${item.title} — ${item.sub}`}
               className={`bm-rosette-petal ${pressingKey === key ? 'is-pressing' : ''}`}
               onPointerDown={() => handlePress(key)}
-              onPointerUp={() => handleRelease(key, item)}
+              onPointerUp={() => handleRelease(key)}
+              onClick={() => handleActivate(item)}
               onPointerLeave={() => setPressingKey(null)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -669,7 +685,7 @@ function RosetteCard({
           );
         })}
 
-        <g className="bm-rosette-petal" onPointerDown={() => playTactileClick(false)} onPointerUp={() => playTactileClick(true)}>
+        <g role="button" tabIndex={0} aria-label={`${rosette.centerLine1} ${rosette.centerLine2}`} className="bm-rosette-petal" onPointerDown={() => playTactileClick(false)} onPointerUp={() => playTactileClick(true)} onClick={() => onNavigate({ num: '00', title: rosette.centerLine1, sub: rosette.centerLine2, href: rosette.centerHref, staticApp: rosette.centerStatic })}>
           <path d={dCenterSocket} fill="#080a0f" fillOpacity="0.9" filter={`url(#dshad-${uid})`} />
           <path d={dCenterTop} fill={`url(#dhex-${uid})`} stroke="rgba(255,255,255,0.55)" strokeWidth="1.8" />
           <path d={dCenterBowl} fill={`url(#dconcave-${uid})`} filter={`url(#dinset-${uid})`} />
@@ -719,8 +735,8 @@ export default function AdminRosettesPanel() {
   };
 
   const handleNavigate = (item: RosetteItem) => {
-    if (item.external) {
-      window.open(item.href, '_blank', 'noopener,noreferrer');
+    if (item.staticApp || item.external) {
+      window.location.assign(item.href);
     } else {
       router.push(item.href);
     }
@@ -907,6 +923,29 @@ export default function AdminRosettesPanel() {
             {asymmetric ? 'Układ: asymetryczny (do środka)' : 'Układ: jednokierunkowy'}
           </button>
         </div>
+      </div>
+
+      {/* Bezpośredni pasek szybkiego dostępu — 1 klik do Chronos Vault, Mapy Myśli, Sentinel Shield i Wizyt */}
+      <div className={`mb-3.5 flex flex-wrap items-center gap-2 rounded-2xl border p-2.5 ${theme === 'light' ? 'border-slate-300/80 bg-white/95 text-slate-900 shadow-sm' : 'border-white/15 bg-slate-900/95 text-white shadow-lg'}`}>
+        <span className={`px-2 text-[11px] font-bold uppercase tracking-wider ${theme === 'light' ? 'text-slate-600' : 'text-slate-300'}`}>
+          Szybki dostęp:
+        </span>
+        <a href="/vault/index.html" className="inline-flex items-center gap-1.5 rounded-xl bg-violet-700 hover:bg-violet-600 px-3.5 py-2 text-xs font-bold text-white shadow transition no-underline">
+          🟣 Chronos Vault (cała aplikacja)
+        </a>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/taskkill/index.html?map=scalenie-3016" className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B3037] hover:bg-[#134E5E] border border-[#7ee8f0]/40 px-3.5 py-2 text-xs font-bold text-[#e6f7f9] shadow transition no-underline">
+          🌿 Duża Mapa Myśli
+        </a>
+        <a href="/sentinel-shield" className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-amber-400/50 px-3.5 py-2 text-xs font-bold text-amber-200 shadow transition no-underline">
+          🛡️ Sentinel Shield
+        </a>
+        <a href="/lekarz" className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500/40 px-3.5 py-2 text-xs font-bold text-white shadow transition no-underline">
+          🩺 Wizyty Lekarza
+        </a>
+        <a href="/admin/seo-analityka" className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow transition no-underline">
+          🔍 Google Search Control
+        </a>
       </div>
 
       {/* Compact 5-rosette single-screen layout: 3 top + 2 centered bottom */}

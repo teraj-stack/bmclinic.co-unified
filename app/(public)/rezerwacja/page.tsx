@@ -1,3 +1,4 @@
+import BioelectricWaitingRoomBadge from '@/components/pacjent/BioelectricWaitingRoomBadge';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { getServicesCatalog, getDoctorsCatalog } from '@/lib/servicesCatalog';
@@ -45,7 +46,8 @@ export default async function RezerwacjaPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <BioelectricWaitingRoomBadge variant="icon" />
               <Link
                 href="/cennik"
                 className="shop-alu-btn inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold transition"

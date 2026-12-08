@@ -600,15 +600,24 @@ export const AnalyticsAndReportsView: React.FC<AnalyticsAndReportsViewProps> = (
 
           <div className="flex flex-col sm:flex-row items-center gap-8">
             <div className="relative w-40 h-40 shrink-0 flex items-center justify-center">
-              <svg className="w-40 h-40 -rotate-90" viewBox="0 0 148 148">
+              <svg className="w-40 h-40 -rotate-90 drop-shadow-[0_10px_22px_rgba(82,36,158,0.28)]" viewBox="0 0 148 148">
+                <defs>
+                  <linearGradient id="donutTrackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="rgba(167,139,250,0.28)" />
+                    <stop offset="100%" stopColor="rgba(99,102,241,0.12)" />
+                  </linearGradient>
+                  <filter id="donutGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="2.5" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                </defs>
                 <circle
                   cx="74"
                   cy="74"
                   r={radius}
                   fill="transparent"
-                  stroke="currentColor"
+                  stroke="url(#donutTrackGrad)"
                   strokeWidth="16"
-                  className="text-slate-100 dark:text-slate-800"
                 />
                 {total > 0 &&
                   segments.map((seg, idx) => {
@@ -627,6 +636,8 @@ export const AnalyticsAndReportsView: React.FC<AnalyticsAndReportsViewProps> = (
                         strokeWidth="16"
                         strokeDasharray={strokeDasharray}
                         strokeDashoffset={strokeDashoffset}
+                        strokeLinecap="round"
+                        filter="url(#donutGlow)"
                       />
                     );
                   })}
