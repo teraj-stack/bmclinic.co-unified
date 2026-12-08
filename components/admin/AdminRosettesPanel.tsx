@@ -71,7 +71,7 @@ const ROSETTES: RosetteGroup[] = [
       { num: '02', title: 'Szuflada CMS', sub: 'Zarządzanie CMS', href: '/?cms=1' },
       { num: '03', title: 'Google Ads', sub: 'Kampanie EEA', href: '/admin/google-ads' },
       { num: '04', title: 'Landingi LP', sub: '4 specjalizacje', href: '/lp' },
-      { num: '05', title: 'SEO & AEO', sub: 'Wykresy 3D + GSC', href: '/admin/seo-analityka' },
+      { num: '05', title: 'Search Control', sub: 'Google · 3D + GSC', href: '/admin/seo-analityka' },
       { num: '06', title: 'Design Studio', sub: 'Układy i szablony', href: '/design-studio' },
     ],
   },
@@ -367,7 +367,7 @@ function RosetteCard({
     const dHexBowl = hexPath(cx, cy, 58, 5);
 
     return (
-      <article className="bm-rosette-plate-light rounded-[24px] p-2.5 sm:p-3">
+      <article className="bm-rosette-plate-light rounded-[24px] p-2 sm:p-2.5">
         <div className="mb-1 flex items-center justify-between gap-2">
           <h3 className="font-[family-name:var(--font-fraunces)] text-sm sm:text-base font-medium text-slate-900 truncate">
             {rIdx + 1}. {rosette.name}
@@ -377,7 +377,7 @@ function RosetteCard({
           </span>
         </div>
 
-        <svg className="mx-auto h-auto w-full max-w-[340px] overflow-visible select-none" viewBox="194 138 612 624" role="group" aria-label={rosette.name}>
+        <svg className="mx-auto h-auto w-full max-w-[520px] overflow-visible select-none" viewBox="194 138 612 624" role="group" aria-label={rosette.name}>
           <defs>
             {petalsData.map((pd, i) => (
               <Fragment key={`grad-${i}`}>
@@ -493,10 +493,10 @@ function RosetteCard({
                 <text x={pd.nx.toFixed(1)} y={(pd.ny + 5).toFixed(1)} textAnchor="middle" fill={pd.isPink ? '#db2777' : pd.col} fontSize="18" fontWeight="800">
                   {pd.item.num}
                 </text>
-                <text x={pd.tx.toFixed(1)} y={(pd.ty - 3).toFixed(1)} textAnchor="middle" fill={pd.isPink ? '#831843' : '#0f172a'} fontSize="15.5" fontWeight="700">
+                <text x={pd.tx.toFixed(1)} y={(pd.ty - 3).toFixed(1)} textAnchor="middle" fill={pd.isPink ? '#831843' : '#0f172a'} fontSize="17" fontWeight="700">
                   {pd.item.title}
                 </text>
-                <text x={pd.tx.toFixed(1)} y={(pd.ty + 16).toFixed(1)} textAnchor="middle" fill={pd.isPink ? '#9d174d' : '#475569'} fontSize="12" fontWeight="500">
+                <text x={pd.tx.toFixed(1)} y={(pd.ty + 16).toFixed(1)} textAnchor="middle" fill={pd.isPink ? '#9d174d' : '#475569'} fontSize="13.2" fontWeight="600">
                   {pd.item.sub}
                 </text>
               </g>
@@ -513,7 +513,7 @@ function RosetteCard({
             <g transform={`translate(${cx}, ${cy - 22}) scale(0.92)`} style={{ color: '#0ea5e9' }}>
               <PetalIcon idx={rIdx} />
             </g>
-            <text x={cx} y={cy + 6} textAnchor="middle" fill="#0f172a" fontSize="15" fontWeight="700" className="font-[family-name:var(--font-fraunces)]">
+            <text x={cx} y={cy + 6} textAnchor="middle" fill="#0f172a" fontSize="16" fontWeight="700" className="font-[family-name:var(--font-fraunces)]">
               {rosette.centerLine1}
             </text>
             <text x={cx} y={cy + 22} textAnchor="middle" fill="#475569" fontSize="10" fontWeight="600">
@@ -534,7 +534,7 @@ function RosetteCard({
   const dCenterBowl = hexPath(cx, cy, 63, 10);
 
   return (
-    <article className="bm-rosette-plate-dark rounded-[24px] p-2.5 sm:p-3">
+    <article className="bm-rosette-plate-dark rounded-[24px] p-2 sm:p-2.5">
       <div className="mb-1 flex items-center justify-between gap-2">
         <h3 className="font-[family-name:var(--font-fraunces)] text-sm sm:text-base font-medium text-white truncate">
           {rIdx + 1}. {rosette.name}
@@ -544,7 +544,7 @@ function RosetteCard({
         </span>
       </div>
 
-      <svg className="mx-auto h-auto w-full max-w-[340px] overflow-visible select-none" viewBox="194 142 612 620" role="group" aria-label={rosette.name}>
+      <svg className="mx-auto h-auto w-full max-w-[520px] overflow-visible select-none" viewBox="194 142 612 620" role="group" aria-label={rosette.name}>
         <defs>
           <linearGradient id={`chassis-${uid}`} x1="92%" y1="10%" x2="8%" y2="90%">
             <stop offset="0%" stopColor="#485060" />
@@ -747,7 +747,7 @@ export default function AdminRosettesPanel() {
   return (
     <section
       style={lightBgStyle}
-      className={`rounded-3xl border p-4 sm:p-6 transition-all ${
+      className={`rounded-3xl border p-2.5 sm:p-4 transition-all ${
         theme === 'light'
           ? 'border-white/80 bg-gradient-to-br from-[#f4f7fa] via-[#e6edf4] to-[#d0dce6] text-slate-900 shadow-2xl'
           : 'border-white/10 bg-gradient-to-br from-[#2a303b] via-[#1f242d] to-[#15181f] text-white shadow-2xl'
@@ -910,12 +910,12 @@ export default function AdminRosettesPanel() {
       </div>
 
       {/* Compact 5-rosette single-screen layout: 3 top + 2 centered bottom */}
-      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
         {ROSETTES.slice(0, 3).map((r, idx) => (
           <RosetteCard key={r.id} rosette={r} rIdx={idx} theme={theme} asymmetric={asymmetric} onNavigate={handleNavigate} />
         ))}
       </div>
-      <div className="mx-auto mt-3.5 grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:w-[66.6667%]">
+      <div className="mx-auto mt-3.5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:w-[66.6667%]">
         {ROSETTES.slice(3, 5).map((r, idx) => (
           <RosetteCard key={r.id} rosette={r} rIdx={idx + 3} theme={theme} asymmetric={asymmetric} onNavigate={handleNavigate} />
         ))}

@@ -58,10 +58,10 @@ export default async function AdminSeoAnalyticsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
-            SEO &amp; AEO · Centrum Analizy Danych BM Clinic
+            Google Search Control · Centrum Analizy Danych BM Clinic
           </p>
           <h1 className="mt-1 text-2xl font-semibold text-white">
-            Panel Analizy Danych: Drzewo Rdzenia 3D &amp; Google Search Console
+            Google Search Control: Drzewo Rdzenia 3D &amp; Wykresy SEO / AEO
           </h1>
           <p className="text-sm text-slate-300">
             Pokrycie fraz pacjentek: <strong>{pubSnap.summary.weightedCoveragePct}%</strong> ({pubSnap.summary.coveredCount}/{pubSnap.summary.totalKeywords}) · Odsłony artykułów: <strong>{pubSnap.summary.totalViews}</strong> · Rezerwacje z treści: <strong>{pubSnap.summary.totalBookings}</strong>.

@@ -20,7 +20,7 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
             color: #0f172a !important;
           }
         `}</style>
-        <main className="mx-auto w-full max-w-[1440px] px-3 py-3 sm:px-5 sm:py-4">
+        <main className="mx-auto w-full max-w-[1780px] px-2 py-2 sm:px-3.5 sm:py-3">
           {children}
         </main>
       </div>
@@ -79,7 +79,7 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
                   : 'border-white/12 bg-white/5 text-slate-200 hover:bg-white/10'
               }`}
             >
-              SEO · Wykresy &amp; Drzewo 3D
+              Google Search Control
             </Link>
             <Link
               href="/"
