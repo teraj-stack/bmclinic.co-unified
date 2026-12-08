@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Sparkles,
   ShoppingBag,
+  PhoneCall,
 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -38,6 +39,9 @@ function resolveServicePlaque(service: CatalogService): string {
   if (service.categorySlug === 'chirurgia-ogolna') {
     return '/brand/shop/plaque-sylwetka-cialo.webp';
   }
+  if (service.categorySlug === 'medycyna-estetyczna') {
+    return '/brand/shop/plaque-estetyka-twarz.webp';
+  }
   return '/brand/shop/plaque-bujok-protect.webp';
 }
 
@@ -45,6 +49,7 @@ function resolveCategoryBadge(categorySlug: string): string {
   if (categorySlug === 'proktologia') return 'Proktologia';
   if (categorySlug === 'zylaki-naczynka') return 'Flebologia';
   if (categorySlug === 'chirurgia-ogolna') return 'Chirurgia';
+  if (categorySlug === 'medycyna-estetyczna') return 'Medycyna estetyczna';
   return 'Specjalistyka';
 }
 
@@ -70,6 +75,10 @@ function usesExactPrice(slug: string): boolean {
     'kontrola-po-zabiegu-naczyniowym',
     'konsultacja-chirurgiczna',
     'kontrola-po-zabiegu-chirurgicznym',
+    'e-wizyta-proktologiczna',
+    'e-wizyta-flebologiczna',
+    'e-wizyta-chirurgiczna',
+    'e-wizyta-estetyczna',
   ].includes(slug);
 }
 
@@ -113,6 +122,13 @@ export default async function CennikPage() {
                 >
                   <Calendar className="h-4 w-4" />
                   <span>Umów wizytę</span>
+                </Link>
+                <Link
+                  href="/e-wizyty"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+                >
+                  <PhoneCall className="h-4 w-4" />
+                  <span>E-Wizyta telefoniczna</span>
                 </Link>
                 <a
                   href="#kolekcja-karuzela"
@@ -221,25 +237,40 @@ export default async function CennikPage() {
                     const plaqueSrc = resolveServicePlaque(s);
                     const catBadge = resolveCategoryBadge(s.categorySlug);
                     const exact = usesExactPrice(s.slug);
+                    const isEWizyta = s.slug.startsWith('e-wizyta-');
+                    const detailHref = isEWizyta
+                      ? `/e-wizyty?usluga=${s.slug}`
+                      : `/uslugi/${s.categorySlug}/${s.slug}`;
+                    const bookingHref = isEWizyta
+                      ? `/e-wizyty?usluga=${s.slug}`
+                      : `/rezerwacja?serviceId=${s.id}`;
 
                     return (
                       <article
                         key={s.id}
-                        className="shop-obsidian-tile flex flex-col overflow-hidden rounded-2xl p-5"
+                        className={`shop-obsidian-tile flex flex-col overflow-hidden rounded-2xl p-5 ${
+                          isEWizyta ? 'ring-1 ring-emerald-400/40' : ''
+                        }`}
                       >
                         {/* Top Eyebrow: Category + Duration Pill (identycznie jak na karuzeli) */}
                         <div className="flex items-center justify-between gap-2 pb-3">
                           <span className="text-[10px] font-bold tracking-[0.18em] text-[#d4af37] uppercase">
                             {catBadge}
                           </span>
-                          <span className="rounded-full border border-[#d4af37]/25 bg-[#141720] px-2.5 py-0.5 font-mono text-[10px] text-[#c7cdd8]">
-                            {s.durationMin} min
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] ${
+                              isEWizyta
+                                ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
+                                : 'border-[#d4af37]/25 bg-[#141720] text-[#c7cdd8]'
+                            }`}
+                          >
+                            {isEWizyta ? `📞 Telefon · ${s.durationMin} min` : `${s.durationMin} min`}
                           </span>
                         </div>
 
                         {/* Kryształowa plakietka na czarnym aksamitnym postumencie (spójna z karuzelą) */}
                         <Link
-                          href={`/uslugi/${s.categorySlug}/${s.slug}`}
+                          href={detailHref}
                           className="group relative flex h-[215px] w-full items-center justify-center overflow-hidden rounded-xl border border-[#d4af37]/22 bg-[#040508]"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -259,7 +290,7 @@ export default async function CennikPage() {
                         <div className="mt-3.5 text-center">
                           <h3 className="font-[family-name:var(--font-fraunces)] text-lg font-semibold leading-snug text-[#e7c667]">
                             <Link
-                              href={`/uslugi/${s.categorySlug}/${s.slug}`}
+                              href={detailHref}
                               className="hover:underline"
                             >
                               {s.name}
@@ -276,7 +307,7 @@ export default async function CennikPage() {
                             <div className="flex items-end justify-between gap-2">
                               <div>
                                 <span className="block text-[10px] tracking-[0.14em] text-slate-400 uppercase">
-                                  Cena · ważność 3 mies.
+                                  {isEWizyta ? 'E-Wizyta telefoniczna' : 'Cena · ważność 3 mies.'}
                                 </span>
                                 <span className="font-[family-name:var(--font-fraunces)] text-xl font-bold text-[#f6ecd7]">
                                   {exact ? '' : 'od '}
@@ -297,11 +328,15 @@ export default async function CennikPage() {
                             </div>
 
                             <Link
-                              href={`/rezerwacja?serviceId=${s.id}`}
+                              href={bookingHref}
                               className="btn-gold mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition"
                             >
-                              <Calendar className="h-3.5 w-3.5" />
-                              <span>Umów wizytę</span>
+                              {isEWizyta ? (
+                                <PhoneCall className="h-3.5 w-3.5" />
+                              ) : (
+                                <Calendar className="h-3.5 w-3.5" />
+                              )}
+                              <span>{isEWizyta ? 'Umów e-wizytę' : 'Umów wizytę'}</span>
                             </Link>
                           </div>
                         </div>

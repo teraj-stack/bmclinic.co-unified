@@ -53,6 +53,9 @@ function resolveServicePlaque(service: CatalogService): string {
   if (service.categorySlug === 'chirurgia-ogolna') {
     return '/brand/shop/plaque-sylwetka-cialo.webp';
   }
+  if (service.categorySlug === 'medycyna-estetyczna') {
+    return '/brand/shop/plaque-estetyka-twarz.webp';
+  }
   return '/brand/shop/plaque-bujok-protect.webp';
 }
 
@@ -101,6 +104,7 @@ function resolveCategoryBadge(categorySlug: string): string {
   if (categorySlug === 'proktologia') return 'Proktologia';
   if (categorySlug === 'zylaki-naczynka') return 'Flebologia';
   if (categorySlug === 'chirurgia-ogolna') return 'Chirurgia';
+  if (categorySlug === 'medycyna-estetyczna') return 'Estetyka';
   return 'Specjalistyka';
 }
 
@@ -192,27 +196,37 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
   }, []);
 
   const allSlides = useMemo<CarouselSlide[]>(() => {
-    const serviceSlides: CarouselSlide[] = services.map((s) => ({
-      id: s.id,
-      cartServiceId: s.id,
-      title: s.name,
-      subtitle: s.seoSummary,
-      categoryLabel: resolveCategoryBadge(s.categorySlug),
-      filterKey:
-        s.categorySlug === 'proktologia'
-          ? 'proktologia'
-          : s.categorySlug === 'zylaki-naczynka'
-            ? 'zylaki-naczynka'
-            : 'chirurgia-ogolna',
-      pricePln: Math.round(s.priceGrosze / 100),
-      pricePrefix: s.slug.startsWith('laserowe-leczenie-') || s.slug === 'leczenie-szczeliny-odbytu-toksyna-botulinowa' ? undefined : 'od',
-      priceGrosze: s.priceGrosze,
-      metaBadge: `${s.durationMin} min`,
-      plaqueImg: resolveServicePlaque(s),
-      bookingHref: `/rezerwacja?serviceId=${s.id}`,
-      detailHref: `/uslugi/${s.categorySlug}/${s.slug}`,
-      ctaReserveLabel: 'Umów wizytę',
-    }));
+    const serviceSlides: CarouselSlide[] = services.map((s) => {
+      const isEWizyta = s.slug.startsWith('e-wizyta-');
+      return {
+        id: s.id,
+        cartServiceId: s.id,
+        title: s.name,
+        subtitle: s.seoSummary,
+        categoryLabel: resolveCategoryBadge(s.categorySlug),
+        filterKey:
+          s.categorySlug === 'proktologia'
+            ? 'proktologia'
+            : s.categorySlug === 'zylaki-naczynka'
+              ? 'zylaki-naczynka'
+              : s.categorySlug === 'medycyna-estetyczna'
+                ? 'esthetics-cml'
+                : 'chirurgia-ogolna',
+        pricePln: Math.round(s.priceGrosze / 100),
+        pricePrefix:
+          isEWizyta ||
+          s.slug.startsWith('laserowe-leczenie-') ||
+          s.slug === 'leczenie-szczeliny-odbytu-toksyna-botulinowa'
+            ? undefined
+            : 'od',
+        priceGrosze: s.priceGrosze,
+        metaBadge: isEWizyta ? `📞 Telefon · ${s.durationMin} min` : `${s.durationMin} min`,
+        plaqueImg: resolveServicePlaque(s),
+        bookingHref: isEWizyta ? `/e-wizyty?usluga=${s.slug}` : `/rezerwacja?serviceId=${s.id}`,
+        detailHref: isEWizyta ? `/e-wizyty?usluga=${s.slug}` : `/uslugi/${s.categorySlug}/${s.slug}`,
+        ctaReserveLabel: isEWizyta ? 'Umów e-wizytę' : 'Umów wizytę',
+      };
+    });
 
     const featuredProducts: CarouselSlide[] = cmlInventory
       .filter((p) => p.category === 'packages' || p.category === 'services' || p.category === 'skincare')

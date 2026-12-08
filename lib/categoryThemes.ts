@@ -50,6 +50,16 @@ export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
     seoSummary:
       'Zabiegi z zakresu chirurgii ogólnej wykonywane w bezpiecznym środowisku klinicznym, z pełną opieką przed- i pooperacyjną dostosowaną do potrzeb pacjenta.',
   },
+  'medycyna-estetyczna': {
+    slug: 'medycyna-estetyczna',
+    label: 'Medycyna estetyczna',
+    paletteTitle: 'Szampan & Ciepłe Złoto',
+    accent: '#9f825e',
+    background: '#faf6ef',
+    motionStyle: 'soft',
+    seoSummary:
+      'Konsultacje, teleporady i certyfikowane zabiegi medycyny estetycznej oraz laseroterapii pod opieką lekarza w BM Clinic Warszawa.',
+  },
 };
 
 export function getCategoryTheme(slug: string): CategoryTheme | undefined {

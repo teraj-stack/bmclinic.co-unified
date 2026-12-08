@@ -292,12 +292,82 @@ export const FALLBACK_SERVICES: CatalogService[] = [
   }
 ];
 
+export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
+  {
+    id: 'e-wizyta-proktologiczna',
+    slug: 'e-wizyta-proktologiczna',
+    categorySlug: 'proktologia',
+    name: 'E-Wizyta proktologiczna (teleporada telefoniczna)',
+    priceGrosze: 25000,
+    durationMin: 20,
+    seoSummary:
+      'Rozmowa telefoniczna z lekarzem bez wychodzenia z domu: wywiad objawowy, analiza wyników, kwalifikacja do zabiegu laserowego LHP/FiLaC i e-recepta wg wskazań.',
+    fullDescription:
+      'Teleporada telefoniczna w BM Clinic: o wybranej godzinie lekarz dzwoni bezpośrednio na Twój numer telefonu. Omawiasz objawy, dotychczasowe badania, leczenie doraźne oraz plan kwalifikacji zabiegowej.',
+  },
+  {
+    id: 'e-wizyta-flebologiczna',
+    slug: 'e-wizyta-flebologiczna',
+    categorySlug: 'zylaki-naczynka',
+    name: 'E-Wizyta flebologiczna (teleporada telefoniczna)',
+    priceGrosze: 25000,
+    durationMin: 20,
+    seoSummary:
+      'Teleporada przy ciężkości i obrzękach nóg, omówienie wyniku USG Doppler, dobór kompresjoterapii oraz planu leczenia żył (EVLT / CLaCS / skleroterapia).',
+    fullDescription:
+      'Rozmowa telefoniczna z lekarzem o umówionej godzinie. Analiza objawów żylnych i wyników badań, dobór leczenia zachowawczego lub przygotowanie do USG Doppler i zabiegu w klinice.',
+  },
+  {
+    id: 'e-wizyta-chirurgiczna',
+    slug: 'e-wizyta-chirurgiczna',
+    categorySlug: 'chirurgia-ogolna',
+    name: 'E-Wizyta chirurgiczna (teleporada telefoniczna)',
+    priceGrosze: 22000,
+    durationMin: 20,
+    seoSummary:
+      'Wstępna kwalifikacja telefoniczna przed usunięciem znamion, tłuszczaków, kaszaków lub wrastającego paznokcia oraz zdalna kontrola gojenia po zabiegu.',
+    fullDescription:
+      'Konsultacja telefoniczna z chirurgiem bez dojazdu do gabinetu — omówienie wskazań do zabiegu jednego dnia, pielęgnacji rany oraz wystawienie e-recepty lub e-skierowania wg wskazań.',
+  },
+  {
+    id: 'e-wizyta-estetyczna',
+    slug: 'e-wizyta-estetyczna',
+    categorySlug: 'medycyna-estetyczna',
+    name: 'E-Wizyta — Medycyna estetyczna (teleporada telefoniczna)',
+    priceGrosze: 20000,
+    durationMin: 20,
+    seoSummary:
+      'Teleporada przed zabiegami laserowymi i estetycznymi: omówienie oczekiwań, przeciwwskazań, przygotowania skóry oraz harmonogramu terapii przed ważną uroczystością.',
+    fullDescription:
+      'Rozmowa telefoniczna z lekarzem medycyny estetycznej o wybranej godzinie — bezpieczna weryfikacja przeciwwskazań do laserów i dobór spersonalizowanego planu zabiegów.',
+  },
+];
+
+function ensureEWizytaInCatalog(list: CatalogService[]): CatalogService[] {
+  const existingSlugs = new Set(list.map((s) => s.slug));
+  const result = [...list];
+
+  for (const ev of E_WIZYTA_CATALOG_SERVICES) {
+    if (existingSlugs.has(ev.slug)) continue;
+    const firstIdxInCat = result.findIndex((s) => s.categorySlug === ev.categorySlug);
+    if (firstIdxInCat >= 0) {
+      // Insert right after the first consultation in this specialty
+      result.splice(firstIdxInCat + 1, 0, ev);
+    } else {
+      result.push(ev);
+    }
+    existingSlugs.add(ev.slug);
+  }
+
+  return result;
+}
+
 export async function getServicesCatalog(): Promise<CatalogService[]> {
   try {
     const { getCmsState } = await import('./cmsStore');
     const cms = getCmsState();
     if (cms.services && cms.services.length > 0) {
-      return cms.services;
+      return ensureEWizytaInCatalog(cms.services);
     }
   } catch {
     // ignore
@@ -308,12 +378,12 @@ export async function getServicesCatalog(): Promise<CatalogService[]> {
       const dbServices = await prisma.service.findMany({
         orderBy: [{ categorySlug: 'asc' }, { name: 'asc' }],
       });
-      if (dbServices.length > 0) return dbServices;
+      if (dbServices.length > 0) return ensureEWizytaInCatalog(dbServices);
     } catch {
       // Fallback to local catalog when DB is unreachable
     }
   }
-  return FALLBACK_SERVICES;
+  return ensureEWizytaInCatalog(FALLBACK_SERVICES);
 }
 
 export async function getServicesByCategory(categorySlug: string): Promise<CatalogService[]> {

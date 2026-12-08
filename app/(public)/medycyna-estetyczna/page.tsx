@@ -140,6 +140,13 @@ export default function MedycynaEstetycznaPage() {
                   <Calendar className="h-4 w-4" />
                   <span>Umów wizytę</span>
                 </Link>
+                <Link
+                  href="/e-wizyty?usluga=e-wizyta-estetyczna"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-emerald-600/35 bg-emerald-50 px-5 py-3 text-xs font-semibold text-emerald-900 transition hover:bg-emerald-100 sm:text-sm"
+                >
+                  <Phone className="h-4 w-4 text-emerald-700" />
+                  <span>E-Wizyta telefoniczna (200 zł)</span>
+                </Link>
                 <a
                   href="tel:+48510432361"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#cbb79b] bg-white px-5 py-3 text-xs font-semibold text-[#1d1b18] transition hover:bg-[#f5efe5] sm:text-sm"

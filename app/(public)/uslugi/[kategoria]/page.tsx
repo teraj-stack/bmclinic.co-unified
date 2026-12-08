@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getCategoryTheme } from '@/lib/categoryThemes';
 import { getServicesByCategory } from '@/lib/servicesCatalog';
 import AddToCartButton from '@/components/cart/AddToCartButton';
@@ -311,6 +311,9 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
 
 export default async function KategoriaPage({ params }: Props) {
   const { kategoria } = await params;
+  if (kategoria === 'medycyna-estetyczna') {
+    redirect('/medycyna-estetyczna');
+  }
   const theme = getCategoryTheme(kategoria);
   if (!theme) notFound();
 
