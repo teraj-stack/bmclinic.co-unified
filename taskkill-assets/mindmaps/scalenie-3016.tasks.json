@@ -1666,8 +1666,8 @@
   },
   {
     "id": 924,
-    "title": "🏥 [JUTRO RANO] Telefon do Szpitala Bródnowskiego — warunki przyjęcia na SOR i powrót na dyżury",
-    "body": "Zadzwonić jutro z rana do Szpitala Bródnowskiego w celu ustalenia warunków przyjęcia do pracy na SOR i powrotu na dyżury.",
+    "title": "🏥 [JUTRO RANO] Telefon do Szpitala Bródnowskiego — dr Marecki (ordynator SOR / powrót na dyżury)",
+    "body": "Zadzwonić jutro z rana do dr. Mareckiego (ordynatora SOR w Szpitalu Bródnowskim), aby ustalić warunki przyjęcia do pracy na SOR i powrotu na dyżury.",
     "status": "Todo",
     "priority": "Krytyczny",
     "type": "Task",
@@ -1679,6 +1679,42 @@
     "startDate": "2026-12-09",
     "endDate": "2026-12-09",
     "url": "/lekarz/kalendarz",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 925,
+    "title": "📱 [JUTRO] Połączyć Instagram + odzyskany Facebook (Meta) i zintegrować oba konta z bmclinic.co",
+    "body": "Uruchomić odzyskane konto Facebook BM Clinic, połączyć je z kontem Instagram w Meta Business Suite oraz podpiąć oba konta społecznościowe (linki, feed/pixel/integracje) do aplikacji webowej www.bmclinic.co.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "📱 Meta / IG + FB"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 40
+  },
+  {
+    "id": 926,
+    "title": "🔐 Porządek kont Google/Firebase na Macu Milenki (mlasers0110@gmail.com + mila.skrzynska@gmail.com + 23 zł kontakt@bmclinic.co)",
+    "body": "Zalogować Firebase CLI (projekt robotic-tract-515115-n9) na mlasers0110@gmail.com na komputerze Milenki, podpiąć mlasers0110@gmail.com + mila.skrzynska@gmail.com w pluginach Google oraz uregulować niedopłatę 23 zł na kontakt@bmclinic.co (Workspace/Gemini).",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "🔐 Autoryzacja",
+      "🤖 Zespół AI"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
     "flowDir": "out",
     "estMinutes": 20
   }
