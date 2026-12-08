@@ -27,7 +27,7 @@ export default async function AdminSeoAnalyticsPage() {
   let paidGrosze = cms.orders
     .filter((o) => o.status === 'PAID')
     .reduce((acc, o) => acc + o.amountGrosze, 0);
-  let patientsCount = patientLeads.length || 3;
+  let patientsCount = patientLeads.length;
   let pendingOrders = cms.orders.filter((o) => o.status === 'PENDING').length;
 
   if (process.env.DATABASE_URL) {

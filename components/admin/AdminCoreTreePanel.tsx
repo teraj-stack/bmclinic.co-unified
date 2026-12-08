@@ -137,18 +137,15 @@ export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveC
 
   const params: TreeNodeParam[] = useMemo(() => {
     if (profile === 'live') {
-      const cov = clamp(Math.round(liveMetrics.weightedCoveragePct || 0), 12, 100);
-      const ctrScore = clamp(Math.round((liveMetrics.avgCtrPct || 0) * 14 + 35), 25, 98);
-      const viewsScore = clamp(Math.round(Math.log10(Math.max(10, liveMetrics.totalViews + 10)) * 28), 28, 98);
-      const bookScore = clamp(Math.round(liveMetrics.totalBookings * 9 + 42), 30, 96);
-      const visitsScore = clamp(Math.round(liveMetrics.visitsThisWeek * 10 + 44), 32, 98);
-      const patScore = clamp(Math.round(liveMetrics.patientsCount * 6 + 48), 35, 98);
-      const autoScore = clamp(
-        Math.round((liveMetrics.outboxCount + liveMetrics.scheduledRemindersCount) * 8 + 56),
-        40,
-        99
-      );
-      const svcScore = clamp(Math.round(liveMetrics.servicesCount * 4 + 45), 35, 98);
+      const cov = clamp(Math.round(liveMetrics.weightedCoveragePct || 0), 0, 100);
+      const ctrScore = liveMetrics.avgCtrPct > 0 ? clamp(Math.round(liveMetrics.avgCtrPct * 14), 1, 100) : 0;
+      const viewsScore = liveMetrics.totalViews > 0 ? clamp(Math.round(Math.log10(liveMetrics.totalViews + 1) * 28), 1, 100) : 0;
+      const bookScore = liveMetrics.totalBookings > 0 ? clamp(Math.round(liveMetrics.totalBookings * 10), 1, 100) : 0;
+      const visitsScore = liveMetrics.visitsThisWeek > 0 ? clamp(Math.round(liveMetrics.visitsThisWeek * 10), 1, 100) : 0;
+      const patScore = liveMetrics.patientsCount > 0 ? clamp(Math.round(liveMetrics.patientsCount * 6), 1, 100) : 0;
+      const autoTotal = liveMetrics.outboxCount + liveMetrics.scheduledRemindersCount;
+      const autoScore = autoTotal > 0 ? clamp(Math.round(autoTotal * 8), 1, 100) : 0;
+      const svcScore = liveMetrics.servicesCount > 0 ? clamp(Math.round(liveMetrics.servicesCount * 4), 1, 100) : 0;
 
       return [
         {
@@ -769,7 +766,7 @@ export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveC
             const innerEdgeX = isLeft ? cardX + cardW : cardX;
             const inNorm = p.score >= p.normMin;
             const statusCol = inNorm ? pal.cyan : pal.coral;
-            const pctW = Math.max(12, Math.round((p.score / 100) * 154));
+            const pctW = p.score <= 0 ? 0 : Math.max(6, Math.round((p.score / 100) * 154));
             const dimmed = hoveredIdx !== -1 && hoveredIdx !== i;
 
             return (
