@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Calendar, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+import { Calendar, ExternalLink, CheckCircle2, PhoneCall } from 'lucide-react';
 import BookingForm from '@/components/booking/BookingForm';
+import TeleporadaBookingForm from '@/components/booking/TeleporadaBookingForm';
 
 interface ServiceItem {
   id: string;
@@ -31,7 +33,12 @@ export default function BookingChannelSwitcher({
   zlProfileUrl: string;
   zlDoctorSlug: string;
 }) {
-  const [channel, setChannel] = useState<'bm_direct' | 'znanylekarz'>('bm_direct');
+  const searchParams = useSearchParams();
+  const initialChannel =
+    searchParams.get('tryb') === 'teleporada' || searchParams.get('tryb') === 'e-wizyta'
+      ? 'teleporada'
+      : 'bm_direct';
+  const [channel, setChannel] = useState<'bm_direct' | 'teleporada' | 'znanylekarz'>(initialChannel);
 
   useEffect(() => {
     if (channel !== 'znanylekarz') return;
@@ -47,20 +54,34 @@ export default function BookingChannelSwitcher({
 
   return (
     <div className="space-y-6">
-      {zlEnabled && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-2xl bg-black/35 p-1.5 border border-white/12">
-          <button
-            type="button"
-            onClick={() => setChannel('bm_direct')}
-            className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition cursor-pointer ${
-              channel === 'bm_direct'
-                ? 'bg-[#e7c667] text-zinc-950 shadow-md'
-                : 'text-slate-300 hover:bg-white/5 hover:text-white'
-            }`}
-          >
-            <Calendar className="h-4 w-4 shrink-0" />
-            <span>Kalendarz Bezpośredni BM Clinic</span>
-          </button>
+      <div
+        className={`grid grid-cols-1 ${zlEnabled ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2.5 rounded-2xl bg-black/35 p-1.5 border border-white/12`}
+      >
+        <button
+          type="button"
+          onClick={() => setChannel('bm_direct')}
+          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition cursor-pointer ${
+            channel === 'bm_direct'
+              ? 'bg-[#e7c667] text-zinc-950 shadow-md'
+              : 'text-slate-300 hover:bg-white/5 hover:text-white'
+          }`}
+        >
+          <Calendar className="h-4 w-4 shrink-0" />
+          <span>Gabinet (Targowa 44)</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setChannel('teleporada')}
+          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition cursor-pointer ${
+            channel === 'teleporada'
+              ? 'bg-emerald-400 text-zinc-950 shadow-md'
+              : 'text-slate-300 hover:bg-white/5 hover:text-white'
+          }`}
+        >
+          <PhoneCall className="h-4 w-4 shrink-0" />
+          <span>E-Wizyta / Teleporada</span>
+        </button>
+        {zlEnabled && (
           <button
             type="button"
             onClick={() => setChannel('znanylekarz')}
@@ -70,13 +91,15 @@ export default function BookingChannelSwitcher({
                 : 'text-slate-300 hover:bg-white/5 hover:text-white'
             }`}
           >
-            <span>🩺 Rezerwacja przez ZnanyLekarz.pl</span>
+            <span>🩺 ZnanyLekarz.pl</span>
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {channel === 'bm_direct' ? (
         <BookingForm services={services} doctors={doctors} />
+      ) : channel === 'teleporada' ? (
+        <TeleporadaBookingForm doctors={doctors} />
       ) : (
         <div className="space-y-5 rounded-2xl border border-[#00c3a5]/40 bg-[#0d1f22]/70 p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">

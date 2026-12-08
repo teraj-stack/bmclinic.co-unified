@@ -42,6 +42,7 @@ const links = [
   { href: '/uslugi/zylaki-naczynka', label: 'Żylaki i naczynka', shortLabel: 'Flebologia', metal: 'led-dot-navy' },
   { href: '/uslugi/chirurgia-ogolna', label: 'Chirurgia Ogólna', shortLabel: 'Chirurgia', metal: 'led-dot-lavender' },
   { href: '/medycyna-estetyczna', label: 'Medycyna Estetyczna', shortLabel: 'Estetyka', metal: 'bg-[var(--metal-champagne)]' },
+  { href: '/e-wizyty', label: 'E-Wizyty', shortLabel: 'E-Wizyty', metal: 'bg-emerald-400' },
   { href: '/cennik', label: 'Zapłać online', shortLabel: 'Cennik' },
   { href: '/kontakt', label: 'Kontakt', shortLabel: 'Kontakt' },
 ];

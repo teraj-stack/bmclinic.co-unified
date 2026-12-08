@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { checkAvailability } from '@/lib/googleCalendar';
 import { getDoctorCalendarCreds } from '@/lib/doctors';
 import { getServiceById } from '@/lib/servicesCatalog';
+import { getTeleporadaById } from '@/lib/teleporadyCatalog';
 
 export async function GET(req: NextRequest) {
   const doctorId = req.nextUrl.searchParams.get('doctorId');
@@ -13,7 +14,8 @@ export async function GET(req: NextRequest) {
   }
 
   const service = await getServiceById(serviceId);
-  const durationMin = service?.durationMin ?? 30;
+  const teleporada = service ? undefined : getTeleporadaById(serviceId);
+  const durationMin = service?.durationMin ?? teleporada?.durationMin ?? 30;
 
   let workStartHour = 9;
   let workEndHour = 19;

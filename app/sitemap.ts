@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/chirurgia`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/medycyna-estetyczna`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/rezerwacja`, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${BASE_URL}/e-wizyty`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/cennik`, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${BASE_URL}/lekarze`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/strefa-pacjenta`, changeFrequency: 'weekly', priority: 0.8 },

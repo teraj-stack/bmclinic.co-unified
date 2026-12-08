@@ -9,9 +9,9 @@ import { ShieldCheck, PhoneCall, ShoppingBag, ArrowRight } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Rezerwacja wizyty online · ZnanyLekarz',
+  title: 'Rezerwacja wizyty online i E-Wizyty telefoniczne',
   description:
-    'Zarezerwuj wizytę online w BM Clinic — wybierz usługę i dogodny termin bezpośrednio lub przez zintegrowany kalendarz ZnanyLekarz.pl.',
+    'Zarezerwuj wizytę stacjonarną w BM Clinic przy ul. Targowej 44 w Warszawie lub umów szybką e-wizytę telefoniczną z lekarzem.',
 };
 
 export default async function RezerwacjaPage() {
@@ -35,13 +35,13 @@ export default async function RezerwacjaPage() {
             <div className="space-y-3 max-w-2xl">
               <BujokMonogramLogo variant="dark" size="sm" />
               <span className="block text-xs font-bold tracking-[0.18em] text-[#e7c667] uppercase">
-                System Rezerwacji Online 24/7 · Kalendarz BM Clinic &amp; ZnanyLekarz.pl
+                System Rezerwacji Online 24/7 · Wizyta Stacjonarna &amp; E-Wizyta Telefoniczna
               </span>
               <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl text-white">
                 Umów Wizytę w BM Clinic
               </h1>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Wybierz zabieg i termin w kalendarzu bezpośrednim BM Clinic (z automatycznym mailem powitalnym i przypomnieniem 24h) lub skorzystaj z zintegrowanego profilu ZnanyLekarz.pl.
+                Wybierz wizytę stacjonarną przy ul. Targowej 44 w Warszawie albo szybką e-wizytę telefoniczną bezpośrednio na stronie (z automatycznym mailem powitalnym i przypomnieniem 24h).
               </p>
             </div>
 
@@ -104,7 +104,7 @@ export default async function RezerwacjaPage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#e7c667] mt-1.5 shrink-0" />
-                  Po zabiegu opieka w aplikacji Spokojne Gojenie (Pani Milenka i Pani Jadwiga).
+                  Po zabiegu opieka w aplikacji Spokojne Gojenie (Milenka i Jadwiga).
                 </li>
               </ul>
             </div>

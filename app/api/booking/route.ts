@@ -7,6 +7,7 @@ import { createCalendarEvent } from '@/lib/googleCalendar';
 import { getDoctorCalendarCreds } from '@/lib/doctors';
 import { savePendingVisit } from '@/lib/visits';
 import { getServiceById } from '@/lib/servicesCatalog';
+import { getTeleporadaById } from '@/lib/teleporadyCatalog';
 import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
 import {
   dispatchVisitBookingWelcomeEmail,
@@ -33,9 +34,12 @@ async function persistBookingLocally(record: Record<string, unknown>) {
 async function sendClinicReceptionNotification(params: {
   visitId: string;
   serviceName: string;
+  channel: 'in_clinic' | 'phone_teleporada';
+  amountGrosze: number;
   patientName: string;
   patientEmail: string;
   patientPhone: string;
+  patientNote?: string;
   start: string;
   end: string;
 }) {
@@ -48,6 +52,7 @@ async function sendClinicReceptionNotification(params: {
     dateStyle: 'medium',
     timeStyle: 'short',
   });
+  const isTeleporada = params.channel === 'phone_teleporada';
 
   try {
     const transporter = nodemailer.createTransport(emailServer);
@@ -55,16 +60,24 @@ async function sendClinicReceptionNotification(params: {
       from,
       to: clinicTo,
       replyTo: params.patientEmail,
-      subject: `[BM Clinic] Nowa rezerwacja wizyty: ${params.serviceName} (${startFormatted})`,
+      subject: isTeleporada
+        ? `[BM Clinic · E-Wizyta TELEFON] ${params.serviceName} (${startFormatted})`
+        : `[BM Clinic] Nowa rezerwacja wizyty: ${params.serviceName} (${startFormatted})`,
       text: [
         `ID rezerwacji: ${params.visitId}`,
+        `Tryb: ${isTeleporada ? 'TELEPORADA TELEFONICZNA (lekarz dzwoni do pacjenta)' : 'Wizyta stacjonarna (ul. Targowa 44, Warszawa)'}`,
         `Usługa: ${params.serviceName}`,
         `Termin: ${startFormatted}`,
-        `Przedpłata rezerwacyjna: 50,00 zł`,
+        isTeleporada
+          ? `Kwota e-wizyty: ${(params.amountGrosze / 100).toFixed(2)} zł`
+          : `Przedpłata rezerwacyjna: 50,00 zł`,
         `Pacjent: ${params.patientName || '(nie podano)'}`,
         `Telefon: ${params.patientPhone || '(nie podano)'}`,
         `E-mail: ${params.patientEmail}`,
-      ].join('\n'),
+        params.patientNote ? `Notatka pacjenta: ${params.patientNote}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n'),
     });
     return true;
   } catch (err) {
@@ -79,9 +92,11 @@ export async function POST(req: NextRequest) {
     const {
       doctorId,
       serviceId,
+      channel: rawChannel,
       patientEmail,
       patientPhone = '',
       patientName = '',
+      patientNote = '',
       start,
       end,
     } = body;
@@ -96,6 +111,7 @@ export async function POST(req: NextRequest) {
       patientEmail,
       patientPhone,
       patientName,
+      patientNote,
     });
     if (!safety.allowed) {
       return NextResponse.json(
@@ -104,10 +120,27 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const service = await getServiceById(serviceId);
-    if (!service) {
+    const teleporada = getTeleporadaById(String(serviceId));
+    const service = teleporada ? null : await getServiceById(serviceId);
+    if (!service && !teleporada) {
       return NextResponse.json({ error: 'Nie znaleziono wybranej usługi' }, { status: 404 });
     }
+
+    const channel: 'in_clinic' | 'phone_teleporada' =
+      rawChannel === 'phone_teleporada' || Boolean(teleporada) ? 'phone_teleporada' : 'in_clinic';
+
+    const cleanPhone = String(patientPhone).trim();
+    if (channel === 'phone_teleporada' && cleanPhone.replace(/[^\d+]/g, '').length < 9) {
+      return NextResponse.json(
+        { error: 'Dla teleporady telefonicznej wymagany jest poprawny numer telefonu.' },
+        { status: 400 }
+      );
+    }
+
+    const resolvedServiceName = teleporada
+      ? `Teleporada telefoniczna: ${teleporada.name}`
+      : service!.name;
+    const amountGrosze = teleporada ? teleporada.priceGrosze : BOOKING_DEPOSIT_GROSZE;
 
     let visitId = `bm-${randomUUID()}`;
     let storedInDb = false;
@@ -117,23 +150,24 @@ export async function POST(req: NextRequest) {
         const { refreshToken, calendarId } = await getDoctorCalendarCreds(doctorId);
 
         const event = await createCalendarEvent(refreshToken, calendarId, {
-          summary: `${service.name}${patientName ? ` — ${patientName}` : ''} [BM Clinic]`,
+          summary: `${resolvedServiceName}${patientName ? ` — ${patientName}` : ''}${channel === 'phone_teleporada' ? ` (${cleanPhone})` : ''} [BM Clinic]`,
           start,
           end,
           attendeeEmail: patientEmail,
         });
 
-        const visit = await savePendingVisit({
-          doctorId,
-          serviceId,
-          patientEmail,
-          start,
-          end,
-          googleEventId: event.id ?? undefined,
-        });
-
-        visitId = visit.id;
-        storedInDb = true;
+        if (service) {
+          const visit = await savePendingVisit({
+            doctorId,
+            serviceId,
+            patientEmail,
+            start,
+            end,
+            googleEventId: event.id ?? undefined,
+          });
+          visitId = visit.id;
+          storedInDb = true;
+        }
       } catch {
         // Fallback to local durable ledger + outbox so no patient request is ever lost
       }
@@ -141,20 +175,22 @@ export async function POST(req: NextRequest) {
 
     const cleanEmail = String(patientEmail).trim();
     const cleanName = String(patientName).trim();
-    const cleanPhone = String(patientPhone).trim();
+    const cleanNote = String(patientNote).trim().slice(0, 300);
 
     const bookingRecord = {
       visitId,
       createdAt: new Date().toISOString(),
+      channel,
       doctorId,
       serviceId,
-      serviceName: service.name,
+      serviceName: resolvedServiceName,
       patientName: cleanName,
       patientPhone: cleanPhone,
       patientEmail: cleanEmail,
+      patientNote: cleanNote,
       start,
       end,
-      depositRequiredGrosze: BOOKING_DEPOSIT_GROSZE,
+      depositRequiredGrosze: amountGrosze,
       depositStatus: 'PENDING_DEPOSIT',
       storedInDb,
     };
@@ -164,10 +200,13 @@ export async function POST(req: NextRequest) {
     // 1. Powiadomienie dla rejestracji BM Clinic
     const emailSent = await sendClinicReceptionNotification({
       visitId,
-      serviceName: service.name,
+      serviceName: resolvedServiceName,
+      channel,
+      amountGrosze,
       patientName: cleanName,
       patientEmail: cleanEmail,
       patientPhone: cleanPhone,
+      patientNote: cleanNote,
       start,
       end,
     });
@@ -176,7 +215,10 @@ export async function POST(req: NextRequest) {
     const welcomeMail = await dispatchVisitBookingWelcomeEmail({
       to: cleanEmail,
       patientName: cleanName,
-      serviceName: service.name,
+      serviceName:
+        channel === 'phone_teleporada'
+          ? `${resolvedServiceName} (lekarz zadzwoni pod numer ${cleanPhone})`
+          : resolvedServiceName,
       visitId,
       start,
       end,
@@ -187,12 +229,12 @@ export async function POST(req: NextRequest) {
       visitId,
       patientEmail: cleanEmail,
       patientName: cleanName,
-      serviceName: service.name,
+      serviceName: resolvedServiceName,
       visitStart: start,
     });
     recordFunnelEvent({
       step: 'booking_reminder_scheduled',
-      mode: 'auto_24h',
+      mode: channel === 'phone_teleporada' ? 'teleporada_phone_24h' : 'auto_24h',
       accountScope: 'reminder',
       meta: `${visitId}:${reminder.remindAt}`,
     });
@@ -203,7 +245,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       status: 'ok',
       visitId,
-      depositRequiredGrosze: BOOKING_DEPOSIT_GROSZE,
+      channel,
+      depositRequiredGrosze: amountGrosze,
       depositStatus: 'PENDING_DEPOSIT',
       storedInDb,
       savedLocally: true,
