@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   },
   description:
     'Precyzyjna proktologia, leczenie żylaków i naczynek oraz chirurgia ogólna. Rezerwacja wizyt online i sklep z zabiegami.',
+  verification: {
+    google: 'JT7XPMte0s1yBvBXYCdzz6nZXLCNFPuSxHzj09fsJdE',
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
