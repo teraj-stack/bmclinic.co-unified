@@ -1074,11 +1074,12 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
         {activeTab === 'seo_aeo_dashboard' && (
           <motion.div
             key="tab-seo-aeo"
+            data-gsc-dark-zone="true"
             initial={syncCardVariants.initial}
             animate={syncCardVariants.animate}
             exit={syncCardVariants.exit}
             transition={syncTransition}
-            className="space-y-6"
+            className="space-y-6 rounded-3xl p-4 sm:p-5"
           >
             {/* Lekkie wykresy 2D (SVG/CSS) – bez three.js i canvas */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

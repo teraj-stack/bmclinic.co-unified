@@ -583,37 +583,39 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
       <div className="shop-alu-card overflow-x-auto rounded-2xl p-3 sm:p-4">
         <svg viewBox="0 0 1160 495" className="min-w-[880px] w-full h-auto">
           <defs>
+            <filter id="mmTealShadow" x="-16%" y="-18%" width="132%" height="150%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#021216" floodOpacity="0.72" />
+            </filter>
             <linearGradient id="mmBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#060910" />
-              <stop offset="50%" stopColor="#03050a" />
-              <stop offset="100%" stopColor="#0a0e17" />
+              <stop offset="0%" stopColor="#072228" />
+              <stop offset="50%" stopColor="#0B3037" />
+              <stop offset="100%" stopColor="#0f3f4c" />
             </linearGradient>
             <linearGradient id="mmGoldEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#c89f37" />
-              <stop offset="50%" stopColor="#f8e49c" />
-              <stop offset="100%" stopColor="#e7c667" />
+              <stop offset="0%" stopColor="#5ec2ce" />
+              <stop offset="50%" stopColor="#b9f0f6" />
+              <stop offset="100%" stopColor="#7cd4dd" />
             </linearGradient>
-            <linearGradient id="mmNodeBg" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#0f1420" />
-              <stop offset="100%" stopColor="#04060b" />
+            <linearGradient id="mmNodeBg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#0B3037" />
+              <stop offset="100%" stopColor="#134E5E" />
             </linearGradient>
-            <linearGradient id="mmStartBg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#1b160a" />
-              <stop offset="60%" stopColor="#0a0d14" />
-              <stop offset="100%" stopColor="#04060b" />
+            <linearGradient id="mmStartBg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#134E5E" />
+              <stop offset="100%" stopColor="#0B3037" />
             </linearGradient>
             <marker id="mmArrowGoldEnd" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
-              <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#f3dc92" />
+              <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#b9f0f6" />
             </marker>
             <marker id="mmArrowGoldStart" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
-              <path d="M 11 1.5 L 1 6 L 11 10.5 L 8.8 6 Z" fill="#e7c667" />
+              <path d="M 11 1.5 L 1 6 L 11 10.5 L 8.8 6 Z" fill="#7cd4dd" />
             </marker>
             <marker id="mmArrowSilverEnd" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
-              <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#cbd5e1" />
+              <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#8abec6" />
             </marker>
           </defs>
 
-          <rect x="4" y="4" width="1152" height="487" rx="18" fill="url(#mmBgGrad)" stroke="rgba(212,175,55,0.22)" />
+          <rect x="4" y="4" width="1152" height="487" rx="22" fill="url(#mmBgGrad)" stroke="rgba(165,225,232,0.28)" />
 
           {/* Stage lane headers */}
           <text x="130" y="34" textAnchor="middle" fill="#e7c667" fontSize="10.5" fontWeight="700" letterSpacing="1.6">
@@ -646,8 +648,8 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             const borderStroke = isRisk
               ? '#fb7185'
               : isSelected || node.isStart
-                ? '#f3dc92'
-                : 'rgba(212,175,55,0.44)';
+                ? 'rgba(195,242,248,0.72)'
+                : 'rgba(165,225,232,0.38)';
 
             return (
               <g
@@ -664,14 +666,15 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                   y="0"
                   width={NODE_W}
                   height={NODE_H}
-                  rx="16"
+                  rx="36"
                   fill={node.isStart ? 'url(#mmStartBg)' : 'url(#mmNodeBg)'}
                   stroke={borderStroke}
-                  strokeWidth={isSelected || isRisk || node.isStart ? 2.1 : 1.3}
+                  strokeWidth={isSelected || isRisk || node.isStart ? 1.8 : 1.1}
+                  filter="url(#mmTealShadow)"
                 />
-                <line x1="16" y1="1.5" x2={NODE_W - 16} y2="1.5" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+                <line x1="34" y1="1.5" x2={NODE_W - 34} y2="1.5" stroke="rgba(210,245,250,0.24)" strokeWidth="1" />
 
-                <text x="12" y="20" fill="#e7c667" fontSize="8.5" fontWeight="700" letterSpacing="0.8">
+                <text x="20" y="22" fill="#9ad8e0" fontSize="8" fontWeight="600" letterSpacing="1.6">
                   {node.role}
                 </text>
 
@@ -682,30 +685,30 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                   fill={isRisk ? '#fb7185' : visits > 0 ? '#34d399' : '#64748b'}
                 />
 
-                <text x="12" y="40" fill="#f8fafc" fontSize="12.5" fontWeight="700">
+                <text x="20" y="41" fill="#e8f8fa" fontSize="12" fontWeight="600" letterSpacing="0.6">
                   {node.shortLabel}
                 </text>
 
-                <text x="12" y="58" fill="#cbd5e1" fontSize="9.5">
+                <text x="20" y="58" fill="#b4dce2" fontSize="9.5">
                   Wejścia: {visits} · Skupienie: {avgAtt}s
                 </text>
 
-                <rect x="12" y="68" width={NODE_W - 24} height="5" rx="2.5" fill="rgba(255,255,255,0.09)" />
+                <rect x="20" y="68" width={NODE_W - 40} height="5" rx="2.5" fill="rgba(255,255,255,0.10)" />
                 <rect
-                  x="12"
+                  x="20"
                   y="68"
-                  width={Math.max(visits > 0 ? 8 : 0, Math.round((avgScroll / 100) * (NODE_W - 24)))}
+                  width={Math.max(visits > 0 ? 8 : 0, Math.round((avgScroll / 100) * (NODE_W - 40)))}
                   height="5"
                   rx="2.5"
-                  fill={isRisk ? '#fb7185' : '#e7c667'}
+                  fill={isRisk ? '#fb7185' : '#7cd4dd'}
                 />
 
-                <text x="12" y="90" fill={isRisk ? '#fda4af' : '#94a3b8'} fontSize="9">
+                <text x="20" y="89" fill={isRisk ? '#fda4af' : '#8ec4cc'} fontSize="8.8">
                   {isRisk
                     ? `⚠ Rezygnacja ${dropPct}% · Scroll ${avgScroll}%`
                     : `Rezygnacje: ${dropPct}% · Scroll: ${avgScroll}%`}
                 </text>
-                <text x="12" y="102" fill="#64748b" fontSize="8">
+                <text x="20" y="101" fill="#669da6" fontSize="7.8">
                   {node.routes.length} aktywnych tras na serwerze
                 </text>
               </g>
@@ -748,7 +751,7 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                 />
                 {/* Animated directional pulse traveling along the exact flow direction */}
                 {!isDimmed && (
-                  <circle r={isHighlighted ? '3.4' : '2.4'} fill={isHighlighted ? '#f8e49c' : '#cbd5e1'}>
+                  <circle r={isHighlighted ? '3.4' : '2.4'} fill={isHighlighted ? '#c7f4f9' : '#8abec6'}>
                     <animateMotion dur={`${3.2 + (idx % 3) * 0.6}s`} repeatCount="indefinite">
                       <mpath href={`#${pathDomId}`} />
                     </animateMotion>
@@ -765,15 +768,15 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                     width="140"
                     height="24"
                     rx="12"
-                    fill={isHighlighted ? '#151108' : '#080b12'}
-                    stroke={isHighlighted ? '#e7c667' : 'rgba(148,163,184,0.42)'}
+                    fill={isHighlighted ? 'url(#mmNodeBg)' : '#09272d'}
+                    stroke={isHighlighted ? 'rgba(165,225,232,0.58)' : 'rgba(165,225,232,0.28)'}
                     strokeWidth={selectedEdgeId === edge.id ? 2 : 1.1}
                   />
                   <text
                     x="0"
                     y="3.5"
                     textAnchor="middle"
-                    fill={isHighlighted ? '#f8e49c' : '#e2e8f0'}
+                    fill={isHighlighted ? '#e6f8fa' : '#b4dce2'}
                     fontSize="9.5"
                     fontWeight="700"
                   >

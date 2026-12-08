@@ -5,38 +5,23 @@
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background:
-      radial-gradient(circle at 82% 16%, rgba(251, 191, 36, 0.14), transparent 42%),
-      radial-gradient(circle at 14% 78%, rgba(245, 158, 11, 0.08), transparent 40%),
-      #f4f5f8;
-    color: #111827;
+      radial-gradient(ellipse 68% 54% at 18% 12%, rgba(255, 224, 245, 0.72), transparent 62%),
+      radial-gradient(ellipse 64% 58% at 84% 18%, rgba(206, 220, 255, 0.75), transparent 64%),
+      radial-gradient(ellipse 72% 62% at 50% 88%, rgba(226, 206, 250, 0.68), transparent 68%),
+      linear-gradient(135deg, #f3e8f8 0%, #e1e8fb 38%, #c7d4f2 72%, #e6daf5 100%);
+    background-attachment: fixed;
+    color: #211547;
   }
 
   .dark body,
   html.dark body {
     background:
-      radial-gradient(circle at 80% 15%, rgba(238, 200, 163, 0.08), transparent 40%),
-      #141416;
-    color: #f4f4f5;
-  }
-
-  html.dark .bg-slate-900,
-  html.dark .bg-slate-950 {
-    background-color: #1c1c1f;
-  }
-
-  html.dark .rounded-xl.bg-white,
-  html.dark .rounded-2xl.bg-white,
-  html.dark article.bg-white,
-  html.dark .dark\:bg-slate-900 {
-    border-radius: 20px;
-    border-color: rgba(255, 255, 255, 0.07);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
-  }
-
-  html.dark .amber-pill-cta {
-    background: linear-gradient(135deg, #f3d5b5 0%, #deb086 100%);
-    color: #141416;
-    box-shadow: 0 10px 26px rgba(238, 200, 163, 0.32);
+      radial-gradient(ellipse 68% 54% at 18% 12%, rgba(255, 224, 245, 0.64), transparent 62%),
+      radial-gradient(ellipse 64% 58% at 84% 18%, rgba(206, 220, 255, 0.68), transparent 64%),
+      radial-gradient(ellipse 72% 62% at 50% 88%, rgba(226, 206, 250, 0.62), transparent 68%),
+      linear-gradient(135deg, #f0e4f7 0%, #dde5fa 40%, #c3d1f0 74%, #e2d5f3 100%);
+    background-attachment: fixed;
+    color: #211547;
   }
 
   code, pre, .font-mono {
@@ -45,48 +30,130 @@
   }
 }
 
-/* Pearl White & Warm Amber Creator Skin (Light Mode) */
-html:not(.dark) .rounded-xl.bg-white,
-html:not(.dark) .rounded-2xl.bg-white,
-html:not(.dark) article.bg-white {
-  border-radius: 20px;
-  border-color: rgba(15, 23, 42, 0.06);
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+/* ==========================================================================
+   PEARL LAVENDER LIQUID GLASS + GLOSSY AMETHYST PURPLE (Chronos Vault Theme)
+   Applies to every Chronos Vault panel EXCEPT [data-gsc-dark-zone="true"]
+   ========================================================================== */
+
+body header:not([data-gsc-dark-zone="true"] *),
+body aside:not([data-gsc-dark-zone="true"] *) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(235, 232, 254, 0.48) 100%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 30px -12px rgba(64, 38, 128, 0.22) !important;
+  color: #211547 !important;
 }
 
-html:not(.dark) header {
-  background: rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(14px);
-  border-bottom-color: rgba(15, 23, 42, 0.06) !important;
+/* Translucent Liquid Crystal Cards & Panels */
+body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *) > .rounded-xl.bg-white,
+body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *) > .rounded-2xl.bg-white,
+body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *) > article.bg-white,
+body .rounded-xl.bg-white:not([data-gsc-dark-zone="true"] *),
+body .rounded-2xl.bg-white:not([data-gsc-dark-zone="true"] *),
+body article.bg-white:not([data-gsc-dark-zone="true"] *),
+html.dark .dark\:bg-slate-900:not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *),
+html.dark .bg-slate-900:not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *) {
+  border-radius: 22px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(235, 231, 253, 0.40) 100%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.88),
+    inset 0 -2px 6px rgba(96, 65, 165, 0.14),
+    0 14px 32px -10px rgba(58, 35, 115, 0.22) !important;
+  color: #211547 !important;
 }
 
-html:not(.dark) aside {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border-right-color: rgba(15, 23, 42, 0.06) !important;
+/* Crisp Deep Plum-Indigo Typography on Pearl Glass */
+html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-white,
+html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-slate-100,
+html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-slate-200 {
+  color: #211547 !important;
 }
 
-.amber-pill-cta {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.38);
+html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-slate-300,
+html.dark body :not([data-gsc-dark-zone="true"]):not([data-gsc-dark-zone="true"] *).dark\:text-slate-400 {
+  color: #544778 !important;
 }
 
-.amber-pill-cta:hover {
-  filter: brightness(1.04);
+/* Frosted Pearl Inputs & Search Pills */
+body input:not([type="checkbox"]):not([type="radio"]):not([data-gsc-dark-zone="true"] *),
+body textarea:not([data-gsc-dark-zone="true"] *),
+body select:not([data-gsc-dark-zone="true"] *) {
+  background: rgba(255, 255, 255, 0.64) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  color: #211547 !important;
+  box-shadow:
+    inset 0 2px 5px rgba(82, 54, 145, 0.10),
+    0 4px 12px rgba(64, 38, 128, 0.08) !important;
+}
+
+/* Glossy 3D Amethyst Purple Pill CTAs */
+.amber-pill-cta,
+body button.bg-indigo-600:not([data-gsc-dark-zone="true"] *),
+body button.bg-slate-900:not([data-gsc-dark-zone="true"] *),
+body button.bg-sky-600:not([data-gsc-dark-zone="true"] *),
+body button.bg-emerald-600:not([data-gsc-dark-zone="true"] *) {
+  border-radius: 9999px !important;
+  background: linear-gradient(180deg, #8b56c8 0%, #5b259f 48%, #3c1276 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.44) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.62),
+    inset 0 -3px 6px rgba(20, 5, 48, 0.52),
+    0 10px 24px -6px rgba(82, 26, 138, 0.54) !important;
+  transition: transform 0.16s ease, filter 0.16s ease !important;
+}
+
+.amber-pill-cta:hover,
+body button.bg-indigo-600:not([data-gsc-dark-zone="true"] *):hover,
+body button.bg-slate-900:not([data-gsc-dark-zone="true"] *):hover,
+body button.bg-sky-600:not([data-gsc-dark-zone="true"] *):hover,
+body button.bg-emerald-600:not([data-gsc-dark-zone="true"] *):hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 .amber-outline-btn {
-  border: 1.5px solid #f59e0b;
-  color: #d97706;
-  background: #ffffff;
-  border-radius: 12px;
+  border-radius: 9999px !important;
+  background: linear-gradient(180deg, #b86db8 0%, #7d2f87 52%, #521a66 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.58),
+    0 10px 22px -6px rgba(108, 32, 122, 0.46) !important;
 }
 
-.amber-outline-btn:hover {
-  background: #fffbeb;
+/* ==========================================================================
+   EXCEPTION: Google Search / SEO Control Section keeps Dark Obsidian + Gold
+   ========================================================================== */
+[data-gsc-dark-zone="true"] {
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 0%, rgba(212, 175, 55, 0.09), transparent 72%),
+    linear-gradient(180deg, #05080e 0%, #090d16 55%, #04060b 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.24) !important;
+  color: #f1f3f5 !important;
+}
+
+[data-gsc-dark-zone="true"] section,
+[data-gsc-dark-zone="true"] .rounded-xl,
+[data-gsc-dark-zone="true"] .rounded-2xl {
+  background: linear-gradient(180deg, rgba(6, 9, 15, 0.92) 0%, rgba(11, 15, 24, 0.95) 100%) !important;
+  border-color: rgba(212, 175, 55, 0.22) !important;
+  color: #f1f3f5 !important;
+}
+
+[data-gsc-dark-zone="true"] h1,
+[data-gsc-dark-zone="true"] h2,
+[data-gsc-dark-zone="true"] h3,
+[data-gsc-dark-zone="true"] h4 {
+  color: #ffffff !important;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
-
