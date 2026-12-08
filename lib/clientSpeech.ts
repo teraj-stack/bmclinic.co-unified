@@ -241,13 +241,52 @@ export async function startHybridDictation(handlers: {
   let latestInterim = '';
   let stoppedManually = false;
   let recognitionFailed = false;
+  let recognitionEnded = false;
   let deliveredResult = false;
+  let cleanedUp = false;
   let silenceTimer: ReturnType<typeof setTimeout> | null = null;
 
   const clearSilenceTimer = () => {
     if (silenceTimer) {
       clearTimeout(silenceTimer);
       silenceTimer = null;
+    }
+  };
+
+  const releaseMicrophone = () => {
+    if (mediaStream) {
+      try {
+        mediaStream.getTracks().forEach((t) => t.stop());
+      } catch {
+        // Ignore
+      }
+      mediaStream = null;
+    }
+  };
+
+  const finalizeSession = () => {
+    if (cleanedUp) return;
+    cleanedUp = true;
+    clearSilenceTimer();
+    if (recorder && recorder.state !== 'inactive') {
+      let stopped = false;
+      const doneStop = () => {
+        if (stopped) return;
+        stopped = true;
+        releaseMicrophone();
+        void deliverIfNeeded().finally(handlers.onEnd);
+      };
+      recorder.onstop = doneStop;
+      try {
+        recorder.stop();
+      } catch {
+        doneStop();
+      }
+      // Safety timeout in case MediaRecorder.onstop never fires
+      setTimeout(doneStop, 1200);
+    } else {
+      releaseMicrophone();
+      void deliverIfNeeded().finally(handlers.onEnd);
     }
   };
 
@@ -374,21 +413,13 @@ export async function startHybridDictation(handlers: {
       };
 
       recognition.onend = () => {
+        recognitionEnded = true;
         clearSilenceTimer();
         // If Web Speech failed while MediaRecorder is still actively recording, keep recording until user clicks Stop
         if (recognitionFailed && !stoppedManually && recorder && recorder.state === 'recording') {
           return;
         }
-        if (recorder && recorder.state !== 'inactive') {
-          recorder.onstop = () => {
-            mediaStream?.getTracks().forEach((t) => t.stop());
-            void deliverIfNeeded().finally(handlers.onEnd);
-          };
-          recorder.stop();
-        } else {
-          mediaStream?.getTracks().forEach((t) => t.stop());
-          void deliverIfNeeded().finally(handlers.onEnd);
-        }
+        finalizeSession();
       };
 
       recognition.start();
@@ -410,21 +441,18 @@ export async function startHybridDictation(handlers: {
     stop: () => {
       clearSilenceTimer();
       stoppedManually = true;
-      if (recognition) {
+      if (recognition && !recognitionEnded) {
         try {
           recognition.stop();
         } catch {
-          // Ignore
+          recognitionEnded = true;
         }
-      } else if (recorder && recorder.state !== 'inactive') {
-        recorder.onstop = () => {
-          mediaStream?.getTracks().forEach((t) => t.stop());
-          void deliverIfNeeded().finally(handlers.onEnd);
-        };
-        recorder.stop();
+        // Guarantee cleanup even if SpeechRecognition.onend never fires on Chrome/Safari
+        setTimeout(() => {
+          finalizeSession();
+        }, 450);
       } else {
-        mediaStream?.getTracks().forEach((t) => t.stop());
-        void deliverIfNeeded().finally(handlers.onEnd);
+        finalizeSession();
       }
     },
   };

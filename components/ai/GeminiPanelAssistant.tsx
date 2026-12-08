@@ -119,6 +119,7 @@ export default function GeminiPanelAssistant() {
 
   const voiceOutRef = useRef<ClientVoiceOutput | null>(null);
   const dictationRef = useRef<HybridDictationSession | null>(null);
+  const dictationRunIdRef = useRef(0);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const messagesRef = useRef<ChatItem[]>([]);
   messagesRef.current = messages;
@@ -290,10 +291,12 @@ export default function GeminiPanelAssistant() {
 
   const toggleVoiceTalk = async () => {
     ensureVoiceOut().unlockOnGesture();
-    if (listening) {
-      dictationRef.current?.stop();
+    if (listening || dictationRef.current) {
+      const active = dictationRef.current;
       dictationRef.current = null;
       setListening(false);
+      setInterimText('Przetwarzam głos...');
+      active?.stop();
       return;
     }
 
@@ -302,9 +305,15 @@ export default function GeminiPanelAssistant() {
     setInterimText('Słucham... mów normalnie po polsku');
     setListening(true);
 
+    const runId = ++dictationRunIdRef.current;
+
     const session = await startHybridDictation({
-      onInterim: (txt) => setInterimText(txt),
+      onInterim: (txt) => {
+        if (dictationRunIdRef.current !== runId) return;
+        setInterimText(txt);
+      },
       onFinalText: (txt) => {
+        if (dictationRunIdRef.current !== runId) return;
         setInterimText('');
         setListening(false);
         dictationRef.current = null;
@@ -313,16 +322,24 @@ export default function GeminiPanelAssistant() {
         }
       },
       onError: (errMsg) => {
+        if (dictationRunIdRef.current !== runId) return;
         setStatusError(errMsg);
         setInterimText('');
         setListening(false);
         dictationRef.current = null;
       },
       onEnd: () => {
+        if (dictationRunIdRef.current !== runId) return;
         setListening(false);
+        setInterimText('');
         dictationRef.current = null;
       },
     });
+
+    if (dictationRunIdRef.current !== runId) {
+      session?.stop();
+      return;
+    }
 
     if (!session) {
       setListening(false);
