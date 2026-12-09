@@ -1491,7 +1491,7 @@
     "id": 914,
     "title": "⏱️ [60–80 min] Kontrola Sentinel Shield (drony, GROM desant, RF Wi-Fi/BT)",
     "body": "Sprawdź /sentinel-shield na produkcji: latające drony, moduł analizy zdrowia RF Wi-Fi/BT i brak migających okręgów.",
-    "status": "Todo",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Task",
     "labels": [
