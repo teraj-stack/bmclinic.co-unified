@@ -552,7 +552,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: 'Pulse Press — Stan Po Naciśnięciu',
       subtitle:
         'Mikro-animacja wciśnięcia przycisku z falą świetlną prism-sweep i potwierdzeniem haptycznym WebAudio.',
-      imageUrl: '/aether/assets/aistudio/utwo_rz_obraz_po_nacis_nie_ciu_przycisku_e69c394_75a907d5.jpg',
+      imageUrl: '/aether/assets/aistudio/utwo_rz_obraz_po_nacis_nie_ciu_przycisku_e69c4394_75a907d5.jpg',
       aspectRatio: '16:10',
       animationMode: 'prism-sweep',
       kitTarget: 'mobile-kit',
