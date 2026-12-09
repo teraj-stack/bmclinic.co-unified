@@ -79,7 +79,7 @@ export default function BookingChannelSwitcher({
           }`}
         >
           <PhoneCall className="h-4 w-4 shrink-0" />
-          <span>E-Wizyta / Teleporada</span>
+          <span>Teleporada telefoniczna</span>
         </button>
         {zlEnabled && (
           <button

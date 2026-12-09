@@ -128,7 +128,7 @@ export default async function CennikPage() {
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
                 >
                   <PhoneCall className="h-4 w-4" />
-                  <span>E-Wizyta telefoniczna</span>
+                  <span>Teleporada telefoniczna</span>
                 </Link>
                 <a
                   href="#kolekcja-karuzela"
@@ -307,7 +307,7 @@ export default async function CennikPage() {
                             <div className="flex items-end justify-between gap-2">
                               <div>
                                 <span className="block text-[10px] tracking-[0.14em] text-slate-400 uppercase">
-                                  {isEWizyta ? 'E-Wizyta telefoniczna' : 'Cena · ważność 3 mies.'}
+                                  {isEWizyta ? 'Teleporada telefoniczna' : 'Cena · ważność 3 mies.'}
                                 </span>
                                 <span className="font-[family-name:var(--font-fraunces)] text-xl font-bold text-[#f6ecd7]">
                                   {exact ? '' : 'od '}

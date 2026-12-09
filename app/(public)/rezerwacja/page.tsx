@@ -36,7 +36,7 @@ export default async function RezerwacjaPage() {
             <div className="space-y-3 max-w-2xl">
               <BujokMonogramLogo variant="dark" size="sm" />
               <span className="block text-xs font-bold tracking-[0.18em] text-[#e7c667] uppercase">
-                System Rezerwacji Online 24/7 · Wizyta Stacjonarna &amp; E-Wizyta Telefoniczna
+                System Rezerwacji Online 24/7 · Wizyta Stacjonarna &amp; Teleporada Telefoniczna
               </span>
               <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl text-white">
                 Umów Wizytę w BM Clinic

@@ -34,7 +34,7 @@ export const TELEPORADY_OFFERS: TeleporadaOffer[] = [
     sku: 'CML-EKON-FLB',
     specialty: 'flebologia',
     specialtyLabel: 'Flebologia',
-    name: 'E-Wizyta flebologiczna z omówieniem USG Doppler',
+    name: 'Teleporada flebologiczna z omówieniem USG Doppler',
     shortDesc:
       'Konsultacja telefoniczna przy ciężkości i obrzękach nóg, szczegółowe omówienie wyniku USG Doppler, dobór kompresjoterapii oraz planu leczenia żył (EVLT / CLaCS / skleroterapia).',
     includes: [

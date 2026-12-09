@@ -297,7 +297,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     id: 'e-wizyta-proktologiczna',
     slug: 'e-wizyta-proktologiczna',
     categorySlug: 'proktologia',
-    name: 'E-Wizyta proktologiczna (teleporada telefoniczna)',
+    name: 'Teleporada proktologiczna (telefoniczna)',
     priceGrosze: 25000,
     durationMin: 20,
     seoSummary:
@@ -309,7 +309,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     id: 'e-wizyta-flebologiczna',
     slug: 'e-wizyta-flebologiczna',
     categorySlug: 'zylaki-naczynka',
-    name: 'E-Wizyta flebologiczna z omówieniem USG Doppler',
+    name: 'Teleporada flebologiczna z omówieniem USG Doppler',
     priceGrosze: 30000,
     durationMin: 20,
     seoSummary:
@@ -321,7 +321,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     id: 'e-wizyta-chirurgiczna',
     slug: 'e-wizyta-chirurgiczna',
     categorySlug: 'chirurgia-ogolna',
-    name: 'E-Wizyta chirurgiczna (teleporada telefoniczna)',
+    name: 'Teleporada chirurgiczna (telefoniczna)',
     priceGrosze: 22000,
     durationMin: 20,
     seoSummary:
@@ -333,7 +333,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     id: 'e-wizyta-estetyczna',
     slug: 'e-wizyta-estetyczna',
     categorySlug: 'medycyna-estetyczna',
-    name: 'E-Wizyta — Medycyna estetyczna (teleporada telefoniczna)',
+    name: 'Teleporada — Medycyna estetyczna (telefoniczna)',
     priceGrosze: 20000,
     durationMin: 20,
     seoSummary:

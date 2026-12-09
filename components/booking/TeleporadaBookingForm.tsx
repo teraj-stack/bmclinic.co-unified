@@ -144,7 +144,7 @@ export default function TeleporadaBookingForm({
 
       addItem({
         serviceId: `teleporada-${visitId}`,
-        name: `E-Wizyta telefoniczna: ${selectedOffer.name} (${slotFormatted})`,
+        name: `Teleporada telefoniczna: ${selectedOffer.name} (${slotFormatted})`,
         priceGrosze: selectedOffer.priceGrosze,
       });
 
