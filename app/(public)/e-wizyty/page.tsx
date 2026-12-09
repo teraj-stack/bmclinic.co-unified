@@ -123,7 +123,7 @@ export default async function EWizytyPage() {
 
         {/* Formularz + Sidebar w jasnej, spójnej stylistyce proktologii */}
         <div className="grid gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 prok-tactile-shell rounded-[28px] border border-[#ddd6c8] bg-[#fdfcf9] p-6 sm:p-8 shadow-[0_14px_34px_rgba(28,41,48,0.07)]">
+          <div className="lg:col-span-2 rounded-[28px] border border-[#ddd6c8] bg-[#fdfcf9] text-[#1c2930] p-6 sm:p-8 shadow-[0_14px_34px_rgba(28,41,48,0.07)]">
             <Suspense
               fallback={
                 <div className="p-8 text-center text-sm text-[#4a5b63]">
