@@ -1578,7 +1578,7 @@
     "id": 919,
     "title": "🩺 [JUTRO RANO] Połączenie konta BM Clinic ze ZnanyLekarz.pl",
     "body": "Uzupełnić ZNANYLEKARZ_FACILITY_ID, ZNANYLEKARZ_DOCTOR_ID oraz ZNANYLEKARZ_WEBHOOK_SECRET w /admin/znanylekarz i Vercel, przetestować synchronizację wizyt i podgląd w Google Search Control.",
-    "status": "Todo",
+    "status": "In Progress",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1590,7 +1590,8 @@
     "endDate": "2026-12-09",
     "url": "/admin/znanylekarz",
     "flowDir": "out",
-    "estMinutes": 30
+    "estMinutes": 30,
+    "description": "[09.12: Milenka rozmawiała ze ZnanyLekarz — po ich stronie aktywacja do godz. 15:00, potem dopinamy integrację.]"
   },
   {
     "id": 920,
