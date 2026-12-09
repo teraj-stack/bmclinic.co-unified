@@ -337,7 +337,7 @@ export default async function KategoriaPage({ params }: Props) {
       {isProk && (
         <section className="relative overflow-hidden rounded-3xl bg-[#1c2930] text-[#f4f3ef] shadow-2xl min-h-[320px] flex items-end">
           <CategoryParallaxPhoto
-            src="/assets/img_002_1c4787d0222d.webp"
+            src="/assets/hd_002.webp"
             alt="Dyskretna poczekalnia strefy Proktologii BM Clinic"
             className="absolute inset-0 h-full w-full object-cover opacity-75"
           />
@@ -368,7 +368,7 @@ export default async function KategoriaPage({ params }: Props) {
       {isFleb && (
         <section className="flebo-photo-frame relative overflow-hidden rounded-[32px] min-h-[340px] flex items-end text-white">
           <CategoryParallaxPhoto
-            src="/assets/img_005_ef500f7cd8d3.webp"
+            src="/assets/hd_005.webp"
             alt="Spokojna poczekalnia strefy Flebologii BM Clinic"
             className="absolute inset-0 h-full w-full object-cover opacity-90 contrast-[1.07] saturate-[1.08]"
           />
@@ -416,7 +416,7 @@ export default async function KategoriaPage({ params }: Props) {
       {isChir && (
         <section className="relative overflow-hidden rounded-3xl bg-[#1c2930] text-[#f4f3ef] shadow-2xl min-h-[320px] flex items-end">
           <CategoryParallaxPhoto
-            src="/assets/img_006_92a33585a99d.webp"
+            src="/assets/hd_006.webp"
             alt="Spokojna poczekalnia strefy Chirurgii Ogólnej BM Clinic"
             className="absolute inset-0 h-full w-full object-cover opacity-75"
           />

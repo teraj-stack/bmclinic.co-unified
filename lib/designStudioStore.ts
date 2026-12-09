@@ -429,7 +429,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: '01 · Chirurgia Ogólna — Pistacja, Tafla Szkła & Liquid Chrome',
       subtitle:
         'Zatwierdzony motyw Chirurgii Ogólnej (/uslugi/chirurgia-ogolna): pastelowa pistacja, ciągła tafla mrożonego szkła, detale Liquid Chrome i wypukłe przyciski 3D.',
-      imageUrl: '/assets/departments/img_006_92a33585a99d.webp',
+      imageUrl: '/assets/hd_006.webp',
       aspectRatio: '16:9',
       animationMode: 'border-beam',
       kitTarget: 'hybrid',
@@ -450,7 +450,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: '02 · Proktologia — Emerald Hologram & Obsidian Glass',
       subtitle:
         'Dyskretny motyw Proktologii (/uslugi/proktologia): szmaragdowo-turkusowa tafla o łagodnym kontraście i wysokim komforcie wizyty.',
-      imageUrl: '/assets/departments/img_002_1c4787d0222d.webp',
+      imageUrl: '/assets/hd_002.webp',
       aspectRatio: '16:9',
       animationMode: 'etch-breathe',
       kitTarget: 'hybrid',
@@ -471,7 +471,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: '03 · Flebologia — Perłowa Lawenda & Pudrowy Róż',
       subtitle:
         'Jasny perłowo-lawendowy interfejs (/uslugi/zylaki-naczynka) pod USG Doppler, EVLT i zabiegi na pajączki naczyniowe.',
-      imageUrl: '/assets/departments/img_005_ef500f7cd8d3.webp',
+      imageUrl: '/assets/hd_005.webp',
       aspectRatio: '16:9',
       animationMode: 'shimmer-glass',
       kitTarget: 'hybrid',
@@ -492,7 +492,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: '04 · Medycyna Estetyczna — Obsidian Gold & Zimna Plazma',
       subtitle:
         'Strefa laserowa (/medycyna-estetyczna): głęboki obsydian, złoto szampańskie oraz akcenty zimnej plazmy dla 11 technologii.',
-      imageUrl: '/assets/departments/hd_007.webp',
+      imageUrl: '/assets/hd_007.webp',
       aspectRatio: '16:9',
       animationMode: 'prism-sweep',
       kitTarget: 'hybrid',
@@ -514,7 +514,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: 'Aether Cockpit — Dark Emerald & Gold',
       subtitle:
         'Referencyjny interfejs konsolowy z :3017: głębokie szkło obsydianowe, Fresnel top highlight i kinetyczny obrys border-beam.',
-      imageUrl: '/assets/aistudio/stwo_rz_front_aplikacji_w_tonacji_e7b9c384_2a0b46d0.jpg',
+      imageUrl: '/aether/assets/aistudio/stwo_rz_front_aplikacji_w_tonacji_e7b9c384_2a0b46d0.jpg',
       aspectRatio: '16:9',
       animationMode: 'border-beam',
       kitTarget: 'hybrid',
@@ -533,7 +533,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: 'Rotary 120T CNC Tactile Button System',
       subtitle:
         'Sprzętowa kalibracja pokrętła i przycisku metalowego z :3017: zapadki 74 Hz, fazowany pierścień i halo reakcji.',
-      imageUrl: '/assets/aistudio/real-metal-volume-button-free-vector_f64353d6.jpg',
+      imageUrl: '/aether/assets/aistudio/real-metal-volume-button-free-vector_f64353d6.jpg',
       aspectRatio: '4:3',
       animationMode: 'rotary-3d',
       kitTarget: 'web-kit',
@@ -552,7 +552,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: 'Pulse Press — Stan Po Naciśnięciu',
       subtitle:
         'Mikro-animacja wciśnięcia przycisku z falą świetlną prism-sweep i potwierdzeniem haptycznym WebAudio.',
-      imageUrl: '/assets/aistudio/utwo_rz_obraz_po_nacis_nie_ciu_przycisku_e69c394_75a907d5.jpg',
+      imageUrl: '/aether/assets/aistudio/utwo_rz_obraz_po_nacis_nie_ciu_przycisku_e69c394_75a907d5.jpg',
       aspectRatio: '16:10',
       animationMode: 'prism-sweep',
       kitTarget: 'mobile-kit',
@@ -571,7 +571,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: 'BM Clinic Quiet Luxury — Emerald Glass',
       subtitle:
         'Layout gabinetowy spójny ze Sky Lobby :3016 oraz shaderami :3017: oddychający grawerunek etch-breathe i czyste CTA.',
-      imageUrl: '/assets/aistudio/1_5aae773b.png',
+      imageUrl: '/aether/assets/aistudio/1_5aae773b.png',
       aspectRatio: '16:9',
       animationMode: 'etch-breathe',
       kitTarget: 'web-kit',
@@ -590,7 +590,7 @@ function createInitialProjects(): DesignGalleryItem[] {
       title: 'Mobile Patient Concierge Kit',
       subtitle:
         'Kompaktowy projekt mobilny pod jedną rękę (44px+ touch targets) z kartami zabiegowymi i szybkim CTA.',
-      imageUrl: '/assets/aistudio/obraz_41b4bdd8_cde3673e.jpg',
+      imageUrl: '/aether/assets/aistudio/obraz_41b4bdd8_cde3673e.jpg',
       aspectRatio: '9:16',
       animationMode: 'shimmer-glass',
       kitTarget: 'mobile-kit',

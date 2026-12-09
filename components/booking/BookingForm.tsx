@@ -34,12 +34,12 @@ function resolveServiceThumb(slug?: string, name?: string): string {
     return '/mcml/images/pajaczki-anatomia-pelna.webp';
   }
   if (hay.includes('proktolog') || hay.includes('hemoroid') || hay.includes('szczelin') || hay.includes('anoskop')) {
-    return '/assets/img_002_1c4787d0222d.webp';
+    return '/assets/hd_002.webp';
   }
   if (hay.includes('chirurg') || hay.includes('znamion') || hay.includes('tluszczak') || hay.includes('paznok')) {
-    return '/assets/img_006_92a33585a99d.webp';
+    return '/assets/hd_006.webp';
   }
-  return '/brand/hero-clinic-lobby.webp';
+  return '/assets/hd_001.webp';
 }
 
 export default function BookingForm({
