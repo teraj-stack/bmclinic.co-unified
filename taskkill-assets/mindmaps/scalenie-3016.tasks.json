@@ -1525,7 +1525,7 @@
     "id": 916,
     "title": "⏱️ [100–120 min] Raport z 2-godzinnego sprintu i lista priorytetów dla gabinetu",
     "body": "Zapisz wnioski z testów na żywo, wyeksportuj raport PDF/CSV i zsynchronizuj kolejne zadania z Milenką.",
-    "status": "Todo",
+    "status": "Done",
     "priority": "Średni",
     "type": "Task",
     "labels": [
