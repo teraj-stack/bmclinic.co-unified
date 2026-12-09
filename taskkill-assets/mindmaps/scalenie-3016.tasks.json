@@ -1633,7 +1633,7 @@
     "id": 922,
     "title": "📦 Spis urządzeń + materiały zużywalne (światłowody) + zestawy ze zdjęcia (1 klik = zejście z magazynu)",
     "body": "Potwierdzić i uzupełnić spis urządzeń klinicznych, dopisać elementy zużywalne (światłowody itp.) i zbudować ustandaryzowane zestawy narzędzi oraz materiałów jednorazowych (BOM: liczba strzykawek, igieł, opatrunków) na podstawie zdjęć stanowisk zabiegowych — tak, by przy zapisanym zabiegu jednym kliknięciem księgować realne zużycie.",
-    "status": "Todo",
+    "status": "In Progress",
     "priority": "Wysoki",
     "type": "Task",
     "labels": [
