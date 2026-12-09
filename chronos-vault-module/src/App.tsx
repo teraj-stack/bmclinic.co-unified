@@ -359,7 +359,7 @@ export default function App() {
   const DEFAULT_KANBAN_CLOUD_NOTES: KanbanCloudNote[] = [
     {
       id: 'cloud_seed_1',
-      text: 'Milenka: potwierdzić konsultacje wideo i zaktualizować wolne okienka na czwartek.',
+      text: 'Milenka: potwierdzić telekonsultacje i zaktualizować wolne okienka na czwartek.',
       author: 'Milenka',
       color: 'lavender',
       columnId: 'all',
@@ -379,7 +379,18 @@ export default function App() {
       const raw = localStorage.getItem('chronos_kanban_cloud_notes_v1');
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          return parsed.map((n: KanbanCloudNote) =>
+            n && typeof n.text === 'string'
+              ? {
+                  ...n,
+                  text: n.text
+                    .replace(/konsultacje wideo/gi, 'telekonsultacje')
+                    .replace(/konsultacja wideo(?:\/telefoniczna)?/gi, 'telekonsultacja'),
+                }
+              : n
+          );
+        }
       }
     } catch {}
     return DEFAULT_KANBAN_CLOUD_NOTES;

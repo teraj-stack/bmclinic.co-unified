@@ -59,7 +59,7 @@ export const INITIAL_SHOP_INVENTORY: ShopInventoryProduct[] =  [
     "minStock": 10,
     "location": "Telemedycyna / Online",
     "supplier": "Zespół BM Clinic",
-    "description": "Pierwszorazowa lub kontrolna konsultacja wideo/telefoniczna. Wywiad, analiza wyników badań i kwalifikacja do zabiegu LHP/FiLaC.",
+    "description": "Pierwszorazowa lub kontrolna telekonsultacja. Wywiad, analiza wyników badań i kwalifikacja do zabiegu LHP/FiLaC.",
     "medicalNote": "W cenie: zalecenia lekarskie, wystawienie e-recepty / e-zwolnienia L4 jeśli są wskazania medyczne.",
     "badge": "Polecane",
     "requiresConsultation": false
