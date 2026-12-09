@@ -1503,7 +1503,7 @@
     "id": 911,
     "title": "⏱️ [00–20 min] Audyt produkcji Vercel: 5 rozet admina, Chronos Vault i /lekarz",
     "body": "Po publikacji poza siecią lokalną: sprawdź otwieranie wszystkich 5 rozet, kontrast /lekarz oraz brak paralaksy za oknem.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [

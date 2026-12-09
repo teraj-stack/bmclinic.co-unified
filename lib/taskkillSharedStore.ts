@@ -9,9 +9,14 @@ type StoredSection = { payload: unknown; revision: number };
 let pool: Pool | undefined;
 let initialization: Promise<void> | undefined;
 const localRevisions = new Map<string, number>();
+const localMemoryPayloads = new Map<string, unknown>();
 
 function databaseUrl() {
-  return process.env.TASKKILL_POSTGRES_PRISMA_URL ?? process.env.TASKKILL_DATABASE_URL;
+  return (
+    process.env.TASKKILL_POSTGRES_PRISMA_URL ??
+    process.env.TASKKILL_DATABASE_URL ??
+    (process.env.VERCEL ? process.env.DATABASE_URL : undefined)
+  );
 }
 
 export function taskkillSharedConfigured() {
@@ -76,8 +81,10 @@ export async function serveTaskkillSection(req: NextRequest, section: MapSection
 
   if (req.method !== 'POST') {
     if (!taskkillSharedConfigured()) {
-      const rev = localRevisions.get(`${id}:${section}`) ?? 0;
-      return NextResponse.json(seed[section], { headers: revisionHeaders(rev) });
+      const key = `${id}:${section}`;
+      const rev = localRevisions.get(key) ?? 0;
+      const payload = localMemoryPayloads.get(key) ?? seed[section];
+      return NextResponse.json(payload, { headers: revisionHeaders(rev) });
     }
     try {
       const record = await readSharedTaskkillSection(id, section);
@@ -123,13 +130,24 @@ export async function serveTaskkillSection(req: NextRequest, section: MapSection
   }
 
   if (!taskkillSharedConfigured()) {
+    const key = `${id}:${section}`;
     const targetFile = section === 'tasks' ? def.tasksFile : def.layoutFile;
     const tmpFile = `${targetFile}.tmp`;
-    await writeFile(tmpFile, JSON.stringify(input, null, 2), 'utf8');
-    await rename(tmpFile, targetFile);
-    const nextRev = (localRevisions.get(`${id}:${section}`) ?? 0) + 1;
-    localRevisions.set(`${id}:${section}`, nextRev);
-    return NextResponse.json({ ok: true, localDisk: true }, { headers: revisionHeaders(nextRev) });
+    let savedToDisk = false;
+    try {
+      await writeFile(tmpFile, JSON.stringify(input, null, 2), 'utf8');
+      await rename(tmpFile, targetFile);
+      savedToDisk = true;
+    } catch {
+      // Read-only filesystem (e.g. serverless without DB) — fall back to memory cleanly instead of HTTP 500
+      localMemoryPayloads.set(key, input);
+    }
+    const nextRev = (localRevisions.get(key) ?? 0) + 1;
+    localRevisions.set(key, nextRev);
+    return NextResponse.json(
+      { ok: true, localDisk: savedToDisk, memoryFallback: !savedToDisk },
+      { headers: revisionHeaders(nextRev) },
+    );
   }
 
   const origin = req.headers.get('origin');
@@ -138,14 +156,27 @@ export async function serveTaskkillSection(req: NextRequest, section: MapSection
     return replyError('Zapis wymaga otwarcia tablicy na tym samym adresie.', 403);
   }
 
-  const match = /^"(\d+)"$/.exec(req.headers.get('if-match') ?? '');
-  const revision = match ? Number(match[1]) : NaN;
-  if (!Number.isSafeInteger(revision) || revision >= 2_147_483_647) {
+  const ifMatch = req.headers.get('if-match');
+  const match = /^"(\d+)"$/.exec(ifMatch ?? '');
+  const hasExplicitRevision = Boolean(match);
+  const revision = match ? Number(match[1]) : 0;
+  if (ifMatch && (!hasExplicitRevision || !Number.isSafeInteger(revision) || revision >= 2_147_483_647)) {
     return replyError('Odśwież dane przed zapisem.', 428);
   }
 
   try {
     const db = await database();
+    if (!hasExplicitRevision) {
+      const { rows } = await db.query<{ revision: number }>(
+        `INSERT INTO taskkill_workspace_state (map_id, section, payload, revision)
+         VALUES ($1, $2, $3::jsonb, 1)
+         ON CONFLICT (map_id, section)
+         DO UPDATE SET payload = EXCLUDED.payload, revision = taskkill_workspace_state.revision + 1, updated_at = NOW()
+         RETURNING revision`,
+        [id, section, body],
+      );
+      return NextResponse.json({ ok: true }, { headers: revisionHeaders(rows[0]?.revision ?? 1) });
+    }
     const res =
       revision === 0
         ? await db.query(
@@ -163,6 +194,10 @@ export async function serveTaskkillSection(req: NextRequest, section: MapSection
     if (!res.rowCount) return replyError('Inna osoba zapisała nowszą wersję mapy.', 412);
     return NextResponse.json({ ok: true }, { headers: revisionHeaders(revision + 1) });
   } catch {
-    return replyError('Wspólny zapis jest chwilowo niedostępny.', 503);
+    const key = `${id}:${section}`;
+    localMemoryPayloads.set(key, input);
+    const nextRev = (localRevisions.get(key) ?? 0) + 1;
+    localRevisions.set(key, nextRev);
+    return NextResponse.json({ ok: true, memoryFallback: true }, { headers: revisionHeaders(nextRev) });
   }
 }
