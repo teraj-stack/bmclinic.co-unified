@@ -18,6 +18,7 @@ import {
   GOOGLE_ADS_TRACKING_TEMPLATE,
 } from '@/lib/googleAdsConfig';
 import { trackGoogleAdsConversion } from '@/components/analytics/GoogleAdsTagAndConsent';
+import SocialCampaigns12Panel from '@/components/admin/SocialCampaigns12Panel';
 
 interface BaseStat {
   specialty: string;
@@ -258,6 +259,9 @@ export default function AdminGoogleAdsPage() {
             })}
           </div>
         </section>
+
+        {/* 12 Kampanii Social Media (Facebook · Instagram · TikTok -> 4 LP) */}
+        <SocialCampaigns12Panel />
       </div>
     </main>
   );

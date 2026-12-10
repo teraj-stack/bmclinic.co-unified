@@ -1804,7 +1804,7 @@
     "id": 928,
     "title": "📣 [JUTRO PRIORYTET] 12 kampanii reklamowych (4 specjalizacje × 3 konta: FB, IG, TikTok) → 4 Landing Page'e",
     "body": "Dokończyć rozpoczęte i niepodpięte jeszcze do kont kampanie w Meta/FB oraz przygotować pełny zestaw 12 kampanii (Proktologia, Flebologia, Chirurgia ogólna, Medycyna estetyczna × 3 kanały: FB, IG, TikTok) spiętych z 4 dedykowanymi Landing Page'ami (/lp/proktologia, /lp/flebologia, /lp/chirurgia-ogolna, /lp/medycyna-estetyczna).",
-    "status": "Todo",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1872,5 +1872,24 @@
     "url": "/design-studio",
     "flowDir": "out",
     "estMinutes": 60
+  },
+  {
+    "id": 932,
+    "title": "📝 Artykuły tematyczne — Proktologia (seria edukacyjna SEO/AEO na /blog i /strefa-pacjenta)",
+    "body": "Przygotować i opublikować serię artykułów tematycznych z proktologii (prosty, empatyczny język pacjenta; zawsze: przetoka okołoodbytnicza / okolica odbytu, ul. Targowa 44): m.in. pierwsza wizyta bez stresu, szczelina odbytu i botoks, przetoka okołoodbytnicza FiLaC, torbiel włosowa SiLaC, krwawienie przy wypróżnianiu — kiedy do proktologa, fałdy skórne okolicy odbytu.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "📝 Content & SEO",
+      "🩺 Proktologia",
+      "👩‍💼 Plan Milenki"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-10",
+    "endDate": "2026-12-14",
+    "url": "/blog",
+    "flowDir": "out",
+    "estMinutes": 90
   }
 ]
