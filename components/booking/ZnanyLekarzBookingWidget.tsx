@@ -69,18 +69,6 @@ export default function BookingChannelSwitcher({
           <Calendar className="h-4 w-4 shrink-0" />
           <span>Gabinet (Targowa 44)</span>
         </button>
-        <button
-          type="button"
-          onClick={() => setChannel('teleporada')}
-          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition cursor-pointer ${
-            channel === 'teleporada'
-              ? 'bg-emerald-400 text-zinc-950 shadow-md'
-              : 'text-slate-300 hover:bg-white/5 hover:text-white'
-          }`}
-        >
-          <PhoneCall className="h-4 w-4 shrink-0" />
-          <span>Teleporada telefoniczna</span>
-        </button>
         {zlEnabled && (
           <button
             type="button"
@@ -94,6 +82,18 @@ export default function BookingChannelSwitcher({
             <span>🩺 ZnanyLekarz.pl</span>
           </button>
         )}
+        <button
+          type="button"
+          onClick={() => setChannel('teleporada')}
+          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition cursor-pointer ${
+            channel === 'teleporada'
+              ? 'bg-emerald-400 text-zinc-950 shadow-md'
+              : 'text-slate-300 hover:bg-white/5 hover:text-white'
+          }`}
+        >
+          <PhoneCall className="h-4 w-4 shrink-0" />
+          <span>Teleporada telefoniczna</span>
+        </button>
       </div>
 
       {channel === 'bm_direct' ? (
