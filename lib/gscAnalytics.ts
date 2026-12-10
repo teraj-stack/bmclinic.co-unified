@@ -262,7 +262,8 @@ async function getGscAccessTokenFromServiceAccount(
       })
     );
     const signingInput = `${header}.${payload}`;
-    const signature = crypto.sign('RSA-SHA256', Buffer.from(signingInput), parsed.private_key);
+    const normalizedKey = parsed.private_key.replace(/\\n/g, '\n');
+    const signature = crypto.sign('RSA-SHA256', Buffer.from(signingInput), normalizedKey);
     const assertion = `${signingInput}.${b64url(signature)}`;
 
     const res = await fetch(parsed.token_uri || 'https://oauth2.googleapis.com/token', {
