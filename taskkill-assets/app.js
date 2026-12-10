@@ -176,6 +176,24 @@
       filtered.forEach((t) => list.push(t));
       changed = true;
     }
+    // Sync verified completed tasks with cached localStorage
+    const VERIFIED_DONE_IDS = new Set([501, 814, 825, 826, 836, 837, 917, 918]);
+    list.forEach((t) => {
+      if (!t) return;
+      if (VERIFIED_DONE_IDS.has(t.id) && t.status !== "Done") {
+        t.status = "Done";
+        changed = true;
+      }
+      if (t.id === 504 && t.title === "⚠️ Płatności i OAuth") {
+        t.status = "In Progress";
+        t.title = "⚠️ Płatności (Stripe/P24) i Google OAuth (NextAuth gotowe)";
+        changed = true;
+      }
+      if (t.id === 502 && t.title === "⚠️ Dostęp Firestore") {
+        t.title = "⚠️ Dostęp Firestore (Postgres/Prisma działa na Vercel)";
+        changed = true;
+      }
+    });
     const ids = new Set(list.map((t) => t && t.id));
     BM_PATIENT_FLOW_AND_2H_SEED.forEach((seed) => {
       if (!ids.has(seed.id)) {

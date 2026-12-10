@@ -349,7 +349,7 @@ window.INITIAL_TASKS = [
     "id": 501,
     "title": "⚠️ Klucz Gemini",
     "body": "Brak pliku .env z GEMINI_API_KEY: transkrypcja głosu zapisuje audio na dysk i używa dyktowania pl-PL + parsera lokalnego; OCR szkicu i czat AI potrzebują klucza Gemini.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -362,7 +362,7 @@ window.INITIAL_TASKS = [
   },
   {
     "id": 502,
-    "title": "⚠️ Dostęp Firestore",
+    "title": "⚠️ Dostęp Firestore (Postgres/Prisma działa na Vercel)",
     "body": "Przy niezalogowanym oknie w /vault/ Firestore zgłasza Missing or insufficient permissions dla taskLists/publicProfiles/clinicDevices. Wymaga zalogowania kontem Google lub wdrożenia reguł Firestore.",
     "status": "Backlog",
     "priority": "Wysoki",
@@ -392,9 +392,9 @@ window.INITIAL_TASKS = [
   },
   {
     "id": 504,
-    "title": "⚠️ Płatności i OAuth",
+    "title": "⚠️ Płatności (Stripe/P24) i Google OAuth (NextAuth gotowe)",
     "body": "Dla środowiska produkcyjnego na domenie wymagane są zmienne .env: NEXTAUTH_SECRET, GOOGLE_CLIENT_ID/SECRET, STRIPE_SECRET_KEY / P24 oraz EMAIL_WEBHOOK_URL.",
-    "status": "Backlog",
+    "status": "In Progress",
     "priority": "Średni",
     "type": "Task",
     "labels": [
@@ -682,7 +682,7 @@ window.INITIAL_TASKS = [
     "id": 814,
     "title": "▶ Domknięcie 4-segmentowej działki Landing Page'y (Flebologia, Chirurgia, Proktologia + rotacja)",
     "body": "Wymaga zatwierdzenia przez dr. Jana Bujoka: LP Flebologia (/lp/flebologia), LP Chirurgia Ogólna (/lp/chirurgia-ogolna), wybór spośród 2 wariantów Proktologii oraz mechanizm rotacyjnych LP pod nowe artykuły.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
     "labels": [
@@ -827,7 +827,7 @@ window.INITIAL_TASKS = [
     "id": 825,
     "title": "▶ Landing Page Flebologia (/lp/flebologia) — do odbioru i zatwierdzenia (min. 4 segmenty)",
     "body": "Niepotwierdzony jeszcze landing page Flebologii — przegląd min. 4 segmentów merytorycznych, grafik naczyń kończyn i CTA z dr. Janem Bujokiem.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
     "labels": [
@@ -843,7 +843,7 @@ window.INITIAL_TASKS = [
     "id": 826,
     "title": "▶ Landing Page Chirurgia Ogólna (/lp/chirurgia-ogolna) — do odbioru i zatwierdzenia (min. 4 segmenty)",
     "body": "Niepotwierdzony jeszcze landing page Chirurgii Ogólnej — przegląd min. 4 segmentów merytorycznych, kolorystyki brzoskwiniowego szkła i ścieżki kwalifikacji.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
     "labels": [
@@ -940,7 +940,7 @@ window.INITIAL_TASKS = [
     "id": 836,
     "title": "📝 [PRZED VERCEL] Artykuł 1: Mikrobiom jelitowy, jego wpływ na zdrowie i skąd biorą się zdrowe bakterie w przewodzie pokarmowym",
     "body": "Zadanie autorskie dr. Jana Bujoka (musi być gotowe przed wrzuceniem strony na Vercel!). Temat przygotowany na górze listy w /admin/artykuly-ai.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Content",
     "labels": [
@@ -957,7 +957,7 @@ window.INITIAL_TASKS = [
     "id": 837,
     "title": "📝 [PRZED VERCEL] Artykuł 2: Główny mechanizm odpowiadający za zaparcia (fizjologia pasażu i dna miednicy)",
     "body": "Zadanie autorskie dr. Jana Bujoka (musi być gotowe przed wrzuceniem strony na Vercel!). Kluczowy artykuł edukacyjny dla pacjentów proktologicznych w /admin/artykuly-ai.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Content",
     "labels": [
@@ -1448,7 +1448,7 @@ window.INITIAL_TASKS = [
     "id": 917,
     "title": "🎨 [TERAZ] Audyt umiejętności (skills) Web App + 3D o dużej głębi obrazu i animacji (Denzel & Alex)",
     "body": "Zweryfikować wgrane skille projektowania aplikacji webowych, grafik 3D o dużej głębi, shaderów i animacji dla Denzela i Alexa; w razie braków uzupełnić biblioteki 3D (Three.js/R3F/Spline/Rive) i skille.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1466,7 +1466,7 @@ window.INITIAL_TASKS = [
     "id": 918,
     "title": "🔑 [PRIORYTET #1 TERAZ] Autoryzacja Gemini Flash z konta mila.skrzynska@gmail.com",
     "body": "Autoryzować dostęp Gemini Flash (klucz GEMINI_API_KEY z Google AI Studio na koncie mila.skrzynska@gmail.com -> .env.local + CLI gemini-api + weryfikacja Vercel), aby móc bezpośrednio zlecać zadania modelowi Flash.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
