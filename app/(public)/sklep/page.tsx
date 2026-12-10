@@ -33,6 +33,21 @@ export default async function SklepPage() {
             <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
               Kup zabieg lub pakiet konsultacyjny online dla siebie lub bliskiej osoby. Po opłaceniu zamówienia otrzymasz kod potwierdzający, który zrealizujesz podczas rezerwacji terminu.
             </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/logowanie?callbackUrl=/sklep"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-400"
+              >
+                Rejestracja / logowanie do Sklepu
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/pacjent"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-600 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-slate-400"
+              >
+                Panel Pacjenta
+              </Link>
+            </div>
           </div>
         </div>
 

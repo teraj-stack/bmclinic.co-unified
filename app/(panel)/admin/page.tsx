@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { getCmsState } from '@/lib/cmsStore';
+import { computeFourBaseConversion } from '@/lib/conversionModel';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,6 +42,7 @@ export default async function AdminDashboard() {
   }
 
   const revenueZl = (paidGrosze / 100).toFixed(2);
+  const conversionBases = computeFourBaseConversion(cms.services, cms.visits, cms.orders);
 
   return (
     <div className="space-y-8">
@@ -140,6 +142,37 @@ export default async function AdminDashboard() {
         <StatCard label="Liczba usług w katalogu" value={cms.services.length} />
         <StatCard label="Oczekujące płatności" value={pendingOrders} />
       </div>
+
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold">
+            Model Konwersji: Kampania → Wykonany Zabieg (4 bazy)
+          </h2>
+          <p className="text-xs opacity-70">
+            Odseparowane bazy specjalizacji: zlicza wizyty, opłacone zamówienia oraz wykonane zabiegi.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {conversionBases.map((base) => (
+            <div key={base.id} className="glass-card space-y-2 p-5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold">{base.label}</p>
+                <Link href={base.landingHref} className="text-xs underline opacity-75">
+                  Strona ↗
+                </Link>
+              </div>
+              <p className="text-2xl font-semibold">{base.conversionRatePct}%</p>
+              <p className="text-xs opacity-70">
+                Wykonane / opłacone: <strong>{base.completedProcedures}</strong> · Wizyty:{' '}
+                <strong>{base.visitsTotal}</strong>
+              </p>
+              <p className="text-xs opacity-70">
+                Usługi: {base.servicesCount} · Przychód: {base.revenueZl} zł
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

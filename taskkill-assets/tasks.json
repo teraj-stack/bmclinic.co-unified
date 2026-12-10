@@ -430,7 +430,7 @@
     "id": 29,
     "title": "📊 Model Konwersji: Kampania → Wykonany Zabieg (4 bazy)",
     "body": "Główny KPI: konwersja od poziomu kampanii do wykonanych zabiegów (nie sama liczba wizyt). 4 odseparowane bazy danych (Proktologia, Flebologia, Chirurgia, Medycyna estetyczna) + śledzenie triggerów decyzji pacjenta.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
     "labels": [
@@ -585,7 +585,7 @@
     "id": 39,
     "title": "🛒 Odrębna rejestracja do Sklepu (przez Panel Pacjenta)",
     "body": "Rozdzielona rejestracja na stronę vs rejestracja do sklepu. Przepływ: Landing Page → Panel Pacjenta → Sklep.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
     "labels": [
@@ -600,7 +600,7 @@
     "id": 40,
     "title": "🩺 Sprzedaż konsultacji lekarskich (finał Landing Page)",
     "body": "Bezpośrednia sprzedaż konsultacji lekarskich przez sklep jako zakończenie ścieżki każdego z 4 landing page'y.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
     "labels": [

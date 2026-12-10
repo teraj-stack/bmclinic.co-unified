@@ -1,8 +1,9 @@
 'use client';
 
 import { getProviders, signIn, signOut, useSession } from 'next-auth/react';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 
 const panels: Record<string, { href: string; label: string }> = {
   ADMIN: { href: '/admin', label: 'Panel administratora' },
@@ -10,8 +11,11 @@ const panels: Record<string, { href: string; label: string }> = {
   PATIENT: { href: '/pacjent', label: 'Strefa pacjenta' },
 };
 
-export default function LogowaniePage() {
+function LogowanieContent() {
   const { data: session, status: sessionStatus } = useSession();
+  const searchParams = useSearchParams();
+  const rawCallback = searchParams.get('callbackUrl') || '';
+  const callbackUrl = rawCallback.startsWith('/') && !rawCallback.startsWith('//') ? rawCallback : '/logowanie';
   const [email, setEmail] = useState('');
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'sent' | 'error'>('idle');
@@ -24,11 +28,27 @@ export default function LogowaniePage() {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    if (!email.trim() || status === 'sent') return;
+    const onLeave = () => {
+      try {
+        const key = 'bm_login_abandonment';
+        const prev = JSON.parse(localStorage.getItem(key) || '[]');
+        prev.push({ at: new Date().toISOString(), callbackUrl });
+        localStorage.setItem(key, JSON.stringify(prev.slice(-50)));
+      } catch {
+        // ignore storage errors
+      }
+    };
+    window.addEventListener('beforeunload', onLeave);
+    return () => window.removeEventListener('beforeunload', onLeave);
+  }, [email, status, callbackUrl]);
+
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus('loading');
     try {
-      const result = await signIn('email', { email: email.trim(), callbackUrl: '/logowanie', redirect: false });
+      const result = await signIn('email', { email: email.trim(), callbackUrl, redirect: false });
       setStatus(result?.ok && !result.error ? 'sent' : 'error');
     } catch {
       setStatus('error');
@@ -74,5 +94,13 @@ export default function LogowaniePage() {
         </form>
       )}
     </main>
+  );
+}
+
+export default function LogowaniePage() {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-xl px-4 py-14"><p role="status">Ładowanie…</p></main>}>
+      <LogowanieContent />
+    </Suspense>
   );
 }
