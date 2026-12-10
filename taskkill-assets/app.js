@@ -167,8 +167,16 @@
 
   function ensurePatientFlowAnd2hNodes(list) {
     if (!Array.isArray(list)) return list;
-    const ids = new Set(list.map((t) => t && t.id));
     let changed = false;
+    // Remove archived "SEPARACJA MODUŁÓW" branch tasks from cached localStorage
+    const beforeLen = list.length;
+    const filtered = list.filter((t) => !(t && Array.isArray(t.labels) && t.labels.some((l) => String(l).includes("SEPARACJA MODUŁÓW"))));
+    if (filtered.length !== beforeLen) {
+      list.length = 0;
+      filtered.forEach((t) => list.push(t));
+      changed = true;
+    }
+    const ids = new Set(list.map((t) => t && t.id));
     BM_PATIENT_FLOW_AND_2H_SEED.forEach((seed) => {
       if (!ids.has(seed.id)) {
         list.push(structuredClone(seed));

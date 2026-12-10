@@ -510,118 +510,6 @@
     "url": "http://localhost:3000/logowanie"
   },
   {
-    "id": 800,
-    "title": "🔗 Klinika ↔ Studio",
-    "body": "Główny most łączący odchudzoną aplikację kliniczną BM Clinic (http://localhost:3000/) z całkowicie wydzieloną platformą narzędziową Studio & Chronos Vault (http://localhost:3022/).",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek + Milenka",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "flowDir": "both",
-    "url": "http://localhost:3000/"
-  },
-  {
-    "id": 801,
-    "parentId": 800,
-    "title": "🎨 Atelier",
-    "body": "Wydzielony generator projektów frontendowych, motywy UI, Web-Kit, Mobile-Kit i rejestr sterowników na serwerze :3022.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/design-studio"
-  },
-  {
-    "id": 802,
-    "parentId": 800,
-    "title": "🔊 Atelier Haptyka",
-    "body": "Wydzielony moduł haptyki, syntezatora UI i kontrolek CNC 3D (10 MB zasobów odseparowanych od rdzenia kliniki).",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/aether/"
-  },
-  {
-    "id": 803,
-    "parentId": 800,
-    "title": "🧊 Spatial 3D",
-    "body": "Wydzielona przestrzenna scena warstw CSS 3D i WebBuilder Studio na osobnym hoście :3022.",
-    "status": "Done",
-    "priority": "Wysoki",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/spatial-3d/"
-  },
-  {
-    "id": 806,
-    "parentId": 800,
-    "title": "🧭 RUTA",
-    "body": "Wydzielony moduł koncepcyjny i nawigacyjny RUTA jako samodzielna strona pod /ruta/.",
-    "status": "Done",
-    "priority": "Wysoki",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Milenka",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/ruta/"
-  },
-  {
-    "id": 807,
-    "parentId": 800,
-    "title": "🌲 Drzewo Zadań",
-    "body": "Wydzielona tablica map myśli i zadań z zapisem lokalnym na dysku i wyraźnie oznaczoną gałęzią separacji.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek + Milenka",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/taskkill/?map=scalenie-3016"
-  },
-  {
-    "id": 808,
-    "parentId": 800,
-    "title": "⏳ Chronos Vault",
-    "body": "Wydzielony Chronos Vault (14 MB źródeł + 18 MB paczki, Firebase, Three.js, Vite) całkowicie usunięty z rdzenia kliniki.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek + Milenka",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/vault/"
-  },
-  {
     "id": 44,
     "title": "✨ Medycyna Estetyczna (11 Technologii)",
     "body": "Zunifikowana alabastrowo-szampańska podstrona z ostrymi kątami, 8 obszarami estetycznymi i katalogiem 11 technologii laserowych/RF.",
@@ -725,36 +613,6 @@
     "startDate": "2026-12-04",
     "endDate": "2026-12-04",
     "url": "http://localhost:3000/myskincode-tool"
-  },
-  {
-    "id": 810,
-    "title": "📱 Aparat Mobilny QR (:3443) & Studio",
-    "body": "Uruchamianie pełnego modułu aparatu (CameraSession + CameraStudio) bezpośrednio na telefonie przez kod QR (MobileQrCard) i lokalne proxy HTTPS (:3443 -> :3030) dla getUserMedia.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "BM Clinic",
-    "startDate": "2026-12-04",
-    "endDate": "2026-12-04",
-    "url": "http://localhost:3000/myskincode"
-  },
-  {
-    "id": 811,
-    "title": "💻 Offline AI Suite & Paczka DMG",
-    "body": "Wydzielona aplikacja Bioelektryczna 3D offline oraz pakiet budowania aplikacji desktopowej macOS DMG (checkpoint 06:22) w przestrzeni Studio (:3022).",
-    "status": "Done",
-    "priority": "Wysoki",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "BM Clinic",
-    "startDate": "2026-12-04",
-    "endDate": "2026-12-04",
-    "url": "http://localhost:3000/bioelektryczna/index.html"
   },
   {
     "id": 509,
@@ -1171,22 +1029,6 @@
     "assignee": "Janek",
     "startDate": "2026-11-26",
     "endDate": "2026-11-26",
-    "url": "http://localhost:3000/holding"
-  },
-  {
-    "id": 809,
-    "parentId": 800,
-    "title": "🏢 Holding",
-    "body": "Przeniesiony z głównej aplikacji klinicznej panel BM Holding, telemetria CPU/RAM, skaner bezpieczeństwa oraz konfigurator SEO/AEO na serwer :3022.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-12-03",
-    "endDate": "2026-12-03",
     "url": "http://localhost:3000/holding"
   },
   {

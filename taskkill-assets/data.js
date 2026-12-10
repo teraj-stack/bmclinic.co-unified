@@ -511,118 +511,6 @@ window.INITIAL_TASKS = [
     "url": "http://localhost:3000/logowanie"
   },
   {
-    "id": 800,
-    "title": "🔗 Klinika ↔ Studio",
-    "body": "Główny most łączący odchudzoną aplikację kliniczną BM Clinic (http://localhost:3000/) z całkowicie wydzieloną platformą narzędziową Studio & Chronos Vault (http://localhost:3022/).",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek + Milenka",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "flowDir": "both",
-    "url": "http://localhost:3000/"
-  },
-  {
-    "id": 801,
-    "parentId": 800,
-    "title": "🎨 Atelier",
-    "body": "Wydzielony generator projektów frontendowych, motywy UI, Web-Kit, Mobile-Kit i rejestr sterowników na serwerze :3022.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/design-studio"
-  },
-  {
-    "id": 802,
-    "parentId": 800,
-    "title": "🔊 Atelier Haptyka",
-    "body": "Wydzielony moduł haptyki, syntezatora UI i kontrolek CNC 3D (10 MB zasobów odseparowanych od rdzenia kliniki).",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/aether/"
-  },
-  {
-    "id": 803,
-    "parentId": 800,
-    "title": "🧊 Spatial 3D",
-    "body": "Wydzielona przestrzenna scena warstw CSS 3D i WebBuilder Studio na osobnym hoście :3022.",
-    "status": "Done",
-    "priority": "Wysoki",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/spatial-3d/"
-  },
-  {
-    "id": 806,
-    "parentId": 800,
-    "title": "🧭 RUTA",
-    "body": "Wydzielony moduł koncepcyjny i nawigacyjny RUTA jako samodzielna strona pod /ruta/.",
-    "status": "Done",
-    "priority": "Wysoki",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Milenka",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/ruta/"
-  },
-  {
-    "id": 807,
-    "parentId": 800,
-    "title": "🌲 Drzewo Zadań",
-    "body": "Wydzielona tablica map myśli i zadań z zapisem lokalnym na dysku i wyraźnie oznaczoną gałęzią separacji.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek + Milenka",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/taskkill/?map=scalenie-3016"
-  },
-  {
-    "id": 808,
-    "parentId": 800,
-    "title": "⏳ Chronos Vault",
-    "body": "Wydzielony Chronos Vault (14 MB źródeł + 18 MB paczki, Firebase, Three.js, Vite) całkowicie usunięty z rdzenia kliniki.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek + Milenka",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-01",
-    "url": "http://localhost:3000/vault/"
-  },
-  {
     "id": 44,
     "title": "✨ Medycyna Estetyczna (11 Technologii)",
     "body": "Zunifikowana alabastrowo-szampańska podstrona z ostrymi kątami, 8 obszarami estetycznymi i katalogiem 11 technologii laserowych/RF.",
@@ -726,36 +614,6 @@ window.INITIAL_TASKS = [
     "startDate": "2026-12-04",
     "endDate": "2026-12-04",
     "url": "http://localhost:3000/myskincode-tool"
-  },
-  {
-    "id": 810,
-    "title": "📱 Aparat Mobilny QR (:3443) & Studio",
-    "body": "Uruchamianie pełnego modułu aparatu (CameraSession + CameraStudio) bezpośrednio na telefonie przez kod QR (MobileQrCard) i lokalne proxy HTTPS (:3443 -> :3030) dla getUserMedia.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "BM Clinic",
-    "startDate": "2026-12-04",
-    "endDate": "2026-12-04",
-    "url": "http://localhost:3000/myskincode"
-  },
-  {
-    "id": 811,
-    "title": "💻 Offline AI Suite & Paczka DMG",
-    "body": "Wydzielona aplikacja Bioelektryczna 3D offline oraz pakiet budowania aplikacji desktopowej macOS DMG (checkpoint 06:22) w przestrzeni Studio (:3022).",
-    "status": "Done",
-    "priority": "Wysoki",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "BM Clinic",
-    "startDate": "2026-12-04",
-    "endDate": "2026-12-04",
-    "url": "http://localhost:3000/bioelektryczna/index.html"
   },
   {
     "id": 509,
@@ -1175,22 +1033,6 @@ window.INITIAL_TASKS = [
     "url": "http://localhost:3000/holding"
   },
   {
-    "id": 809,
-    "parentId": 800,
-    "title": "🏢 Holding",
-    "body": "Przeniesiony z głównej aplikacji klinicznej panel BM Holding, telemetria CPU/RAM, skaner bezpieczeństwa oraz konfigurator SEO/AEO na serwer :3022.",
-    "status": "Done",
-    "priority": "Krytyczny",
-    "type": "Feature",
-    "labels": [
-      "✂️ SEPARACJA MODUŁÓW (:3022)"
-    ],
-    "assignee": "Janek",
-    "startDate": "2026-12-03",
-    "endDate": "2026-12-03",
-    "url": "http://localhost:3000/holding"
-  },
-  {
     "id": 839,
     "title": "📈 [PRZED VERCEL] Google Ads — podpięcie AW-ID, etykiet konwersji i start 4 kampanii Search",
     "body": "Consent Mode v2 (EEA), trwałe przechwytywanie GCLID oraz eksport CSV do Google Ads Editor gotowe w /admin/google-ads. Przed publikacją na Vercel wpisać NEXT_PUBLIC_GOOGLE_ADS_ID (AW-...) oraz etykiety konwersji.",
@@ -1504,7 +1346,7 @@ window.INITIAL_TASKS = [
     "id": 911,
     "title": "⏱️ [00–20 min] Audyt produkcji Vercel: 5 rozet admina, Chronos Vault i /lekarz",
     "body": "Po publikacji poza siecią lokalną: sprawdź otwieranie wszystkich 5 rozet, kontrast /lekarz oraz brak paralaksy za oknem.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1521,7 +1363,7 @@ window.INITIAL_TASKS = [
     "id": 912,
     "title": "⏱️ [20–40 min] Przegląd szlaków pacjenta i zakreślenie słabych punktów (Drop-off)",
     "body": "Użyj narzędzia ✏️ Zakreśl i 📌 Postaw Notatkę na Mapie Myśli oraz /admin/seo-analityka, aby oznaczyć etapy utraty uwagi na /cennik i /e-wizyty.",
-    "status": "Todo",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1538,7 +1380,7 @@ window.INITIAL_TASKS = [
     "id": 913,
     "title": "⏱️ [40–60 min] Test /e-wizyty i poczekalni Bioelektrycznej na telefonie (LTE/5G)",
     "body": "Zweryfikuj formularz teleporady w stylistyce Proktologii oraz działanie Aplikacji Bioelektrycznej poza siecią lokalną.",
-    "status": "Todo",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Task",
     "labels": [
@@ -1555,7 +1397,7 @@ window.INITIAL_TASKS = [
     "id": 914,
     "title": "⏱️ [60–80 min] Kontrola Sentinel Shield (drony, GROM desant, RF Wi-Fi/BT)",
     "body": "Sprawdź /sentinel-shield na produkcji: latające drony, moduł analizy zdrowia RF Wi-Fi/BT i brak migających okręgów.",
-    "status": "Todo",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Task",
     "labels": [
@@ -1572,7 +1414,7 @@ window.INITIAL_TASKS = [
     "id": 915,
     "title": "⏱️ [80–100 min] Weryfikacja RunTask 01→05, notatek-chmurek Kanban i gradientów SEO",
     "body": "Otwórz /vault/index.html: sprawdź pionowe kafle RunTask z podświetleniem obwodowym, chmurki 3D na Kanbanie i gradienty wykresów GSC/SEO.",
-    "status": "Todo",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Task",
     "labels": [
@@ -1589,7 +1431,7 @@ window.INITIAL_TASKS = [
     "id": 916,
     "title": "⏱️ [100–120 min] Raport z 2-godzinnego sprintu i lista priorytetów dla gabinetu",
     "body": "Zapisz wnioski z testów na żywo, wyeksportuj raport PDF/CSV i zsynchronizuj kolejne zadania z Milenką.",
-    "status": "Todo",
+    "status": "Done",
     "priority": "Średni",
     "type": "Task",
     "labels": [
@@ -1601,5 +1443,296 @@ window.INITIAL_TASKS = [
     "url": "/vault/index.html",
     "flowDir": "out",
     "estMinutes": 20
+  },
+  {
+    "id": 917,
+    "title": "🎨 [TERAZ] Audyt umiejętności (skills) Web App + 3D o dużej głębi obrazu i animacji (Denzel & Alex)",
+    "body": "Zweryfikować wgrane skille projektowania aplikacji webowych, grafik 3D o dużej głębi, shaderów i animacji dla Denzela i Alexa; w razie braków uzupełnić biblioteki 3D (Three.js/R3F/Spline/Rive) i skille.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "🤖 Zespół AI",
+      "🎨 3D & Animacje"
+    ],
+    "assignee": "Denzel",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/design-studio",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 918,
+    "title": "🔑 [PRIORYTET #1 TERAZ] Autoryzacja Gemini Flash z konta mila.skrzynska@gmail.com",
+    "body": "Autoryzować dostęp Gemini Flash (klucz GEMINI_API_KEY z Google AI Studio na koncie mila.skrzynska@gmail.com -> .env.local + CLI gemini-api + weryfikacja Vercel), aby móc bezpośrednio zlecać zadania modelowi Flash.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "🤖 Zespół AI",
+      "🔐 Autoryzacja"
+    ],
+    "assignee": "Denzel",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 15
+  },
+  {
+    "id": 919,
+    "title": "🩺 [JUTRO RANO] Połączenie konta BM Clinic ze ZnanyLekarz.pl",
+    "body": "Uzupełnić ZNANYLEKARZ_FACILITY_ID, ZNANYLEKARZ_DOCTOR_ID oraz ZNANYLEKARZ_WEBHOOK_SECRET w /admin/znanylekarz i Vercel, przetestować synchronizację wizyt i podgląd w Google Search Control.",
+    "status": "In Progress",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🩺 ZnanyLekarz"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin/znanylekarz",
+    "flowDir": "out",
+    "estMinutes": 30,
+    "description": "[09.12: Milenka rozmawiała ze ZnanyLekarz — po ich stronie aktywacja do godz. 15:00, potem dopinamy integrację.]"
+  },
+  {
+    "id": 920,
+    "title": "🦵 [JUTRO RANO] Skompletowanie sprzętu zabiegowego do flebologii",
+    "body": "Skompletować z rana pełny zestaw sprzętu i akcesoriów zabiegowych potrzebnych do procedur flebologicznych w gabinecie przy ul. Targowej 44.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🏥 Gabinet & Magazyn"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/magazyn",
+    "flowDir": "out",
+    "estMinutes": 30
+  },
+  {
+    "id": 921,
+    "title": "📡 [JUTRO RANO] Sprawdzenie i potwierdzenie oprogramowania do USG przenośnego",
+    "body": "Uruchomić przenośne USG, sprawdzić wersję i poprawność działania oprogramowania, łączność sondy oraz zapis obrazu przed przyjęciami pacjentów.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🏥 Gabinet & Magazyn"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/magazyn",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 922,
+    "title": "📦 Spis urządzeń + materiały zużywalne (światłowody) + zestawy ze zdjęcia (1 klik = zejście z magazynu)",
+    "body": "Potwierdzić i uzupełnić spis urządzeń klinicznych, dopisać elementy zużywalne (światłowody itp.) i zbudować ustandaryzowane zestawy narzędzi oraz materiałów jednorazowych (BOM: liczba strzykawek, igieł, opatrunków) na podstawie zdjęć stanowisk zabiegowych — tak, by przy zapisanym zabiegu jednym kliknięciem księgować realne zużycie.",
+    "status": "In Progress",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "🏥 Gabinet & Magazyn",
+      "⚡ Automatyzacja"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-10",
+    "url": "/magazyn",
+    "flowDir": "out",
+    "estMinutes": 60
+  },
+  {
+    "id": 923,
+    "title": "🛡️ [JUTRO 09:00 SZTYWNO] Kontakt z panią Sekułą — wykupienie ubezpieczenia OC",
+    "body": "Zadzwonić jutro punktualnie o 09:00 do pani Sekuły w sprawie wykupienia niezbędnego ubezpieczenia OC (Ubezpieczenie Janeczka). Zapisane również w Kalendarzu Google na 09:00–09:30.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🛡️ OC & Formalności"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 30
+  },
+  {
+    "id": 924,
+    "title": "🏥 [JUTRO RANO] Telefon do Szpitala Bródnowskiego — dr Marecki (ordynator SOR / powrót na dyżury)",
+    "body": "Zadzwonić jutro z rana do dr. Mareckiego (ordynatora SOR w Szpitalu Bródnowskim), aby ustalić warunki przyjęcia do pracy na SOR i powrotu na dyżury.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "🏥 Dyżury / SOR"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/lekarz/kalendarz",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 925,
+    "title": "📱 [JUTRO] Połączyć Instagram + odzyskany Facebook (Meta) i zintegrować oba konta z bmclinic.co",
+    "body": "Uruchomić odzyskane konto Facebook BM Clinic, połączyć je z kontem Instagram w Meta Business Suite oraz podpiąć oba konta społecznościowe (linki, feed/pixel/integracje) do aplikacji webowej www.bmclinic.co.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "📱 Meta / IG + FB"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 40
+  },
+  {
+    "id": 926,
+    "title": "🔐 Porządek kont Google/Firebase na Macu Milenki (mlasers0110@gmail.com + mila.skrzynska@gmail.com + 23 zł kontakt@bmclinic.co)",
+    "body": "Zalogować Firebase CLI (projekt robotic-tract-515115-n9) na mlasers0110@gmail.com na komputerze Milenki, podpiąć mlasers0110@gmail.com + mila.skrzynska@gmail.com w pluginach Google oraz uregulować niedopłatę 23 zł na kontakt@bmclinic.co (Workspace/Gemini).",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "🔐 Autoryzacja",
+      "🤖 Zespół AI"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 20
+  },
+  {
+    "id": 927,
+    "title": "🎬 [JUTRO PRIORYTET] Połączenie TikToka z bmclinic.co (domknięcie trójki: FB + IG + TikTok)",
+    "body": "Połączyć konto TikTok obok odzyskanego Facebooka i Instagrama oraz zintegrować wszystkie 3 kanały social media z aplikacją webową www.bmclinic.co.",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro z rana",
+      "📱 Meta / IG + FB + TikTok"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 30
+  },
+  {
+    "id": 928,
+    "title": "📣 [JUTRO PRIORYTET] 12 kampanii reklamowych (4 specjalizacje × 3 konta: FB, IG, TikTok) → 4 Landing Page'e",
+    "body": "Dokończyć rozpoczęte i niepodpięte jeszcze do kont kampanie w Meta/FB oraz przygotować pełny zestaw 12 kampanii (Proktologia, Flebologia, Chirurgia ogólna, Medycyna estetyczna × 3 kanały: FB, IG, TikTok) spiętych z 4 dedykowanymi Landing Page'ami (/lp/proktologia, /lp/flebologia, /lp/chirurgia-ogolna, /lp/medycyna-estetyczna).",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro",
+      "📣 12 Kampanii Social",
+      "👩‍💼 Plan Milenki"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin/google-ads",
+    "flowDir": "out",
+    "estMinutes": 120
+  },
+  {
+    "id": 929,
+    "title": "🍎 [JUTRO 10:00 SZTYWNO] Wizyta Milenki w serwisie Apple na ul. Puławskiej",
+    "body": "Sztywny wyjazd/wizyta Milenki w serwisie Apple na ul. Puławskiej o 10:00 (wpisane również w obu Kalendarzach Google na 10:00–11:00). Uwzględnione jako blok bez kolizji w planie dnia Milenki.",
+    "status": "Done",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "📅 Jutro 10:00",
+      "👩‍💼 Plan Milenki"
+    ],
+    "assignee": "Milenka",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 60
+  },
+  {
+    "id": 930,
+    "title": "🎓 [DZIŚ W NOCY] Szkolenie z Google Workspace i wgranych dodatków (1–2h)",
+    "body": "Przejść przez wszystkie wgrane dodatki i funkcje Google Workspace, żeby zespół mógł sprawnie z nich korzystać w codziennej pracy kliniki.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "🌙 Dziś w nocy",
+      "📚 Szkolenie Workspace"
+    ],
+    "assignee": "Janek",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-09",
+    "url": "/admin",
+    "flowDir": "out",
+    "estMinutes": 90
+  },
+  {
+    "id": 931,
+    "title": "🏙️ [PRIORYTET PR/UI] Widok zza okien 4 poczekalni: Rondo Daszyńskiego (wieżowce) + napis „Kocham Warszawę”",
+    "body": "Sky Lobby na stronie głównej OK; w pozostałych 4 poczekalniach specjalizacji zaktualizować widok za oknem na przygotowane grafiki okolic Ronda Daszyńskiego z charakterystycznymi wieżowcami Warszawy oraz wkomponować zdjęcie napisu „Kocham Warszawę” (kluczowy akcent wizerunkowy do lokalnej prasy warszawskiej).",
+    "status": "Todo",
+    "priority": "Krytyczny",
+    "type": "Task",
+    "labels": [
+      "🎨 3D & Grafiki",
+      "🏙️ Kocham Warszawę / PR"
+    ],
+    "assignee": "Denzel & Alex",
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "url": "/design-studio",
+    "flowDir": "out",
+    "estMinutes": 60
+  },
+  {
+    "id": 932,
+    "title": "📝 Artykuły tematyczne — Proktologia (seria edukacyjna SEO/AEO na /blog i /strefa-pacjenta)",
+    "body": "Przygotować i opublikować serię artykułów tematycznych z proktologii (prosty, empatyczny język pacjenta; zawsze: przetoka okołoodbytnicza / okolica odbytu, ul. Targowa 44): m.in. pierwsza wizyta bez stresu, szczelina odbytu i botoks, przetoka okołoodbytnicza FiLaC, torbiel włosowa SiLaC, krwawienie przy wypróżnianiu — kiedy do proktologa, fałdy skórne okolicy odbytu.",
+    "status": "Todo",
+    "priority": "Wysoki",
+    "type": "Task",
+    "labels": [
+      "📝 Content & SEO",
+      "🩺 Proktologia",
+      "👩‍💼 Plan Milenki"
+    ],
+    "assignee": "Wspólne",
+    "startDate": "2026-12-10",
+    "endDate": "2026-12-14",
+    "url": "/blog",
+    "flowDir": "out",
+    "estMinutes": 90
   }
 ];
