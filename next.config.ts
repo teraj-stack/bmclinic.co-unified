@@ -19,6 +19,15 @@ const nextConfig: NextConfig = {
   },
 
   // Studio redirects (:3022) are handled dynamically in middleware.ts to preserve LAN/team hostnames
+  async redirects() {
+    return [
+      { source: '/desingstudio', destination: '/design-studio', permanent: true },
+      { source: '/polityka', destination: '/polityka-prywatnosci', permanent: true },
+      { source: '/teleporady', destination: '/e-wizyty', permanent: true },
+      { source: '/lp/zylaki-naczynka', destination: '/lp/flebologia', permanent: true },
+    ];
+  },
+
   async rewrites() {
     return {
       beforeFiles: [
