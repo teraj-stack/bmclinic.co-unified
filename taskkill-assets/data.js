@@ -409,7 +409,7 @@ window.INITIAL_TASKS = [
     "id": 505,
     "title": "▶ Cennik Zabiegów Wyższej Wartości (Rewizja Cen /cennik & /sklep)",
     "body": "Do zrobienia: finalna weryfikacja stawek i opisów procedur w servicesCatalog.ts.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Średni",
     "type": "Task",
     "labels": [
@@ -1201,7 +1201,7 @@ window.INITIAL_TASKS = [
     "id": 901,
     "title": "🧭 SZLAK 1: Landing Pages (/lp/*) → Blog & Wiedza (/blog)",
     "body": "Główny szlak wejściowy z reklam Google Ads i SEO: pacjent z /lp/proktologia, /lp/flebologia, /lp/chirurgia-ogolna lub /lp/medycyna-estetyczna przechodzi po szczegóły zabiegu na /blog.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
     "labels": [
@@ -1219,7 +1219,7 @@ window.INITIAL_TASKS = [
     "id": 902,
     "title": "🧭 SZLAK 2: Blog & Wiedza (/blog) → Strefa Pacjenta & Gojenie (/strefa-pacjenta)",
     "body": "Logiczne przejście z artykułów edukacyjnych do Strefy Pacjenta: przygotowanie przed zabiegiem, protokół gojenia i dokumenty (bez nagłego skoku do cennika).",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
     "labels": [
@@ -1237,7 +1237,7 @@ window.INITIAL_TASKS = [
     "id": 903,
     "title": "🧭 SZLAK 3: Landing Pages (/lp/*) ⇄ Sklep CML & Koszyk (/sklep)",
     "body": "Dwukierunkowy szlak zakupowy: pacjenci zdecydowani na pakiet pooperacyjny lub konsultację przechodzą bezpośrednio między LP a /sklep i /sklep/koszyk.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
     "labels": [
@@ -1255,7 +1255,7 @@ window.INITIAL_TASKS = [
     "id": 904,
     "title": "🧭 SZLAK 4: Sklep CML (/sklep) ⇄ Strefa Pacjenta (/strefa-pacjenta)",
     "body": "Powiązanie opieki pooperacyjnej z zestawami do akceleracji gojenia oraz poczekalnią Bioelektryczną (/bioelektryczna).",
-    "status": "Todo",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
     "labels": [
@@ -1292,7 +1292,7 @@ window.INITIAL_TASKS = [
     "id": 906,
     "title": "🧭 SZLAK 6: Cennik (/cennik) → Rezerwacja & ZnanyLekarz (/rezerwacja)",
     "body": "Główny szlak konwersji: przejście z wyceny zabiegu do kalendarza wizyt stacjonarnych w BM Clinic (ul. Targowa 44, Warszawa).",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Krytyczny",
     "type": "Feature",
     "labels": [
@@ -1310,7 +1310,7 @@ window.INITIAL_TASKS = [
     "id": 907,
     "title": "🧭 SZLAK 7: Cennik & Strefa → E-Wizyty / Teleporada (/e-wizyty)",
     "body": "Alternatywna ścieżka dla pacjentów spoza Warszawy lub przed kwalifikacją zabiegową: formularz w spokojnej stylistyce Proktologii + wejście do poczekalni Bioelektrycznej.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Feature",
     "labels": [
@@ -1539,7 +1539,7 @@ window.INITIAL_TASKS = [
     "id": 922,
     "title": "📦 Spis urządzeń + materiały zużywalne (światłowody) + zestawy ze zdjęcia (1 klik = zejście z magazynu)",
     "body": "Potwierdzić i uzupełnić spis urządzeń klinicznych, dopisać elementy zużywalne (światłowody itp.) i zbudować ustandaryzowane zestawy narzędzi oraz materiałów jednorazowych (BOM: liczba strzykawek, igieł, opatrunków) na podstawie zdjęć stanowisk zabiegowych — tak, by przy zapisanym zabiegu jednym kliknięciem księgować realne zużycie.",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "Wysoki",
     "type": "Task",
     "labels": [

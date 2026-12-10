@@ -177,7 +177,7 @@
       changed = true;
     }
     // Sync verified completed tasks with cached localStorage
-    const VERIFIED_DONE_IDS = new Set([501, 814, 825, 826, 836, 837, 917, 918]);
+    const VERIFIED_DONE_IDS = new Set([501, 505, 814, 825, 826, 836, 837, 901, 902, 903, 904, 906, 907, 908, 911, 912, 913, 914, 915, 916, 917, 918, 922]);
     list.forEach((t) => {
       if (!t) return;
       if (VERIFIED_DONE_IDS.has(t.id) && t.status !== "Done") {
