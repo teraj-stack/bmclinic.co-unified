@@ -2,8 +2,12 @@ import Link from 'next/link';
 import { ShieldCheck, ArrowLeft } from 'lucide-react';
 
 export const metadata = {
-  title: 'Polityka Prywatności i RODO · Bujok Medical',
-  description: 'Informacje o przetwarzaniu danych osobowych pacjentów (RODO) w BM Clinic · Bujok Medical w Warszawie.',
+  title: 'Polityka Prywatności i RODO · BM Clinic Warszawa',
+  description:
+    'Polityka Prywatności, RODO oraz zasady przetwarzania danych Google API (Limited Use) w serwisie bmclinic.co (BM Clinic · ul. Targowa 44, Warszawa).',
+  alternates: {
+    canonical: '/polityka-prywatnosci',
+  },
 };
 
 export default function PolitykaPage() {
@@ -37,7 +41,11 @@ export default function PolitykaPage() {
               <h2 className="font-semibold text-base text-[#0c1324]">1. Administrator Danych Osobowych</h2>
               <p>
                 Administratorem danych osobowych jest <strong>BM Clinic · Bujok Medical</strong> z siedzibą przy
-                ul. Targowa 44, Warszawa, kontakt: kontakt@bujokmedical.pl, tel. +48 510 432 361.
+                ul. Targowa 44, Warszawa, kontakt:{' '}
+                <a href="mailto:kontakt@bmclinic.co" className="font-semibold text-[#1d4ed8] hover:underline">
+                  kontakt@bmclinic.co
+                </a>
+                , tel. +48 510 432 361.
               </p>
             </section>
 
@@ -63,8 +71,39 @@ export default function PolitykaPage() {
               <p>
                 Przysługuje Pani/Panu prawo dostępu do danych, ich sprostowania, ograniczenia przetwarzania oraz
                 wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (UODO). Zapytania prosimy kierować na adres:{' '}
-                <a href="mailto:kontakt@bujokmedical.pl" className="font-semibold text-[#1d4ed8] hover:underline">
-                  kontakt@bujokmedical.pl
+                <a href="mailto:kontakt@bmclinic.co" className="font-semibold text-[#1d4ed8] hover:underline">
+                  kontakt@bmclinic.co
+                </a>.
+              </p>
+            </section>
+
+            <section className="space-y-1.5">
+              <h2 className="font-semibold text-base text-[#0c1324]">
+                5. Dane z usług Google (Google OAuth &amp; Google Calendar API)
+              </h2>
+              <p>
+                Aplikacja <strong>bmclinic.co</strong> (w tym moduł wewnętrzny Chronos Vault dla zespołu kliniki)
+                korzysta z logowania Google OAuth oraz zakresu uprawnień <code>calendar.events</code> wyłącznie w celu
+                synchronizacji grafiku wizyt i zadań zespołu BM Clinic z Kalendarzem Google na wyraźne żądanie
+                zalogowanego użytkownika.
+              </p>
+              <p>
+                Dane pozyskane przez interfejsy Google API nie są sprzedawane, nie są przekazywane podmiotom trzecim w
+                celach reklamowych ani wykorzystywane do trenowania modeli AI. Przetwarzanie i przekazywanie informacji
+                otrzymanych z Google API odbywa się w pełnej zgodności z{' '}
+                <a
+                  href="https://developers.google.com/terms/api-services-user-data-policy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#1d4ed8] hover:underline"
+                >
+                  Google API Services User Data Policy
+                </a>
+                , w tym z wymogami <strong>Limited Use</strong>. Użytkownik może w każdej chwili cofnąć dostęp w
+                ustawieniach swojego konta Google (<code>myaccount.google.com/permissions</code>) lub żądać usunięcia
+                danych pod adresem{' '}
+                <a href="mailto:kontakt@bmclinic.co" className="font-semibold text-[#1d4ed8] hover:underline">
+                  kontakt@bmclinic.co
                 </a>.
               </p>
             </section>
