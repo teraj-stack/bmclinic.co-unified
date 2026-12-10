@@ -5,6 +5,7 @@ import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
 import AestheticTechnologiesClient, {
   type AestheticTech,
 } from '@/components/lovable/AestheticTechnologiesClient';
+import AcousticTriangularMesh from '@/components/estetyka/AcousticTriangularMesh';
 
 export const metadata = {
   title: 'Medycyna Estetyczna i Technologie Laserowe · BMClinics.ai',
@@ -107,6 +108,79 @@ export default function MedycynaEstetycznaPage() {
         </div>
 
         {/* Hero unified with BMClinics.ai & BM Clinic Specialty Theme */}
+        {/* Interactive Hero — "Piękno nie potrzebuje hałasu. Potrzebuje zrozumienia." (rezonans wyłącznie po dotknięciu) */}
+        <section className="relative overflow-hidden rounded-3xl border border-[#c9a45c]/25 bg-[#060606] px-6 py-16 text-[#f4f4f1] shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:px-12 sm:py-24">
+          <AcousticTriangularMesh triggerMode="touch-only" amplitude={18} className="z-0 opacity-95" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1]"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(4,4,4,0.92) 0%, rgba(6,6,6,0.68) 46%, rgba(6,6,6,0.16) 82%, rgba(6,6,6,0) 100%)',
+            }}
+          />
+          <div className="relative z-10 max-w-4xl space-y-6">
+            <p className="text-[11px] font-light uppercase tracking-[0.42em] text-[#c9a45c]">
+              Medycyna Estetyczna — Klinika Autorska
+            </p>
+            <h1 className="font-[family-name:var(--font-fraunces)] text-4xl font-light leading-[1.06] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
+              <span className="block">Piękno nie</span>
+              <span className="block">
+                potrzebuje{' '}
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(100deg,#8b7448 0%,#c9a45c 22%,#f3e3ad 42%,#fbf3d3 50%,#d9bd76 60%,#a4823f 80%,#e6cd8d 100%)',
+                  }}
+                >
+                  hałasu.
+                </span>
+              </span>
+              <span className="mt-1 block italic text-[#9d9b94] sm:pl-10">
+                Potrzebuje{' '}
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(100deg,#8b7448 0%,#c9a45c 22%,#f3e3ad 42%,#fbf3d3 50%,#d9bd76 60%,#a4823f 80%,#e6cd8d 100%)',
+                  }}
+                >
+                  zrozumienia.
+                </span>
+              </span>
+            </h1>
+            <p className="max-w-xl text-sm font-light leading-relaxed text-[#cfccc3]/90 sm:text-base">
+              Dotknij ekranu lub kliknij tło, aby wzbudzić falę rezonansu. Każdy zabieg poprzedza
+              precyzyjna diagnostyka skóry i kwalifikacja lekarska.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/diagnostyka-skory-warszawa"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#c9a45c] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#090908] transition hover:brightness-110"
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Diagnostyka skóry</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/rezerwacja"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#f4f4f1] backdrop-blur-sm transition hover:border-[#c9a45c]/60"
+              >
+                <Calendar className="h-4 w-4 text-[#c9a45c]" />
+                <span>Umów konsultację</span>
+              </Link>
+              <Link
+                href="/medycyna-estetyczna/rezonans"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/15 px-4 py-2.5 text-xs font-medium text-[#cbbb83] transition hover:border-[#c9a45c]/50"
+              >
+                <span>Pełna wersja z sekcją Obietnica</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section className="overflow-hidden rounded-2xl border border-[#dfd3c3] bg-gradient-to-br from-[#ffffff] via-[#faf6ef] to-[#f1e9dc] shadow-[0_18px_50px_rgba(29,27,24,0.06)]">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="space-y-5 p-6 sm:p-10 lg:col-span-7">
@@ -121,10 +195,10 @@ export default function MedycynaEstetycznaPage() {
                 </span>
               </div>
 
-              <h1 className="font-[family-name:var(--font-fraunces)] text-3xl font-semibold leading-tight tracking-tight text-[#1d1b18] sm:text-5xl">
+              <h2 className="font-[family-name:var(--font-fraunces)] text-3xl font-semibold leading-tight tracking-tight text-[#1d1b18] sm:text-5xl">
                 Medycyna Estetyczna i Lasery —{' '}
                 <span className="italic font-normal text-[#8d6e49]">harmonijne odmładzanie pod opieką lekarza.</span>
-              </h1>
+              </h2>
 
               <p className="max-w-2xl text-sm leading-relaxed text-[#524c44] sm:text-base">
                 Spójna przestrzeń diagnostyki skóry oraz 11 certyfikowanych technologii laserowych i
