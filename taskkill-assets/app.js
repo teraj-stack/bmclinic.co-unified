@@ -143,6 +143,27 @@
 
   const BM_PATIENT_FLOW_AND_2H_SEED = [{"id": 901, "title": "🧭 SZLAK 1: Landing Pages (/lp/*) → Blog & Wiedza (/blog)", "body": "Główny szlak wejściowy z reklam Google Ads i SEO: pacjent z /lp/proktologia, /lp/flebologia, /lp/chirurgia-ogolna lub /lp/medycyna-estetyczna przechodzi po szczegóły zabiegu na /blog.", "status": "In Progress", "priority": "Krytyczny", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/lp", "flowDir": "out", "flowTrailOrder": 1, "estMinutes": 15}, {"id": 902, "title": "🧭 SZLAK 2: Blog & Wiedza (/blog) → Strefa Pacjenta & Gojenie (/strefa-pacjenta)", "body": "Logiczne przejście z artykułów edukacyjnych do Strefy Pacjenta: przygotowanie przed zabiegiem, protokół gojenia i dokumenty (bez nagłego skoku do cennika).", "status": "In Progress", "priority": "Krytyczny", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/strefa-pacjenta", "flowDir": "out", "flowTrailOrder": 2, "estMinutes": 15}, {"id": 903, "title": "🧭 SZLAK 3: Landing Pages (/lp/*) ⇄ Sklep CML & Koszyk (/sklep)", "body": "Dwukierunkowy szlak zakupowy: pacjenci zdecydowani na pakiet pooperacyjny lub konsultację przechodzą bezpośrednio między LP a /sklep i /sklep/koszyk.", "status": "In Progress", "priority": "Wysoki", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Janek", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/sklep", "flowDir": "both", "flowTrailOrder": 3, "estMinutes": 15}, {"id": 904, "title": "🧭 SZLAK 4: Sklep CML (/sklep) ⇄ Strefa Pacjenta (/strefa-pacjenta)", "body": "Powiązanie opieki pooperacyjnej z zestawami do akceleracji gojenia oraz poczekalnią Bioelektryczną (/bioelektryczna).", "status": "Todo", "priority": "Wysoki", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Wspólne", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/bioelektryczna", "flowDir": "both", "flowTrailOrder": 4, "estMinutes": 15}, {"id": 905, "title": "🧭 SZLAK 5: Strefa Pacjenta (/strefa-pacjenta) ⇄ Cennik 26 usług (/cennik)", "body": "Kluczowy punkt weryfikacji kosztów — wysokie ryzyko rezygnacji (drop-off), jeśli brakuje jasnego przycisku do rezerwacji lub e-wizyty.", "status": "In Progress", "priority": "Krytyczny", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/cennik", "flowDir": "both", "flowTrailOrder": 5, "weakSpot": true, "estMinutes": 20}, {"id": 906, "title": "🧭 SZLAK 6: Cennik (/cennik) → Rezerwacja & ZnanyLekarz (/rezerwacja)", "body": "Główny szlak konwersji: przejście z wyceny zabiegu do kalendarza wizyt stacjonarnych w BM Clinic (ul. Targowa 44, Warszawa).", "status": "In Progress", "priority": "Krytyczny", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/rezerwacja", "flowDir": "out", "flowTrailOrder": 6, "estMinutes": 20}, {"id": 907, "title": "🧭 SZLAK 7: Cennik & Strefa → E-Wizyty / Teleporada (/e-wizyty)", "body": "Alternatywna ścieżka dla pacjentów spoza Warszawy lub przed kwalifikacją zabiegową: formularz w spokojnej stylistyce Proktologii + wejście do poczekalni Bioelektrycznej.", "status": "In Progress", "priority": "Wysoki", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/e-wizyty", "flowDir": "out", "flowTrailOrder": 7, "estMinutes": 15}, {"id": 908, "title": "🧭 SZLAK 8: Poczekalnie Usług → Aplikacja Bioelektryczna (/bioelektryczna)", "body": "Dedykowana ścieżka relaksacji pacjenta dostępna wyłącznie w poczekalniach (Proktologia, Flebologia, Estetyka, Chirurgia, Strefa Pacjenta, E-Wizyty, Rezerwacja).", "status": "Done", "priority": "Wysoki", "type": "Feature", "labels": ["🧭 Szlaki Przepływu Pacjentów"], "assignee": "Wspólne", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/bioelektryczna", "flowDir": "out", "flowTrailOrder": 8, "estMinutes": 10}, {"id": 911, "title": "⏱️ [00–20 min] Audyt produkcji Vercel: 5 rozet admina, Chronos Vault i /lekarz", "body": "Po publikacji poza siecią lokalną: sprawdź otwieranie wszystkich 5 rozet, kontrast /lekarz oraz brak paralaksy za oknem.", "status": "In Progress", "priority": "Krytyczny", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Wspólne", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/admin", "flowDir": "out", "estMinutes": 20}, {"id": 912, "title": "⏱️ [20–40 min] Przegląd szlaków pacjenta i zakreślenie słabych punktów (Drop-off)", "body": "Użyj narzędzia ✏️ Zakreśl i 📌 Postaw Notatkę na Mapie Myśli oraz /admin/seo-analityka, aby oznaczyć etapy utraty uwagi na /cennik i /e-wizyty.", "status": "Todo", "priority": "Krytyczny", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/admin/seo-analityka", "flowDir": "out", "estMinutes": 20}, {"id": 913, "title": "⏱️ [40–60 min] Test /e-wizyty i poczekalni Bioelektrycznej na telefonie (LTE/5G)", "body": "Zweryfikuj formularz teleporady w stylistyce Proktologii oraz działanie Aplikacji Bioelektrycznej poza siecią lokalną.", "status": "Todo", "priority": "Wysoki", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/e-wizyty", "flowDir": "out", "estMinutes": 20}, {"id": 914, "title": "⏱️ [60–80 min] Kontrola Sentinel Shield (drony, GROM desant, RF Wi-Fi/BT)", "body": "Sprawdź /sentinel-shield na produkcji: latające drony, moduł analizy zdrowia RF Wi-Fi/BT i brak migających okręgów.", "status": "Todo", "priority": "Wysoki", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Janek", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/sentinel-shield", "flowDir": "out", "estMinutes": 20}, {"id": 915, "title": "⏱️ [80–100 min] Weryfikacja RunTask 01→05, notatek-chmurek Kanban i gradientów SEO", "body": "Otwórz /vault/index.html: sprawdź pionowe kafle RunTask z podświetleniem obwodowym, chmurki 3D na Kanbanie i gradienty wykresów GSC/SEO.", "status": "Todo", "priority": "Wysoki", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Wspólne", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/vault/index.html", "flowDir": "out", "estMinutes": 20}, {"id": 916, "title": "⏱️ [100–120 min] Raport z 2-godzinnego sprintu i lista priorytetów dla gabinetu", "body": "Zapisz wnioski z testów na żywo, wyeksportuj raport PDF/CSV i zsynchronizuj kolejne zadania z Milenką.", "status": "Todo", "priority": "Średni", "type": "Task", "labels": ["⏱️ Plan na 2 godziny"], "assignee": "Milenka", "startDate": "2026-12-08", "endDate": "2026-12-08", "url": "/vault/index.html", "flowDir": "out", "estMinutes": 20}];
   let mmShowPatientTrails = true;
+  let mmActiveTrailFilter = null; // null = all trails, or 1..8
+  const MINDMAP_FONT_SCALE_KEY = "managing_work_mindmap_font_scale_v1";
+  let mindmapFontScale = (() => {
+    const raw = parseFloat(localStorage.getItem(MINDMAP_FONT_SCALE_KEY) || "1.25");
+    return Number.isFinite(raw) ? Math.min(2.0, Math.max(0.8, raw)) : 1.25;
+  })();
+
+  const PATIENT_TRAIL_PALETTE = {
+    1: { color: "#38bdf8", bg: "rgba(56,189,248,0.18)", label: "Szlak 1 · LP → Blog" },
+    2: { color: "#818cf8", bg: "rgba(129,140,248,0.18)", label: "Szlak 2 · Blog → Strefa" },
+    3: { color: "#f59e0b", bg: "rgba(245,158,11,0.18)", label: "Szlak 3 · LP ⇄ Sklep" },
+    4: { color: "#10b981", bg: "rgba(16,185,129,0.18)", label: "Szlak 4 · Sklep ⇄ Strefa" },
+    5: { color: "#c084fc", bg: "rgba(192,132,252,0.18)", label: "Szlak 5 · Strefa ⇄ Cennik" },
+    6: { color: "#fb7185", bg: "rgba(251,113,133,0.18)", label: "Szlak 6 · Cennik → Rezerwacja" },
+    7: { color: "#fb923c", bg: "rgba(251,146,60,0.18)", label: "Szlak 7 · Cennik → E-Wizyty" },
+    8: { color: "#2dd4bf", bg: "rgba(45,212,191,0.18)", label: "Szlak 8 · Poczekalnie → Bioelektryczna" },
+  };
+
+  function getPatientTrailMeta(order) {
+    return PATIENT_TRAIL_PALETTE[order] || null;
+  }
 
   function ensurePatientFlowAnd2hNodes(list) {
     if (!Array.isArray(list)) return list;
@@ -574,7 +595,7 @@
       .mn-node-root:active { transform: translate(-50%, -50%) !important; }
       .mn-node-root .mn-root-title,
       .mn-node-root .mn-title {
-        font-size: 34px !important;
+        font-size: calc(38px * var(--mm-font-scale, 1.25)) !important;
         font-weight: 900 !important;
         line-height: 1.08 !important;
         letter-spacing: 0.04em;
@@ -583,7 +604,7 @@
       }
       .mn-node-root .mn-root-sub,
       .mn-node-root .mn-subtitle {
-        font-size: 16px !important;
+        font-size: calc(18px * var(--mm-font-scale, 1.25)) !important;
         font-weight: 700 !important;
         color: #9be5ee !important;
         opacity: 0.96 !important;
@@ -594,7 +615,7 @@
         background: linear-gradient(90deg, #0B3037 0%, #134E5E 100%) !important;
         border: 2px solid rgba(155, 232, 240, 0.45) !important;
         color: #eaf9fb !important;
-        font-size: 24px !important;
+        font-size: calc(28px * var(--mm-font-scale, 1.25)) !important;
         font-weight: 900 !important;
         line-height: 1.12 !important;
         box-shadow:
@@ -610,14 +631,14 @@
       }
       .mn-node-branch:active { transform: translate(-50%, -50%) !important; }
       .mn-node-branch .mn-branch-title {
-        font-size: 24px !important;
+        font-size: calc(28px * var(--mm-font-scale, 1.25)) !important;
         font-weight: 900 !important;
         line-height: 1.12 !important;
         color: #ffffff !important;
         text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
       }
       .mn-node-branch .mn-branch-count {
-        font-size: 14px !important;
+        font-size: calc(15px * var(--mm-font-scale, 1.25)) !important;
         font-weight: 800 !important;
         padding: 3px 11px !important;
         border-radius: 999px !important;
@@ -643,7 +664,115 @@
           0 28px 50px -8px rgba(0, 0, 0, 0.88),
           0 10px 22px -4px rgba(19, 78, 94, 0.42) !important;
         overflow: visible !important;
-        transition: box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease !important;
+        transition: box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease, opacity 180ms ease !important;
+      }
+      .mn-node-task.is-patient-trail {
+        border: 3px solid var(--trail-color, #38bdf8) !important;
+        border-left: 16px solid var(--trail-color, #38bdf8) !important;
+        box-shadow:
+          inset 0 3px 8px rgba(255, 255, 255, 0.28),
+          0 0 0 3px color-mix(in srgb, var(--trail-color, #38bdf8) 28%, transparent),
+          0 20px 42px -8px color-mix(in srgb, var(--trail-color, #38bdf8) 48%, rgba(0, 0, 0, 0.85)) !important;
+      }
+      .mn-node-task.is-patient-trail.is-trail-dimmed {
+        opacity: 0.28 !important;
+        filter: saturate(0.4);
+      }
+      .mn-trail-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        align-self: flex-start;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: calc(13px * var(--mm-font-scale, 1.25)) !important;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        color: #061318;
+        background: var(--trail-color, #38bdf8);
+        box-shadow: 0 2px 10px color-mix(in srgb, var(--trail-color, #38bdf8) 55%, transparent);
+        margin-bottom: 4px;
+      }
+      .mm-trail-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        background: rgba(6, 24, 30, 0.92);
+        border-bottom: 1px solid rgba(135, 224, 232, 0.22);
+        font-size: 12px;
+      }
+      .mm-trail-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        background: rgba(15, 34, 42, 0.85);
+        color: #e6f7f9;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      }
+      .mm-trail-chip:hover {
+        transform: translateY(-1px);
+        border-color: var(--chip-color, #38bdf8);
+      }
+      .mm-trail-chip.is-active {
+        background: var(--chip-color, #38bdf8);
+        color: #041318;
+        border-color: #ffffff;
+        box-shadow: 0 0 12px color-mix(in srgb, var(--chip-color, #38bdf8) 65%, transparent);
+      }
+      .mm-trail-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--chip-color, #38bdf8);
+        flex-shrink: 0;
+        box-shadow: 0 0 6px var(--chip-color, #38bdf8);
+      }
+      .mm-trail-chip.is-active .mm-trail-dot {
+        background: #041318;
+        box-shadow: none;
+      }
+      .mm-font-control {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 6px;
+        border-radius: 10px;
+        background: rgba(11, 48, 55, 0.78);
+        border: 1px solid rgba(135, 224, 232, 0.35);
+      }
+      .mm-font-control button {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        border: 1px solid rgba(135, 224, 232, 0.3);
+        background: rgba(19, 78, 94, 0.7);
+        color: #fff;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .mm-font-control button:hover {
+        background: rgba(24, 102, 122, 0.95);
+      }
+      .mm-font-control select {
+        background: transparent;
+        color: #e6f7f9;
+        border: none;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        outline: none;
+      }
+      .mm-font-control select option {
+        background: #0b3037;
+        color: #e6f7f9;
       }
       .mindmap-viewport.is-light-canvas .mn-node-task,
       [data-theme="light"] .mn-node-task {
@@ -660,20 +789,20 @@
       }
       .mn-node-task:active { transform: translate(-50%, -50%) !important; }
       .mn-task-title {
-        font-size: 19px !important;
+        font-size: calc(24px * var(--mm-font-scale, 1.25)) !important;
         font-weight: 900 !important;
-        line-height: 1.14 !important;
-        letter-spacing: -0.02em !important;
+        line-height: 1.16 !important;
+        letter-spacing: -0.015em !important;
         white-space: normal !important;
         display: -webkit-box !important;
-        -webkit-line-clamp: 3 !important;
+        -webkit-line-clamp: 4 !important;
         -webkit-box-orient: vertical !important;
         overflow: hidden !important;
       }
       .mn-task-meta {
-        font-size: 12px !important;
+        font-size: calc(13px * var(--mm-font-scale, 1.25)) !important;
         font-weight: 600 !important;
-        margin-top: 5px !important;
+        margin-top: 6px !important;
         gap: 6px !important;
         opacity: 0.95 !important;
       }
@@ -683,14 +812,17 @@
         min-width: 28px !important;
         font-size: 16px !important;
       }
-      .mn-preview-pill { font-size: 15px !important; padding: 4px 12px !important; }
-      .mn-open-link { font-size: 15px !important; }
+      .mn-preview-pill { font-size: calc(14px * var(--mm-font-scale, 1.25)) !important; padding: 4px 12px !important; }
+      .mn-open-link { font-size: calc(14px * var(--mm-font-scale, 1.25)) !important; }
       .mindmap-edges path.mindmap-edge {
         vector-effect: non-scaling-stroke;
         stroke-linecap: round;
-        stroke: rgba(135, 226, 236, 0.62) !important;
         opacity: 0.94 !important;
         filter: drop-shadow(0 0 4px rgba(19, 78, 94, 0.65));
+      }
+      .mindmap-edges path.mindmap-edge.is-trail-edge {
+        stroke-width: 5px !important;
+        filter: drop-shadow(0 0 7px currentColor);
       }
       .mindmap-edges path.mindmap-edge-depth-1 { stroke-width: 5.5px !important; }
       .mindmap-edges path.mindmap-edge-depth-2 { stroke-width: 3.8px !important; }
@@ -2516,15 +2648,17 @@
         const nodeId = `task-${t.id}`;
         const m = mindmapMedia[nodeId];
         const prioSizeBonus = t.priority === "Krytyczny" ? 80 : t.priority === "Wysoki" ? 40 : 0;
-        const estHeight = (titleLen > 18 ? 220 : 190) + (t.priority === "Krytyczny" ? 16 : 0) + (m && m.image ? 140 : 0);
+        const fontGrow = Math.max(1, mindmapFontScale / 1.15);
+        const trailMeta = typeof t.flowTrailOrder === "number" ? getPatientTrailMeta(t.flowTrailOrder) : null;
+        const estHeight = Math.round(((titleLen > 18 ? 220 : 190) + (t.priority === "Krytyczny" ? 16 : 0) + (trailMeta ? 34 : 0) + (m && m.image ? 140 : 0)) * Math.min(1.55, fontGrow));
         return {
           id: nodeId,
           kind: "task",
           task: t,
           label: t.title,
-          color: branchColor,
+          color: trailMeta ? trailMeta.color : branchColor,
           depth,
-          w: (m && (m.emoji || m.sticker) ? 680 : 620) + prioSizeBonus,
+          w: Math.round(((m && (m.emoji || m.sticker) ? 680 : 620) + prioSizeBonus) * Math.min(1.42, fontGrow)),
           h: estHeight,
           children: kids,
         };
@@ -2910,6 +3044,7 @@
 
     const shell = document.createElement("div");
     shell.className = "mindmap-shell";
+    shell.style.setProperty("--mm-font-scale", String(mindmapFontScale));
 
     shell.innerHTML = `
       <div class="mindmap-toolbar">
@@ -2965,6 +3100,21 @@
           <button type="button" id="mm-toggle-preview" class="btn ${mindmapPreviewOpen ? "btn-primary" : "btn-secondary"}" title="Pokaż lub ukryj panel miniaturek na żywo">
             🖼️ ${mindmapPreviewOpen ? "Miniaturki: WŁ" : "Miniaturki: WYŁ"}
           </button>
+          <div class="mm-font-control" title="Globalna wielkość liter na wszystkich kafelkach drzewa myśli">
+            <span style="font-size:12px;font-weight:900;color:#9be5ee;padding:0 3px">Aa</span>
+            <button type="button" id="mm-font-dec" title="Zmniejsz litery na drzewie">−</button>
+            <select id="mm-font-scale-select" aria-label="Wielkość liter na drzewie myśli">
+              <option value="0.85" ${Math.abs(mindmapFontScale - 0.85) < 0.04 ? "selected" : ""}>85%</option>
+              <option value="1" ${Math.abs(mindmapFontScale - 1.0) < 0.04 ? "selected" : ""}>100%</option>
+              <option value="1.15" ${Math.abs(mindmapFontScale - 1.15) < 0.04 ? "selected" : ""}>115%</option>
+              <option value="1.25" ${Math.abs(mindmapFontScale - 1.25) < 0.04 ? "selected" : ""}>125%</option>
+              <option value="1.4" ${Math.abs(mindmapFontScale - 1.4) < 0.04 ? "selected" : ""}>140%</option>
+              <option value="1.6" ${Math.abs(mindmapFontScale - 1.6) < 0.04 ? "selected" : ""}>160%</option>
+              <option value="1.8" ${Math.abs(mindmapFontScale - 1.8) < 0.04 ? "selected" : ""}>180%</option>
+              <option value="2" ${Math.abs(mindmapFontScale - 2.0) < 0.04 ? "selected" : ""}>200%</option>
+            </select>
+            <button type="button" id="mm-font-inc" title="Powiększ litery na drzewie">+</button>
+          </div>
           <div class="mindmap-zoom-group">
             <button type="button" id="mm-zoom-out" title="Pomniejsz">−</button>
             <span class="mindmap-zoom-pct" id="mm-zoom-pct">${Math.round(mindmapTransform.scale * 100)}%</span>
@@ -2993,6 +3143,16 @@
         <button type="button" id="mm-toggle-trails" class="mm-audit-pill ${mmShowPatientTrails ? "is-active-pan" : ""}" title="Pokaż lub ukryj złote szlaki przepływu pacjentów między sekcjami">🧭 Szlaki pacjentów: ${mmShowPatientTrails ? "WŁ" : "WYŁ"}</button>
         <span id="mm-annot-counter" style="margin-left:auto;font-size:11.5px;color:#a5eef5;font-weight:700"></span>
       </div>
+      ${mmShowPatientTrails ? `
+      <div class="mm-trail-legend" id="mm-trail-legend">
+        <span style="font-weight:800;color:#9be5ee;margin-right:4px">🎨 Kolory szlaków pacjenta:</span>
+        <button type="button" class="mm-trail-chip ${mmActiveTrailFilter === null ? "is-active" : ""}" data-trail="all" style="--chip-color:#38bdf8">Wszystkie (8)</button>
+        ${Object.entries(PATIENT_TRAIL_PALETTE).map(([ord, meta]) => `
+          <button type="button" class="mm-trail-chip ${mmActiveTrailFilter === Number(ord) ? "is-active" : ""}" data-trail="${ord}" style="--chip-color:${meta.color}" title="Podświetl wyłącznie ${escapeHtml(meta.label)}">
+            <span class="mm-trail-dot"></span>${escapeHtml(meta.label)}
+          </button>
+        `).join("")}
+      </div>` : ""}
 
       <div class="mm-workspace-row">
         <div class="mindmap-viewport ${mindmapBg === "dark" ? "bg-dark" : `bg-${mindmapBg} is-light-canvas`} ${mmAnnotMode === "draw" ? "mm-mode-draw" : mmAnnotMode === "pin" ? "mm-mode-pin" : ""}" id="mm-viewport">
@@ -3174,9 +3334,17 @@
       ev.target.value = "";
     });
 
-    // Draw organic MindNode Bézier curves + directional arrowheads + glowing fireflies
+    // Draw organic MindNode Bézier curves + color-coded patient trail edges & arrowheads
     const svgNS = "http://www.w3.org/2000/svg";
     const defs = document.createElementNS(svgNS, "defs");
+    const trailMarkersHtml = Object.entries(PATIENT_TRAIL_PALETTE).map(([ord, meta]) => `
+      <marker id="bm-trail-end-${ord}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="${meta.color}" />
+      </marker>
+      <marker id="bm-trail-start-${ord}" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="${meta.color}" />
+      </marker>
+    `).join("");
     defs.innerHTML = `
       <marker id="bm-arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
         <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24" />
@@ -3184,25 +3352,33 @@
       <marker id="bm-arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
         <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#38bdf8" />
       </marker>
+      ${trailMarkersHtml}
     `;
     svgEl.appendChild(defs);
 
     layout.edges.forEach((e, idx) => {
       const flowDir = e.to?.task?.flowDir || "out"; // out (→) | in (←) | both (⇄)
+      const trailOrd = e.to?.task?.flowTrailOrder;
+      const trailMeta = typeof trailOrd === "number" ? getPatientTrailMeta(trailOrd) : null;
+      const isDimmedTrail = trailMeta && mmActiveTrailFilter !== null && mmActiveTrailFilter !== trailOrd;
       const dStr = getEdgePathD(e);
       const path = document.createElementNS(svgNS, "path");
       path.setAttribute("d", dStr);
       const depthClass = e.depth === 1 ? "mindmap-edge-depth-1" : e.depth === 2 ? "mindmap-edge-depth-2" : "mindmap-edge-depth-3";
-      path.setAttribute("class", `mindmap-edge ${depthClass}`);
-      path.setAttribute("stroke", e.color);
-      path.setAttribute("stroke-width", e.depth === 1 ? "5.5" : e.depth === 2 ? "3.8" : "3.2");
-      path.setAttribute("stroke-opacity", "0.94");
-      if (flowDir === "out" || flowDir === "both") path.setAttribute("marker-end", "url(#bm-arrow-end)");
-      if (flowDir === "in" || flowDir === "both") path.setAttribute("marker-start", "url(#bm-arrow-start)");
+      path.setAttribute("class", `mindmap-edge ${depthClass} ${trailMeta ? "is-trail-edge" : ""}`);
+      const edgeStroke = trailMeta ? trailMeta.color : (e.color || "rgba(135, 226, 236, 0.62)");
+      path.setAttribute("stroke", edgeStroke);
+      path.style.color = edgeStroke;
+      path.setAttribute("stroke-width", trailMeta ? "5" : e.depth === 1 ? "5.5" : e.depth === 2 ? "3.8" : "3.2");
+      path.setAttribute("stroke-opacity", isDimmedTrail ? "0.22" : "0.94");
+      if (flowDir === "out" || flowDir === "both") {
+        path.setAttribute("marker-end", trailMeta ? `url(#bm-trail-end-${trailOrd})` : "url(#bm-arrow-end)");
+      }
+      if (flowDir === "in" || flowDir === "both") {
+        path.setAttribute("marker-start", trailMeta ? `url(#bm-trail-start-${trailOrd})` : "url(#bm-arrow-start)");
+      }
       e._pathEl = path;
       svgEl.appendChild(path);
-
-      // Static clean edges (animations removed for maximum responsiveness and low CPU usage)
     });
 
     // Helper: collect node + visible descendants for subtree dragging
@@ -3427,7 +3603,13 @@
         const estPill = `<span class="est-time-pill ${isDone ? "is-done" : ""}" title="Szacowany realny czas">${isDone ? "✓" : "⏱"} ${estMin} min</span>`;
         const isSeparationTask = Array.isArray(t.labels) && t.labels.some((l) => String(l).includes("SEPARACJA MODUŁÓW"));
         const isWeakSpot = Boolean(t.weakSpot);
-        el.className = `mn-node mn-node-task owner-${ownerKey} ${isSeparationTask ? "mn-node-separation" : ""} ${isWeakSpot ? "is-weak-spot" : ""} ${n.dir < 0 ? "dir-left" : ""} ${isDone ? "is-done" : ""} ${isPreviewActive ? "is-preview-active" : ""}`;
+        const trailMeta = typeof t.flowTrailOrder === "number" ? getPatientTrailMeta(t.flowTrailOrder) : null;
+        const isTrailDimmed = Boolean(trailMeta && mmActiveTrailFilter !== null && mmActiveTrailFilter !== t.flowTrailOrder);
+        if (trailMeta) {
+          el.style.setProperty("--trail-color", trailMeta.color);
+          el.style.setProperty("--branch-color", trailMeta.color);
+        }
+        el.className = `mn-node mn-node-task owner-${ownerKey} ${trailMeta ? "is-patient-trail" : ""} ${isTrailDimmed ? "is-trail-dimmed" : ""} ${isSeparationTask ? "mn-node-separation" : ""} ${isWeakSpot ? "is-weak-spot" : ""} ${n.dir < 0 ? "dir-left" : ""} ${isDone ? "is-done" : ""} ${isPreviewActive ? "is-preview-active" : ""}`;
         el.innerHTML = `
           <div class="mn-node-media-wrap">
             ${imageHtml}
@@ -3435,6 +3617,7 @@
               <button type="button" class="mn-check ${isDone ? "checked" : ""}" title="${isDone ? "Oznacz jako do zrobienia" : "Oznacz jako gotowe"}">${isDone ? "✓" : ""}</button>
               ${mediaPrefix}
               <div class="mn-task-body">
+                ${trailMeta ? `<div class="mn-trail-badge">🧭 ${escapeHtml(trailMeta.label)}</div>` : ""}
                 ${isWeakSpot ? `<div class="mn-weak-ribbon">🚨 SŁABY PUNKT · REZYGNACJA / SPADEK UWAGI</div>` : ""}
                 <div class="mn-task-title" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</div>
                 <div class="mn-task-meta">
@@ -3958,26 +4141,79 @@
           .filter((n) => n.task && typeof n.task.flowTrailOrder === "number")
           .sort((a, b) => a.task.flowTrailOrder - b.task.flowTrailOrder);
         if (trailNodes.length >= 2) {
+          const byOrd = new Map(trailNodes.map((n) => [n.task.flowTrailOrder, n]));
           const defsT = document.createElementNS(svgNS, "defs");
-          defsT.innerHTML = `<marker id="mm-trail-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#fbbf24"/></marker>`;
+          defsT.innerHTML = Object.entries(PATIENT_TRAIL_PALETTE).map(([ord, meta]) => `
+            <marker id="mm-trail-arrow-${ord}" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="${meta.color}"/>
+            </marker>
+          `).join("");
           annotSvg.appendChild(defsT);
-          for (let i = 0; i < trailNodes.length - 1; i++) {
-            const a = trailNodes[i];
-            const b = trailNodes[i + 1];
-            const mx = (a.x + b.x) / 2;
-            const my = (a.y + b.y) / 2 - 42;
+
+          // Figma-style logical patient journey transitions between trails
+          const transitions = [
+            { from: 1, to: 2, label: "1→2 Edukacja", curve: -90 },
+            { from: 2, to: 5, label: "2→5 Wycena", curve: -155 },
+            { from: 3, to: 4, label: "3⇄4 Sklep↔Strefa", curve: 95 },
+            { from: 4, to: 5, label: "4→5 Cennik", curve: 115 },
+            { from: 5, to: 6, label: "5→6 Rezerwacja", curve: -100 },
+            { from: 5, to: 7, label: "5→7 E-Wizyta", curve: 120 },
+            { from: 4, to: 8, label: "4→8 Bioelektryczna", curve: 185 },
+          ];
+          transitions.forEach((tr) => {
+            const a = byOrd.get(tr.from);
+            const b = byOrd.get(tr.to);
+            if (!a || !b) return;
+            const meta = getPatientTrailMeta(tr.from) || { color: "#38bdf8" };
+            const isDim = mmActiveTrailFilter !== null && mmActiveTrailFilter !== tr.from && mmActiveTrailFilter !== tr.to;
+            const sideDir = a.dir < 0 ? -1 : 1;
+            const sx = a.x + sideDir * (a.w / 2 + 12);
+            const sy = a.y;
+            const ex = b.x + sideDir * (b.w / 2 + 12);
+            const ey = b.y;
+            const cx = (sideDir < 0 ? Math.min(sx, ex) : Math.max(sx, ex)) + sideDir * (Math.abs(tr.curve) + 65);
+            const cy = (sy + ey) / 2;
+
             const tp = document.createElementNS(svgNS, "path");
-            tp.setAttribute("d", `M ${a.x} ${a.y} Q ${mx} ${my}, ${b.x} ${b.y}`);
+            tp.setAttribute("d", `M ${sx} ${sy} Q ${cx} ${cy}, ${ex} ${ey}`);
             tp.setAttribute("fill", "none");
-            tp.setAttribute("stroke", "#fbbf24");
-            tp.setAttribute("stroke-width", "4.5");
-            tp.setAttribute("stroke-dasharray", "12 8");
+            tp.setAttribute("stroke", meta.color);
+            tp.setAttribute("stroke-width", isDim ? "2.5" : "5.5");
+            tp.setAttribute("stroke-dasharray", tr.from === 3 ? "14 7" : "none");
             tp.setAttribute("stroke-linecap", "round");
-            tp.setAttribute("stroke-opacity", "0.88");
-            tp.setAttribute("marker-end", "url(#mm-trail-arrow)");
-            tp.style.filter = "drop-shadow(0 0 8px rgba(251,191,36,0.65))";
+            tp.setAttribute("stroke-opacity", isDim ? "0.18" : "0.95");
+            tp.setAttribute("marker-end", `url(#mm-trail-arrow-${tr.from})`);
+            tp.style.filter = isDim ? "none" : `drop-shadow(0 0 8px ${meta.color})`;
             annotSvg.appendChild(tp);
-          }
+
+            // Midpoint Figma pill label
+            const lx = 0.25 * sx + 0.5 * cx + 0.25 * ex;
+            const ly = 0.25 * sy + 0.5 * cy + 0.25 * ey;
+            const gLabel = document.createElementNS(svgNS, "g");
+            gLabel.setAttribute("opacity", isDim ? "0.2" : "1");
+            const pillW = Math.max(120, tr.label.length * 9.5 + 24);
+            const rect = document.createElementNS(svgNS, "rect");
+            rect.setAttribute("x", String(lx - pillW / 2));
+            rect.setAttribute("y", String(ly - 15));
+            rect.setAttribute("width", String(pillW));
+            rect.setAttribute("height", "30");
+            rect.setAttribute("rx", "15");
+            rect.setAttribute("fill", "#06161c");
+            rect.setAttribute("stroke", meta.color);
+            rect.setAttribute("stroke-width", "2.2");
+            const txt = document.createElementNS(svgNS, "text");
+            txt.setAttribute("x", String(lx));
+            txt.setAttribute("y", String(ly + 5));
+            txt.setAttribute("text-anchor", "middle");
+            txt.setAttribute("fill", meta.color);
+            txt.setAttribute("font-size", "14");
+            txt.setAttribute("font-weight", "800");
+            txt.setAttribute("font-family", "system-ui, -apple-system, sans-serif");
+            txt.textContent = tr.label;
+            gLabel.appendChild(rect);
+            gLabel.appendChild(txt);
+            annotSvg.appendChild(gLabel);
+          });
         }
       }
       mmStrokes.forEach((st) => {
@@ -4158,7 +4394,28 @@
     shell.querySelector("#mm-toggle-trails")?.addEventListener("click", () => {
       mmShowPatientTrails = !mmShowPatientTrails;
       render();
-      showToast(mmShowPatientTrails ? "🧭 Włączono szlaki przepływu pacjentów między sekcjami" : "Ukryto szlaki przepływu pacjentów");
+      showToast(mmShowPatientTrails ? "🧭 Włączono kolorowe szlaki przepływu pacjentów" : "Ukryto szlaki przepływu pacjentów");
+    });
+
+    const applyMindMapFontScale = (nextScale) => {
+      const clamped = Math.round(Math.min(2.0, Math.max(0.85, nextScale)) * 100) / 100;
+      mindmapFontScale = clamped;
+      try { localStorage.setItem(MINDMAP_FONT_SCALE_KEY, String(clamped)); } catch {}
+      render();
+      showToast(`Aa Wielkość liter na drzewie: ${Math.round(clamped * 100)}%`);
+    };
+    shell.querySelector("#mm-font-dec")?.addEventListener("click", () => applyMindMapFontScale(mindmapFontScale - 0.15));
+    shell.querySelector("#mm-font-inc")?.addEventListener("click", () => applyMindMapFontScale(mindmapFontScale + 0.15));
+    shell.querySelector("#mm-font-scale-select")?.addEventListener("change", (ev) => {
+      const val = parseFloat(ev.target.value);
+      if (Number.isFinite(val)) applyMindMapFontScale(val);
+    });
+    shell.querySelectorAll(".mm-trail-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = chip.getAttribute("data-trail");
+        mmActiveTrailFilter = val === "all" ? null : Number(val);
+        render();
+      });
     });
 
     viewport.addEventListener("mousedown", (ev) => {
