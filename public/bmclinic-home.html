@@ -253,9 +253,9 @@ html,body{overflow-x:clip!important;max-width:100%!important}
   .mobile-menu a,.mobile-menu button{padding:13px 10px!important;font-size:15px!important;color:#f8fafc!important;text-decoration:none!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
 }
 @media(max-width:768px){
-  .hero{height:auto!important;min-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:18px!important;padding:316px 18px 26px!important;background:#0b121b!important;overflow-x:clip!important;overflow-y:visible!important}
-  .scene-image,#sceneSvgParallax{position:absolute!important;top:64px!important;left:0!important;right:0!important;bottom:auto!important;inset:64px 0 auto 0!important;width:100%!important;height:242px!important;background-size:cover!important;background-position:center 42%!important;transform:none!important;animation:none!important;z-index:1!important}
-  .hero-scrim{position:absolute!important;top:64px!important;left:0!important;right:0!important;bottom:auto!important;inset:64px 0 auto 0!important;height:246px!important;background:linear-gradient(180deg,rgba(11,18,27,0.16) 0%,rgba(11,18,27,0) 26%,rgba(11,18,27,0.12) 68%,#0b121b 96%,#0b121b 100%)!important;z-index:2!important}
+  .hero{height:auto!important;min-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;gap:16px!important;padding:min(52svh,440px) 18px 26px!important;background:#0b121b!important;overflow-x:clip!important;overflow-y:visible!important}
+  .scene-image,#sceneSvgParallax{position:absolute!important;top:64px!important;left:0!important;right:0!important;bottom:auto!important;inset:64px 0 auto 0!important;width:100%!important;height:min(56svh,460px)!important;background-size:cover!important;background-position:center 46%!important;transform:none!important;animation:none!important;z-index:1!important}
+  .hero-scrim{position:absolute!important;top:64px!important;left:0!important;right:0!important;bottom:auto!important;inset:64px 0 auto 0!important;height:calc(min(56svh,460px) + 4px)!important;background:linear-gradient(180deg,rgba(11,18,27,0.12) 0%,rgba(11,18,27,0) 18%,rgba(11,18,27,0) 64%,rgba(11,18,27,0.58) 84%,#0b121b 100%)!important;z-index:2!important}
   .scene-grain{display:none!important}
   .hero-content{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;z-index:3!important;max-width:100%!important;width:100%!important;padding:0!important}
   .hero .eyebrow{font-size:10px!important;letter-spacing:.18em!important;flex-wrap:wrap!important;color:#e7c667!important}
@@ -265,7 +265,8 @@ html,body{overflow-x:clip!important;max-width:100%!important}
   .hero-actions>a:first-child{grid-column:1 / -1!important}
   .hero-actions>a[href="/prowadzenie-gojenia"]{grid-column:1 / -1!important}
   .hero-actions .glass-action,.hero-actions .ghost-action{width:100%!important;min-width:0!important;min-height:46px!important;padding:11px 12px!important;gap:6px!important;font-size:12.5px!important;white-space:normal!important;justify-content:space-between!important;text-align:left!important;border-radius:12px!important}
-  .specialty-card:after{background:linear-gradient(180deg,rgba(8,14,22,0.08) 0%,rgba(8,14,22,0.22) 42%,rgba(8,14,22,0.88) 100%)!important}
+  .specialty-card:before{background:linear-gradient(180deg,rgba(8,14,22,0.08) 0%,rgba(8,14,22,0.28) 38%,rgba(8,14,22,0.88) 100%)!important}
+  .specialty-card img{transform:none!important}
   .hero-bottom{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:3!important;width:100%!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px 12px!important;align-items:center!important;padding-top:14px!important;border-top:1px solid rgba(255,255,255,.14)!important}
   .motion-dock{display:none!important}
   .section-pad{padding:44px 16px!important}
