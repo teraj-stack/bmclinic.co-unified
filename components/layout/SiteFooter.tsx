@@ -80,7 +80,7 @@ export default function SiteFooter() {
                 <BujokMonogramLogo variant="dark" size="lg" showWordmark={true} />
                 <p className="site-footer-desc text-sm font-light leading-relaxed">
                   Specjalistyczna klinika chirurgii precyzyjnej w Warszawie (ul. Targowa 44). Proktologia, flebologia,
-                  chirurgia jednego dnia oraz medycyna estetyczna — lek. Jan Bujok i Zespół.
+                  chirurgia jednego dnia oraz medycyna estetyczna — lek. Jan Bujok &amp; Zespół.
                 </p>
                 <div className="flex flex-wrap gap-2.5 pt-1">
                   <Link
@@ -94,7 +94,7 @@ export default function SiteFooter() {
                     href="/cennik"
                     className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-[var(--metal-chrome)] transition hover:border-[var(--metal-gold)]/50 hover:text-white"
                   >
-                    Cennik i płatność online
+                    Cennik &amp; Płatność online
                   </Link>
                 </div>
               </div>
@@ -125,7 +125,7 @@ export default function SiteFooter() {
                   <li>
                     <Link href="/medycyna-estetyczna" className="site-footer-link flex items-center gap-2 transition">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--metal-champagne)]" />
-                      Medycyna Estetyczna i 3D
+                      Medycyna Estetyczna &amp; 3D
                     </Link>
                   </li>
                   <li>
@@ -143,7 +143,7 @@ export default function SiteFooter() {
                 <ul className="space-y-2.5 text-sm font-light">
                   <li>
                     <Link href="/strefa-pacjenta" className="site-footer-link transition">
-                      Strefa Pacjenta i 22 Zgody
+                      Strefa Pacjenta &amp; 22 Zgody
                     </Link>
                   </li>
                   <li>
@@ -181,7 +181,7 @@ export default function SiteFooter() {
 
               <div className="site-footer-cell space-y-4">
                 <h3 className="text-brushed-gold text-[11px] font-medium uppercase tracking-[0.18em]">
-                  Kontakt i godziny
+                  Kontakt &amp; Godziny
                 </h3>
                 <div className="space-y-2.5 text-sm font-light">
                   <Link href="/kontakt#mapa-dojazdu" className="site-footer-link group flex items-start gap-2.5 transition">
@@ -236,7 +236,7 @@ export default function SiteFooter() {
               <p>© {new Date().getFullYear()} BM Clinic · Bujok Medical. Wszelkie prawa zastrzeżone.</p>
               <div className="flex flex-wrap justify-center gap-5">
                 <Link href="/polityka" className="site-footer-legal__link transition">
-                  Prywatność i RODO
+                  Prywatność &amp; RODO
                 </Link>
                 <Link href="/regulamin" className="site-footer-legal__link transition">
                   Regulamin
@@ -245,7 +245,7 @@ export default function SiteFooter() {
                   Szablony E-mail
                 </Link>
                 <Link href="/ikony" className="site-footer-legal__link transition">
-                  Ikony i kanały
+                  Ikony &amp; Kanały
                 </Link>
                 <Link href="/mapa-strony" className="site-footer-legal__link transition">
                   Mapa strony

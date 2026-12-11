@@ -20,7 +20,7 @@ export default function KontaktPage() {
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
             <div className="max-w-2xl">
               <span className="text-xs font-bold tracking-widest text-[#e7c667] uppercase">
-                Rejestracja i lokalizacja gabinetów
+                Rejestracja &amp; Lokalizacja Gabinetów
               </span>
               <h1 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl">
                 Skontaktuj się z Nami

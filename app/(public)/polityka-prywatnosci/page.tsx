@@ -33,7 +33,7 @@ export default function PolitykaPage() {
           </div>
 
           <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl font-semibold">
-            Polityka Prywatności BM Clinic i Bujok Medical
+            Polityka Prywatności BM Clinic &amp; Bujok Medical
           </h1>
 
           <div className="space-y-4 text-sm leading-relaxed text-[#334155]">
@@ -79,7 +79,7 @@ export default function PolitykaPage() {
 
             <section className="space-y-1.5">
               <h2 className="font-semibold text-base text-[#0c1324]">
-                5. Dane z usług Google (Google OAuth i Google Calendar API)
+                5. Dane z usług Google (Google OAuth &amp; Google Calendar API)
               </h2>
               <p>
                 Aplikacja <strong>bmclinic.co</strong> (w tym moduł wewnętrzny Chronos Vault dla zespołu kliniki)
