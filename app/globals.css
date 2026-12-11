@@ -2757,3 +2757,11 @@ details.bm-faq-item[open] > p {
     inset 0 -3px 6px rgba(20, 5, 48, 0.52),
     0 10px 24px -6px rgba(82, 26, 138, 0.54);
 }
+
+/* Hide non-essential floating desktop badges on small mobile screens to prevent overlapping content & CTAs */
+@media (max-width: 768px) {
+  #bmHapticWidget,
+  #bm-unified-dock {
+    display: none !important;
+  }
+}
