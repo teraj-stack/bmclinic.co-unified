@@ -360,6 +360,7 @@ export async function startHybridDictation(handlers: {
   let latestInterim = '';
   let stoppedManually = false;
   let recognitionFailed = false;
+  let startingMediaFallback = false;
   let recognitionEnded = false;
   let deliveredResult = false;
   let cleanedUp = false;
@@ -468,18 +469,43 @@ export async function startHybridDictation(handlers: {
 
   const startMediaFallback = async (): Promise<boolean> => {
     if (recorder || !navigator.mediaDevices?.getUserMedia) return Boolean(recorder);
+    if (cleanedUp || stoppedManually) return false;
+    startingMediaFallback = true;
     try {
-      mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+      // If session was stopped or cleaned up while getUserMedia was pending, release tracks immediately
+      if (cleanedUp || stoppedManually) {
+        try {
+          stream.getTracks().forEach((t) => t.stop());
+        } catch {
+          // Ignore
+        }
+        return false;
+      }
+      mediaStream = stream;
       if (typeof MediaRecorder !== 'undefined') {
-        recorder = new MediaRecorder(mediaStream);
+        const preferredMime =
+          ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(
+            (m) => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)
+          ) || '';
+        recorder = preferredMime ? new MediaRecorder(mediaStream, { mimeType: preferredMime }) : new MediaRecorder(mediaStream);
         recorder.ondataavailable = (ev) => {
           if (ev.data.size > 0) audioChunks.push(ev.data);
         };
         recorder.start(250);
         return true;
       }
+      releaseMicrophone();
     } catch {
-      // Ignore
+      releaseMicrophone();
+    } finally {
+      startingMediaFallback = false;
     }
     return false;
   };
@@ -532,11 +558,15 @@ export async function startHybridDictation(handlers: {
       recognition.onerror = (ev) => {
         if (!stoppedManually && ev.error && ev.error !== 'no-speech' && ev.error !== 'aborted') {
           recognitionFailed = true;
+          startingMediaFallback = true;
           void startMediaFallback().then((started) => {
+            if (cleanedUp || stoppedManually) return;
             if (started) {
               handlers.onInterim('Nagrywam audio (kliknij Stop po zakończeniu)...');
             } else {
+              deliveredResult = true;
               handlers.onError(`Mikrofon: ${ev.error}`);
+              finalizeSession();
             }
           });
         }
@@ -545,8 +575,8 @@ export async function startHybridDictation(handlers: {
       recognition.onend = () => {
         recognitionEnded = true;
         clearSilenceTimer();
-        // If Web Speech failed while MediaRecorder is still actively recording, keep recording until user clicks Stop
-        if (recognitionFailed && !stoppedManually && recorder && recorder.state === 'recording') {
+        // If Web Speech failed while MediaRecorder fallback is starting or actively recording, keep recording until user clicks Stop
+        if (recognitionFailed && !stoppedManually && (startingMediaFallback || (recorder && recorder.state === 'recording'))) {
           return;
         }
         finalizeSession();
