@@ -41,7 +41,7 @@
         return "url('/assets/hd_" + padded + ".webp')";
       }
     } catch (e) {}
-    return "url('/assets/sky-lobby-hero.webp')";
+    return "url('/assets/hd_091.webp')";
   }
 
   function isFirstPageHome() {

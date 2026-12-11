@@ -31,7 +31,7 @@ const BOOKING_DEPOSIT_GROSZE = 5000;
 function resolveServiceThumb(slug?: string, name?: string): string {
   const hay = `${slug || ''} ${name || ''}`.toLowerCase();
   if (hay.includes('zylaki') || hay.includes('naczyn') || hay.includes('flebolog') || hay.includes('doppler') || hay.includes('clacs')) {
-    return '/assets/hd_005.webp';
+    return '/mcml/images/pajaczki-anatomia-pelna.webp';
   }
   if (hay.includes('proktolog') || hay.includes('hemoroid') || hay.includes('szczelin') || hay.includes('anoskop')) {
     return '/assets/hd_002.webp';
@@ -39,10 +39,7 @@ function resolveServiceThumb(slug?: string, name?: string): string {
   if (hay.includes('chirurg') || hay.includes('znamion') || hay.includes('tluszczak') || hay.includes('paznok')) {
     return '/assets/hd_006.webp';
   }
-  if (hay.includes('estety') || hay.includes('laser') || hay.includes('rf') || hay.includes('hifu') || hay.includes('skór') || hay.includes('skor')) {
-    return '/assets/hd_078.webp';
-  }
-  return '/assets/sky-lobby-hero.webp';
+  return '/assets/hd_001.webp';
 }
 
 export default function BookingForm({

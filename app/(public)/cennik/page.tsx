@@ -21,7 +21,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Zapłać online &amp; Cennik Zabiegów i Konsultacji',
+  title: 'Zapłać online — Cennik Zabiegów i Konsultacji',
   description:
     'Jeden cennik zabiegów i płatności online BM Clinic — proktologia, żylaki i naczynka, chirurgia ogólna oraz zestawy pozabiegowe CML. Rezerwuj termin lub kup online przez Przelewy24.',
 };

@@ -19,7 +19,7 @@ export default function SiteFooter() {
               </div>
               <div>
                 <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)] group-hover:text-[var(--metal-gold)] transition">
-                  Zabiegi jednego dnia
+                  Zabiegi 1-Dnia
                 </h4>
                 <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
                   Szybki powrót do domu po procedurach ambulatoryjnych
@@ -80,7 +80,7 @@ export default function SiteFooter() {
                 <BujokMonogramLogo variant="dark" size="lg" showWordmark={true} />
                 <p className="site-footer-desc text-sm font-light leading-relaxed">
                   Specjalistyczna klinika chirurgii precyzyjnej w Warszawie (ul. Targowa 44). Proktologia, flebologia,
-                  chirurgia jednego dnia oraz medycyna estetyczna — lek. Jan Bujok &amp; Zespół.
+                  chirurgia 1-dnia oraz medycyna estetyczna — lek. Jan Bujok &amp; Zespół.
                 </p>
                 <div className="flex flex-wrap gap-2.5 pt-1">
                   <Link
@@ -119,7 +119,7 @@ export default function SiteFooter() {
                   <li>
                     <Link href="/uslugi/chirurgia-ogolna" className="site-footer-link flex items-center gap-2 transition">
                       <span className="led-dot-lavender h-1.5 w-1.5 rounded-full" />
-                      Chirurgia Ogólna Jednego Dnia
+                      Chirurgia Ogólna 1-Dnia
                     </Link>
                   </li>
                   <li>
@@ -217,7 +217,7 @@ export default function SiteFooter() {
                   </div>
                   <div className="site-footer-hours pt-1 text-xs">
                     <p className="font-medium text-[#f0f2f5]">Godziny przyjęć</p>
-                    <p>Poniedziałek–Piątek: 08:00–20:00</p>
+                    <p>Poniedziałek – Piątek: 08:00 – 20:00</p>
                     <p>Sobota – Niedziela: Zamknięte</p>
                   </div>
                 </div>

@@ -81,7 +81,6 @@ export const VoiceAndHandwritingModal: React.FC<VoiceAndHandwritingModalProps> =
   const [latestSavedNote, setLatestSavedNote] = useState<SavedVoiceNoteRecord | null>(null);
   const [speechActive, setSpeechActive] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const mediaStreamRef = useRef<MediaStream | null>(null);
   const speechRecognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const recordingSecondsRef = useRef<number>(0);
@@ -150,58 +149,6 @@ export const VoiceAndHandwritingModal: React.FC<VoiceAndHandwritingModalProps> =
     }
   }, [isOpen, activeTab]);
 
-  const releaseMediaResources = () => {
-    if (speechRecognitionRef.current) {
-      try {
-        speechRecognitionRef.current.stop();
-      } catch {
-        // Ignore stop error
-      }
-      speechRecognitionRef.current = null;
-    }
-    if (mediaStreamRef.current) {
-      try {
-        mediaStreamRef.current.getTracks().forEach((track) => track.stop());
-      } catch {
-        // Ignore
-      }
-      mediaStreamRef.current = null;
-    }
-    setSpeechActive(false);
-    setLiveInterimText('');
-  };
-
-  useEffect(() => {
-    if (!isOpen) {
-      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-        try {
-          mediaRecorderRef.current.onstop = null;
-          mediaRecorderRef.current.stop();
-        } catch {
-          // Ignore
-        }
-      }
-      mediaRecorderRef.current = null;
-      releaseMediaResources();
-      setIsRecording(false);
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    return () => {
-      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-        try {
-          mediaRecorderRef.current.onstop = null;
-          mediaRecorderRef.current.stop();
-        } catch {
-          // Ignore
-        }
-      }
-      mediaRecorderRef.current = null;
-      releaseMediaResources();
-    };
-  }, []);
-
   if (!isOpen) return null;
 
   const initCanvasWithSample = (drawSampleText: boolean) => {
@@ -236,38 +183,51 @@ export const VoiceAndHandwritingModal: React.FC<VoiceAndHandwritingModalProps> =
     setErrorMessage(null);
     setLatestSavedNote(null);
     setLiveInterimText('');
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setErrorMessage(
-        'Przeglądarka nie wspiera nagrywania z mikrofonu (MediaRecorder). Możesz wpisać lub wgrać plik audio poniżej.'
-      );
-      return;
-    }
-    releaseMediaResources();
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-        },
-      });
-      mediaStreamRef.current = stream;
-
-      const preferredMime =
-        ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(
-          (m) => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)
-        ) || '';
-      const recorder = preferredMime
-        ? new MediaRecorder(stream, { mimeType: preferredMime })
-        : new MediaRecorder(stream);
-
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
       audioChunksRef.current = [];
       recordingSecondsRef.current = 0;
 
-      // Avoid opening SpeechRecognition simultaneously with MediaRecorder (causes macOS/Safari/Chrome mic hardware lock).
-      // Audio is captured reliably via MediaRecorder and transcribed server-side by Gemini STT (/api/ai/transcribe-voice).
-      setSpeechActive(true);
-      setLiveInterimText('Nagrywam dźwięk z mikrofonu (kliknij Zatrzymaj po zakończeniu)...');
+      // Start live Polish SpeechRecognition alongside MediaRecorder when supported
+      const SpeechCtor =
+        (window as unknown as { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike }).SpeechRecognition ||
+        (window as unknown as { webkitSpeechRecognition?: new () => SpeechRecognitionLike }).webkitSpeechRecognition;
+
+      if (SpeechCtor) {
+        try {
+          const recognition = new SpeechCtor();
+          recognition.lang = 'pl-PL';
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.onresult = (event: SpeechRecognitionEventLike) => {
+            let finalChunk = '';
+            let interimChunk = '';
+            for (let i = event.resultIndex; i < event.results.length; i += 1) {
+              const res = event.results[i];
+              const text = res[0]?.transcript || '';
+              if (res.isFinal) finalChunk += `${text} `;
+              else interimChunk += text;
+            }
+            if (finalChunk.trim()) {
+              setVoiceNoteFallback((prev) => {
+                const next = prev.trim() ? `${prev.trim()} ${finalChunk.trim()}` : finalChunk.trim();
+                voiceTranscriptRef.current = next;
+                return next;
+              });
+            }
+            setLiveInterimText(interimChunk);
+          };
+          recognition.onerror = () => {
+            setSpeechActive(false);
+          };
+          recognition.start();
+          speechRecognitionRef.current = recognition;
+          setSpeechActive(true);
+        } catch {
+          setSpeechActive(false);
+        }
+      }
 
       recorder.ondataavailable = (event) => {
         if (event.data.size > 0) {
@@ -276,47 +236,34 @@ export const VoiceAndHandwritingModal: React.FC<VoiceAndHandwritingModalProps> =
       };
 
       recorder.onstop = async () => {
-        releaseMediaResources();
-        mediaRecorderRef.current = null;
-        const audioBlob = new Blob(audioChunksRef.current, {
-          type: recorder.mimeType || preferredMime || 'audio/webm',
-        });
+        stream.getTracks().forEach((track) => track.stop());
+        if (speechRecognitionRef.current) {
+          try {
+            speechRecognitionRef.current.stop();
+          } catch {
+            // Ignore stop error
+          }
+          speechRecognitionRef.current = null;
+        }
+        setSpeechActive(false);
+        setLiveInterimText('');
+        const audioBlob = new Blob(audioChunksRef.current, { type: recorder.mimeType || 'audio/webm' });
         await processAudioBlob(audioBlob, recordingSecondsRef.current);
       };
 
       mediaRecorderRef.current = recorder;
-      recorder.start(250);
+      recorder.start();
       setIsRecording(true);
-    } catch (err: unknown) {
-      releaseMediaResources();
-      const errName = err instanceof DOMException ? err.name : '';
-      if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
-        setErrorMessage(
-          'Przeglądarka zablokowała dostęp do mikrofonu. Kliknij ikonę kłódki/ustawień przy pasku adresu bmclinic.co i wybierz „Zezwalaj” dla Mikrofonu, a potem odśwież stronę.'
-        );
-      } else if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
-        setErrorMessage('Nie wykryto podłączonego mikrofonu w systemie. Sprawdź Ustawienia systemowe → Dźwięk → Wejście.');
-      } else if (errName === 'NotReadableError' || errName === 'TrackStartError') {
-        setErrorMessage('Mikrofon jest zajęty przez inną kartę lub aplikację. Zamknij inne aktywne połączenia głosowe i spróbuj ponownie.');
-      } else {
-        setErrorMessage(
-          'Brak dostępu do mikrofonu w bieżącym oknie przeglądarki. Możesz wpisać lub wgrać plik audio poniżej — plik zostanie zapisany na dysku.'
-        );
-      }
+    } catch {
+      setErrorMessage(
+        'Brak dostępu do mikrofonu w bieżącym oknie przeglądarki. Możesz wpisać lub wgrać plik audio poniżej — plik zostanie zapisany na dysku.'
+      );
     }
   };
 
   const stopRecording = () => {
-    const rec = mediaRecorderRef.current;
-    if (rec && rec.state !== 'inactive') {
-      try {
-        rec.stop();
-      } catch {
-        releaseMediaResources();
-      }
-      setIsRecording(false);
-    } else {
-      releaseMediaResources();
+    if (mediaRecorderRef.current && isRecording) {
+      mediaRecorderRef.current.stop();
       setIsRecording(false);
     }
   };
@@ -358,10 +305,7 @@ export const VoiceAndHandwritingModal: React.FC<VoiceAndHandwritingModalProps> =
         }),
       });
 
-      const data = await response.json().catch(() => ({}));
-      if (response.status === 401 || response.status === 403) {
-        throw new Error('Wymagane zalogowanie jako Admin lub Lekarz (/logowanie), aby uruchomić transkrypcję AI.');
-      }
+      const data = await response.json();
       if (!response.ok) {
         throw new Error(data.error || 'Nie udało się przetworzyć notatki głosowej.');
       }

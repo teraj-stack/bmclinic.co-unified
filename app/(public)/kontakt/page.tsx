@@ -103,7 +103,7 @@ export default function KontaktPage() {
                   Godziny Przyjęć
                 </div>
                 <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
-                  <p>Pon.–Pt.: 08:00–20:00</p>
+                  <p>Pon - Pt: 08:00 - 20:00</p>
                   <p>Sobota: Zamknięte</p>
                   <p>Niedziela: Zamknięte</p>
                 </div>

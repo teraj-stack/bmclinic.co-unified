@@ -113,7 +113,7 @@ export default function SiteHeader() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/prowadzenie-gojenia"
-              className="hidden sm:inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1.5 text-[12px] font-semibold text-emerald-100 transition hover:border-emerald-300/60 hover:bg-emerald-500/25"
+              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1.5 text-[12px] font-semibold text-emerald-100 transition hover:border-emerald-300/60 hover:bg-emerald-500/25"
               title="SafeHeal — Aplikacja opieki pozabiegowej BM Clinic"
             >
               <span aria-hidden="true">😊</span>
@@ -121,7 +121,7 @@ export default function SiteHeader() {
             </Link>
             <Link
               href="/strefa-pacjenta"
-              className="hidden sm:inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.05] px-2 sm:px-2.5 py-1.5 text-[12px] font-medium text-[var(--metal-steel)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--metal-chrome)]"
+              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.05] px-2 sm:px-2.5 py-1.5 text-[12px] font-medium text-[var(--metal-steel)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--metal-chrome)]"
               aria-label="Strefa Pacjenta"
             >
               <span className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]" aria-hidden>

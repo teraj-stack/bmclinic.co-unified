@@ -59,7 +59,7 @@ const WELCOME_SPECS = [
   },
   {
     id: 'chirurgia',
-    badge: 'Powitanie · Chirurgia jednego dnia',
+    badge: 'Powitanie · Chirurgia 1-dnia',
     recipient: 'pacjent@bmclinic.co',
     recipientName: 'Pacjencie',
     accountScope: 'patient' as const,
