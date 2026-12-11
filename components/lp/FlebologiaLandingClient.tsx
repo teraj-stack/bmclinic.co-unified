@@ -195,6 +195,7 @@ export default function FlebologiaLandingClient() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
+              data-motion-toggle="true"
               onClick={() => setStaticMode((v) => !v)}
               aria-pressed={staticMode}
               className="min-h-[44px] rounded-xl border border-[#b9c0ea] bg-[#f5f7ff] px-3.5 py-2 text-xs font-semibold text-[#19183e] cursor-pointer"

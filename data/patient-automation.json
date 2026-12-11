@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T20:15:01.766Z",
+  "updatedAt": "2026-12-11T08:02:19.085Z",
   "otpChallenges": [
     {
       "id": "otp-65335af4",
@@ -14,6 +14,13 @@
     }
   ],
   "funnelEvents": [
+    {
+      "id": "ev-44940d0e",
+      "step": "view_portal",
+      "mode": "sms_otp",
+      "accountScope": "patient",
+      "createdAt": "2026-12-11T08:02:19.085Z"
+    },
     {
       "id": "ev-9dc43716",
       "step": "view_portal",

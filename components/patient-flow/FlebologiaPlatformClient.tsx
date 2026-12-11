@@ -334,6 +334,7 @@ export default function FlebologiaPlatformClient({
           </div>
           <button
             type="button"
+            data-motion-toggle="true"
             onClick={() => setStaticMode((s) => !s)}
             aria-pressed={staticMode}
             className="min-h-[40px] shrink-0 rounded-xl border border-[#2d3069]/35 bg-[#f4f5ff] px-3.5 py-1.5 text-xs font-semibold text-[#19183e] hover:bg-[#e7e9ff] cursor-pointer"
