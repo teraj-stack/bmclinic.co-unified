@@ -98,7 +98,7 @@ export default function ProktologiaDlaKierowcowPage() {
             </div>
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="h-4 w-4 shrink-0 text-amber-300" />
-              <span>Kwalifikacja i zabieg u dr. Jana Bujoka</span>
+              <span>Kwalifikacja i zabieg u dr Jana Bujoka</span>
             </div>
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" />

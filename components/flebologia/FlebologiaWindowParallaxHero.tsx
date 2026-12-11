@@ -31,6 +31,11 @@ export default function FlebologiaWindowParallaxHero({
     const tick = () => {
       rafId = 0;
       if (!skyImgRef.current) return;
+      const isStatic = skyImgRef.current.closest('[data-static-motion="true"]') !== null;
+      if (isStatic) {
+        skyImgRef.current.setAttribute('transform', 'translate(0,0)');
+        return;
+      }
       const y = Math.max(0, Math.min(window.scrollY, 900));
       const skyShift = Math.min(36, y * 0.05);
       // Pure vertical scroll translation — vertical window mullions stay perfectly aligned
@@ -43,8 +48,17 @@ export default function FlebologiaWindowParallaxHero({
 
     tick();
     window.addEventListener('scroll', onScroll, { passive: true });
+    const staticRoot = skyImgRef.current?.closest('[data-static-motion]');
+    const observer =
+      staticRoot && typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(() => tick())
+        : null;
+    if (observer && staticRoot) {
+      observer.observe(staticRoot, { attributes: true, attributeFilter: ['data-static-motion'] });
+    }
     return () => {
       window.removeEventListener('scroll', onScroll);
+      observer?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);

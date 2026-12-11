@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:52:15.278Z",
+  "updatedAt": "2026-12-11T07:14:21.748Z",
   "paths": {
     "/logowanie": {
       "path": "/logowanie",
@@ -185,21 +185,21 @@
       "path": "/proktologia",
       "specialty": "proktologia",
       "stage": "blog",
-      "visits": 3,
-      "clicks": 3,
+      "visits": 6,
+      "clicks": 7,
       "ctaClicks": 1,
-      "totalDwellSec": 549,
-      "totalAttentionSec": 460,
-      "totalScrollPct": 281,
-      "totalExitSec": 227,
-      "exitCount": 1,
+      "totalDwellSec": 4685,
+      "totalAttentionSec": 471,
+      "totalScrollPct": 311,
+      "totalExitSec": 4363,
+      "exitCount": 4,
       "devices": {
         "MOBILE": 0,
-        "DESKTOP": 3,
+        "DESKTOP": 6,
         "TABLET": 0
       },
       "ignoredCounts": {},
-      "lastSeenAt": "2026-12-11T05:40:35.455Z"
+      "lastSeenAt": "2026-12-11T06:33:51.432Z"
     },
     "/rezerwacja": {
       "path": "/rezerwacja",
@@ -225,41 +225,41 @@
       "path": "/uslugi/zylaki-naczynka",
       "specialty": "flebologia",
       "stage": "blog",
-      "visits": 2,
-      "clicks": 2,
+      "visits": 3,
+      "clicks": 3,
       "ctaClicks": 0,
-      "totalDwellSec": 50,
-      "totalAttentionSec": 47,
-      "totalScrollPct": 56,
-      "totalExitSec": 50,
-      "exitCount": 2,
+      "totalDwellSec": 56,
+      "totalAttentionSec": 53,
+      "totalScrollPct": 63,
+      "totalExitSec": 56,
+      "exitCount": 3,
       "devices": {
         "MOBILE": 0,
-        "DESKTOP": 2,
+        "DESKTOP": 3,
         "TABLET": 0
       },
       "ignoredCounts": {},
-      "lastSeenAt": "2026-12-11T05:41:34.515Z"
+      "lastSeenAt": "2026-12-11T06:17:25.243Z"
     },
     "/lp/proktologia": {
       "path": "/lp/proktologia",
       "specialty": "proktologia",
       "stage": "landing_pages",
-      "visits": 1,
-      "clicks": 5,
+      "visits": 5,
+      "clicks": 6,
       "ctaClicks": 0,
-      "totalDwellSec": 1160,
-      "totalAttentionSec": 17,
-      "totalScrollPct": 0,
-      "totalExitSec": 1160,
-      "exitCount": 1,
+      "totalDwellSec": 14261,
+      "totalAttentionSec": 72,
+      "totalScrollPct": 81,
+      "totalExitSec": 14261,
+      "exitCount": 5,
       "devices": {
         "MOBILE": 0,
-        "DESKTOP": 1,
+        "DESKTOP": 5,
         "TABLET": 0
       },
       "ignoredCounts": {},
-      "lastSeenAt": "2026-12-11T05:44:20.174Z"
+      "lastSeenAt": "2026-12-11T07:14:17.859Z"
     },
     "/lp/proktologia/objawy": {
       "path": "/lp/proktologia/objawy",
@@ -305,21 +305,81 @@
       "path": "/proktologia/objawy",
       "specialty": "proktologia",
       "stage": "blog",
-      "visits": 3,
-      "clicks": 10,
+      "visits": 5,
+      "clicks": 11,
       "ctaClicks": 0,
-      "totalDwellSec": 397,
-      "totalAttentionSec": 397,
+      "totalDwellSec": 4154,
+      "totalAttentionSec": 1179,
       "totalScrollPct": 91,
-      "totalExitSec": 397,
-      "exitCount": 3,
+      "totalExitSec": 4154,
+      "exitCount": 5,
       "devices": {
         "MOBILE": 0,
-        "DESKTOP": 3,
+        "DESKTOP": 5,
         "TABLET": 0
       },
       "ignoredCounts": {},
-      "lastSeenAt": "2026-12-11T05:52:15.278Z"
+      "lastSeenAt": "2026-12-11T07:14:13.645Z"
+    },
+    "/flebologia/objawy": {
+      "path": "/flebologia/objawy",
+      "specialty": "flebologia",
+      "stage": "blog",
+      "visits": 2,
+      "clicks": 25,
+      "ctaClicks": 0,
+      "totalDwellSec": 3283,
+      "totalAttentionSec": 535,
+      "totalScrollPct": 116,
+      "totalExitSec": 3017,
+      "exitCount": 1,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 2,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T07:14:11.684Z"
+    },
+    "/flebologia": {
+      "path": "/flebologia",
+      "specialty": "flebologia",
+      "stage": "blog",
+      "visits": 7,
+      "clicks": 31,
+      "ctaClicks": 0,
+      "totalDwellSec": 8866,
+      "totalAttentionSec": 2737,
+      "totalScrollPct": 532,
+      "totalExitSec": 8866,
+      "exitCount": 7,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 7,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T07:14:21.748Z"
+    },
+    "/sklep/koszyk": {
+      "path": "/sklep/koszyk",
+      "specialty": "inne",
+      "stage": "sklep",
+      "visits": 1,
+      "clicks": 1,
+      "ctaClicks": 0,
+      "totalDwellSec": 407,
+      "totalAttentionSec": 402,
+      "totalScrollPct": 100,
+      "totalExitSec": 407,
+      "exitCount": 1,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 1,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T06:41:29.369Z"
     }
   },
   "transitions": {
@@ -338,13 +398,18 @@
     "/uslugi/chirurgia-ogolna -> /proktologia": 1,
     "/proktologia -> /rezerwacja": 1,
     "/rezerwacja -> /proktologia": 2,
-    "/proktologia -> /uslugi/zylaki-naczynka": 2
+    "/proktologia -> /uslugi/zylaki-naczynka": 2,
+    "/flebologia/objawy -> /uslugi/zylaki-naczynka": 1,
+    "/proktologia -> /flebologia": 5,
+    "/proktologia -> /sklep/koszyk": 1,
+    "/flebologia/objawy -> /flebologia": 1
   },
   "stageTransitions": {
     "blog -> cennik": 1,
     "cennik -> blog": 2,
     "blog -> rezerwacja": 2,
     "rezerwacja -> cennik": 1,
-    "rezerwacja -> blog": 2
+    "rezerwacja -> blog": 2,
+    "blog -> sklep": 1
   }
 }

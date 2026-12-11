@@ -339,7 +339,7 @@ export default function PreOpDocumentPortalClient({
                   type="text"
                   value={questionsForDoctor}
                   onChange={(e) => setQuestionsForDoctor(e.target.value)}
-                  placeholder="Opcjonalne pytanie do dr. Jana Bujoka"
+                  placeholder="Opcjonalne pytanie do dr Jana Bujoka"
                   className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-indigo-700 focus:outline-none"
                 />
               </label>

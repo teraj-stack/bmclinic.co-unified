@@ -683,7 +683,7 @@ export const VoiceAndHandwritingModal: React.FC<VoiceAndHandwritingModalProps> =
                   rows={3}
                   value={voiceNoteFallback}
                   onChange={(e) => setVoiceNoteFallback(e.target.value)}
-                  placeholder="Kliknij 'Rozpocznij Nagrywanie' aby nagrać głos i zapisać plik audio na dysku, albo wpisz treść notatki..."
+                  placeholder="Kliknij „Rozpocznij nagrywanie”, aby nagrać głos i zapisać plik audio na dysku, albo wpisz treść notatki..."
                   className="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>

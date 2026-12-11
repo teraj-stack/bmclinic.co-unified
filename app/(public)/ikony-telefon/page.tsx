@@ -11,7 +11,7 @@ const ICON_OPTIONS = [
   { id: 'estetyka', badge: '💐', title: 'Gojenie · Estetyka', desc: 'Bukiet kwiatów + przypomnienie kremu i SPF 50+', png: '/phone-icons/estetyka.png' },
   { id: 'myskincode', badge: '📱', title: 'MySkinCode CDSS', desc: 'Diagnostyka 3-parametrowa skóry i kamera', png: '/phone-icons/myskincode.png' },
   { id: 'vault', badge: '🏛️', title: 'Chronos Vault', desc: 'Kalendarz tygodniowy, notatki głosowe i zadania', png: '/phone-icons/vault.png' },
-  { id: 'admin', badge: '🔐', title: 'Panel Admina BM Clinic', desc: 'Szybki skrót dla dr. Jana Bujoka i Milenki', png: '/phone-icons/admin.png' },
+  { id: 'admin', badge: '🔐', title: 'Panel Admina BM Clinic', desc: 'Szybki skrót dla dr Jana Bujoka i Milenki', png: '/phone-icons/admin.png' },
 ];
 
 export default function PhoneIconPackInstallerPage() {
