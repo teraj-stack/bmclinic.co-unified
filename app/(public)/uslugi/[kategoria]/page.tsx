@@ -7,6 +7,7 @@ import AddToCartButton from '@/components/cart/AddToCartButton';
 import MobileCartPreview from '@/components/cart/MobileCartPreview';
 import ProktologiaSymptomExperience from '@/components/proktologia/ProktologiaSymptomExperience';
 import ProktologiaMcmlShowcase from '@/components/proktologia/ProktologiaMcmlShowcase';
+import ProktologiaFullPage from '@/components/proktologia/ProktologiaFullPage';
 import FlebologiaMcmlShowcase from '@/components/flebologia/FlebologiaMcmlShowcase';
 import FlebologiaPlatformClient from '@/components/patient-flow/FlebologiaPlatformClient';
 import FlebologiaServiceShowcase from '@/components/flebologia/FlebologiaServiceShowcase';
@@ -323,6 +324,10 @@ export default async function KategoriaPage({ params }: Props) {
   const isProk = kategoria === 'proktologia';
   const isFleb = kategoria === 'zylaki-naczynka';
   const isChir = kategoria === 'chirurgia-ogolna';
+
+  if (isProk) {
+    return <ProktologiaFullPage services={services} />;
+  }
 
   if (isChir) {
     return (

@@ -1,17 +1,257 @@
 {
-  "updatedAt": "2026-12-10T23:24:05.437Z",
+  "updatedAt": "2026-12-11T05:52:15.278Z",
   "paths": {
     "/logowanie": {
       "path": "/logowanie",
       "specialty": "inne",
       "stage": "inne",
+      "visits": 2,
+      "clicks": 1,
+      "ctaClicks": 0,
+      "totalDwellSec": 998,
+      "totalAttentionSec": 21,
+      "totalScrollPct": 0,
+      "totalExitSec": 998,
+      "exitCount": 2,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 2,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-10T23:40:34.762Z"
+    },
+    "/uslugi/proktologia": {
+      "path": "/uslugi/proktologia",
+      "specialty": "proktologia",
+      "stage": "blog",
+      "visits": 5,
+      "clicks": 17,
+      "ctaClicks": 4,
+      "totalDwellSec": 1010,
+      "totalAttentionSec": 708,
+      "totalScrollPct": 243,
+      "totalExitSec": 0,
+      "exitCount": 0,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 5,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:29:51.243Z"
+    },
+    "/blog/proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa": {
+      "path": "/blog/proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa",
+      "specialty": "proktologia",
+      "stage": "blog",
+      "visits": 2,
+      "clicks": 0,
+      "ctaClicks": 0,
+      "totalDwellSec": 32,
+      "totalAttentionSec": 32,
+      "totalScrollPct": 0,
+      "totalExitSec": 0,
+      "exitCount": 0,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 2,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:26:03.944Z"
+    },
+    "/blog/proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt": {
+      "path": "/blog/proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt",
+      "specialty": "proktologia",
+      "stage": "blog",
+      "visits": 1,
+      "clicks": 0,
+      "ctaClicks": 0,
+      "totalDwellSec": 4,
+      "totalAttentionSec": 4,
+      "totalScrollPct": 0,
+      "totalExitSec": 0,
+      "exitCount": 0,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 1,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:23:02.400Z"
+    },
+    "/blog/proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik": {
+      "path": "/blog/proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik",
+      "specialty": "proktologia",
+      "stage": "blog",
+      "visits": 1,
+      "clicks": 0,
+      "ctaClicks": 0,
+      "totalDwellSec": 5,
+      "totalAttentionSec": 5,
+      "totalScrollPct": 0,
+      "totalExitSec": 0,
+      "exitCount": 0,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 1,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:23:08.889Z"
+    },
+    "/cennik": {
+      "path": "/cennik",
+      "specialty": "inne",
+      "stage": "cennik",
+      "visits": 2,
+      "clicks": 2,
+      "ctaClicks": 0,
+      "totalDwellSec": 2,
+      "totalAttentionSec": 2,
+      "totalScrollPct": 0,
+      "totalExitSec": 0,
+      "exitCount": 0,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 2,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:29:57.445Z"
+    },
+    "/medycyna-estetyczna": {
+      "path": "/medycyna-estetyczna",
+      "specialty": "estetyka",
+      "stage": "blog",
+      "visits": 2,
+      "clicks": 2,
+      "ctaClicks": 0,
+      "totalDwellSec": 14,
+      "totalAttentionSec": 14,
+      "totalScrollPct": 100,
+      "totalExitSec": 13,
+      "exitCount": 1,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 2,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:30:12.415Z"
+    },
+    "/kontakt": {
+      "path": "/kontakt",
+      "specialty": "inne",
+      "stage": "rezerwacja",
+      "visits": 1,
+      "clicks": 1,
+      "ctaClicks": 1,
+      "totalDwellSec": 2,
+      "totalAttentionSec": 2,
+      "totalScrollPct": 0,
+      "totalExitSec": 0,
+      "exitCount": 0,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 1,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:29:56.036Z"
+    },
+    "/uslugi/chirurgia-ogolna": {
+      "path": "/uslugi/chirurgia-ogolna",
+      "specialty": "chirurgia",
+      "stage": "blog",
       "visits": 1,
       "clicks": 1,
       "ctaClicks": 0,
-      "totalDwellSec": 21,
-      "totalAttentionSec": 19,
+      "totalDwellSec": 2,
+      "totalAttentionSec": 2,
       "totalScrollPct": 0,
-      "totalExitSec": 21,
+      "totalExitSec": 0,
+      "exitCount": 0,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 1,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:29:58.846Z"
+    },
+    "/proktologia": {
+      "path": "/proktologia",
+      "specialty": "proktologia",
+      "stage": "blog",
+      "visits": 3,
+      "clicks": 3,
+      "ctaClicks": 1,
+      "totalDwellSec": 549,
+      "totalAttentionSec": 460,
+      "totalScrollPct": 281,
+      "totalExitSec": 227,
+      "exitCount": 1,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 3,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:40:35.455Z"
+    },
+    "/rezerwacja": {
+      "path": "/rezerwacja",
+      "specialty": "inne",
+      "stage": "rezerwacja",
+      "visits": 1,
+      "clicks": 0,
+      "ctaClicks": 0,
+      "totalDwellSec": 16,
+      "totalAttentionSec": 16,
+      "totalScrollPct": 0,
+      "totalExitSec": 0,
+      "exitCount": 0,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 1,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:36:28.531Z"
+    },
+    "/uslugi/zylaki-naczynka": {
+      "path": "/uslugi/zylaki-naczynka",
+      "specialty": "flebologia",
+      "stage": "blog",
+      "visits": 2,
+      "clicks": 2,
+      "ctaClicks": 0,
+      "totalDwellSec": 50,
+      "totalAttentionSec": 47,
+      "totalScrollPct": 56,
+      "totalExitSec": 50,
+      "exitCount": 2,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 2,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:41:34.515Z"
+    },
+    "/lp/proktologia": {
+      "path": "/lp/proktologia",
+      "specialty": "proktologia",
+      "stage": "landing_pages",
+      "visits": 1,
+      "clicks": 5,
+      "ctaClicks": 0,
+      "totalDwellSec": 1160,
+      "totalAttentionSec": 17,
+      "totalScrollPct": 0,
+      "totalExitSec": 1160,
       "exitCount": 1,
       "devices": {
         "MOBILE": 0,
@@ -19,9 +259,92 @@
         "TABLET": 0
       },
       "ignoredCounts": {},
-      "lastSeenAt": "2026-12-10T23:24:05.437Z"
+      "lastSeenAt": "2026-12-11T05:44:20.174Z"
+    },
+    "/lp/proktologia/objawy": {
+      "path": "/lp/proktologia/objawy",
+      "specialty": "proktologia",
+      "stage": "landing_pages",
+      "visits": 1,
+      "clicks": 0,
+      "ctaClicks": 0,
+      "totalDwellSec": 8,
+      "totalAttentionSec": 8,
+      "totalScrollPct": 0,
+      "totalExitSec": 8,
+      "exitCount": 1,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 1,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:44:28.724Z"
+    },
+    "/e-wizyty": {
+      "path": "/e-wizyty",
+      "specialty": "inne",
+      "stage": "rezerwacja",
+      "visits": 1,
+      "clicks": 0,
+      "ctaClicks": 0,
+      "totalDwellSec": 4,
+      "totalAttentionSec": 4,
+      "totalScrollPct": 0,
+      "totalExitSec": 4,
+      "exitCount": 1,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 1,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:44:51.940Z"
+    },
+    "/proktologia/objawy": {
+      "path": "/proktologia/objawy",
+      "specialty": "proktologia",
+      "stage": "blog",
+      "visits": 3,
+      "clicks": 10,
+      "ctaClicks": 0,
+      "totalDwellSec": 397,
+      "totalAttentionSec": 397,
+      "totalScrollPct": 91,
+      "totalExitSec": 397,
+      "exitCount": 3,
+      "devices": {
+        "MOBILE": 0,
+        "DESKTOP": 3,
+        "TABLET": 0
+      },
+      "ignoredCounts": {},
+      "lastSeenAt": "2026-12-11T05:52:15.278Z"
     }
   },
-  "transitions": {},
-  "stageTransitions": {}
+  "transitions": {
+    "/uslugi/proktologia -> /blog/proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa": 2,
+    "/blog/proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa -> /uslugi/proktologia": 2,
+    "/uslugi/proktologia -> /blog/proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt": 1,
+    "/blog/proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt -> /uslugi/proktologia": 1,
+    "/uslugi/proktologia -> /blog/proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik": 1,
+    "/blog/proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik -> /uslugi/proktologia": 1,
+    "/uslugi/proktologia -> /cennik": 1,
+    "/cennik -> /medycyna-estetyczna": 1,
+    "/medycyna-estetyczna -> /kontakt": 1,
+    "/kontakt -> /cennik": 1,
+    "/cennik -> /uslugi/chirurgia-ogolna": 1,
+    "/uslugi/chirurgia-ogolna -> /medycyna-estetyczna": 1,
+    "/uslugi/chirurgia-ogolna -> /proktologia": 1,
+    "/proktologia -> /rezerwacja": 1,
+    "/rezerwacja -> /proktologia": 2,
+    "/proktologia -> /uslugi/zylaki-naczynka": 2
+  },
+  "stageTransitions": {
+    "blog -> cennik": 1,
+    "cennik -> blog": 2,
+    "blog -> rezerwacja": 2,
+    "rezerwacja -> cennik": 1,
+    "rezerwacja -> blog": 2
+  }
 }

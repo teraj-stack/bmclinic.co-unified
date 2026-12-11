@@ -1,5 +1,14 @@
-import { redirect } from 'next/navigation';
+import type { Metadata } from 'next';
+import { getServicesByCategory } from '@/lib/servicesCatalog';
+import ProktologiaFullPage from '@/components/proktologia/ProktologiaFullPage';
 
-export default function ProktologiaRedirectPage() {
-  redirect('/uslugi/proktologia');
+export const metadata: Metadata = {
+  title: 'Proktologia — BM Clinic Warszawa | Dr Jan Bujok',
+  description:
+    'Poradnia proktologiczna w Warszawie (ul. Targowa 44): spokojna konsultacja, anoskopia, rektoskopia, laserowe leczenie hemoroidów (LHP), przetoki (FiLaC), torbieli włosowej (SiLaC) i szczeliny odbytu.',
+};
+
+export default async function ProktologiaPage() {
+  const services = await getServicesByCategory('proktologia');
+  return <ProktologiaFullPage services={services} />;
 }

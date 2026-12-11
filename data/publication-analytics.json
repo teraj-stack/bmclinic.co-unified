@@ -1,5 +1,33 @@
 {
-  "updatedAt": "2026-12-08T00:55:00.000Z",
-  "articles": {},
+  "updatedAt": "2026-12-11T05:25:34.370Z",
+  "articles": {
+    "proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa": {
+      "slug": "proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa",
+      "views": 4,
+      "uniqueReads": 4,
+      "ctaClicks": 0,
+      "bookingTransitions": 0,
+      "updatedCount": 0,
+      "lastViewedAt": "2026-12-11T05:25:34.370Z"
+    },
+    "proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt": {
+      "slug": "proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt",
+      "views": 2,
+      "uniqueReads": 2,
+      "ctaClicks": 0,
+      "bookingTransitions": 0,
+      "updatedCount": 0,
+      "lastViewedAt": "2026-12-11T05:22:58.010Z"
+    },
+    "proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik": {
+      "slug": "proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik",
+      "views": 2,
+      "uniqueReads": 2,
+      "ctaClicks": 0,
+      "bookingTransitions": 0,
+      "updatedCount": 0,
+      "lastViewedAt": "2026-12-11T05:23:04.146Z"
+    }
+  },
   "customKeywords": []
 }
