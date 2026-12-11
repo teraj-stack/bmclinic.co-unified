@@ -109,12 +109,7 @@ const LASER_PROTOCOLS = [
 export default function ProktologiaFullPage({ services }: { services: CatalogService[] }) {
   void services;
   return (
-    <div
-      className="min-h-screen text-[#e6f3f4]"
-      style={{
-        background: 'radial-gradient(ellipse 85% 55% at 50% 0%, #174b57 0%, #0f3640 45%, #09242c 100%)',
-      }}
-    >
+    <div className="relative z-[2] min-h-screen bg-transparent text-[#e6f3f4]">
       <style>{`
         .silk-card-3d {
           background: linear-gradient(155deg, rgba(35, 92, 104, 0.44) 0%, rgba(17, 56, 66, 0.72) 52%, rgba(11, 40, 48, 0.88) 100%);
@@ -175,7 +170,7 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11,40,48,0.18) 0%, rgba(11,40,48,0.36) 52%, rgba(14,52,62,0.90) 90%, #113c47 100%)',
+              'linear-gradient(180deg, rgba(11,40,48,0.18) 0%, rgba(11,40,48,0.36) 52%, rgba(8,31,38,0.88) 88%, rgba(8,31,38,0) 100%)',
           }}
         />
 

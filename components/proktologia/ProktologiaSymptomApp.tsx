@@ -175,10 +175,10 @@ export default function ProktologiaSymptomApp() {
 
   return (
     <div
-      className="min-h-screen text-[#e8f8f7] relative overflow-x-hidden"
+      className="relative z-[2] min-h-screen text-[#e8f8f7] overflow-x-hidden"
       style={{
         background:
-          'radial-gradient(ellipse 75% 45% at 50% 18%, rgba(20, 128, 122, 0.28) 0%, rgba(5, 30, 36, 0.96) 52%, #020e12 100%)',
+          'radial-gradient(ellipse 75% 45% at 50% 18%, rgba(20, 128, 122, 0.24) 0%, rgba(5, 30, 36, 0.45) 58%, transparent 100%)',
       }}
     >
       <style>{`

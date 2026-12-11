@@ -55,22 +55,15 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
     };
   }
 
-  if (path.startsWith('/lp/flebologia')) {
-    return {
-      id: 'flebologia-deep',
-      svgUrl: "url('/brand/parallax/facets-flebologia-deep.svg?v=9')",
-      baseColor: '#202556',
-    };
-  }
-
   if (
+    path.startsWith('/lp/flebologia') ||
     path.startsWith('/flebologia') ||
     path.startsWith('/uslugi/zylaki-naczynka')
   ) {
     return {
-      id: 'flebologia-lavender',
-      svgUrl: "url('/brand/parallax/facets-flebologia-lavender.svg?v=8')",
-      baseColor: '#ebe7fe',
+      id: 'flebologia-deep',
+      svgUrl: "url('/brand/parallax/facets-flebologia-deep.svg?v=9')",
+      baseColor: '#202556',
     };
   }
 

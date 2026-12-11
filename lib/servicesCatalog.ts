@@ -310,7 +310,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     slug: 'e-wizyta-flebologiczna',
     categorySlug: 'zylaki-naczynka',
     name: 'Teleporada flebologiczna z omówieniem USG Doppler',
-    priceGrosze: 30000,
+    priceGrosze: 40000,
     durationMin: 20,
     seoSummary:
       'Teleporada przy ciężkości i obrzękach nóg, szczegółowe omówienie wyniku USG Doppler, dobór kompresjoterapii oraz planu leczenia żył (EVLT / CLaCS / skleroterapia).',

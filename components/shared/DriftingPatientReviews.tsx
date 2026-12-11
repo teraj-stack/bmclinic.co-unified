@@ -67,7 +67,7 @@ interface DriftingPatientReviewsProps {
   specialty?: 'proktologia' | 'flebologia' | 'chirurgia' | 'estetyka' | 'all';
   title?: string;
   subtitle?: string;
-  accent?: 'emerald' | 'silk' | 'gold';
+  accent?: 'emerald' | 'silk' | 'lavender' | 'gold';
 }
 
 export default function DriftingPatientReviews({
@@ -77,6 +77,7 @@ export default function DriftingPatientReviews({
   accent = 'gold',
 }: DriftingPatientReviewsProps) {
   const isSilk = accent === 'silk';
+  const isLavender = accent === 'lavender';
   const isEmerald = accent === 'emerald';
   // Prioritize matching specialty first, followed by remaining reviews for rich continuous drift
   const ordered =
@@ -130,7 +131,9 @@ export default function DriftingPatientReviews({
         <div className="space-y-2 max-w-2xl">
           <div
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${
-              isSilk
+              isLavender
+                ? 'border-[#c4b5fd]/35 bg-[#8b5cf6]/20 text-[#e4dcff]'
+                : isSilk
                 ? 'border-[#bce2e5]/30 bg-white/8 text-[#d5eef0]'
                 : isEmerald
                 ? 'border-[#8cf7e8]/35 bg-[#2ee6b5]/10 text-[#98efe4]'
@@ -143,7 +146,7 @@ export default function DriftingPatientReviews({
           <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white">
             {title}
           </h2>
-          <p className={`text-sm sm:text-base leading-relaxed ${isSilk ? 'text-[#bddde0]' : isEmerald ? 'text-[#b4ded7]' : 'text-slate-300'}`}>
+          <p className={`text-sm sm:text-base leading-relaxed ${isLavender ? 'text-[#d5d2f8]' : isSilk ? 'text-[#bddde0]' : isEmerald ? 'text-[#b4ded7]' : 'text-slate-300'}`}>
             {subtitle}
           </p>
         </div>
@@ -153,7 +156,9 @@ export default function DriftingPatientReviews({
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold transition ${
-            isSilk
+            isLavender
+              ? 'border-[#d8e0ff]/45 bg-black/30 text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.72),inset_0_-1.5px_2px_rgba(218,226,255,0.35)] hover:border-white/85'
+              : isSilk
               ? 'border-[#bce2e5]/30 bg-white/8 text-[#e2f3f4] backdrop-blur-md hover:bg-white/14'
               : isEmerald
               ? 'border-[#8cf7e8]/35 bg-[#082128]/80 text-[#98efe4] hover:bg-[#0d333d]'
@@ -169,7 +174,9 @@ export default function DriftingPatientReviews({
         <div
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-28"
           style={{
-            background: isSilk
+            background: isLavender
+              ? 'linear-gradient(to right, rgba(32,37,86,0.92), transparent)'
+              : isSilk
               ? 'linear-gradient(to right, rgba(11,40,48,0.96), transparent)'
               : isEmerald
               ? 'linear-gradient(to right, rgba(4,20,19,0.96), transparent)'
@@ -179,7 +186,9 @@ export default function DriftingPatientReviews({
         <div
           className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-28"
           style={{
-            background: isSilk
+            background: isLavender
+              ? 'linear-gradient(to left, rgba(32,37,86,0.92), transparent)'
+              : isSilk
               ? 'linear-gradient(to left, rgba(11,40,48,0.96), transparent)'
               : isEmerald
               ? 'linear-gradient(to left, rgba(4,20,19,0.96), transparent)'
@@ -200,36 +209,44 @@ export default function DriftingPatientReviews({
                 animationDuration: `${durations[idx % durations.length]}s`,
                 animationDelay: `${delays[idx % delays.length]}s`,
               }}
-              className={`bm-drift-card w-[310px] sm:w-[370px] shrink-0 rounded-3xl border p-6 backdrop-blur-md shadow-[0_16px_36px_-14px_rgba(4,18,22,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] flex flex-col justify-between gap-4 transition ${
-                isSilk
-                  ? 'border-[#bce2e5]/24 bg-gradient-to-br from-[#194c58]/65 via-[#113943]/80 to-[#0c2c34]/90 hover:border-[#cdecef]/45'
+              className={`bm-drift-card w-[310px] sm:w-[370px] shrink-0 rounded-3xl border p-6 flex flex-col justify-between gap-4 transition ${
+                isLavender
+                  ? 'border-[#dce2ff]/48 bg-black/30 shadow-[inset_0_2px_0_rgba(255,255,255,0.78),inset_0_-2px_2px_rgba(218,226,255,0.38),0_18px_38px_-14px_rgba(8,10,34,0.65)] hover:border-white/85'
+                  : isSilk
+                  ? 'backdrop-blur-md border-[#bce2e5]/24 bg-gradient-to-br from-[#194c58]/65 via-[#113943]/80 to-[#0c2c34]/90 shadow-[0_16px_36px_-14px_rgba(4,18,22,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] hover:border-[#cdecef]/45'
                   : isEmerald
-                  ? 'border-[#8cf7e8]/25 bg-gradient-to-br from-[#0d333d]/80 via-[#082128]/90 to-[#041318] hover:border-[#2ee6b5]/55'
-                  : 'border-amber-200/20 bg-slate-900/80 hover:border-amber-300/45'
+                  ? 'backdrop-blur-md border-[#8cf7e8]/25 bg-gradient-to-br from-[#0d333d]/80 via-[#082128]/90 to-[#041318] shadow-[0_16px_36px_-14px_rgba(4,18,22,0.55)] hover:border-[#2ee6b5]/55'
+                  : 'backdrop-blur-md border-amber-200/20 bg-slate-900/80 shadow-[0_16px_36px_-14px_rgba(4,18,22,0.55)] hover:border-amber-300/45'
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div
-                    className={`flex items-center gap-0.5 ${isSilk ? 'text-[#bfe4e7]' : isEmerald ? 'text-[#2ee6b5]' : 'text-amber-300'}`}
+                    className={`flex items-center gap-0.5 ${isLavender ? 'text-[#c4b5fd]' : isSilk ? 'text-[#bfe4e7]' : isEmerald ? 'text-[#2ee6b5]' : 'text-amber-300'}`}
                     aria-label="5 na 5 gwiazdek"
                   >
                     {[0, 1, 2, 3, 4].map((s) => (
                       <Star
                         key={s}
-                        className={`h-4 w-4 ${isSilk ? 'fill-[#bfe4e7] text-[#bfe4e7]' : isEmerald ? 'fill-[#2ee6b5] text-[#2ee6b5]' : 'fill-amber-300 text-amber-300'}`}
+                        className={`h-4 w-4 ${isLavender ? 'fill-[#c4b5fd] text-[#c4b5fd]' : isSilk ? 'fill-[#bfe4e7] text-[#bfe4e7]' : isEmerald ? 'fill-[#2ee6b5] text-[#2ee6b5]' : 'fill-amber-300 text-amber-300'}`}
                       />
                     ))}
                   </div>
-                  <span className="rounded-full bg-white/8 border border-[#bce2e5]/25 px-2.5 py-0.5 text-[11px] font-medium text-[#d5eef0]">
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                      isLavender
+                        ? 'bg-[#8b5cf6]/20 border-[#c4b5fd]/35 text-[#e4dcff]'
+                        : 'bg-white/8 border-[#bce2e5]/25 text-[#d5eef0]'
+                    }`}
+                  >
                     {review.specialty}
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-[#e8f5f6]">„{review.text}”</p>
+                <p className={`text-sm leading-relaxed ${isLavender ? 'text-[#eceaff]' : 'text-[#e8f5f6]'}`}>„{review.text}”</p>
               </div>
 
-              <div className="border-t border-[#bce2e5]/15 pt-3 flex items-center justify-between text-xs text-[#9ec9cd]">
-                <span className={`font-semibold ${isSilk ? 'text-white' : isEmerald ? 'text-[#bafbf2]' : 'text-amber-100'}`}>{review.author}</span>
+              <div className={`border-t pt-3 flex items-center justify-between text-xs ${isLavender ? 'border-white/15 text-[#c8c4f4]' : 'border-[#bce2e5]/15 text-[#9ec9cd]'}`}>
+                <span className={`font-semibold ${isLavender ? 'text-white' : isSilk ? 'text-white' : isEmerald ? 'text-[#bafbf2]' : 'text-amber-100'}`}>{review.author}</span>
                 <span>{review.source}</span>
               </div>
             </article>
