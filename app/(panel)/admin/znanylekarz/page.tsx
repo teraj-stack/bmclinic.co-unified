@@ -25,7 +25,7 @@ export default function AdminZnanyLekarzPage() {
 
   const [enabled, setEnabled] = useState(true);
   const [zlProfileUrl, setZlProfileUrl] = useState('');
-  const [doctorSlug, setDoctorSlug] = useState('jan-bujok');
+  const [doctorSlug, setDoctorSlug] = useState('jan-bujok-2');
   const [zlFacilityId, setZlFacilityId] = useState('');
   const [zlDoctorId, setZlDoctorId] = useState('');
   const [autoSendBmWelcomeEmail, setAutoSendBmWelcomeEmail] = useState(true);
@@ -42,7 +42,7 @@ export default function AdminZnanyLekarzPage() {
         if (d?.config) {
           setEnabled(Boolean(d.config.enabled));
           setZlProfileUrl(d.config.zlProfileUrl || '');
-          setDoctorSlug(d.config.doctorSlug || 'jan-bujok');
+          setDoctorSlug(d.config.doctorSlug || 'jan-bujok-2');
           setZlFacilityId(d.config.zlFacilityId || '');
           setZlDoctorId(d.config.zlDoctorId || '');
           setAutoSendBmWelcomeEmail(Boolean(d.config.autoSendBmWelcomeEmail));

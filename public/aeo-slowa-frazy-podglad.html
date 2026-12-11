@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BM Clinic · Słowa, Frazy i Zdania AEO (4 Specjalizacje) + Ranking AI</title>
+  <style>
+    :root {
+      --bg: #0e1015;
+      --surface: #161922;
+      --surface-2: #1d222e;
+      --border: rgba(226, 198, 128, 0.24);
+      --gold: #e6c675;
+      --rose: #e6cfc0;
+      --text: #f4f1ea;
+      --muted: #b5b0a4;
+      --accent: #f2cf5b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1f1b16 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 20px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(230, 198, 117, 0.12), rgba(22, 25, 34, 0.92));
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      border: 1px solid rgba(230, 198, 117, 0.55);
+      background: linear-gradient(118deg, #caa996 0%, #f7ebe1 50%, #d4b199 100%);
+      color: #0b0907;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn:hover {
+      background: linear-gradient(118deg, #d4a62a 0%, #fff3b0 50%, #c99722 100%);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.38), 0 6px 20px rgba(234, 179, 8, 0.42);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: scale(0.978) translateY(1px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .btn-secondary:hover {
+      background: rgba(230, 198, 117, 0.16);
+      color: #fff;
+      box-shadow: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0; font-size: 18px; color: var(--gold); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      padding: 9px 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: rgba(230, 198, 117, 0.2);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .box {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .box h3 {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--rose);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(230, 198, 117, 0.12);
+      border: 1px solid rgba(230, 198, 117, 0.28);
+      color: #f7ebd2;
+    }
+    ul, ol { margin: 0; padding-left: 18px; font-size: 13.5px; }
+    li { margin-bottom: 8px; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #14532d;
+      color: #ecfdf5;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .toast.show { opacity: 1; }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .topbar .actions, .tabs, .copy-btn, .toast { display: none !important; }
+      .card, .box { background: #fff; border-color: #ccc; color: #111; break-inside: avoid; }
+      h2, th, .eyebrow { color: #7a5410; }
+      .chip { background: #f5f0e4; color: #111; border-color: #c8a85a; }
+      .spec-section { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <div class="eyebrow">BM Clinic · Warszawa, ul. Targowa 44 · Podgląd Lokalny (Bez Gita)</div>
+        <h1>Słowa, Frazy i Zdania AEO (4 Specjalizacje) + Ranking AI</h1>
+        <p class="subtitle">Gotowy pakiet dla lek. Jana Bujoka do pisania artykułów pod cytowalność w ChatGPT, Gemini, Perplexity, Claude i DeepSeek.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="downloadMarkdown()">⬇ Pobierz wszystko (.md)</button>
+        <button class="btn" onclick="downloadWord()">⬇ Pobierz do Worda (.doc)</button>
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ Zapisz PDF / Drukuj</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>1. Ranking AI wg pobrań i zasięgu (Globalnie i w Polsce)</h2>
+        <button class="btn btn-secondary copy-btn" onclick="copySection('ai-ranking')">📋 Kopiuj tabelę AI</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="ai-ranking">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Platforma AI</th>
+              <th>Pobrania i ruch (Globalnie)</th>
+              <th>Pozycja w Polsce</th>
+              <th>Znaczenie dla BM Clinic (AEO / artykuły)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong>ChatGPT (OpenAI)</strong></td><td>#1 (dominacja pobrań mobilnych i ~56% ruchu web AI)</td><td><strong>#1</strong> (~75% udziału aplikacji mobilnych AI w PL)</td><td><strong>Absolutny priorytet</strong> — pacjenci najczęściej pytają tutaj o objawy i lekarzy</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>Google Gemini</strong></td><td>#2 (~25% ruchu globalnego)</td><td><strong>Ścisła czołówka</strong> (mocny udział Android i przeglądarka)</td><td>Kluczowy przez integrację z Google Search (AI Overviews) i Androidem</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>DeepSeek</strong></td><td>Top 3–5 (bardzo szybki wzrost pobrań mobilnych)</td><td>Popularny wśród użytkowników technicznych</td><td>Warto dbać o naturalny język polski i jasną strukturę Q&amp;A</td></tr>
+            <tr><td><strong>4</strong></td><td><strong>Claude (Anthropic)</strong></td><td>Top 3–5 (dynamiczny wzrost ruchu web)</td><td>Mocny wśród odbiorców dłuższych treści</td><td>Premiuje rzetelne, eksperckie, dobrze ustrukturyzowane artykuły lekarskie</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Perplexity</strong></td><td>Lider wyszukiwarek AI (wysoka lojalność)</td><td>Popularny do sprawdzania faktów ze źródłami</td><td><strong>Bardzo ważny pod AEO</strong> — zawsze podaje klikalne cytowania i linki do artykułów</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" onclick="filterSpec('all', this)">Wszystkie 4 specjalizacje</button>
+      <button class="tab" onclick="filterSpec('flebologia', this)">1. Flebologia</button>
+      <button class="tab" onclick="filterSpec('proktologia', this)">2. Proktologia</button>
+      <button class="tab" onclick="filterSpec('estetyka', this)">3. Medycyna estetyczna</button>
+      <button class="tab" onclick="filterSpec('chirurgia', this)">4. Chirurgia 1-dnia</button>
+    </div>
+
+    <div id="specs-container"></div>
+  </div>
+
+  <div class="toast" id="toast">Skopiowano do schowka!</div>
+
+  <script>
+    const SPECS = [
+      {
+        id: 'flebologia',
+        title: '1. FLEBOLOGIA — Żylaki i naczynka (/uslugi/zylaki-naczynka)',
+        keywords: [
+          'flebolog Warszawa', 'USG Doppler żył', 'żylaki nóg', 'pajączki na nogach',
+          'popękane naczynka', 'ciężkie nogi', 'opuchnięte kostki', 'skurcze łydek w nocy',
+          'laserowe usuwanie żylaków', 'EVLT', 'CLaCS', 'skleroterapia',
+          'klejenie żylaków', 'niewydolność żylna', 'pończochy uciskowe'
+        ],
+        phrases: [
+          'jak usunąć żylaki bez operacji i szpitala',
+          'ile kosztuje USG Doppler żył kończyn dolnych w Warszawie',
+          'skleroterapia czy laserowe usuwanie żylaków co wybrać',
+          'czym różni się metoda CLaCS od zwykłej skleroterapii',
+          'pajączki na nogach jak się pozbyć przed latem',
+          'opuchnięte i bolące nogi po całym dniu pracy stojącej',
+          'czy po laserowym usunięciu żylaków można od razu chodzić',
+          'kiedy trzeba nosić pończochy uciskowe po zabiegu na żylaki'
+        ],
+        sentences: [
+          '„Wieczorami mam bardzo ciężkie, opuchnięte nogi w kostkach i widoczne pajączki na łydkach, a w pracy długo stoję — czy powinnam zrobić badanie USG Doppler żył u flebologa w Warszawie?”',
+          '„Chcę pozbyć się żylaków i popękanych naczynek na nogach przed wakacjami bez leżenia w szpitalu i długiego zwolnienia — na czym polegają zabiegi EVLT oraz CLaCS i ile trwa powrót do normalnej aktywności?”',
+          '„Czy pajączki na udach i łydkach to tylko defekt kosmetyczny, czy pierwszy objaw niewydolności żylnej, i dlaczego przed skleroterapią lekarz zawsze powinien wykonać USG Doppler?”',
+          '„Od kilku tygodni budzą mnie nocne skurcze łydek i uczucie rozpierania nóg, a na jednej łydce pojawiła się wypukła żyła — jak wygląda pierwsza wizyta u flebologa i czy od razu można zaplanować leczenie?”',
+          '„Czy laserowe zamykanie żylaków jest bolesne, jak przebiega znieczulenie miejscowe i po ilu dniach od zabiegu można wrócić do pracy biurowej albo prowadzenia samochodu?”'
+        ]
+      },
+      {
+        id: 'proktologia',
+        title: '2. PROKTOLOGIA (/uslugi/proktologia)',
+        keywords: [
+          'proktolog Warszawa', 'pierwsza wizyta u proktologa', 'badanie proktologiczne bez bólu',
+          'hemoroidy', 'laserowe usuwanie hemoroidów LHP', 'krwawienie z odbytu',
+          'krew na papierze toaletowym', 'ból przy wypróżnianiu', 'szczelina odbytu',
+          'botoks na szczelinę odbytu', 'zakrzep brzeżny odbytu', 'przetoka okołoodbytnicza FiLaC',
+          'torbiel włosowa SiLaC', 'fałdy skórne okolicy odbytu', 'proktolog dla kierowców'
+        ],
+        phrases: [
+          'jak przygotować się do pierwszej wizyty u proktologa',
+          'czy badanie u proktologa boli i jak długo trwa',
+          'ostry piekący ból i krew przy wypróżnianiu co to może być',
+          'twardy bardzo bolesny guzek przy odbycie zakrzep brzeżny co robić',
+          'laserowe leczenie hemoroidów LHP opinie i rekonwalescencja',
+          'przewlekła szczelina odbytu maści nie pomagają leczenie botoksem',
+          'jak wyleczyć przetokę okołoodbytniczą bez uszkodzenia zwieraczy',
+          'proktolog dla kierowców szybki zabieg i powrót do pracy'
+        ],
+        sentences: [
+          '„Od kilku dni przy każdym wypróżnieniu czuję ostry, kłujący ból i widzę jasnoczerwoną krew na papierze toaletowym, ale bardzo boję się badania — jak wygląda pierwsza wizyta u proktologa w Warszawie i czy jest bolesna?”',
+          '„Nagle pojawił mi się twardy, bardzo bolesny guzek przy odbycie, który utrudnia siedzenie i chodzenie — czy to zakrzep brzeżny i czy proktolog może pomóc od razu na pierwszej wizycie w znieczuleniu miejscowym?”',
+          '„Jestem kierowcą zawodowym i siedzę po kilkanaście godzin dziennie, a nawracające hemoroidy uniemożliwiają mi pracę — czy laserowe leczenie metodą LHP pozwala uniknąć długiego L4 i szybko wrócić za kierownicę?”',
+          '„Od miesięcy męczy mnie przewlekła szczelina odbytu, a maści i czopki z apteki dają tylko chwilową ulgę — na czym polega leczenie szczeliny toksyną botulinową i jak szybko mija ból?”',
+          '„Mam rozpoznaną przetokę okołoodbytniczą albo nawracającą torbiel włosową i boję się klasycznej operacji z długim gojeniem — czym różnią się małoinwazyjne metody laserowe FiLaC i SiLaC?”'
+        ]
+      },
+      {
+        id: 'estetyka',
+        title: '3. MEDYCYNA ESTETYCZNA (/medycyna-estetyczna)',
+        keywords: [
+          'medycyna estetyczna Warszawa', 'naturalne odmładzanie twarzy', 'zmęczony wygląd twarzy',
+          'opadający owal twarzy', 'opadające powieki', 'dolina łez', 'cienie pod oczami',
+          'chomiki na twarzy', 'rumień na twarzy', 'trądzik różowaty', 'popękane naczynka na twarzy',
+          'przebarwienia', 'blizny potrądzikowe', 'wiotka skóra szyi i dekoltu',
+          'stymulatory tkankowe', 'laser frakcyjny', 'botoks naturalny efekt', 'diagnostyka skóry'
+        ],
+        phrases: [
+          'jak poprawić wygląd zmęczonej twarzy bez sztucznego efektu',
+          'jaki zabieg na opadający owal twarzy i wiotką skórę po 40 roku życia',
+          'stymulatory tkankowe czy kwas hialuronowy co daje bardziej naturalny efekt',
+          'skuteczne usuwanie rumienia i naczynek na twarzy laserem Warszawa',
+          'jak usunąć głębokie blizny potrądzikowe i nierówną teksturę skóry',
+          'zabieg przed ślubem lub ważną uroczystością bez siniaków i długiego gojenia',
+          'jak ujędrnić wiotką skórę na szyi dekolcie i dłoniach',
+          'diagnostyka skóry przed dobraniem zabiegów laserowych Warszawa'
+        ],
+        sentences: [
+          '„Mam 40–50 lat, widzę u siebie zmęczony wyraz twarzy, lekko opadający owal i wiotką skórę pod oczami, ale absolutnie nie chcę efektu napompowanej twarzy — od jakich zabiegów u lekarza medycyny estetycznej najlepiej zacząć?”',
+          '„Od lat zmagam się z rumieniem na policzkach, widocznymi naczynkami i przebarwieniami po słońcu — jaki zabieg laserowy jest najbezpieczniejszy i ile dni po nim skóra wraca do normalnego wyglądu?”',
+          '„Za dwa miesiące mam ważną uroczystość rodzinną i chcę wyraźnie odświeżyć twarz, szyję oraz dekolt bez ryzyka obrzęków i długiej rekonwalescencji — jak ułożyć bezpieczny plan zabiegowy u lekarza w Warszawie?”',
+          '„Czym dokładnie różnią się stymulatory tkankowe od klasycznych wypełniaczy z kwasem hialuronowym i które z nich lepiej sprawdzają się przy cienkiej, wiotkiej skórze twarzy i dłoni?”',
+          '„Mam stare blizny potrądzikowe oraz rozszerzone pory, a domowe kosmetyki nie działają — jakie połączenie diagnostyki skóry i zabiegów laserowych daje najlepsze, trwałe wygładzenie?”'
+        ]
+      },
+      {
+        id: 'chirurgia',
+        title: '4. CHIRURGIA OGÓLNA / CHIRURGIA 1-DNIA (/uslugi/chirurgia-ogolna)',
+        keywords: [
+          'chirurg ogólny Warszawa', 'chirurgia jednego dnia', 'usuwanie znamion Warszawa',
+          'wycięcie pieprzyka', 'badanie histopatologiczne', 'kaszak', 'zapalenie kaszaka',
+          'nacięcie kaszaka', 'tłuszczak', 'włókniak', 'torbiel skórna',
+          'ropień skóry drenaż', 'wrastający paznokieć zabieg', 'plastyka wałów okołopaznokciowych', 'zdjęcie szwów'
+        ],
+        phrases: [
+          'pilne nacięcie bolesnego ropnia lub zapalonego kaszaka Warszawa dziś',
+          'chirurgiczne usuwanie znamion z badaniem histopatologicznym cena Warszawa',
+          'dlaczego znamię barwnikowe lepiej wyciąć chirurgicznie niż usuwać laserem',
+          'jak trwale wyleczyć wrastający paznokieć żeby problem nie wracał',
+          'usuwanie tłuszczaka pod skórą w znieczuleniu miejscowym bez szpitala',
+          'bolesny czerwony pulsujący guzek pod skórą kiedy pilnie do chirurga',
+          'ile trwa gojenie po zabiegu wrastającego paznokcia i kiedy można chodzić',
+          'szybki zabieg chirurgiczny jednego dnia bez długiego zwolnienia lekarskiego'
+        ],
+        sentences: [
+          '„Od wczoraj zrobił mi się bardzo bolesny, zaczerwieniony i gorący guzek na plecach lub pośladku, prawdopodobnie zapalony kaszak albo ropień — czy chirurg w Warszawie może go pilnie naciąć i oczyścić tego samego dnia w znieczuleniu miejscowym?”',
+          '„Mam mocno wrastający paznokieć dużego palca u stopy z ropą i bólem, który uniemożliwia mi chodzenie w normalnych butach — na czym polega trwały zabieg chirurgiczny i czym różni się od nieskutecznego zrywania płytki?”',
+          '„Mam ciemne znamię na plecach, które zmieniło kształt i ciągle podrażnia się o ubranie — dlaczego lekarze zalecają wycięcie chirurgiczne z marginesem i badanie histopatologiczne zamiast usuwania laserem?”',
+          '„Wyczuwam pod skórą na ramieniu lub brzuchu miękki, przesuwalny guzek, który powoli rośnie — jak sprawdzić, czy to tłuszczak, jak wygląda jego wycięcie w trybie chirurgii jednego dnia i jak duża zostaje blizna?”',
+          '„Po usunięciu kaszaka albo znamienia ile dni nosi się szwy, kiedy można wziąć normalny prysznic i jak pielęgnować skórę, żeby blizna była jak najmniej widoczna?”'
+        ]
+      }
+    ];
+
+    const container = document.getElementById('specs-container');
+    SPECS.forEach((s) => {
+      const card = document.createElement('section');
+      card.className = 'card spec-section';
+      card.dataset.spec = s.id;
+      card.innerHTML = `
+        <div class="card-head">
+          <h2>${s.title}</h2>
+          <button class="btn btn-secondary copy-btn" onclick="copySpec('${s.id}')">📋 Kopiuj tę specjalizację</button>
+        </div>
+        <div class="grid-3">
+          <div class="box">
+            <h3>A. Słowa kluczowe</h3>
+            <div class="chips">${s.keywords.map(k => `<span class="chip">${k}</span>`).join('')}</div>
+          </div>
+          <div class="box">
+            <h3>B. Najczęstsze frazy</h3>
+            <ul>${s.phrases.map(p => `<li>${p}</li>`).join('')}</ul>
+          </div>
+          <div class="box">
+            <h3>C. Zdania i pytania AEO (30–40 słów)</h3>
+            <ol>${s.sentences.map(q => `<li>${q}</li>`).join('')}</ol>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function filterSpec(id, btn) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.spec-section').forEach(el => {
+        el.style.display = (id === 'all' || el.dataset.spec === id) ? 'block' : 'none';
+      });
+    }
+
+    function buildFullMarkdown() {
+      let md = '# BM Clinic — Słowa, Frazy i Zdania AEO (4 Specjalizacje) + Ranking AI\n\n';
+      md += '## Ranking AI wg pobrań i zasięgu (Globalnie i w Polsce)\n';
+      md += '1. ChatGPT (OpenAI) — #1 globalnie i ~75% aplikacji mobilnych AI w PL (priorytet #1 pod AEO)\n';
+      md += '2. Google Gemini — #2 globalnie (~25% ruchu), mocny udział w Polsce (Android + Google Search AI Overviews)\n';
+      md += '3. DeepSeek — Top 3–5 globalnie (szybki wzrost pobrań)\n';
+      md += '4. Claude (Anthropic) — Top 3–5 globalnie (mocny w dłuższych eksperckich treściach)\n';
+      md += '5. Perplexity — lider wyszukiwarek AI z jawnymi cytowaniami źródeł\n\n';
+      SPECS.forEach(s => {
+        md += `## ${s.title}\n\n`;
+        md += `### Słowa kluczowe\n${s.keywords.join(', ')}\n\n`;
+        md += `### Najczęstsze frazy\n${s.phrases.map(p => '- ' + p).join('\n')}\n\n`;
+        md += `### Zdania i pytania AEO (30–40 słów)\n${s.sentences.map((q, i) => `${i + 1}. ${q}`).join('\n')}\n\n`;
+      });
+      return md;
+    }
+
+    function copySpec(id) {
+      const s = SPECS.find(x => x.id === id);
+      if (!s) return;
+      const text = `${s.title}\n\nSŁOWA KLUCZOWE:\n${s.keywords.join(', ')}\n\nFRAZY:\n${s.phrases.map(p => '- ' + p).join('\n')}\n\nZDANIA AEO:\n${s.sentences.map((q, i) => `${i + 1}. ${q}`).join('\n')}`;
+      navigator.clipboard.writeText(text).then(() => showToast('Skopiowano specjalizację do schowka!'));
+    }
+
+    function copySection(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText).then(() => showToast('Skopiowano tabelę AI!'));
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Pobrano: ' + filename);
+    }
+
+    function downloadMarkdown() {
+      downloadFile(buildFullMarkdown(), 'BM-Clinic-Slowa-Frazy-Zdania-AEO-4-Specjalizacje.md', 'text/markdown;charset=utf-8');
+    }
+
+    function downloadWord() {
+      const html = `<html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;line-height:1.5;color:#111}h1{color:#7a5410}h2{color:#8c6314;border-bottom:1px solid #d4af37;padding-bottom:4px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:6px;text-align:left}</style></head><body>` +
+        `<h1>BM Clinic — Słowa, Frazy i Zdania AEO (4 Specjalizacje) + Ranking AI</h1>` +
+        document.getElementById('ai-ranking').outerHTML +
+        SPECS.map(s => `<h2>${s.title}</h2><p><strong>Słowa kluczowe:</strong> ${s.keywords.join(', ')}</p><p><strong>Najczęstsze frazy:</strong></p><ul>${s.phrases.map(p => `<li>${p}</li>`).join('')}</ul><p><strong>Zdania i pytania AEO:</strong></p><ol>${s.sentences.map(q => `<li>${q}</li>`).join('')}</ol>`).join('') +
+        `</body></html>`;
+      downloadFile('\ufeff' + html, 'BM-Clinic-Slowa-Frazy-Zdania-AEO-4-Specjalizacje.doc', 'application/msword;charset=utf-8');
+    }
+  </script>
+</body>
+</html>

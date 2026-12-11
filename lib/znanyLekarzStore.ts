@@ -52,10 +52,10 @@ const DEFAULT_CONFIG: ZnanyLekarzConfig = {
   enabled: true,
   mode: 'widget_and_webhook',
   doctorName: 'dr Jan Bujok',
-  doctorSlug: 'jan-bujok',
+  doctorSlug: 'jan-bujok-2',
   zlProfileUrl:
     process.env.NEXT_PUBLIC_ZNANYLEKARZ_PROFILE_URL ||
-    'https://www.znanylekarz.pl/jan-bujok/chirurg-proktolog-flebolog/warszawa',
+    'https://www.znanylekarz.pl/jan-bujok-2/chirurg-proktolog-flebolog/warszawa',
   zlFacilityId: process.env.ZNANYLEKARZ_FACILITY_ID || '',
   zlDoctorId: process.env.ZNANYLEKARZ_DOCTOR_ID || '',
   googleCalendarTwoWaySync: true,

@@ -25,7 +25,7 @@ export const TELEPORADY_OFFERS: TeleporadaOffer[] = [
       'Zalecenia leczenia doraźnego i plan diagnostyki',
       'E-recepta lub e-zwolnienie (L4), jeśli istnieją wskazania medyczne',
     ],
-    priceGrosze: 25000,
+    priceGrosze: 40000,
     durationMin: 20,
     badge: 'Najczęściej wybierana',
   },
@@ -58,7 +58,7 @@ export const TELEPORADY_OFFERS: TeleporadaOffer[] = [
       'Instrukcja przygotowania do zabiegu lub pielęgnacji rany po zabiegu',
       'Możliwość wystawienia e-recepty / e-skierowania wg wskazań',
     ],
-    priceGrosze: 22000,
+    priceGrosze: 30000,
     durationMin: 20,
   },
   {

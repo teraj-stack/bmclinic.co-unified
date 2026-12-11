@@ -1,4 +1,5 @@
 import { prisma } from './prisma';
+import { getTeleporadaById } from './teleporadyCatalog';
 
 export interface CatalogService {
   id: string;
@@ -298,7 +299,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     slug: 'e-wizyta-proktologiczna',
     categorySlug: 'proktologia',
     name: 'Teleporada proktologiczna (telefoniczna)',
-    priceGrosze: 40000,
+    priceGrosze: getTeleporadaById('e-wizyta-proktologiczna')?.priceGrosze ?? 40000,
     durationMin: 20,
     seoSummary:
       'Rozmowa telefoniczna z lekarzem bez wychodzenia z domu: wywiad objawowy, analiza wyników, kwalifikacja do zabiegu laserowego LHP/FiLaC i e-recepta wg wskazań.',
@@ -310,7 +311,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     slug: 'e-wizyta-flebologiczna',
     categorySlug: 'zylaki-naczynka',
     name: 'Teleporada flebologiczna z omówieniem USG Doppler',
-    priceGrosze: 40000,
+    priceGrosze: getTeleporadaById('e-wizyta-flebologiczna')?.priceGrosze ?? 30000,
     durationMin: 20,
     seoSummary:
       'Teleporada przy ciężkości i obrzękach nóg, szczegółowe omówienie wyniku USG Doppler, dobór kompresjoterapii oraz planu leczenia żył (EVLT / CLaCS / skleroterapia).',
@@ -322,7 +323,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     slug: 'e-wizyta-chirurgiczna',
     categorySlug: 'chirurgia-ogolna',
     name: 'Teleporada chirurgiczna (telefoniczna)',
-    priceGrosze: 22000,
+    priceGrosze: getTeleporadaById('e-wizyta-chirurgiczna')?.priceGrosze ?? 30000,
     durationMin: 20,
     seoSummary:
       'Wstępna kwalifikacja telefoniczna przed usunięciem znamion, tłuszczaków, kaszaków lub wrastającego paznokcia oraz zdalna kontrola gojenia po zabiegu.',
@@ -334,7 +335,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     slug: 'e-wizyta-estetyczna',
     categorySlug: 'medycyna-estetyczna',
     name: 'Teleporada — Medycyna estetyczna (telefoniczna)',
-    priceGrosze: 20000,
+    priceGrosze: getTeleporadaById('e-wizyta-estetyczna')?.priceGrosze ?? 20000,
     durationMin: 20,
     seoSummary:
       'Teleporada przed zabiegami laserowymi i estetycznymi: omówienie oczekiwań, przeciwwskazań, przygotowania skóry oraz harmonogramu terapii przed ważną uroczystością.',

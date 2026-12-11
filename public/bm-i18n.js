@@ -96,9 +96,7 @@
     'Napisz do nas': 'Send Us a Message',
 
     // Homepage (bmclinic-home.html)
-    'WARSZAWA · WIRTUALNA KLINIKA': 'WARSAW · VIRTUAL CLINIC',
-    'Wybierz przestrzeń, w której porozmawiamy o tym, w czym możemy pomóc. Spokojnie, dyskretnie, bez zbędnych formalności.':
-      'Choose the clinical space where we can calmly address your health needs — discreetly, unhurriedly, and without referral.',
+    'WARSZAWA': 'WARSAW',
     'Zarezerwuj termin': 'Book Appointment',
     'Sklep & Pakiety': 'Shop & Packages',
 

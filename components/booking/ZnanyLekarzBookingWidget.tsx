@@ -43,14 +43,13 @@ export default function BookingChannelSwitcher({
   useEffect(() => {
     if (channel !== 'znanylekarz') return;
     const existing = document.getElementById('zl-widget-s');
-    if (!existing) {
-      const s = document.createElement('script');
-      s.id = 'zl-widget-s';
-      s.src = 'https://platform.docplanner.com/js/widget.js';
-      s.async = true;
-      document.body.appendChild(s);
-    }
-  }, [channel]);
+    if (existing) existing.remove();
+    const s = document.createElement('script');
+    s.id = 'zl-widget-s';
+    s.src = 'https://platform.docplanner.com/js/widget.js';
+    s.async = true;
+    document.body.appendChild(s);
+  }, [channel, zlDoctorSlug, zlProfileUrl]);
 
   return (
     <div className="space-y-6">
@@ -133,7 +132,7 @@ export default function BookingChannelSwitcher({
               className="zl-url font-semibold text-sm text-[#009982] underline"
               href={zlProfileUrl}
               rel="nofollow"
-              data-zlw-doctor={zlDoctorSlug || 'jan-bujok'}
+              data-zlw-doctor={zlDoctorSlug || 'jan-bujok-2'}
               data-zlw-type="big_with_calendar"
               data-zlw-opinion="false"
               data-zlw-hide-branding="true"
