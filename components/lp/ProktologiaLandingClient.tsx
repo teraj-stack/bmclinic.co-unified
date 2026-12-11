@@ -688,11 +688,11 @@ export default function ProktologiaLandingClient() {
       {/* 5. GDZIE SIĘ ZNAJDUJEMY I JAK DO NAS TRAFIĆ */}
       <LandingSection5Location variant="proktologia" />
 
-      {/* 6. PLĄSAJĄCE OPINIE PACJENTÓW O DR. JANIE BUJOKU */}
-      <LandingSection6FloatingReviews variant="proktologia" />
-
-      {/* 7. PRZEJRZYSTE CENY LECZENIA */}
+      {/* 6. PRZEJRZYSTE CENY LECZENIA */}
       <LandingSection7Pricing variant="proktologia" />
+
+      {/* 7. DRYFUJĄCE OPINIE PACJENTÓW (PRZEDOSTATNIA SEKCJA) */}
+      <LandingSection6FloatingReviews variant="proktologia" />
 
       {/* STOPKA — FORMULARZ KONTAKTOWY, ZAPIS ONLINE I ZAPŁATA ONLINE */}
       <LandingFooterContactBookPay

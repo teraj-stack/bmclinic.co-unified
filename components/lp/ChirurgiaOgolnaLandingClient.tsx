@@ -721,11 +721,11 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
       {/* 5. JAK NAS ZNALEŹĆ (ul. Targowa 44, Warszawa) */}
       <LandingSection5Location variant="chirurgia" />
 
-      {/* 6. PLĄSAJĄCE OPINIE PACJENTÓW O DR. JANIE BUJOKU */}
-      <LandingSection6FloatingReviews variant="chirurgia" />
-
-      {/* 7. PRZEJRZYSTE CENY LECZENIA */}
+      {/* 6. PRZEJRZYSTE CENY LECZENIA */}
       <LandingSection7Pricing variant="chirurgia" />
+
+      {/* 7. DRYFUJĄCE OPINIE PACJENTÓW (PRZEDOSTATNIA SEKCJA) */}
+      <LandingSection6FloatingReviews variant="chirurgia" />
 
       {/* STOPKA — FORMULARZ KONTAKTOWY, ZAPIS ONLINE I ZAPŁATA ONLINE */}
       <LandingFooterContactBookPay

@@ -1398,11 +1398,11 @@ export default function MedycynaEstetycznaOfflineLanding() {
       {/* 5. JAK NAS ZNALEŹĆ (ul. Targowa 44, Warszawa) */}
       <LandingSection5Location variant="estetyka" />
 
-      {/* 6. PLĄSAJĄCE OPINIE PACJENTÓW O DR. JANIE BUJOKU */}
-      <LandingSection6FloatingReviews variant="estetyka" />
-
-      {/* 7. PRZEJRZYSTE CENY LECZENIA */}
+      {/* 6. PRZEJRZYSTE CENY LECZENIA */}
       <LandingSection7Pricing variant="estetyka" />
+
+      {/* 7. DRYFUJĄCE OPINIE PACJENTÓW (PRZEDOSTATNIA SEKCJA) */}
+      <LandingSection6FloatingReviews variant="estetyka" />
 
       {/* STOPKA — FORMULARZ KONTAKTOWY, ZAPIS ONLINE I ZAPŁATA ONLINE */}
       <LandingFooterContactBookPay

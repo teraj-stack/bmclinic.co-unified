@@ -6,6 +6,7 @@ import AestheticTechnologiesClient, {
   type AestheticTech,
 } from '@/components/lovable/AestheticTechnologiesClient';
 import AcousticTriangularMesh from '@/components/estetyka/AcousticTriangularMesh';
+import DriftingPatientReviews from '@/components/shared/DriftingPatientReviews';
 
 export const metadata = {
   title: 'Medycyna Estetyczna i Technologie Laserowe · BMClinics.ai',
@@ -515,6 +516,14 @@ export default function MedycynaEstetycznaPage() {
             ))}
           </div>
         </section>
+
+        {/* Przedostatnia sekcja: Dryfujące opinie pacjentów */}
+        <DriftingPatientReviews
+          specialty="estetyka"
+          accent="gold"
+          title="Opinie pacjentów o dr Janie Bujoku"
+          subtitle="Niezależnie dryfujące opinie zweryfikowanych pacjentów — najedź kursorem, aby zatrzymać i przeczytać spokojnie."
+        />
 
         {/* Bottom Conversion CTA — consistent with Proktologia, Flebologia, Chirurgia */}
         <section className="flex flex-col justify-between gap-6 rounded-2xl border border-[#dfd3c3] bg-gradient-to-r from-[#ffffff] to-[#f7f2ea] p-6 shadow-sm sm:flex-row sm:items-center sm:p-8">

@@ -1210,9 +1210,17 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
           from { transform: translate3d(0, 0, 0); }
           to { transform: translate3d(-50%, 0, 0); }
         }
-        @keyframes bmLpReviewsLevitate {
-          0%, 100% { transform: translateY(0px) rotate(-1.15deg); }
-          50% { transform: translateY(-16px) rotate(1.15deg); }
+        @keyframes bmLpDriftA {
+          0%, 100% { transform: translateY(0px) rotate(-1.6deg); }
+          50% { transform: translateY(-14px) rotate(1.6deg); }
+        }
+        @keyframes bmLpDriftB {
+          0%, 100% { transform: translateY(-11px) rotate(1.75deg); }
+          50% { transform: translateY(5px) rotate(-1.5deg); }
+        }
+        @keyframes bmLpDriftC {
+          0%, 100% { transform: translateY(4px) rotate(-1.4deg); }
+          50% { transform: translateY(-13px) rotate(1.7deg); }
         }
         .bm-lp-reviews-marquee {
           overflow: hidden;
@@ -1228,7 +1236,9 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
           will-change: transform;
         }
         .bm-lp-reviews-marquee:hover .bm-lp-reviews-track,
-        .bm-lp-reviews-marquee:focus-within .bm-lp-reviews-track {
+        .bm-lp-reviews-marquee:hover .bm-lp-review-card,
+        .bm-lp-reviews-marquee:focus-within .bm-lp-reviews-track,
+        .bm-lp-reviews-marquee:focus-within .bm-lp-review-card {
           animation-play-state: paused;
         }
         .bm-lp-reviews-set {
@@ -1241,20 +1251,31 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
         .bm-lp-review-card {
           flex: 0 0 auto;
           width: min(360px, 84vw);
-          animation: bmLpReviewsLevitate 4.1s ease-in-out infinite;
+          animation-name: bmLpDriftA;
+          animation-duration: 3.6s;
+          animation-timing-function: ease-in-out;
+          animation-iteration-count: infinite;
           will-change: transform;
         }
         .bm-lp-reviews-set .bm-lp-review-card:nth-child(2n) {
-          animation-duration: 4.6s;
+          animation-name: bmLpDriftB;
+          animation-duration: 4.3s;
           animation-delay: -1.7s;
         }
         .bm-lp-reviews-set .bm-lp-review-card:nth-child(3n) {
-          animation-duration: 3.7s;
-          animation-delay: -3.1s;
+          animation-name: bmLpDriftC;
+          animation-duration: 3.3s;
+          animation-delay: -2.8s;
         }
         .bm-lp-reviews-set .bm-lp-review-card:nth-child(4n) {
-          animation-duration: 4.9s;
+          animation-name: bmLpDriftA;
+          animation-duration: 4.7s;
           animation-delay: -0.9s;
+        }
+        .bm-lp-reviews-set .bm-lp-review-card:nth-child(5n) {
+          animation-name: bmLpDriftC;
+          animation-duration: 4.0s;
+          animation-delay: -2.2s;
         }
         @media (prefers-reduced-motion: reduce) {
           .bm-lp-reviews-track,
@@ -1273,7 +1294,7 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
           06 · OPINIE PACJENTÓW
         </span>
         <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.heading}`}>
-          Co mówią pacjenci po wizycie u dr. Jana Bujoka
+          Co mówią pacjenci po wizycie u dr Jana Bujoka
         </h2>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           <div className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold ${t.subCard}`}>
@@ -1288,7 +1309,7 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
         </div>
       </div>
 
-      <div className="bm-lp-reviews-marquee mt-3" aria-label="Opinie pacjentów o dr. Janie Bujoku">
+      <div className="bm-lp-reviews-marquee mt-3" aria-label="Opinie pacjentów o dr Janie Bujoku">
         <div className="bm-lp-reviews-track">
           {[0, 1].map((dupIndex) => (
             <div
