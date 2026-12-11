@@ -19,7 +19,7 @@ export default function SiteFooter() {
               </div>
               <div>
                 <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)] group-hover:text-[var(--metal-gold)] transition">
-                  Zabiegi 1-Dnia
+                  Zabiegi jednego dnia
                 </h4>
                 <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
                   Szybki powrót do domu po procedurach ambulatoryjnych
@@ -80,7 +80,7 @@ export default function SiteFooter() {
                 <BujokMonogramLogo variant="dark" size="lg" showWordmark={true} />
                 <p className="site-footer-desc text-sm font-light leading-relaxed">
                   Specjalistyczna klinika chirurgii precyzyjnej w Warszawie (ul. Targowa 44). Proktologia, flebologia,
-                  chirurgia 1-dnia oraz medycyna estetyczna — lek. Jan Bujok &amp; Zespół.
+                  chirurgia jednego dnia oraz medycyna estetyczna — lek. Jan Bujok i Zespół.
                 </p>
                 <div className="flex flex-wrap gap-2.5 pt-1">
                   <Link
@@ -94,7 +94,7 @@ export default function SiteFooter() {
                     href="/cennik"
                     className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-[var(--metal-chrome)] transition hover:border-[var(--metal-gold)]/50 hover:text-white"
                   >
-                    Cennik &amp; Płatność online
+                    Cennik i płatność online
                   </Link>
                 </div>
               </div>
@@ -119,13 +119,13 @@ export default function SiteFooter() {
                   <li>
                     <Link href="/uslugi/chirurgia-ogolna" className="site-footer-link flex items-center gap-2 transition">
                       <span className="led-dot-lavender h-1.5 w-1.5 rounded-full" />
-                      Chirurgia Ogólna 1-Dnia
+                      Chirurgia Ogólna Jednego Dnia
                     </Link>
                   </li>
                   <li>
                     <Link href="/medycyna-estetyczna" className="site-footer-link flex items-center gap-2 transition">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--metal-champagne)]" />
-                      Medycyna Estetyczna &amp; 3D
+                      Medycyna Estetyczna i 3D
                     </Link>
                   </li>
                   <li>
@@ -143,7 +143,7 @@ export default function SiteFooter() {
                 <ul className="space-y-2.5 text-sm font-light">
                   <li>
                     <Link href="/strefa-pacjenta" className="site-footer-link transition">
-                      Strefa Pacjenta &amp; 22 Zgody
+                      Strefa Pacjenta i 22 Zgody
                     </Link>
                   </li>
                   <li>
@@ -181,7 +181,7 @@ export default function SiteFooter() {
 
               <div className="site-footer-cell space-y-4">
                 <h3 className="text-brushed-gold text-[11px] font-medium uppercase tracking-[0.18em]">
-                  Kontakt &amp; Godziny
+                  Kontakt i godziny
                 </h3>
                 <div className="space-y-2.5 text-sm font-light">
                   <Link href="/kontakt#mapa-dojazdu" className="site-footer-link group flex items-start gap-2.5 transition">
@@ -217,7 +217,7 @@ export default function SiteFooter() {
                   </div>
                   <div className="site-footer-hours pt-1 text-xs">
                     <p className="font-medium text-[#f0f2f5]">Godziny przyjęć</p>
-                    <p>Poniedziałek – Piątek: 08:00 – 20:00</p>
+                    <p>Poniedziałek–Piątek: 08:00–20:00</p>
                     <p>Sobota – Niedziela: Zamknięte</p>
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export default function SiteFooter() {
               <p>© {new Date().getFullYear()} BM Clinic · Bujok Medical. Wszelkie prawa zastrzeżone.</p>
               <div className="flex flex-wrap justify-center gap-5">
                 <Link href="/polityka" className="site-footer-legal__link transition">
-                  Prywatność &amp; RODO
+                  Prywatność i RODO
                 </Link>
                 <Link href="/regulamin" className="site-footer-legal__link transition">
                   Regulamin
@@ -245,7 +245,7 @@ export default function SiteFooter() {
                   Szablony E-mail
                 </Link>
                 <Link href="/ikony" className="site-footer-legal__link transition">
-                  Ikony &amp; Kanały
+                  Ikony i kanały
                 </Link>
                 <Link href="/mapa-strony" className="site-footer-legal__link transition">
                   Mapa strony

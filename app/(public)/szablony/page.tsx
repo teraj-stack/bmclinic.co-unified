@@ -59,7 +59,7 @@ const WELCOME_SPECS = [
   },
   {
     id: 'chirurgia',
-    badge: 'Powitanie · Chirurgia 1-dnia',
+    badge: 'Powitanie · Chirurgia jednego dnia',
     recipient: 'pacjent@bmclinic.co',
     recipientName: 'Pacjencie',
     accountScope: 'patient' as const,
@@ -88,7 +88,7 @@ export default function SzablonyMailiPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#e7c667]">
               <Sparkles className="h-3.5 w-3.5" />
-              Komunikacja Przedzabiegowa &amp; Powitalna BM Clinic
+              Komunikacja przedzabiegowa i powitalna BM Clinic
             </span>
             <div className="flex flex-wrap gap-2.5">
               <Link

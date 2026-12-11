@@ -48,11 +48,11 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
   proktologia: {
     heroTitle: 'Proktologia bez stresu — od objawu do pewnego planu leczenia',
     heroSubtitle:
-      'Konsultacje, anoskopia, rektoskopia i małoinwazyjne zabiegi 1-dnia prowadzone przez chirurga Jana Bujoka. Pełna dyskrecja, delikatne badanie w pozycji bocznej i szybkie terminy bez skierowania.',
+      'Konsultacje, anoskopia, rektoskopia i małoinwazyjne zabiegi jednego dnia prowadzone przez chirurga Jana Bujoka. Pełna dyskrecja, delikatne badanie w pozycji bocznej i szybkie terminy bez skierowania.',
     bookingServiceId: 'srv-konsultacja-proktologiczna',
     trustPills: [
       'Badanie w komfortowej pozycji bocznej',
-      'Zabiegi 1-dnia bez hospitalizacji',
+      'Zabiegi jednego dnia bez hospitalizacji',
       'Konsultacja 400 zł · bez skierowania',
     ],
     problemsSubtitle:
@@ -102,7 +102,7 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
       {
         step: '03',
         title: 'Konkretny plan i przejrzysty koszt',
-        desc: 'Wychodzisz z jasną diagnozą, receptą lub planem leczenia 1-dnia oraz dokładną informacją o dalszych krokach.',
+        desc: 'Wychodzisz z jasną diagnozą, receptą lub planem leczenia jednego dnia oraz dokładną informacją o dalszych krokach.',
       },
     ],
     faq: [
@@ -140,7 +140,7 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
     bookingServiceId: 'srv-konsultacja-flebologiczna',
     trustPills: [
       'Badanie USG Doppler żył na miejscu',
-      'Skleroterapia i laseroterapia 1-dnia',
+      'Skleroterapia i laseroterapia jednego dnia',
       'Konsultacja 400 zł · bez skierowania',
     ],
     problemsSubtitle:
@@ -227,7 +227,7 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
       'Konsultacje chirurgiczne, usuwanie znamion z badaniem wycinka, tłuszczaków i leczenie wrastających paznokci u lek. Jana Bujoka. Wracasz do domu tego samego dnia.',
     bookingServiceId: 'srv-konsultacja-chirurgiczna',
     trustPills: [
-      'Zabiegi 1-dnia w znieczuleniu miejscowym',
+      'Zabiegi jednego dnia w znieczuleniu miejscowym',
       'Badanie histopatologiczne zmian skórnych',
       'Konsultacja 400 zł · bez skierowania',
     ],
@@ -272,7 +272,7 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
       },
       {
         step: '02',
-        title: 'Zabieg 1-dnia w znieczuleniu miejscowym',
+        title: 'Zabieg jednego dnia w znieczuleniu miejscowym',
         desc: 'Procedura przebiega komfortowo i bezboleśnie w sali zabiegowej. Tego samego dnia wracasz do domu.',
       },
       {

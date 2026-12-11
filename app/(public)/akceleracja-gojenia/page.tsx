@@ -39,7 +39,7 @@ export default function AkceleracjaGojeniaPage() {
               <ShieldCheck className="h-5 w-5 text-[#2563eb]" />
             </div>
             <span className="inline-flex items-center gap-2 rounded-full bg-blue-50/90 border border-blue-200/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1d4ed8]">
-              Strefa 04 · Laseroterapia &amp; Opieka Pozabiegowa
+              Strefa 04 · Laseroterapia i opieka pozabiegowa
             </span>
           </div>
 

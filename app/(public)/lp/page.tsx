@@ -75,7 +75,7 @@ export default function LandingHubPage() {
             Strony Docelowe · 4 Specjalizacje
           </span>
           <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-semibold">
-            Landing Page BM Clinic &amp; Bujok Medical
+            Strony docelowe BM Clinic i Bujok Medical
           </h1>
           <p className="text-sm text-slate-300 max-w-2xl">
             Każda ze ścieżek docelowych wykorzystuje spójny deseń, paletę i grafiki swojej specjalizacji głównej.

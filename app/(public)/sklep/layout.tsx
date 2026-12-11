@@ -18,7 +18,7 @@ export default function SklepLayout({ children }: { children: React.ReactNode })
               <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} />
             </Link>
             <Link href="/cennik" className="text-sm font-semibold text-[#f0cf7b] hover:text-[#f8e19f] transition">
-              ← Sklep &amp; Cennik Online
+              ← Sklep i Cennik Online
             </Link>
           </div>
           <CartIndicator />

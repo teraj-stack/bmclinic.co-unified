@@ -106,7 +106,7 @@ export default async function UslugaPage({ params }: Props) {
         <article className="rounded-[30px] border border-white bg-white/95 p-6 sm:p-10 backdrop-blur-md shadow-[0_18px_46px_-12px_rgba(24,22,58,0.09)] space-y-7">
           <div className="space-y-4">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#e0e4f0] bg-[#f6f7fc] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#52567a]">
-              Chirurgia Ogólna · Zabieg 1-Dnia
+              Chirurgia Ogólna · Zabieg jednego dnia
             </span>
 
             <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-[#161538]">
@@ -322,7 +322,7 @@ export default async function UslugaPage({ params }: Props) {
           </span>
           <span className="inline-flex items-center gap-1">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Procedura ambulatoryjna 1-Dnia
+            Procedura ambulatoryjna jednego dnia
           </span>
         </div>
       </div>

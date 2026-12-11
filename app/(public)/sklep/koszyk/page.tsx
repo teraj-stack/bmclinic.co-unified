@@ -81,7 +81,7 @@ export default function KoszykPage() {
                 className="shop-gold-cta inline-flex items-center gap-2 rounded-xl px-6 py-3 text-xs sm:text-sm font-bold transition"
               >
                 <ArrowLeft className="h-4 w-4" />
-                <span>Wróć do Sklepu &amp; Cennika</span>
+                <span>Wróć do Sklepu i Cennika</span>
               </Link>
               <Link
                 href="/rezerwacja"
