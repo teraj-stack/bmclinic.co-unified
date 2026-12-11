@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import SocialAppIconsBar from '@/components/social/SocialAppIconsBar';
+import ConsultationButton from '@/components/shared/ConsultationButton';
 import { Phone, Mail, MapPin, Clock, ShieldCheck, HeartPulse, ChevronRight } from 'lucide-react';
 
 export default function SiteFooter() {
@@ -83,13 +84,9 @@ export default function SiteFooter() {
                   chirurgia 1-dnia oraz medycyna estetyczna — lek. Jan Bujok &amp; Zespół.
                 </p>
                 <div className="flex flex-wrap gap-2.5 pt-1">
-                  <Link
-                    href="/rezerwacja"
-                    className="btn-gold inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
-                  >
-                    Umów wizytę online
-                    <ChevronRight className="h-4 w-4" />
-                  </Link>
+                  <ConsultationButton trailingIcon={<ChevronRight className="h-4 w-4" />}>
+                    Umów konsultację
+                  </ConsultationButton>
                   <Link
                     href="/cennik"
                     className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-[var(--metal-chrome)] transition hover:border-[var(--metal-gold)]/50 hover:text-white"

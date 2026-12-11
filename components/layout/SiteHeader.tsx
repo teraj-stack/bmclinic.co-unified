@@ -6,7 +6,8 @@ import { usePathname } from 'next/navigation';
 import CartIndicator from '@/components/cart/CartIndicator';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
-import { Phone, Calendar, Menu, X } from 'lucide-react';
+import ConsultationButton from '@/components/shared/ConsultationButton';
+import { Phone, Menu, X } from 'lucide-react';
 
 function PatientZoneHeartIcon({ className }: { className?: string }) {
   return (
@@ -143,14 +144,10 @@ export default function SiteHeader() {
               <span>Admin</span>
             </Link>
 
-            <Link
-              href="/rezerwacja"
-              className="btn-gold inline-flex min-h-[38px] xl:min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 sm:px-3.5 py-2 text-[12px] 2xl:px-4 2xl:text-[13px] font-semibold"
-            >
-              <Calendar className="h-4 w-4 shrink-0" />
-              <span className="sm:hidden">Wizyta</span>
-              <span className="hidden sm:inline">Umów wizytę</span>
-            </Link>
+            <ConsultationButton className="shrink-0">
+              <span className="sm:hidden">Konsultacja</span>
+              <span className="hidden sm:inline">Umów konsultację</span>
+            </ConsultationButton>
 
             <button
               type="button"
@@ -186,14 +183,12 @@ export default function SiteHeader() {
               })}
             </nav>
             <div className="flex flex-col gap-2 border-t border-white/10 pt-2">
-              <Link
-                href="/rezerwacja"
+              <ConsultationButton
                 onClick={() => setMobileMenuOpen(false)}
-                className="btn-gold flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl py-2.5 text-center text-[14px] font-semibold"
+                className="w-full"
               >
-                <Calendar className="h-4 w-4" />
-                Umów wizytę
-              </Link>
+                Umów konsultację
+              </ConsultationButton>
               <a
                 href="tel:+48510432361"
                 className="metal-gold-edge flex min-h-[44px] items-center justify-center gap-2 rounded-xl py-2.5 text-center text-sm font-medium text-[var(--metal-chrome)]"

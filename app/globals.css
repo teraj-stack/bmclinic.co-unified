@@ -2734,8 +2734,9 @@ details.bm-faq-item[open] > p {
     inset 0 -3px 6px rgba(20, 5, 48, 0.52),
     0 10px 24px -6px rgba(82, 26, 138, 0.54);
 }
-/* Globalny, jednorodny przycisk „Umów wizytę” — zaokrąglona na rogach złota tabliczka 3D z chromowaną ramką bez nitów */
-a[href^="/rezerwacja"]:not(.bm-home-footer__card),
+/* Globalny, jednorodny przycisk zapisu na konsultację — różowo-złota kapsułka ze złotą metaliczną obwódką, czarnym napisem, złotym podświetleniem i pełną haptyką */
+.bm-consultation-btn,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge),
 button[data-booking-cta] {
   position: relative !important;
   isolation: isolate !important;
@@ -2749,13 +2750,32 @@ button[data-booking-cta] {
   padding: 13px 28px !important;
   border: 0 !important;
   outline: 0 !important;
-  border-radius: 10px !important;
+  border-radius: 9999px !important;
   clip-path: none !important;
-  background-color: #9aa3ad !important;
-  background-image: linear-gradient(135deg, #1b1f24 0%, #f4f8fc 14%, #5c6570 30%, #ffffff 48%, #262b33 66%, #e2e9f0 84%, #2e343d 100%) !important;
-  color: #140f06 !important;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
-  text-shadow: 0 1px 0 rgba(255, 244, 185, 0.55) !important;
+  background-color: #d6b25e !important;
+  background-image: conic-gradient(
+    from 0deg at 50% 50%,
+    #dfc172 0deg,
+    #e7cb7f 40deg,
+    #f7e6b4 72deg,
+    #3e260c 96deg,
+    #c99c3e 115deg,
+    #e0c16e 155deg,
+    #d5b057 180deg,
+    #e2c372 215deg,
+    #3d250b 246deg,
+    #c6983b 268deg,
+    #f6e4b0 290deg,
+    #d9b55c 325deg,
+    #dfc172 360deg
+  ) !important;
+  color: #0b0907 !important;
+  box-shadow:
+    0 6px 18px rgba(74, 48, 18, 0.24),
+    0 2px 6px rgba(42, 26, 10, 0.18),
+    inset 0 1px 0 rgba(255, 246, 214, 0.72),
+    inset 0 -1px 0 rgba(92, 62, 16, 0.45) !important;
+  text-shadow: 0 1px 0 rgba(255, 248, 240, 0.5) !important;
   filter: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -2766,10 +2786,22 @@ button[data-booking-cta] {
   letter-spacing: 0.015em !important;
   text-decoration: none !important;
   white-space: nowrap !important;
-  transform: none !important;
-  transition: filter 0.18s ease, box-shadow 0.18s ease !important;
+  cursor: pointer !important;
+  transition: transform 75ms cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease !important;
 }
-a[href^="/rezerwacja"]:not(.bm-home-footer__card)::before,
+.bm-consultation-btn *,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge) *,
+button[data-booking-cta] * {
+  color: #0b0907 !important;
+}
+.bm-consultation-btn svg,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge) svg,
+button[data-booking-cta] svg {
+  color: #0b0907 !important;
+  stroke: currentColor !important;
+}
+.bm-consultation-btn::before,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge)::before,
 button[data-booking-cta]::before {
   content: '' !important;
   display: block !important;
@@ -2777,28 +2809,109 @@ button[data-booking-cta]::before {
   inset: 3px !important;
   z-index: -1 !important;
   pointer-events: none !important;
-  border-radius: 7px !important;
+  border-radius: 9999px !important;
   clip-path: none !important;
-  background-color: #c89d34 !important;
-  background-image:
-    repeating-linear-gradient(135deg, rgba(255, 248, 200, 0.09) 0px, rgba(255, 248, 200, 0.09) 1px, rgba(60, 40, 8, 0.09) 1px, rgba(60, 40, 8, 0.09) 2px),
-    linear-gradient(125deg, #5d410c 0%, #a87c1e 18%, #f8e686 40%, #e7c655 56%, #9e7319 82%, #4e3608 100%) !important;
+  background-color: #d9bca8 !important;
+  background-image: linear-gradient(
+    118deg,
+    #b59382 0%,
+    #caa996 18%,
+    #e6cfc0 38%,
+    #f7ebe1 52%,
+    #edd6c4 67%,
+    #d4b199 85%,
+    #be9a85 100%
+  ) !important;
   box-shadow:
-    inset 0 0 0 1.5px #181104,
-    inset 0 2px 3px rgba(255, 252, 214, 0.72),
-    inset 0 -3px 5px rgba(56, 36, 4, 0.65) !important;
+    inset 0 0 0 1px rgba(84, 54, 24, 0.34),
+    inset 0 2px 3px rgba(255, 250, 244, 0.62),
+    inset 0 -2px 4px rgba(108, 72, 48, 0.26) !important;
+  transition: background-image 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
 }
-a[href^="/rezerwacja"]:not(.bm-home-footer__card)::after,
+.bm-consultation-btn::after,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge)::after,
 button[data-booking-cta]::after {
   display: none !important;
   content: none !important;
 }
-a[href^="/rezerwacja"]:not(.bm-home-footer__card):hover,
-a[href^="/rezerwacja"]:not(.bm-home-footer__card):focus-visible,
+.bm-consultation-btn:hover,
+.bm-consultation-btn:focus-visible,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge):hover,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge):focus-visible,
 button[data-booking-cta]:hover,
 button[data-booking-cta]:focus-visible {
-  filter: brightness(1.08) !important;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-  color: #140f06 !important;
-  transform: none !important;
+  color: #0b0907 !important;
+  background-color: #c89d2c !important;
+  background-image:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 250, 218, 0.45) 0px,
+      rgba(255, 250, 218, 0.45) 1px,
+      rgba(86, 56, 8, 0.36) 1px,
+      rgba(86, 56, 8, 0.36) 2.5px
+    ),
+    linear-gradient(
+      125deg,
+      #7c5610 0%,
+      #d4af37 15%,
+      #fff0ad 30%,
+      #a87c1a 46%,
+      #fae48c 62%,
+      #c69724 78%,
+      #6e4b0c 100%
+    ) !important;
+  box-shadow:
+    0 0 0 3px rgba(250, 204, 21, 0.45),
+    0 8px 24px rgba(234, 179, 8, 0.52),
+    0 2px 8px rgba(42, 26, 10, 0.24),
+    inset 0 1px 0 rgba(255, 252, 210, 0.9),
+    inset 0 -1px 0 rgba(92, 60, 8, 0.65) !important;
+  transform: translateY(-1.5px);
+}
+.bm-consultation-btn:hover *,
+.bm-consultation-btn:focus-visible *,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge):hover *,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge):focus-visible *,
+button[data-booking-cta]:hover *,
+button[data-booking-cta]:focus-visible * {
+  color: #0b0907 !important;
+}
+.bm-consultation-btn:hover::before,
+.bm-consultation-btn:focus-visible::before,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge):hover::before,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge):focus-visible::before,
+button[data-booking-cta]:hover::before,
+button[data-booking-cta]:focus-visible::before {
+  inset: 4px !important;
+  background-color: #f0ca4f !important;
+  background-image: linear-gradient(
+    118deg,
+    #d4a62a 0%,
+    #f0c94d 24%,
+    #fff3b0 50%,
+    #f2cf5b 74%,
+    #c99722 100%
+  ) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(102, 68, 10, 0.55),
+    inset 0 2px 4px rgba(255, 253, 224, 0.85),
+    inset 0 -2px 4px rgba(146, 98, 14, 0.35) !important;
+}
+.bm-consultation-btn:active,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge):active,
+button[data-booking-cta]:active {
+  transform: scale(0.978) translateY(1.5px) !important;
+  transition-duration: 55ms !important;
+}
+.bm-consultation-btn:focus-visible,
+a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge):focus-visible,
+button[data-booking-cta]:focus-visible {
+  outline: 2px solid #facc15 !important;
+  outline-offset: 2px !important;
+}
+.site-header-glass .bm-consultation-btn,
+.site-header-glass a[href^="/rezerwacja"]:not([data-bm-plain]):not(.bm-home-footer__card):not(.metal-titanium-edge) {
+  min-height: 40px !important;
+  padding: 9px 18px !important;
+  font-size: 13px !important;
 }

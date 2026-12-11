@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import {
-  Calendar,
   ShieldCheck,
   Award,
   Clock,
@@ -9,6 +8,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import ZakresCareSection from '@/components/home/ZakresCareSection';
+import ConsultationButton from '@/components/shared/ConsultationButton';
 import { getCmsState } from '@/lib/cmsStore';
 
 export const dynamic = 'force-dynamic';
@@ -125,13 +125,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            <Link
-              href="/rezerwacja"
-              className="btn-gold mt-7 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm"
-            >
-              <Calendar className="h-4 w-4" />
-              <span>Zarezerwuj konsultację</span>
-            </Link>
+            <ConsultationButton className="mt-7 w-full">
+              Zarezerwuj konsultację
+            </ConsultationButton>
           </div>
         </div>
       </section>
@@ -152,9 +148,9 @@ export default function HomePage() {
           </p>
           <hr className="metal-divider mx-auto mt-6 max-w-xs border-0" />
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/rezerwacja" className="btn-gold rounded-xl px-8 py-3.5 text-sm">
-              Rezerwacja online
-            </Link>
+            <ConsultationButton>
+              Umów konsultację
+            </ConsultationButton>
             <Link
               href="/kontakt"
               className="metal-chrome-edge rounded-xl bg-transparent px-6 py-3.5 text-sm font-medium text-[var(--text-primary)] transition hover:bg-black/[0.03] dark:hover:bg-white/5"
