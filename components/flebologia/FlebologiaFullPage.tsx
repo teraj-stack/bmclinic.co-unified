@@ -310,14 +310,14 @@ export default function FlebologiaFullPage() {
          ===================================================================== */}
       <section className="relative min-h-[82vh] w-full overflow-hidden flex items-end">
         <FlebologiaWindowParallaxHero
-          src="/assets/flebologia-waiting-room.webp?v=3"
+          src="/assets/flebologia-waiting-room.webp?v=4"
           alt="Poczekalnia Poradni Flebologicznej BM Clinic Warszawa z widokiem na panoramę miasta"
         />
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(24,28,68,0.16) 0%, rgba(26,30,74,0.34) 54%, rgba(32,37,86,0.88) 88%, rgba(32,37,86,0) 100%)',
+              'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 50%, rgba(10,12,16,0.50) 84%, rgba(10,12,16,0.72) 100%)',
           }}
         />
 
@@ -600,11 +600,10 @@ export default function FlebologiaFullPage() {
           </div>
           <Link
             href="/rezerwacja?serviceId=srv-konsultacja-flebologiczna"
-            className="flebo-jelly-btn shrink-0 inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm sm:text-base font-bold text-white"
+            className="bm-consultation-btn shrink-0"
           >
-            <Calendar className="h-4 w-4" />
-            Umów wizytę
-            <ArrowRight className="h-4 w-4" />
+            <span>Umów wizytę</span>
+            <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>

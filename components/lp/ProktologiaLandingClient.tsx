@@ -470,11 +470,10 @@ export default function ProktologiaLandingClient() {
             </a>
             <a
               href="#umow-konsultacje"
-              className="prok-glow-pill is-primary whitespace-nowrap shrink-0 !min-h-[40px] sm:!min-h-[46px] !px-3.5 sm:!px-5 !py-2 !text-xs sm:!text-[13px] !font-bold"
+              className="bm-consultation-btn shrink-0"
             >
-              <span className="hidden sm:inline">Umów konsultację</span>
-              <span className="sm:hidden">Umów wizytę</span>
-              <ArrowRight className="h-4 w-4 shrink-0" />
+              <span>Umów wizytę</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -545,9 +544,9 @@ export default function ProktologiaLandingClient() {
               </div>
 
               <div className="prok-lp-cta-row">
-                <a href="#umow-konsultacje" className="prok-glow-pill is-primary prok-lp-cta-btn">
+                <a href="#umow-konsultacje" className="bm-consultation-btn prok-lp-cta-btn">
                   <span>Umów wizytę</span>
-                  <ArrowRight className="h-5 w-5" />
+                  <span aria-hidden="true">↗</span>
                 </a>
                 <a href="#gospodarz-jan-bujok" className="prok-glow-pill prok-lp-cta-btn">
                   <span>Poznaj lekarza prowadzącego</span>

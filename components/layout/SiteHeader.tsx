@@ -70,7 +70,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 w-full">
       {/* Black glass — clean single-row bar with generous button hit targets */}
       <div className="site-header-glass">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-1.5 px-3 py-2.5 sm:px-4 xl:gap-2.5 xl:px-5">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-1 px-2.5 py-2 sm:px-3 xl:gap-2 xl:px-4">
           <div className="flex shrink-0 items-center gap-1.5">
             {pathname !== '/' && (
               <Link
@@ -94,7 +94,7 @@ export default function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap rounded-xl px-2 py-1.5 2xl:px-3 min-h-[36px] transition-all ${
+                  className={`relative inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-xl px-1.5 py-1.5 xl:px-2 2xl:px-3 transition-all ${
                     isActive
                       ? 'bg-white/12 text-[var(--metal-chrome)]'
                       : 'text-[var(--metal-steel)] hover:bg-white/8 hover:text-[var(--metal-chrome)]'
@@ -111,18 +111,18 @@ export default function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 xl:gap-1.5">
             <Link
               href="/prowadzenie-gojenia"
-              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1.5 text-[12px] font-semibold text-emerald-100 transition hover:border-emerald-300/60 hover:bg-emerald-500/25"
+              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-2 py-1.5 text-[11.5px] font-semibold text-emerald-100 transition hover:border-emerald-300/60 hover:bg-emerald-500/25"
               title="SafeHeal — Aplikacja opieki pozabiegowej BM Clinic"
             >
-              <span aria-hidden="true">😊</span>
+              <span className="hidden 2xl:inline" aria-hidden="true">😊</span>
               <span className="hidden 2xl:inline">SafeHeal · Gojenie</span><span className="hidden sm:inline 2xl:hidden">SafeHeal</span>
             </Link>
             <Link
               href="/strefa-pacjenta"
-              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.05] px-2 sm:px-2.5 py-1.5 text-[12px] font-medium text-[var(--metal-steel)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--metal-chrome)]"
+              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.05] px-2 py-1.5 text-[11.5px] font-medium text-[var(--metal-steel)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--metal-chrome)]"
               aria-label="Strefa Pacjenta"
             >
               <span className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]" aria-hidden>
@@ -137,16 +137,15 @@ export default function SiteHeader() {
 
             <Link
               href="/admin"
-              className="hidden sm:inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-sky-400/35 bg-sky-500/12 px-2.5 py-1.5 text-[11.5px] font-semibold text-sky-100 transition hover:border-sky-300/60 hover:bg-sky-500/22"
+              className="hidden sm:inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-sky-400/35 bg-sky-500/12 px-2 py-1.5 text-[11.5px] font-semibold text-sky-100 transition hover:border-sky-300/60 hover:bg-sky-500/22"
               title="Logowanie i Panel Administratora BM Clinic"
             >
-              <span aria-hidden="true">🔐</span>
+              <span className="hidden 2xl:inline" aria-hidden="true">🔐</span>
               <span>Admin</span>
             </Link>
 
             <ConsultationButton className="shrink-0">
-              <span className="sm:hidden">Konsultacja</span>
-              <span className="hidden sm:inline">Umów konsultację</span>
+              Umów wizytę
             </ConsultationButton>
 
             <button
@@ -187,7 +186,7 @@ export default function SiteHeader() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full"
               >
-                Umów konsultację
+                Umów wizytę
               </ConsultationButton>
               <a
                 href="tel:+48510432361"

@@ -395,17 +395,18 @@ export default function TeleporadaBookingForm({
 
         <button
           type="submit"
+          data-booking-cta="true"
           disabled={status === 'loading' || status === 'redirecting' || !selectedSlot}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1c2930] hover:bg-[#263841] px-5 py-3 text-xs sm:text-sm font-bold text-[#f4f3ef] shadow-md disabled:opacity-45 cursor-pointer shrink-0 transition"
+          className="bm-consultation-btn disabled:opacity-45 shrink-0"
         >
           <span>
             {status === 'redirecting'
               ? 'Przechodzenie do płatności…'
               : status === 'loading'
                 ? 'Rezerwowanie…'
-                : 'Zarezerwuj e-wizytę i przejdź do płatności'}
+                : 'Umów wizytę'}
           </span>
-          <ArrowRight className="h-4 w-4 text-[#e9d2b5]" />
+          <span aria-hidden="true">↗</span>
         </button>
       </div>
     </form>

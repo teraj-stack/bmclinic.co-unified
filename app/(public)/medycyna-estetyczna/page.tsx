@@ -7,6 +7,7 @@ import AestheticTechnologiesClient, {
 } from '@/components/lovable/AestheticTechnologiesClient';
 import AcousticTriangularMesh from '@/components/estetyka/AcousticTriangularMesh';
 import DriftingPatientReviews from '@/components/shared/DriftingPatientReviews';
+import ArchitecturalWindowParallaxHero from '@/components/shared/ArchitecturalWindowParallaxHero';
 
 export const metadata = {
   title: 'Medycyna Estetyczna i Technologie Laserowe · BMClinics.ai',
@@ -83,7 +84,54 @@ export default function MedycynaEstetycznaPage() {
   const technologies = technologiesData as AestheticTech[];
 
   return (
-    <div className="relative z-[2] min-h-screen bg-transparent px-4 py-8 text-[#1d1b18] sm:px-6 lg:px-8">
+    <div className="relative z-[2] min-h-screen bg-transparent text-[#1d1b18]">
+      {/* POCZEKALNIA MEDYCYNY ESTETYCZNEJ — pełnoekranowy nagłówek z paralaksą wyłącznie za szybami */}
+      <section className="relative min-h-[78vh] w-full overflow-hidden flex items-end">
+        <ArchitecturalWindowParallaxHero
+          scene="medycyna-estetyczna-waiting-room"
+          src="/assets/medycyna-estetyczna-waiting-room.webp?v=4"
+          alt="Poczekalnia Poradni Medycyny Estetycznej BM Clinic Warszawa o zachodzie słońca"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(10,12,16,0.20) 0%, rgba(10,12,16,0.38) 54%, rgba(10,12,16,0.86) 90%, rgba(10,12,16,0.94) 100%)',
+          }}
+        />
+        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8 pt-28 pb-12 sm:pb-16 space-y-6">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#e3c68a]/45 bg-[#0e1217]/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#f3dfc2] backdrop-blur-md">
+              BM CLINIC WARSZAWA · MEDYCYNA ESTETYCZNA · BMCLINICS.AI
+            </div>
+            <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.7)]">
+              Medycyna Estetyczna.<br />
+              <span className="text-[#e6cd97]">Precyzja diagnostyki i światła.</span>
+            </h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <Link
+              href="/diagnostyka-skory-warszawa"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#f3dfc2] via-[#e7c667] to-[#c9a45c] px-7 py-3.5 text-sm sm:text-base font-extrabold text-[#14110b] shadow-[0_12px_32px_-6px_rgba(231,198,103,0.55)] transition hover:brightness-105"
+            >
+              <span>Diagnostyka skóry i zabiegi</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href="/bioelektryczna"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/35 bg-[#10161e]/75 px-6 py-3.5 text-sm sm:text-base font-semibold text-white backdrop-blur-md transition hover:bg-[#1a222e]/90"
+            >
+              <Sparkles className="h-4 w-4 text-[#e7c667]" />
+              <span>Aplikacja Bioelektryczna</span>
+              <ExternalLink className="h-4 w-4 opacity-80" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div className="px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1360px] space-y-10">
         {/* Top Context Strip */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-[#6b5d4d]">
@@ -552,6 +600,7 @@ export default function MedycynaEstetycznaPage() {
             </a>
           </div>
         </section>
+      </div>
       </div>
     </div>
   );

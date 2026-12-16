@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { CatalogService } from '@/lib/servicesCatalog';
 import DriftingPatientReviews from '@/components/shared/DriftingPatientReviews';
 import ProktologiaScopeInteractive from '@/components/proktologia/ProktologiaScopeInteractive';
+import ArchitecturalWindowParallaxHero from '@/components/shared/ArchitecturalWindowParallaxHero';
 import {
   Sparkles,
   ExternalLink,
@@ -161,10 +162,10 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
           SEKCJA 1: POCZEKALNIA PROKTOLOGII + SAM PRZYCISK APLIKACJI BIOELEKTRYCZNEJ
          ===================================================================== */}
       <section className="relative min-h-[82vh] w-full overflow-hidden flex items-end">
-        <img
-          src="/assets/proktologia-waiting-room.webp"
+        <ArchitecturalWindowParallaxHero
+          scene="proktologia-waiting-room"
+          src="/assets/proktologia-waiting-room.webp?v=4"
           alt="Poczekalnia Poradni Proktologicznej BM Clinic Warszawa o zachodzie słońca"
-          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
           className="absolute inset-0"
@@ -441,11 +442,10 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
           </div>
           <Link
             href="/rezerwacja?serviceId=srv-konsultacja-proktologiczna"
-            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-[#fde68a]/80 bg-gradient-to-b from-[#facc15] via-[#eab308] to-[#ca8a04] px-6 py-3.5 text-sm sm:text-base font-bold text-[#1a1405] shadow-[0_12px_26px_-6px_rgba(234,179,8,0.52),inset_0_1.5px_0_rgba(255,255,255,0.55)] transition hover:brightness-105 hover:-translate-y-0.5"
+            className="bm-consultation-btn shrink-0"
           >
-            <Calendar className="h-4 w-4" />
-            Umów wizytę
-            <ArrowRight className="h-4 w-4" />
+            <span>Umów wizytę</span>
+            <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>

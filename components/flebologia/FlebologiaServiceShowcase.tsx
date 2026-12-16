@@ -442,10 +442,10 @@ export default function FlebologiaServiceShowcase({ services }: Props) {
                 <div className="flex flex-col gap-3.5">
                   <Link
                     href={`/rezerwacja?serviceId=${activeService.id}`}
-                    className="flebo-pill-btn is-primary w-full !py-3.5 !text-sm"
+                    className="bm-consultation-btn w-full"
                   >
-                    <Calendar className="h-4 w-4" />
-                    <span>Kup i umów wizytę</span>
+                    <span>Umów wizytę</span>
+                    <span aria-hidden="true">↗</span>
                   </Link>
                   <button
                     type="button"

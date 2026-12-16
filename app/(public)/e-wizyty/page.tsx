@@ -88,10 +88,10 @@ export default async function EWizytyPage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/rezerwacja"
-                className="inline-flex items-center gap-2 rounded-2xl border border-[#e9d2b5]/40 bg-[#e9d2b5]/15 hover:bg-[#e9d2b5]/25 px-4 py-3 text-xs font-semibold text-[#f4f3ef] transition no-underline"
+                className="bm-consultation-btn"
               >
-                <MapPin className="h-4 w-4 text-[#e9d2b5]" />
-                <span>Wizyta w gabinecie (Targowa 44)</span>
+                <span>Umów wizytę</span>
+                <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </div>

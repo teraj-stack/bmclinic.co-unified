@@ -237,15 +237,15 @@ body.bm-dark-surface .border-silver-500\/30 {
   border-bottom-color: rgba(223, 198, 167, 0.28) !important;
 }
 
-.site-header-glass a:not(.btn-gold),
-.site-header-glass a:not(.btn-gold) span:not([class*="bg-"]),
-.site-header-glass button:not(.btn-gold) {
+.site-header-glass a:not(.btn-gold):not(.bm-consultation-btn):not([href^="/rezerwacja"]),
+.site-header-glass a:not(.btn-gold):not(.bm-consultation-btn):not([href^="/rezerwacja"]) span:not([class*="bg-"]),
+.site-header-glass button:not(.btn-gold):not(.bm-consultation-btn) {
   color: #f5f4f1 !important;
 }
 
-.site-header-glass a:not(.btn-gold):hover,
-.site-header-glass a:not(.btn-gold):hover span:not([class*="bg-"]),
-.site-header-glass button:not(.btn-gold):hover {
+.site-header-glass a:not(.btn-gold):not(.bm-consultation-btn):not([href^="/rezerwacja"]):hover,
+.site-header-glass a:not(.btn-gold):not(.bm-consultation-btn):not([href^="/rezerwacja"]):hover span:not([class*="bg-"]),
+.site-header-glass button:not(.btn-gold):not(.bm-consultation-btn):hover {
   color: #dfc6a7 !important;
 }
 

@@ -320,10 +320,10 @@ export default function FlebologiaMcmlShowcase() {
               <div className="flex flex-wrap gap-3.5 pt-2">
                 <Link
                   href="/rezerwacja?serviceId=srv-konsultacja-flebologiczna"
-                  className="flebo-pill-btn is-primary"
+                  className="bm-consultation-btn"
                 >
-                  <Calendar className="h-3.5 w-3.5" />
-                  Umów USG Doppler
+                  <span>Umów wizytę</span>
+                  <span aria-hidden="true">↗</span>
                 </Link>
                 <a href={active.mcmlMethodHref} className="flebo-pill-btn">
                   Pełny opis metody <ArrowRight className="h-3.5 w-3.5" />

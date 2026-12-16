@@ -84,8 +84,8 @@ export default function SiteFooter() {
                   chirurgia 1-dnia oraz medycyna estetyczna — lek. Jan Bujok &amp; Zespół.
                 </p>
                 <div className="flex flex-wrap gap-2.5 pt-1">
-                  <ConsultationButton trailingIcon={<ChevronRight className="h-4 w-4" />}>
-                    Umów konsultację
+                  <ConsultationButton>
+                    Umów wizytę
                   </ConsultationButton>
                   <Link
                     href="/cennik"

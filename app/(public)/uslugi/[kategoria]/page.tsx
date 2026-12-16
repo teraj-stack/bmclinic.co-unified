@@ -373,16 +373,16 @@ export default async function KategoriaPage({ params }: Props) {
       {isFleb && (
         <section className="flebo-photo-frame relative overflow-hidden rounded-[32px] min-h-[340px] flex items-end text-white">
           <CategoryParallaxPhoto
-            src="/assets/hd_005.webp"
+            src="/assets/flebologia-waiting-room.webp?v=4"
             alt="Spokojna poczekalnia strefy Flebologii BM Clinic"
-            className="absolute inset-0 h-full w-full object-cover opacity-90 contrast-[1.07] saturate-[1.08]"
+            className="absolute inset-0 h-full w-full object-cover"
           />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse at 72% 28%, rgba(167,139,250,0.18) 0%, rgba(18,16,52,0.52) 68%, rgba(12,11,38,0.84) 100%), linear-gradient(112deg, rgba(16,15,48,0.92) 0%, rgba(35,33,69,0.68) 46%, rgba(67,56,202,0.22) 78%, rgba(16,15,48,0.48) 100%)',
+                'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 45%, rgba(10,12,16,0.58) 84%, rgba(10,12,16,0.78) 100%)',
             }}
           />
           <div className="relative z-10 w-full p-6 sm:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6">

@@ -207,10 +207,10 @@ export default function ProktologiaScopeInteractive() {
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link
             href={`/rezerwacja?serviceId=${active.bookingServiceId}`}
-            className="silk-btn-3d is-active inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold text-white"
+            className="bm-consultation-btn"
           >
-            <Calendar className="h-4 w-4" />
-            Umów konsultację
+            <span>Umów wizytę</span>
+            <span aria-hidden="true">↗</span>
           </Link>
           <Link
             href={active.detailHref}

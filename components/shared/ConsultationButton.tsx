@@ -29,8 +29,8 @@ export interface ConsultationButtonProps {
 export default function ConsultationButton({
   href,
   serviceId,
-  children = 'Umów konsultację',
-  showIcon = true,
+  children = 'Umów wizytę',
+  showIcon = false,
   trailingIcon,
   className = '',
   onClick,
@@ -38,6 +38,7 @@ export default function ConsultationButton({
 }: ConsultationButtonProps) {
   const resolvedHref =
     href ?? (serviceId ? `/rezerwacja?serviceId=${encodeURIComponent(serviceId)}` : '/rezerwacja');
+  const resolvedTrailing = trailingIcon === undefined ? <span aria-hidden="true">↗</span> : trailingIcon;
 
   return (
     <Link
@@ -50,7 +51,7 @@ export default function ConsultationButton({
     >
       {showIcon && <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />}
       <span>{children}</span>
-      {trailingIcon}
+      {resolvedTrailing}
     </Link>
   );
 }

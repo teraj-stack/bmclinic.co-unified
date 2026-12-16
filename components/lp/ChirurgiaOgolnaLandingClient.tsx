@@ -10,7 +10,10 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
+  Sparkles,
 } from 'lucide-react';
+import ArchitecturalWindowParallaxHero from '@/components/shared/ArchitecturalWindowParallaxHero';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
@@ -491,15 +494,61 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
             <LanguageTogglePill lightSurface />
             <a
               href="#umow-konsultacje"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#d4d9e8] bg-white/95 px-5 py-2 text-xs sm:text-sm font-semibold text-[#161538] shadow-sm transition hover:bg-[#f5f6fb]"
+              className="bm-consultation-btn"
             >
-              <Calendar className="h-4 w-4 text-[#7a685c]" />
               <span>Umów wizytę</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
       </header>
       )}
+
+      {/* POCZEKALNIA CHIRURGII OGÓLNEJ — pełnoekranowa grafika nagłówkowa z paralaksą wyłącznie za szybami */}
+      <section className="relative min-h-[78vh] w-full overflow-hidden flex items-end">
+        <ArchitecturalWindowParallaxHero
+          scene="chirurgia-waiting-room"
+          src="/assets/chirurgia-waiting-room.webp?v=2"
+          alt="Poczekalnia Poradni Chirurgii Ogólnej BM Clinic Warszawa z widokiem na panoramę miasta"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(16,20,30,0.16) 0%, rgba(18,22,34,0.34) 54%, rgba(18,22,34,0.84) 90%, rgba(18,22,34,0.92) 100%)',
+          }}
+        />
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 pt-28 pb-12 sm:pb-16 space-y-6">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#e8dccb]/45 bg-[#141923]/65 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#f3e6d3] backdrop-blur-md">
+              BM CLINIC WARSZAWA · PORADNIA CHIRURGII OGÓLNEJ
+            </div>
+            <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-white drop-shadow-[0_4px_18px_rgba(10,12,20,0.65)]">
+              Poradnia Chirurgii Ogólnej.<br />
+              <span className="text-[#ead9c0]">Spokój i precyzja jednego dnia.</span>
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <a
+              href="#zabiegi-chirurgiczne"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#f3dfc2] via-[#e7c667] to-[#d6b370] px-7 py-3.5 text-sm sm:text-base font-extrabold text-[#14110b] shadow-[0_12px_32px_-6px_rgba(231,198,103,0.55)] transition hover:brightness-105"
+            >
+              <span>Zobacz zabiegi chirurgii</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="/bioelektryczna"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/35 bg-[#121926]/70 px-6 py-3.5 text-sm sm:text-base font-semibold text-white backdrop-blur-md transition hover:bg-[#1a2334]/85"
+            >
+              <Sparkles className="h-4 w-4 text-[#e7c667]" />
+              <span>Aplikacja Bioelektryczna</span>
+              <ExternalLink className="h-4 w-4 opacity-80" />
+            </a>
+          </div>
+        </div>
+      </section>
 
       <div className="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 space-y-10">
         {/* 1. SEKCJA PIERWSZA — otwarte, jasne Hero + 6 białych kafli + baner ambulatoryjny 1:1 z makietą */}
@@ -603,10 +652,10 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
               <div className="lg:col-span-4 flex flex-col gap-3">
                 <a
                   href="#umow-konsultacje"
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#d8dce9] bg-gradient-to-r from-[#ffffff] via-[#f8f9fd] to-[#f2ece7] px-6 py-3 text-sm sm:text-base font-bold text-[#161538] shadow-[0_12px_26px_-6px_rgba(24,22,58,0.10)] transition hover:brightness-[1.03]"
+                  className="bm-consultation-btn"
                 >
-                  <Calendar className="h-4 w-4" />
-                  <span>Umów konsultację</span>
+                  <span>Umów wizytę</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
                 {activeTile.serviceHref && (
                   <Link

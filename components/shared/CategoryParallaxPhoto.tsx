@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import ArchitecturalWindowParallaxHero, {
+  resolveWindowParallaxScene,
+} from '@/components/shared/ArchitecturalWindowParallaxHero';
 
 type Props = {
   src: string;
@@ -9,47 +11,29 @@ type Props = {
   amplitude?: number;
 };
 
-export default function CategoryParallaxPhoto({ src, alt, className = '', amplitude = 36 }: Props) {
-  const imgRef = useRef<HTMLImageElement | null>(null);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (!img) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const box = img.parentElement;
-      if (!box) return;
-      const r = box.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      if (r.bottom < -80 || r.top > vh + 80) return;
-      const ratio = (r.top + r.height / 2 - vh / 2) / vh;
-      const shift = Math.max(-amplitude, Math.min(amplitude, -ratio * amplitude * 1.4));
-      img.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.12)`;
-    };
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-  }, [amplitude]);
+/**
+ * Header/category photo renderer:
+ * - For architectural interior heroes with verified glass-pane masks, applies pure
+ *   exterior-only window parallax (only buildings & sky behind windows move; mullions,
+ *   walls, and room furniture stay 100% static).
+ * - For photos without a verified window cutout, keeps the image strictly static so
+ *   structural walls, window frames, and interior elements never shift or double.
+ */
+export default function CategoryParallaxPhoto({ src, alt, className = '' }: Props) {
+  const scene = resolveWindowParallaxScene(src);
+  if (scene) {
+    return (
+      <ArchitecturalWindowParallaxHero
+        scene={scene}
+        src={src}
+        alt={alt}
+        className={className}
+      />
+    );
+  }
 
   return (
-    <img
-      ref={imgRef}
-      data-bm-manual-parallax="1"
-      src={src}
-      alt={alt}
-      className={className}
-      style={{ willChange: 'transform', transform: 'translate3d(0, 0, 0) scale(1.12)' }}
-    />
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} className={className} />
   );
 }

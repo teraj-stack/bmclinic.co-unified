@@ -205,10 +205,10 @@ export default function FlebologiaLandingClient() {
             {!safety.suppressSalesCta && (
               <a
                 href="#umow-konsultacje"
-                className="flebo-pill-btn is-primary !min-h-[46px] !px-5 !text-xs !font-bold"
+                className="bm-consultation-btn"
               >
-                <span>Umów konsultację</span>
-                <ArrowRight className="h-4 w-4" />
+                <span>Umów wizytę</span>
+                <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>
