@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 
 const ICON_OPTIONS = [
-  { id: 'gojenie', badge: '😊', title: 'Spokojne Gojenie (Główna)', desc: 'Pełna aplikacja opieki pozabiegowej Milenki', png: '/phone-icons/gojenie.png' },
+  { id: 'gojenie', badge: '😊', title: 'CalmHeal (CH) — Główna', desc: 'Pełna aplikacja opieki pozabiegowej Milenki', png: '/phone-icons/gojenie.png' },
   { id: 'proktologia', badge: '🍑', title: 'Gojenie · Proktologia', desc: 'Bezpośrednie wejście z ikoną Brzoskwinki', png: '/phone-icons/proktologia.png' },
   { id: 'flebologia', badge: '🦩', title: 'Gojenie · Flebologia', desc: 'Różowy Flaming + kontrola pończochy', png: '/phone-icons/flebologia.png' },
   { id: 'chirurgia', badge: '👩‍⚕️', title: 'Pani Jadzia · Chirurgia', desc: 'Wirtualna pielęgniarka i kolorowe plasterki', png: '/phone-icons/chirurgia.png' },

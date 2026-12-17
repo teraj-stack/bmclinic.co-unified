@@ -12,6 +12,7 @@ import FlebologiaMcmlShowcase from '@/components/flebologia/FlebologiaMcmlShowca
 import FlebologiaPlatformClient from '@/components/patient-flow/FlebologiaPlatformClient';
 import FlebologiaServiceShowcase from '@/components/flebologia/FlebologiaServiceShowcase';
 import CategoryParallaxPhoto from '@/components/shared/CategoryParallaxPhoto';
+import AmbientVideoIntervalHero from '@/components/shared/AmbientVideoIntervalHero';
 import ChirurgiaShowcase from '@/components/chirurgia/ChirurgiaShowcase';
 import ChirurgiaOgolnaLandingClient from '@/components/lp/ChirurgiaOgolnaLandingClient';
 import SafetyClearanceShield, { type ShieldSpecialty } from '@/components/shared/SafetyClearanceShield';
@@ -372,10 +373,12 @@ export default async function KategoriaPage({ params }: Props) {
       )}
       {isFleb && (
         <section className="flebo-photo-frame relative overflow-hidden rounded-[32px] min-h-[340px] flex items-end text-white">
-          <CategoryParallaxPhoto
-            src="/assets/flebologia-waiting-room.webp?v=4"
+          <AmbientVideoIntervalHero
+            hevcSrc="/assets/flebologia-hero-hevc.mp4"
+            h264Src="/assets/flebologia-hero-h264.mp4"
+            posterSrc="/assets/flebologia-hero-poster.webp"
             alt="Spokojna poczekalnia strefy Flebologii BM Clinic"
-            className="absolute inset-0 h-full w-full object-cover"
+            restMs={15000}
           />
           <div
             aria-hidden="true"

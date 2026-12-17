@@ -462,23 +462,19 @@
 
     var rimCss = rimOn
       ? (
-          'button:not(#bmHapticWidget *):not(.brand):not(.bm-lp-kafel):not(.bm-lp-lang-btn):not([data-no-rim]):not([aria-label*="hasło"]):not([aria-label*="Hasło"]):not([aria-label*="Zamknij"]):not(.rounded-full):not([class*="rounded-full"]):not([aria-label="Otwórz menu"]):not([class*="h-8 w-8"]):not([class*="h-9 w-9"]),' +
+          'button:not(#bmHapticWidget *):not(.brand):not(.bm-consultation-btn):not([data-booking-cta]):not(.consent-tab):not(.strefa-pearl-pill):not(.strefa-cobalt-cta):not(.bm-lp-kafel):not(.bm-lp-lang-btn):not([data-no-rim]):not([aria-label*="hasło"]):not([aria-label*="Hasło"]):not([aria-label*="Zamknij"]):not(.rounded-full):not([class*="rounded-full"]):not([aria-label="Otwórz menu"]):not([class*="h-8 w-8"]):not([class*="h-9 w-9"]),' +
           '.bm-horizon-rim{' +
-          'border-radius:20px;' +
-          'box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.82),inset 0 -2px 0 rgba(96,165,250,0.68),0 6px 20px -6px rgba(96,165,250,0.24);' +
-          '}' +
-          '.chir-glow-pill,.chir-glass-btn,.prok-glow-pill,.prok-glass-btn,.flebo-pill-btn,.flebo-pay-cta,.btn-gold,.btn-navy,.deposit-sheen-btn,.chir-pill-cta,.flebo-pill-cta,.primary-cta{' +
-          'box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.88),inset 0 -2.5px 0 rgba(96,165,250,0.72),0 8px 22px -6px rgba(96,165,250,0.28);' +
+          'border-radius:15px;' +
           '}'
         )
       : '';
 
     styleEl.textContent =
       BTN_SELECTOR + '{' +
-      'transition:transform 75ms cubic-bezier(0.22,1,0.36,1),background-color ' + dur + ',border-color ' + dur + ',box-shadow ' + dur + ',opacity ' + dur + '!important;' +
+      'transition:transform 160ms cubic-bezier(0.22,1,0.36,1),filter 160ms ease,background-color ' + dur + ',border-color ' + dur + ',box-shadow ' + dur + ',opacity ' + dur + '!important;' +
       '}' +
       BTN_ACTIVE_SELECTOR + '{' +
-      'transform:scale(0.978) translateY(1.5px)!important;transition-duration:55ms!important;' +
+      'transform:translateY(1.5px) scale(0.985)!important;transition-duration:55ms!important;' +
       '}' +
       rimCss;
   }

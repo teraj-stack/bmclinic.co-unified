@@ -183,7 +183,7 @@ export default function AdminHealingCareClient({
             BAZA 2 (`bm_healing_care_db`) · Koordynacja Opieki Pozabiegowej Milenki
           </p>
           <h1 className="mt-1 text-2xl font-semibold">
-            😊 SafeHeal PRO · Kokpit Milenki (iOS &amp; Android)
+            😊 CalmHeal PRO (CH) · Kokpit Milenki (iOS &amp; Android)
           </h1>
           <p className="text-sm text-slate-300">
             Każdy dział ma własną, wyłączną ikonę wiadomości (🍑 Proktologia · 🐹 Chirurgia · 💐/🥀 Medycyna Estetyczna · 🧸 Flebologia), a o zmianie opatrunku i toalecie rany przypominają ciepłe dziecięce pluszaki (🧸 Miś i 🐹 Chomiczek).
@@ -226,7 +226,7 @@ export default function AdminHealingCareClient({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/brand/icons/milenka-192.png" alt="Milenka Care" width={48} height={48} className="h-12 w-12 rounded-2xl" />
                 <div>
-                  <h3 className="text-lg font-bold text-emerald-200">SafeHeal PRO · Telefon Milenki</h3>
+                  <h3 className="text-lg font-bold text-emerald-200">CalmHeal PRO (CH) · Telefon Milenki</h3>
                   <p className="text-xs text-slate-300">Instalacja na iOS oraz Android (spójna z bazą danych)</p>
                 </div>
               </div>

@@ -1439,7 +1439,7 @@
     "id": 920,
     "title": "🦵 [JUTRO RANO] Skompletowanie sprzętu zabiegowego do flebologii",
     "body": "Skompletować z rana pełny zestaw sprzętu i akcesoriów zabiegowych potrzebnych do procedur flebologicznych w gabinecie przy ul. Targowej 44.",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1457,7 +1457,7 @@
     "id": 921,
     "title": "📡 [JUTRO RANO] Sprawdzenie i potwierdzenie oprogramowania do USG przenośnego",
     "body": "Uruchomić przenośne USG, sprawdzić wersję i poprawność działania oprogramowania, łączność sondy oraz zapis obrazu przed przyjęciami pacjentów.",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1493,7 +1493,7 @@
     "id": 923,
     "title": "🛡️ [JUTRO 09:00 SZTYWNO] Kontakt z panią Sekułą — wykupienie ubezpieczenia OC",
     "body": "Zadzwonić jutro punktualnie o 09:00 do pani Sekuły w sprawie wykupienia niezbędnego ubezpieczenia OC (Ubezpieczenie Janeczka). Zapisane również w Kalendarzu Google na 09:00–09:30.",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1511,7 +1511,7 @@
     "id": 924,
     "title": "🏥 [JUTRO RANO] Telefon do Szpitala Bródnowskiego — dr Marecki (ordynator SOR / powrót na dyżury)",
     "body": "Zadzwonić jutro z rana do dr. Mareckiego (ordynatora SOR w Szpitalu Bródnowskim), aby ustalić warunki przyjęcia do pracy na SOR i powrotu na dyżury.",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1529,7 +1529,7 @@
     "id": 925,
     "title": "📱 [JUTRO] Połączyć Instagram + odzyskany Facebook (Meta) i zintegrować oba konta z bmclinic.co",
     "body": "Uruchomić odzyskane konto Facebook BM Clinic, połączyć je z kontem Instagram w Meta Business Suite oraz podpiąć oba konta społecznościowe (linki, feed/pixel/integracje) do aplikacji webowej www.bmclinic.co.",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1547,7 +1547,7 @@
     "id": 926,
     "title": "🔐 Porządek kont Google/Firebase na Macu Milenki (mlasers0110@gmail.com + mila.skrzynska@gmail.com + 23 zł kontakt@bmclinic.co)",
     "body": "Zalogować Firebase CLI (projekt robotic-tract-515115-n9) na mlasers0110@gmail.com na komputerze Milenki, podpiąć mlasers0110@gmail.com + mila.skrzynska@gmail.com w pluginach Google oraz uregulować niedopłatę 23 zł na kontakt@bmclinic.co (Workspace/Gemini).",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1565,7 +1565,7 @@
     "id": 927,
     "title": "🎬 [JUTRO PRIORYTET] Połączenie TikToka z bmclinic.co (domknięcie trójki: FB + IG + TikTok)",
     "body": "Połączyć konto TikTok obok odzyskanego Facebooka i Instagrama oraz zintegrować wszystkie 3 kanały social media z aplikacją webową www.bmclinic.co.",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1620,7 +1620,7 @@
     "id": 930,
     "title": "🎓 [DZIŚ W NOCY] Szkolenie z Google Workspace i wgranych dodatków (1–2h)",
     "body": "Przejść przez wszystkie wgrane dodatki i funkcje Google Workspace, żeby zespół mógł sprawnie z nich korzystać w codziennej pracy kliniki.",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Wysoki",
     "type": "Task",
     "labels": [
@@ -1638,7 +1638,7 @@
     "id": 931,
     "title": "🏙️ [PRIORYTET PR/UI] Widok zza okien 4 poczekalni: Rondo Daszyńskiego (wieżowce) + napis „Kocham Warszawę”",
     "body": "Sky Lobby na stronie głównej OK; w pozostałych 4 poczekalniach specjalizacji zaktualizować widok za oknem na przygotowane grafiki okolic Ronda Daszyńskiego z charakterystycznymi wieżowcami Warszawy oraz wkomponować zdjęcie napisu „Kocham Warszawę” (kluczowy akcent wizerunkowy do lokalnej prasy warszawskiej).",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Krytyczny",
     "type": "Task",
     "labels": [
@@ -1656,7 +1656,7 @@
     "id": 932,
     "title": "📝 Artykuły tematyczne — Proktologia (seria edukacyjna SEO/AEO na /blog i /strefa-pacjenta)",
     "body": "Przygotować i opublikować serię artykułów tematycznych z proktologii (prosty, empatyczny język pacjenta; zawsze: przetoka okołoodbytnicza / okolica odbytu, ul. Targowa 44): m.in. pierwsza wizyta bez stresu, szczelina odbytu i botoks, przetoka okołoodbytnicza FiLaC, torbiel włosowa SiLaC, krwawienie przy wypróżnianiu — kiedy do proktologa, fałdy skórne okolicy odbytu.",
-    "status": "Todo",
+    "status": "Backlog",
     "priority": "Wysoki",
     "type": "Task",
     "labels": [

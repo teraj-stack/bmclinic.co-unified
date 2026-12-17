@@ -24,8 +24,6 @@ import {
   Zap,
 } from 'lucide-react';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
-import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
-import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
 import {
   LandingSection2DoctorBujok,
   LandingSection3HowVisitLooks,
@@ -212,7 +210,7 @@ const VISIT_STEPS = [
   {
     num: '04',
     title: 'Jasny plan i opieka',
-    description: 'Wychodzisz z rozpisanymi zaleceniami oraz dostępem do aplikacji Spokojne Gojenie Pani Milenki.',
+    description: 'Wychodzisz z rozpisanymi zaleceniami oraz dostępem do aplikacji CalmHeal (CH) Pani Milenki.',
   },
 ];
 
@@ -415,70 +413,6 @@ export default function ProktologiaLandingClient() {
 
   return (
     <div data-category="proktologia" className="relative z-[2] min-h-screen bg-transparent text-[#f2f8f7] antialiased">
-      {/* Pasek nawigacji w kolorystyce i przyciskach Wariantu 2 */}
-      <header className="sticky top-0 z-50 border-b border-[#9be4de]/20 bg-[#092027]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 sm:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <Link
-              href="/"
-              className="prok-glow-pill whitespace-nowrap shrink-0 !min-h-[40px] sm:!min-h-[46px] !px-3 sm:!px-4.5 !py-2 !text-xs sm:!text-[13px] !font-bold"
-            >
-              <ArrowLeft className="h-4 w-4 shrink-0" />
-              <span className="hidden sm:inline">Strona główna</span>
-              <span className="sm:hidden">Start</span>
-            </Link>
-            <LanguageTogglePill lightSurface={false} />
-              <BujokMonogramLogo
-              variant="dark"
-              size="sm"
-              showWordmark={true}
-              className="[&_.bm-wordmark]:hidden sm:[&_.bm-wordmark]:flex"
-            />
-          </div>
-
-          <nav
-            aria-label="Nawigacja sekcji proktologii"
-            className="hidden items-center gap-4 text-xs font-semibold text-[#cbece7]/90 lg:flex"
-          >
-            <a href="#gospodarz-jan-bujok" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
-              Dr Jan Bujok
-            </a>
-            <a href="#jak-wyglada-wizyta" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
-              Jak wygląda wizyta
-            </a>
-            <a href="#czym-sie-zajmujemy" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
-              Czym się zajmujemy
-            </a>
-            <a href="#lokalizacja-dojazd" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
-              Jak trafić
-            </a>
-            <a href="#opinie-pacjentow" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
-              Opinie
-            </a>
-            <a href="#cennik-leczenia" className="rounded-lg px-2.5 py-2 transition hover:bg-white/5 hover:text-white">
-              Ceny
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <a
-              href="tel:+48510432361"
-              className="hidden items-center gap-1.5 text-sm font-semibold text-[#cbece7] transition hover:text-white lg:inline-flex"
-            >
-              <Phone className="h-4 w-4 text-[#8cf7e8]" />
-              <span>+48 510 432 361</span>
-            </a>
-            <a
-              href="#umow-konsultacje"
-              className="bm-consultation-btn shrink-0"
-            >
-              <span>Umów wizytę</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </header>
-
       {/* 1. HERO — Nagłówek i spokój Wariantu 1 + Grafika, odcienie i przyciski Wariantu 2 */}
       <section className="relative overflow-hidden border-b border-[#9be4de]/15 bg-[#092027]/88 py-12 sm:py-16 lg:py-20">
         <div className="prok-grid-bg pointer-events-none absolute inset-0 opacity-65" aria-hidden />

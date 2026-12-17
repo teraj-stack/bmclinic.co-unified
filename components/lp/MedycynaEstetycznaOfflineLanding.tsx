@@ -69,9 +69,9 @@ const NEED_GUIDANCE: Record<number, NeedGuidance> = {
     titleEn: 'Post-Treatment Care : Milenka App',
     summary: 'Bezpośredni kontakt z Panią Milenką po zabiegu, przypomnienia o kremie nawilżającym i filtrze SPF 50+ oraz spokojny 9-dniowy wykres gojenia.',
     summaryEn: 'Direct post-procedure support with Milenka, skincare & SPF 50+ reminders, and a calm 9-day recovery tracker.',
-    technologies: 'Aplikacja Spokojne Gojenie · Opieka Milenki · Fotoprotekcja SPF 50+',
+    technologies: 'Aplikacja CalmHeal (CH) · Opieka Milenki · Fotoprotekcja SPF 50+',
     targetHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
-    targetLabel: '💐 Otwórz Aplikację Milenki (Spokojne Gojenie)',
+    targetLabel: '💐 Otwórz Aplikację Milenki (CalmHeal (CH))',
     aiRouteHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
   },
   3: {
@@ -296,7 +296,7 @@ const TILE_META: TileMeta[] = [
   { icon: 'ikona-szyja14.webp', title: 'Szyja i dekolt', titleEn: 'Neck & décolleté', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.1', need: 13 },
   { icon: 'ikona-szyja-zmarszczki.webp', title: 'Zmarszczki – dekolt, plamy posłoneczne', titleEn: 'Décolleté lines & sun spots', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.2', need: 18 },
   { icon: 'ikona-naszyjnik-venus.webp', title: 'Naszyjnik Venus', titleEn: 'Venus rings', tag: 'Szyja i dekolt', tagEn: 'Neck & Décolleté', num: '06.4', need: 18 },
-  { icon: 'ikona-bezpieczenstwo.webp', title: 'Bezpieczeństwo i opieka: Aplikacja Milenki ↗', titleEn: 'Safety & Care: Milenka App ↗', tag: '💐 Spokojne Gojenie', tagEn: '💐 Healing App', num: '00.1', need: 2 },
+  { icon: 'ikona-bezpieczenstwo.webp', title: 'Bezpieczeństwo i opieka: Aplikacja Milenki ↗', titleEn: 'Safety & Care: Milenka App ↗', tag: '💐 CalmHeal (CH)', tagEn: '💐 Healing App', num: '00.1', need: 2 },
   { icon: 'ikona-flebologia.webp', title: 'Naczynka na nogach, pajączki, kruche naczynka, sińce na nogach', titleEn: 'Spider veins & fragile capillaries', tag: 'Nogi: naczynka', tagEn: 'Legs: Veins', num: '07.1', need: 4 },
   { icon: 'ikona-nogi-ciezkie.webp', title: 'Ciężkie nogi', titleEn: 'Heavy legs', tag: 'Nogi: Doppler', tagEn: 'Legs: Doppler', num: '07.2', need: 19 },
   { icon: 'ikona-nogi-cellulit.webp', title: 'Cellulit', titleEn: 'Cellulite', tag: 'Nogi: tekstura', tagEn: 'Legs: Texture', num: '07.3', need: 20 },
@@ -815,158 +815,6 @@ export default function MedycynaEstetycznaOfflineLanding() {
           }
         }
       `}</style>
-
-      {/* ===== HEADER ===== */}
-      <header
-        className="bm-lp-header"
-        onMouseEnter={() => setNavHovered(true)}
-        onMouseLeave={() => setNavHovered(false)}
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 100,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 'clamp(12px, 2.5vw, 32px)',
-          padding: '18px clamp(20px, 4vw, 56px)',
-          background: 'var(--nav-bg)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
-          borderBottom: '1px solid var(--line-soft)',
-          opacity: !navHovered && navDimmed ? 0.88 : 1,
-          transition: 'opacity .35s ease',
-        }}
-      >
-        <Link
-          href="/"
-          style={{
-            textDecoration: 'none',
-            color: 'var(--ink)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 14,
-          }}
-          title="Strona główna BM Clinic"
-        >
-          <img
-            src="/brand/logo-bm-monogram-clean.webp"
-            alt="BM Clinic"
-            width={44}
-            height={44}
-            decoding="async"
-            style={{ width: 44, height: 44, borderRadius: 3, display: 'block' }}
-          />
-          <span style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-            <span className="bm-lp-serif" style={{ fontWeight: 500, fontSize: 24, letterSpacing: '0.02em' }}>
-              BM
-            </span>
-            <span
-              className="bm-lp-brand-sub"
-              style={{
-                fontSize: 11,
-                letterSpacing: '0.34em',
-                textTransform: 'uppercase',
-                color: 'var(--soft)',
-              }}
-            >
-              Clinic
-            </span>
-          </span>
-        </Link>
-
-        <nav
-          className="bm-lp-nav-items"
-          style={{ display: 'flex', alignItems: 'center', gap: 'clamp(14px, 1.8vw, 26px)' }}
-        >
-          <a href="#gospodarz-jan-bujok" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-            Dr Jan Bujok
-          </a>
-          <a href="#jak-wyglada-wizyta" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-            Wizyta
-          </a>
-          <a href="#czym-sie-zajmujemy" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--accent)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 600 }}>
-            Zakres
-          </a>
-          <a href="#lokalizacja-dojazd" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-            Lokalizacja
-          </a>
-          <a href="#opinie-pacjentow" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-            Opinie
-          </a>
-          <a href="#cennik-leczenia" className="bm-lp-nav-link" style={{ textDecoration: 'none', color: 'var(--ink2)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
-            Ceny
-          </a>
-        </nav>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-              paddingLeft: 12,
-              borderLeft: '1px solid var(--line-strong)',
-              fontSize: 11,
-              letterSpacing: '0.2em',
-            }}
-          >
-            <button
-              type="button"
-              className="bm-lp-lang-btn"
-              onClick={() => setLang('pl')}
-              style={{
-                background: lang === 'pl' ? 'rgba(212, 175, 55, 0.18)' : 'transparent',
-                border: lang === 'pl' ? '1px solid var(--accent)' : '1px solid var(--line-strong)',
-                borderRadius: 999,
-                padding: '6px 11px',
-                minHeight: 34,
-                minWidth: 38,
-                cursor: 'pointer',
-                color: lang === 'pl' ? 'var(--ink)' : 'var(--muted)',
-                fontWeight: lang === 'pl' ? 700 : 500,
-                letterSpacing: '0.08em',
-              }}
-            >
-              PL
-            </button>
-            <button
-              type="button"
-              className="bm-lp-lang-btn"
-              onClick={() => setLang('en')}
-              style={{
-                background: lang === 'en' ? 'rgba(212, 175, 55, 0.18)' : 'transparent',
-                border: lang === 'en' ? '1px solid var(--accent)' : '1px solid var(--line-strong)',
-                borderRadius: 999,
-                padding: '6px 11px',
-                minHeight: 34,
-                minWidth: 38,
-                cursor: 'pointer',
-                color: lang === 'en' ? 'var(--ink)' : 'var(--muted)',
-                fontWeight: lang === 'en' ? 700 : 500,
-                letterSpacing: '0.08em',
-              }}
-            >
-              EN
-            </button>
-          </div>
-          <Link
-            href="/rezerwacja?service=Medycyna%20estetyczna"
-            className="bm-lp-cta-btn"
-            style={{
-              textDecoration: 'none',
-              padding: '11px 18px',
-              fontSize: 11,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              borderRadius: 2,
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {lang === 'en' ? 'Book visit' : 'Umów konsultację'}
-          </Link>
-        </div>
-      </header>
 
       {/* ===== HERO ===== */}
       <section

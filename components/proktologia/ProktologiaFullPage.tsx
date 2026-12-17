@@ -137,16 +137,22 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
         }
         .silk-btn-3d:hover {
           transform: translateY(-1.5px);
+          filter: brightness(1.06);
           border-color: rgba(224, 248, 250, 0.62);
-          background: linear-gradient(180deg, rgba(56, 128, 142, 0.68) 0%, rgba(27, 78, 90, 0.9) 55%, rgba(16, 54, 64, 0.96) 100%);
+          background: linear-gradient(155deg, rgba(56, 128, 142, 0.70) 0%, rgba(27, 78, 90, 0.92) 55%, rgba(16, 54, 64, 0.96) 100%);
           box-shadow:
-            inset 0 1.5px 0 rgba(245, 253, 254, 0.48),
-            inset 0 -3px 8px rgba(4, 18, 22, 0.52),
-            0 14px 28px -6px rgba(3, 14, 18, 0.8),
-            0 0 18px rgba(170, 228, 232, 0.16);
+            inset 0 1.5px 0 rgba(245, 253, 254, 0.52),
+            inset 0 -3px 8px rgba(4, 18, 22, 0.48),
+            0 16px 30px -6px rgba(3, 14, 18, 0.82),
+            0 0 20px rgba(170, 228, 232, 0.22);
         }
         .silk-btn-3d:active {
-          transform: translateY(0.5px);
+          transform: translateY(1.5px) scale(0.985);
+          filter: brightness(0.97);
+          box-shadow:
+            inset 0 2.5px 7px rgba(3, 14, 18, 0.56),
+            inset 0 -1px 0 rgba(230, 248, 250, 0.20),
+            0 4px 10px -3px rgba(3, 14, 18, 0.58);
         }
         .silk-btn-3d.is-active {
           background: linear-gradient(180deg, rgba(64, 144, 158, 0.78) 0%, rgba(30, 88, 100, 0.94) 55%, rgba(18, 60, 70, 0.98) 100%);

@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 export const dynamic = 'force-dynamic';
 
 const PACK_ITEMS = [
-  { id: 'gojenie', label: '😊 Spokojne Gojenie', path: '/prowadzenie-gojenia', file: 'gojenie.png' },
+  { id: 'gojenie', label: '😊 CalmHeal (CH)', path: '/prowadzenie-gojenia', file: 'gojenie.png' },
   { id: 'proktologia', label: '🍑 Gojenie · Proktologia', path: '/prowadzenie-gojenia?dzial=proktologia', file: 'proktologia.png' },
   { id: 'flebologia', label: '🦩 Gojenie · Flebologia', path: '/prowadzenie-gojenia?dzial=flebologia', file: 'flebologia.png' },
   { id: 'chirurgia', label: '👩‍⚕️ Pani Jadzia · Chirurgia', path: '/prowadzenie-gojenia?dzial=chirurgia', file: 'chirurgia.png' },
@@ -91,7 +91,7 @@ export async function GET(req: NextRequest) {
 ${payloadEntries}
   </array>
   <key>PayloadDescription</key>
-  <string>Pakiet autorskich ikon BM Clinic i aplikacji Spokojne Gojenie (instalacja przez kabel USB Apple Configurator, AirDrop lub bezpośrednio w Safari).</string>
+  <string>Pakiet autorskich ikon BM Clinic i aplikacji CalmHeal (CH) (instalacja przez kabel USB Apple Configurator, AirDrop lub bezpośrednio w Safari).</string>
   <key>PayloadDisplayName</key>
   <string>BM Clinic — Pakiet Ikon na Telefon</string>
   <key>PayloadIdentifier</key>

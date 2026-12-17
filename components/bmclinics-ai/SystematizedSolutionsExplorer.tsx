@@ -536,7 +536,7 @@ export default function SystematizedSolutionsExplorer({ initialConcernSlug }: Pr
                 href="/prowadzenie-gojenia?dzial=medycyna-estetyczna"
                 className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-200 hover:bg-emerald-500/20 transition"
               >
-                <span>💐 Aplikacja Pani Milenki — Spokojne Gojenie po zabiegu</span>
+                <span>💐 Aplikacja Pani Milenki — CalmHeal (CH) po zabiegu</span>
               </Link>
             </div>
           </div>

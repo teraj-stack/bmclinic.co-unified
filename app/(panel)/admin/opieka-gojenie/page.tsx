@@ -5,7 +5,7 @@ import AdminHealingCareClient from '@/components/admin/AdminHealingCareClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'SafeHeal PRO — Kokpit Opieki Milenki (iOS / Android) | BM Clinic',
+  title: 'CalmHeal PRO (CH) — Kokpit Opieki Milenki (iOS / Android) | BM Clinic',
   manifest: '/manifest-milenka.json',
   appleWebApp: {
     capable: true,

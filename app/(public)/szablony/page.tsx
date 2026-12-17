@@ -112,7 +112,7 @@ export default function SzablonyMailiPage() {
               Zestaw maili dla pacjentów zdecydowanych na zabieg
             </h1>
             <p className="mt-2 max-w-3xl text-sm text-slate-300 leading-relaxed">
-              Zamiast surowych linków każdy e-mail zawiera estetyczne, klikalne przyciski prowadzące bezpośrednio do uzupełnienia ankiety zdrowotnej online, dedykowanej zgody zabiegowej (P01–P08, F01–F03, C01–C04, E01–E06, Z01) oraz przewodnika przygotowania i aplikacji Spokojne Gojenie.
+              Zamiast surowych linków każdy e-mail zawiera estetyczne, klikalne przyciski prowadzące bezpośrednio do uzupełnienia ankiety zdrowotnej online, dedykowanej zgody zabiegowej (P01–P08, F01–F03, C01–C04, E01–E06, Z01) oraz przewodnika przygotowania i aplikacji CalmHeal (CH).
             </p>
           </div>
 

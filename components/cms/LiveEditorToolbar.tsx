@@ -335,6 +335,10 @@ export default function LiveEditorToolbar() {
 
   const isAdmin = session?.user?.role === 'ADMIN';
 
+  if (pathname?.startsWith('/proktologia/pilne-objawy')) {
+    return null;
+  }
+
   return (
     <div data-cms-ignore="true" className="font-sans">
       {/* Toast notification */}

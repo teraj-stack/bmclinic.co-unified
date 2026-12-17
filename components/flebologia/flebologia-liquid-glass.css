@@ -1,0 +1,344 @@
+/* ==========================================================================
+   3D LIQUID GLASS / GLOSSY GLASSMORPHISM — ONLY FOR MAIN /flebologia PAGE
+   Strictly scoped under .flebologia-liquid-glass-scope (zero leakage to /lp/flebologia)
+   ========================================================================== */
+
+.flebologia-liquid-glass-scope .liquid-glass-btn,
+.flebologia-liquid-glass-scope .liquid-glass-card,
+.flebologia-liquid-glass-scope .liquid-glass-pill,
+.flebologia-liquid-glass-scope .liquid-glass-search {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Guarantee all button/card text and icons render strictly ABOVE ::before glare */
+.flebologia-liquid-glass-scope .liquid-glass-btn > *,
+.flebologia-liquid-glass-scope .liquid-glass-card > *,
+.flebologia-liquid-glass-scope .liquid-glass-pill > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   1. KARTY WYBORU PROCEDUR (6 kart) — 3D PERŁOWO-MLECZNE GRUBE SZKŁO
+   -------------------------------------------------------------------------- */
+.flebologia-liquid-glass-scope .liquid-glass-card {
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(220, 210, 245, 0.12) 48%,
+    rgba(190, 175, 235, 0.18) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 8px rgba(130, 100, 210, 0.35),
+    0 10px 24px -6px rgba(10, 6, 30, 0.55);
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(10, 6, 30, 0.55);
+  cursor: pointer;
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-card::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 2px;
+  height: 42%;
+  border-radius: 16px 16px 40% 40%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-card:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 9px rgba(130, 100, 210, 0.42),
+    0 14px 30px -6px rgba(10, 6, 30, 0.68);
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-card:active {
+  transform: translateY(1px) scale(0.985);
+  filter: brightness(0.96);
+}
+
+/* Stan aktywny (.liquid-glass-card-active) — mocny lawendowo-fioletowy blask 3D */
+.flebologia-liquid-glass-scope .liquid-glass-card-active,
+.flebologia-liquid-glass-scope .liquid-glass-card--active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(175, 145, 250, 0.26) 55%,
+    rgba(110, 75, 205, 0.42) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.95),
+    inset 0 -6px 14px rgba(139, 92, 246, 0.55),
+    0 0 20px rgba(167, 139, 250, 0.38),
+    0 12px 26px -6px rgba(20, 10, 55, 0.6);
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(14, 6, 38, 0.58);
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-card-active:hover,
+.flebologia-liquid-glass-scope .liquid-glass-card--active:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.98),
+    inset 0 -6px 16px rgba(139, 92, 246, 0.62),
+    0 0 26px rgba(167, 139, 250, 0.5),
+    0 16px 32px -6px rgba(20, 10, 55, 0.72);
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-card-active:active,
+.flebologia-liquid-glass-scope .liquid-glass-card--active:active {
+  transform: translateY(1px) scale(0.985);
+  filter: brightness(0.96);
+}
+
+/* Mała wypukła odznaka z ptaszkiem w prawym dolnym rogu aktywnej karty */
+.flebologia-liquid-glass-scope .liquid-glass-badge-check {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #c4b5fd 0%, #6d28d9 65%, #4c1d95 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -2px 4px rgba(40, 14, 88, 0.55),
+    0 4px 12px rgba(76, 29, 149, 0.62);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-badge-check::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 1px;
+  height: 46%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-badge-check > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   2. PRZYCISK „Otwórz aplikację z objawami” (1:1 „Dalej” — śliwkowo-różowe szkło)
+      + PRZYCISK GŁÓWNY AMETYSTOWY (1:1 „Przejdź do płatności”)
+   -------------------------------------------------------------------------- */
+.flebologia-liquid-glass-scope .liquid-glass-btn {
+  border-radius: 9999px;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+/* Wariant śliwkowo-różowy (jak „Dalej”) */
+.flebologia-liquid-glass-scope .liquid-glass-btn--plum {
+  background: linear-gradient(180deg, #9d5a8e 0%, #6b2d5c 48%, #471b3e 100%);
+  border: 1px solid rgba(255, 235, 250, 0.85);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 10px rgba(235, 160, 215, 0.45),
+    0 10px 26px -4px rgba(71, 27, 62, 0.7),
+    0 0 18px rgba(190, 100, 170, 0.32);
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-btn--plum::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 2px;
+  height: 46%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.12) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-btn--plum:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -4px 12px rgba(235, 160, 215, 0.54),
+    0 14px 32px -4px rgba(71, 27, 62, 0.8),
+    0 0 24px rgba(190, 100, 170, 0.44);
+}
+
+/* Wariant ametystowo-indygo (jak „Przejdź do płatności”) */
+.flebologia-liquid-glass-scope .liquid-glass-btn--amethyst {
+  background: linear-gradient(180deg, #6e58ad 0%, #432f82 48%, #261854 100%);
+  border: 1px solid rgba(235, 225, 255, 0.85);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 10px rgba(175, 145, 255, 0.45),
+    0 10px 26px -4px rgba(38, 24, 84, 0.75),
+    0 0 18px rgba(124, 92, 220, 0.35);
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-btn--amethyst::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 2px;
+  height: 46%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.1) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-btn--amethyst:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -4px 12px rgba(175, 145, 255, 0.54),
+    0 14px 32px -4px rgba(38, 24, 84, 0.85),
+    0 0 24px rgba(124, 92, 220, 0.46);
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-btn:active {
+  transform: translateY(1px) scale(0.985);
+  filter: brightness(0.96);
+}
+
+/* --------------------------------------------------------------------------
+   3. PRZYCISK „Pełny opis procedury” & PIGUŁKI (.liquid-glass-pill)
+      (1:1 „Przejdź do płatności” / „Flebologia” / „+ Dodaj”)
+   -------------------------------------------------------------------------- */
+.flebologia-liquid-glass-scope .liquid-glass-pill {
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(220, 210, 245, 0.16) 50%,
+    rgba(190, 175, 235, 0.22) 100%
+  );
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.88),
+    inset 0 -3px 7px rgba(130, 100, 210, 0.32),
+    0 8px 20px -4px rgba(10, 6, 30, 0.5);
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-pill::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 2px;
+  height: 46%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.1) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-pill:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.94),
+    inset 0 -3px 8px rgba(130, 100, 210, 0.4),
+    0 12px 26px -4px rgba(10, 6, 30, 0.62);
+}
+
+/* Aktywna pigułka ametystowo-indygo („Pełny opis procedury”, „Wszystkie artykuły”, Google Maps) */
+.flebologia-liquid-glass-scope .liquid-glass-pill--active {
+  background: linear-gradient(180deg, #6e58ad 0%, #432f82 48%, #261854 100%);
+  border: 1px solid rgba(235, 225, 255, 0.85);
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 10px rgba(175, 145, 255, 0.45),
+    0 10px 26px -4px rgba(38, 24, 84, 0.75),
+    0 0 18px rgba(124, 92, 220, 0.35);
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-pill--active:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -4px 12px rgba(175, 145, 255, 0.54),
+    0 14px 32px -4px rgba(38, 24, 84, 0.85),
+    0 0 24px rgba(124, 92, 220, 0.46);
+}
+
+.flebologia-liquid-glass-scope .liquid-glass-pill:active,
+.flebologia-liquid-glass-scope .liquid-glass-pill--active:active {
+  transform: translateY(1px) scale(0.985);
+  filter: brightness(0.96);
+}
+
+/* --------------------------------------------------------------------------
+   4. SEARCH BAR PILL (Concave-Convex Frosted Glass)
+   -------------------------------------------------------------------------- */
+.flebologia-liquid-glass-scope .liquid-glass-search {
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 2px 5px rgba(72, 58, 114, 0.14),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.88),
+    0 4px 12px rgba(60, 50, 90, 0.08);
+  color: #1f183d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flebologia-liquid-glass-scope .liquid-glass-btn,
+  .flebologia-liquid-glass-scope .liquid-glass-card,
+  .flebologia-liquid-glass-scope .liquid-glass-pill {
+    transition: none;
+  }
+  .flebologia-liquid-glass-scope .liquid-glass-btn:hover,
+  .flebologia-liquid-glass-scope .liquid-glass-btn:active,
+  .flebologia-liquid-glass-scope .liquid-glass-card:hover,
+  .flebologia-liquid-glass-scope .liquid-glass-card:active,
+  .flebologia-liquid-glass-scope .liquid-glass-pill:hover,
+  .flebologia-liquid-glass-scope .liquid-glass-pill:active {
+    transform: none;
+  }
+}

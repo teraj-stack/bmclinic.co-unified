@@ -48,7 +48,7 @@ const FLEBO_SYMPTOMS: FleboSymptom[] = [
   {
     id: 'obrzeki',
     label: 'Obrzęki',
-    headline: 'Wieczorne obrzęki kostek i łydek to częsty sygnał zastoju żylnego — nie warto ich bagatelizować.',
+    headline: 'Wieczorne obrzęki kostek i łydek to częsty objaw zastoju żylnego — nie warto ich bagatelizować.',
     description:
       'Jeśli skarpetki zostawiają głębokie ślady, a nogi puchną pod koniec dnia lub w upały, krótkie badanie USG Doppler pozwala od razu ocenić pracę zastawek żylnych. Przewlekły, nieleczony obrzęk nadmiernie napina i osłabia skórę, co zwiększa ryzyko jej pękania, sączenia oraz groźnych wtórnych nadkażeń bakteryjnych.',
     clarifierQuestion: 'Kiedy pojawiają się obrzęki i jak wygląda skóra?',
@@ -247,25 +247,33 @@ export default function FlebologiaSymptomApp() {
         }
         .flebo-crystal-pill:active {
           transform: translateY(0.5px) scale(0.992);
-          border-color: #efe2ff;
+          border-color: #f3e8ff;
           background:
-            radial-gradient(ellipse 85% 75% at 50% 50%, rgba(196, 158, 255, 0.36) 0%, rgba(0, 0, 0, 0.28) 100%);
+            radial-gradient(ellipse 100% 100% at 100% 100%, rgba(232, 204, 255, 0.86) 0%, rgba(202, 162, 255, 0.56) 40%, rgba(167, 139, 250, 0.20) 70%, transparent 90%),
+            radial-gradient(ellipse 70% 115% at 100% 55%, rgba(236, 212, 255, 0.64) 0%, rgba(196, 162, 255, 0.26) 50%, transparent 84%),
+            radial-gradient(ellipse 105% 70% at 55% 100%, rgba(222, 190, 255, 0.58) 0%, rgba(176, 144, 255, 0.20) 54%, transparent 86%),
+            rgba(0, 0, 0, 0.26);
           box-shadow:
             inset 0 2.5px 2px #ffffff,
-            inset 0 0 32px rgba(204, 168, 255, 0.56),
-            0 0 36px rgba(192, 152, 255, 0.82);
+            inset -4px -4px 8px rgba(245, 232, 255, 0.92),
+            inset -16px -14px 36px rgba(216, 180, 254, 0.78),
+            0 12px 28px -6px rgba(12, 8, 42, 0.62),
+            0 0 38px rgba(210, 174, 255, 0.86);
         }
         .flebo-crystal-pill.is-active {
           background:
-            radial-gradient(ellipse 85% 75% at 50% 50%, rgba(186, 148, 255, 0.28) 0%, rgba(0, 0, 0, 0.30) 100%);
-          border-color: rgba(232, 214, 255, 0.98);
+            radial-gradient(ellipse 96% 96% at 100% 100%, rgba(224, 190, 255, 0.78) 0%, rgba(196, 154, 255, 0.48) 38%, rgba(167, 139, 250, 0.16) 68%, transparent 88%),
+            radial-gradient(ellipse 68% 112% at 100% 54%, rgba(232, 204, 255, 0.56) 0%, rgba(188, 152, 255, 0.22) 48%, transparent 82%),
+            radial-gradient(ellipse 102% 68% at 54% 100%, rgba(216, 182, 255, 0.54) 0%, rgba(172, 140, 255, 0.18) 52%, transparent 85%),
+            rgba(0, 0, 0, 0.28);
+          border-color: rgba(240, 224, 255, 0.98);
           box-shadow:
             inset 0 2.5px 2px rgba(255, 255, 255, 0.98),
-            inset 0 -2.5px 3px rgba(224, 204, 255, 0.82),
-            inset 0 0 28px rgba(192, 152, 255, 0.48),
+            inset -3px -3px 6px rgba(242, 226, 255, 0.88),
+            inset -14px -12px 32px rgba(212, 174, 255, 0.68),
             0 16px 34px -6px rgba(12, 8, 42, 0.66),
-            0 0 0 2px rgba(208, 178, 255, 0.72),
-            0 0 34px rgba(186, 148, 255, 0.72);
+            0 0 0 2px rgba(224, 198, 255, 0.76),
+            0 0 36px rgba(204, 168, 255, 0.76);
         }
         .flebo-glass-shield {
           position: relative;
@@ -369,8 +377,9 @@ export default function FlebologiaSymptomApp() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  data-bm-no-3d="true"
                   onClick={() => handleChoose(item.id)}
-                  className={`flebo-crystal-pill relative w-full rounded-2xl px-5 py-4 flex items-center justify-between gap-3 text-left ${
+                  className={`flebo-crystal-pill relative w-full rounded-2xl pl-5 pr-20 py-4 flex items-center justify-between gap-3 text-left ${
                     isSelected ? 'is-active' : ''
                   }`}
                 >
@@ -381,8 +390,8 @@ export default function FlebologiaSymptomApp() {
                     <span className="text-base font-semibold text-white">{item.label}</span>
                   </span>
                   {isSelected && (
-                    <span className="flebo-glass-shield inline-flex h-8 w-8 items-center justify-center rounded-full text-white">
-                      <ShieldCheck className="relative z-10 h-4 w-4 drop-shadow-[0_1px_3px_rgba(40,12,96,0.65)]" />
+                    <span className="flebo-glass-shield !absolute right-3 top-1/2 -translate-y-1/2 z-10 inline-flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full text-white">
+                      <ShieldCheck className="relative z-10 h-8 w-8 stroke-[2.1] drop-shadow-[0_2px_6px_rgba(40,12,96,0.72)]" />
                     </span>
                   )}
                 </button>

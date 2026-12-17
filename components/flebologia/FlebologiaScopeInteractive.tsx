@@ -9,6 +9,7 @@ import {
   Clock,
   ShieldCheck,
   ChevronRight,
+  Check,
 } from 'lucide-react';
 import { FleboAnatomicalGlyph, type FleboIllustrationType } from '@/components/flebologia/FleboAnatomicalIcons';
 
@@ -137,11 +138,11 @@ export default function FlebologiaScopeInteractive() {
   const active = FLEBO_PROCEDURES.find((p) => p.id === activeId) ?? FLEBO_PROCEDURES[0];
 
   return (
-    <div className="lg:col-span-7 flebo-glass-card rounded-3xl p-7 sm:p-9 space-y-6">
+    <div className="flebo-glass-card rounded-3xl p-7 sm:p-9 space-y-6">
       <div className="space-y-3">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c7b8ff]">
           <Stethoscope className="h-4 w-4" />
-          01 · Zakres Poradni Flebologicznej
+          02 · Zakres Poradni Flebologicznej
         </div>
         <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white leading-tight">
           Czym dokładnie się zajmujemy w poradni flebologicznej?
@@ -152,7 +153,7 @@ export default function FlebologiaScopeInteractive() {
         </p>
       </div>
 
-      {/* 6 interaktywnych trójwymiarowych przycisków z przezroczystego szkła */}
+      {/* 6 interaktywnych trójwymiarowych kart wyboru 3D Liquid Glass */}
       <div className="grid gap-3 sm:grid-cols-2" role="tablist" aria-label="Zakres zabiegów flebologicznych">
         {FLEBO_PROCEDURES.map((proc) => {
           const isSelected = proc.id === active.id;
@@ -162,27 +163,30 @@ export default function FlebologiaScopeInteractive() {
               type="button"
               role="tab"
               aria-selected={isSelected}
+              data-bm-no-3d="true"
               onClick={() => setActiveId(proc.id)}
-              className={`flebo-pill-3d group text-left rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 ${
-                isSelected ? 'is-active' : ''
+              className={`liquid-glass-card group text-left px-4 py-3.5 pr-10 flex items-center justify-between gap-3 ${
+                isSelected ? 'liquid-glass-card-active' : ''
               }`}
             >
               <span className="flex items-center gap-3 text-sm sm:text-base font-semibold leading-snug text-white">
-                <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-white/45 bg-black/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]">
+                <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-white/80 bg-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_3px_8px_rgba(20,10,55,0.32)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={proc.visualSrc} alt="" className="h-full w-full object-cover" />
                 </span>
                 <span>{proc.shortLabel}</span>
               </span>
-              {isSelected ? (
+              {!isSelected && (
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#ede9fe] transition-transform group-hover:translate-x-0.5" />
+              )}
+              {isSelected && (
                 <span
-                  title="Protokół bezpieczny · kwalifikacja USG Doppler"
-                  className="flebo-glass-shield inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white"
+                  aria-hidden="true"
+                  title="Wybrana procedura"
+                  className="liquid-glass-badge-check"
                 >
-                  <ShieldCheck className="relative z-10 h-4 w-4 drop-shadow-[0_1px_3px_rgba(40,12,96,0.65)]" />
+                  <Check className="relative z-10 h-3.5 w-3.5 stroke-[3]" />
                 </span>
-              ) : (
-                <ChevronRight className="h-4 w-4 shrink-0 text-[#d4c8ff] transition-transform group-hover:translate-x-0.5" />
               )}
             </button>
           );
@@ -238,9 +242,10 @@ export default function FlebologiaScopeInteractive() {
           </Link>
           <Link
             href={active.detailHref}
-            className="flebo-pill-3d inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold text-white"
+            data-bm-no-3d="true"
+            className="liquid-glass-pill liquid-glass-pill--active inline-flex items-center gap-1.5 px-5 py-3 text-sm font-semibold text-white"
           >
-            Pełny opis procedury
+            <span>Pełny opis procedury</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

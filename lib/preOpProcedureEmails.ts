@@ -629,7 +629,7 @@ export function buildPreOpProcedureEmail(input: PreOpEmailRenderInput) {
           <tr>
             <td style="padding:16px 20px;">
               <div style="font-size:13px;font-weight:700;color:${p.bodyText};margin-bottom:4px;">
-                Opieka po zabiegu · Aplikacja „Spokojne Gojenie”
+                Opieka po zabiegu · Aplikacja „CalmHeal (CH)”
               </div>
               <div style="font-size:13px;line-height:1.55;color:${p.mutedText};margin-bottom:12px;">
                 Po zabiegu nie zostajesz sam — nasz przewodnik dzień po dniu podpowie zasady pielęgnacji i umożliwi szybki kontakt z Panią Milenką.

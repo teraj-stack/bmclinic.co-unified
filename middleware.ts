@@ -92,6 +92,17 @@ function resolveThemedDomainRedirect(req: NextRequest): NextResponse | null {
   return NextResponse.redirect(new URL(targetPath + search, CANONICAL_ORIGIN), 308);
 }
 
+function isLocalAdminDevRequest(req: NextRequest): boolean {
+  if (process.env.NODE_ENV !== 'development' || Boolean(process.env.VERCEL)) {
+    return false;
+  }
+  if (process.env.LOCAL_ADMIN_DEV_MODE !== '1') {
+    return false;
+  }
+  const host = (req.headers.get('host') || req.nextUrl.hostname || '').split(':')[0].toLowerCase();
+  return host === 'localhost' || host === '127.0.0.1';
+}
+
 export async function middleware(req: NextRequest) {
   const themedRedirect = resolveThemedDomainRedirect(req);
   if (themedRedirect) return themedRedirect;
@@ -176,16 +187,17 @@ export async function middleware(req: NextRequest) {
   const isPatientPath = pathname === '/pacjent' || pathname.startsWith('/pacjent/');
 
   if (isAdminPath || isDoctorPath || isPatientPath) {
-    const token = await getToken({ req, secret: AUTH_SECRET });
+    const localAdminDev = isLocalAdminDevRequest(req);
+    const token = localAdminDev ? null : await getToken({ req, secret: AUTH_SECRET });
 
-    if (isAdminPath && token?.role !== 'ADMIN') {
+    if (isAdminPath && !localAdminDev && token?.role !== 'ADMIN') {
       return NextResponse.redirect(new URL('/logowanie', req.url));
     }
-    if (isDoctorPath && !['DOCTOR', 'ADMIN'].includes(token?.role as string)) {
+    if (isDoctorPath && !localAdminDev && !['DOCTOR', 'ADMIN'].includes(token?.role as string)) {
       return NextResponse.redirect(new URL('/logowanie', req.url));
     }
     if (isPatientPath) {
-      const patientCookieOk = token ? true : await hasValidPatientCookie(req);
+      const patientCookieOk = token || localAdminDev ? true : await hasValidPatientCookie(req);
       if (!patientCookieOk) {
         return NextResponse.redirect(new URL('/strefa-pacjenta', req.url));
       }

@@ -60,7 +60,7 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
         }
       `}</style>
 
-      <header className="sticky top-0 z-30 border-b border-white/12 bg-[#0d141d]/95 px-4 py-2.5 backdrop-blur">
+      <div className="relative z-20 border-b border-white/12 bg-[#0d141d]/95 px-4 py-2.5 backdrop-blur">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <Link
@@ -85,6 +85,16 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
             >
               🌿 Mapa Myśli
             </a>
+            <Link
+              href="/admin/visual-sitemap"
+              className={`rounded-xl border px-3 py-1.5 font-bold transition no-underline ${
+                pathname === '/admin/visual-sitemap'
+                  ? 'border-[#DFC6A7] bg-[#DFC6A7]/20 text-[#F4E3C9]'
+                  : 'border-[#DFC6A7]/45 bg-[#1E1E1E] text-[#DFC6A7] hover:bg-[#2C2C2C]'
+              }`}
+            >
+              🎨 Mapa ekranów UI / Visual Sitemap
+            </Link>
             <a
               href="/sentinel-shield"
               className="rounded-xl border border-amber-400/50 bg-zinc-900 px-3 py-1.5 font-bold text-amber-200 hover:bg-zinc-800 transition no-underline"
@@ -110,9 +120,17 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
             </Link>
           </div>
         </div>
-      </header>
+      </div>
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6">{children}</main>
+      <main
+        className={
+          pathname === '/admin/visual-sitemap'
+            ? 'w-full flex-1 p-0 overflow-hidden'
+            : 'mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6'
+        }
+      >
+        {children}
+      </main>
     </div>
   );
 }

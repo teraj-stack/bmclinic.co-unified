@@ -2,6 +2,7 @@ import Link from 'next/link';
 import DriftingPatientReviews from '@/components/shared/DriftingPatientReviews';
 import FlebologiaScopeInteractive from '@/components/flebologia/FlebologiaScopeInteractive';
 import FlebologiaWindowParallaxHero from '@/components/flebologia/FlebologiaWindowParallaxHero';
+import '@/components/flebologia/flebologia-liquid-glass.css';
 import {
   Sparkles,
   ExternalLink,
@@ -92,7 +93,7 @@ const FLEBO_PROTOCOLS = [
 
 export default function FlebologiaFullPage() {
   return (
-    <div className="relative z-[2] min-h-screen bg-transparent text-[#f0efff]">
+    <div className="flebologia-liquid-glass-scope relative z-[2] min-h-screen bg-transparent text-[#f0efff]">
       <style>{`
         .flebo-glass-card {
           position: relative;
@@ -183,7 +184,8 @@ export default function FlebologiaFullPage() {
           z-index: 1;
         }
         .flebo-pill-3d:hover {
-          transform: translateY(-2.5px);
+          transform: translateY(-1.5px);
+          filter: brightness(1.06);
           border-color: rgba(224, 204, 255, 0.98);
           background:
             radial-gradient(ellipse 85% 75% at 50% 50%, rgba(186, 148, 255, 0.24) 0%, rgba(0, 0, 0, 0.30) 100%);
@@ -199,14 +201,15 @@ export default function FlebologiaFullPage() {
           opacity: 1;
         }
         .flebo-pill-3d:active {
-          transform: translateY(0.5px) scale(0.992);
+          transform: translateY(1.5px) scale(0.985);
+          filter: brightness(0.97);
           border-color: #efe2ff;
           background:
             radial-gradient(ellipse 85% 75% at 50% 50%, rgba(196, 158, 255, 0.36) 0%, rgba(0, 0, 0, 0.28) 100%);
           box-shadow:
-            inset 0 2.5px 2px #ffffff,
-            inset 0 0 32px rgba(204, 168, 255, 0.56),
-            0 0 36px rgba(192, 152, 255, 0.82);
+            inset 0 3px 8px rgba(12, 8, 42, 0.56),
+            inset 0 0 26px rgba(204, 168, 255, 0.48),
+            0 4px 12px -3px rgba(12, 8, 42, 0.44);
         }
         .flebo-pill-3d.is-active {
           background:
@@ -337,10 +340,11 @@ export default function FlebologiaFullPage() {
               href="/bioelektryczna"
               target="_blank"
               rel="noopener noreferrer"
-              className="flebo-jelly-btn inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-base sm:text-lg font-extrabold text-white"
+              data-bm-no-3d="true"
+              className="liquid-glass-btn liquid-glass-btn--amethyst inline-flex items-center justify-center gap-3 px-8 py-4 text-base sm:text-lg font-extrabold text-white"
             >
               <Sparkles className="h-5 w-5" />
-              Uruchom Aplikację Bioelektryczną
+              <span>Uruchom Aplikację Bioelektryczną</span>
               <ExternalLink className="h-4 w-4" />
             </a>
           </div>
@@ -348,54 +352,57 @@ export default function FlebologiaFullPage() {
       </section>
 
       {/* =====================================================================
-          SEKCJA 2: ZAKRES PORADNI FLEBOLOGICZNEJ + PRZYCISK DO APLIKACJI Z OBJAWAMI
+          SEKCJA 01: INTERAKTYWNA APLIKACJA OBJAWÓW — PIERWSZA SEKCJA ZARAZ POD HERO
          ===================================================================== */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16">
-        <div className="grid gap-8 lg:grid-cols-12 items-stretch">
-          <FlebologiaScopeInteractive />
-
-          {/* PRZYCISK DO APLIKACJI Z OBJAWAMI — OTWIERANY W NOWYM OKNIE */}
-          <div className="lg:col-span-5 flebo-glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#c4b5fd]/35 bg-[#8b5cf6]/20 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e4dcff]">
-                <Activity className="h-3.5 w-3.5" />
-                Interaktywna Aplikacja Objawów
-              </div>
-              <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-white">
-                Co Cię niepokoi? Sprawdź objawy krok po kroku
-              </h3>
-              <p className="text-base text-[#dcd9ff] leading-relaxed">
-                Wskaż dolegliwość, która Cię dotyczy — widoczne naczynka, obrzęki, ból i ciężkość nóg lub skurcze —
-                aby sprawdzić możliwe przyczyny i zalecane badanie USG Doppler.
-              </p>
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-12 pb-6 sm:pt-14 sm:pb-8" id="objawy">
+        <div className="flebo-glass-card rounded-3xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7">
+          <div className="space-y-4 max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#c4b5fd]/35 bg-[#8b5cf6]/20 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#e4dcff]">
+              <Activity className="h-3.5 w-3.5" />
+              01 · Interaktywna Aplikacja Objawów
             </div>
-            <div className="space-y-3">
-              <a
-                href="/flebologia/objawy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flebo-jelly-btn w-full inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-4 text-sm sm:text-base font-bold text-white"
-              >
-                Otwórz aplikację z objawami
-                <ExternalLink className="h-4 w-4" />
-              </a>
-              <p className="text-center text-xs text-[#c8c4f4]">
-                Otwiera się w nowym oknie — bez utraty tej strony.
-              </p>
-            </div>
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white leading-tight">
+              Co Cię niepokoi? Sprawdź objawy krok po kroku
+            </h2>
+            <p className="text-base text-[#dcd9ff] leading-relaxed">
+              Wskaż dolegliwość, która Cię dotyczy — widoczne naczynka, obrzęki, ból i ciężkość nóg lub skurcze —
+              aby sprawdzić możliwe przyczyny i zalecane badanie USG Doppler.
+            </p>
+          </div>
+          <div className="lg:w-[340px] shrink-0 space-y-3">
+            <a
+              href="/flebologia/objawy"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-bm-no-3d="true"
+              className="liquid-glass-btn liquid-glass-btn--plum w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 text-sm sm:text-base font-bold text-white"
+            >
+              <span>Otwórz aplikację z objawami</span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
+            <p className="text-center text-xs text-[#c8c4f4]">
+              Otwiera się w nowym oknie — bez utraty tej strony.
+            </p>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SEKCJA 3: DOBRZE WIDOCZNE ARTYKUŁY FLEBOLOGICZNE
+          SEKCJA 02: ZAKRES PORADNI FLEBOLOGICZNEJ
+         ===================================================================== */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-6 pb-14 sm:pt-8 sm:pb-16" id="zakres">
+        <FlebologiaScopeInteractive />
+      </section>
+
+      {/* =====================================================================
+          SEKCJA 03: DOBRZE WIDOCZNE ARTYKUŁY FLEBOLOGICZNE
          ===================================================================== */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 border-t border-white/15" id="artykuly">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c7b8ff]">
               <BookOpen className="h-4 w-4" />
-              02 · Baza Wiedzy i Artykuły Flebologiczne
+              03 · Baza Wiedzy i Artykuły Flebologiczne
             </div>
             <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white">
               Artykuły o zdrowiu żył i nowoczesnym leczeniu
@@ -407,9 +414,10 @@ export default function FlebologiaFullPage() {
           </div>
           <Link
             href="/blog"
-            className="flebo-pill-3d inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold text-white"
+            data-bm-no-3d="true"
+            className="liquid-glass-pill liquid-glass-pill--active inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white"
           >
-            Wszystkie artykuły na blogu
+            <span>Wszystkie artykuły na blogu</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -459,7 +467,7 @@ export default function FlebologiaFullPage() {
         <div className="space-y-2 max-w-3xl">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c7b8ff]">
             <ShieldCheck className="h-4 w-4" />
-            03 · Protokoły i Procedury Laserowe
+            04 · Protokoły i Procedury Laserowe
           </div>
           <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white">
             Flebologia laserowa — kluczowe protokoły leczenia
@@ -507,7 +515,7 @@ export default function FlebologiaFullPage() {
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c7b8ff]">
               <MapPin className="h-4 w-4" />
-              04 · Lokalizacja i Dojazd
+              05 · Lokalizacja i Dojazd
             </div>
             <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white">
               BM Clinic · ul. Targowa 44, Warszawa
@@ -559,9 +567,10 @@ export default function FlebologiaFullPage() {
               href="https://maps.google.com/?q=Targowa+44,+Warszawa"
               target="_blank"
               rel="noopener noreferrer"
-              className="flebo-pill-3d w-full inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-semibold text-white"
+              data-bm-no-3d="true"
+              className="liquid-glass-pill liquid-glass-pill--active w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold text-white"
             >
-              Otwórz trasę dojazdu w Google Maps
+              <span>Otwórz trasę dojazdu w Google Maps</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>

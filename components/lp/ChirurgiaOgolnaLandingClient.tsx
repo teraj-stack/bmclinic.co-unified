@@ -14,8 +14,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import ArchitecturalWindowParallaxHero from '@/components/shared/ArchitecturalWindowParallaxHero';
-import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
-import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
 import {
   LandingSection2DoctorBujok,
@@ -103,13 +101,13 @@ const SURGERY_TILES: SurgeryTile[] = [
   },
   {
     id: 'kontrola-i-opieka',
-    code: '06 · SafeHeal · Spokojne Gojenie',
+    code: '06 · CalmHeal (CH)',
     title: 'Kontrola i opieka po zabiegu',
     subtitle: 'Spokojny powrót do aktywności',
     graphicKind: 'care',
     clinicalDetail:
       'Zmiana opatrunków, zdjęcie szwów, ocena blizny oraz codzienne wsparcie w aplikacji opieki pozabiegowej z wykresem gojenia i przypomnieniami.',
-    anesthesiaAndTime: 'Kontrola lekarska + Aplikacja SafeHeal · Spokojne Gojenie (Chirurgia Ogólna).',
+    anesthesiaAndTime: 'Kontrola lekarska + Aplikacja CalmHeal (CH) (Chirurgia Ogólna).',
     aftercareNote: 'Możliwość bezpiecznego przesłania zdjęcia gojącej się rany do oceny zespołu.',
     externalHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
   },
@@ -451,59 +449,6 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
 
   return (
     <div className="bg-transparent min-h-screen text-[#161538]">
-      {/* GÓRNY PASEK NAWIGACJI — perłowo-biały, czysty */}
-      {!embedded && (
-      <header className="sticky top-0 z-50 border-b border-[#e8eaf3] bg-white/92 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3.5">
-            <Link
-              href="/"
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#dce0ee] bg-white px-3.5 py-2 text-xs font-semibold text-[#161538] shadow-sm hover:border-[#b9bed6] transition"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#7a685c]" />
-              <span>Strona główna</span>
-            </Link>
-            <BujokMonogramLogo variant="light" size="sm" showWordmark={true} />
-          </div>
-
-          <nav
-            aria-label="Nawigacja sekcji chirurgii"
-            className="hidden lg:flex items-center gap-6 text-xs font-semibold text-[#232242]"
-          >
-            <a href="#zabiegi-chirurgiczne" className="hover:text-[#4c5178] transition">
-              Zabiegi
-            </a>
-            <a href="#gospodarz-jan-bujok" className="hover:text-[#4c5178] transition">
-              Dr Jan Bujok
-            </a>
-            <a href="#jak-wyglada-wizyta" className="hover:text-[#4c5178] transition">
-              Jak wygląda wizyta
-            </a>
-            <a href="#lokalizacja-dojazd" className="hover:text-[#4c5178] transition">
-              O klinice
-            </a>
-            <a href="#opinie-pacjentow" className="hover:text-[#4c5178] transition">
-              Opinie
-            </a>
-            <a href="#cennik-leczenia" className="hover:text-[#4c5178] transition">
-              Cennik
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <LanguageTogglePill lightSurface />
-            <a
-              href="#umow-konsultacje"
-              className="bm-consultation-btn"
-            >
-              <span>Umów wizytę</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </header>
-      )}
-
       {/* POCZEKALNIA CHIRURGII OGÓLNEJ — pełnoekranowa grafika nagłówkowa z paralaksą wyłącznie za szybami */}
       <section className="relative min-h-[78vh] w-full overflow-hidden flex items-end">
         <ArchitecturalWindowParallaxHero
@@ -669,7 +614,7 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
                   href="/prowadzenie-gojenia?dzial=chirurgia"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#dce0ee] bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#161538] hover:border-[#7c6b60] transition"
                 >
-                  <span>Aplikacja SafeHeal · Spokojne Gojenie →</span>
+                  <span>Aplikacja CalmHeal (CH) →</span>
                 </Link>
               </div>
             </div>

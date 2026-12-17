@@ -1,27 +1,27 @@
 'use client';
 
 import React from 'react';
-import ArchitecturalWindowParallaxHero from '@/components/shared/ArchitecturalWindowParallaxHero';
+import AmbientVideoIntervalHero from '@/components/shared/AmbientVideoIntervalHero';
 
 interface FlebologiaWindowParallaxHeroProps {
-  src: string;
+  src?: string;
   alt: string;
 }
 
 /**
- * Scroll-only architectural window parallax for Flebologia waiting room.
- * Only exterior buildings and sky behind glass panes move; all vertical mullions,
- * secondary fins, diagonal transoms, ceiling, pillar, plants, and sofas stay 100% static.
+ * Low-CPU hardware-decoded ambient video hero for the Flebologia waiting room.
+ * Replaces scroll parallax with a calm 8s animation / 15s static reception graphic cycle.
  */
 export default function FlebologiaWindowParallaxHero({
-  src,
   alt,
 }: FlebologiaWindowParallaxHeroProps) {
   return (
-    <ArchitecturalWindowParallaxHero
-      scene="flebologia-waiting-room"
-      src={src}
+    <AmbientVideoIntervalHero
+      hevcSrc="/assets/flebologia-hero-hevc.mp4"
+      h264Src="/assets/flebologia-hero-h264.mp4"
+      posterSrc="/assets/flebologia-hero-poster.webp"
       alt={alt}
+      restMs={15000}
     />
   );
 }

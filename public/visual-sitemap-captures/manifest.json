@@ -1,0 +1,160 @@
+{
+  "capturedAt": "2026-12-16T21:44:51.192Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "screens": {
+    "live-home": {
+      "id": "live-home",
+      "url": "/",
+      "src": "/visual-sitemap-captures/live-home.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "live-prokto": {
+      "id": "live-prokto",
+      "url": "/proktologia",
+      "src": "/visual-sitemap-captures/live-prokto.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "live-flebo": {
+      "id": "live-flebo",
+      "url": "/flebologia",
+      "src": "/visual-sitemap-captures/live-flebo.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "live-chirurgia": {
+      "id": "live-chirurgia",
+      "url": "/uslugi/chirurgia-ogolna",
+      "src": "/visual-sitemap-captures/live-chirurgia.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "live-estetyka": {
+      "id": "live-estetyka",
+      "url": "/medycyna-estetyczna",
+      "src": "/visual-sitemap-captures/live-estetyka.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "live-objawy": {
+      "id": "live-objawy",
+      "url": "/proktologia/objawy",
+      "src": "/visual-sitemap-captures/live-objawy.jpg",
+      "width": 1280,
+      "height": 1973
+    },
+    "live-pilne": {
+      "id": "live-pilne",
+      "url": "/proktologia/pilne-objawy",
+      "src": "/visual-sitemap-captures/live-pilne.jpg",
+      "width": 1280,
+      "height": 1293
+    },
+    "live-calmheal": {
+      "id": "live-calmheal",
+      "url": "/prowadzenie-gojenia",
+      "src": "/visual-sitemap-captures/live-calmheal.jpg",
+      "width": 1280,
+      "height": 5302
+    },
+    "live-lekarze": {
+      "id": "live-lekarze",
+      "url": "/lekarze",
+      "src": "/visual-sitemap-captures/live-lekarze.jpg",
+      "width": 1280,
+      "height": 4733
+    },
+    "live-cennik": {
+      "id": "live-cennik",
+      "url": "/cennik",
+      "src": "/visual-sitemap-captures/live-cennik.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "live-faq": {
+      "id": "live-faq",
+      "url": "/faq",
+      "src": "/visual-sitemap-captures/live-faq.jpg",
+      "width": 1280,
+      "height": 2688
+    },
+    "live-kontakt": {
+      "id": "live-kontakt",
+      "url": "/kontakt",
+      "src": "/visual-sitemap-captures/live-kontakt.jpg",
+      "width": 1280,
+      "height": 2510
+    },
+    "lp-prokto": {
+      "id": "lp-prokto",
+      "url": "/lp/proktologia",
+      "src": "/visual-sitemap-captures/lp-prokto.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "lp-flebo": {
+      "id": "lp-flebo",
+      "url": "/lp/flebologia",
+      "src": "/visual-sitemap-captures/lp-flebo.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "lp-chirurgia": {
+      "id": "lp-chirurgia",
+      "url": "/lp/chirurgia-ogolna",
+      "src": "/visual-sitemap-captures/lp-chirurgia.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "lp-estetyka": {
+      "id": "lp-estetyka",
+      "url": "/lp/medycyna-estetyczna",
+      "src": "/visual-sitemap-captures/lp-estetyka.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "live-klinika": {
+      "id": "live-klinika",
+      "url": "/klinika",
+      "src": "/visual-sitemap-captures/live-klinika.jpg",
+      "width": 1280,
+      "height": 3256
+    },
+    "live-ewizyty": {
+      "id": "live-ewizyty",
+      "url": "/e-wizyty",
+      "src": "/visual-sitemap-captures/live-ewizyty.jpg",
+      "width": 1280,
+      "height": 3572
+    },
+    "live-rezerwacja": {
+      "id": "live-rezerwacja",
+      "url": "/rezerwacja",
+      "src": "/visual-sitemap-captures/live-rezerwacja.jpg",
+      "width": 1280,
+      "height": 2146
+    },
+    "live-strefa": {
+      "id": "live-strefa",
+      "url": "/strefa-pacjenta",
+      "src": "/visual-sitemap-captures/live-strefa.jpg",
+      "width": 1280,
+      "height": 5400
+    },
+    "live-blog": {
+      "id": "live-blog",
+      "url": "/blog",
+      "src": "/visual-sitemap-captures/live-blog.jpg",
+      "width": 1280,
+      "height": 3901
+    },
+    "live-technologie": {
+      "id": "live-technologie",
+      "url": "/technologie",
+      "src": "/visual-sitemap-captures/live-technologie.jpg",
+      "width": 1280,
+      "height": 3413
+    }
+  }
+}

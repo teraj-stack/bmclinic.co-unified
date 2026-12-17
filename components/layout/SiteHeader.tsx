@@ -1,222 +1,338 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import CartIndicator from '@/components/cart/CartIndicator';
-import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
-import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
-import ConsultationButton from '@/components/shared/ConsultationButton';
-import { Phone, Menu, X } from 'lucide-react';
+import { useCart } from '@/components/cart/CartProvider';
 
-function PatientZoneHeartIcon({ className }: { className?: string }) {
+function PatientZoneHeartIcon() {
   return (
     <svg
       viewBox="0 0 36 34"
-      className={className}
+      width="16"
+      height="16"
       aria-hidden="true"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+      className="h-4 w-4 shrink-0"
+      style={{ verticalAlign: '-2px' }}
     >
       <path
         d="M18 30.8C16.8 29.7 4.2 20.6 3.2 12.1C2.5 6.4 6.9 2.4 11.7 2.4C14.7 2.4 16.9 4 18 6.1C19.1 4 21.3 2.4 24.3 2.4C29.1 2.4 33.5 6.4 32.8 12.1C31.8 20.6 19.2 29.7 18 30.8Z"
         fill="#EF233C"
         stroke="#7F1D1D"
         strokeWidth="2.4"
-        strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M9.6 8.2C8.1 9.5 7.5 11.4 7.9 13.4"
+        fill="none"
         stroke="#FFFFFF"
         strokeWidth="2.4"
         strokeLinecap="round"
-        opacity="0.92"
       />
-      <circle cx="11.8" cy="6.6" r="1.2" fill="#FFFFFF" opacity="0.92" />
     </svg>
   );
 }
 
-const links = [
-  { href: '/uslugi/proktologia', label: 'Proktologia', shortLabel: 'Proktologia', metal: 'bg-[var(--metal-gold)]' },
-  { href: '/uslugi/zylaki-naczynka', label: 'Żylaki i naczynka', shortLabel: 'Flebologia', metal: 'led-dot-navy' },
-  { href: '/uslugi/chirurgia-ogolna', label: 'Chirurgia Ogólna', shortLabel: 'Chirurgia', metal: 'led-dot-lavender' },
-  { href: '/medycyna-estetyczna', label: 'Medycyna Estetyczna', shortLabel: 'Estetyka', metal: 'bg-[var(--metal-champagne)]' },
-  { href: '/e-wizyty', label: 'E-Wizyty', shortLabel: 'E-Wizyty', metal: 'bg-emerald-400' },
-  { href: '/cennik', label: 'Zapłać online', shortLabel: 'Cennik' },
-  { href: '/kontakt', label: 'Kontakt', shortLabel: 'Kontakt' },
+const PRIMARY_NAV = [
+  { href: '/', label: 'Strona główna', match: (p: string) => p === '/' },
+  {
+    href: '/proktologia',
+    label: 'Proktologia',
+    match: (p: string) => p.startsWith('/proktologia') || p.startsWith('/uslugi/proktologia'),
+  },
+  {
+    href: '/flebologia',
+    label: 'Flebologia',
+    match: (p: string) => p.startsWith('/flebologia') || p.startsWith('/uslugi/zylaki-naczynka'),
+  },
+  {
+    href: '/uslugi/chirurgia-ogolna',
+    label: 'Chirurgia',
+    match: (p: string) => p.startsWith('/uslugi/chirurgia-ogolna') || p.startsWith('/chirurgia'),
+  },
+  {
+    href: '/medycyna-estetyczna',
+    label: 'Medycyna Estetyczna',
+    match: (p: string) =>
+      p.startsWith('/medycyna-estetyczna') ||
+      p.startsWith('/bmclinics-ai') ||
+      p.startsWith('/technologie') ||
+      p.startsWith('/wskazania'),
+  },
+];
+
+const LP_DROPDOWN_ITEMS = [
+  {
+    href: '/lp/proktologia',
+    title: '01 · Proktologia',
+    desc: 'W czym mogę pomóc? · Wizyta, metody LHP/FiLaC, opinie i cennik',
+  },
+  {
+    href: '/lp/flebologia',
+    title: '02 · Flebologia',
+    desc: 'USG Doppler żył, EVLT, CLaCS, opinie i cennik leczenia',
+  },
+  {
+    href: '/lp/chirurgia-ogolna',
+    title: '03 · Chirurgia Jednego Dnia',
+    desc: 'Znamiona, tłuszczaki, torbiele i wrastające paznokcie',
+  },
+  {
+    href: '/lp/medycyna-estetyczna',
+    title: '04 · Medycyna Estetyczna',
+    desc: 'Diagnostyka skóry, lasery i plan zabiegowy',
+  },
 ];
 
 export default function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = usePathname() || '/';
+  const { items } = useCart();
+  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  const [lpOpen, setLpOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lpWrapRef = useRef<HTMLDivElement>(null);
 
-  if (
-    pathname?.startsWith('/admin/holo') ||
-    pathname?.startsWith('/design-studio') ||
-    pathname?.startsWith('/desingstudio') ||
-    pathname?.startsWith('/chronos-sandbox') ||
-    pathname?.startsWith('/cml') ||
-    pathname?.startsWith('/lp/medycyna-estetyczna') ||
-    pathname?.startsWith('/lp/proktologia') ||
-    pathname?.startsWith('/lp/flebologia') ||
-    pathname?.startsWith('/lp/chirurgia-ogolna')
-  ) {
-    return null;
-  }
+  useEffect(() => {
+    setLpOpen(false);
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!lpOpen && !mobileMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (lpOpen && lpWrapRef.current && !lpWrapRef.current.contains(e.target as Node)) {
+        setLpOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLpOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lpOpen, mobileMenuOpen]);
+
+  const isLpActive = pathname.startsWith('/lp') || pathname.startsWith('/cml');
+  const isCennikActive =
+    pathname.startsWith('/cennik') || (pathname.startsWith('/sklep') && !pathname.startsWith('/sklep/koszyk'));
+  const isKontaktActive = pathname.startsWith('/kontakt');
+  const isGojenieActive = pathname.startsWith('/prowadzenie-gojenia');
+  const isStrefaActive = pathname.startsWith('/strefa-pacjenta');
+  const isKoszykActive = pathname.startsWith('/sklep/koszyk');
+  const isAdminActive = pathname.startsWith('/admin');
 
   return (
-    <header className="sticky top-0 z-50 w-full">
-      {/* Black glass — clean single-row bar with generous button hit targets */}
-      <div className="site-header-glass">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-1 px-2.5 py-2 sm:px-3 xl:gap-2 xl:px-4">
-          <div className="flex shrink-0 items-center gap-1.5">
-            {pathname !== '/' && (
+    <>
+      <header className="bm-site-topbar" id="topbar">
+        <Link href="/" className="bm-site-brand" aria-label="BM Clinic — strona główna">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/logo-bm-monogram-clean.webp"
+            alt="BM Clinic"
+            width={40}
+            height={40}
+          />
+          <span className="bm-site-brand-name">BM CLINIC</span>
+        </Link>
+
+        <nav aria-label="Nawigacja główna" className="bm-site-desktop-nav">
+          {PRIMARY_NAV.map((item) => {
+            const active = item.match(pathname);
+            return (
               <Link
-                id="bm-back-to-menu"
-                href="/"
-                className="bm-unified-pill inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap px-2 sm:px-2.5 py-1 text-[11px] font-semibold"
-                title="Wróć do strony głównej BM Clinic"
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`bm-site-nav-item${active ? ' is-active' : ''}`}
               >
-                ← Menu
+                {item.label}
               </Link>
-            )}
-            <Link href="/" className="shrink-0" aria-label="BM Clinic — strona główna">
-              <BujokMonogramLogo variant="dark" size="sm" showWordmark={true} className="[&_.bm-wordmark]:hidden 2xl:[&_.bm-wordmark]:flex" />
-            </Link>
-          </div>
+            );
+          })}
 
-          <nav className="hidden items-center gap-0.5 text-[11.5px] font-medium tracking-[-0.01em] lg:flex xl:text-[12px] 2xl:gap-1 2xl:text-[13px]">
-            {links.map((link) => {
-              const isActive = pathname === link.href || pathname?.startsWith(link.href + '/') || (link.href === '/uslugi/zylaki-naczynka' && pathname?.startsWith('/flebologia')) || (link.href === '/medycyna-estetyczna' && (pathname?.startsWith('/bmclinics-ai') || pathname?.startsWith('/technologie') || pathname?.startsWith('/wskazania')));
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-xl px-1.5 py-1.5 xl:px-2 2xl:px-3 transition-all ${
-                    isActive
-                      ? 'bg-white/12 text-[var(--metal-chrome)]'
-                      : 'text-[var(--metal-steel)] hover:bg-white/8 hover:text-[var(--metal-chrome)]'
-                  }`}
-                >
-                  <span className="flex items-center gap-1.5">
-                    {link.metal && (
-                      <span className={`h-1.5 w-1.5 rounded-full ${link.metal} opacity-80`} />
-                    )}
-                    <span className="hidden 2xl:inline">{link.label}</span><span className="2xl:hidden">{link.shortLabel}</span>
-                  </span>
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-1 xl:gap-1.5">
-            <Link
-              href="/prowadzenie-gojenia"
-              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-2 py-1.5 text-[11.5px] font-semibold text-emerald-100 transition hover:border-emerald-300/60 hover:bg-emerald-500/25"
-              title="SafeHeal — Aplikacja opieki pozabiegowej BM Clinic"
-            >
-              <span className="hidden 2xl:inline" aria-hidden="true">😊</span>
-              <span className="hidden 2xl:inline">SafeHeal · Gojenie</span><span className="hidden sm:inline 2xl:hidden">SafeHeal</span>
-            </Link>
-            <Link
-              href="/strefa-pacjenta"
-              className="inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-white/15 bg-white/[0.05] px-2 py-1.5 text-[11.5px] font-medium text-[var(--metal-steel)] transition hover:border-white/30 hover:bg-white/10 hover:text-[var(--metal-chrome)]"
-              aria-label="Strefa Pacjenta"
-            >
-              <span className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]" aria-hidden>
-                <PatientZoneHeartIcon className="block h-full w-full" />
-              </span>
-              <span className="hidden 2xl:inline">Strefa Pacjenta</span><span className="hidden xl:inline 2xl:hidden">Strefa</span>
-            </Link>
-
-            <LanguageTogglePill />
-
-            <CartIndicator />
-
-            <Link
-              href="/admin"
-              className="hidden sm:inline-flex min-h-[36px] xl:min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-sky-400/35 bg-sky-500/12 px-2 py-1.5 text-[11.5px] font-semibold text-sky-100 transition hover:border-sky-300/60 hover:bg-sky-500/22"
-              title="Logowanie i Panel Administratora BM Clinic"
-            >
-              <span className="hidden 2xl:inline" aria-hidden="true">🔐</span>
-              <span>Admin</span>
-            </Link>
-
-            <ConsultationButton className="shrink-0">
-              Umów wizytę
-            </ConsultationButton>
-
+          <div className="bm-site-lp-wrap" ref={lpWrapRef}>
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="metal-chrome-edge inline-flex min-h-[42px] min-w-[42px] shrink-0 items-center justify-center rounded-xl p-2 text-[var(--metal-chrome)] transition hover:bg-white/5 lg:hidden"
-              aria-label="Toggle Navigation Menu"
+              className={`bm-site-nav-item bm-site-lp-trigger${lpOpen || isLpActive ? ' is-open is-active' : ''}`}
+              aria-expanded={lpOpen}
+              aria-haspopup="true"
+              onClick={() => setLpOpen((v) => !v)}
             >
-              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              Landing Page ▾
             </button>
-          </div>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="space-y-3 border-t border-white/20 px-4 py-4 lg:hidden">
-            <nav className="flex flex-col gap-1.5 text-[15px] font-medium">
-              {links.map((link) => {
-                const isActive = pathname === link.href || (link.href === '/medycyna-estetyczna' && (pathname?.startsWith('/bmclinics-ai') || pathname?.startsWith('/technologie') || pathname?.startsWith('/wskazania')));
-                return (
+            {lpOpen && (
+              <div className="bm-site-lp-menu" role="menu">
+                {LP_DROPDOWN_ITEMS.map((item) => (
                   <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 transition ${
-                      isActive
-                        ? 'bg-white/10 font-medium text-[var(--metal-gold)]'
-                        : 'text-[var(--metal-steel)] hover:bg-white/5 hover:text-[var(--metal-chrome)]'
-                    }`}
+                    key={item.href}
+                    href={item.href}
+                    role="menuitem"
+                    onClick={() => setLpOpen(false)}
+                    className={pathname === item.href ? 'is-active' : undefined}
                   >
-                    {link.metal && <span className={`h-2 w-2 rounded-full ${link.metal}`} />}
-                    {link.label}
+                    <strong>{item.title}</strong>
+                    <small>{item.desc}</small>
                   </Link>
-                );
-              })}
-            </nav>
-            <div className="flex flex-col gap-2 border-t border-white/10 pt-2">
-              <ConsultationButton
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full"
-              >
-                Umów wizytę
-              </ConsultationButton>
-              <a
-                href="tel:+48510432361"
-                className="metal-gold-edge flex min-h-[44px] items-center justify-center gap-2 rounded-xl py-2.5 text-center text-sm font-medium text-[var(--metal-chrome)]"
-              >
-                <Phone className="h-4 w-4 text-[var(--metal-gold)]" />
-                Zadzwoń: +48 510 432 361
-              </a>
-              <Link
-                href="/strefa-pacjenta"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl py-2.5 text-center text-[14px] font-medium text-[var(--metal-steel)] transition hover:bg-white/5"
-              >
-                <span className="h-5 w-5 shrink-0" aria-hidden>
-                  <PatientZoneHeartIcon className="block h-full w-full" />
-                </span>
-                Strefa Pacjenta
-              </Link>
-              <Link
-                href="/admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-sky-400/30 bg-sky-500/10 py-2.5 text-center text-[14px] font-semibold text-sky-100 transition hover:bg-sky-500/20"
-              >
-                <span aria-hidden="true">🔐</span>
-                Panel Admina / Logowanie
-              </Link>
-            </div>
+                ))}
+                <div className="bm-site-lp-archive">
+                  <Link href="/cml" role="menuitem" onClick={() => setLpOpen(false)}>
+                    <strong>↳ Zachowane osobno · Proktologia „Spokojna wizyta”</strong>
+                    <small>Archiwalny wariant roboczy — do dalszych prac w przyszłości</small>
+                  </Link>
+                </div>
+                <div className="bm-site-lp-foot">
+                  <Link href="/lp" role="menuitem" onClick={() => setLpOpen(false)}>
+                    Wszystkie strony docelowe (/lp) →
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-    </header>
+
+          <Link
+            href="/cennik"
+            aria-current={isCennikActive ? 'page' : undefined}
+            className={`bm-site-nav-item${isCennikActive ? ' is-active' : ''}`}
+          >
+            Zapłać online
+          </Link>
+          <Link
+            href="/kontakt"
+            aria-current={isKontaktActive ? 'page' : undefined}
+            className={`bm-site-nav-item${isKontaktActive ? ' is-active' : ''}`}
+          >
+            Kontakt
+          </Link>
+        </nav>
+
+        <div className="bm-site-right-nav">
+          <Link
+            href="/prowadzenie-gojenia"
+            aria-current={isGojenieActive ? 'page' : undefined}
+            className={`bm-site-action-btn is-healing${isGojenieActive ? ' is-active' : ''}`}
+            title="Aplikacja opieki pozabiegowej Milenki — CalmHeal (CH)"
+          >
+            <span aria-hidden="true">😊</span>
+            <span>CalmHeal (CH)</span>
+          </Link>
+
+          <Link
+            href="/strefa-pacjenta"
+            aria-current={isStrefaActive ? 'page' : undefined}
+            className={`bm-site-action-btn is-patient-zone${isStrefaActive ? ' is-active' : ''}`}
+            title="Strefa Pacjenta — pełna baza Wiedza i materiały dla pacjentów"
+          >
+            <PatientZoneHeartIcon />
+            <span>Strefa Pacjenta</span>
+          </Link>
+
+          <Link
+            href="/sklep/koszyk"
+            aria-current={isKoszykActive ? 'page' : undefined}
+            className={`bm-site-action-btn${isKoszykActive ? ' is-active' : ''}`}
+            title="Koszyk płatności online"
+          >
+            <span>Koszyk</span>
+            {totalItems > 0 && <span className="bm-site-cart-badge">{totalItems}</span>}
+          </Link>
+
+          <Link
+            href="/admin"
+            aria-current={isAdminActive ? 'page' : undefined}
+            className={`bm-site-action-btn is-admin${isAdminActive ? ' is-active' : ''}`}
+            title="Logowanie i Panel Administratora BM Clinic"
+          >
+            <span aria-hidden="true">🔐</span>
+            <span>Admin</span>
+          </Link>
+
+          <Link href="/rezerwacja" className="bm-consultation-btn">
+            <span>Umów wizytę</span>
+            <span aria-hidden="true">↗</span>
+          </Link>
+
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? 'Zamknij menu' : 'Otwórz menu'}
+            aria-expanded={mobileMenuOpen}
+            className="bm-site-menu-toggle"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+          >
+            {mobileMenuOpen ? '✕' : '☰'}
+          </button>
+        </div>
+      </header>
+
+      {mobileMenuOpen && (
+        <div className="bm-site-mobile-menu" role="dialog" aria-label="Menu mobilne">
+          <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+            Strona główna
+          </Link>
+          <Link href="/proktologia" onClick={() => setMobileMenuOpen(false)}>
+            Proktologia
+          </Link>
+          <Link href="/flebologia" onClick={() => setMobileMenuOpen(false)}>
+            Flebologia
+          </Link>
+          <Link href="/uslugi/chirurgia-ogolna" onClick={() => setMobileMenuOpen(false)}>
+            Chirurgia
+          </Link>
+          <Link href="/medycyna-estetyczna" onClick={() => setMobileMenuOpen(false)}>
+            Medycyna Estetyczna
+          </Link>
+          <Link href="/lp/proktologia" onClick={() => setMobileMenuOpen(false)}>
+            Landing Page · 01 Proktologia
+          </Link>
+          <Link href="/lp/flebologia" onClick={() => setMobileMenuOpen(false)}>
+            Landing Page · 02 Flebologia
+          </Link>
+          <Link href="/lp/chirurgia-ogolna" onClick={() => setMobileMenuOpen(false)}>
+            Landing Page · 03 Chirurgia Jednego Dnia
+          </Link>
+          <Link href="/lp/medycyna-estetyczna" onClick={() => setMobileMenuOpen(false)}>
+            Landing Page · 04 Medycyna Estetyczna
+          </Link>
+          <Link
+            href="/cml"
+            onClick={() => setMobileMenuOpen(false)}
+            className="bm-site-mobile-sub"
+          >
+            ↳ Zachowane · Proktologia „Spokojna wizyta”
+          </Link>
+          <Link href="/cennik" onClick={() => setMobileMenuOpen(false)}>
+            Zapłać online
+          </Link>
+          <Link
+            href="/strefa-pacjenta"
+            onClick={() => setMobileMenuOpen(false)}
+            className="bm-site-mobile-row"
+          >
+            <PatientZoneHeartIcon />
+            <span>Strefa Pacjenta</span>
+          </Link>
+          <Link href="/prowadzenie-gojenia" onClick={() => setMobileMenuOpen(false)}>
+            😊 CalmHeal (CH) — Aplikacja gojenia
+          </Link>
+          <Link href="/sklep/koszyk" onClick={() => setMobileMenuOpen(false)}>
+            Koszyk{totalItems > 0 ? ` (${totalItems})` : ''}
+          </Link>
+          <Link href="/rezerwacja" onClick={() => setMobileMenuOpen(false)}>
+            Umów wizytę ↗
+          </Link>
+          <Link href="/admin" onClick={() => setMobileMenuOpen(false)}>
+            🔐 Logowanie Admina (/admin)
+          </Link>
+          <Link href="/kontakt" onClick={() => setMobileMenuOpen(false)}>
+            Kontakt
+          </Link>
+        </div>
+      )}
+    </>
   );
 }

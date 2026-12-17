@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 type RosetteItem = {
@@ -45,7 +46,7 @@ const ROSETTES: RosetteGroup[] = [
       { num: '03', title: 'LumaDepth 3D', sub: 'Nakładka 3D', href: '/lumadepth/index.html', staticApp: true },
       { num: '04', title: 'Skaner 3D', sub: 'DepthSender', href: '/diagnostyka-3d' },
       { num: '05', title: 'Holo Sceny', sub: 'Centrum Holo 1–3', href: '/admin/holo/1' },
-      { num: '06', title: 'Gojenie App', sub: 'Spokojne Gojenie', href: '/prowadzenie-gojenia', variant: 'pink-heart' },
+      { num: '06', title: 'Gojenie App', sub: 'CalmHeal (CH)', href: '/prowadzenie-gojenia', variant: 'pink-heart' },
     ],
   },
   {
@@ -937,6 +938,9 @@ export default function AdminRosettesPanel() {
         <a href="/taskkill/index.html?map=scalenie-3016" className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B3037] hover:bg-[#134E5E] border border-[#7ee8f0]/40 px-3.5 py-2 text-xs font-bold text-[#e6f7f9] shadow transition no-underline">
           🌿 Duża Mapa Myśli
         </a>
+        <Link href="/admin/visual-sitemap" className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E1E1E] hover:bg-[#2C2C2C] border border-[#DFC6A7]/60 px-3.5 py-2 text-xs font-bold text-[#F4E3C9] shadow transition no-underline">
+          🎨 Mapa ekranów UI / Visual Sitemap
+        </Link>
         <a href="/sentinel-shield" className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-amber-400/50 px-3.5 py-2 text-xs font-bold text-amber-200 shadow transition no-underline">
           🛡️ Sentinel Shield
         </a>

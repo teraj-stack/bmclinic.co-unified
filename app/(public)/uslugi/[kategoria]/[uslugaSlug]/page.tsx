@@ -72,8 +72,8 @@ export default async function UslugaPage({ params }: Props) {
       },
       {
         num: '03',
-        title: 'Opatrunek, kontrola i opieka SafeHeal',
-        desc: 'Otrzymujesz jasne zalecenia domowe, termin kontroli lub zdjęcia szwów oraz dostęp do aplikacji SafeHeal · Spokojne Gojenie.',
+        title: 'Opatrunek, kontrola i opieka CalmHeal',
+        desc: 'Otrzymujesz jasne zalecenia domowe, termin kontroli lub zdjęcia szwów oraz dostęp do aplikacji CalmHeal (CH).',
       },
     ];
 
@@ -98,7 +98,7 @@ export default async function UslugaPage({ params }: Props) {
             href="/prowadzenie-gojenia?dzial=chirurgia-ogolna"
             className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#dce0ee] bg-white/95 px-4 py-2 text-xs font-semibold text-[#161538] shadow-sm transition hover:border-[#aeb5cd] hover:bg-[#f7f8fc]"
           >
-            <span>SafeHeal · Spokojne Gojenie →</span>
+            <span>CalmHeal (CH) →</span>
           </Link>
         </div>
 
@@ -172,7 +172,7 @@ export default async function UslugaPage({ params }: Props) {
                   'Skuteczne znieczulenie miejscowe bez narkozy',
                   'Szybki powrót do domu tego samego dnia',
                   'Pełna instrukcja pielęgnacji rany i blizny',
-                  'Dostęp do aplikacji SafeHeal · Spokojne Gojenie',
+                  'Dostęp do aplikacji CalmHeal (CH)',
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#eef1f8] text-[#161538]">

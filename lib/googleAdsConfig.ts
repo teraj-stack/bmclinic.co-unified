@@ -247,7 +247,7 @@ export const GOOGLE_ADS_CAMPAIGNS: GoogleAdsCampaignBlueprint[] = [
     ],
     rsaDescriptions: [
       'Szybka kwalifikacja i laserowe leczenie hemoroidów (LHP) w BM Clinic Warszawa (ul. Targowa 44) dla kierowców zawodowych i osób w trasie.',
-      'Małoinwazyjna procedura ambulatoryjna 30–45 min bez hospitalizacji, z szybkim powrotem do codziennej aktywności i opieki w SafeHeal.',
+      'Małoinwazyjna procedura ambulatoryjna 30–45 min bez hospitalizacji, z szybkim powrotem do codziennej aktywności i opieki w CalmHeal.',
     ],
     keywordsPhrase: [
       '"proktolog dla kierowców warszawa"',

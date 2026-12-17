@@ -1176,7 +1176,7 @@ export default function FlebologiaPlatformClient({
               href="/prowadzenie-gojenia?dzial=flebologia"
               className="flebo-pill-btn !text-xs"
             >
-              <span>🦵 Aplikacja Opieki Pozabiegowej (Spokojne Gojenie) →</span>
+              <span>🦵 Aplikacja Opieki Pozabiegowej (CalmHeal (CH)) →</span>
             </Link>
           </div>
 
