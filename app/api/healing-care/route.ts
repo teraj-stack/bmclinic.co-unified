@@ -5,13 +5,18 @@ import {
   getHealingCareSnapshot,
   logCarePhoneFollowUp,
   logWoundHygieneEvent,
+  reviewWoundPhotoEntry,
   setPatientContactExemption,
   submitPatientCheckIn,
+  submitWoundPhotoEntry,
   type CareSpecialtyKey,
   type CheckInSlot,
   type MascotId,
   type PlushReminderCharacter,
   type WoundCareTaskType,
+  type WoundEdgeRedness,
+  type WoundExudateLevel,
+  type WoundTypeKey,
 } from '@/lib/healingCareStore';
 import { denyUnauthorized } from '@/lib/authGuard';
 
@@ -22,6 +27,7 @@ const VALID_SPECS: CareSpecialtyKey[] = [
   'flebologia',
   'chirurgia',
   'medycyna-estetyczna',
+  'rany-i-oparzenia',
 ];
 
 export async function GET() {
@@ -69,6 +75,42 @@ export async function POST(req: NextRequest) {
         );
       }
       return NextResponse.json({ ok: true, journey: updated, snapshot: getHealingCareSnapshot() });
+    }
+
+    if (action === 'review-wound-photo') {
+      const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+      if (denied) return denied;
+      const updated = reviewWoundPhotoEntry({
+        entryId: String(body.entryId || ''),
+        doctorFeedback: typeof body.doctorFeedback === 'string' ? body.doctorFeedback : '',
+        doctorDressingUpdate:
+          typeof body.doctorDressingUpdate === 'string' ? body.doctorDressingUpdate : undefined,
+        reviewedBy: typeof body.reviewedBy === 'string' ? body.reviewedBy : undefined,
+        clearEscalation: Boolean(body.clearEscalation),
+      });
+      if (!updated) {
+        return NextResponse.json(
+          { ok: false, error: 'Nie znaleziono zgłoszenia zdjęcia rany.' },
+          { status: 404 }
+        );
+      }
+      return NextResponse.json({ ok: true, entry: updated, snapshot: getHealingCareSnapshot() });
+    }
+
+    if (action === 'submit-wound-photo') {
+      const res = submitWoundPhotoEntry({
+        displayName: typeof body.displayName === 'string' ? body.displayName : undefined,
+        phone: typeof body.phone === 'string' ? body.phone : undefined,
+        woundType: body.woundType as WoundTypeKey | undefined,
+        dayNumber: Number(body.dayNumber) || 1,
+        exudate: body.exudate as WoundExudateLevel | undefined,
+        redness: body.redness as WoundEdgeRedness | undefined,
+        feverOrChills: Boolean(body.feverOrChills),
+        activeDressing: typeof body.activeDressing === 'string' ? body.activeDressing : undefined,
+        photoDataUrl: typeof body.photoDataUrl === 'string' ? body.photoDataUrl : undefined,
+        patientNote: typeof body.patientNote === 'string' ? body.patientNote : undefined,
+      });
+      return NextResponse.json({ ...res, snapshot: getHealingCareSnapshot() });
     }
 
     const specialty: CareSpecialtyKey = VALID_SPECS.includes(body.specialty)

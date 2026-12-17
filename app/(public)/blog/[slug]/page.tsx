@@ -4,6 +4,7 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import { getBlogPost, getAllBlogSlugs } from '@/lib/content';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, UserCheck } from 'lucide-react';
 import { BlogArticleTracker } from '@/components/blog/BlogArticleTracker';
+import CompressionStockingDiagram from '@/components/flebologia/CompressionStockingDiagram';
 import {
   SPECIALTY_CONFIGS,
   SPECIALTY_SLUGS,
@@ -161,7 +162,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       : postSpecialty === 'medycyna-estetyczna'
         ? 'estetyka'
         : postSpecialty;
-  const { content } = await compileMDX({ source: post.content });
+  const { content } = await compileMDX({
+    source: post.content,
+    components: { CompressionStockingDiagram },
+  });
 
   return (
     <main className="strefa-pearl-canvas min-h-screen py-10 px-4 sm:px-6 overflow-hidden">

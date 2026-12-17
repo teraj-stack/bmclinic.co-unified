@@ -7,6 +7,7 @@ const VALID_SPECS = new Set<CareSpecialtyId>([
   'flebologia',
   'chirurgia',
   'medycyna-estetyczna',
+  'rany-i-oparzenia',
 ]);
 
 export default async function ProwadzenieGojeniaSpecialtyPage({

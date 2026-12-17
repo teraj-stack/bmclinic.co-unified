@@ -554,6 +554,102 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
         }
       />
 
+      {/* 4B. ARTYKUŁY I BAZA WIEDZY — CHIRURGIA OGÓLNA */}
+      <section id="artykuly-chirurgia" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#52567a]">
+              STREFA PACJENTA · ARTYKUŁY CHIRURGICZNE
+            </p>
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-[#161538]">
+              Wiedza przed i po zabiegu chirurgicznym
+            </h2>
+            <p className="text-sm sm:text-base text-[#464866]">
+              Prosto i konkretnie o wrastającym paznokciu, dermatoskopii znamion, kaszakach, ropniach oraz leczeniu ran ostrych, przewlekłych i oparzeniowych.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/strefa-pacjenta?strefa=chirurgia"
+              className="inline-flex items-center gap-2 rounded-full border border-[#d4d9e8] bg-white px-5 py-2.5 text-xs font-semibold text-[#161538] shadow-sm transition hover:border-[#9fa7c5]"
+            >
+              <span>Strefa Pacjenta · Chirurgia</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/blog/chirurgia-ogolna"
+              className="inline-flex items-center gap-2 rounded-full bg-[#161538] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#232252]"
+            >
+              <span>Wszystkie artykuły</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              badge: '01 · Wrastający paznokieć',
+              title: 'Wrastający paznokieć – laserowa ablacja macierzy zamiast bólu',
+              desc: 'Bezbolesne znieczulenie przewodowe palca i precyzyjne opracowanie fragmentu macierzy bez zrywania całej płytki.',
+              href: '/blog/chirurgia-wrastajacy-paznokiec-laserowa-ablacja-macierzy',
+            },
+            {
+              badge: '02 · Znamiona i dermatoskopia',
+              title: 'Znamiona i zmiany skórne – bezpieczeństwo, dermatoskopia i usunięcie w jednej wizycie',
+              desc: 'Ocena dermatoskopowa, kwalifikacja i usunięcie zmian laserem lub chirurgicznie z histopatologią za jednym razem.',
+              href: '/blog/chirurgia-znamiona-i-zmiany-skorne-dermatoskopia-i-usuniecie',
+            },
+            {
+              badge: '03 · Kaszak i tłuszczak',
+              title: 'Kaszak i tłuszczak – guzek pod skórą: kiedy usunąć i dlaczego ważna jest torebka',
+              desc: 'Dlaczego nie wolno wyciskać kaszaka i jak wyłuszczenie z całą torebką daje trwały efekt i subtelną bliznę.',
+              href: '/blog/chirurgia-kaszak-i-tluszczak-guzek-pod-skora-usuwanie',
+            },
+            {
+              badge: '04 · Pilna pomoc',
+              title: 'Ropień, zastrzał i zakażony kaszak – pilna pomoc przynosząca ulgę',
+              desc: 'Bezbolesne nacięcie i ewakuacja treści ropnej przynoszące natychmiastową ulgę w pulsującym bólu.',
+              href: '/blog/chirurgia-ropien-zastrzal-zakazony-kaszak-pilna-pomoc',
+            },
+            {
+              badge: '05 · Ambulatorium Ran',
+              title: 'Leczenie ran ostrych i trudno gojących się – dlaczego potrzebujesz chirurga',
+              desc: 'Chirurgiczne oczyszczenie, dobór aktywnych opatrunków oraz bieżąca opieka zespołu w aplikacji Bezpieczne gojenie.',
+              href: '/blog/chirurgia-leczenie-ran-ostrych-i-trudno-gojacych-sie',
+            },
+            {
+              badge: '06 · Oparzenia',
+              title: 'Leczenie rany oparzeniowej – prewencja blizn i przykurczów',
+              desc: 'Wsparcie prawidłowego naskórkowania oraz wczesna terapia laserowa ograniczająca blizny przerostowe i przykurcze.',
+              href: '/blog/chirurgia-leczenie-rany-oparzeniowej-prewencja-blizn-i-przykurczow',
+            },
+          ].map((art) => (
+            <Link
+              key={art.href}
+              href={art.href}
+              className="group rounded-[24px] border border-white bg-white/95 p-6 shadow-[0_14px_34px_-12px_rgba(24,22,58,0.08)] flex flex-col justify-between gap-4 transition hover:-translate-y-1 hover:border-[#c5cade]"
+            >
+              <div className="space-y-2.5">
+                <span className="inline-block rounded-full bg-[#eef1f8] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#4e5275]">
+                  {art.badge}
+                </span>
+                <h3 className="font-[family-name:var(--font-fraunces)] text-lg font-semibold leading-snug text-[#161538] group-hover:text-[#35396e] transition">
+                  {art.title}
+                </h3>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#464866]">
+                  {art.desc}
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#161538]">
+                <span>Przeczytaj artykuł</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* 5. JAK NAS ZNALEŹĆ (ul. Targowa 44, Warszawa) */}
       <LandingSection5Location variant="chirurgia" />
 

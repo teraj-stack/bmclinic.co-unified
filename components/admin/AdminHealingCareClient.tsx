@@ -8,6 +8,7 @@ import type {
   HealingCheckInRecord,
   PatientJourneyRecord,
   WoundHygieneLogRecord,
+  WoundPhotoEntryRecord,
 } from '@/lib/healingCareStore';
 
 function getSpecialtyVisualBadge(specialty: CareSpecialtyKey, distressed = false): {
@@ -24,6 +25,13 @@ function getSpecialtyVisualBadge(specialty: CareSpecialtyKey, distressed = false
       return {
         icon: '🐹',
         label: distressed ? 'Chirurgia · Chomiczek prosi o kontakt' : 'Chirurgia · Chomiczek',
+      };
+    case 'rany-i-oparzenia':
+      return {
+        icon: '🩹',
+        label: distressed
+          ? 'Rany i oparzenia · Pilna ocena (SLA 2–3 h)'
+          : 'Rany i oparzenia · Ambulatorium Ran',
       };
     case 'medycyna-estetyczna':
       return distressed
@@ -50,11 +58,14 @@ interface Props {
     exemptedPatientsCount?: number;
     engagedPatientsCount?: number;
     woundCareEventsTodayCount?: number;
+    woundPhotosCount?: number;
+    pendingWoundReviewsCount?: number;
   };
   initialJourneys: PatientJourneyRecord[];
   initialCheckIns: HealingCheckInRecord[];
   initialCalls: CarePhoneFollowUp[];
   initialWoundCareLogs?: WoundHygieneLogRecord[];
+  initialWoundPhotos?: WoundPhotoEntryRecord[];
 }
 
 export default function AdminHealingCareClient({
@@ -63,15 +74,19 @@ export default function AdminHealingCareClient({
   initialCheckIns,
   initialCalls,
   initialWoundCareLogs = [],
+  initialWoundPhotos = [],
 }: Props) {
   const [summary, setSummary] = useState(initialSummary);
   const [journeys, setJourneys] = useState(initialJourneys);
   const [checkIns, setCheckIns] = useState(initialCheckIns);
   const [calls, setCalls] = useState(initialCalls);
   const [woundCareLogs, setWoundCareLogs] = useState(initialWoundCareLogs);
+  const [woundPhotos, setWoundPhotos] = useState(initialWoundPhotos);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [noteByJourney, setNoteByJourney] = useState<Record<string, string>>({});
   const [exemptionNoteByJourney, setExemptionNoteByJourney] = useState<Record<string, string>>({});
+  const [woundFeedbackById, setWoundFeedbackById] = useState<Record<string, string>>({});
+  const [woundDressingById, setWoundDressingById] = useState<Record<string, string>>({});
   const [specFilter, setSpecFilter] = useState<string>('all');
   const [deferredMilenkaPwa, setDeferredMilenkaPwa] = useState<(Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }) | null>(null);
   const [milenkaPwaOpen, setMilenkaPwaOpen] = useState(false);
@@ -112,6 +127,7 @@ export default function AdminHealingCareClient({
     checkIns: HealingCheckInRecord[];
     phoneCalls: CarePhoneFollowUp[];
     woundCareLogs?: WoundHygieneLogRecord[];
+    woundPhotos?: WoundPhotoEntryRecord[];
   }) => {
     setSummary(snapshot.summary);
     setJourneys(snapshot.journeys);
@@ -119,6 +135,36 @@ export default function AdminHealingCareClient({
     setCalls(snapshot.phoneCalls);
     if (snapshot.woundCareLogs) {
       setWoundCareLogs(snapshot.woundCareLogs);
+    }
+    if (snapshot.woundPhotos) {
+      setWoundPhotos(snapshot.woundPhotos);
+    }
+  };
+
+  const handleReviewWoundPhoto = async (entryId: string, clearEscalation = false) => {
+    setBusyId(`wp-${entryId}`);
+    try {
+      const res = await fetch('/api/healing-care', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'review-wound-photo',
+          entryId,
+          doctorFeedback:
+            woundFeedbackById[entryId] ||
+            'Oceniono zdjęcie rany — gojenie przebiega zgodnie z planem, prosimy utrzymać obecny schemat opatrunków.',
+          doctorDressingUpdate: woundDressingById[entryId] || undefined,
+          clearEscalation,
+        }),
+      });
+      const data = await res.json();
+      if (data.ok && data.snapshot) {
+        applySnapshot(data.snapshot);
+        setWoundFeedbackById((prev) => ({ ...prev, [entryId]: '' }));
+        setWoundDressingById((prev) => ({ ...prev, [entryId]: '' }));
+      }
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -266,11 +312,12 @@ export default function AdminHealingCareClient({
       {/* Szybki klucz ikon dla Milenki + przełącznik filtrów */}
       <div className="flex flex-wrap items-center gap-2">
         {[
-          { id: 'all', label: 'Wszystkie 4 działy' },
+          { id: 'all', label: 'Wszystkie 5 działów' },
           { id: 'proktologia', label: '🍑 1. Proktologia (wyłącznie Brzoskwinka)' },
           { id: 'chirurgia', label: '🐹 2. Chirurgia (wyłącznie Chomiczek)' },
           { id: 'medycyna-estetyczna', label: '💐 / 🥀 3. Medycyna Estetyczna (Bukiet kwiatów)' },
           { id: 'flebologia', label: '🦩 4. Flebologia (Różowy Flaming + Miś)' },
+          { id: 'rany-i-oparzenia', label: '🩹 5. Rany i oparzenia (Zdjęcia + SLA 2–3 h)' },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -609,6 +656,135 @@ export default function AdminHealingCareClient({
           </table>
         </div>
       </section>
+
+      {/* Ambulatorium Ran i Oparzeń — codzienne zdjęcia ran + szybka korekta (SLA 2–3 h) */}
+      {(specFilter === 'all' || specFilter === 'rany-i-oparzenia') && (
+        <section className="glass-card p-5 space-y-4 border border-emerald-400/25">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-semibold text-emerald-200">
+                🩹 Ambulatorium Ran i Oparzeń — Zdjęcia i obserwacje pacjentów ({woundPhotos.length})
+              </h2>
+              <p className="text-xs text-slate-400">
+                Codzienna ocena ran pozabiegowych, trudno gojących się i oparzeniowych · SLA szybkiej odpowiedzi: 2–3 godziny.
+              </p>
+            </div>
+            {(summary.pendingWoundReviewsCount ?? 0) > 0 && (
+              <span className="rounded-full bg-amber-400/20 border border-amber-300/40 px-3 py-1 text-xs font-bold text-amber-200">
+                Oczekuje na ocenę lekarza: {summary.pendingWoundReviewsCount}
+              </span>
+            )}
+          </div>
+
+          {woundPhotos.length === 0 ? (
+            <p className="text-xs text-slate-400">
+              Brak przesłanych zdjęć z zakładki „Rany i oparzenia” — nowe zgłoszenia pacjentów pojawią się tutaj automatycznie.
+            </p>
+          ) : (
+            <div className="grid gap-4 lg:grid-cols-2">
+              {woundPhotos.map((wp) => (
+                <div
+                  key={wp.id}
+                  className={`rounded-2xl border p-4 space-y-3 text-xs ${
+                    wp.urgentAlert && !wp.reviewedAt
+                      ? 'border-rose-400/50 bg-rose-500/[0.08]'
+                      : 'border-white/15 bg-white/[0.03]'
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    {wp.photoDataUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={wp.photoDataUrl}
+                        alt={`Zdjęcie rany — ${wp.patientName}`}
+                        className="h-24 w-24 shrink-0 rounded-xl object-cover border border-white/20"
+                      />
+                    ) : (
+                      <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-white/10 text-3xl">
+                        🩹
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <strong className="text-sm text-white">{wp.patientName}</strong>
+                        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-slate-200">
+                          Dzień {wp.dayNumber} · {wp.woundType}
+                        </span>
+                        {wp.urgentAlert && (
+                          <span className="rounded-full bg-rose-500/30 px-2 py-0.5 text-[10px] font-bold text-rose-200">
+                            🚨 PILNE (SLA 2–3 h)
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-slate-300">
+                        Wysięk: <strong className="text-white">{wp.exudate}</strong> · Rumień brzegów:{' '}
+                        <strong className="text-white">{wp.redness}</strong> · Gorączka:{' '}
+                        <strong className={wp.feverOrChills ? 'text-rose-300' : 'text-emerald-300'}>
+                          {wp.feverOrChills ? 'TAK' : 'Nie'}
+                        </strong>
+                      </div>
+                      <div className="text-slate-300">
+                        Opatrunek: <span className="text-white">{wp.activeDressing}</span>
+                      </div>
+                      {wp.patientNote && (
+                        <div className="text-slate-300 italic">„{wp.patientNote}”</div>
+                      )}
+                      <div className="text-[11px] text-slate-400">
+                        Tel: {wp.phone} · {new Date(wp.createdAt).toLocaleString('pl-PL')}
+                      </div>
+                    </div>
+                  </div>
+
+                  {wp.doctorFeedback ? (
+                    <div className="rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-3 text-emerald-100 space-y-1">
+                      <div className="font-bold">
+                        ✓ Oceniono ({wp.reviewedBy || 'Lekarz BM Clinic'}):
+                      </div>
+                      <div>{wp.doctorFeedback}</div>
+                      {wp.doctorDressingUpdate && (
+                        <div className="text-emerald-200 font-semibold">
+                          Nowy opatrunek / zalecenie: {wp.doctorDressingUpdate}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="space-y-2 border-t border-white/10 pt-2.5">
+                      <input
+                        type="text"
+                        value={woundFeedbackById[wp.id] || ''}
+                        onChange={(e) =>
+                          setWoundFeedbackById((prev) => ({ ...prev, [wp.id]: e.target.value }))
+                        }
+                        placeholder="Odpowiedź lekarza dla pacjenta (widoczna od razu w aplikacji)..."
+                        className="w-full rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-xs text-white placeholder:text-slate-400"
+                      />
+                      <div className="flex flex-wrap gap-2">
+                        <input
+                          type="text"
+                          value={woundDressingById[wp.id] || ''}
+                          onChange={(e) =>
+                            setWoundDressingById((prev) => ({ ...prev, [wp.id]: e.target.value }))
+                          }
+                          placeholder="Opcjonalna korekta opatrunku aktywnego / termin kontroli..."
+                          className="flex-1 min-w-[200px] rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-xs text-white placeholder:text-slate-400"
+                        />
+                        <button
+                          type="button"
+                          disabled={busyId === `wp-${wp.id}`}
+                          onClick={() => handleReviewWoundPhoto(wp.id, wp.urgentAlert)}
+                          className="rounded-lg bg-emerald-400 px-3.5 py-2 text-xs font-bold text-slate-950 hover:brightness-105 cursor-pointer"
+                        >
+                          {busyId === `wp-${wp.id}` ? 'Zapisywanie...' : 'Wyślij ocenę lekarza ✓'}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Potwierdzenia z modułu dziecięcego pluszaka (Miś 🧸 / Chomiczek 🐹) */}
       <section className="glass-card p-5 space-y-3">

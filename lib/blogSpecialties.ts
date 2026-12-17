@@ -45,6 +45,16 @@ const APPROVED_FLEBOLOGIA_SLUGS = [
   'flebologia-clacs-usuwanie-pajaczkow',
   'flebologia-usg-doppler-evlt-clacs-poradnik-pacjenta',
   'flebologia-evlt-laserowe-leczenie-zylakow',
+  'flebologia-jak-dobrac-ponczoche-uciskowa-pomiary-nogi',
+];
+
+const APPROVED_CHIRURGIA_SLUGS = [
+  'chirurgia-wrastajacy-paznokiec-laserowa-ablacja-macierzy',
+  'chirurgia-znamiona-i-zmiany-skorne-dermatoskopia-i-usuniecie',
+  'chirurgia-kaszak-i-tluszczak-guzek-pod-skora-usuwanie',
+  'chirurgia-ropien-zastrzal-zakazony-kaszak-pilna-pomoc',
+  'chirurgia-leczenie-ran-ostrych-i-trudno-gojacych-sie',
+  'chirurgia-leczenie-rany-oparzeniowej-prewencja-blizn-i-przykurczow',
 ];
 
 export function getBlogPostsBySpecialty(specialty: SpecialtySlug): BlogPost[] {
@@ -55,6 +65,11 @@ export function getBlogPostsBySpecialty(specialty: SpecialtySlug): BlogPost[] {
   }
   if (specialty === 'flebologia') {
     return APPROVED_FLEBOLOGIA_SLUGS.map((slug) => getBlogPost(slug)).filter(
+      (p): p is BlogPost => p !== null,
+    );
+  }
+  if (specialty === 'chirurgia-ogolna') {
+    return APPROVED_CHIRURGIA_SLUGS.map((slug) => getBlogPost(slug)).filter(
       (p): p is BlogPost => p !== null,
     );
   }

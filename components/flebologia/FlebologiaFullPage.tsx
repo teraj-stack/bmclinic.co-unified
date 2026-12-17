@@ -2,6 +2,7 @@ import Link from 'next/link';
 import DriftingPatientReviews from '@/components/shared/DriftingPatientReviews';
 import FlebologiaScopeInteractive from '@/components/flebologia/FlebologiaScopeInteractive';
 import FlebologiaWindowParallaxHero from '@/components/flebologia/FlebologiaWindowParallaxHero';
+import CompressionStockingDiagram from '@/components/flebologia/CompressionStockingDiagram';
 import '@/components/flebologia/flebologia-liquid-glass.css';
 import {
   Sparkles,
@@ -34,7 +35,7 @@ const FLEBOLOGIA_ARTICLES: FlebologiaArticle[] = [
       'Dwuetapowa terapia CLaCS na pajączki wokół kolan: skleroterapia, precyzyjny laser o mniejszej mocy i chłodzenie zimnym powietrzem oraz planowanie zabiegów przed wiosną.',
     readTime: '3 min czytania',
     badge: '01 · Terapia CLaCS',
-    coverSrc: '/mcml/blog/cvi-zylaki-cover.webp',
+    coverSrc: '/assets/flebologia-clacs-3d.webp',
   },
   {
     slug: 'flebologia-usg-doppler-evlt-clacs-poradnik-pacjenta',
@@ -43,7 +44,7 @@ const FLEBOLOGIA_ARTICLES: FlebologiaArticle[] = [
       'Dwa oblicza badania USG Doppler w flebologii: wygodna zdalna kwalifikacja do leczenia żylaków oraz pilna diagnostyka zakrzepicy w stanach nagłych.',
     readTime: '3 min czytania',
     badge: '02 · USG Doppler',
-    coverSrc: '/mcml/blog/cvi-zylaki-cover-alt2.webp',
+    coverSrc: '/assets/flebologia-doppler-3d.webp',
   },
   {
     slug: 'flebologia-evlt-laserowe-leczenie-zylakow',
@@ -52,7 +53,16 @@ const FLEBOLOGIA_ARTICLES: FlebologiaArticle[] = [
       'Minimalnie inwazyjna alternatywa dla tradycyjnej operacji żylaków: brak nacięć i szwów, powrót do ruchu od razu po zabiegu oraz indywidualne zalecenia pooperacyjne.',
     readTime: '2 min czytania',
     badge: '03 · Zabieg EVLT',
-    coverSrc: '/mcml/blog/cvi-zylaki-cover-alt3.webp',
+    coverSrc: '/assets/flebologia-evlt-3d.webp',
+  },
+  {
+    slug: 'flebologia-jak-dobrac-ponczoche-uciskowa-pomiary-nogi',
+    title: 'Jak prawidłowo dobrać pończochę uciskową – schemat pomiarów nogi krok po kroku',
+    description:
+      'Dokładne wysokości pomiarów w standardzie RAL-GZ 387 (cB, cB1, cC, cD, cE, cF, cG oraz długości lD i lG) z interaktywnym schematem i kartą porannych wymiarów.',
+    readTime: '4 min czytania',
+    badge: '04 · Dobór pończochy',
+    coverSrc: '/assets/flebologia-vein-measurement-hero.webp',
   },
 ];
 
@@ -71,7 +81,7 @@ const FLEBO_PROTOCOLS = [
     summary:
       'Wewnątrzżylna ablacja laserowa zamyka niewydolny pień żylny od środka w znieczuleniu miejscowym — bez klasycznego wyrywania żyły, bez szwów i bez szpitala.',
     highlights: ['Chirurgia 1 dnia w znieczuleniu miejscowym', 'Spacer zaraz po zabiegu', 'Wysoki efekt estetyczny bez blizn'],
-    visualSrc: '/assets/flebologia-laser-3d.webp',
+    visualSrc: '/assets/flebologia-evlt-3d.webp',
   },
   {
     code: 'CLaCS',
@@ -79,7 +89,7 @@ const FLEBO_PROTOCOLS = [
     summary:
       'Synergia lasera przezskórnego, skleroterapii i chłodzenia skóry pod kontrolą obrazu żył — wyjątkowa skuteczność w zamykaniu pajączków i naczynek żywiących.',
     highlights: ['Komfort dzięki chłodzeniu Cryo', 'Precyzja pod kontrolą VeinViewer', 'Szybki powrót do codziennej aktywności'],
-    visualSrc: '/assets/flebologia-laser-3d.webp',
+    visualSrc: '/assets/flebologia-clacs-3d.webp',
   },
   {
     code: 'SKLEROTERAPIA',
@@ -87,7 +97,7 @@ const FLEBO_PROTOCOLS = [
     summary:
       'Dopełnienie terapii dla mniejszych żylaków, żył siatkowatych i pajączków. Bezpieczna, małoinwazyjna procedura ambulatoryjna dopasowana do anatomii Twoich nóg.',
     highlights: ['Bez narkozy i bez szwów', 'Indywidualny dobór kompresjoterapii', 'Przewidywalny plan kontroli gojenia'],
-    visualSrc: '/assets/flebologia-relief-3d.webp',
+    visualSrc: '/assets/flebologia-skleroterapia-3d.webp',
   },
 ];
 
@@ -395,6 +405,13 @@ export default function FlebologiaFullPage() {
       </section>
 
       {/* =====================================================================
+          SEKCJA 02B: INTERAKTYWNY DOBÓR POŃCZOCHY UCISKOWEJ (STYL LIQUID GLASS)
+         ===================================================================== */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-12 sm:pb-16" id="pomiar-ponczochy">
+        <CompressionStockingDiagram variant="subpage" />
+      </section>
+
+      {/* =====================================================================
           SEKCJA 03: DOBRZE WIDOCZNE ARTYKUŁY FLEBOLOGICZNE
          ===================================================================== */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 border-t border-white/15" id="artykuly">
@@ -422,7 +439,7 @@ export default function FlebologiaFullPage() {
           </Link>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {FLEBOLOGIA_ARTICLES.map((art) => (
             <Link
               key={art.slug}

@@ -27,6 +27,7 @@ export default function AdminHealingCarePage() {
       initialCheckIns={snap.checkIns}
       initialCalls={snap.phoneCalls}
       initialWoundCareLogs={snap.woundCareLogs}
+      initialWoundPhotos={snap.woundPhotos}
     />
   );
 }

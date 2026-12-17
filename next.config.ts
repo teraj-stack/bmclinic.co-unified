@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
       { source: '/polityka', destination: '/polityka-prywatnosci', permanent: true },
       { source: '/teleporady', destination: '/e-wizyty', permanent: true },
       { source: '/lp/zylaki-naczynka', destination: '/lp/flebologia', permanent: true },
+      { source: '/chirurgia-ogolna', destination: '/uslugi/chirurgia-ogolna', permanent: true },
+      { source: '/rezerwacja/chirurgia', destination: '/rezerwacja/chirurgia-ogolna', permanent: true },
     ];
   },
 

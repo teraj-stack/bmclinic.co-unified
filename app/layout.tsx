@@ -3,6 +3,7 @@ import Script from 'next/script';
 import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
 import SiteFooterSlot from '@/components/layout/SiteFooterSlot';
+import GestureNavigationShell from '@/components/layout/GestureNavigationShell';
 import AuthProvider from '@/components/auth/AuthProvider';
 import { CartProvider } from '@/components/cart/CartProvider';
 import KillNextPortal from '@/components/dev/KillNextPortal';
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <AuthProvider>
           <CartProvider>
             <SiteHeader />
-            <div className="relative z-[2] flex-1">{children}</div>
+            <GestureNavigationShell>{children}</GestureNavigationShell>
             <div className="relative z-[2]"><SiteFooterSlot><SiteFooter /></SiteFooterSlot></div>
             <LiveEditorToolbar />
             <GeminiPanelAssistant />

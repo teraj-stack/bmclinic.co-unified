@@ -12,8 +12,16 @@ export type MascotId =
   | 'jadzia';
 export type PlushReminderCharacter = 'bear' | 'hamster' | 'jadzia';
 export type CheckInSlot = 'morning' | 'afternoon';
-export type CareSpecialtyKey = 'proktologia' | 'flebologia' | 'chirurgia' | 'medycyna-estetyczna';
+export type CareSpecialtyKey =
+  | 'proktologia'
+  | 'flebologia'
+  | 'chirurgia'
+  | 'medycyna-estetyczna'
+  | 'rany-i-oparzenia';
 export type WoundCareTaskType = 'dressing_change' | 'wound_hygiene';
+export type WoundTypeKey = 'pooperacyjna' | 'trudno-gojaca' | 'oparzeniowa' | 'urazowa';
+export type WoundExudateLevel = 'brak' | 'lekki' | 'umiarkowany' | 'obfity';
+export type WoundEdgeRedness = 'brak' | 'lekki' | 'nasilony';
 export type PatientEngagementStatus =
   | 'ACTIVE_ENGAGED'
   | 'AWAITING_TODAY_MESSAGE'
@@ -38,6 +46,8 @@ export function getDefaultMascotForSpecialty(specialty: CareSpecialtyKey): Masco
       return 'flamingo'; // Różowy Flaming (+ Pluszowy Miś, Chomik, Emotikona do wyboru)
     case 'chirurgia':
       return 'hamster'; // Chomiczek (+ Pluszowy Miś, Plasterek, Emotikona do wyboru)
+    case 'rany-i-oparzenia':
+      return 'plaster'; // Plasterek — moduł prowadzenia ran pozabiegowych, trudno gojących się i oparzeniowych
     case 'medycyna-estetyczna':
     default:
       return 'bouquet'; // Bukiet kwiatów (+ Pluszowy Miś, Chomik, Emotikona do wyboru)
@@ -87,6 +97,28 @@ export interface WoundHygieneLogRecord {
   completedAt: string;
 }
 
+export interface WoundPhotoEntryRecord {
+  id: string;
+  journeyId: string;
+  patientName: string;
+  phone: string;
+  woundType: WoundTypeKey;
+  dayNumber: number;
+  exudate: WoundExudateLevel;
+  redness: WoundEdgeRedness;
+  feverOrChills: boolean;
+  activeDressing: string;
+  photoDataUrl: string;
+  patientNote: string;
+  urgentAlert: boolean;
+  slaTargetHours: number;
+  doctorFeedback?: string;
+  doctorDressingUpdate?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  createdAt: string;
+}
+
 export interface PatientJourneyRecord {
   id: string;
   patientCode: string;
@@ -121,6 +153,7 @@ interface Baza2State {
   checkIns: HealingCheckInRecord[];
   phoneCalls: CarePhoneFollowUp[];
   woundCareLogs: WoundHygieneLogRecord[];
+  woundPhotos?: WoundPhotoEntryRecord[];
 }
 
 const DATA_FILE = path.join(process.cwd(), 'data', 'baza2-healing-care.json');
@@ -351,6 +384,7 @@ function normalizeState(raw: Baza2State): Baza2State {
     }),
     phoneCalls: Array.isArray(raw.phoneCalls) ? raw.phoneCalls : [],
     woundCareLogs: Array.isArray(raw.woundCareLogs) ? raw.woundCareLogs : [],
+    woundPhotos: Array.isArray(raw.woundPhotos) ? raw.woundPhotos : [],
   };
 }
 
@@ -474,6 +508,9 @@ export function getHealingCareSnapshot() {
         )
       : 0;
 
+  const woundPhotos = Array.isArray(state.woundPhotos) ? state.woundPhotos : [];
+  const pendingWoundReviewsCount = woundPhotos.filter((p) => !p.reviewedAt).length;
+
   return {
     updatedAt: state.updatedAt,
     summary: {
@@ -487,11 +524,14 @@ export function getHealingCareSnapshot() {
       exemptedPatientsCount,
       engagedPatientsCount,
       woundCareEventsTodayCount,
+      woundPhotosCount: woundPhotos.length,
+      pendingWoundReviewsCount,
     },
     journeys,
     checkIns: state.checkIns.slice(0, 60),
     phoneCalls: state.phoneCalls.slice(0, 40),
     woundCareLogs: state.woundCareLogs.slice(0, 40),
+    woundPhotos: woundPhotos.slice(0, 40),
   };
 }
 
@@ -669,6 +709,165 @@ export function logWoundHygieneEvent(input: {
   };
 
   state.woundCareLogs.unshift(entry);
+  writeState(state);
+  return entry;
+}
+
+const VALID_WOUND_TYPES = new Set<WoundTypeKey>([
+  'pooperacyjna',
+  'trudno-gojaca',
+  'oparzeniowa',
+  'urazowa',
+]);
+const VALID_EXUDATES = new Set<WoundExudateLevel>(['brak', 'lekki', 'umiarkowany', 'obfity']);
+const VALID_REDNESS = new Set<WoundEdgeRedness>(['brak', 'lekki', 'nasilony']);
+
+const WOUND_TYPE_LABELS: Record<WoundTypeKey, string> = {
+  pooperacyjna: 'Rana pooperacyjna',
+  'trudno-gojaca': 'Rana trudno gojąca się',
+  oparzeniowa: 'Rana oparzeniowa (prewencja blizn)',
+  urazowa: 'Rana urazowa / przewlekła',
+};
+
+export function submitWoundPhotoEntry(input: {
+  displayName?: string;
+  phone?: string;
+  woundType?: WoundTypeKey;
+  dayNumber?: number;
+  exudate?: WoundExudateLevel;
+  redness?: WoundEdgeRedness;
+  feverOrChills?: boolean;
+  activeDressing?: string;
+  photoDataUrl?: string;
+  patientNote?: string;
+}) {
+  const state = readState();
+  const displayName = (input.displayName || '').trim() || 'Pacjent Ambulatorium Ran';
+  const phone = (input.phone || '').trim() || 'Kontakt w karcie pacjenta';
+  const woundType: WoundTypeKey =
+    input.woundType && VALID_WOUND_TYPES.has(input.woundType) ? input.woundType : 'pooperacyjna';
+  const dayNumber = Math.max(1, Math.min(180, Math.round(Number(input.dayNumber) || 1)));
+  const exudate: WoundExudateLevel =
+    input.exudate && VALID_EXUDATES.has(input.exudate) ? input.exudate : 'brak';
+  const redness: WoundEdgeRedness =
+    input.redness && VALID_REDNESS.has(input.redness) ? input.redness : 'brak';
+  const feverOrChills = Boolean(input.feverOrChills);
+  const activeDressing = (input.activeDressing || '').trim().slice(0, 140) || 'Jałowy opatrunek aktywny';
+  const patientNote = (input.patientNote || '').trim().slice(0, 600);
+  const rawPhoto = (input.photoDataUrl || '').trim();
+  const photoDataUrl =
+    /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(rawPhoto) &&
+    rawPhoto.length <= 480_000
+      ? rawPhoto
+      : '';
+
+  const urgentAlert = exudate === 'obfity' || redness === 'nasilony' || feverOrChills;
+  const alertReasons: string[] = [];
+  if (exudate === 'obfity') alertReasons.push('obfity wysięk z rany');
+  if (redness === 'nasilony') alertReasons.push('nasilone zaczerwienienie brzegów rany');
+  if (feverOrChills) alertReasons.push('gorączka / dreszcze');
+
+  let journey = state.journeys.find(
+    (j) =>
+      j.displayName.toLowerCase() === displayName.toLowerCase() &&
+      j.specialty === 'rany-i-oparzenia'
+  );
+  if (!journey) {
+    journey = {
+      id: `jrn-ran-${Date.now().toString(36)}`,
+      patientCode: `BM-RANY-${Math.floor(100 + Math.random() * 900)}`,
+      displayName,
+      phone,
+      specialty: 'rany-i-oparzenia',
+      procedureName: WOUND_TYPE_LABELS[woundType],
+      procedureDate: new Date(Date.now() - dayNumber * 86400000).toISOString(),
+      dayAfterOp: dayNumber,
+      mascot: 'plaster',
+      mandatoryContactRequired: true,
+      contactExemptedByPatientChoice: false,
+      contactExemptionNote: '',
+      inEscalatedCareLoop: urgentAlert,
+      escalationReason: urgentAlert
+        ? `Pilny sygnał w module Rany i oparzenia (SLA 2–3 h): ${alertReasons.join(', ')}`
+        : '',
+      morningCallTodayDone: false,
+      afternoonCallTodayDone: false,
+      lastCheckInAt: new Date().toISOString(),
+    };
+    state.journeys.unshift(journey);
+  } else {
+    journey.dayAfterOp = dayNumber;
+    journey.procedureName = WOUND_TYPE_LABELS[woundType];
+    journey.lastCheckInAt = new Date().toISOString();
+    if (phone !== 'Kontakt w karcie pacjenta') journey.phone = phone;
+    if (urgentAlert) {
+      journey.inEscalatedCareLoop = true;
+      journey.escalationReason = `Pilny sygnał w module Rany i oparzenia (SLA 2–3 h): ${alertReasons.join(', ')}`;
+    }
+  }
+
+  const entry: WoundPhotoEntryRecord = {
+    id: `wp-${Date.now().toString(36)}`,
+    journeyId: journey.id,
+    patientName: journey.displayName,
+    phone: journey.phone,
+    woundType,
+    dayNumber,
+    exudate,
+    redness,
+    feverOrChills,
+    activeDressing,
+    photoDataUrl,
+    patientNote,
+    urgentAlert,
+    slaTargetHours: 3,
+    createdAt: new Date().toISOString(),
+  };
+
+  if (!Array.isArray(state.woundPhotos)) state.woundPhotos = [];
+  state.woundPhotos.unshift(entry);
+  if (state.woundPhotos.length > 60) {
+    state.woundPhotos = state.woundPhotos.slice(0, 60);
+  }
+  writeState(state);
+
+  return {
+    ok: true,
+    entry,
+    urgentAlert,
+    reassuranceMessage: urgentAlert
+      ? 'Zdjęcie i pilny sygnał z karty rany trafiły priorytetowo do zespołu BM Clinic — lekarz oceni stan gojenia i skontaktuje się w ciągu 2–3 godzin. W razie gwałtownego pogorszenia zadzwoń pod +48 510 432 361.'
+      : 'Dziękujemy! Zdjęcie i obserwacja rany dotarły do lekarza prowadzącego w BM Clinic. Ocenimy postęp gojenia i w razie potrzeby wdrożymy korektę opatrunku w ciągu 2–3 godzin.',
+  };
+}
+
+export function reviewWoundPhotoEntry(input: {
+  entryId: string;
+  doctorFeedback: string;
+  doctorDressingUpdate?: string;
+  reviewedBy?: string;
+  clearEscalation?: boolean;
+}) {
+  const state = readState();
+  const list = Array.isArray(state.woundPhotos) ? state.woundPhotos : [];
+  const entry = list.find((e) => e.id === input.entryId);
+  if (!entry) return null;
+
+  entry.doctorFeedback = (input.doctorFeedback || '').trim().slice(0, 600);
+  if (typeof input.doctorDressingUpdate === 'string') {
+    entry.doctorDressingUpdate = input.doctorDressingUpdate.trim().slice(0, 200);
+  }
+  entry.reviewedBy = (input.reviewedBy || 'dr Jan Bujok · Zespół BM Clinic').trim();
+  entry.reviewedAt = new Date().toISOString();
+
+  if (input.clearEscalation) {
+    const journey = state.journeys.find((j) => j.id === entry.journeyId);
+    if (journey) {
+      journey.inEscalatedCareLoop = false;
+      journey.escalationReason = '';
+    }
+  }
+
   writeState(state);
   return entry;
 }

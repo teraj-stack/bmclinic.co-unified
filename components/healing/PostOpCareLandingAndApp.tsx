@@ -3,9 +3,15 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
+import WoundCarePhotoModule from '@/components/healing/WoundCarePhotoModule';
 import type { CheckInSlot, MascotId, PlushReminderCharacter } from '@/lib/healingCareStore';
 
-export type CareSpecialtyId = 'proktologia' | 'flebologia' | 'chirurgia' | 'medycyna-estetyczna';
+export type CareSpecialtyId =
+  | 'proktologia'
+  | 'flebologia'
+  | 'chirurgia'
+  | 'medycyna-estetyczna'
+  | 'rany-i-oparzenia';
 
 interface SpecialtyModuleConfig {
   id: CareSpecialtyId;
@@ -243,6 +249,59 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
         title: 'Koniec ostrej fazy — kwitnący efekt!',
         normal: 'Wysoki wykres po 7. dobie potwierdza pełne wyciszenie naskórka.',
         careTip: 'Do zobaczenia na kontrolnym zdjęciu w MySkinCode!',
+      },
+    ],
+  },
+  {
+    id: 'rany-i-oparzenia',
+    shortLabel: 'Rany i oparzenia',
+    fullTitle: 'Rany i oparzenia · Bezpieczne gojenie',
+    subtitle: 'Rany pozabiegowe, trudno gojące się i oparzeniowe · zdjęcia rany + SLA 2–3 h',
+    icon: '🩹',
+    defaultMascot: 'plaster',
+    allowedMascots: ['plaster', 'jadzia', 'bear', 'hamster', 'emoji'],
+    heroPromise:
+      'Codzienne zdjęcie rany, ocena wysięku i opatrunków aktywnych oraz szybka informacja zwrotna od lekarza w ciągu 2–3 godzin.',
+    procedureExamples: 'Ambulatorium Ran (rany pozabiegowe, trudno gojące się, oparzeniowe)',
+    medsQuestion: 'Czy dziś potrzebna była dodatkowa tabletka przeciwbólowa ponad plan lekarski?',
+    dressingInstruction:
+      'Zmień opatrunek aktywny zgodnie ze schematem chirurga, nie odrywaj na siłę przyschniętych warstw (zwilż solą fizjologiczną).',
+    woundHygieneInstruction:
+      'Delikatnie oczyść okolicę rany zaleconym preparatem, zrób zdjęcie w dobrym świetle i załóż świeży opatrunek aktywny.',
+    keyComfortReminderTitle: '🩹 Codzienne zdjęcie rany i wczesna detekcja (SLA 2–3 h)',
+    keyComfortReminderBody:
+      'Przy zmianie opatrunku prześlij zdjęcie rany i oceń wysięk oraz brzegi. Wczesna korekta opatrunku przyspiesza naskórkowanie i chroni przed powikłaniami.',
+    plushBubbleTip:
+      'Delikatne oczyszczenie, zdjęcie rany w dziennym świetle i świeży opatrunek aktywny — lekarz BM Clinic ma bieżący wgląd w postęp gojenia.',
+    expected9DayScores: [10, 11, 12, 13, 14, 15, 16, 17, 18],
+    calendar: [
+      {
+        day: 1,
+        label: 'Etap 1 · Oczyszczenie',
+        title: 'Opracowanie rany i dobór opatrunku aktywnego',
+        normal: 'Umiarkowany wysięk i lekka tkliwość na początku procesu oczyszczania rany są naturalne.',
+        careTip: 'Stosuj wyłącznie zalecone opatrunki aktywne — unikaj suchych gazików uszkadzających świeży naskórek.',
+      },
+      {
+        day: 3,
+        label: 'Etap 2 · Kontrola brzegów',
+        title: 'Codzienne zdjęcie i ocena wysięku (SLA 2–3 h)',
+        normal: 'Dno rany stopniowo się oczyszcza, a obrzęk i zaczerwienienie wokół brzegów maleją.',
+        careTip: 'Wyślij zdjęcie rany przy zmianie opatrunku; przy obfitym wysięku lub gorączce zaznacz pilny alert.',
+      },
+      {
+        day: 6,
+        label: 'Etap 3 · Naskórkowanie',
+        title: 'Aktywna epitelializacja i zamykanie rany',
+        normal: 'Pojawia się delikatny, jasnoróżowy naskórek od brzegów rany oraz zmniejsza się ilość wysięku.',
+        careTip: 'Chroń świeży naskórek przed tarciem i utrzymuj wilgotne, czyste środowisko pod opatrunkiem.',
+      },
+      {
+        day: 9,
+        label: 'Etap 4 · Prewencja blizn',
+        title: 'Ochrona nowej skóry i wczesna terapia laserowa (oparzenia)',
+        normal: 'Po zamknięciu naskórka kluczowa jest elastyczność tkanek, aby uniknąć blizn przerostowych i przykurczów.',
+        careTip: 'W ranach oparzeniowych ustalamy z lekarzem moment wczesnej interwencji laserowej i fotoprotekcję SPF 50+.',
       },
     ],
   },
@@ -2089,6 +2148,7 @@ export default function PostOpCareLandingAndApp({
             <div className={`grid gap-3 ${phonePreviewMode ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
               {SPECIALTY_MODULES.map((mod) => {
                 const isSelected = mod.id === specialty;
+                const isWoundsFullRow = !phonePreviewMode && mod.id === 'rany-i-oparzenia';
                 return (
                   <button
                     key={mod.id}
@@ -2096,7 +2156,7 @@ export default function PostOpCareLandingAndApp({
                     onClick={() => handleSelectSpecialty(mod.id)}
                     className={`sg-puffy-row min-h-[82px] w-full p-2.5 text-left flex items-center gap-3.5 cursor-pointer ${
                       isSelected ? 'is-selected' : ''
-                    }`}
+                    } ${isWoundsFullRow ? 'sm:col-span-2' : ''}`}
                   >
                     <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/90 shadow-inner border border-white">
                       <AdultCompanionBadgeSvg id={mod.defaultMascot} className="h-14 w-14" />
@@ -2120,6 +2180,16 @@ export default function PostOpCareLandingAndApp({
               })}
             </div>
           </section>
+
+          {specialty === 'rany-i-oparzenia' && (
+            <WoundCarePhotoModule
+              displayName={displayName}
+              phone={phone}
+              onDisplayNameChange={setDisplayName}
+              onPhoneChange={setPhone}
+              compactMobile={phonePreviewMode}
+            />
+          )}
 
           {/* =====================================================================
               SEKCJA 2 — MILENKA + KRÓTKA WSKAZÓWKA DZIAŁU (NAPRAWIONY UKŁAD TELEFONU!)
