@@ -1,7 +1,7 @@
 'use client';
 import BioelectricWaitingRoomBadge from '@/components/pacjent/BioelectricWaitingRoomBadge';
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -13,8 +13,12 @@ import {
   ExternalLink,
   Sparkles,
 } from 'lucide-react';
-import ArchitecturalWindowParallaxHero from '@/components/shared/ArchitecturalWindowParallaxHero';
+import AmbientVideoIntervalHero from '@/components/shared/AmbientVideoIntervalHero';
 import SafetyClearanceShield from '@/components/shared/SafetyClearanceShield';
+import {
+  CHIRURGIA_PROCEDURES,
+  type ChirurgiaProcedureItem,
+} from '@/lib/chirurgiaProceduresData';
 import {
   LandingSection2DoctorBujok,
   LandingSection3HowVisitLooks,
@@ -24,94 +28,6 @@ import {
   LandingSection7Pricing,
   LandingFooterContactBookPay,
 } from '@/components/lp/LandingSharedSections';
-
-interface SurgeryTile {
-  id: string;
-  code: string;
-  title: string;
-  subtitle: string;
-  graphicKind: 'nail' | 'wound' | 'lesion' | 'minor' | 'abscess' | 'care';
-  clinicalDetail: string;
-  anesthesiaAndTime: string;
-  aftercareNote: string;
-  serviceHref?: string;
-  externalHref?: string;
-}
-
-const SURGERY_TILES: SurgeryTile[] = [
-  {
-    id: 'wrastajacy-paznokiec',
-    code: '01 · Podochirurgia',
-    title: 'Wrastający paznokieć',
-    subtitle: 'Laserowa ablacja macierzy — dużo mniejszy ból',
-    graphicKind: 'nail',
-    clinicalDetail:
-      'Laserowe opracowanie wrastającego paznokcia z laserową ablacją macierzy — precyzyjnie usuwa przyczynę wrastania i przewlekłego stanu zapalnego, wiążąc się ze znacznie mniejszym bólem po zabiegu i szybkim gojeniem.',
-    anesthesiaAndTime: 'Znieczulenie przewodowe palca · czas trwania ok. 20–30 minut.',
-    aftercareNote: 'Jałowy opatrunek, odciążenie obuwia przez pierwsze dni i kontrola gojenia.',
-    serviceHref: '/uslugi/chirurgia-ogolna/leczenie-wrastajacego-paznokcia',
-  },
-  {
-    id: 'leczenie-ran',
-    code: '02 · Ambulatorium Ran',
-    title: 'Leczenie ran',
-    subtitle: 'Oczyszczanie, zaopatrzenie i kontrola gojenia',
-    graphicKind: 'wound',
-    clinicalDetail:
-      'Chirurgiczne opracowanie ran ostrych i trudno gojących się, dobór nowoczesnych opatrunków aktywnych oraz prowadzenie aż do pełnego wygojenia naskórka.',
-    anesthesiaAndTime: 'Żel / znieczulenie miejscowe · indywidualny plan wizyt opatrunkowych.',
-    aftercareNote: 'Czytelna instrukcja domowej zmiany opatrunków i bezpośredni kontakt w razie pytań.',
-    serviceHref: '/uslugi/chirurgia-ogolna/drobne-zabiegi-chirurgiczne',
-  },
-  {
-    id: 'zmiany-skorne',
-    code: '03 · Dermatochirurgia',
-    title: 'Laserowe usuwanie zmian skórnych',
-    subtitle: 'Laserowe i chirurgiczne usuwanie znamion, włókniaków i kaszaków',
-    graphicKind: 'lesion',
-    clinicalDetail:
-      'Precyzyjne laserowe usuwanie zmian skórnych (włókniaki, brodawki, drobne zmiany łagodne) oraz chirurgiczne wycięcie znamion barwnikowych, kaszaków (wraz z torebką) i tłuszczaków w znieczuleniu miejscowym.',
-    anesthesiaAndTime: 'Znieczulenie miejscowe nasiękowe · zabieg trwa ok. 15–30 minut.',
-    aftercareNote: 'Każda wycięta zmiana skórna trafia rutynowo do badania histopatologicznego (wynik w 2–3 tyg.).',
-    serviceHref: '/uslugi/chirurgia-ogolna/usuwanie-znamion-chirurgiczne',
-  },
-  {
-    id: 'drobne-zabiegi',
-    code: '04 · Chirurgia 1-Dnia',
-    title: 'Drobne zabiegi chirurgiczne',
-    subtitle: 'Szybko, bez hospitalizacji',
-    graphicKind: 'minor',
-    clinicalDetail:
-      'Usuwanie ciał obcych, korekta nieestetycznych blizn, szycie świeżych skaleczeń oraz wycinanie zmian tkanki podskórnej bez konieczności pobytu w szpitalu.',
-    anesthesiaAndTime: 'Tryb ambulatoryjny 1-dnia · powrót do domu bezpośrednio po zabiegu.',
-    aftercareNote: 'Zdjęcie szwów po 5–14 dniach w zależności od okolicy anatomicznej.',
-    serviceHref: '/uslugi/chirurgia-ogolna/usuwanie-tluszczaka',
-  },
-  {
-    id: 'ropnie-stany-zapalne',
-    code: '05 · Interwencja Pilna',
-    title: 'Ropnie i stany zapalne',
-    subtitle: 'Leczenie i drenaż',
-    graphicKind: 'abscess',
-    clinicalDetail:
-      'Szybkie nacięcie, ewakuacja treści zapalnej i płukanie jamy ropnia, zastrzału lub zakażonego kaszaka — przynoszące natychmiastową ulgę w pulsującym bólu.',
-    anesthesiaAndTime: 'Znieczulenie miejscowe · pilna pomoc ambulatoryjna bez zbędnego oczekiwania.',
-    aftercareNote: 'Kontrola sączka/opatrunku oraz w razie wskazań celowana farmakoterapia.',
-    serviceHref: '/uslugi/chirurgia-ogolna/usuwanie-torbieli',
-  },
-  {
-    id: 'kontrola-i-opieka',
-    code: '06 · CalmHeal (CH)',
-    title: 'Kontrola i opieka po zabiegu',
-    subtitle: 'Spokojny powrót do aktywności',
-    graphicKind: 'care',
-    clinicalDetail:
-      'Zmiana opatrunków, zdjęcie szwów, ocena blizny oraz codzienne wsparcie w aplikacji opieki pozabiegowej z wykresem gojenia i przypomnieniami.',
-    anesthesiaAndTime: 'Kontrola lekarska + Aplikacja CalmHeal (CH) (Chirurgia Ogólna).',
-    aftercareNote: 'Możliwość bezpiecznego przesłania zdjęcia gojącej się rany do oceny zespołu.',
-    externalHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
-  },
-];
 
 const SURGERY_FAQS = [
   {
@@ -244,7 +160,7 @@ function HeroGlassCrossGraphic() {
   );
 }
 
-function TileLineIcon({ kind }: { kind: SurgeryTile['graphicKind'] }) {
+function TileLineIcon({ kind }: { kind: ChirurgiaProcedureItem['graphicKind'] }) {
   return (
     <div className="mx-auto flex h-[86px] w-full items-center justify-center">
       <svg viewBox="0 0 140 84" className="h-[78px] w-[132px]" aria-hidden="true">
@@ -428,33 +344,18 @@ function AmbulatoryComfortRoomIllustration() {
 }
 
 export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { embedded?: boolean } = {}) {
-  const [selectedId, setSelectedId] = useState<string>('wrastajacy-paznokiec');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const detailRef = useRef<HTMLDivElement | null>(null);
-
-  const activeTile = SURGERY_TILES.find((t) => t.id === selectedId) ?? SURGERY_TILES[0];
-
-  function handleTileClick(tile: SurgeryTile) {
-    if (tile.externalHref) {
-      if (typeof window !== 'undefined') {
-        window.location.href = tile.externalHref;
-      }
-      return;
-    }
-    setSelectedId(tile.id);
-    if (detailRef.current) {
-      detailRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }
 
   return (
     <div className="bg-transparent min-h-screen text-[#161538]">
-      {/* POCZEKALNIA CHIRURGII OGÓLNEJ — pełnoekranowa grafika nagłówkowa z paralaksą wyłącznie za szybami */}
+      {/* POCZEKALNIA CHIRURGII OGÓLNEJ — niskozasobowa animacja wideo z 15-sekundową przerwą na statyczną grafikę */}
       <section className="relative min-h-[78vh] w-full overflow-hidden flex items-end">
-        <ArchitecturalWindowParallaxHero
-          scene="chirurgia-waiting-room"
-          src="/assets/chirurgia-waiting-room.webp?v=2"
+        <AmbientVideoIntervalHero
+          hevcSrc="/assets/chirurgia-hero-hevc.mp4"
+          h264Src="/assets/chirurgia-hero-h264.mp4"
+          posterSrc="/assets/chirurgia-hero-poster.webp"
           alt="Poczekalnia Poradni Chirurgii Ogólnej BM Clinic Warszawa z widokiem na panoramę miasta"
+          restMs={15000}
         />
         <div
           className="pointer-events-none absolute inset-0"
@@ -532,95 +433,41 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
           </div>
         </section>
 
-        {/* SIATKA 6 JASNYCH KAFLI Z IKONAMI BRZOSKWINIOWYMI I DUŻYMI CZYTELNYMI PODPISAMI */}
+        {/* SIATKA 6 JASNYCH KAFLI — KAŻDY PROWADZI DO WYSTANDARYZOWANEJ PODSTRONY /chirurgia/[slug] */}
         <section id="zabiegi-chirurgiczne" className="space-y-6">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SURGERY_TILES.map((tile) => {
-              const isSelected = tile.id === selectedId && !tile.externalHref;
-              return (
-                <button
-                  key={tile.id}
-                  type="button"
-                  onClick={() => handleTileClick(tile)}
-                  className={`group rounded-[28px] border bg-white/95 backdrop-blur-md p-6 text-left flex flex-col justify-between gap-4 min-h-[258px] shadow-[0_14px_38px_-12px_rgba(24,22,58,0.08)] transition cursor-pointer ${
-                    isSelected
-                      ? 'border-2 border-[#c5cade] ring-4 ring-[#f5f6fb] -translate-y-0.5 bg-white'
-                      : 'border-white hover:-translate-y-1 hover:border-[#d4d9e8]'
-                  }`}
-                >
-                  <TileLineIcon kind={tile.graphicKind} />
+            {CHIRURGIA_PROCEDURES.map((tile) => (
+              <Link
+                key={tile.slug}
+                href={`/chirurgia/${tile.slug}`}
+                className="group rounded-[28px] border border-white bg-white/95 backdrop-blur-md p-6 text-left flex flex-col justify-between gap-4 min-h-[258px] shadow-[0_14px_38px_-12px_rgba(24,22,58,0.08)] transition hover:-translate-y-1 hover:border-[#c5cade] cursor-pointer"
+              >
+                <TileLineIcon kind={tile.graphicKind} />
 
-                  <div className="space-y-2">
-                    <h2 className="text-xl sm:text-[22px] font-bold leading-snug text-[#161538]">
-                      {tile.title}
-                    </h2>
-                    <div className="flex items-end justify-between gap-3">
-                      <p className="text-sm leading-relaxed text-[#464866]">
-                        {tile.subtitle}
-                      </p>
-                      <ArrowRight className="h-5 w-5 shrink-0 text-[#161538] transition-transform group-hover:translate-x-1" />
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Karta szczegółów wybranego zabiegu (jasna, przejrzysta) */}
-          <div
-            ref={detailRef}
-            className="rounded-[28px] border border-white bg-white/95 backdrop-blur-md p-6 sm:p-8 shadow-[0_18px_44px_-12px_rgba(24,22,58,0.09)]"
-          >
-            <div className="grid gap-6 lg:grid-cols-12 items-center">
-              <div className="lg:col-span-8 space-y-3">
-                <span className="inline-block rounded-full border border-[#e0e4f0] bg-[#f6f7fc] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#4e5275]">
-                  Wybrany zabieg · {activeTile.code}
-                </span>
-                <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-[#161538]">
-                  {activeTile.title}
-                </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[#343654]">
-                  {activeTile.clinicalDetail}
-                </p>
-                <div className="grid gap-3 pt-1 sm:grid-cols-2 text-xs sm:text-sm text-[#464866]">
-                  <div className="rounded-2xl border border-[#e8eaf3] bg-[#fafbfe] p-3.5">
-                    <strong className="block text-[#52567a] mb-0.5">Znieczulenie i czas:</strong>
-                    {activeTile.anesthesiaAndTime}
-                  </div>
-                  <div className="rounded-2xl border border-[#e8eaf3] bg-[#fafbfe] p-3.5">
-                    <strong className="block text-[#52567a] mb-0.5">Po zabiegu:</strong>
-                    {activeTile.aftercareNote}
+                <div className="space-y-2">
+                  <h2 className="text-xl sm:text-[22px] font-bold leading-snug text-[#161538]">
+                    {tile.title}
+                  </h2>
+                  <div className="flex items-end justify-between gap-3">
+                    <p className="text-sm leading-relaxed text-[#464866]">
+                      {tile.subtitle}
+                    </p>
+                    <ArrowRight className="h-5 w-5 shrink-0 text-[#161538] transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
-              </div>
-
-              <div className="lg:col-span-4 flex flex-col gap-3">
-                <a
-                  href="#umow-konsultacje"
-                  className="bm-consultation-btn"
-                >
-                  <span>Umów wizytę</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                {activeTile.serviceHref && (
-                  <Link
-                    href={activeTile.serviceHref}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#dce0ee] bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#161538] hover:border-[#aeb5cd] hover:bg-[#f7f8fc] transition"
-                  >
-                    <span>Szczegóły zabiegu i cena →</span>
-                  </Link>
-                )}
-                <Link
-                  href="/prowadzenie-gojenia?dzial=chirurgia"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#dce0ee] bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#161538] hover:border-[#7c6b60] transition"
-                >
-                  <span>Aplikacja CalmHeal (CH) →</span>
-                </Link>
-              </div>
-            </div>
+              </Link>
+            ))}
           </div>
+        </section>
+      </div>
 
-          {/* BANER DOLNY Z MAKIETY: „Zabiegi ambulatoryjne w komfortowych warunkach” */}
+      {/* 2. PRZYWITANIE GOSPODARZA — DR JAN BUJOK */}
+      <LandingSection2DoctorBujok variant="chirurgia" nextSectionAnchor="#jak-wyglada-wizyta" />
+
+      {/* 3. JAK WYGLĄDA WIZYTA I ZABIEG 1-DNIA (+ baner „Zabiegi ambulatoryjne w komfortowych warunkach” w dolnej części sekcji 3) */}
+      <LandingSection3HowVisitLooks
+        variant="chirurgia"
+        bottomSlot={
           <div className="relative overflow-hidden rounded-[30px] border border-white bg-gradient-to-r from-[#ffffff] via-[#fafbfe] to-[#f1f3fa] shadow-[0_18px_44px_-12px_rgba(24,22,58,0.08)]">
             <div className="grid items-center lg:grid-cols-12">
               <div className="space-y-4 p-6 sm:p-9 lg:col-span-7">
@@ -648,8 +495,8 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
               <div className="relative h-52 lg:col-span-5 lg:h-60">
                 <AmbulatoryComfortRoomIllustration />
                 <a
-                  href="#jak-wyglada-wizyta"
-                  aria-label="Zobacz przebieg wizyty"
+                  href="#czym-sie-zajmujemy"
+                  aria-label="Przejdź do sekcji Czym się zajmujemy"
                   className="absolute right-5 bottom-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#161538] shadow-[0_10px_24px_rgba(22,21,56,0.14)] transition hover:scale-105"
                 >
                   <ArrowRight className="h-5 w-5" />
@@ -657,18 +504,13 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
               </div>
             </div>
           </div>
-        </section>
-      </div>
-
-      {/* 2. PRZYWITANIE GOSPODARZA — DR JAN BUJOK */}
-      <LandingSection2DoctorBujok variant="chirurgia" nextSectionAnchor="#jak-wyglada-wizyta" />
-
-      {/* 3. JAK WYGLĄDA WIZYTA I ZABIEG 1-DNIA */}
-      <LandingSection3HowVisitLooks variant="chirurgia" />
+        }
+      />
 
       {/* 4. CZYM SIĘ ZAJMUJEMY */}
       <LandingSection4ProfessionalSummary
         variant="chirurgia"
+        hideFullPageLink
         extraChildren={
           <div className="space-y-5 pt-4">
             <SafetyClearanceShield specialty="chirurgia-ogolna" compact />
@@ -727,7 +569,7 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
         defaultServiceId="srv-konsultacja-chirurgiczna"
         defaultServiceName="Konsultacja chirurgiczna"
         defaultPriceGrosze={40000}
-        prefilledTopic={`Chirurgia 1-Dnia: ${activeTile.title}`}
+        prefilledTopic="Chirurgia 1-Dnia · Konsultacja chirurgiczna"
       />
     </div>
   );

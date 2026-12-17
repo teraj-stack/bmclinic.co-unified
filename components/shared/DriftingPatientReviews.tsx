@@ -91,7 +91,10 @@ export default function DriftingPatientReviews({
   const track = [...ordered, ...ordered];
 
   return (
-    <section className="relative overflow-hidden py-14 sm:py-16" aria-label="Opinie pacjentów">
+    <section
+      className="relative overflow-hidden py-14 sm:py-16"
+      aria-label="Opinie pacjentów"
+    >
       <style>{`
         @keyframes bmReviewsDrift {
           0% { transform: translate3d(0, 0, 0); }
@@ -117,9 +120,52 @@ export default function DriftingPatientReviews({
           will-change: transform;
         }
         .bm-drift-card {
+          position: relative;
+          overflow: hidden;
           animation-timing-function: ease-in-out;
           animation-iteration-count: infinite;
           will-change: transform;
+          background: linear-gradient(155deg, rgba(40, 32, 16, 0.90) 0%, rgba(19, 22, 34, 0.94) 54%, rgba(12, 15, 25, 0.97) 100%);
+          border: 1px solid rgba(250, 204, 21, 0.44);
+          box-shadow:
+            0 20px 44px -14px rgba(0, 0, 0, 0.72),
+            0 0 28px -10px rgba(250, 204, 21, 0.24),
+            inset 0 1px 0 rgba(254, 240, 138, 0.32);
+          transition: border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .bm-drift-card::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 14px;
+          right: 14px;
+          height: 2.5px;
+          border-radius: 0 0 9999px 9999px;
+          background: linear-gradient(90deg, transparent 0%, rgba(250, 204, 21, 0.85) 28%, rgba(254, 240, 138, 1) 50%, rgba(250, 204, 21, 0.85) 72%, transparent 100%);
+          pointer-events: none;
+        }
+        .bm-drift-card::after {
+          content: "";
+          position: absolute;
+          top: -42px;
+          right: -42px;
+          width: 130px;
+          height: 130px;
+          border-radius: 9999px;
+          background: radial-gradient(circle, rgba(250, 204, 21, 0.16) 0%, rgba(250, 204, 21, 0) 72%);
+          pointer-events: none;
+        }
+        .bm-drift-card:hover {
+          border-color: rgba(250, 204, 21, 0.85);
+          box-shadow:
+            0 24px 50px -12px rgba(0, 0, 0, 0.78),
+            0 0 36px -6px rgba(250, 204, 21, 0.36),
+            inset 0 1px 0 rgba(254, 240, 138, 0.48);
+        }
+        .bm-drift-star {
+          color: #FACC15;
+          fill: #FACC15;
+          filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
         }
         .bm-drift-viewport:hover .bm-drift-track,
         .bm-drift-viewport:hover .bm-drift-card {
@@ -127,21 +173,36 @@ export default function DriftingPatientReviews({
         }
       `}</style>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-2 max-w-2xl">
-          <div
-            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${
-              isLavender
-                ? 'border-[#c4b5fd]/35 bg-[#8b5cf6]/20 text-[#e4dcff]'
-                : isSilk
-                ? 'border-[#bce2e5]/30 bg-white/8 text-[#d5eef0]'
-                : isEmerald
-                ? 'border-[#8cf7e8]/35 bg-[#2ee6b5]/10 text-[#98efe4]'
-                : 'border-amber-300/35 bg-amber-300/10 text-amber-200'
-            }`}
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Zweryfikowane opinie · 5.0 / 5.0
+      {/* Subtle warm golden halo & hairline dividers to distinguish the entire reviews band */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FACC15]/40 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#FACC15]/35 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 72% 55% at 50% 56%, rgba(250, 204, 21, 0.085) 0%, rgba(250, 204, 21, 0.025) 48%, transparent 78%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-2.5 max-w-2xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#FACC15]/50 bg-[#FACC15]/12 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FEF08A] shadow-[0_0_20px_-6px_rgba(250,204,21,0.45)] backdrop-blur-sm">
+            <span className="flex items-center gap-0.5" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((s) => (
+                <Star key={s} className="bm-drift-star h-3 w-3" />
+              ))}
+            </span>
+            <span className="text-[#FACC15] font-bold">5.0 / 5.0</span>
+            <span className="opacity-50">·</span>
+            <ShieldCheck className="h-3.5 w-3.5 text-[#FDE047]" />
+            <span>Zweryfikowane opinie</span>
           </div>
           <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white">
             {title}
@@ -155,22 +216,15 @@ export default function DriftingPatientReviews({
           href="https://www.znanylekarz.pl/jan-bujok/chirurg-proktolog-flebolog/warszawa"
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold transition ${
-            isLavender
-              ? 'border-[#d8e0ff]/45 bg-black/30 text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.72),inset_0_-1.5px_2px_rgba(218,226,255,0.35)] hover:border-white/85'
-              : isSilk
-              ? 'border-[#bce2e5]/30 bg-white/8 text-[#e2f3f4] backdrop-blur-md hover:bg-white/14'
-              : isEmerald
-              ? 'border-[#8cf7e8]/35 bg-[#082128]/80 text-[#98efe4] hover:bg-[#0d333d]'
-              : 'border-amber-300/40 bg-white/5 text-amber-200 hover:bg-amber-300/15'
-          }`}
+          className="inline-flex items-center gap-2 rounded-full border border-[#FACC15]/50 bg-[#1a1710]/80 px-5 py-2.5 text-xs font-semibold text-[#FEF08A] shadow-[0_8px_24px_-8px_rgba(250,204,21,0.35),inset_0_1px_0_rgba(254,240,138,0.28)] backdrop-blur-md transition hover:border-[#FACC15]/90 hover:bg-[#262012]/90"
         >
+          <Star className="bm-drift-star h-3.5 w-3.5" />
           Wszystkie opinie na ZnanyLekarz.pl
-          <ExternalLink className="h-3.5 w-3.5" />
+          <ExternalLink className="h-3.5 w-3.5 text-[#FACC15]" />
         </a>
       </div>
 
-      <div className="bm-drift-viewport relative w-full overflow-hidden py-8">
+      <div className="bm-drift-viewport relative z-10 w-full overflow-hidden py-8">
         <div
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-28"
           style={{
@@ -209,45 +263,52 @@ export default function DriftingPatientReviews({
                 animationDuration: `${durations[idx % durations.length]}s`,
                 animationDelay: `${delays[idx % delays.length]}s`,
               }}
-              className={`bm-drift-card w-[310px] sm:w-[370px] shrink-0 rounded-3xl border p-6 flex flex-col justify-between gap-4 transition ${
-                isLavender
-                  ? 'border-[#dce2ff]/48 bg-black/30 shadow-[inset_0_2px_0_rgba(255,255,255,0.78),inset_0_-2px_2px_rgba(218,226,255,0.38),0_18px_38px_-14px_rgba(8,10,34,0.65)] hover:border-white/85'
-                  : isSilk
-                  ? 'backdrop-blur-md border-[#bce2e5]/24 bg-gradient-to-br from-[#194c58]/65 via-[#113943]/80 to-[#0c2c34]/90 shadow-[0_16px_36px_-14px_rgba(4,18,22,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] hover:border-[#cdecef]/45'
-                  : isEmerald
-                  ? 'backdrop-blur-md border-[#8cf7e8]/25 bg-gradient-to-br from-[#0d333d]/80 via-[#082128]/90 to-[#041318] shadow-[0_16px_36px_-14px_rgba(4,18,22,0.55)] hover:border-[#2ee6b5]/55'
-                  : 'backdrop-blur-md border-amber-200/20 bg-slate-900/80 shadow-[0_16px_36px_-14px_rgba(4,18,22,0.55)] hover:border-amber-300/45'
-              }`}
+              className="bm-drift-card w-[310px] sm:w-[375px] shrink-0 rounded-3xl p-6 flex flex-col justify-between gap-4 backdrop-blur-md"
             >
-              <div className="space-y-3">
+              {/* Subtle decorative quotation glyph */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-3 right-5 font-serif text-6xl leading-none text-[#FACC15]/16"
+              >
+                “
+              </span>
+
+              <div className="relative z-10 space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div
-                    className={`flex items-center gap-0.5 ${isLavender ? 'text-[#c4b5fd]' : isSilk ? 'text-[#bfe4e7]' : isEmerald ? 'text-[#2ee6b5]' : 'text-amber-300'}`}
-                    aria-label="5 na 5 gwiazdek"
-                  >
-                    {[0, 1, 2, 3, 4].map((s) => (
-                      <Star
-                        key={s}
-                        className={`h-4 w-4 ${isLavender ? 'fill-[#c4b5fd] text-[#c4b5fd]' : isSilk ? 'fill-[#bfe4e7] text-[#bfe4e7]' : isEmerald ? 'fill-[#2ee6b5] text-[#2ee6b5]' : 'fill-amber-300 text-amber-300'}`}
-                      />
-                    ))}
+                  <div className="flex items-center gap-2">
+                    <div
+                      className="flex items-center gap-0.5"
+                      aria-label="5 na 5 gwiazdek"
+                    >
+                      {[0, 1, 2, 3, 4].map((s) => (
+                        <Star
+                          key={s}
+                          className="bm-drift-star h-4 w-4"
+                        />
+                      ))}
+                    </div>
+                    <span className="rounded-full border border-[#FACC15]/45 bg-[#FACC15]/15 px-2 py-0.5 text-[10.5px] font-bold tracking-wide text-[#FDE047]">
+                      5.0
+                    </span>
                   </div>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-                      isLavender
-                        ? 'bg-[#8b5cf6]/20 border-[#c4b5fd]/35 text-[#e4dcff]'
-                        : 'bg-white/8 border-[#bce2e5]/25 text-[#d5eef0]'
-                    }`}
-                  >
+                  <span className="rounded-full border border-[#FACC15]/28 bg-[#FACC15]/10 px-2.5 py-0.5 text-[10.5px] font-medium text-[#FEF3C7] truncate max-w-[165px]">
                     {review.specialty}
                   </span>
                 </div>
-                <p className={`text-sm leading-relaxed ${isLavender ? 'text-[#eceaff]' : 'text-[#e8f5f6]'}`}>„{review.text}”</p>
+                <p className="text-sm sm:text-[14.5px] leading-relaxed text-[#f8f5eb]">„{review.text}”</p>
               </div>
 
-              <div className={`border-t pt-3 flex items-center justify-between text-xs ${isLavender ? 'border-white/15 text-[#c8c4f4]' : 'border-[#bce2e5]/15 text-[#9ec9cd]'}`}>
-                <span className={`font-semibold ${isLavender ? 'text-white' : isSilk ? 'text-white' : isEmerald ? 'text-[#bafbf2]' : 'text-amber-100'}`}>{review.author}</span>
-                <span>{review.source}</span>
+              <div className="relative z-10 border-t border-[#FACC15]/18 pt-3.5 flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#FACC15]/55 bg-gradient-to-br from-[#FACC15]/28 to-[#B45309]/25 text-[11px] font-bold text-[#FEF08A]">
+                    {review.author.charAt(0)}
+                  </span>
+                  <span className="font-semibold text-[#FFFBEB]">{review.author}</span>
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FACC15]/10 border border-[#FACC15]/25 px-2 py-0.5 text-[10.5px] font-medium text-[#FDE68A]">
+                  <ShieldCheck className="h-3 w-3 text-[#FACC15] shrink-0" />
+                  <span>ZnanyLekarz</span>
+                </span>
               </div>
             </article>
             );

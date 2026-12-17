@@ -915,7 +915,13 @@ export function LandingSection2DoctorBujok({
 /**
  * SEKCJA 3 — Jak wygląda wizyta? (duże przyciski i czytelne kroki pod telefon, wzorowane na Proktologii)
  */
-export function LandingSection3HowVisitLooks({ variant }: { variant: LandingVariant }) {
+export function LandingSection3HowVisitLooks({
+  variant,
+  bottomSlot,
+}: {
+  variant: LandingVariant;
+  bottomSlot?: React.ReactNode;
+}) {
   const t = THEMES[variant];
   const cfg = VISIT_STEPS_BY_VARIANT[variant];
   const [activeIdx, setActiveIdx] = useState<number>(0);
@@ -990,6 +996,8 @@ export function LandingSection3HowVisitLooks({ variant }: { variant: LandingVari
             </div>
           </div>
         </div>
+
+        {bottomSlot}
       </div>
     </section>
   );
@@ -1001,9 +1009,11 @@ export function LandingSection3HowVisitLooks({ variant }: { variant: LandingVari
 export function LandingSection4ProfessionalSummary({
   variant,
   extraChildren,
+  hideFullPageLink = false,
 }: {
   variant: LandingVariant;
   extraChildren?: React.ReactNode;
+  hideFullPageLink?: boolean;
 }) {
   const t = THEMES[variant];
   const cfg = WHAT_WE_DO_BY_VARIANT[variant];
@@ -1024,10 +1034,12 @@ export function LandingSection4ProfessionalSummary({
             <p className={`text-base leading-relaxed ${t.body}`}>{cfg.subtitle}</p>
           </div>
 
-          <Link href={cfg.fullHref} className={`${t.secondaryBtn} shrink-0`}>
-            <span>{cfg.fullLabel}</span>
-            <ArrowRight className="h-5 w-5" />
-          </Link>
+          {!hideFullPageLink && (
+            <Link href={cfg.fullHref} className={`${t.secondaryBtn} shrink-0`}>
+              <span>{cfg.fullLabel}</span>
+              <ArrowRight className="h-5 w-5" />
+            </Link>
+          )}
         </div>
 
         {/* 4 duże, odseparowane przyciski pod telefon */}
@@ -1199,11 +1211,13 @@ export function LandingSection5Location({ variant }: { variant: LandingVariant }
  */
 export function LandingSection6FloatingReviews({ variant }: { variant: LandingVariant }) {
   const t = THEMES[variant];
+  const isDarkVariant = variant === 'proktologia';
+  const isEstetyka = variant === 'estetyka';
 
   return (
     <section
       id="opinie-pacjentow"
-      className={`py-10 sm:py-14 overflow-hidden ${t.sectionBgAlt}`}
+      className={`relative py-12 sm:py-16 overflow-hidden ${t.sectionBgAlt}`}
     >
       <style>{`
         @keyframes bmLpReviewsMarqueeX {
@@ -1225,7 +1239,7 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
         .bm-lp-reviews-marquee {
           overflow: hidden;
           width: 100%;
-          padding: 24px 0 28px;
+          padding: 26px 0 30px;
           -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
         }
@@ -1249,13 +1263,89 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
           align-items: stretch;
         }
         .bm-lp-review-card {
+          position: relative;
+          overflow: hidden;
           flex: 0 0 auto;
-          width: min(360px, 84vw);
+          width: min(365px, 84vw);
           animation-name: bmLpDriftA;
           animation-duration: 3.6s;
           animation-timing-function: ease-in-out;
           animation-iteration-count: infinite;
           will-change: transform;
+          transition: border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .bm-lp-review-card::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 16px;
+          right: 16px;
+          height: 3px;
+          border-radius: 0 0 9999px 9999px;
+          background: linear-gradient(90deg, transparent 0%, #F59E0B 24%, #FACC15 50%, #F59E0B 76%, transparent 100%);
+          pointer-events: none;
+        }
+        .bm-lp-review-card::after {
+          content: "";
+          position: absolute;
+          top: -42px;
+          right: -42px;
+          width: 132px;
+          height: 132px;
+          border-radius: 9999px;
+          background: radial-gradient(circle, rgba(250, 204, 21, 0.20) 0%, rgba(250, 204, 21, 0) 72%);
+          pointer-events: none;
+        }
+        .bm-lp-review-card--dark {
+          background: linear-gradient(155deg, rgba(40, 32, 16, 0.92) 0%, rgba(16, 22, 30, 0.95) 55%, rgba(9, 15, 22, 0.98) 100%);
+          border: 1px solid rgba(250, 204, 21, 0.45);
+          box-shadow:
+            0 20px 44px -14px rgba(0, 0, 0, 0.68),
+            0 0 28px -10px rgba(250, 204, 21, 0.25),
+            inset 0 1px 0 rgba(254, 240, 138, 0.32);
+        }
+        .bm-lp-review-card--dark:hover {
+          border-color: rgba(250, 204, 21, 0.88);
+          box-shadow:
+            0 24px 50px -12px rgba(0, 0, 0, 0.75),
+            0 0 36px -6px rgba(250, 204, 21, 0.38),
+            inset 0 1px 0 rgba(254, 240, 138, 0.48);
+        }
+        .bm-lp-review-card--light {
+          background: linear-gradient(158deg, #FFFDF5 0%, #FFF8E1 52%, #FFFFFF 100%);
+          border: 1.5px solid rgba(234, 179, 8, 0.52);
+          box-shadow:
+            0 20px 42px -16px rgba(161, 98, 7, 0.22),
+            0 6px 16px -6px rgba(234, 179, 8, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        }
+        .bm-lp-review-card--light:hover {
+          border-color: rgba(217, 119, 6, 0.82);
+          box-shadow:
+            0 24px 48px -14px rgba(161, 98, 7, 0.28),
+            0 8px 22px -6px rgba(250, 204, 21, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+        .bm-lp-review-card--adaptive {
+          background: color-mix(in srgb, var(--card) 88%, #FACC15 12%);
+          border: 1.5px solid rgba(234, 179, 8, 0.55);
+          box-shadow:
+            0 20px 44px -16px rgba(161, 98, 7, 0.24),
+            0 0 26px -10px rgba(250, 204, 21, 0.24),
+            inset 0 1px 0 rgba(254, 240, 138, 0.35);
+        }
+        .bm-lp-review-card--adaptive:hover {
+          border-color: rgba(250, 204, 21, 0.88);
+        }
+        .bm-lp-gold-star-dark {
+          fill: #FACC15;
+          color: #FACC15;
+          filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
+        }
+        .bm-lp-gold-star-light {
+          fill: #FACC15;
+          color: #D97706;
+          filter: drop-shadow(0 1px 3px rgba(217, 119, 6, 0.35));
         }
         .bm-lp-reviews-set .bm-lp-review-card:nth-child(2n) {
           animation-name: bmLpDriftB;
@@ -1289,7 +1379,26 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
         }
       `}</style>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-3 text-center">
+      {/* Subtle golden hairline dividers & warm spotlight behind the reviews band */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FACC15]/45 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#FACC15]/40 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: isDarkVariant
+            ? 'radial-gradient(ellipse 72% 55% at 50% 56%, rgba(250, 204, 21, 0.09) 0%, rgba(250, 204, 21, 0.025) 48%, transparent 78%)'
+            : 'radial-gradient(ellipse 72% 55% at 50% 56%, rgba(250, 204, 21, 0.13) 0%, rgba(254, 243, 199, 0.06) 50%, transparent 78%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 space-y-3 text-center">
         <span className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${t.kicker}`}>
           06 · OPINIE PACJENTÓW
         </span>
@@ -1297,19 +1406,34 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
           Co mówią pacjenci po wizycie u dr Jana Bujoka
         </h2>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <div className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold ${t.subCard}`}>
+          <div
+            className={`inline-flex items-center gap-2.5 rounded-full border px-4.5 py-2 text-xs sm:text-sm font-semibold shadow-sm ${
+              isDarkVariant
+                ? 'border-[#FACC15]/50 bg-[#1e1a0f]/90 text-[#FEF08A] shadow-[0_0_24px_-8px_rgba(250,204,21,0.4)]'
+                : isEstetyka
+                ? 'border-[#EAB308]/55 bg-[var(--card)] text-[var(--ink)]'
+                : 'border-[#EAB308]/55 bg-gradient-to-r from-[#FFFDF2] via-[#FEF9C3]/75 to-[#FFFDF2] text-[#713F12] shadow-[0_8px_22px_-10px_rgba(202,138,4,0.35)]'
+            }`}
+          >
             <span className="flex items-center gap-0.5" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((idx) => (
-                <Star key={idx} className={`h-4 w-4 ${t.starClass}`} />
+                <Star
+                  key={idx}
+                  className={`h-4 w-4 ${isDarkVariant ? 'bm-lp-gold-star-dark' : 'bm-lp-gold-star-light'}`}
+                />
               ))}
             </span>
-            <strong className={t.heading}>5.0 / 5</strong>
-            <span className={t.muted}>· ponad 325 zweryfikowanych opinii (ZnanyLekarz.pl)</span>
+            <strong className={isDarkVariant ? 'text-[#FDE047]' : isEstetyka ? t.heading : 'text-[#854D0E]'}>
+              5.0 / 5
+            </strong>
+            <span className={isDarkVariant ? 'text-[#FDE68A]/85' : isEstetyka ? t.muted : 'text-[#92400E]/90'}>
+              · ponad 325 zweryfikowanych opinii (ZnanyLekarz.pl)
+            </span>
           </div>
         </div>
       </div>
 
-      <div className="bm-lp-reviews-marquee mt-3" aria-label="Opinie pacjentów o dr Janie Bujoku">
+      <div className="bm-lp-reviews-marquee relative z-10 mt-3" aria-label="Opinie pacjentów o dr Janie Bujoku">
         <div className="bm-lp-reviews-track">
           {[0, 1].map((dupIndex) => (
             <div
@@ -1320,25 +1444,83 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
               {VERIFIED_REVIEWS.map((rev) => (
                 <blockquote
                   key={`${dupIndex}-${rev.name}-${rev.date}`}
-                  className={`bm-lp-review-card ${t.subCard} flex flex-col justify-between gap-4 rounded-3xl p-6 text-left`}
+                  className={`bm-lp-review-card ${
+                    isDarkVariant
+                      ? 'bm-lp-review-card--dark'
+                      : isEstetyka
+                      ? 'bm-lp-review-card--adaptive'
+                      : 'bm-lp-review-card--light'
+                  } flex flex-col justify-between gap-4 rounded-3xl p-6 text-left`}
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-0.5" aria-hidden="true">
-                      {[0, 1, 2, 3, 4].map((s) => (
-                        <Star key={s} className={`h-4 w-4 ${t.starClass}`} />
-                      ))}
+                  {/* Subtle decorative quote mark */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none select-none absolute top-3 right-5 font-serif text-6xl leading-none ${
+                      isDarkVariant ? 'text-[#FACC15]/16' : 'text-[#D97706]/16'
+                    }`}
+                  >
+                    “
+                  </span>
+
+                  <div className="relative z-10 space-y-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-0.5" aria-hidden="true">
+                          {[0, 1, 2, 3, 4].map((s) => (
+                            <Star
+                              key={s}
+                              className={`h-4 w-4 ${isDarkVariant ? 'bm-lp-gold-star-dark' : 'bm-lp-gold-star-light'}`}
+                            />
+                          ))}
+                        </div>
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-[10.5px] font-bold tracking-wide ${
+                            isDarkVariant
+                              ? 'border-[#FACC15]/45 bg-[#FACC15]/15 text-[#FDE047]'
+                              : 'border-[#F59E0B]/45 bg-[#FEF3C7] text-[#92400E]'
+                          }`}
+                        >
+                          5.0
+                        </span>
+                      </div>
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                          isDarkVariant
+                            ? 'border-[#FACC15]/30 bg-[#FACC15]/10 text-[#FDE68A]'
+                            : 'border-[#EAB308]/40 bg-[#FEF9C3]/80 text-[#854D0E]'
+                        }`}
+                      >
+                        <ShieldCheck className="h-3 w-3 shrink-0" />
+                        Zweryfikowana
+                      </span>
                     </div>
-                    <p className={`text-base leading-relaxed italic ${t.body}`}>„{rev.text}”</p>
+                    <p
+                      className={`text-base leading-relaxed italic ${
+                        isDarkVariant ? 'text-[#FAF5E8]' : isEstetyka ? t.body : 'text-[#242038]'
+                      }`}
+                    >
+                      „{rev.text}”
+                    </p>
                   </div>
-                  <footer className="flex items-center gap-3 border-t border-current/10 pt-3 text-xs">
+                  <footer
+                    className={`relative z-10 flex items-center gap-3 border-t pt-3.5 text-xs ${
+                      isDarkVariant ? 'border-[#FACC15]/20' : 'border-[#EAB308]/25'
+                    }`}
+                  >
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border font-bold ${t.accentBorder} ${t.accentText}`}
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border font-bold ${
+                        isDarkVariant
+                          ? 'border-[#FACC15]/55 bg-gradient-to-br from-[#FACC15]/28 to-[#B45309]/25 text-[#FEF08A]'
+                          : 'border-[#EAB308]/60 bg-gradient-to-br from-[#FEF08A] to-[#FDE047]/60 text-[#713F12]'
+                      }`}
                     >
                       {rev.name.charAt(0)}
                     </span>
                     <div>
-                      <div className={`font-bold text-sm ${t.heading}`}>{rev.name}</div>
-                      <div className={t.muted}>
+                      <div className={`font-bold text-sm ${isDarkVariant ? 'text-[#FFFBEB]' : t.heading}`}>
+                        {rev.name}
+                      </div>
+                      <div className={isDarkVariant ? 'text-[#FDE68A]/75' : t.muted}>
                         {rev.procedure} · {rev.date}
                       </div>
                     </div>

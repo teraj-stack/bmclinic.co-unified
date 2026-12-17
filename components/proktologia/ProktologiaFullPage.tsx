@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { CatalogService } from '@/lib/servicesCatalog';
 import DriftingPatientReviews from '@/components/shared/DriftingPatientReviews';
+import ProktologiaSection1Symptoms from '@/components/proktologia/ProktologiaSection1Symptoms';
 import ProktologiaScopeInteractive from '@/components/proktologia/ProktologiaScopeInteractive';
 import ArchitecturalWindowParallaxHero from '@/components/shared/ArchitecturalWindowParallaxHero';
 import {
@@ -12,7 +13,6 @@ import {
   Phone,
   Mail,
   ShieldCheck,
-  Activity,
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';
@@ -110,7 +110,7 @@ const LASER_PROTOCOLS = [
 export default function ProktologiaFullPage({ services }: { services: CatalogService[] }) {
   void services;
   return (
-    <div className="relative z-[2] min-h-screen bg-transparent text-[#e6f3f4]">
+    <div data-category="proktologia" className="relative z-[2] min-h-screen bg-transparent text-[#e6f3f4]">
       <style>{`
         .silk-card-3d {
           background: linear-gradient(155deg, rgba(35, 92, 104, 0.44) 0%, rgba(17, 56, 66, 0.72) 52%, rgba(11, 40, 48, 0.88) 100%);
@@ -208,54 +208,26 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
       </section>
 
       {/* =====================================================================
-          SEKCJA 2: ZAKRES PORADNI PROKTOLOGICZNEJ (INTERAKTYWNE PRZYCISKI 3D) + APLIKACJA OBJAWÓW
+          SEKCJA 01: W CZYM MOGĘ DZIŚ POMÓC? (1:1 APLIKACJA Z LANDING PAGE PROKTOLOGII)
          ===================================================================== */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16">
-        <div className="grid gap-8 lg:grid-cols-12 items-stretch">
-          <ProktologiaScopeInteractive />
+      <ProktologiaSection1Symptoms />
 
-          {/* PRZYCISK DO APLIKACJI Z OBJAWAMI — OTWIERANY W NOWYM OKNIE */}
-          <div className="lg:col-span-5 silk-card-3d rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#bce2e5]/30 bg-white/8 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#d5eef0]">
-                <Activity className="h-3.5 w-3.5" />
-                Interaktywna Aplikacja Objawów
-              </div>
-              <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-white">
-                Sprawdź swoje objawy krok po kroku
-              </h3>
-              <p className="text-sm text-[#cde6e8] leading-relaxed">
-                Zaznacz objaw, który Cię niepokoi — krwawienie, ból, świąd, guzek lub sączenie — i zapoznaj się z
-                możliwymi przyczynami oraz zalecanym pierwszym krokiem.
-              </p>
-            </div>
-            <div className="space-y-3">
-              <a
-                href="/proktologia/objawy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="silk-btn-3d is-active w-full inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-4 text-sm sm:text-base font-bold text-white"
-              >
-                Otwórz aplikację z objawami
-                <ExternalLink className="h-4 w-4" />
-              </a>
-              <p className="text-center text-xs text-[#9ec9cd]">
-                Otwiera się w nowym oknie — bez utraty tej strony.
-              </p>
-            </div>
-          </div>
-        </div>
+      {/* =====================================================================
+          SEKCJA 02: ZAKRES PORADNI PROKTOLOGICZNEJ (INTERAKTYWNE PRZYCISKI 3D)
+         ===================================================================== */}
+      <section id="zakres-poradni" className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16">
+        <ProktologiaScopeInteractive />
       </section>
 
       {/* =====================================================================
-          SEKCJA 3: DOBRZE WIDOCZNE ARTYKUŁY PROKTOLOGICZNE
+          SEKCJA 03: DOBRZE WIDOCZNE ARTYKUŁY PROKTOLOGICZNE
          ===================================================================== */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 border-t border-[#bce2e5]/15" id="artykuly">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#b8dfe2]">
               <BookOpen className="h-4 w-4" />
-              02 · Baza Wiedzy i Artykuły Proktologiczne
+              03 · Baza Wiedzy i Artykuły Proktologiczne
             </div>
             <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white">
               Artykuły, które spokojnie wyjaśniają każdy temat
@@ -309,7 +281,7 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
         <div className="space-y-2 max-w-3xl">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#b8dfe2]">
             <ShieldCheck className="h-4 w-4" />
-            03 · Protokoły i Procedury Laserowe
+            04 · Protokoły i Procedury Laserowe
           </div>
           <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white">
             Proktologia laserowa — kluczowe protokoły leczenia
@@ -355,7 +327,7 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#b8dfe2]">
               <MapPin className="h-4 w-4" />
-              04 · Lokalizacja i Dojazd
+              05 · Lokalizacja i Dojazd
             </div>
             <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white">
               BM Clinic · ul. Targowa 44, Warszawa

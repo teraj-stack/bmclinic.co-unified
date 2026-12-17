@@ -123,11 +123,11 @@ export default function ProktologiaScopeInteractive() {
   const active = SCOPE_PROCEDURES.find((p) => p.id === activeId) ?? SCOPE_PROCEDURES[0];
 
   return (
-    <div className="lg:col-span-7 silk-card-3d rounded-3xl p-7 sm:p-9 space-y-6">
+    <div className="silk-card-3d rounded-3xl p-7 sm:p-9 space-y-6">
       <div className="space-y-3">
         <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#b8dfe2]">
           <Stethoscope className="h-4 w-4" />
-          01 · Zakres Poradni Proktologicznej
+          02 · Zakres Poradni Proktologicznej
         </div>
         <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white leading-tight">
           Czym dokładnie się zajmujemy w poradni proktologicznej?
@@ -139,7 +139,7 @@ export default function ProktologiaScopeInteractive() {
       </div>
 
       {/* 6 interaktywnych trójwymiarowych przycisków w stylu SILK */}
-      <div className="grid gap-3 sm:grid-cols-2" role="tablist" aria-label="Zakres zabiegów proktologicznych">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="tablist" aria-label="Zakres zabiegów proktologicznych">
         {SCOPE_PROCEDURES.map((proc) => {
           const isSelected = proc.id === active.id;
           return (
