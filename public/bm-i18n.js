@@ -22,11 +22,10 @@
     'Zapis online': 'Online Booking',
     'Kontakt': 'Contact',
     'Kontakt i dojazd': 'Contact & Directions',
-    'SafeHeal · Gojenie': 'SafeHeal · Recovery',
-    'Spokojne Gojenie': 'SafeHeal · Calm Recovery',
-    'Aplikacja Spokojne Gojenie →': 'SafeHeal Recovery App →',
-    'Aplikacja SafeHeal · Spokojne Gojenie →': 'Open SafeHeal Recovery App →',
-    'SafeHeal · Spokojne Gojenie →': 'SafeHeal · Calm Recovery →',
+    'Bezpieczne gojenie': 'Safe Recovery',
+    'Otwórz aplikację bezpieczne gojenie': 'Open Safe Recovery App',
+    'Aplikacja Bezpieczne gojenie →': 'Safe Recovery App →',
+    'Bezpieczne gojenie →': 'Safe Recovery →',
     'Strefa Pacjenta': 'Patient Zone',
     'Strefa': 'Patient Zone',
     'Strefa Pacjenta & 22 Zgody': 'Patient Zone & 22 Consents',
@@ -146,12 +145,12 @@
       'Local anaesthesia · prompt outpatient care without unnecessary waiting.',
     'Kontrola sączka/opatrunku oraz w razie wskazań celowana farmakoterapia.':
       'Drain/dressing follow-up and targeted pharmacotherapy when clinically indicated.',
-    'Kontrola i opieka po zabiegu': 'Post-Op Check-Up & SafeHeal Care',
+    'Kontrola i opieka po zabiegu': 'Post-Op Check-Up & Safe Recovery Care',
     'Spokojny powrót do aktywności': 'Guided recovery with stitch removal & histopathology review',
     'Zmiana opatrunków, zdjęcie szwów, ocena blizny oraz codzienne wsparcie w aplikacji opieki pozabiegowej z wykresem gojenia i przypomnieniami.':
       'Dressing changes, suture removal, scar evaluation, and daily support in the post-op recovery app with healing progress chart and reminders.',
-    'Kontrola lekarska + Aplikacja SafeHeal · Spokojne Gojenie (Chirurgia Ogólna).':
-      'Physician review + SafeHeal · Calm Recovery App (General Surgery).',
+    'Kontrola lekarska + Aplikacja Bezpieczne gojenie (Chirurgia Ogólna).':
+      'Physician review + Safe Recovery App (General Surgery).',
     'Możliwość bezpiecznego przesłania zdjęcia gojącej się rany do oceny zespołu.':
       'Option to securely share a photo of your healing wound for clinical review.',
     'Szczegóły zabiegu i cena →': 'Procedure Details & Pricing →',
@@ -206,8 +205,8 @@
       'Excised skin lesions are routinely sent for histopathological evaluation.',
     '04 · Powrót do domu': '04 · Return Home',
     'Jasne zalecenia opatrunkowe i kontrola': 'Clear Dressing Plan & Follow-Up',
-    'Bezpośrednio po zabiegu wracasz do domu z instrukcją pielęgnacji rany, aplikacją Spokojne Gojenie i terminem zdjęcia szwów.':
-      'You return home right after the procedure with written wound-care instructions, SafeHeal app access, and your suture-removal date.',
+    'Bezpośrednio po zabiegu wracasz do domu z instrukcją pielęgnacji rany, aplikacją Bezpieczne gojenie i terminem zdjęcia szwów.':
+      'You return home right after the procedure with written wound-care instructions, Safe Recovery app access, and your suture-removal date.',
     'Stały kontakt z kliniką przez cały 9-dniowy okres gojenia.':
       'Ongoing clinic support throughout the 9-day recovery period.',
     'Dalej: Czym się zajmujemy': 'Next: What We Treat',
@@ -250,8 +249,8 @@
     'Drobne zabiegi ambulatoryjne, szwy i kontrola gojenia': 'Minor Outpatient Procedures, Sutures & Healing Review',
     'Zaopatrzenie drobnych zmian, wymiana opatrunków, zdjęcie szwów i omówienie wyniku histopatologii.':
       'Minor lesion care, dressing changes, stitch removal, and review of your histopathology report.',
-    'Wsparcie aplikacji Spokojne Gojenie przez pierwsze 9 dni po zabiegu.':
-      'Daily guidance via the SafeHeal · Calm Recovery app for the first 9 days post-op.',
+    'Wsparcie aplikacji Bezpieczne gojenie przez pierwsze 9 dni po zabiegu.':
+      'Daily guidance via the Safe Recovery app for the first 9 days post-op.',
     'Indywidualny plan pielęgnacji blizny (żele silikonowe + SPF).':
       'Tailored scar-care plan (silicone gels + SPF 50+ protection).',
     'Sprawdź cenę i termin': 'Check Pricing & Slots',
@@ -408,7 +407,7 @@
     'Skuteczne znieczulenie miejscowe bez narkozy': 'Effective local anaesthesia without general sedation',
     'Szybki powrót do domu tego samego dnia': 'Return home comfortably the very same day',
     'Pełna instrukcja pielęgnacji rany i blizny': 'Complete wound and scar care instructions',
-    'Dostęp do aplikacji SafeHeal · Spokojne Gojenie': 'Access to the SafeHeal · Calm Recovery app',
+    'Dostęp do aplikacji Bezpieczne gojenie': 'Access to the Safe Recovery app',
     'Przebieg wizyty': 'Visit Pathway',
     'Jak wygląda leczenie krok po kroku': 'Treatment Step by Step',
     'Kwalifikacja i rozmowa z lek. Janem Bujokiem': 'Qualification & Consultation with Dr Jan Bujok',
@@ -417,18 +416,18 @@
     'Sprawny zabieg w znieczuleniu miejscowym': 'Gentle Procedure Under Local Anaesthesia',
     'Procedura odbywa się w sterylnej sali zabiegowej bez konieczności hospitalizacji — wracasz do domu tego samego dnia.':
       'Performed in a sterile procedure suite without hospital stay — you return home the same day.',
-    'Opatrunek, kontrola i opieka SafeHeal': 'Dressing, Follow-Up & SafeHeal Support',
-    'Otrzymujesz jasne zalecenia domowe, termin kontroli lub zdjęcia szwów oraz dostęp do aplikacji SafeHeal · Spokojne Gojenie.':
-      'You receive clear home care instructions, your follow-up or stitch-removal date, and SafeHeal app support.',
+    'Opatrunek, kontrola i opieka Bezpieczne gojenie': 'Dressing, Follow-Up & Safe Recovery Support',
+    'Otrzymujesz jasne zalecenia domowe, termin kontroli lub zdjęcia szwów oraz dostęp do aplikacji Bezpieczne gojenie.':
+      'You receive clear home care instructions, your follow-up or stitch-removal date, and Safe Recovery app support.',
     'Pozostałe zabiegi z zakresu Chirurgii Ogólnej': 'Other General Surgery Procedures',
     'Strona główna Chirurgii →': 'General Surgery Overview →',
 
-    // SafeHeal Post-Op Care App
-    '· Spokojne Gojenie': '· Calm Recovery',
-    '📲 Zainstaluj SafeHeal': '📲 Install SafeHeal App',
-    '📲 Dodaj SafeHeal do telefonu': '📲 Add SafeHeal to Phone',
+    // Bezpieczne gojenie Post-Op Care App
+    '· Bezpieczne gojenie': '· Safe Recovery',
+    '📲 Zainstaluj Bezpieczne gojenie': '📲 Install Safe Recovery App',
+    '📲 Dodaj Bezpieczne gojenie do telefonu': '📲 Add Safe Recovery to Phone',
     '⬇️ Plik skrótu HTML': '⬇️ HTML Shortcut',
-    '📲 Zainstaluj aplikację „SafeHeal” na ekranie telefonu': '📲 Install the SafeHeal App on Your Phone (iOS & Android)',
+    '📲 Zainstaluj aplikację „Bezpieczne gojenie” na ekranie telefonu': '📲 Install the Safe Recovery App on Your Phone (iOS & Android)',
     'Działa pełnoekranowo z ikony na telefonie (iOS / Android) i łączy się w czasie rzeczywistym z bazą danych BM Clinic oraz opieką Pani Milenki.':
       'Runs full-screen from your home screen on iPhone & Android, synced in real time with the BM Clinic database and Coordinator Milenka.',
     'Aplikacja przeglądarkowa spójna z bazą kliniki': 'Live browser web-app synced with clinic database',
@@ -488,7 +487,7 @@
     ['03 · Dermatochirurgia', '03 · Dermatosurgery'],
     ['04 · Chirurgia 1-Dnia', '04 · Day-Case Surgery'],
     ['05 · Interwencja Pilna', '05 · Urgent Care'],
-    ['06 · SafeHeal · Spokojne Gojenie', '06 · SafeHeal · Calm Recovery'],
+    ['06 · Bezpieczne gojenie', '06 · Safe Recovery'],
     ['Znieczulenie i czas:', 'Anaesthesia & Duration:'],
     ['Po zabiegu:', 'Post-Op Care:'],
     ['ETAP ', 'STEP '],
