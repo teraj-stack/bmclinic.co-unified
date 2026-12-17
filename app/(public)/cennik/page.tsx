@@ -78,7 +78,6 @@ function usesExactPrice(slug: string): boolean {
     'e-wizyta-proktologiczna',
     'e-wizyta-flebologiczna',
     'e-wizyta-chirurgiczna',
-    'e-wizyta-estetyczna',
   ].includes(slug);
 }
 
@@ -329,12 +328,12 @@ export default async function CennikPage() {
 
                             <Link
                               href={bookingHref}
-                              className="btn-gold mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition"
+                              className="bm-consultation-btn mt-3 w-full"
                             >
                               {isEWizyta ? (
-                                <PhoneCall className="h-3.5 w-3.5" />
+                                <PhoneCall className="h-4 w-4" />
                               ) : (
-                                <Calendar className="h-3.5 w-3.5" />
+                                <Calendar className="h-4 w-4" />
                               )}
                               <span>{isEWizyta ? 'Umów e-wizytę' : 'Umów wizytę'}</span>
                             </Link>

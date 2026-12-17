@@ -58,7 +58,7 @@ export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
     background: '#faf6ef',
     motionStyle: 'soft',
     seoSummary:
-      'Konsultacje, teleporady i certyfikowane zabiegi medycyny estetycznej oraz laseroterapii pod opieką lekarza w BM Clinic Warszawa.',
+      'Konsultacje stacjonarne i certyfikowane zabiegi medycyny estetycznej oraz laseroterapii pod opieką lekarza w BM Clinic Warszawa.',
   },
 };
 

@@ -13,7 +13,7 @@ export interface SpecialtyConsultationOption {
   durationMin: number;
   priceGrosze: number;
   categorySlug: string;
-  pairedId: string;
+  pairedId?: string;
 }
 
 export interface SpecialtyShopExtraItem {
@@ -39,7 +39,7 @@ export interface SpecialtyConfig {
   backPageLabel: string;
   plaqueImage: string;
   thumbImage: string;
-  consultations: [SpecialtyConsultationOption, SpecialtyConsultationOption];
+  consultations: SpecialtyConsultationOption[];
   extraShopItems?: SpecialtyShopExtraItem[];
 }
 
@@ -181,10 +181,10 @@ export const SPECIALTY_CONFIGS: Record<SpecialtySlug, SpecialtyConfig> = {
     shortLabel: 'Medycyna estetyczna',
     bookingTitle: 'Umów Wizytę — Medycyna estetyczna',
     bookingSubtitle:
-      'Wybierz konsultację medycyny estetycznej w gabinecie przy ul. Targowej 44 lub teleporadę estetyczną przed zabiegami laserowymi i regeneracyjnymi.',
+      'Wybierz stacjonarną konsultację medycyny estetycznej w gabinecie przy ul. Targowej 44 w Warszawie przed zabiegami laserowymi i regeneracyjnymi.',
     shopTitle: 'Sklep & Cennik — Medycyna estetyczna',
     shopSubtitle:
-      'Konsultacje z diagnostyką skóry, laseroterapia estetyczna, biostymulatory i terapie regeneracyjne.',
+      'Konsultacje stacjonarne z diagnostyką skóry, laseroterapia estetyczna, biostymulatory i terapie regeneracyjne.',
     cartTitle: 'Koszyk — Medycyna estetyczna',
     backPageHref: '/medycyna-estetyczna',
     backPageLabel: 'Wróć do Medycyny estetycznej',
@@ -200,18 +200,6 @@ export const SPECIALTY_CONFIGS: Record<SpecialtySlug, SpecialtyConfig> = {
         durationMin: 30,
         priceGrosze: 30000,
         categorySlug: 'medycyna-estetyczna',
-        pairedId: 'e-wizyta-estetyczna',
-      },
-      {
-        id: 'e-wizyta-estetyczna',
-        specialty: 'medycyna-estetyczna',
-        group: 'teleporada',
-        label: 'Teleporada — medycyna estetyczna',
-        shortSpecialty: 'Konsultacja medycyny estetycznej',
-        durationMin: 20,
-        priceGrosze: 20000,
-        categorySlug: 'medycyna-estetyczna',
-        pairedId: 'srv-konsultacja-estetyczna',
       },
     ],
     extraShopItems: [

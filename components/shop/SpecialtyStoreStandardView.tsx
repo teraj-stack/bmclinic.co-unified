@@ -46,7 +46,7 @@ export default function SpecialtyStoreStandardView({
 }: Props) {
   const cfg = SPECIALTY_CONFIGS[specialty];
   const stationaryConsult = cfg.consultations[0];
-  const teleporadaConsult = cfg.consultations[1];
+  const teleporadaConsult = cfg.consultations.find((c) => c.group === 'teleporada');
 
   // Ściśle wyizolowana lista usług tej jednej specjalizacji
   const catalogMatches = services.filter(
@@ -102,7 +102,9 @@ export default function SpecialtyStoreStandardView({
   ];
 
   const terminHref = `/rezerwacja/${cfg.slug}/termin?serviceId=${encodeURIComponent(stationaryConsult.id)}`;
-  const teleporadaHref = `/rezerwacja/${cfg.slug}/termin?serviceId=${encodeURIComponent(teleporadaConsult.id)}`;
+  const teleporadaHref = teleporadaConsult
+    ? `/rezerwacja/${cfg.slug}/termin?serviceId=${encodeURIComponent(teleporadaConsult.id)}`
+    : null;
 
   return (
     <main className="shop-graphite-canvas min-h-screen py-12 px-4 sm:px-6">
@@ -143,13 +145,15 @@ export default function SpecialtyStoreStandardView({
                   <span>Umów wizytę</span>
                   <span aria-hidden="true">↗</span>
                 </Link>
-                <Link
-                  href={teleporadaHref}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
-                >
-                  <PhoneCall className="h-4 w-4" />
-                  <span>Teleporada telefoniczna</span>
-                </Link>
+                {teleporadaHref && (
+                  <Link
+                    href={teleporadaHref}
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+                  >
+                    <PhoneCall className="h-4 w-4" />
+                    <span>Teleporada telefoniczna</span>
+                  </Link>
+                )}
                 <a
                   href="#kolekcja-karuzela"
                   className="shop-alu-btn inline-flex min-h-[46px] items-center gap-2 rounded-xl border-[#d4af37]/50 px-4 py-2.5 text-xs font-semibold text-[#e7c667] transition"
@@ -321,7 +325,7 @@ export default function SpecialtyStoreStandardView({
                         />
                         <Link
                           href={itemBookingHref}
-                          className="shop-gold-cta inline-flex min-h-[42px] flex-1 items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-bold transition"
+                          className="bm-consultation-btn flex-1 !px-3"
                         >
                           <span>{s.isEWizyta ? 'Umów e-wizytę' : 'Umów wizytę'}</span>
                         </Link>

@@ -84,7 +84,7 @@ export default async function RezerwacjaPage({
                       {cfg.shortLabel}
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      {cfg.consultations[0].label} · {cfg.consultations[1].label}
+                      {cfg.consultations.map((c) => c.label).join(' · ')}
                     </p>
                   </div>
 

@@ -8,7 +8,7 @@ import { PhoneCall, ShieldCheck, Clock, FileCheck2, ArrowRight, MapPin } from 'l
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'E-Wizyty i Teleporady Telefoniczne (Proktologia, Flebologia, Chirurgia, Estetyka)',
+  title: 'E-Wizyty i Teleporady Telefoniczne (Proktologia, Flebologia, Chirurgia)',
   description:
     'Umów teleporadę telefoniczną z lekarzem BM Clinic w Warszawie bez wychodzenia z domu. Wywiad objawowy, analiza wyników USG Doppler, kwalifikacja do zabiegu laserowego LHP/FiLaC/EVLT oraz e-recepta wg wskazań.',
   alternates: {

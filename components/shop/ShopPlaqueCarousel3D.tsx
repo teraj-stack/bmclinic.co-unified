@@ -644,9 +644,9 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory, lockedSpe
                     <Link
                       href={slide.bookingHref}
                       tabIndex={isCenter ? 0 : -1}
-                      className="btn-gold mt-2 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold transition"
+                      className="bm-consultation-btn mt-2 w-full"
                     >
-                      <Calendar className="h-3.5 w-3.5" />
+                      <Calendar className="h-4 w-4" />
                       <span>{slide.ctaReserveLabel}</span>
                     </Link>
                   )}

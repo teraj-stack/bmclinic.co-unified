@@ -31,6 +31,9 @@ interface ThemeTokens {
   kicker: string;
   heading: string;
   body: string;
+  canvasKicker: string;
+  canvasHeading: string;
+  canvasBody: string;
   muted: string;
   accentText: string;
   accentBorder: string;
@@ -55,6 +58,9 @@ const THEMES: Record<LandingVariant, ThemeTokens> = {
     kicker: 'text-[#8cf7e8]',
     heading: 'font-serif text-white',
     body: 'text-[#cbece7]/95',
+    canvasKicker: 'text-[#8cf7e8]',
+    canvasHeading: 'font-serif text-white',
+    canvasBody: 'text-[#cbece7]/95',
     muted: 'text-[#9ac8c1]',
     accentText: 'text-[#8cf7e8]',
     accentBorder: 'border-[#8cf7e8]/40',
@@ -80,6 +86,9 @@ const THEMES: Record<LandingVariant, ThemeTokens> = {
     kicker: 'text-[#2d3069]',
     heading: 'font-[family-name:var(--font-fraunces)] text-[#19183e]',
     body: 'text-[#282b52]',
+    canvasKicker: 'text-[#dbe3ff]',
+    canvasHeading: 'font-[family-name:var(--font-fraunces)] text-white drop-shadow-[0_2px_14px_rgba(12,16,52,0.45)]',
+    canvasBody: 'text-[#edf1ff]',
     muted: 'text-[#505580]',
     accentText: 'text-[#2d3069]',
     accentBorder: 'border-[#b9c0ea]',
@@ -105,6 +114,9 @@ const THEMES: Record<LandingVariant, ThemeTokens> = {
     kicker: 'text-[#52567a]',
     heading: 'font-[family-name:var(--font-fraunces)] text-[#161538]',
     body: 'text-[#343654]',
+    canvasKicker: 'text-[#52567a]',
+    canvasHeading: 'font-[family-name:var(--font-fraunces)] text-[#161538]',
+    canvasBody: 'text-[#343654]',
     muted: 'text-[#626584]',
     accentText: 'text-[#5d556a]',
     accentBorder: 'border-[#dce0ee]',
@@ -130,6 +142,9 @@ const THEMES: Record<LandingVariant, ThemeTokens> = {
     kicker: 'text-[var(--accent)]',
     heading: 'bm-lp-serif text-[var(--ink)]',
     body: 'text-[var(--ink2)]',
+    canvasKicker: 'text-[var(--accent)]',
+    canvasHeading: 'bm-lp-serif text-[var(--ink)]',
+    canvasBody: 'text-[var(--ink2)]',
     muted: 'text-[var(--soft)]',
     accentText: 'text-[var(--accent)]',
     accentBorder: 'border-[var(--accent)]',
@@ -931,13 +946,13 @@ export function LandingSection3HowVisitLooks({
     <section id="jak-wyglada-wizyta" className={`py-10 sm:py-14 ${t.sectionBgMain}`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
         <div className="space-y-2 max-w-2xl">
-          <span className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${t.kicker}`}>
+          <span className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${t.canvasKicker}`}>
             03 · JAK WYGLĄDA WIZYTA KROK PO KROKU
           </span>
-          <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.heading}`}>
+          <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.canvasHeading}`}>
             {cfg.heading}
           </h2>
-          <p className={`text-base leading-relaxed ${t.body}`}>{cfg.subtitle}</p>
+          <p className={`text-base leading-relaxed ${t.canvasBody}`}>{cfg.subtitle}</p>
         </div>
 
         {/* 4 duże przyciski etapów pod kciuk na telefonie */}
@@ -1025,13 +1040,13 @@ export function LandingSection4ProfessionalSummary({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-2 max-w-2xl">
-            <span className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${t.kicker}`}>
+            <span className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${t.canvasKicker}`}>
               04 · CZYM SIĘ ZAJMUJEMY
             </span>
-            <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.heading}`}>
+            <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.canvasHeading}`}>
               Nowoczesna diagnostyka i zabiegi w skrócie
             </h2>
-            <p className={`text-base leading-relaxed ${t.body}`}>{cfg.subtitle}</p>
+            <p className={`text-base leading-relaxed ${t.canvasBody}`}>{cfg.subtitle}</p>
           </div>
 
           {!hideFullPageLink && (
@@ -1399,10 +1414,10 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 space-y-3 text-center">
-        <span className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${t.kicker}`}>
+        <span className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${t.canvasKicker}`}>
           06 · OPINIE PACJENTÓW
         </span>
-        <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.heading}`}>
+        <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.canvasHeading}`}>
           Co mówią pacjenci po wizycie u dr. Jana Bujoka
         </h2>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -1564,13 +1579,13 @@ export function LandingSection7Pricing({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-2 max-w-2xl">
-            <span className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${t.kicker}`}>
+            <span className={`inline-block text-xs font-bold uppercase tracking-[0.2em] ${t.canvasKicker}`}>
               07 · CENY KONSULTACJI I LECZENIA
             </span>
-            <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.heading}`}>
+            <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.canvasHeading}`}>
               Przejrzyste koszty leczenia
             </h2>
-            <p className={`text-base leading-relaxed ${t.body}`}>
+            <p className={`text-base leading-relaxed ${t.canvasBody}`}>
               Dokładny plan oraz całkowity koszt zabiegu lekarz potwierdza zawsze podczas konsultacji i badania — bez zaskoczeń i bez ukrytych opłat.
             </p>
           </div>

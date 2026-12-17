@@ -1,7 +1,7 @@
 export interface TeleporadaOffer {
   id: string;
   sku: string;
-  specialty: 'proktologia' | 'flebologia' | 'chirurgia' | 'estetyka' | 'kontynuacja';
+  specialty: 'proktologia' | 'flebologia' | 'chirurgia' | 'kontynuacja';
   specialtyLabel: string;
   name: string;
   shortDesc: string;
@@ -59,22 +59,6 @@ export const TELEPORADY_OFFERS: TeleporadaOffer[] = [
       'Możliwość wystawienia e-recepty / e-skierowania wg wskazań',
     ],
     priceGrosze: 30000,
-    durationMin: 20,
-  },
-  {
-    id: 'e-wizyta-estetyczna',
-    sku: 'CML-EKON-EST',
-    specialty: 'estetyka',
-    specialtyLabel: 'Medycyna estetyczna',
-    name: 'Teleporada — Medycyna estetyczna i laseroterapia',
-    shortDesc:
-      'Omówienie oczekiwań, przeciwwskazań do zabiegów laserowych, przygotowania skóry przed wizytą w gabinecie oraz planu terapii regeneracyjnej.',
-    includes: [
-      'Weryfikacja przeciwwskazań do laseroterapii i zabiegów iniekcyjnych',
-      'Spersonalizowany harmonogram zabiegów (np. przed ważną uroczystością)',
-      'Zalecenia pielęgnacji domowej przed i po zabiegu',
-    ],
-    priceGrosze: 20000,
     durationMin: 20,
   },
   {

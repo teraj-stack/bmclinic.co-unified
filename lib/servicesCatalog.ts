@@ -330,18 +330,6 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     fullDescription:
       'Konsultacja telefoniczna z chirurgiem bez dojazdu do gabinetu — omówienie wskazań do zabiegu jednego dnia, pielęgnacji rany oraz wystawienie e-recepty lub e-skierowania wg wskazań.',
   },
-  {
-    id: 'e-wizyta-estetyczna',
-    slug: 'e-wizyta-estetyczna',
-    categorySlug: 'medycyna-estetyczna',
-    name: 'Teleporada — Medycyna estetyczna (telefoniczna)',
-    priceGrosze: getTeleporadaById('e-wizyta-estetyczna')?.priceGrosze ?? 20000,
-    durationMin: 20,
-    seoSummary:
-      'Teleporada przed zabiegami laserowymi i estetycznymi: omówienie oczekiwań, przeciwwskazań, przygotowania skóry oraz harmonogramu terapii przed ważną uroczystością.',
-    fullDescription:
-      'Rozmowa telefoniczna z lekarzem medycyny estetycznej o wybranej godzinie — bezpieczna weryfikacja przeciwwskazań do laserów i dobór spersonalizowanego planu zabiegów.',
-  },
 ];
 
 function ensureEWizytaInCatalog(list: CatalogService[]): CatalogService[] {
