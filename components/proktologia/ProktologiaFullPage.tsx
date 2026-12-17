@@ -44,11 +44,11 @@ const PROKTOLOGIA_ARTICLES: ProktologiaArticle[] = [
   },
   {
     slug: 'proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt',
-    title: 'Przetoki okołoodbytnicze FiLaC',
+    title: 'Przetoki okołoodbytnicze',
     description:
-      'Rola USG przezrektalnego bez zbędnej zwłoki, dlaczego przetoka nie goi się sama, etapy zabiegu laserowego FiLaC chroniącego zwieracze oraz opieka pozabiegowa.',
+      'Rola USG przezrektalnego bez zbędnej zwłoki, doświadczenie lekarza i bezpieczeństwo zwieraczy, dlaczego przetoka nie goi się sama oraz opieka pozabiegowa.',
     readTime: '4 min czytania',
-    badge: '03 · Przetoki FiLaC',
+    badge: '03 · Przetoki',
   },
   {
     slug: 'proktologia-plastyka-okolicy-odbytu-faldy-laserowo',
@@ -57,6 +57,22 @@ const PROKTOLOGIA_ARTICLES: ProktologiaArticle[] = [
       'Prekursorskie doświadczenie BM Clinic od 2017 roku: klinowe usunięcie fałdów laserem bez szwów, niewidoczna lokalizacja i 1–2 dni rekonwalescencji.',
     readTime: '3 min czytania',
     badge: '04 · Plastyka laserowa',
+  },
+  {
+    slug: 'proktologia-kogo-karmisz-przy-obiedzie-bakterie-jelitowe',
+    title: 'Mikrobiota jelitowa i maślan – jak żywić swój wewnętrzny zespół',
+    description:
+      'Jak żywić mikrobiotę jelitową i wspierać produkcję kwasu masłowego: bakterie glebowe, kiszone buraki na początek oraz rola jogurtu naturalnego.',
+    readTime: '3 min czytania',
+    badge: '05 · Mikrobiota',
+  },
+  {
+    slug: 'proktologia-zaparcia-woda-ruch-wyproznienia',
+    title: 'Zaparcia, woda i ruch – jak fizjologia pomaga jelitom',
+    description:
+      'Błędne koło bólu i napięcia mięśni dna miednicy przy zaparciach oraz jak przerwać ten mechanizm dzięki nawodnieniu i wsparciu farmakologicznemu.',
+    readTime: '2 min czytania',
+    badge: '06 · Fizjologia',
   },
 ];
 

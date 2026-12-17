@@ -28,30 +28,30 @@ interface FlebologiaArticle {
 
 const FLEBOLOGIA_ARTICLES: FlebologiaArticle[] = [
   {
-    slug: 'flebologia-usg-doppler-evlt-clacs-poradnik-pacjenta',
-    title: 'Żylaki i pajączki bez tajemnic: USG Doppler, pończocha i ruch',
+    slug: 'flebologia-clacs-usuwanie-pajaczkow',
+    title: 'Terapia CLaCS – precyzyjne usuwanie pajączków wokół kolan',
     description:
-      'Prosty poradnik przed leczeniem żył: po co robimy USG Doppler przed usuwaniem pajączków, czym różni się laser EVLT od skleroterapii i kiedy wracasz do sportu.',
-    readTime: '5 min czytania',
-    badge: 'USG Doppler & EVLT',
+      'Dwuetapowa terapia CLaCS na pajączki wokół kolan: skleroterapia, precyzyjny laser o mniejszej mocy i chłodzenie zimnym powietrzem oraz planowanie zabiegów przed wiosną.',
+    readTime: '3 min czytania',
+    badge: '01 · Terapia CLaCS',
     coverSrc: '/mcml/blog/cvi-zylaki-cover.webp',
   },
   {
-    slug: 'opuchniete-ciezkie-brzydkie-nogi-kiedy-to-uklad-zylny',
-    title: '„Opuchnięte, ciężkie, sztywne nogi” i widoczne żyłki — kiedy to sygnał z układu żylnego?',
+    slug: 'flebologia-usg-doppler-evlt-clacs-poradnik-pacjenta',
+    title: 'USG Doppler w chorobach żył – od kwalifikacji na zabieg po ratowanie życia',
     description:
-      'Sprawdź, dlaczego za wieczorną ciężkością i obrzękami kostek najczęściej stoi uleczalny zastój żylny, który diagnozujemy w 20 minut badaniem USG Doppler.',
-    readTime: '5 min czytania',
-    badge: 'Objawy żylne',
+      'Dwa oblicza badania USG Doppler w flebologii: wygodna zdalna kwalifikacja do leczenia żylaków oraz pilna diagnostyka zakrzepicy w stanach nagłych.',
+    readTime: '3 min czytania',
+    badge: '02 · USG Doppler',
     coverSrc: '/mcml/blog/cvi-zylaki-cover-alt2.webp',
   },
   {
-    slug: 'jak-przygotowac-sie-do-zabiegu',
-    title: 'Jak przygotować się do zabiegu zamykania naczynek',
+    slug: 'flebologia-evlt-laserowe-leczenie-zylakow',
+    title: 'Zabieg EVLT – minimalnie inwazyjne laserowe leczenie żylaków',
     description:
-      'Praktyczne wskazówki przed zabiegiem zamykania pajączków i naczynek — czego unikać przed wizytą oraz jak przebiega spokojna rekonwalescencja.',
-    readTime: '4 min czytania',
-    badge: 'Przygotowanie',
+      'Minimalnie inwazyjna alternatywa dla tradycyjnej operacji żylaków: brak nacięć i szwów, powrót do ruchu od razu po zabiegu oraz indywidualne zalecenia pooperacyjne.',
+    readTime: '2 min czytania',
+    badge: '03 · Zabieg EVLT',
     coverSrc: '/mcml/blog/cvi-zylaki-cover-alt3.webp',
   },
 ];

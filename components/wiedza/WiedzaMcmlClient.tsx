@@ -73,7 +73,7 @@ const THEMATIC_ZONES: Array<{
 ];
 
 const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
-  // Strefa 1: Proktologia — wyłącznie 4 zredagowane artykuły BM Clinic
+  // Strefa 1: Proktologia — 6 zredagowanych artykułów BM Clinic
   {
     id: 'proktologia-lhp',
     zone: 'proktologia',
@@ -102,9 +102,9 @@ const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
     id: 'przetoka-okoloodbytnicza-nowy',
     zone: 'proktologia',
     type: 'edukacja',
-    badge: 'Proktologia · 03 Przetoki FiLaC',
-    title: 'Przetoki okołoodbytnicze FiLaC',
-    desc: 'Rola USG przezrektalnego bez zbędnej zwłoki, dlaczego przetoka nie goi się sama, etapy zabiegu laserowego FiLaC chroniącego zwieracze oraz opieka pozabiegowa.',
+    badge: 'Proktologia · 03 Przetoki',
+    title: 'Przetoki okołoodbytnicze',
+    desc: 'Rola USG przezrektalnego bez zbędnej zwłoki, doświadczenie lekarza i bezpieczeństwo zwieraczy, dlaczego przetoka nie goi się sama oraz opieka pozabiegowa.',
     href: '/blog/proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt',
     externalMcml: false,
     specialtyHref: '/proktologia',
@@ -122,102 +122,66 @@ const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
     specialtyHref: '/proktologia',
     specialtyLabel: 'Strefa Proktologii',
   },
+  {
+    id: 'proktologia-mikrobiota-maslan',
+    zone: 'proktologia',
+    type: 'edukacja',
+    badge: 'Proktologia · 05 Mikrobiota',
+    title: 'Mikrobiota jelitowa i maślan – jak żywić swój wewnętrzny zespół',
+    desc: 'Jak żywić mikrobiotę jelitową i wspierać produkcję kwasu masłowego: bakterie glebowe, kiszone buraki na początek oraz rola jogurtu naturalnego.',
+    href: '/blog/proktologia-kogo-karmisz-przy-obiedzie-bakterie-jelitowe',
+    externalMcml: false,
+    specialtyHref: '/proktologia',
+    specialtyLabel: 'Strefa Proktologii',
+  },
+  {
+    id: 'proktologia-zaparcia-fizjologia',
+    zone: 'proktologia',
+    type: 'edukacja',
+    badge: 'Proktologia · 06 Fizjologia',
+    title: 'Zaparcia, woda i ruch – jak fizjologia pomaga jelitom',
+    desc: 'Błędne koło bólu i napięcia mięśni dna miednicy oraz jak przerwać ten mechanizm dzięki nawodnieniu i wsparciu farmakologicznemu.',
+    href: '/blog/proktologia-zaparcia-woda-ruch-wyproznienia',
+    externalMcml: false,
+    specialtyHref: '/proktologia',
+    specialtyLabel: 'Strefa Proktologii',
+  },
 
-  // Strefa 2: Flebologia
+  // Strefa 2: Flebologia — 3 pierwsze zredagowane artykuły BM Clinic
   {
-    id: 'pajaczki-przewodnik',
+    id: 'flebologia-clacs-pajaczki',
     zone: 'flebologia',
     type: 'edukacja',
-    badge: 'Flebologia · Przewodnik',
-    title: 'Pajączki naczyniowe i naczynka',
-    desc: 'Skąd biorą się pajączki na nogach i jak działa metoda CLaCS łącząca kriochłodzenie, laser i skleroterapię.',
-    href: '/mcml/dla-pacjenta/pajaczki?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/zylaki-naczynka',
+    badge: 'Flebologia · 01 Terapia CLaCS',
+    title: 'Terapia CLaCS – precyzyjne usuwanie pajączków wokół kolan',
+    desc: 'Dwuetapowe leczenie pajączków wokół kolan: skleroterapia, precyzyjny laser o mniejszej mocy i chłodzenie zimnym powietrzem oraz planowanie zabiegów przed wiosną.',
+    href: '/blog/flebologia-clacs-usuwanie-pajaczkow',
+    externalMcml: false,
+    specialtyHref: '/flebologia',
     specialtyLabel: 'Strefa Flebologii',
   },
   {
-    id: 'ebook-pajaczki',
+    id: 'flebologia-usg-doppler-dwa-oblicza',
     zone: 'flebologia',
     type: 'edukacja',
-    badge: 'Flebologia · Interaktywny E-book',
-    title: 'Pajączki naczyniowe — Przewodnik dla Pacjentki',
-    desc: 'Kompletna publikacja o przyczynach niewydolności powierzchownej, USG Doppler i trwałych efektach CLaCS.',
-    href: '/mcml/dla-pacjenta/ebook-pajaczki?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/zylaki-naczynka',
+    badge: 'Flebologia · 02 USG Doppler',
+    title: 'USG Doppler w chorobach żył – od kwalifikacji na zabieg po ratowanie życia',
+    desc: 'Dwa oblicza badania USG Doppler w flebologii: wygodna zdalna kwalifikacja do leczenia żylaków oraz pilna diagnostyka zakrzepicy w stanach nagłych.',
+    href: '/blog/flebologia-usg-doppler-evlt-clacs-poradnik-pacjenta',
+    externalMcml: false,
+    specialtyHref: '/flebologia',
     specialtyLabel: 'Strefa Flebologii',
   },
   {
-    id: 'pielegnacja-nog',
-    zone: 'flebologia',
-    type: 'zalecenia',
-    badge: 'Flebologia · Rekonwalescencja',
-    title: 'Pielęgnacja nóg i ćwiczenia po zabiegu laserowym',
-    desc: 'Zalecenia krok po kroku po zabiegach EVLT i CLaCS: pompa kostki, spacery, ochrona skóry przed słońcem.',
-    href: '/mcml/dla-pacjenta/pielegnacja-nog?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/zylaki-naczynka',
-    specialtyLabel: 'Strefa Flebologii',
-  },
-  {
-    id: 'profilaktyka-zylakow',
+    id: 'flebologia-evlt-zylaki',
     zone: 'flebologia',
     type: 'edukacja',
-    badge: 'Flebologia · Test 5 pytań',
-    title: 'Profilaktyka żylaków — jak dbać o nogi',
-    desc: 'Szybki test ryzyka żylaków, sygnały ostrzegawcze oraz codzienny program aktywujący pompę łydkową.',
-    href: '/mcml/dla-pacjenta/profilaktyka-zylakow?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/zylaki-naczynka',
-    specialtyLabel: 'Strefa Flebologii',
-  },
-  {
-    id: 'przyg-evlt',
-    zone: 'flebologia',
-    type: 'przygotowanie',
-    badge: 'Flebologia · Checklista',
-    title: 'Przygotowanie do zabiegu EVLT (laser na żylaki)',
-    desc: 'Nawodnienie, dokumentacja USG Doppler, wywiad lekowy i zalecenia ubioru przed zamknięciem żylaków.',
-    href: '/mcml/dla-pacjenta/przygotowanie-evlt?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/zylaki-naczynka',
-    specialtyLabel: 'Strefa Flebologii',
-  },
-  {
-    id: 'przyg-clacs',
-    zone: 'flebologia',
-    type: 'przygotowanie',
-    badge: 'Flebologia · Checklista',
-    title: 'Przygotowanie do zabiegu CLaCS (pajączki)',
-    desc: 'Zasady przed hybrydowym zabiegiem CLaCS: rezygnacja z balsamów i opalania przed wizytą.',
-    href: '/mcml/dla-pacjenta/przygotowanie-clacs?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/zylaki-naczynka',
-    specialtyLabel: 'Strefa Flebologii',
-  },
-  {
-    id: 'przyg-sklero',
-    zone: 'flebologia',
-    type: 'przygotowanie',
-    badge: 'Flebologia · Checklista',
-    title: 'Przygotowanie do skleroterapii i mikroflebektomii',
-    desc: 'Co zabrać na zabieg, kiedy przygotować wyrób uciskowy i jak zaplanować spacer zaraz po wyjściu.',
-    href: '/mcml/dla-pacjenta/przygotowanie-skleroterapia?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/zylaki-naczynka',
-    specialtyLabel: 'Strefa Flebologii',
-  },
-  {
-    id: 'zal-evlt',
-    zone: 'flebologia',
-    type: 'zalecenia',
-    badge: 'Flebologia · Po zabiegu',
-    title: 'Zalecenia po zabiegach EVLT, CLaCS i skleroterapii',
-    desc: 'Spacery, zasady noszenia pończochy uciskowej, unikanie gorąca i termin kontrolnego USG.',
-    href: '/mcml/dla-pacjenta/zalecenia-po-evlt?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/zylaki-naczynka',
+    badge: 'Flebologia · 03 Zabieg EVLT',
+    title: 'Zabieg EVLT – minimalnie inwazyjne laserowe leczenie żylaków',
+    desc: 'Alternatywa dla tradycyjnej operacji żylaków bez nacięć, szwów i hospitalizacji: spacer do domu od razu po zabiegu oraz indywidualne zalecenia co do pończochy uciskowej.',
+    href: '/blog/flebologia-evlt-laserowe-leczenie-zylakow',
+    externalMcml: false,
+    specialtyHref: '/flebologia',
     specialtyLabel: 'Strefa Flebologii',
   },
 
@@ -530,7 +494,7 @@ export default function WiedzaMcmlClient() {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
-                  href="/blog/proktologia-odzywianie-jelita-mikrobiota-blonnik-zaparcia"
+                  href="/blog/proktologia-kogo-karmisz-przy-obiedzie-bakterie-jelitowe"
                   className="strefa-pearl-pill inline-flex rounded-[15px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
                 >
                   Czytaj artykuł o mikrobiomie →
@@ -677,7 +641,7 @@ export default function WiedzaMcmlClient() {
       )}
 
       {/* Interaktywne Przewodniki i Schematy z opcją zapisu na profilu pacjenta (ukryte dla proktologii na czas publikacji samych 4 artykułów) */}
-      {zone !== 'proktologia' && (tab === 'przewodniki' || tab === 'edukacja') && filteredGuides.length > 0 && (
+      {zone !== 'proktologia' && zone !== 'flebologia' && (tab === 'przewodniki' || tab === 'edukacja') && filteredGuides.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">

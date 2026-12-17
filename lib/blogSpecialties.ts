@@ -37,11 +37,24 @@ const APPROVED_PROKTOLOGIA_SLUGS = [
   'proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa',
   'proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt',
   'proktologia-plastyka-okolicy-odbytu-faldy-laserowo',
+  'proktologia-kogo-karmisz-przy-obiedzie-bakterie-jelitowe',
+  'proktologia-zaparcia-woda-ruch-wyproznienia',
+];
+
+const APPROVED_FLEBOLOGIA_SLUGS = [
+  'flebologia-clacs-usuwanie-pajaczkow',
+  'flebologia-usg-doppler-evlt-clacs-poradnik-pacjenta',
+  'flebologia-evlt-laserowe-leczenie-zylakow',
 ];
 
 export function getBlogPostsBySpecialty(specialty: SpecialtySlug): BlogPost[] {
   if (specialty === 'proktologia') {
     return APPROVED_PROKTOLOGIA_SLUGS.map((slug) => getBlogPost(slug)).filter(
+      (p): p is BlogPost => p !== null,
+    );
+  }
+  if (specialty === 'flebologia') {
+    return APPROVED_FLEBOLOGIA_SLUGS.map((slug) => getBlogPost(slug)).filter(
       (p): p is BlogPost => p !== null,
     );
   }
