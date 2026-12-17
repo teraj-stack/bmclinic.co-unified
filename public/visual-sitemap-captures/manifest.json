@@ -1,160 +1,264 @@
 {
-  "capturedAt": "2026-12-16T21:44:51.192Z",
+  "capturedAt": "2026-12-17T06:58:14.394Z",
   "baseUrl": "http://127.0.0.1:3000",
+  "dpr": 2,
+  "format": "webp",
   "screens": {
     "live-home": {
       "id": "live-home",
       "url": "/",
-      "src": "/visual-sitemap-captures/live-home.jpg",
+      "src": "/visual-sitemap-captures/live-home.webp",
       "width": 1280,
-      "height": 5400
+      "height": 4800,
+      "dpr": 2
     },
     "live-prokto": {
       "id": "live-prokto",
       "url": "/proktologia",
-      "src": "/visual-sitemap-captures/live-prokto.jpg",
+      "src": "/visual-sitemap-captures/live-prokto.webp",
       "width": 1280,
-      "height": 5400
+      "height": 4800,
+      "dpr": 2
     },
     "live-flebo": {
       "id": "live-flebo",
       "url": "/flebologia",
-      "src": "/visual-sitemap-captures/live-flebo.jpg",
+      "src": "/visual-sitemap-captures/live-flebo.webp",
       "width": 1280,
-      "height": 5400
+      "height": 4800,
+      "dpr": 2
     },
     "live-chirurgia": {
       "id": "live-chirurgia",
       "url": "/uslugi/chirurgia-ogolna",
-      "src": "/visual-sitemap-captures/live-chirurgia.jpg",
+      "src": "/visual-sitemap-captures/live-chirurgia.webp",
       "width": 1280,
-      "height": 5400
+      "height": 4800,
+      "dpr": 2
     },
     "live-estetyka": {
       "id": "live-estetyka",
       "url": "/medycyna-estetyczna",
-      "src": "/visual-sitemap-captures/live-estetyka.jpg",
+      "src": "/visual-sitemap-captures/live-estetyka.webp",
       "width": 1280,
-      "height": 5400
-    },
-    "live-objawy": {
-      "id": "live-objawy",
-      "url": "/proktologia/objawy",
-      "src": "/visual-sitemap-captures/live-objawy.jpg",
-      "width": 1280,
-      "height": 1973
-    },
-    "live-pilne": {
-      "id": "live-pilne",
-      "url": "/proktologia/pilne-objawy",
-      "src": "/visual-sitemap-captures/live-pilne.jpg",
-      "width": 1280,
-      "height": 1293
-    },
-    "live-calmheal": {
-      "id": "live-calmheal",
-      "url": "/prowadzenie-gojenia",
-      "src": "/visual-sitemap-captures/live-calmheal.jpg",
-      "width": 1280,
-      "height": 5302
-    },
-    "live-lekarze": {
-      "id": "live-lekarze",
-      "url": "/lekarze",
-      "src": "/visual-sitemap-captures/live-lekarze.jpg",
-      "width": 1280,
-      "height": 4733
-    },
-    "live-cennik": {
-      "id": "live-cennik",
-      "url": "/cennik",
-      "src": "/visual-sitemap-captures/live-cennik.jpg",
-      "width": 1280,
-      "height": 5400
-    },
-    "live-faq": {
-      "id": "live-faq",
-      "url": "/faq",
-      "src": "/visual-sitemap-captures/live-faq.jpg",
-      "width": 1280,
-      "height": 2688
-    },
-    "live-kontakt": {
-      "id": "live-kontakt",
-      "url": "/kontakt",
-      "src": "/visual-sitemap-captures/live-kontakt.jpg",
-      "width": 1280,
-      "height": 2510
-    },
-    "lp-prokto": {
-      "id": "lp-prokto",
-      "url": "/lp/proktologia",
-      "src": "/visual-sitemap-captures/lp-prokto.jpg",
-      "width": 1280,
-      "height": 5400
-    },
-    "lp-flebo": {
-      "id": "lp-flebo",
-      "url": "/lp/flebologia",
-      "src": "/visual-sitemap-captures/lp-flebo.jpg",
-      "width": 1280,
-      "height": 5400
-    },
-    "lp-chirurgia": {
-      "id": "lp-chirurgia",
-      "url": "/lp/chirurgia-ogolna",
-      "src": "/visual-sitemap-captures/lp-chirurgia.jpg",
-      "width": 1280,
-      "height": 5400
-    },
-    "lp-estetyka": {
-      "id": "lp-estetyka",
-      "url": "/lp/medycyna-estetyczna",
-      "src": "/visual-sitemap-captures/lp-estetyka.jpg",
-      "width": 1280,
-      "height": 5400
-    },
-    "live-klinika": {
-      "id": "live-klinika",
-      "url": "/klinika",
-      "src": "/visual-sitemap-captures/live-klinika.jpg",
-      "width": 1280,
-      "height": 3256
-    },
-    "live-ewizyty": {
-      "id": "live-ewizyty",
-      "url": "/e-wizyty",
-      "src": "/visual-sitemap-captures/live-ewizyty.jpg",
-      "width": 1280,
-      "height": 3572
-    },
-    "live-rezerwacja": {
-      "id": "live-rezerwacja",
-      "url": "/rezerwacja",
-      "src": "/visual-sitemap-captures/live-rezerwacja.jpg",
-      "width": 1280,
-      "height": 2146
+      "height": 4800,
+      "dpr": 2
     },
     "live-strefa": {
       "id": "live-strefa",
       "url": "/strefa-pacjenta",
-      "src": "/visual-sitemap-captures/live-strefa.jpg",
+      "src": "/visual-sitemap-captures/live-strefa.webp",
       "width": 1280,
-      "height": 5400
+      "height": 4800,
+      "dpr": 2
+    },
+    "live-calmheal": {
+      "id": "live-calmheal",
+      "url": "/prowadzenie-gojenia",
+      "src": "/visual-sitemap-captures/live-calmheal.webp",
+      "width": 1280,
+      "height": 4800,
+      "dpr": 2
+    },
+    "live-rezerwacja": {
+      "id": "live-rezerwacja",
+      "url": "/rezerwacja",
+      "src": "/visual-sitemap-captures/live-rezerwacja.webp",
+      "width": 1280,
+      "height": 2092,
+      "dpr": 2
+    },
+    "live-cennik": {
+      "id": "live-cennik",
+      "url": "/cennik",
+      "src": "/visual-sitemap-captures/live-cennik.webp",
+      "width": 1280,
+      "height": 4800,
+      "dpr": 2
+    },
+    "live-lekarze": {
+      "id": "live-lekarze",
+      "url": "/lekarze",
+      "src": "/visual-sitemap-captures/live-lekarze.webp",
+      "width": 1280,
+      "height": 4631,
+      "dpr": 2
+    },
+    "live-faq": {
+      "id": "live-faq",
+      "url": "/faq",
+      "src": "/visual-sitemap-captures/live-faq.webp",
+      "width": 1280,
+      "height": 2522,
+      "dpr": 2
+    },
+    "live-kontakt": {
+      "id": "live-kontakt",
+      "url": "/kontakt",
+      "src": "/visual-sitemap-captures/live-kontakt.webp",
+      "width": 1280,
+      "height": 2345,
+      "dpr": 2
+    },
+    "rez-prokto": {
+      "id": "rez-prokto",
+      "url": "/rezerwacja/proktologia",
+      "src": "/visual-sitemap-captures/rez-prokto.webp",
+      "width": 1280,
+      "height": 4800,
+      "dpr": 2
+    },
+    "rez-flebo": {
+      "id": "rez-flebo",
+      "url": "/rezerwacja/flebologia",
+      "src": "/visual-sitemap-captures/rez-flebo.webp",
+      "width": 1280,
+      "height": 4271,
+      "dpr": 2
+    },
+    "rez-chirurgia": {
+      "id": "rez-chirurgia",
+      "url": "/rezerwacja/chirurgia-ogolna",
+      "src": "/visual-sitemap-captures/rez-chirurgia.webp",
+      "width": 1280,
+      "height": 4296,
+      "dpr": 2
+    },
+    "rez-estetyka": {
+      "id": "rez-estetyka",
+      "url": "/rezerwacja/medycyna-estetyczna",
+      "src": "/visual-sitemap-captures/rez-estetyka.webp",
+      "width": 1280,
+      "height": 3733,
+      "dpr": 2
+    },
+    "blog-prokto": {
+      "id": "blog-prokto",
+      "url": "/blog/proktologia",
+      "src": "/visual-sitemap-captures/blog-prokto.webp",
+      "width": 1280,
+      "height": 1991,
+      "dpr": 2
+    },
+    "blog-flebo": {
+      "id": "blog-flebo",
+      "url": "/blog/flebologia",
+      "src": "/visual-sitemap-captures/blog-flebo.webp",
+      "width": 1280,
+      "height": 1964,
+      "dpr": 2
+    },
+    "blog-chirurgia": {
+      "id": "blog-chirurgia",
+      "url": "/blog/chirurgia-ogolna",
+      "src": "/visual-sitemap-captures/blog-chirurgia.webp",
+      "width": 1280,
+      "height": 1659,
+      "dpr": 2
+    },
+    "blog-estetyka": {
+      "id": "blog-estetyka",
+      "url": "/blog/medycyna-estetyczna",
+      "src": "/visual-sitemap-captures/blog-estetyka.webp",
+      "width": 1280,
+      "height": 2090,
+      "dpr": 2
+    },
+    "live-dziennik": {
+      "id": "live-dziennik",
+      "url": "/proktologia/dziennik-objawow",
+      "src": "/visual-sitemap-captures/live-dziennik.webp",
+      "width": 1280,
+      "height": 3062,
+      "dpr": 2
+    },
+    "live-objawy": {
+      "id": "live-objawy",
+      "url": "/proktologia/objawy",
+      "src": "/visual-sitemap-captures/live-objawy.webp",
+      "width": 1280,
+      "height": 1807,
+      "dpr": 2
+    },
+    "live-pilne": {
+      "id": "live-pilne",
+      "url": "/proktologia/pilne-objawy",
+      "src": "/visual-sitemap-captures/live-pilne.webp",
+      "width": 1280,
+      "height": 1293,
+      "dpr": 2
+    },
+    "live-chirurgia-zabieg": {
+      "id": "live-chirurgia-zabieg",
+      "url": "/chirurgia/wrastajacy-paznokiec",
+      "src": "/visual-sitemap-captures/live-chirurgia-zabieg.webp",
+      "width": 1280,
+      "height": 1655,
+      "dpr": 2
+    },
+    "lp-prokto": {
+      "id": "lp-prokto",
+      "url": "/lp/proktologia",
+      "src": "/visual-sitemap-captures/lp-prokto.webp",
+      "width": 1280,
+      "height": 4800,
+      "dpr": 2
+    },
+    "lp-flebo": {
+      "id": "lp-flebo",
+      "url": "/lp/flebologia",
+      "src": "/visual-sitemap-captures/lp-flebo.webp",
+      "width": 1280,
+      "height": 4800,
+      "dpr": 2
+    },
+    "lp-chirurgia": {
+      "id": "lp-chirurgia",
+      "url": "/lp/chirurgia-ogolna",
+      "src": "/visual-sitemap-captures/lp-chirurgia.webp",
+      "width": 1280,
+      "height": 4800,
+      "dpr": 2
+    },
+    "lp-estetyka": {
+      "id": "lp-estetyka",
+      "url": "/lp/medycyna-estetyczna",
+      "src": "/visual-sitemap-captures/lp-estetyka.webp",
+      "width": 1280,
+      "height": 4800,
+      "dpr": 2
+    },
+    "live-klinika": {
+      "id": "live-klinika",
+      "url": "/klinika",
+      "src": "/visual-sitemap-captures/live-klinika.webp",
+      "width": 1280,
+      "height": 3090,
+      "dpr": 2
+    },
+    "live-ewizyty": {
+      "id": "live-ewizyty",
+      "url": "/e-wizyty",
+      "src": "/visual-sitemap-captures/live-ewizyty.webp",
+      "width": 1280,
+      "height": 3365,
+      "dpr": 2
     },
     "live-blog": {
       "id": "live-blog",
       "url": "/blog",
-      "src": "/visual-sitemap-captures/live-blog.jpg",
+      "src": "/visual-sitemap-captures/live-blog.webp",
       "width": 1280,
-      "height": 3901
+      "height": 2163,
+      "dpr": 2
     },
     "live-technologie": {
       "id": "live-technologie",
       "url": "/technologie",
-      "src": "/visual-sitemap-captures/live-technologie.jpg",
+      "src": "/visual-sitemap-captures/live-technologie.webp",
       "width": 1280,
-      "height": 3413
+      "height": 3291,
+      "dpr": 2
     }
   }
 }

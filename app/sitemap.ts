@@ -34,7 +34,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/technologie`, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${BASE_URL}/diagnostyka-skory-warszawa`, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${BASE_URL}/bezpieczenstwo-zabiegow-laserowych`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/akceleracja-gojenia`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/prowadzenie-gojenia`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/lp/proktologia`, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${BASE_URL}/lp/flebologia`, changeFrequency: 'weekly', priority: 0.85 },

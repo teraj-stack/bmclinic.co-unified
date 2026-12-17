@@ -82,7 +82,7 @@ export const SYSTEMATIZED_SOLUTIONS: ClinicalSolutionItem[] = [
     clinicalMechanism:
       'Dolina łez wynika z zaniku poduszeczek tłuszczowych i ścieńczenia skóry powieki dolnej — nie jest przebarwieniem naskórkowym ani zmianą naczyniową. Wymaga precyzyjnej kwalifikacji anatomicznej, aby uniknąć obrzęków limfatycznych.',
     dedicatedProtocols: [
-      'Biostymulatory tkankowe dedykowane okolicy oka (polinukleotydy / aminokwasy)',
+      'Biostymulatory tkankowe dedykowane okolicy oka (polinukleotydy/aminokwasy)',
       'Delikatne zagęszczenie skóry powieki dolnej (Virtue RF tryb periorbitalny)',
       'Subtelna odbudowa podparcia tkankowego po ocenie drenażu limfatycznego',
     ],

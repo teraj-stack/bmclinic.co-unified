@@ -71,7 +71,7 @@ export const INTERACTIVE_GUIDES: InteractiveGuide[] = [
         label: 'Pierwsza rozmowa',
         title: 'Spokojny wywiad i delikatna diagnostyka',
         summary:
-          'Wizyta zaczyna się od rozmowy w cztery oczy, a badanie odbywa się w komfortowej pozycji bocznej z żelem znieczulającym. Lekarz tłumaczy każdy krok zanim go wykona.',
+          'Wizyta zaczyna się od rozmowy w cztery oczy, a badanie odbywa się w komfortowej pozycji bocznej z żelem znieczulającym. Lekarz tłumaczy każdy krok, zanim go wykona.',
         keyTakeaway: 'Nie trzeba wykonywać lewatywy — wystarczy zwykła higiena ciepłą wodą.',
         timing: '25–30 min w gabinecie',
       },
@@ -340,13 +340,13 @@ export const INTERACTIVE_GUIDES: InteractiveGuide[] = [
     slug: 'checklista-profilaktyka-hemoroidow',
     zone: 'proktologia',
     specialtySlug: 'proktologia',
-    tag: 'Proktologia · Interaktywna Checklista EBM',
-    title: 'Interaktywna Checklista Profilaktyki Hemoroidów (EBM)',
+    tag: 'Proktologia · Interaktywna Checklista',
+    title: 'Interaktywna Checklista Profilaktyki Hemoroidów',
     subtitle:
       'Odznaczaj codzienne nawyki potwierdzone badaniami klinicznymi — zobacz swój wynik profilaktyki w czasie rzeczywistym.',
     readTime: 'Checklista interaktywna · 6 nawyków',
     diagramType: 'checklist-habits',
-    diagramCaption: 'Cztery filary zdrowych wypróżnień wg medycyny opartej na faktach (EBM): woda, błonnik, pozycja i ruch.',
+    diagramCaption: 'Cztery filary zdrowych wypróżnień wg medycyny opartej na faktach: woda, błonnik, pozycja i ruch.',
     highlights: [
       'Zasada 3 minut w toalecie (bez telefonu)',
       'Prawidłowa pozycja z podnóżkiem pod stopy',
@@ -410,11 +410,11 @@ export const INTERACTIVE_GUIDES: InteractiveGuide[] = [
     slug: 'zrodla-ebm-proktologia',
     zone: 'proktologia',
     specialtySlug: 'proktologia',
-    tag: 'Proktologia · Medycyna Oparta na Faktach (EBM)',
-    title: 'Źródła Naukowe i Wytyczne EBM w Proktologii',
+    tag: 'Proktologia · Medycyna Oparta na Faktach',
+    title: 'Źródła Naukowe i Wytyczne w Proktologii',
     subtitle:
       'Przejrzyste zestawienie międzynarodowych towarzystw naukowych i standardów klinicznych, na których opieramy diagnostykę i leczenie w BM Clinic.',
-    readTime: 'Standardy EBM · 4 filary',
+    readTime: 'Standardy kliniczne · 4 filary',
     diagramType: 'checklist-habits',
     diagramCaption: 'Każda procedura w BM Clinic bazuje na aktualnych wytycznych europejskich (ESCP) i amerykańskich (ASCRS).',
     highlights: [
@@ -439,7 +439,7 @@ export const INTERACTIVE_GUIDES: InteractiveGuide[] = [
         summary:
           'Badania potwierdzają, że chemiczna sfinkterotomia (toksyna botulinowa) pozwala zagoić przewlekłą szczelinę bez trwałego nacinania zwieracza wewnętrznego.',
         keyTakeaway: 'Skuteczna ochrona przed ryzykiem nietrzymania po klasycznej operacji.',
-        timing: 'Standard EBM',
+        timing: 'Standard kliniczny',
       },
       {
         code: '03',

@@ -35,7 +35,7 @@ export async function POST() {
     const scriptPath = path.resolve(process.cwd(), 'scripts/capture-visual-sitemap.mjs');
     await execFileAsync(process.execPath, [scriptPath], {
       cwd: process.cwd(),
-      timeout: 120000,
+      timeout: 240000,
       env: { ...process.env, SITEMAP_BASE_URL: 'http://127.0.0.1:3000' },
     });
     const manifestPath = path.resolve(process.cwd(), 'public/visual-sitemap-captures/manifest.json');

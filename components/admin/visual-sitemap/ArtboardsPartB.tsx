@@ -984,7 +984,7 @@ export function KontaktArtboard() {
               </div>
               <div className="flex items-center gap-3">
                 <Clock className="h-4 w-4 text-[#DFC6A7] shrink-0" />
-                <span>Pn–Pt: 08:00 – 20:00 · Sobota: wg grafiku</span>
+                <span>Pn–Pt: 08:00–20:00 · Sobota: wg grafiku</span>
               </div>
             </div>
           </div>

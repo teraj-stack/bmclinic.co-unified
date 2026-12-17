@@ -80,7 +80,7 @@ const SCOPE_PROCEDURES: ScopeProcedure[] = [
     whatItIs:
       'Przewlekły stan zapalny i podskórny kanał w okolicy kości ogonowej (szpary pośladkowej), często dający nawracające ropnie, obrzęk i ból przy siedzeniu.',
     howItWorks:
-      'Zamiast klasycznego szerokiego wycięcia tkanek, zatokę oczyszczamy przez drobne otwory w skórze i precyzyjnie zamykamy od wewnątrz włóknem laserowym SiLaC.',
+      'Zamiast klasycznego szerokiego wycięcia tkanek zatokę oczyszczamy przez drobne otwory w skórze i precyzyjnie zamykamy od wewnątrz włóknem laserowym SiLaC.',
     recovery:
       'Zdecydowanie krótsze gojenie niż po operacji klasycznej, brak głębokiej otwartej rany i szybki powrót do siedzenia oraz pracy biurowej.',
     detailHref: '/uslugi/proktologia/laserowe-leczenie-torbieli-wlosowej',

@@ -146,7 +146,7 @@ const NEED_GUIDANCE: Record<number, NeedGuidance> = {
     titleEn: 'Periorbital — Tear Trough & Infraorbital Hollowing',
     summary: 'Precyzyjna ocena anatomiczna rynienki łzowej i podparcia tkanek pod okiem — wyłącznie dedykowane protokoły okolicy oka, bez mieszania innych stref.',
     summaryEn: 'Dedicated anatomical evaluation of the tear trough and infraorbital support with specialized periorbital biostimulation.',
-    technologies: 'Biostymulatory podoczodołowe (polinukleotydy / aminokwasy) · Virtue RF Periorbital',
+    technologies: 'Biostymulatory podoczodołowe (polinukleotydy/aminokwasy) · Virtue RF Periorbital',
     targetHref: '/rozwiazania?obszar=dolina-lez',
     targetLabel: 'Dedykowane rozwiązanie: Dolina łez',
     aiRouteHref: '/rozwiazania?obszar=dolina-lez',

@@ -480,7 +480,7 @@ const WHAT_WE_DO_BY_VARIANT: Record<
         shortBtn: 'Przebarwienia i blask',
         badge: 'PicoKing · Laser Tulowy',
         title: 'Redukcja przebarwień, melasmy i wyrównanie kolorytu',
-        bullet1: 'Ultraktótkie impulsy pikosekundowe oraz laser tulowy rozbijające nagromadzony pigment.',
+        bullet1: 'Ultrakrótkie impulsy pikosekundowe oraz laser tulowy rozbijające nagromadzony pigment.',
         bullet2: 'Poprzedzone analizą głębokości zmian w systemie 3D MySkinCode.',
         recovery: 'Krótka rekonwalescencja przy ścisłej ochronie SPF 50+.',
         detailHref: '/wskazania/przebarwienia-warszawa',
@@ -796,7 +796,7 @@ const PRICING_BY_VARIANT: Record<LandingVariant, PricingRowItem[]> = {
     },
     {
       serviceId: 'konsultacja-estetyczna-3d',
-      name: 'Laser tulowy / pikosekundowy (przebarwienia i odnowa)',
+      name: 'Laser tulowy/pikosekundowy (przebarwienia i odnowa)',
       detail: 'Kwalifikacja lekarska i protokół regeneracji pozabiegowej',
       priceLabel: 'od 900 zł',
       priceGrosze: 90000,
@@ -1132,7 +1132,7 @@ export function LandingSection5Location({ variant }: { variant: LandingVariant }
                     <span>Adres kliniki</span>
                   </div>
                   <p className={`text-lg font-bold ${t.heading}`}>ul. Targowa 44, Warszawa</p>
-                  <p className={`text-xs ${t.muted}`}>BM Clinic · wejście z poziomu parteru / windy</p>
+                  <p className={`text-xs ${t.muted}`}>BM Clinic · wejście z poziomu parteru/windy</p>
                 </div>
 
                 <div className={`${t.subCard} space-y-1.5`}>
@@ -1140,7 +1140,7 @@ export function LandingSection5Location({ variant }: { variant: LandingVariant }
                     <Clock className="h-4 w-4 shrink-0" />
                     <span>Godziny przyjęć</span>
                   </div>
-                  <p className={`text-lg font-bold ${t.heading}`}>Pon – Pt · 8:00 – 20:00</p>
+                  <p className={`text-lg font-bold ${t.heading}`}>Pon.–pt. · 8:00–20:00</p>
                   <p className={`text-xs ${t.muted}`}>Rejestracja bez skierowania</p>
                 </div>
 
@@ -1403,7 +1403,7 @@ export function LandingSection6FloatingReviews({ variant }: { variant: LandingVa
           06 · OPINIE PACJENTÓW
         </span>
         <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight ${t.heading}`}>
-          Co mówią pacjenci po wizycie u dr Jana Bujoka
+          Co mówią pacjenci po wizycie u dr. Jana Bujoka
         </h2>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           <div

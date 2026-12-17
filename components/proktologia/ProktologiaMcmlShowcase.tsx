@@ -96,7 +96,7 @@ const PROK_METHODS: ProkMethod[] = [
     id: 'anusitis',
     badge: 'Świąd · Pieczenie · Dyskomfort',
     name: 'Zapalenie odbytu (Anusitis)',
-    tagline: 'Celowana diagnostyka i leczenie stanu zapalnego kanału odbytu zanim przerodzi się w powikłania.',
+    tagline: 'Celowana diagnostyka i leczenie stanu zapalnego kanału odbytu, zanim przerodzi się w powikłania.',
     highlights: [
       'Ustalenie rzeczywistego źródła świądu, pieczenia i wilgoci',
       'Spokojna terapia farmakologiczna i odbudowa bariery śluzówkowo-skórnej',

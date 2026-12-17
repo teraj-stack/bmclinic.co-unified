@@ -139,7 +139,7 @@ export function MockupFooter() {
               </div>
               <div className="flex items-center gap-2 text-[#94A3B8]">
                 <Clock className="h-4 w-4 shrink-0 text-[#DFC6A7]" />
-                <span>Pn–Pt: 08:00 – 20:00 · Sob: wg grafiku</span>
+                <span>Pn–Pt: 08:00–20:00 · Sob: wg grafiku</span>
               </div>
             </div>
           </div>

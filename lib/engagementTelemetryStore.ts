@@ -61,7 +61,6 @@ export function classifyPathToFlowStage(routePath: string): FlowStageKey {
     p.startsWith('/strefa-pacjenta') ||
     p.startsWith('/pacjent') ||
     p.startsWith('/prowadzenie-gojenia') ||
-    p.startsWith('/akceleracja-gojenia') ||
     p.startsWith('/dokumenty-przed-zabiegiem')
   ) {
     return 'strefa_pacjenta';

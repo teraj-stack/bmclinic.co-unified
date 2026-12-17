@@ -516,7 +516,7 @@ export default function ProktologiaLandingClient() {
                     ZNIECZULENIE WIEDZĄ
                   </p>
                   <p className="text-sm leading-relaxed text-[#d7f3ef]/90">
-                    Rozumiesz każdy etap rozmowy i delikatnego badania jeszcze zanim przekroczysz próg gabinetu przy ul. Targowej 44 w Warszawie.
+                    Rozumiesz każdy etap rozmowy i delikatnego badania, jeszcze zanim przekroczysz próg gabinetu przy ul. Targowej 44 w Warszawie.
                   </p>
                 </div>
 

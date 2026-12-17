@@ -315,7 +315,7 @@ export default function PreOpDocumentPortalClient({
                   rows={3}
                   value={allergies}
                   onChange={(e) => setAllergies(e.target.value)}
-                  placeholder="np. brak alergii / uczulenie na..."
+                  placeholder="np. brak alergii/uczulenie na..."
                   className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-indigo-700 focus:outline-none"
                 />
               </label>
@@ -339,7 +339,7 @@ export default function PreOpDocumentPortalClient({
                   type="text"
                   value={questionsForDoctor}
                   onChange={(e) => setQuestionsForDoctor(e.target.value)}
-                  placeholder="Opcjonalne pytanie do dr Jana Bujoka"
+                  placeholder="Opcjonalne pytanie do dr. Jana Bujoka"
                   className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-indigo-700 focus:outline-none"
                 />
               </label>

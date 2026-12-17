@@ -148,13 +148,13 @@ export const PATIENT_MATERIALS: PatientMaterial[] = [
     ],
     checklist: [
       { id: 'prok-ebm-1', label: 'Podnóżek pod stopy w toalecie i ograniczenie czasu siedzenia do ok. 3–5 min' },
-      { id: 'prok-ebm-2', label: 'Codzienna porcja warzyw / błonnika i min. 1,5–2 l wody' },
+      { id: 'prok-ebm-2', label: 'Codzienna porcja warzyw/błonnika i min. 1,5–2 l wody' },
     ],
     redFlags: [
       'Zmiana rytmu wypróżnień trwająca powyżej 4 tygodni lub niezamierzona utrata masy ciała',
     ],
     pdfHref: '/przewodniki/zrodla-ebm-proktologia',
-    pdfLabel: 'Interaktywny poradnik profilaktyki EBM →',
+    pdfLabel: 'Interaktywny poradnik profilaktyki →',
     secondaryPdfHref: '/przewodniki/hemoroidy-od-a-do-z',
     secondaryPdfLabel: 'Interaktywny przewodnik od A do Z →',
     relatedHref: '/wiedza',
@@ -223,7 +223,7 @@ export const PATIENT_MATERIALS: PatientMaterial[] = [
     ],
     checklist: [
       { id: 'fleb-post-1', label: 'Wykonany 20–30 min spacer bezpośrednio po wyjściu z kliniki' },
-      { id: 'fleb-post-2', label: 'Codzienne spacery i unikanie gorących kąpieli / sauny przez 14 dni' },
+      { id: 'fleb-post-2', label: 'Codzienne spacery i unikanie gorących kąpieli/sauny przez 14 dni' },
       { id: 'fleb-post-3', label: 'Ochrona SPF 50 na miejsca po CLaCS / skleroterapii' },
     ],
     redFlags: [

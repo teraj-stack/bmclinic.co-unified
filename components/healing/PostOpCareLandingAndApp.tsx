@@ -150,7 +150,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
     allowedMascots: ['jadzia', 'hamster', 'bear', 'plaster', 'emoji'],
     heroPromise:
       'Oddziałowa Jadwiga, graficzny opatrunek w kresce dla dorosłych i konkretny 9-dniowy plan bez infantylizmu.',
-    procedureExamples: 'Zabieg chirurgii jednego dnia (znamiona / szwy)',
+    procedureExamples: 'Zabieg chirurgii jednego dnia (znamiona/szwy)',
     medsQuestion: 'Czy dziś potrzebna była dodatkowa tabletka przeciwbólowa ponad zalecenie?',
     dressingInstruction:
       'Zdejmij poprzedni opatrunek równolegle do skóry i przyklej świeży, oddychający pasek bez naciągania brzegów.',
@@ -449,7 +449,7 @@ const RIGHT_DISTRESS_CLOCK_NODES = [
     angleDeg: 76,
     face: '🤔',
     shortLabel: 'Pytanie',
-    detailLabel: '🤔 Lekki dyskomfort / pytanie (4/6 pkt)',
+    detailLabel: '🤔 Lekki dyskomfort/pytanie (4/6 pkt)',
   },
   {
     score: 3,

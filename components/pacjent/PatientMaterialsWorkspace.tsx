@@ -223,7 +223,7 @@ export default function PatientMaterialsWorkspace({
                 className="inline-flex items-center gap-1 font-semibold text-[#1d4ed8] hover:underline cursor-pointer"
               >
                 <Edit3 className="h-3 w-3" />
-                Zmień login / kontakt
+                Zmień login/kontakt
               </button>
             </div>
           </div>
@@ -695,7 +695,7 @@ export default function PatientMaterialsWorkspace({
                 required
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}
-                placeholder="np. Zapytać dr Bujoka, czy przed EVLT muszę odstawić aspirynę..."
+                placeholder="np. Zapytać dr. Bujoka, czy przed EVLT muszę odstawić aspirynę..."
                 className="w-full rounded-xl border border-slate-300 bg-white/75 p-3.5 text-sm text-[#0c1324] focus:border-blue-300 focus:outline-none"
               />
             </div>

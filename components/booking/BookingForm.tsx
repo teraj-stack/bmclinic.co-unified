@@ -355,7 +355,7 @@ export default function BookingForm({
               1
             </span>
             {isTeleporada
-              ? 'Wybierz datę i godzinę teleporady (08:00 – 12:00 oraz po 19:00)'
+              ? 'Wybierz datę i godzinę teleporady (08:00–12:00 oraz po 19:00)'
               : 'Wybierz datę i godzinę wizyty'}
           </label>
 
@@ -377,7 +377,7 @@ export default function BookingForm({
                 {morningTeleSlots.length > 0 && (
                   <div className="space-y-2.5">
                     <div className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
-                      Poranne teleporady · 08:00 – 12:00
+                      Poranne teleporady · 08:00–12:00
                     </div>
                     <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
                       {morningTeleSlots.map((slot) => {

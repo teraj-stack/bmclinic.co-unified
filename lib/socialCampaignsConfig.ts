@@ -93,11 +93,11 @@ export const SOCIAL_CAMPAIGNS_12: SocialCampaignBlueprint[] = [
     fullUrl: buildUtmUrl('/lp/proktologia', 'instagram', 'paid_social', 'bm_proktologia_ig_waw', 'reels_3_mity_wizyta'),
     dailyBudgetPln: 45,
     targetAudience: 'Warszawa + 25 km, 28–55 lat, placementy wyłącznie Instagram Reels & Stories',
-    format: 'Pionowe wideo 9:16 (20–30 s) z dr Janem Bujokiem + czyste napisy w stylu Obsidian Gold',
+    format: 'Pionowe wideo 9:16 (20–30 s) z dr. Janem Bujokiem + czyste napisy w stylu Obsidian Gold',
     hook3s: '3 rzeczy, które uspokajają pacjentów przed pierwszą wizytą proktologiczną.',
     headline: 'Spokojna konsultacja · Warszawa Targowa 44',
     primaryText:
-      'Najtrudniejszy jest pierwszy krok — dlatego w BM Clinic dokładnie wyjaśniamy każdy etap badania jeszcze zanim usiądziesz w gabinecie.\n\nKonsultacja proktologiczna i kwalifikacja do zabiegów laserowych LHP / FiLaC w Warszawie (ul. Targowa 44). Kliknij i sprawdź prosty przewodnik pacjenta.',
+      'Najtrudniejszy jest pierwszy krok — dlatego w BM Clinic dokładnie wyjaśniamy każdy etap badania, jeszcze zanim usiądziesz w gabinecie.\n\nKonsultacja proktologiczna i kwalifikacja do zabiegów laserowych LHP / FiLaC w Warszawie (ul. Targowa 44). Kliknij i sprawdź prosty przewodnik pacjenta.',
     ctaButton: 'Zarezerwuj teraz',
     complianceNote: 'Brak terminologii niezgodnej ze standardem kliniki (używamy wyłącznie „okolica odbytu / przetoka okołoodbytnicza”).',
     status: 'ready_for_launch',

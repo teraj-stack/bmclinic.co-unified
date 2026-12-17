@@ -70,7 +70,7 @@ export default function ProktologiaDlaKierowcowPage() {
 
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
             Gdy nie pracujesz, nie zarabiasz. W <strong className="text-white">BM Clinic (ul. Targowa 44, Warszawa)</strong>{' '}
-            prowadzimy szybką kwalifikację i małoinwazyjne zabiegi proktologiczne (laser <strong className="text-amber-200">LHP / FiLaC</strong>,
+            prowadzimy szybką kwalifikację i małoinwazyjne zabiegi proktologiczne (laser <strong className="text-amber-200">LHP/FiLaC</strong>,
             pilne zaopatrzenie zakrzepu brzeżnego i ropnia) nastawione na maksymalnie szybki, bezpieczny powrót do pracy.
           </p>
 
@@ -98,7 +98,7 @@ export default function ProktologiaDlaKierowcowPage() {
             </div>
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="h-4 w-4 shrink-0 text-amber-300" />
-              <span>Kwalifikacja i zabieg u dr Jana Bujoka</span>
+              <span>Kwalifikacja i zabieg u dr. Jana Bujoka</span>
             </div>
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" />

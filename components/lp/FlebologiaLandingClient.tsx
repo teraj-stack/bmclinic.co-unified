@@ -80,7 +80,7 @@ const QUICK_CLARIFIERS: Record<
     options: [
       { id: 'wieczorny_obie', label: 'Pojawia się wieczorem na obu kostkach i mija po nocy' },
       { id: 'utrwalony', label: 'Utrzymuje się od wielu tygodni + przebarwienia skóry' },
-      { id: 'nagly_jednostronny', label: 'Nagły, wyraźny obrzęk JEDNEJ łydki / nogi', triggersEmergency: 'urgent' },
+      { id: 'nagly_jednostronny', label: 'Nagły, wyraźny obrzęk JEDNEJ łydki/nogi', triggersEmergency: 'urgent' },
       { id: 'dusznosc', label: 'Obrzękowi towarzyszy duszność lub ból w klatce piersiowej', triggersEmergency: '112' },
     ],
   },

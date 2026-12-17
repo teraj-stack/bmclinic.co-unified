@@ -139,7 +139,7 @@ export default function SiteFooter() {
                   </div>
                   <div className="site-footer-hours pt-1 text-xs">
                     <p className="font-medium text-[#f0f2f5]">Godziny przyjęć</p>
-                    <p>Poniedziałek – Piątek: 08:00 – 20:00</p>
+                    <p>Poniedziałek–piątek: 08:00–20:00</p>
                     <p>Sobota – Niedziela: Zamknięte</p>
                   </div>
                 </div>

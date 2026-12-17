@@ -37,7 +37,7 @@ import {
   KontaktArtboard,
 } from './visual-sitemap/ArtboardsPartB';
 
-type CanvasGroupId = 'live-core' | 'live-lp' | 'live-all' | 'mockups';
+type CanvasGroupId = 'live-core' | 'live-specialties' | 'live-lp' | 'live-all' | 'mockups';
 
 interface LiveScreenSpec {
   kind: 'live';
@@ -68,17 +68,20 @@ interface CaptureManifestEntry {
   src: string;
   width: number;
   height: number;
+  dpr?: number;
 }
 
 interface CaptureManifest {
   capturedAt: string | null;
+  dpr?: number;
+  format?: string;
   screens: Record<string, CaptureManifestEntry>;
 }
 
 const ARTBOARD_WIDTH = 1280;
-const ARTBOARD_GAP = 96;
-const CANVAS_PAD_X = 120;
-const CANVAS_PAD_Y = 90;
+const ARTBOARD_GAP = 84;
+const CANVAS_PAD_X = 96;
+const CANVAS_PAD_Y = 72;
 
 const LIVE_CORE_SCREENS: LiveScreenSpec[] = [
   { kind: 'live', id: 'live-home', index: '01', label: 'bmclinic.co (Home)', shortLabel: 'Home', category: 'Główna', url: '/', defaultHeight: 4200 },
@@ -86,13 +89,28 @@ const LIVE_CORE_SCREENS: LiveScreenSpec[] = [
   { kind: 'live', id: 'live-flebo', index: '03', label: '/flebologia', shortLabel: 'Flebologia', category: 'Specjalizacja', url: '/flebologia', defaultHeight: 4200 },
   { kind: 'live', id: 'live-chirurgia', index: '04', label: '/uslugi/chirurgia-ogolna', shortLabel: 'Chirurgia', category: 'Specjalizacja', url: '/uslugi/chirurgia-ogolna', defaultHeight: 3600 },
   { kind: 'live', id: 'live-estetyka', index: '05', label: '/medycyna-estetyczna', shortLabel: 'Estetyka', category: 'Specjalizacja', url: '/medycyna-estetyczna', defaultHeight: 3800 },
-  { kind: 'live', id: 'live-objawy', index: '06', label: '/proktologia/objawy', shortLabel: 'Objawy', category: 'Aplikacja', url: '/proktologia/objawy', defaultHeight: 2800 },
-  { kind: 'live', id: 'live-pilne', index: '07', label: '/proktologia/pilne-objawy', shortLabel: 'Pilne objawy', category: 'Alarmowe', url: '/proktologia/pilne-objawy', defaultHeight: 2000 },
-  { kind: 'live', id: 'live-calmheal', index: '08', label: '/prowadzenie-gojenia', shortLabel: 'Bezpieczne gojenie', category: 'Aplikacja', url: '/prowadzenie-gojenia', defaultHeight: 3600 },
-  { kind: 'live', id: 'live-lekarze', index: '09', label: '/lekarze', shortLabel: 'Lekarze', category: 'Zespół', url: '/lekarze', defaultHeight: 3000 },
-  { kind: 'live', id: 'live-cennik', index: '10', label: '/cennik', shortLabel: 'Cennik', category: 'Ceny', url: '/cennik', defaultHeight: 3400 },
+  { kind: 'live', id: 'live-strefa', index: '06', label: '/strefa-pacjenta', shortLabel: 'Strefa Pacjenta', category: 'Pacjent', url: '/strefa-pacjenta', defaultHeight: 3200 },
+  { kind: 'live', id: 'live-calmheal', index: '07', label: '/prowadzenie-gojenia', shortLabel: 'Bezpieczne gojenie', category: 'Aplikacja', url: '/prowadzenie-gojenia', defaultHeight: 3600 },
+  { kind: 'live', id: 'live-rezerwacja', index: '08', label: '/rezerwacja', shortLabel: 'Rezerwacja', category: 'Rezerwacja', url: '/rezerwacja', defaultHeight: 2600 },
+  { kind: 'live', id: 'live-cennik', index: '09', label: '/cennik', shortLabel: 'Zapłać online', category: 'Sklep & Ceny', url: '/cennik', defaultHeight: 3400 },
+  { kind: 'live', id: 'live-lekarze', index: '10', label: '/lekarze', shortLabel: 'Lekarze', category: 'Zespół', url: '/lekarze', defaultHeight: 3000 },
   { kind: 'live', id: 'live-faq', index: '11', label: '/faq', shortLabel: 'FAQ', category: 'Pomoc', url: '/faq', defaultHeight: 2800 },
-  { kind: 'live', id: 'live-kontakt', index: '12', label: '/kontakt', shortLabel: 'Kontakt', category: 'Rezerwacja', url: '/kontakt', defaultHeight: 2800 },
+  { kind: 'live', id: 'live-kontakt', index: '12', label: '/kontakt', shortLabel: 'Kontakt', category: 'Kontakt', url: '/kontakt', defaultHeight: 2800 },
+];
+
+const LIVE_SPECIALTY_SCREENS: LiveScreenSpec[] = [
+  { kind: 'live', id: 'rez-prokto', index: '01', label: '/rezerwacja/proktologia', shortLabel: 'Rez. Proktologia', category: 'Rezerwacja', url: '/rezerwacja/proktologia', defaultHeight: 3200 },
+  { kind: 'live', id: 'rez-flebo', index: '02', label: '/rezerwacja/flebologia', shortLabel: 'Rez. Flebologia', category: 'Rezerwacja', url: '/rezerwacja/flebologia', defaultHeight: 3200 },
+  { kind: 'live', id: 'rez-chirurgia', index: '03', label: '/rezerwacja/chirurgia-ogolna', shortLabel: 'Rez. Chirurgia', category: 'Rezerwacja', url: '/rezerwacja/chirurgia-ogolna', defaultHeight: 3200 },
+  { kind: 'live', id: 'rez-estetyka', index: '04', label: '/rezerwacja/medycyna-estetyczna', shortLabel: 'Rez. Estetyka', category: 'Rezerwacja', url: '/rezerwacja/medycyna-estetyczna', defaultHeight: 3200 },
+  { kind: 'live', id: 'blog-prokto', index: '05', label: '/blog/proktologia', shortLabel: 'Blog Proktologia', category: 'Edukacja', url: '/blog/proktologia', defaultHeight: 2800 },
+  { kind: 'live', id: 'blog-flebo', index: '06', label: '/blog/flebologia', shortLabel: 'Blog Flebologia', category: 'Edukacja', url: '/blog/flebologia', defaultHeight: 2800 },
+  { kind: 'live', id: 'blog-chirurgia', index: '07', label: '/blog/chirurgia-ogolna', shortLabel: 'Blog Chirurgia', category: 'Edukacja', url: '/blog/chirurgia-ogolna', defaultHeight: 2800 },
+  { kind: 'live', id: 'blog-estetyka', index: '08', label: '/blog/medycyna-estetyczna', shortLabel: 'Blog Estetyka', category: 'Edukacja', url: '/blog/medycyna-estetyczna', defaultHeight: 2800 },
+  { kind: 'live', id: 'live-dziennik', index: '09', label: '/proktologia/dziennik-objawow', shortLabel: 'Dziennik objawów', category: 'Aplikacja', url: '/proktologia/dziennik-objawow', defaultHeight: 2600 },
+  { kind: 'live', id: 'live-objawy', index: '10', label: '/proktologia/objawy', shortLabel: 'Objawy', category: 'Aplikacja', url: '/proktologia/objawy', defaultHeight: 2800 },
+  { kind: 'live', id: 'live-pilne', index: '11', label: '/proktologia/pilne-objawy', shortLabel: 'Pilne objawy', category: 'Alarmowe', url: '/proktologia/pilne-objawy', defaultHeight: 2000 },
+  { kind: 'live', id: 'live-chirurgia-zabieg', index: '12', label: '/chirurgia/wrastajacy-paznokiec', shortLabel: 'Zabieg Chirurgia', category: 'Podstrona zabiegu', url: '/chirurgia/wrastajacy-paznokiec', defaultHeight: 2400 },
 ];
 
 const LIVE_LP_SCREENS: LiveScreenSpec[] = [
@@ -102,13 +120,15 @@ const LIVE_LP_SCREENS: LiveScreenSpec[] = [
   { kind: 'live', id: 'lp-estetyka', index: '04', label: '/lp/medycyna-estetyczna', shortLabel: 'LP Estetyka', category: 'Landing Page', url: '/lp/medycyna-estetyczna', defaultHeight: 3600 },
   { kind: 'live', id: 'live-klinika', index: '05', label: '/klinika', shortLabel: 'O klinice', category: 'Marka', url: '/klinika', defaultHeight: 3400 },
   { kind: 'live', id: 'live-ewizyty', index: '06', label: '/e-wizyty', shortLabel: 'Teleporady', category: 'Online', url: '/e-wizyty', defaultHeight: 3000 },
-  { kind: 'live', id: 'live-rezerwacja', index: '07', label: '/rezerwacja', shortLabel: 'Rezerwacja', category: 'Rezerwacja', url: '/rezerwacja', defaultHeight: 2800 },
-  { kind: 'live', id: 'live-strefa', index: '08', label: '/strefa-pacjenta', shortLabel: 'Strefa Pacjenta', category: 'Pacjent', url: '/strefa-pacjenta', defaultHeight: 3000 },
-  { kind: 'live', id: 'live-blog', index: '09', label: '/blog', shortLabel: 'Blog / Wiedza', category: 'Edukacja', url: '/blog', defaultHeight: 3000 },
-  { kind: 'live', id: 'live-technologie', index: '10', label: '/technologie', shortLabel: 'Technologie', category: 'Sprzęt', url: '/technologie', defaultHeight: 3000 },
+  { kind: 'live', id: 'live-blog', index: '07', label: '/blog', shortLabel: 'Blog / Wiedza', category: 'Edukacja', url: '/blog', defaultHeight: 3000 },
+  { kind: 'live', id: 'live-technologie', index: '08', label: '/technologie', shortLabel: 'Technologie', category: 'Sprzęt', url: '/technologie', defaultHeight: 3000 },
 ];
 
-const LIVE_ALL_SCREENS: LiveScreenSpec[] = [...LIVE_CORE_SCREENS, ...LIVE_LP_SCREENS].map((s, i) => ({
+const LIVE_ALL_SCREENS: LiveScreenSpec[] = [
+  ...LIVE_CORE_SCREENS,
+  ...LIVE_SPECIALTY_SCREENS,
+  ...LIVE_LP_SCREENS,
+].map((s, i) => ({
   ...s,
   index: String(i + 1).padStart(2, '0'),
 }));
@@ -131,13 +151,14 @@ const MOCKUP_SCREENS: MockupScreenSpec[] = [
 const RealCapturedArtboard = React.memo(function RealCapturedArtboard({
   screen,
   entry,
-  cacheBust,
+  versionTag,
 }: {
   screen: LiveScreenSpec;
   entry?: CaptureManifestEntry;
-  cacheBust: number;
+  versionTag: string;
 }) {
-  const src = `${entry?.src || `/visual-sitemap-captures/${screen.id}.jpg`}${cacheBust ? `?v=${cacheBust}` : ''}`;
+  const baseSrc = entry?.src || `/visual-sitemap-captures/${screen.id}.webp`;
+  const src = versionTag ? `${baseSrc}?v=${encodeURIComponent(versionTag)}` : baseSrc;
   const height = entry?.height || screen.defaultHeight;
 
   return (
@@ -151,8 +172,10 @@ const RealCapturedArtboard = React.memo(function RealCapturedArtboard({
         alt={`Rzeczywisty ekran ${screen.label}`}
         width={1280}
         height={height}
-        decoding="async"
+        loading="eager"
+        decoding="sync"
         draggable={false}
+        style={{ imageRendering: '-webkit-optimize-contrast' }}
         className="block w-[1280px] h-auto select-none pointer-events-none"
       />
     </div>
@@ -163,14 +186,14 @@ const ScreensRow = React.memo(function ScreensRow({
   screens,
   tool,
   manifest,
-  cacheBust,
+  versionTag,
   didMoveRef,
   onOpenPreview,
 }: {
   screens: ScreenSpec[];
   tool: 'pan' | 'interact';
   manifest: CaptureManifest;
-  cacheBust: number;
+  versionTag: string;
   didMoveRef: React.MutableRefObject<boolean>;
   onOpenPreview: (idx: number) => void;
 }) {
@@ -180,7 +203,7 @@ const ScreensRow = React.memo(function ScreensRow({
         <div
           key={screen.id}
           className="flex shrink-0 flex-col"
-          style={{ width: `${ARTBOARD_WIDTH}px`, contain: 'layout style paint' }}
+          style={{ width: `${ARTBOARD_WIDTH}px` }}
         >
           {/* FIGMA-STYLE LIGHT-GRAY URL LABEL ABOVE EACH ARTBOARD */}
           <div className="mb-5 flex items-center justify-between gap-4 px-1">
@@ -192,7 +215,7 @@ const ScreensRow = React.memo(function ScreensRow({
                 {screen.label}
               </span>
               <span className="rounded-full border border-white/15 bg-[#2A2A2A] px-3 py-0.5 text-[14px] font-medium text-[#9A9A9A]">
-                {screen.category} · 1280 px
+                {screen.category} · 2× Retina
               </span>
               {screen.kind === 'live' && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-0.5 text-[13px] font-semibold text-emerald-300">
@@ -249,7 +272,7 @@ const ScreensRow = React.memo(function ScreensRow({
               <RealCapturedArtboard
                 screen={screen}
                 entry={manifest.screens[screen.id]}
-                cacheBust={cacheBust}
+                versionTag={versionTag}
               />
             ) : (
               <div className={tool === 'pan' ? 'pointer-events-none select-none' : 'select-text'}>
@@ -268,7 +291,7 @@ export default function VisualSitemapCanvas() {
   const contentRef = useRef<HTMLDivElement>(null);
   const zoomLabelRef = useRef<HTMLSpanElement>(null);
 
-  const transformRef = useRef<{ x: number; y: number; scale: number }>({ x: 24, y: 24, scale: 0.08 });
+  const transformRef = useRef<{ x: number; y: number; scale: number }>({ x: 24, y: 20, scale: 0.34 });
   const rafRef = useRef<number | null>(null);
 
   const [group, setGroup] = useState<CanvasGroupId>('live-core');
@@ -289,10 +312,31 @@ export default function VisualSitemapCanvas() {
 
   const screens: ScreenSpec[] = useMemo(() => {
     if (group === 'live-core') return LIVE_CORE_SCREENS;
+    if (group === 'live-specialties') return LIVE_SPECIALTY_SCREENS;
     if (group === 'live-lp') return LIVE_LP_SCREENS;
     if (group === 'live-all') return LIVE_ALL_SCREENS;
     return MOCKUP_SCREENS;
   }, [group]);
+
+  const versionTag = useMemo(() => {
+    if (cacheBust) return String(cacheBust);
+    return manifest.capturedAt || '';
+  }, [cacheBust, manifest.capturedAt]);
+
+  const capturedLabel = useMemo(() => {
+    if (!manifest.capturedAt) return null;
+    try {
+      const d = new Date(manifest.capturedAt);
+      return d.toLocaleString('pl-PL', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    } catch {
+      return null;
+    }
+  }, [manifest.capturedAt]);
 
   const totalContentWidth = useMemo(
     () => screens.length * ARTBOARD_WIDTH + (screens.length - 1) * ARTBOARD_GAP + CANVAS_PAD_X * 2,
@@ -335,9 +379,9 @@ export default function VisualSitemapCanvas() {
     }
   }, [capturing]);
 
-  const clampScale = (s: number) => Math.min(1.5, Math.max(0.035, s));
+  const clampScale = (s: number) => Math.min(2.0, Math.max(0.05, s));
 
-  // Direct DOM transform update via rAF — ZERO React re-renders during drag/zoom (locked 60fps)
+  // Direct DOM transform update via rAF using crisp 2D translate+scale (avoids blurry low-res 3D GPU bitmap caching)
   const applyTransform = useCallback((x: number, y: number, scale: number) => {
     transformRef.current = { x, y, scale };
     if (rafRef.current !== null) return;
@@ -345,12 +389,12 @@ export default function VisualSitemapCanvas() {
       rafRef.current = null;
       const t = transformRef.current;
       if (contentRef.current) {
-        contentRef.current.style.transform = `translate3d(${t.x}px, ${t.y}px, 0) scale(${t.scale})`;
+        contentRef.current.style.transform = `translate(${Math.round(t.x)}px, ${Math.round(t.y)}px) scale(${t.scale})`;
       }
       if (viewportRef.current) {
         const grid = Math.max(14, 32 * t.scale);
         viewportRef.current.style.backgroundSize = `${grid}px ${grid}px`;
-        viewportRef.current.style.backgroundPosition = `${t.x}px ${t.y}px`;
+        viewportRef.current.style.backgroundPosition = `${Math.round(t.x)}px ${Math.round(t.y)}px`;
       }
       if (zoomLabelRef.current) {
         zoomLabelRef.current.textContent = `${Math.round(t.scale * 100)}%`;
@@ -387,6 +431,17 @@ export default function VisualSitemapCanvas() {
     [zoomAtPoint]
   );
 
+  // Default crisp readable view: fits ~3 full screens side-by-side at ~32-38% so headings & UI are sharp right away
+  const fitReadable = useCallback(() => {
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const vw = vp.clientWidth;
+    const visibleBoards = vw >= 1500 ? 3.2 : vw >= 1100 ? 2.6 : 1.8;
+    const targetWidth = visibleBoards * ARTBOARD_WIDTH + (visibleBoards - 1) * ARTBOARD_GAP + CANVAS_PAD_X;
+    const nextScale = clampScale(Math.max(0.28, Math.min(0.42, vw / targetWidth)));
+    applyTransform(20 - CANVAS_PAD_X * nextScale * 0.5, 16 - CANVAS_PAD_Y * nextScale * 0.5, nextScale);
+  }, [applyTransform]);
+
   const fitToScreen = useCallback(() => {
     const vp = viewportRef.current;
     if (!vp) return;
@@ -395,14 +450,14 @@ export default function VisualSitemapCanvas() {
     const margin = 48;
     const sx = (vw - margin) / totalContentWidth;
     const sy = (vh - margin) / 4800;
-    const nextScale = clampScale(Math.min(sx, sy, 0.22));
+    const nextScale = clampScale(Math.min(sx, sy, 0.25));
     const offsetX = Math.max(16, (vw - totalContentWidth * nextScale) / 2);
     const offsetY = 20;
     applyTransform(offsetX, offsetY, nextScale);
   }, [applyTransform, totalContentWidth]);
 
   const focusArtboard = useCallback(
-    (idx: number, targetScale = 0.56) => {
+    (idx: number, targetScale = 0.78) => {
       const vp = viewportRef.current;
       if (!vp) return;
       const vw = vp.clientWidth;
@@ -418,12 +473,12 @@ export default function VisualSitemapCanvas() {
     setPreviewIdx(idx);
   }, []);
 
-  // Auto-fit on mount and group switch
+  // Open in crisp readable zoom on mount and group switch
   useEffect(() => {
     setPreviewIdx(null);
-    const timer = window.setTimeout(() => fitToScreen(), 50);
+    const timer = window.setTimeout(() => fitReadable(), 50);
     return () => window.clearTimeout(timer);
-  }, [fitToScreen, group]);
+  }, [fitReadable, group]);
 
   // Lock body scroll when 1:1 full-scale preview is open
   useEffect(() => {
@@ -549,7 +604,20 @@ export default function VisualSitemapCanvas() {
               }`}
             >
               <span className="h-2 w-2 rounded-full bg-emerald-300" />
-              bmclinic.co: Główne (12)
+              Główne ({LIVE_CORE_SCREENS.length})
+            </button>
+            <button
+              type="button"
+              data-bm-no-3d="true"
+              onClick={() => setGroup('live-specialties')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                group === 'live-specialties'
+                  ? 'bg-emerald-600 text-white'
+                  : 'text-[#B3B3B3] hover:text-white'
+              }`}
+            >
+              <span className="h-2 w-2 rounded-full bg-emerald-300" />
+              Rezerwacje, Sklepy &amp; Blog ({LIVE_SPECIALTY_SCREENS.length})
             </button>
             <button
               type="button"
@@ -562,7 +630,7 @@ export default function VisualSitemapCanvas() {
               }`}
             >
               <span className="h-2 w-2 rounded-full bg-emerald-300" />
-              LP &amp; Pacjent (10)
+              LP &amp; Klinika ({LIVE_LP_SCREENS.length})
             </button>
             <button
               type="button"
@@ -574,7 +642,7 @@ export default function VisualSitemapCanvas() {
                   : 'text-[#B3B3B3] hover:text-white'
               }`}
             >
-              Wszystkie (22)
+              Wszystkie ({LIVE_ALL_SCREENS.length})
             </button>
             <button
               type="button"
@@ -598,12 +666,17 @@ export default function VisualSitemapCanvas() {
               data-bm-no-3d="true"
               disabled={capturing}
               onClick={handleRecaptureLive}
-              title="Przechwyć świeże zrzuty wszystkich 22 rzeczywistych podstron bmclinic.co"
+              title={`Przechwyć świeże zrzuty 2× Retina wszystkich ${LIVE_ALL_SCREENS.length} rzeczywistych podstron bmclinic.co`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#1F1F1F] px-2.5 py-1 text-[11px] font-semibold text-[#D4D4D4] hover:border-[#DFC6A7]/60 hover:text-white disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 text-[#DFC6A7] ${capturing ? 'animate-spin' : ''}`} />
-              {capturing ? 'Przechwytuję 22 ekrany…' : 'Odśwież zrzuty'}
+              {capturing ? `Przechwytuję ${LIVE_ALL_SCREENS.length} ekranów…` : 'Odśwież zrzuty 2×'}
             </button>
+          )}
+          {capturedLabel && group !== 'mockups' && (
+            <span className="hidden 2xl:inline-flex items-center gap-1 rounded-md border border-emerald-400/25 bg-emerald-500/10 px-2 py-1 font-mono text-[10px] text-emerald-300">
+              2× Retina · {capturedLabel}
+            </span>
           )}
           {captureError && (
             <span className="text-[11px] font-semibold text-rose-300">{captureError}</span>
@@ -672,7 +745,7 @@ export default function VisualSitemapCanvas() {
               ref={zoomLabelRef}
               className="min-w-[44px] text-center font-mono text-[11.5px] font-bold text-white"
             >
-              7%
+              34%
             </span>
             <button
               type="button"
@@ -688,17 +761,26 @@ export default function VisualSitemapCanvas() {
           <button
             type="button"
             data-bm-no-3d="true"
-            onClick={fitToScreen}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#333333] px-3 py-1.5 text-[11.5px] font-semibold text-white hover:bg-[#404040]"
+            onClick={fitReadable}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-emerald-600/20 px-3 py-1.5 text-[11.5px] font-semibold text-emerald-200 hover:bg-emerald-600/35"
           >
-            <Maximize2 className="h-3.5 w-3.5 text-[#DFC6A7]" />
-            Dopasuj do ekranu
+            Czytelny widok
           </button>
 
           <button
             type="button"
             data-bm-no-3d="true"
-            onClick={() => focusArtboard(0, 0.85)}
+            onClick={fitToScreen}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#333333] px-3 py-1.5 text-[11.5px] font-semibold text-white hover:bg-[#404040]"
+          >
+            <Maximize2 className="h-3.5 w-3.5 text-[#DFC6A7]" />
+            Cały rząd
+          </button>
+
+          <button
+            type="button"
+            data-bm-no-3d="true"
+            onClick={() => focusArtboard(0, 1.0)}
             className="rounded-lg border border-white/15 bg-[#2D2D2D] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#D4D4D4] hover:bg-[#3A3A3A]"
           >
             1:1
@@ -716,7 +798,7 @@ export default function VisualSitemapCanvas() {
             key={s.id}
             type="button"
             data-bm-no-3d="true"
-            onClick={() => focusArtboard(idx, 0.56)}
+            onClick={() => focusArtboard(idx, 0.78)}
             className="shrink-0 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-[#2C2C2C] px-2.5 py-1 text-[11px] font-medium text-[#D4D4D4] hover:border-[#DFC6A7]/60 hover:text-white transition"
           >
             <span className="font-mono text-[10px] text-[#DFC6A7]">{s.index}</span>
@@ -742,23 +824,22 @@ export default function VisualSitemapCanvas() {
           backgroundPosition: '24px 24px',
         }}
       >
-        {/* TRANSFORMED LAYER */}
+        {/* TRANSFORMED LAYER (2D transform without willChange prevents blurry GPU bitmap scaling) */}
         <div
           ref={contentRef}
           style={{
-            transform: 'translate3d(24px, 24px, 0) scale(0.07)',
+            transform: 'translate(20px, 16px) scale(0.34)',
             transformOrigin: '0 0',
             width: totalContentWidth,
             padding: `${CANVAS_PAD_Y}px ${CANVAS_PAD_X}px`,
-            willChange: 'transform',
           }}
         >
-          {/* SINGLE HORIZONTAL ROW ALIGNED TO TOP EDGE (ZERO-LAG 60FPS) */}
+          {/* SINGLE HORIZONTAL ROW ALIGNED TO TOP EDGE */}
           <ScreensRow
             screens={screens}
             tool={tool}
             manifest={manifest}
-            cacheBust={cacheBust}
+            versionTag={versionTag}
             didMoveRef={didMoveRef}
             onOpenPreview={handleOpenPreview}
           />

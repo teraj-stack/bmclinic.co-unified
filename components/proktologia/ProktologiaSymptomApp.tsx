@@ -114,11 +114,11 @@ const SYMPTOMS: SymptomData[] = [
       'Pojawił się nagle i jest bolesny',
       'Miękki fałd skórny utrudniający higienę',
       'Wysuwa się przy wypróżnieniu',
-      'Wyczuwalna drobna zmiana skórna / brodawka',
+      'Wyczuwalna drobna zmiana skórna/brodawka',
     ],
     recommendedAction: 'Konsultacja proktologiczna z kwalifikacją do laserowego usunięcia guzka lub brodawki',
     protocolHref: '/uslugi/proktologia/laserowe-leczenie-hemoroidow',
-    protocolLabel: 'Laserowe usuwanie guzka / brodawki',
+    protocolLabel: 'Laserowe usuwanie guzka/brodawki',
     icon: 'circle',
   },
   {

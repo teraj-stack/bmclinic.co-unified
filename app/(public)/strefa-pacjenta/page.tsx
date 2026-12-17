@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Activity, ArrowRight, Calendar, ShieldCheck } from 'lucide-react';
+import { Activity, ArrowRight, Calendar } from 'lucide-react';
 import { getPatientSession } from '@/lib/patientSession';
 import { ensurePatientAccountForSession } from '@/lib/patientZoneStore';
 import WiedzaMcmlClient from '@/components/wiedza/WiedzaMcmlClient';
@@ -54,15 +54,8 @@ export default async function StrefaPacjentaPage() {
                 className="strefa-cobalt-cta inline-flex items-center gap-2 font-bold no-underline"
               >
                 <Activity className="h-4 w-4" />
-                <span>Otwórz aplikację gojenia</span>
+                <span>Otwórz aplikację bezpieczne gojenie</span>
                 <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/akceleracja-gojenia"
-                className="strefa-pearl-pill inline-flex items-center gap-2 font-semibold no-underline"
-              >
-                <ShieldCheck className="h-4 w-4 text-blue-600" />
-                <span>Protokół 15 dni</span>
               </Link>
               <Link
                 href="/rezerwacja?serviceId=srv-kontrola-po-zabiegu-proktologicznym"

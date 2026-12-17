@@ -124,7 +124,7 @@ export default async function RezerwacjaPage({
             <div>
               <div className="text-sm font-bold text-white">Wolisz rezerwację telefoniczną?</div>
               <div className="text-xs text-slate-300">
-                Rejestracja BM Clinic: poniedziałek – piątek, 8:00 – 20:00
+                Rejestracja BM Clinic: poniedziałek–piątek, 8:00–20:00
               </div>
             </div>
           </div>

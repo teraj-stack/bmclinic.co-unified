@@ -66,9 +66,9 @@ const THEMATIC_ZONES: Array<{
   {
     id: 'estetyka',
     number: '04',
-    title: 'Laseroterapia & Gojenie',
-    subtitle: 'Akceleracja gojenia 15 dni, bezpieczne lasery, artykuły i FAQ',
-    href: '/akceleracja-gojenia',
+    title: 'Medycyna Estetyczna & Lasery',
+    subtitle: 'Bezpieczne lasery, zabiegi estetyczne, artykuły i FAQ',
+    href: '/medycyna-estetyczna',
   },
 ];
 
@@ -261,18 +261,6 @@ const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
 
   // Strefa 4: Laseroterapia, Gojenie i Ogólne Materiały Pacjenta
   {
-    id: 'akceleracja-gojenia',
-    zone: 'estetyka',
-    type: 'zalecenia',
-    badge: 'Laseroterapia · Protokół 15 dni',
-    title: 'Protokół Akceleracji Gojenia (LED, HBOT, HOCl)',
-    desc: 'Interaktywna checklista pacjenta dzień po dniu od doby zero do czternastej doby po laseroterapii.',
-    href: '/akceleracja-gojenia',
-    externalMcml: false,
-    specialtyHref: '/akceleracja-gojenia',
-    specialtyLabel: 'Checklista Gojenia',
-  },
-  {
     id: 'edukacja-wizyta',
     zone: 'estetyka',
     type: 'edukacja',
@@ -323,7 +311,7 @@ const CONSENT_FORMS: Array<{
   { zone: 'estetyka', code: 'E01', title: 'Laseroterapia skóry (Tulowy 1927 nm / Er:Glass / PicoKing / Nd:YAG / Carbon Peel)', href: '/dokumenty/zgody/E01_zgoda_BM_Clinic.docx' },
   { zone: 'estetyka', code: 'E02', title: 'Radiofrekwencja mikroigłowa (Virtue RF) i lifting HIFU (SMAS)', href: '/dokumenty/zgody/E02_zgoda_BM_Clinic.docx' },
   { zone: 'estetyka', code: 'E03', title: 'Terapia IPL, fotobiomodulacja LED i Zimna Plazma Atmosferyczna (CAP)', href: '/dokumenty/zgody/E03_zgoda_BM_Clinic.docx' },
-  { zone: 'estetyka', code: 'E04', title: 'Neuromodulacja toksyną botulinową (estetyka / bruksizm / nadpotliwość)', href: '/dokumenty/zgody/E04_zgoda_BM_Clinic.docx' },
+  { zone: 'estetyka', code: 'E04', title: 'Neuromodulacja toksyną botulinową (estetyka/bruksizm/nadpotliwość)', href: '/dokumenty/zgody/E04_zgoda_BM_Clinic.docx' },
   { zone: 'estetyka', code: 'E05', title: 'Mezoterapia igłowa, biostymulatory tkankowe i wypełniacze (kwas hialuronowy)', href: '/dokumenty/zgody/E05_zgoda_BM_Clinic.docx' },
   { zone: 'estetyka', code: 'E06', title: 'Modelowanie sylwetki i stymulacja HIFEM + EMS + RF (RenaSculpt)', href: '/dokumenty/zgody/E06_zgoda_BM_Clinic.docx' },
 ];
@@ -429,13 +417,6 @@ export default function WiedzaMcmlClient() {
             <Link href={`/faq?dziedzina=${zone === 'estetyka' ? 'medycyna-estetyczna' : zone}`} className="strefa-pearl-pill rounded-[15px] px-5 py-3 font-semibold">
               <HelpCircle className="inline h-3.5 w-3.5 mr-1 text-[#2563eb]" />
               FAQ Pacjenta
-            </Link>
-            <Link
-              href="/akceleracja-gojenia"
-              className="strefa-pearl-pill rounded-[15px] px-5 py-3 font-semibold"
-            >
-              <ShieldCheck className="inline h-3.5 w-3.5 mr-1 text-[#2563eb]" />
-              Checklista Gojenia 15 dni
             </Link>
           </div>
         </div>

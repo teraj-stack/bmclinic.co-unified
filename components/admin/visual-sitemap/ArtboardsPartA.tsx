@@ -71,7 +71,7 @@ export function HomeArtboard() {
             </h1>
             <p className="max-w-xl text-[16px] leading-relaxed text-[#D8E1EC]">
               Łączymy wiedzę lekarzy specjalistów, 11 certyfikowanych systemów laserowych oraz spokojną,
-              dyskretna opiekę pozabiegową Bezpieczne gojenie. Naturalne rezultaty oparte na diagnostyce, bez pośpiechu.
+              dyskretną opiekę pozabiegową Bezpieczne gojenie. Naturalne rezultaty oparte na diagnostyce, bez pośpiechu.
             </p>
             <div className="flex items-center gap-4 pt-2">
               <span
@@ -413,7 +413,7 @@ export function OKliniceArtboard() {
               desc: 'Autoklawy klasy B, jednorazowe narzędzia zabiegowe i pełna kontrola biologiczna każdego cyklu.',
             },
             {
-              title: 'EBM — Medycyna oparta na faktach',
+              title: 'Medycyna oparta na faktach',
               desc: 'Stosujemy wyłącznie protokoły potwierdzone badaniami klinicznymi i rekomendacjami towarzystw lekarskich.',
             },
             {

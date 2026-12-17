@@ -58,7 +58,7 @@ const REVIEWS: PatientReviewItem[] = [
     author: 'Magdalena Z.',
     specialty: 'Konsultacja proktologiczna',
     tag: 'proktologia',
-    text: 'Zero skrępowania, badanie w komfortowej pozycji i konkretny plan leczenia zachowawczego bez naciągania na niepotrzebne zabiegi. Zdecydowanie polecam dr Jana Bujoka.',
+    text: 'Zero skrępowania, badanie w komfortowej pozycji i konkretny plan leczenia zachowawczego bez naciągania na niepotrzebne zabiegi. Zdecydowanie polecam dr. Jana Bujoka.',
     source: 'Zweryfikowana opinia · ZnanyLekarz',
   },
 ];

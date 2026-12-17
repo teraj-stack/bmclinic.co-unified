@@ -71,7 +71,7 @@ export const EDUCATION_CARDS: EducationDifferentiationCard[] = [
     whatNext:
       'Nie kieruj się wyłącznie porą dnia — lekarz podczas wywiadu i badania oceni, czy przyczyna leży w układzie żylnym, czy wskazana jest konsultacja innej specjalności.',
     expandedDetails:
-      ' Niektóre leki (np. wybrani antagoniści wapnia stosowani w nadciśnieniu), choroba zwyrodnieniowa stawów kolanowych (torbiel Bakera) czy obrzęk tłuszczowy (lipedema) mogą naśladować objawy żylne.',
+      'Niektóre leki (np. wybrani antagoniści wapnia stosowani w nadciśnieniu), choroba zwyrodnieniowa stawów kolanowych (torbiel Bakera) czy obrzęk tłuszczowy (lipedema) mogą naśladować objawy żylne.',
     practicalNote:
       'Zabierz na wizytę pełną listę przyjmowanych na stałe leków — często stanowi ona kluczową wskazówkę w różnicowaniu obrzęków.',
     sourceAndDate: 'ESVS 2022 · Przegląd treści: 2026-12-06 (do akceptacji lekarskiej)',

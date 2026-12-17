@@ -149,9 +149,6 @@ export default function MedycynaEstetycznaPage() {
             <Link href="/bmclinics-ai" className="text-[#7c6142] hover:text-[#1d1b18] hover:underline">
               Portal BMClinics.ai →
             </Link>
-            <Link href="/akceleracja-gojenia" className="text-[#7c6142] hover:text-[#1d1b18] hover:underline">
-              Akceleracja gojenia →
-            </Link>
             <Link href="/mapa-strony" className="text-[#7c6142] hover:text-[#1d1b18] hover:underline">
               Mapa strony →
             </Link>
@@ -547,7 +544,7 @@ export default function MedycynaEstetycznaPage() {
               { code: 'E01', title: 'Laseroterapia skóry (Tulowy / PicoKing / Nd:YAG / Carbon Peel)', href: '/dokumenty/zgody/E01_zgoda_BM_Clinic.docx' },
               { code: 'E02', title: 'Radiofrekwencja mikroigłowa (Virtue RF) i lifting HIFU (SMAS)', href: '/dokumenty/zgody/E02_zgoda_BM_Clinic.docx' },
               { code: 'E03', title: 'Terapia IPL, fotobiomodulacja LED i Zimna Plazma (Fusion Plasma CAP)', href: '/dokumenty/zgody/E03_zgoda_BM_Clinic.docx' },
-              { code: 'E04', title: 'Neuromodulacja toksyną botulinową (mimika / bruksizm / nadpotliwość)', href: '/dokumenty/zgody/E04_zgoda_BM_Clinic.docx' },
+              { code: 'E04', title: 'Neuromodulacja toksyną botulinową (mimika/bruksizm/nadpotliwość)', href: '/dokumenty/zgody/E04_zgoda_BM_Clinic.docx' },
               { code: 'E05', title: 'Mezoterapia igłowa, biostymulatory i wypełniacze (kwas hialuronowy)', href: '/dokumenty/zgody/E05_zgoda_BM_Clinic.docx' },
               { code: 'E06', title: 'Modelowanie sylwetki HIFEM + EMS + RF (RenaSculpt)', href: '/dokumenty/zgody/E06_zgoda_BM_Clinic.docx' },
             ].map((item) => (

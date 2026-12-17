@@ -126,7 +126,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
   {
     code: 'P01',
     specialty: 'proktologia',
-    shortTitle: 'Badanie proktologiczne z anoskopią / rektoskopią',
+    shortTitle: 'Badanie proktologiczne z anoskopią/rektoskopią',
     fullTitle: 'P01 · Informacja i świadoma zgoda — Badanie proktologiczne z anoskopią',
     docxPath: '/dokumenty/zgody/P01_zgoda_BM_Clinic.docx',
     prepGuideHref: '/mcml/dla-pacjenta/proktolog-faq',
@@ -160,7 +160,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
     code: 'F02',
     specialty: 'flebologia',
     shortTitle: 'Skleroterapia żylaków i naczynek',
-    fullTitle: 'F02 · Informacja i świadoma zgoda — Skleroterapia piankowa / płynowa żył',
+    fullTitle: 'F02 · Informacja i świadoma zgoda — Skleroterapia piankowa/płynowa żył',
     docxPath: '/dokumenty/zgody/F02_zgoda_BM_Clinic.docx',
     prepGuideHref: '/mcml/leczenie/skleroterapia',
     prepGuideLabel: 'Zalecenia przed i po skleroterapii żył',
@@ -193,7 +193,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
     code: 'C01',
     specialty: 'chirurgia',
     shortTitle: 'Usunięcie zmiany skórnej lub podskórnej (znamię, kaszak, tłuszczak)',
-    fullTitle: 'C01 · Informacja i świadoma zgoda — Usunięcie zmiany skórnej / podskórnej',
+    fullTitle: 'C01 · Informacja i świadoma zgoda — Usunięcie zmiany skórnej/podskórnej',
     docxPath: '/dokumenty/zgody/C01_zgoda_BM_Clinic.docx',
     prepGuideHref: '/uslugi/chirurgia-ogolna',
     prepGuideLabel: 'Jak przygotować się do drobnego zabiegu chirurgicznego',
@@ -223,7 +223,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
   {
     code: 'C03',
     specialty: 'chirurgia',
-    shortTitle: 'Chirurgiczne opracowanie rany / drenaż',
+    shortTitle: 'Chirurgiczne opracowanie rany/drenaż',
     fullTitle: 'C03 · Informacja i świadoma zgoda — Chirurgiczne oczyszczenie i opracowanie rany',
     docxPath: '/dokumenty/zgody/C03_zgoda_BM_Clinic.docx',
     prepGuideHref: '/lp/chirurgia-ogolna#zabiegi-chirurgiczne',
@@ -260,7 +260,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
     docxPath: '/dokumenty/zgody/E01_zgoda_BM_Clinic.docx',
     prepGuideHref: '/medycyna-estetyczna',
     prepGuideLabel: 'Przygotowanie skóry przed zabiegiem laserowym',
-    healingHref: '/akceleracja-gojenia',
+    healingHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
     defaultDurationNote: 'Znieczulenie kremem miejscowym · kwalifikacja fototypu skóry',
     preOpBullets: [
       'Odstaw retinoidy miejscowe, kwasy złuszczające i samoopalacze na 7–14 dni przed zabiegiem.',
@@ -276,7 +276,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
     docxPath: '/dokumenty/zgody/E02_zgoda_BM_Clinic.docx',
     prepGuideHref: '/medycyna-estetyczna',
     prepGuideLabel: 'Wskazówki przed zabiegiem Virtue RF / HIFU',
-    healingHref: '/akceleracja-gojenia',
+    healingHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
     defaultDurationNote: 'Komfortowe znieczulenie miejscowe · sterylny jednorazowy kartridż',
     preOpBullets: [
       'Zadbaj o intensywne nawodnienie organizmu przez 2 dni przed zabiegiem (wspiera przebudowę kolagenu).',
@@ -291,7 +291,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
     docxPath: '/dokumenty/zgody/E03_zgoda_BM_Clinic.docx',
     prepGuideHref: '/medycyna-estetyczna',
     prepGuideLabel: 'Przygotowanie do terapii świetlnej IPL i plazmy',
-    healingHref: '/akceleracja-gojenia',
+    healingHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
     defaultDurationNote: 'Procedura nieinwazyjna · bez okresu rekonwalescencji',
     preOpBullets: [
       'Unikaj opalania i preparatów fotouczulających przed wizytą.',
@@ -306,7 +306,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
     docxPath: '/dokumenty/zgody/E04_zgoda_BM_Clinic.docx',
     prepGuideHref: '/medycyna-estetyczna',
     prepGuideLabel: 'Zalecenia przed i po podaniu toksyny botulinowej',
-    healingHref: '/akceleracja-gojenia',
+    healingHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
     defaultDurationNote: 'Zabieg lekarski ok. 20 minut · precyzyjna kwalifikacja mimiki',
     preOpBullets: [
       'Przez 24 godziny przed zabiegiem unikaj alkoholu oraz — o ile nie zostały zalecone przez lekarza — leków nasilających zasinienia.',
@@ -321,7 +321,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
     docxPath: '/dokumenty/zgody/E05_zgoda_BM_Clinic.docx',
     prepGuideHref: '/medycyna-estetyczna',
     prepGuideLabel: 'Przygotowanie do biostymulacji i mezoterapii',
-    healingHref: '/akceleracja-gojenia',
+    healingHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
     defaultDurationNote: 'Znieczulenie kremem · certyfikowane preparaty medyczne',
     preOpBullets: [
       'Wypij minimum 2 litry wody w dniu poprzedzającym zabieg oraz w dniu wizyty.',
@@ -336,7 +336,7 @@ export const CONSENT_DOCUMENTS: ConsentDocumentDef[] = [
     docxPath: '/dokumenty/zgody/E06_zgoda_BM_Clinic.docx',
     prepGuideHref: '/renasculpt',
     prepGuideLabel: 'Jak przygotować się do sesji RenaSculpt',
-    healingHref: '/akceleracja-gojenia',
+    healingHref: '/prowadzenie-gojenia?dzial=medycyna-estetyczna',
     defaultDurationNote: 'Sesja 30 minut bez znieczulenia i bez rekonwalescencji',
     preOpBullets: [
       'Zdejmij biżuterię i metalowe elementy z okolicy zabiegowej przed sesją.',
@@ -664,7 +664,7 @@ export function buildPreOpProcedureEmail(input: PreOpEmailRenderInput) {
           dr Jan Bujok, Pani Milenka oraz Zespół BM Clinic
         </div>
         <div style="margin-bottom:12px;">
-          BM Clinic · ul. Targowa 44, Warszawa · Poniedziałek – Piątek 8:00 – 20:00
+          BM Clinic · ul. Targowa 44, Warszawa · Poniedziałek–piątek 8:00–20:00
         </div>
         <div>
           <a href="tel:+48510432361" style="display:inline-block;margin:0 8px 6px 0;padding:8px 14px;border-radius:999px;border:1px solid ${p.boxBorder};background:${p.cardBg};color:${p.bodyText};text-decoration:none;font-weight:700;font-size:12px;">

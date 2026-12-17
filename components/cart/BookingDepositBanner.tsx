@@ -40,7 +40,7 @@ export default function BookingDepositBanner() {
           <p className="text-xs text-slate-300 leading-relaxed">
             Przedpłata <strong className="text-white">50,00 zł</strong> została dodana do koszyka (pozycji w koszyku:{' '}
             <strong className="text-white">{items.reduce((s, i) => s + i.quantity, 0)}</strong>, razem:{' '}
-            <strong className="text-[#f0cf7b]">{totalPln} zł</strong>). Opłać ją teraz lub dobierz poniżej preparaty / zabiegi.
+            <strong className="text-[#f0cf7b]">{totalPln} zł</strong>). Opłać ją teraz lub dobierz poniżej preparaty/zabiegi.
           </p>
         </div>
       </div>

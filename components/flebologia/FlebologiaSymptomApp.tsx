@@ -34,7 +34,7 @@ const FLEBO_SYMPTOMS: FleboSymptom[] = [
       'Zanim zamkniemy widoczne naczynka laserem CLaCS lub skleroterapią, wykonujemy badanie USG Duplex Doppler, aby efekt był trwały i naczynka nie wracały w tym samym miejscu.',
     clarifierQuestion: 'Gdzie widoczne są naczynka?',
     clarifierOptions: [
-      'Drobne czerwone lub fioletowe pajączki na udach / łydkach',
+      'Drobne czerwone lub fioletowe pajączki na udach/łydkach',
       'Zielonkawe żyły siatkowate pod skórą',
       'Wyraźne, wypukłe żylaki',
       'Naczynka wokół kostek i na stopach',
@@ -115,7 +115,7 @@ const FLEBO_SYMPTOMS: FleboSymptom[] = [
       'Profilaktyka przed ciążą, lotem lub operacją',
       'Kontrola po wcześniejszym leczeniu żylaków',
     ],
-    recommendedAction: 'Indywidualna konsultacja flebologiczna z dr Janem Bujokiem',
+    recommendedAction: 'Indywidualna konsultacja flebologiczna z dr. Janem Bujokiem',
     protocolHref: '/uslugi/zylaki-naczynka/konsultacja-fleboologiczna',
     protocolLabel: 'Konsultacja flebologiczna',
     icon: 'other',

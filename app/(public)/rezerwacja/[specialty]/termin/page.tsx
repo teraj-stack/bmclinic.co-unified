@@ -151,7 +151,7 @@ export default async function SpecialtyTerminPage({
                 Wolisz rezerwację telefoniczną?
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Rejestracja BM Clinic pomoże dobrać dogodny termin ({cfg.shortLabel}) od poniedziałku do piątku w godzinach 8:00 – 20:00.
+                Rejestracja BM Clinic pomoże dobrać dogodny termin ({cfg.shortLabel}) od poniedziałku do piątku w godzinach 8:00–20:00.
               </p>
               <a
                 href="tel:+48510432361"

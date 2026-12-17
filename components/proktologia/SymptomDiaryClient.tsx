@@ -141,13 +141,13 @@ export default function SymptomDiaryClient() {
       lines.push(`• Czynniki nasilające: ${triggers.join('; ')}`);
     }
     if (history.length > 0) {
-      lines.push(`• Dotychczasowe leczenie / leki: ${history.join('; ')}`);
+      lines.push(`• Dotychczasowe leczenie/leki: ${history.join('; ')}`);
     }
     if (redFlags.length > 0) {
       lines.push(`• OBJAWY ALARMOWE: ${redFlags.join('; ')}`);
     }
     if (extraNote.trim()) {
-      lines.push(`• Dodatkowe pytania / uwagi do lekarza: ${extraNote.trim()}`);
+      lines.push(`• Dodatkowe pytania/uwagi do lekarza: ${extraNote.trim()}`);
     }
     return lines.join('\n');
   }, [selectedSymptoms, duration, painLevel, triggers, history, redFlags, extraNote]);
@@ -169,8 +169,7 @@ export default function SymptomDiaryClient() {
       if (res.status === 401) {
         setIsLoggedIn(false);
         setPendingSyncAfterLogin(true);
-        setSaveFeedback('Zaloguj się 1-klikiem SMS, aby zapisać podsumowanie na swoim profilu pacjenta.');
-        window.dispatchEvent(new CustomEvent('bm-open-patient-sms-login'));
+        setSaveFeedback('Zaloguj się w Strefie Pacjenta (/strefa-pacjenta), aby zapisać podsumowanie na swoim profilu.');
         return;
       }
       if (!res.ok || !data.ok) {

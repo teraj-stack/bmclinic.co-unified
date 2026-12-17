@@ -658,7 +658,7 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
                   ) : (
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-[#46536e] mb-1.5">
-                        Twój login / pseudonim, telefon lub e-mail *
+                        Twój login/pseudonim, telefon lub e-mail *
                       </label>
                       <div className="relative">
                         <LogIn className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748b]" />

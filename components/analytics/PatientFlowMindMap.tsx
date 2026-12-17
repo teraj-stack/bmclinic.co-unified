@@ -243,7 +243,6 @@ const FLOW_NODES: MindNodeDef[] = [
       { href: '/strefa-pacjenta', label: '/strefa-pacjenta' },
       { href: '/pacjent', label: '/pacjent' },
       { href: '/prowadzenie-gojenia', label: '/prowadzenie-gojenia' },
-      { href: '/akceleracja-gojenia', label: '/akceleracja-gojenia' },
       { href: '/dokumenty-przed-zabiegiem', label: '/dokumenty-przed-zabiegiem' },
     ],
     uxHint: 'Centralny węzeł zaufania: łączy Blog → Strefa Pacjenta oraz Sklep ↔ Strefa Pacjenta, a dalej prowadzi do Cennika (26 usług) lub bezpośrednio do Rezerwacji.',

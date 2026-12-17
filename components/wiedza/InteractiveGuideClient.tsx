@@ -219,8 +219,7 @@ export default function InteractiveGuideClient({
         if (res.status === 401) {
           setIsLoggedIn(false);
           setPendingSyncAfterLogin(true);
-          setSaveMessage('Zaloguj się 1-klikiem SMS, aby zapisać ten przewodnik na swoim profilu pacjenta.');
-          window.dispatchEvent(new CustomEvent('bm-open-patient-sms-login'));
+          setSaveMessage('Zaloguj się w Strefie Pacjenta (/strefa-pacjenta), aby zapisać ten przewodnik na swoim profilu.');
           return false;
         }
         if (!res.ok || !data.ok) {
