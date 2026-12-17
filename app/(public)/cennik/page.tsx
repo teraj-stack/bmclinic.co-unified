@@ -21,7 +21,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Zapłać online — Cennik Zabiegów i Konsultacji',
+  title: 'Zapłać online',
   description:
     'Jeden cennik zabiegów i płatności online BM Clinic — proktologia, żylaki i naczynka, chirurgia ogólna oraz zestawy pozabiegowe CML. Rezerwuj termin lub kup online przez Przelewy24.',
 };
@@ -109,7 +109,7 @@ export default async function CennikPage() {
                   Sklep &amp; Cennik · Rezerwacja · Płatności Przelewy24
                 </span>
                 <h1 className="mt-2 font-[family-name:var(--font-fraunces)] text-3xl font-bold sm:text-4xl lg:text-5xl text-[#f7eedb]">
-                  Zapłać online &amp; Cennik Zabiegów
+                  Zapłać online
                 </h1>
                 <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed">
                   Jeden aktualny cennik dla całej kliniki. Wybierz zabieg na karuzeli poniżej lub z pełnych sekcji specjalizacji, aby od razu zarezerwować termin u specjalisty albo opłacić procedurę online (ważność przez 3 miesiące).
@@ -156,7 +156,7 @@ export default async function CennikPage() {
               <img
                 src="/brand/shop/bujok-prestige-reception.webp"
                 alt="Bujok Medical — Prestige Clinical Care"
-                className="w-full h-auto object-contain transition duration-500 group-hover:scale-[1.02]"
+                className="w-full h-auto object-contain will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
               />
             </a>
           </div>
@@ -277,7 +277,7 @@ export default async function CennikPage() {
                           <img
                             src={plaqueSrc}
                             alt={s.name}
-                            className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
+                            className="h-full w-full object-cover object-center will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                             loading="lazy"
                           />
                           <div

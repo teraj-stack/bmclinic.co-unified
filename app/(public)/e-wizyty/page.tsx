@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getDoctorsCatalog } from '@/lib/servicesCatalog';
 import TeleporadaBookingForm from '@/components/booking/TeleporadaBookingForm';
-import BioelectricWaitingRoomBadge from '@/components/pacjent/BioelectricWaitingRoomBadge';
 import { PhoneCall, ShieldCheck, Clock, FileCheck2, ArrowRight, MapPin } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -80,9 +79,6 @@ export default async function EWizytyPage() {
               <p className="text-sm sm:text-base text-[#dce3e3] leading-relaxed">
                 Wybierz specjalizację (Proktologia, Flebologia, Chirurgia ogólna, Medycyna estetyczna lub kontynuacja leczenia) i dogodną godzinę. Lekarz zadzwoni bezpośrednio na Twój numer — spokojnie, dyskretnie i bez instalowania aplikacji.
               </p>
-              <div className="pt-1 flex flex-wrap items-center gap-3">
-                <BioelectricWaitingRoomBadge variant="icon" />
-              </div>
             </div>
 
             <div className="flex flex-wrap gap-3 shrink-0">

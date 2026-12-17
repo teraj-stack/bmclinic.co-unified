@@ -3412,3 +3412,20 @@ header a[href="#umow-konsultacje"]:not([data-bm-plain]) {
     max-height: calc(100svh - 64px);
   }
 }
+
+/* Globalne spowolnienie powiększenia wszystkich miniatur (1:1 ze stroną główną i Drzewem Myśli) */
+img[class*="group-hover:scale"],
+img[class*="hover:scale"] {
+  will-change: transform;
+  backface-visibility: hidden;
+  transition-property: transform, filter !important;
+  transition-duration: 1350ms, 180ms !important;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  img[class*="group-hover:scale"],
+  img[class*="hover:scale"] {
+    transition: none !important;
+    transform: none !important;
+  }
+}

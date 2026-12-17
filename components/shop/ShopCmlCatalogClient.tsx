@@ -5,9 +5,14 @@ import Link from 'next/link';
 import { Package, Search, Boxes, AlertCircle, ShoppingBag } from 'lucide-react';
 import type { ShopInventoryProduct } from '@/lib/shopInventoryStore';
 import { useCart } from '@/components/cart/CartProvider';
+import {
+  resolveSpecialtyFromServiceId,
+  type SpecialtySlug,
+} from '@/lib/specialtyBookingConfig';
 
 interface Props {
   initialProducts: ShopInventoryProduct[];
+  lockedSpecialty?: SpecialtySlug;
 }
 
 const CATEGORY_PLAQUES: Record<string, string> = {
@@ -19,19 +24,53 @@ const CATEGORY_PLAQUES: Record<string, string> = {
   skincare: '/brand/shop/plaque-estetyka-twarz.webp',
 };
 
-const CATEGORIES = [
-  { id: 'all', label: 'Wszystkie' },
-  { id: 'services', label: 'E-Konsultacje' },
-  { id: 'packages', label: 'Pakiety Zabiegowe' },
-  { id: 'post_op', label: 'Po Zabiegach' },
-  { id: 'hygiene', label: 'Higiena' },
-  { id: 'supplements', label: 'Suplementy & Błonnik' },
-  { id: 'skincare', label: 'Dermokosmetyki' },
+const SPECIALTY_TABS: Array<{ id: SpecialtySlug; label: string }> = [
+  { id: 'proktologia', label: 'Proktologia' },
+  { id: 'flebologia', label: 'Flebologia · Żylaki' },
+  { id: 'chirurgia-ogolna', label: 'Chirurgia ogólna' },
+  { id: 'medycyna-estetyczna', label: 'Medycyna estetyczna' },
 ];
 
-export default function ShopCmlCatalogClient({ initialProducts }: Props) {
+function classifyCmlProductSpecialty(p: ShopInventoryProduct): SpecialtySlug {
+  const hay = `${p.id} ${p.name} ${p.description}`.toLowerCase();
+  if (
+    hay.includes('flebolog') ||
+    hay.includes('doppler') ||
+    hay.includes('evla') ||
+    hay.includes('zylak') ||
+    hay.includes('naczyn') ||
+    hay.includes('pończoch') ||
+    hay.includes('veincalm') ||
+    hay.includes('skleroterap')
+  ) {
+    return 'flebologia';
+  }
+  if (
+    hay.includes('estetycz') ||
+    hay.includes('virtue') ||
+    hay.includes('picoking') ||
+    hay.includes('analizą skóry') ||
+    p.category === 'skincare'
+  ) {
+    return 'medycyna-estetyczna';
+  }
+  if (
+    hay.includes('chirurg') ||
+    hay.includes('znamion') ||
+    hay.includes('scarfix') ||
+    hay.includes('blizn') ||
+    hay.includes('ran') ||
+    p.category === 'hygiene'
+  ) {
+    return 'chirurgia-ogolna';
+  }
+  return resolveSpecialtyFromServiceId(p.id, `${p.name} ${p.description}`);
+}
+
+export default function ShopCmlCatalogClient({ initialProducts, lockedSpecialty }: Props) {
   const [products] = useState<ShopInventoryProduct[]>(initialProducts);
-  const [category, setCategory] = useState('all');
+  const [specialty, setSpecialty] = useState<SpecialtySlug>(lockedSpecialty ?? 'proktologia');
+  const activeSpecialty: SpecialtySlug = lockedSpecialty ?? specialty;
   const [search, setSearch] = useState('');
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
   const { addItem } = useCart();
@@ -39,15 +78,15 @@ export default function ShopCmlCatalogClient({ initialProducts }: Props) {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return products.filter((p) => {
-      const catOk = category === 'all' || p.category === category;
+      const specOk = classifyCmlProductSpecialty(p) === activeSpecialty;
       const qOk =
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.sku.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q);
-      return catOk && qOk;
+      return specOk && qOk;
     });
-  }, [products, category, search]);
+  }, [products, activeSpecialty, search]);
 
   const handleAdd = (p: ShopInventoryProduct) => {
     if (p.stock <= 0) return;
@@ -55,6 +94,7 @@ export default function ShopCmlCatalogClient({ initialProducts }: Props) {
       serviceId: p.id,
       name: `${p.name} (${p.sku})`,
       priceGrosze: p.price * 100,
+      specialty: classifyCmlProductSpecialty(p),
     });
     setJustAddedId(p.id);
     setTimeout(() => setJustAddedId((cur) => (cur === p.id ? null : cur)), 1800);
@@ -83,22 +123,28 @@ export default function ShopCmlCatalogClient({ initialProducts }: Props) {
 
       {/* Filters */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-1.5">
-          {CATEGORIES.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setCategory(c.id)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                category === c.id
-                  ? 'shop-gold-cta font-bold'
-                  : 'shop-alu-btn'
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
+        {!lockedSpecialty ? (
+          <div className="flex flex-wrap gap-1.5">
+            {SPECIALTY_TABS.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setSpecialty(c.id)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  activeSpecialty === c.id
+                    ? 'shop-gold-cta font-bold'
+                    : 'shop-alu-btn'
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <span className="inline-flex w-fit items-center rounded-full border border-[#d4af37]/40 bg-[#d4af37]/12 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f0cf7b]">
+            {SPECIALTY_TABS.find((t) => t.id === lockedSpecialty)?.label}
+          </span>
+        )}
 
         <div className="relative w-full sm:w-64">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />

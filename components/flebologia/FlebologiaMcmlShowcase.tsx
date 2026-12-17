@@ -49,8 +49,8 @@ const FLEBO_METHODS: FleboMethod[] = [
     mcmlMethodHref: '/mcml/leczenie/evlt',
     prepHref: '/mcml/dla-pacjenta/przygotowanie-evlt',
     postHref: '/mcml/dla-pacjenta/zalecenia-po-evlt',
-    pdfHref: '/mcml/ebooks/EVLT-Infografika.pdf',
-    pdfLabel: 'Infografika EVLT (PDF)',
+    pdfHref: '/przewodniki/evlt-laserowe-leczenie-zylakow',
+    pdfLabel: 'Interaktywny schemat EVLT →',
   },
   {
     id: 'clacs',
@@ -69,8 +69,8 @@ const FLEBO_METHODS: FleboMethod[] = [
     mcmlMethodHref: '/mcml/leczenie/clacs',
     prepHref: '/mcml/dla-pacjenta/przygotowanie-clacs',
     postHref: '/mcml/dla-pacjenta/zalecenia-po-clacs',
-    pdfHref: '/mcml/ebooks/CLaCS-Pajaczki-Przewodnik.pdf',
-    pdfLabel: 'Przewodnik CLaCS (PDF)',
+    pdfHref: '/przewodniki/clacs-pajaczki-naczyniowe',
+    pdfLabel: 'Interaktywny przewodnik CLaCS →',
   },
   {
     id: 'skleroterapia',
@@ -115,12 +115,12 @@ const FLEBO_METHODS: FleboMethod[] = [
       'Indywidualny plan dbania o krążenie i zapobiegania nawrotom',
     ],
     indication: 'Rekonwalescencja po EVLT / CLaCS oraz przewlekłe uczucie ciężkich nóg.',
-    recovery: 'Codzienna karta ćwiczeń (PDF) oraz kontrola USG Doppler według zaleceń lekarza.',
+    recovery: 'Interaktywny zestaw ćwiczeń oraz kontrola USG Doppler według zaleceń lekarza.',
     mcmlMethodHref: '/mcml/leczenie/fototerapia',
     prepHref: '/mcml/dla-pacjenta/profilaktyka-zylakow',
     postHref: '/mcml/dla-pacjenta/pielegnacja-nog',
-    pdfHref: '/mcml/cwiczenia-profilaktyka-zylakow.pdf',
-    pdfLabel: 'Ćwiczenia profilaktyczne (PDF)',
+    pdfHref: '/przewodniki/cwiczenia-profilaktyka-zylakow',
+    pdfLabel: 'Interaktywne ćwiczenia profilaktyczne →',
   },
 ];
 
@@ -339,11 +339,9 @@ export default function FlebologiaMcmlShowcase() {
                 {active.pdfHref && active.pdfLabel && (
                   <a
                     href={active.pdfHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="flebo-pill-btn"
                   >
-                    <Download className="h-3.5 w-3.5 text-[#2d3069]" />
+                    <Sparkles className="h-3.5 w-3.5 text-[#2d3069]" />
                     {active.pdfLabel}
                   </a>
                 )}

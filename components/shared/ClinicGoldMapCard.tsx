@@ -33,7 +33,7 @@ export default function ClinicGoldMapCard({
           alt="Mapa dojazdu ze złotą pinezką 3D — BM Clinic, ul. Targowa 44, Warszawa"
           width={1200}
           height={680}
-          className={`w-full object-cover transition-transform duration-700 group-hover:scale-[1.025] ${
+          className={`w-full object-cover will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
             compact ? 'h-60 sm:h-68' : 'h-72 sm:h-96'
           }`}
         />

@@ -543,30 +543,26 @@ export default function PatientMaterialsWorkspace({
               </div>
             )}
 
-            {/* PDF Downloads & Specialty CTA */}
+            {/* Interactive Guides & Specialty CTA */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
               <div className="flex flex-wrap gap-2">
                 {activeMaterial.pdfHref && (
-                  <a
+                  <Link
                     href={activeMaterial.pdfHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl strefa-cobalt-cta px-4 py-2.5 text-xs font-semibold text-white  transition"
+                    className="inline-flex items-center gap-2 rounded-xl strefa-cobalt-cta px-4 py-2.5 text-xs font-semibold text-white transition"
                   >
-                    <Download className="h-3.5 w-3.5 text-white" />
-                    {activeMaterial.pdfLabel || 'Pobierz materiał PDF'}
-                  </a>
+                    <ArrowRight className="h-3.5 w-3.5 text-white" />
+                    {activeMaterial.pdfLabel || 'Otwórz interaktywny przewodnik'}
+                  </Link>
                 )}
                 {activeMaterial.secondaryPdfHref && (
-                  <a
+                  <Link
                     href={activeMaterial.secondaryPdfHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl strefa-pearl-pill px-4 py-2.5 text-xs font-semibold transition"
                   >
-                    <Download className="h-3.5 w-3.5 text-[#2563eb]" />
-                    {activeMaterial.secondaryPdfLabel || 'Dodatkowy PDF'}
-                  </a>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#2563eb]" />
+                    {activeMaterial.secondaryPdfLabel || 'Dodatkowy przewodnik'}
+                  </Link>
                 )}
               </div>
 

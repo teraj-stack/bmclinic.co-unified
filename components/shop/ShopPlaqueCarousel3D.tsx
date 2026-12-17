@@ -6,13 +6,32 @@ import { Calendar, Check, ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-
 import type { CatalogService } from '@/lib/servicesCatalog';
 import type { ShopInventoryProduct } from '@/lib/shopInventoryStore';
 import { useCart } from '@/components/cart/CartProvider';
+import {
+  SPECIALTY_CONFIGS,
+  type SpecialtySlug,
+} from '@/lib/specialtyBookingConfig';
 
 interface Props {
   services: CatalogService[];
   cmlInventory: ShopInventoryProduct[];
+  lockedSpecialty?: SpecialtySlug;
 }
 
-type FilterId = 'all' | 'proktologia' | 'zylaki-naczynka' | 'chirurgia-ogolna' | 'esthetics-cml';
+type FilterId = 'proktologia' | 'zylaki-naczynka' | 'chirurgia-ogolna' | 'esthetics-cml';
+
+function specialtyToFilterId(spec: SpecialtySlug): FilterId {
+  if (spec === 'proktologia') return 'proktologia';
+  if (spec === 'flebologia') return 'zylaki-naczynka';
+  if (spec === 'chirurgia-ogolna') return 'chirurgia-ogolna';
+  return 'esthetics-cml';
+}
+
+function filterIdToSpecialty(filterId: FilterId): SpecialtySlug {
+  if (filterId === 'proktologia') return 'proktologia';
+  if (filterId === 'zylaki-naczynka') return 'flebologia';
+  if (filterId === 'chirurgia-ogolna') return 'chirurgia-ogolna';
+  return 'medycyna-estetyczna';
+}
 
 interface CarouselSlide {
   id: string;
@@ -20,7 +39,7 @@ interface CarouselSlide {
   title: string;
   subtitle: string;
   categoryLabel: string;
-  filterKey: Exclude<FilterId, 'all'>;
+  filterKey: FilterId;
   pricePln: number;
   pricePrefix?: string;
   priceGrosze: number;
@@ -32,11 +51,10 @@ interface CarouselSlide {
 }
 
 const FILTER_TABS: Array<{ id: FilterId; label: string }> = [
-  { id: 'all', label: 'Wszystkie' },
   { id: 'proktologia', label: 'Proktologia' },
   { id: 'zylaki-naczynka', label: 'Flebologia · Żylaki' },
   { id: 'chirurgia-ogolna', label: 'Chirurgia ogólna' },
-  { id: 'esthetics-cml', label: 'Estetyka & Pakiety' },
+  { id: 'esthetics-cml', label: 'Medycyna estetyczna' },
 ];
 
 function resolveServicePlaque(service: CatalogService): string {
@@ -172,8 +190,11 @@ function getCardTransform(
   };
 }
 
-export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) {
-  const [filter, setFilter] = useState<FilterId>('all');
+export default function ShopPlaqueCarousel3D({ services, cmlInventory, lockedSpecialty }: Props) {
+  const [filter, setFilter] = useState<FilterId>(() =>
+    lockedSpecialty ? specialtyToFilterId(lockedSpecialty) : 'proktologia'
+  );
+  const effectiveFilter: FilterId = lockedSpecialty ? specialtyToFilterId(lockedSpecialty) : filter;
   const [activeIndex, setActiveIndex] = useState(0);
   const [addedId, setAddedId] = useState<string | null>(null);
   const [compactViewport, setCompactViewport] = useState(false);
@@ -196,25 +217,45 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
   }, []);
 
   const allSlides = useMemo<CarouselSlide[]>(() => {
-    const serviceSlides: CarouselSlide[] = services.map((s) => {
+    const filteredServices = lockedSpecialty
+      ? services.filter(
+          (s) =>
+            s.id !== 'srv-anoskopia' &&
+            s.id !== 'srv-rektoskopia' &&
+            s.id !== 'srv-usg-doppler-zyl-konczyn'
+        )
+      : services;
+
+    const serviceSlides: CarouselSlide[] = filteredServices.map((s) => {
       const isEWizyta = s.slug.startsWith('e-wizyta-');
+      const filterKey: FilterId =
+        s.categorySlug === 'proktologia'
+          ? 'proktologia'
+          : s.categorySlug === 'zylaki-naczynka'
+            ? 'zylaki-naczynka'
+            : s.categorySlug === 'medycyna-estetyczna'
+              ? 'esthetics-cml'
+              : 'chirurgia-ogolna';
+      const slideSpecialty = filterIdToSpecialty(filterKey);
+      const displayTitle =
+        s.id === 'srv-konsultacja-proktologiczna'
+          ? 'Wizyta proktologiczna'
+          : s.id === 'srv-konsultacja-flebologiczna'
+            ? 'Wizyta flebologiczna'
+            : s.id === 'srv-konsultacja-chirurgiczna'
+              ? 'Wizyta chirurgiczna'
+              : s.name;
       return {
         id: s.id,
         cartServiceId: s.id,
-        title: s.name,
+        title: displayTitle,
         subtitle: s.seoSummary,
         categoryLabel: resolveCategoryBadge(s.categorySlug),
-        filterKey:
-          s.categorySlug === 'proktologia'
-            ? 'proktologia'
-            : s.categorySlug === 'zylaki-naczynka'
-              ? 'zylaki-naczynka'
-              : s.categorySlug === 'medycyna-estetyczna'
-                ? 'esthetics-cml'
-                : 'chirurgia-ogolna',
+        filterKey,
         pricePln: Math.round(s.priceGrosze / 100),
         pricePrefix:
           isEWizyta ||
+          s.slug.startsWith('konsultacja-') ||
           s.slug.startsWith('laserowe-leczenie-') ||
           s.slug === 'leczenie-szczeliny-odbytu-toksyna-botulinowa'
             ? undefined
@@ -222,11 +263,36 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
         priceGrosze: s.priceGrosze,
         metaBadge: isEWizyta ? `📞 Telefon · ${s.durationMin} min` : `${s.durationMin} min`,
         plaqueImg: resolveServicePlaque(s),
-        bookingHref: isEWizyta ? `/e-wizyty?usluga=${s.slug}` : `/rezerwacja?serviceId=${s.id}`,
-        detailHref: isEWizyta ? `/e-wizyty?usluga=${s.slug}` : `/uslugi/${s.categorySlug}/${s.slug}`,
+        bookingHref: `/rezerwacja/${slideSpecialty}/termin?serviceId=${encodeURIComponent(s.id)}`,
+        detailHref: isEWizyta ? `/rezerwacja/${slideSpecialty}/termin?serviceId=${encodeURIComponent(s.id)}` : `/uslugi/${s.categorySlug}/${s.slug}`,
         ctaReserveLabel: isEWizyta ? 'Umów e-wizytę' : 'Umów wizytę',
       };
     });
+
+    const estetykaExtras: CarouselSlide[] = (
+      SPECIALTY_CONFIGS['medycyna-estetyczna'].extraShopItems ?? []
+    )
+      .filter((ex) => !services.some((s) => s.id === ex.id))
+      .map((ex) => ({
+        id: ex.id,
+        cartServiceId: ex.id,
+        title: ex.name,
+        subtitle: ex.seoSummary,
+        categoryLabel: 'Medycyna estetyczna',
+        filterKey: 'esthetics-cml' as const,
+        pricePln: Math.round(ex.priceGrosze / 100),
+        pricePrefix: 'od',
+        priceGrosze: ex.priceGrosze,
+        metaBadge: `${ex.durationMin} min`,
+        plaqueImg: '/brand/shop/plaque-estetyka-twarz.webp',
+        bookingHref: `/rezerwacja/medycyna-estetyczna/termin?serviceId=${encodeURIComponent(ex.id)}`,
+        detailHref: '/medycyna-estetyczna',
+        ctaReserveLabel: 'Umów wizytę',
+      }));
+
+    if (lockedSpecialty) {
+      return [...serviceSlides, ...estetykaExtras];
+    }
 
     const featuredProducts: CarouselSlide[] = cmlInventory
       .filter((p) => p.category === 'packages' || p.category === 'services' || p.category === 'skincare')
@@ -236,6 +302,14 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
         const isPhlebology = haystack.includes('flebolog') || haystack.includes('doppler');
         const isProcto = haystack.includes('proktolog') || haystack.includes('anoskop') || haystack.includes('lhp');
         const isSurgery = haystack.includes('chirurg') || haystack.includes('znamion') || haystack.includes('blizn');
+        const filterKey: FilterId = isProcto
+          ? 'proktologia'
+          : isPhlebology
+            ? 'zylaki-naczynka'
+            : isSurgery
+              ? 'chirurgia-ogolna'
+              : 'esthetics-cml';
+        const slideSpecialty = filterIdToSpecialty(filterKey);
         return {
           id: `sku-${p.id}`,
           cartServiceId: p.id,
@@ -247,36 +321,24 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
               ? 'Flebologia · Pakiet'
               : isSurgery
                 ? 'Chirurgia · Pakiet'
-                : 'Estetyka & Protect',
-          filterKey: isProcto
-            ? 'proktologia'
-            : isPhlebology
-              ? 'zylaki-naczynka'
-              : isSurgery
-                ? 'chirurgia-ogolna'
-                : 'esthetics-cml',
+                : 'Medycyna estetyczna · Pakiet',
+          filterKey,
           pricePln: p.price,
           priceGrosze: p.price * 100,
           metaBadge: p.sku,
           plaqueImg: resolveProductPlaque(p),
-          bookingHref: isProcto
-            ? '/rezerwacja?serviceId=srv-konsultacja-proktologiczna'
-            : isPhlebology
-              ? '/rezerwacja?serviceId=srv-konsultacja-flebologiczna'
-              : isSurgery
-                ? '/rezerwacja?serviceId=srv-konsultacja-chirurgiczna'
-                : '/rezerwacja',
+          bookingHref: `/rezerwacja/${slideSpecialty}/termin`,
           detailHref: '#cml-katalog',
           ctaReserveLabel: 'Umów wizytę',
         };
       });
 
-    return [...serviceSlides, ...featuredProducts];
-  }, [services, cmlInventory]);
+    return [...serviceSlides, ...estetykaExtras, ...featuredProducts];
+  }, [services, cmlInventory, lockedSpecialty]);
 
   const slides = useMemo(
-    () => (filter === 'all' ? allSlides : allSlides.filter((s) => s.filterKey === filter)),
-    [allSlides, filter],
+    () => allSlides.filter((s) => s.filterKey === effectiveFilter),
+    [allSlides, effectiveFilter],
   );
 
   const safeActive = slides.length > 0 ? activeIndex % slides.length : 0;
@@ -325,6 +387,7 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
       serviceId: slide.cartServiceId,
       name: slide.title,
       priceGrosze: slide.priceGrosze,
+      specialty: lockedSpecialty ?? filterIdToSpecialty(slide.filterKey),
     });
     setAddedId(slide.id);
     setTimeout(() => {
@@ -361,24 +424,32 @@ export default function ShopPlaqueCarousel3D({ services, cmlInventory }: Props) 
         </div>
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-2">
-        {FILTER_TABS.map((tab) => {
-          const isSelected = filter === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => handleSelectFilter(tab.id)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                isSelected ? 'shop-gold-cta font-bold' : 'shop-alu-btn text-slate-300'
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
+      {/* Category Filter Pills (ukryte, gdy karuzela jest dedykowana jednej specjalizacji) */}
+      {lockedSpecialty ? (
+        <div className="relative z-10 mt-5 flex justify-center">
+          <span className="rounded-full border border-[#d4af37]/45 bg-[#d4af37]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#f0cf7b]">
+            {SPECIALTY_CONFIGS[lockedSpecialty].label}
+          </span>
+        </div>
+      ) : (
+        <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-2">
+          {FILTER_TABS.map((tab) => {
+            const isSelected = effectiveFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleSelectFilter(tab.id)}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  isSelected ? 'shop-gold-cta font-bold' : 'shop-alu-btn text-slate-300'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Non-overlapping 3D Carousel Stage — touchscreen swipe, touchpad scroll, mouse drag & side-card click */}
       <div

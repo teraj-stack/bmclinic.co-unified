@@ -246,7 +246,7 @@ export default function ProktologiaSection1Symptoms() {
 
             <div className="prok-lp-cta-row">
               <Link
-                href="/rezerwacja?serviceId=srv-konsultacja-proktologiczna"
+                href="/rezerwacja/proktologia"
                 className="bm-consultation-btn prok-lp-cta-btn"
               >
                 <span>Umów wizytę</span>

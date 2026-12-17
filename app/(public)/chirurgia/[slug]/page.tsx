@@ -82,7 +82,7 @@ export default async function ChirurgiaProcedureSubpage({ params }: PageProps) {
 
             <div className="lg:col-span-4 flex flex-col gap-3">
               <Link
-                href={`/rezerwacja?serviceId=${item.bookingServiceId}`}
+                href="/rezerwacja/chirurgia-ogolna"
                 className="bm-consultation-btn"
               >
                 <span>Umów wizytę</span>

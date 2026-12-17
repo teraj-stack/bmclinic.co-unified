@@ -59,8 +59,8 @@ const PROK_METHODS: ProkMethod[] = [
     mcmlHref: '/mcml/leczenie/filac',
     prepHref: '/mcml/dla-pacjenta/przygotowanie-filac',
     postHref: '/mcml/dla-pacjenta/zalecenia-po-filac',
-    pdfHref: '/mcml/ebooks/FiLaC-Infografika.pdf',
-    pdfLabel: 'Infografika FiLaC (PDF)',
+    pdfHref: '/przewodniki/filac-przetoka-laser',
+    pdfLabel: 'Interaktywny schemat FiLaC →',
   },
   {
     id: 'torbiel-pilonidalna',
@@ -184,10 +184,10 @@ const PROK_WIEDZA_ITEMS = [
     href: '/mcml/dla-pacjenta/ebm-hemoroidy',
   },
   {
-    tag: 'Infografiki PDF',
-    title: 'FiLaC Infografika & FAQ (PDF)',
-    desc: 'Praktyczne poradniki i infografiki do pobrania lub przeczytania w domu.',
-    href: '/mcml/ebooks/FiLaC-Infografika.pdf',
+    tag: 'Interaktywny przewodnik',
+    title: 'FiLaC — Interaktywny Schemat & FAQ',
+    desc: 'Animowany schemat laserowego zamykania przetoki krok po kroku i interaktywna checklista.',
+    href: '/przewodniki/filac-przetoka-laser',
   },
 ];
 
@@ -344,8 +344,8 @@ export default function ProktologiaMcmlShowcase() {
                 </a>
               )}
               {active.pdfHref && active.pdfLabel && (
-                <a href={active.pdfHref} target="_blank" rel="noopener noreferrer" className="prok-glow-pill">
-                  <Download className="h-3.5 w-3.5" />
+                <a href={active.pdfHref} className="prok-glow-pill">
+                  <Sparkles className="h-3.5 w-3.5" />
                   <span>{active.pdfLabel}</span>
                 </a>
               )}

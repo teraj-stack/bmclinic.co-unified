@@ -1,5 +1,4 @@
 'use client';
-import BioelectricWaitingRoomBadge from '@/components/pacjent/BioelectricWaitingRoomBadge';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -382,16 +381,28 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
               <span>Zobacz zabiegi chirurgii</span>
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href="/bioelektryczna"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/35 bg-[#121926]/70 px-6 py-3.5 text-sm sm:text-base font-semibold text-white backdrop-blur-md transition hover:bg-[#1a2334]/85"
-            >
-              <Sparkles className="h-4 w-4 text-[#e7c667]" />
-              <span>Aplikacja Bioelektryczna</span>
-              <ExternalLink className="h-4 w-4 opacity-80" />
-            </a>
+            {embedded && (
+              <>
+                <a
+                  href="/bioelektryczna"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/35 bg-[#121926]/70 px-6 py-3.5 text-sm sm:text-base font-semibold text-white backdrop-blur-md transition hover:bg-[#1a2334]/85"
+                >
+                  <Sparkles className="h-4 w-4 text-[#e7c667]" />
+                  <span>Aplikacja Bioelektryczna</span>
+                  <ExternalLink className="h-4 w-4 opacity-80" />
+                </a>
+                <Link
+                  href="/relaks"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#ead9c0]/40 bg-[#121926]/65 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#f3e6d3] backdrop-blur-md transition hover:bg-[#1a2334]/85"
+                >
+                  <Sparkles className="h-4 w-4 text-[#e7c667]" />
+                  <span>Strefa Spokoju (Relaks)</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -423,7 +434,6 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
                   <span>Zobacz zabiegi</span>
                   <ArrowRight className="h-4 w-4 text-[#746359]" />
                 </a>
-                <BioelectricWaitingRoomBadge variant="icon" />
               </div>
             </div>
 

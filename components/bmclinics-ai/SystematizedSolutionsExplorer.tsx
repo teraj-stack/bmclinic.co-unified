@@ -453,7 +453,7 @@ export default function SystematizedSolutionsExplorer({ initialConcernSlug }: Pr
                   <img
                     src={item.imageSrc}
                     alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                   />
                 </div>
                 <div className="space-y-1.5">

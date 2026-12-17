@@ -1187,7 +1187,7 @@ export function LandingSection5Location({ variant }: { variant: LandingVariant }
                     alt="Mapa dojazdu do BM Clinic przy ul. Targowej 44 w Warszawie"
                     width={1200}
                     height={680}
-                    className="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-60 w-full object-cover will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                   />
                 </a>
                 <div className="flex items-center justify-between px-1.5 text-xs font-semibold text-[#e8dcc2]">

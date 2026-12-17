@@ -216,10 +216,9 @@ export default function SiteHeader() {
             href="/prowadzenie-gojenia"
             aria-current={isGojenieActive ? 'page' : undefined}
             className={`bm-site-action-btn is-healing${isGojenieActive ? ' is-active' : ''}`}
-            title="Aplikacja opieki pozabiegowej Milenki — CalmHeal (CH)"
+            title="Bezpieczne gojenie — aplikacja opieki pozabiegowej"
           >
-            <span aria-hidden="true">😊</span>
-            <span>CalmHeal (CH)</span>
+            <span>Bezpieczne gojenie</span>
           </Link>
 
           <Link
@@ -317,7 +316,7 @@ export default function SiteHeader() {
             <span>Strefa Pacjenta</span>
           </Link>
           <Link href="/prowadzenie-gojenia" onClick={() => setMobileMenuOpen(false)}>
-            😊 CalmHeal (CH) — Aplikacja gojenia
+            Bezpieczne gojenie
           </Link>
           <Link href="/sklep/koszyk" onClick={() => setMobileMenuOpen(false)}>
             Koszyk{totalItems > 0 ? ` (${totalItems})` : ''}

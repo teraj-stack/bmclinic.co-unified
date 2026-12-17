@@ -127,6 +127,14 @@ export default function MedycynaEstetycznaPage() {
               <span>Aplikacja Bioelektryczna</span>
               <ExternalLink className="h-4 w-4 opacity-80" />
             </a>
+            <Link
+              href="/relaks"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#e3c68a]/40 bg-[#10161e]/70 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#f3dfc2] backdrop-blur-md transition hover:bg-[#1a222e]/90"
+            >
+              <Sparkles className="h-4 w-4 text-[#e7c667]" />
+              <span>Strefa Spokoju (Relaks)</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -213,7 +221,7 @@ export default function MedycynaEstetycznaPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/rezerwacja"
+                href="/rezerwacja/medycyna-estetyczna"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#f4f4f1] backdrop-blur-sm transition hover:border-[#c9a45c]/60"
               >
                 <Calendar className="h-4 w-4 text-[#c9a45c]" />
@@ -257,7 +265,7 @@ export default function MedycynaEstetycznaPage() {
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  href="/rezerwacja"
+                  href="/rezerwacja/medycyna-estetyczna"
                   className="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-3 text-xs font-semibold shadow-md transition sm:text-sm"
                 >
                   <Calendar className="h-4 w-4" />
@@ -374,7 +382,7 @@ export default function MedycynaEstetycznaPage() {
                     <img
                       src={area.imageSrc}
                       alt={area.title}
-                      className="h-full w-full rounded-none object-cover sepia-[0.06] contrast-[1.02] transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-110"
+                      className="h-full w-full rounded-none object-cover sepia-[0.06] contrast-[1.02] will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
                     />
                   </div>
                   <div className="min-w-0">
@@ -470,7 +478,7 @@ export default function MedycynaEstetycznaPage() {
                   <img
                     src="/lp-assets/medycyna-estetyczna/ikona-skora.webp"
                     alt="Zimna Plazma He-Tech"
-                    className="h-full w-full rounded-none object-cover sepia-[0.06] transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-110"
+                    className="h-full w-full rounded-none object-cover sepia-[0.06] will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
                   />
                 </div>
                 <div>
@@ -500,7 +508,7 @@ export default function MedycynaEstetycznaPage() {
                   <img
                     src="/lp-assets/medycyna-estetyczna/ikona-bezpieczenstwo.webp"
                     alt="Kompendium Medycyny Estetycznej"
-                    className="h-full w-full rounded-none object-cover sepia-[0.06] transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-110"
+                    className="h-full w-full rounded-none object-cover sepia-[0.06] will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
                   />
                 </div>
                 <div>
@@ -585,7 +593,7 @@ export default function MedycynaEstetycznaPage() {
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
-              href="/rezerwacja"
+              href="/rezerwacja/medycyna-estetyczna"
               className="btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition"
             >
               <Calendar className="h-4 w-4" />

@@ -16,7 +16,6 @@ export interface AestheticTech {
 }
 
 const CATEGORIES = [
-  { id: 'wszystkie', label: 'Wszystkie (12)' },
   { id: 'twarz', label: 'Twarz i lifting' },
   { id: 'skóra', label: 'Skóra i lasery' },
   { id: 'modelowanie', label: 'Modelowanie i PBM' },
@@ -103,16 +102,13 @@ export default function AestheticTechnologiesClient({
 }: {
   technologies: AestheticTech[];
 }) {
-  const [activeCat, setActiveCat] = useState('wszystkie');
+  const [activeCat, setActiveCat] = useState('twarz');
   const [expanded, setExpanded] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<{ src: string; title: string; subtitle?: string } | null>(
     null,
   );
 
-  const filtered =
-    activeCat === 'wszystkie'
-      ? technologies
-      : technologies.filter((t) => t.category === activeCat);
+  const filtered = technologies.filter((t) => t.category === activeCat);
 
   return (
     <div id="katalog-technologii" className="space-y-6">
@@ -168,7 +164,7 @@ export default function AestheticTechnologiesClient({
                       height={800}
                       loading="lazy"
                       decoding="async"
-                      className="max-h-full max-w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-105"
+                      className="max-h-full max-w-full object-contain will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     />
                     {visual.deviceLabel && (
                       <span className="absolute bottom-2 left-2 border border-[#e4dacb] bg-white/95 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#5c4832]">
@@ -192,7 +188,7 @@ export default function AestheticTechnologiesClient({
                       height={128}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full rounded-none object-cover sepia-[0.06] contrast-[1.02] transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-110"
+                      className="h-full w-full rounded-none object-cover sepia-[0.06] contrast-[1.02] will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
                     />
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">

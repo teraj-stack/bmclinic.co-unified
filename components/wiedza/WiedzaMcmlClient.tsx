@@ -3,28 +3,29 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
+import { INTERACTIVE_GUIDES } from '@/lib/interactiveGuidesData';
 import {
   Activity,
   ArrowRight,
   ClipboardCheck,
   Download,
   ExternalLink,
-  FileText,
   HeartPulse,
   HelpCircle,
+  Layers,
   Search,
   ShieldCheck,
   Sparkles,
   Stethoscope,
 } from 'lucide-react';
 
-type WiedzaZone = 'all' | 'proktologia' | 'flebologia' | 'chirurgia' | 'estetyka';
-type WiedzaType = 'all' | 'edukacja' | 'przygotowanie' | 'zalecenia' | 'pdf';
+type WiedzaZone = 'proktologia' | 'flebologia' | 'chirurgia' | 'estetyka';
+type WiedzaType = 'przewodniki' | 'edukacja' | 'przygotowanie' | 'zalecenia';
 
 interface KnowledgeItem {
   id: string;
-  zone: Exclude<WiedzaZone, 'all'>;
-  type: Exclude<WiedzaType, 'all' | 'pdf'>;
+  zone: WiedzaZone;
+  type: Exclude<WiedzaType, 'przewodniki'>;
   badge: string;
   title: string;
   desc: string;
@@ -35,7 +36,7 @@ interface KnowledgeItem {
 }
 
 const THEMATIC_ZONES: Array<{
-  id: Exclude<WiedzaZone, 'all'>;
+  id: WiedzaZone;
   number: string;
   title: string;
   subtitle: string;
@@ -393,70 +394,8 @@ const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
   },
 ];
 
-const PDF_MATERIALS: Array<{
-  zone: Exclude<WiedzaZone, 'all'>;
-  title: string;
-  tag: string;
-  href: string;
-}> = [
-  {
-    zone: 'proktologia',
-    title: 'Powrót do Komfortu — Kompleksowy Przewodnik PDF',
-    tag: 'Proktologia · E-book PDF',
-    href: '/mcml/ebooks/Powrot-do-Komfortu-Przewodnik.pdf',
-  },
-  {
-    zone: 'flebologia',
-    title: 'CLaCS i Pajączki Naczyniowe — Przewodnik PDF',
-    tag: 'Flebologia · PDF',
-    href: '/mcml/ebooks/CLaCS-Pajaczki-Przewodnik.pdf',
-  },
-  {
-    zone: 'flebologia',
-    title: 'EVLT — Infografika Laserowego Leczenia Żylaków',
-    tag: 'Flebologia · PDF',
-    href: '/mcml/ebooks/EVLT-Infografika.pdf',
-  },
-  {
-    zone: 'flebologia',
-    title: 'Ćwiczenia i Profilaktyka Żylaków — Karta PDF',
-    tag: 'Flebologia · Profilaktyka',
-    href: '/mcml/cwiczenia-profilaktyka-zylakow.pdf',
-  },
-  {
-    zone: 'proktologia',
-    title: 'FiLaC — Infografika Laserowego Zamykania Przetok',
-    tag: 'Proktologia · PDF',
-    href: '/mcml/ebooks/FiLaC-Infografika.pdf',
-  },
-  {
-    zone: 'proktologia',
-    title: 'Hemoroidy — Lekarz Odpowiada (PDF)',
-    tag: 'Proktologia · FAQ PDF',
-    href: '/mcml/ebooks/Hemoroidy-Lekarz-Odpowiada.pdf',
-  },
-  {
-    zone: 'proktologia',
-    title: 'Hemoroidy od A do Z — Infografika Wizualna',
-    tag: 'Proktologia · Infografika',
-    href: '/mcml/ebooks/Hemoroidy-od-A-do-Z-Infografika.pdf',
-  },
-  {
-    zone: 'proktologia',
-    title: 'Checklista Profilaktyki Hemoroidów CML',
-    tag: 'Proktologia · Checklista EBM',
-    href: '/mcml/downloads/checklista-profilaktyka-hemoroidow-CML.pdf',
-  },
-  {
-    zone: 'proktologia',
-    title: 'Źródła Naukowe EBM — Profilaktyka Hemoroidów',
-    tag: 'Proktologia · Bibliografia EBM',
-    href: '/mcml/downloads/zrodla-EBM-profilaktyka-hemoroidow-CML.pdf',
-  },
-];
-
 const CONSENT_FORMS: Array<{
-  zone: Exclude<WiedzaZone, 'all'>;
+  zone: WiedzaZone;
   code: string;
   title: string;
   href: string;
@@ -486,26 +425,31 @@ const CONSENT_FORMS: Array<{
 ];
 
 const TYPE_TABS: Array<{ id: WiedzaType; label: string }> = [
-  { id: 'all', label: 'Wszystkie typy' },
+  { id: 'przewodniki', label: 'Interaktywne Przewodniki & Schematy' },
   { id: 'edukacja', label: 'Edukacja & Quizy' },
   { id: 'przygotowanie', label: 'Przygotowanie przed zabiegiem' },
   { id: 'zalecenia', label: 'Zalecenia po zabiegu' },
-  { id: 'pdf', label: 'E-booki & Checklisty PDF' },
 ];
 
 export default function WiedzaMcmlClient() {
-  const [zone, setZone] = useState<WiedzaZone>('all');
-  const [tab, setTab] = useState<WiedzaType>('all');
+  const [zone, setZone] = useState<WiedzaZone>('proktologia');
+  const [tab, setTab] = useState<WiedzaType>('przewodniki');
   const [query, setQuery] = useState('');
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewTitle, setPreviewTitle] = useState<string>('');
 
+  const blogZoneHref =
+    zone === 'estetyka'
+      ? '/blog/medycyna-estetyczna'
+      : zone === 'chirurgia'
+        ? '/blog/chirurgia-ogolna'
+        : `/blog/${zone}`;
+
   const filteredItems = useMemo(() => {
-    if (tab === 'pdf') return [];
     const q = query.trim().toLowerCase();
     return KNOWLEDGE_ITEMS.filter((item) => {
-      const zoneOk = zone === 'all' || item.zone === zone;
-      const typeOk = tab === 'all' || item.type === tab;
+      const zoneOk = item.zone === zone;
+      const typeOk = tab === 'przewodniki' ? true : item.type === tab;
       const qOk =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -515,11 +459,15 @@ export default function WiedzaMcmlClient() {
     });
   }, [zone, tab, query]);
 
-  const filteredPdfs = useMemo(() => {
+  const filteredGuides = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PDF_MATERIALS.filter((p) => {
-      const zoneOk = zone === 'all' || p.zone === zone;
-      const qOk = !q || p.title.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q);
+    return INTERACTIVE_GUIDES.filter((g) => {
+      const zoneOk = g.zone === zone;
+      const qOk =
+        !q ||
+        g.title.toLowerCase().includes(q) ||
+        g.tag.toLowerCase().includes(q) ||
+        g.subtitle.toLowerCase().includes(q);
       return zoneOk && qOk;
     });
   }, [zone, query]);
@@ -527,7 +475,7 @@ export default function WiedzaMcmlClient() {
   const filteredConsents = useMemo(() => {
     const q = query.trim().toLowerCase();
     return CONSENT_FORMS.filter((c) => {
-      if (zone !== 'all' && c.zone !== zone) return false;
+      if (c.zone !== zone) return false;
       if (!q) return true;
       return c.title.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
     });
@@ -547,10 +495,10 @@ export default function WiedzaMcmlClient() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2 text-xs">
-            <Link href="/blog" className="strefa-pearl-pill rounded-[15px] px-5 py-3 font-semibold">
+            <Link href={blogZoneHref} className="strefa-pearl-pill rounded-[15px] px-5 py-3 font-semibold">
               Artykuły i Blog Medyczny →
             </Link>
-            <Link href={zone === 'all' ? '/faq' : `/faq?dziedzina=${zone === 'estetyka' ? 'medycyna-estetyczna' : zone}`} className="strefa-pearl-pill rounded-[15px] px-5 py-3 font-semibold">
+            <Link href={`/faq?dziedzina=${zone === 'estetyka' ? 'medycyna-estetyczna' : zone}`} className="strefa-pearl-pill rounded-[15px] px-5 py-3 font-semibold">
               <HelpCircle className="inline h-3.5 w-3.5 mr-1 text-[#2563eb]" />
               FAQ Pacjenta
             </Link>
@@ -569,7 +517,7 @@ export default function WiedzaMcmlClient() {
             Wiedza, Edukacja i Materiały dla Pacjenta
           </h1>
           <p className="text-sm sm:text-base leading-relaxed text-[#46536e]">
-            Wybierz jedną z czterech wydzielonych stref tematycznych — Proktologię, Flebologię, Chirurgię Ogólną lub Laseroterapię i Gojenie — aby szybko przejść do materiałów, artykułów, testów oraz dokumentów PDF dopasowanych do Twojego leczenia.
+            Wybierz jedną z czterech wydzielonych stref tematycznych — Proktologię, Flebologię, Chirurgię Ogólną lub Laseroterapię i Gojenie — aby szybko przejść do interaktywnych przewodników ze schematami, artykułów, testów oraz dokumentów zgód dopasowanych do Twojego leczenia.
           </p>
         </div>
 
@@ -581,7 +529,7 @@ export default function WiedzaMcmlClient() {
               <button
                 key={z.id}
                 type="button"
-                onClick={() => setZone((prev) => (prev === z.id ? 'all' : z.id))}
+                onClick={() => setZone(z.id)}
                 className={`text-left rounded-[16px] p-5 min-h-[104px] flex flex-col justify-between gap-3 ${
                   isSelected
                     ? 'strefa-cobalt-cta'
@@ -630,11 +578,11 @@ export default function WiedzaMcmlClient() {
             />
           </label>
           <Link
-            href="/blog"
+            href={blogZoneHref}
             className="strefa-cobalt-cta inline-flex rounded-[15px] items-center justify-center gap-2.5 rounded-full px-5 py-3 text-xs font-bold shrink-0"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Wszystkie Artykuły Medyczne</span>
+            <span>Artykuły Medyczne tej Strefy</span>
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
@@ -643,7 +591,7 @@ export default function WiedzaMcmlClient() {
       </section>
 
       {/* Grafika Mikrobiomu Jelita — spójna perłowa karta */}
-      {(zone === 'all' || zone === 'proktologia') && (
+      {zone === 'proktologia' && (
         <section className="strefa-pearl-card overflow-hidden rounded-[26px] p-6 sm:p-7">
           <div className="grid items-center gap-6 md:grid-cols-12">
             <div className="md:col-span-4 strefa-pearl-subcard flex items-center justify-center rounded-2xl p-4">
@@ -687,15 +635,6 @@ export default function WiedzaMcmlClient() {
       {/* Thematic Zone + Material Type Filter Pills */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setZone('all')}
-            className={`rounded-full px-4 py-2 text-xs font-semibold ${
-              zone === 'all' ? 'strefa-cobalt-cta' : 'strefa-pearl-pill'
-            }`}
-          >
-            Wszystkie 4 strefy
-          </button>
           {THEMATIC_ZONES.map((z) => (
             <button
               key={z.id}
@@ -826,54 +765,71 @@ export default function WiedzaMcmlClient() {
         </section>
       )}
 
-      {/* PDF Downloads Section */}
-      {(tab === 'all' || tab === 'pdf') && filteredPdfs.length > 0 && (
+      {/* Interaktywne Przewodniki, Schematy i Checklisty (zamiast ciężkich PDF) */}
+      {(tab === 'przewodniki' || tab === 'edukacja') && filteredGuides.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <div className="strefa-pearl-emblem flex h-9 w-9 items-center justify-center rounded-xl">
-                <FileText className="h-4 w-4 text-[#2563eb]" />
+                <Layers className="h-4 w-4 text-[#2563eb]" />
               </div>
-              <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
-                E-booki, Infografiki i Checklisty PDF do Pobrania
-              </h2>
+              <div>
+                <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
+                  Interaktywne Przewodniki, Schematy i Checklisty
+                </h2>
+                <p className="text-xs text-[#5b6987]">
+                  Szybkie, lekkie podstrony z animowanymi schematami, interaktywnymi przyciskami i checklistą — bez ciężkich plików PDF.
+                </p>
+              </div>
             </div>
             <Link
-              href="/blog"
+              href={blogZoneHref}
               className="strefa-pearl-pill rounded-[15px] px-4 py-2 text-xs font-semibold"
             >
-              Wszystkie artykuły Bloga Medycznego →
+              Artykuły Bloga tej Strefy →
             </Link>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredPdfs.map((pdf) => (
-              <a
-                key={pdf.href}
-                href={pdf.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="strefa-pearl-subcard group rounded-2xl p-4 flex items-center justify-between gap-3 transition hover:-translate-y-0.5"
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredGuides.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/przewodniki/${guide.slug}`}
+                className="strefa-pearl-subcard group rounded-2xl p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-0.5 hover:border-blue-300"
               >
-                <div className="space-y-1">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#2563eb]">
-                    {pdf.tag}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2563eb]">
+                      {guide.tag}
+                    </span>
+                    <span className="rounded-full bg-blue-50 border border-blue-200/80 px-2 py-0.5 text-[10px] font-semibold text-[#1d4ed8]">
+                      {guide.readTime}
+                    </span>
                   </div>
-                  <div className="text-sm font-semibold text-[#0c1324] group-hover:text-[#1d4ed8] transition">
-                    {pdf.title}
+                  <div className="text-sm font-bold text-[#0c1324] group-hover:text-[#1d4ed8] transition leading-snug">
+                    {guide.title}
                   </div>
+                  <p className="text-xs text-[#46536e] leading-relaxed line-clamp-2">
+                    {guide.subtitle}
+                  </p>
                 </div>
-                <span className="strefa-pearl-pill flex h-8 w-8 shrink-0 items-center justify-center rounded-xl">
-                  <Download className="h-4 w-4 text-[#2563eb]" />
-                </span>
-              </a>
+                <div className="flex items-center justify-between border-t border-slate-200/70 pt-3">
+                  <span className="text-[11px] font-semibold text-[#1d4ed8]">
+                    {guide.steps.length} kroki · {guide.checklist.length} pkt checklisty
+                  </span>
+                  <span className="strefa-cobalt-cta inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[11px] font-bold">
+                    <span>Otwórz schemat</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </section>
       )}
 
       {/* Consent DOCX Downloads (P01-P08, F01-F03, Z01, C01-C04, E01-E06) */}
-      {(tab === 'all' || tab === 'przygotowanie' || tab === 'pdf') && filteredConsents.length > 0 && (
+      {(tab === 'przewodniki' || tab === 'przygotowanie') && filteredConsents.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">

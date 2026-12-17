@@ -1,0 +1,465 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Circle,
+  Clock,
+  HeartPulse,
+  Sparkles,
+  ShieldCheck,
+} from 'lucide-react';
+import type { InteractiveGuide } from '@/lib/interactiveGuidesData';
+
+function AnimatedGuideDiagram({
+  type,
+  activeStep,
+}: {
+  type: InteractiveGuide['diagramType'];
+  activeStep: number;
+}) {
+  return (
+    <div className="relative overflow-hidden rounded-[24px] border border-[#c5d4ee]/80 bg-gradient-to-br from-[#0e1b33] via-[#132544] to-[#0a1428] p-5 sm:p-7 text-white shadow-[0_18px_40px_-14px_rgba(12,26,58,0.45)]">
+      <style>{`
+        @keyframes bmGuidePulse {
+          0%, 100% { opacity: 0.45; transform: scale(0.96); }
+          50% { opacity: 1; transform: scale(1.06); }
+        }
+        @keyframes bmGuideFlow {
+          from { stroke-dashoffset: 48; }
+          to { stroke-dashoffset: 0; }
+        }
+        @keyframes bmGuideFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-5px); }
+        }
+        .bm-guide-pulse {
+          transform-origin: center;
+          transform-box: fill-box;
+          animation: bmGuidePulse 2.4s ease-in-out infinite;
+        }
+        .bm-guide-flow {
+          stroke-dasharray: 8 8;
+          animation: bmGuideFlow 2.2s linear infinite;
+        }
+        .bm-guide-float {
+          animation: bmGuideFloat 3.4s ease-in-out infinite;
+        }
+      `}</style>
+
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-400/15 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-sky-200">
+          <Sparkles className="h-3 w-3" />
+          Interaktywny Schemat · Etap 0{activeStep + 1}
+        </span>
+        <span className="text-[11px] font-medium text-sky-200/75">
+          Klikaj etapy poniżej, aby podświetlić fazę
+        </span>
+      </div>
+
+      <svg viewBox="0 0 640 220" className="w-full h-auto max-h-[230px]" aria-hidden="true">
+        <defs>
+          <radialGradient id="guideOrb" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
+            <stop offset="60%" stopColor="#2563eb" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#0a1428" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="guideBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.2" />
+            <stop offset="50%" stopColor="#93c5fd" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#facc15" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+
+        <rect width="640" height="220" rx="18" fill="transparent" />
+
+        {/* Tło siatki */}
+        {[55, 110, 165].map((y) => (
+          <line key={y} x1="24" y1={y} x2="616" y2={y} stroke="#93c5fd" strokeOpacity="0.08" strokeWidth="1" />
+        ))}
+
+        {/* Ścieżka przepływu łącząca 4 węzły */}
+        <path
+          d="M 96 112 C 175 62, 230 62, 260 112 C 295 162, 355 162, 390 112 C 425 62, 485 62, 544 112"
+          fill="none"
+          stroke="url(#guideBeam)"
+          strokeWidth="3"
+          className="bm-guide-flow"
+        />
+
+        {/* Specjalistyczny detal centralny zależny od typu schematu */}
+        {(type === 'lhp-laser' || type === 'filac-laser' || type === 'evlt-vein') && (
+          <g opacity="0.9">
+            <circle cx={96 + activeStep * 149} cy={112} r="48" fill="url(#guideOrb)" className="bm-guide-pulse" />
+            <circle
+              cx={96 + activeStep * 149}
+              cy={112}
+              r="34"
+              fill="none"
+              stroke="#facc15"
+              strokeWidth="1.5"
+              strokeDasharray="4 5"
+              className="bm-guide-pulse"
+            />
+          </g>
+        )}
+
+        {(type === 'clacs-cryo' || type === 'vein-exercises' || type === 'hemoroidy-stages' || type === 'checklist-habits' || type === 'chirurgia-wound' || type === 'estetyka-skin') && (
+          <g>
+            <circle cx={96 + activeStep * 149} cy={112} r="52" fill="url(#guideOrb)" className="bm-guide-pulse" />
+            <circle
+              cx={96 + activeStep * 149}
+              cy={112}
+              r="36"
+              fill="none"
+              stroke="#38bdf8"
+              strokeWidth="1.8"
+              strokeOpacity="0.7"
+              className="bm-guide-pulse"
+            />
+          </g>
+        )}
+
+        {/* 4 interaktywne węzły etapów */}
+        {[0, 1, 2, 3].map((idx) => {
+          const cx = 96 + idx * 149;
+          const cy = 112;
+          const isCurrent = idx === activeStep;
+          const isDone = idx < activeStep;
+          return (
+            <g key={idx} className={isCurrent ? 'bm-guide-float' : ''}>
+              <circle
+                cx={cx}
+                cy={cy}
+                r={isCurrent ? 26 : 20}
+                fill={isCurrent ? '#2563eb' : isDone ? '#0f766e' : '#162747'}
+                stroke={isCurrent ? '#facc15' : isDone ? '#5eead4' : '#60a5fa'}
+                strokeWidth={isCurrent ? 3 : 1.6}
+              />
+              <text
+                x={cx}
+                y={cy + 5}
+                textAnchor="middle"
+                fill="#ffffff"
+                fontSize={isCurrent ? '14' : '12'}
+                fontWeight="700"
+              >
+                0{idx + 1}
+              </text>
+              <text
+                x={cx}
+                y={cy + 46}
+                textAnchor="middle"
+                fill={isCurrent ? '#fef08a' : '#bfdbfe'}
+                fontSize="11"
+                fontWeight={isCurrent ? '700' : '500'}
+              >
+                {type === 'hemoroidy-stages' ? `Stopień ${idx + 1}` : `Etap ${idx + 1}`}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+export default function InteractiveGuideClient({
+  guide,
+  relatedGuides,
+}: {
+  guide: InteractiveGuide;
+  relatedGuides: InteractiveGuide[];
+}) {
+  const [activeStepIdx, setActiveStepIdx] = useState(0);
+  const [checkedIds, setCheckedIds] = useState<string[]>([]);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const activeStep = guide.steps[activeStepIdx] ?? guide.steps[0];
+  const progressPct =
+    guide.checklist.length > 0
+      ? Math.round((checkedIds.length / guide.checklist.length) * 100)
+      : 0;
+
+  const toggleCheck = (id: string) => {
+    setCheckedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  return (
+    <main className="strefa-pearl-canvas min-h-screen py-10 px-4 sm:px-6 overflow-hidden">
+      <div className="mx-auto max-w-5xl space-y-8 relative z-10">
+        {/* Nagłówek przewodnika */}
+        <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-10 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/strefa-pacjenta"
+              className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-semibold"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 text-[#2563eb]" />
+              Wróć do Strefy Pacjenta
+            </Link>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link href="/prowadzenie-gojenia" className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-semibold">
+                <HeartPulse className="h-3.5 w-3.5 text-emerald-600" />
+                Bezpieczne gojenie
+              </Link>
+              <Link href={`/rezerwacja/${guide.specialtySlug}`} className="bm-consultation-btn">
+                <span>Umów wizytę</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-3 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#1d4ed8]">
+                {guide.tag}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/80 border border-[#c5d4ee] px-3 py-1 text-[11px] font-semibold text-[#46536e]">
+                <Clock className="h-3 w-3 text-[#2563eb]" />
+                {guide.readTime}
+              </span>
+            </div>
+
+            <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0c1324] leading-tight">
+              {guide.title}
+            </h1>
+            <p className="text-sm sm:text-base text-[#46536e] leading-relaxed">{guide.subtitle}</p>
+          </div>
+
+          <div className="grid gap-2.5 sm:grid-cols-3 pt-1">
+            {guide.highlights.map((h) => (
+              <div
+                key={h}
+                className="strefa-pearl-subcard rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-[#0c1324]"
+              >
+                <ShieldCheck className="h-4 w-4 text-[#2563eb] shrink-0" />
+                <span>{h}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Interaktywny Schemat + Przełącznik Kroków */}
+        <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-8 space-y-6">
+          <AnimatedGuideDiagram type={guide.diagramType} activeStep={activeStepIdx} />
+          <p className="text-xs text-[#46536e] text-center">{guide.diagramCaption}</p>
+
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4" role="tablist">
+            {guide.steps.map((step, idx) => {
+              const isSelected = idx === activeStepIdx;
+              return (
+                <button
+                  key={step.code}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveStepIdx(idx)}
+                  className={`rounded-2xl p-4 text-left transition cursor-pointer ${
+                    isSelected
+                      ? 'strefa-cobalt-cta shadow-lg scale-[1.01]'
+                      : 'strefa-pearl-subcard hover:border-[#2563eb]/60'
+                  }`}
+                >
+                  <div
+                    className={`text-[10.5px] font-bold uppercase tracking-[0.18em] ${
+                      isSelected ? 'text-blue-100' : 'text-[#2563eb]'
+                    }`}
+                  >
+                    Etap {step.code}
+                  </div>
+                  <div
+                    className={`mt-1 text-sm font-bold ${
+                      isSelected ? 'text-white' : 'text-[#0c1324]'
+                    }`}
+                  >
+                    {step.label}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            role="tabpanel"
+            className="rounded-2xl border border-[#c5d4ee]/80 bg-white/85 p-6 sm:p-7 space-y-4 shadow-sm"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#1d4ed8]">
+                {activeStep.code} · {activeStep.label}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#46536e]">
+                <Clock className="h-3.5 w-3.5 text-[#2563eb]" />
+                {activeStep.timing}
+              </span>
+            </div>
+
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
+              {activeStep.title}
+            </h2>
+            <p className="text-sm sm:text-base text-[#364159] leading-relaxed">
+              {activeStep.summary}
+            </p>
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/85 px-4 py-3 text-xs sm:text-sm font-semibold text-emerald-950 flex items-start gap-2.5">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+              <span>{activeStep.keyTakeaway}</span>
+            </div>
+
+            <div className="flex items-center justify-between pt-2">
+              <button
+                type="button"
+                disabled={activeStepIdx === 0}
+                onClick={() => setActiveStepIdx((i) => Math.max(0, i - 1))}
+                className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-40 cursor-pointer"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Poprzedni etap
+              </button>
+              <button
+                type="button"
+                disabled={activeStepIdx === guide.steps.length - 1}
+                onClick={() => setActiveStepIdx((i) => Math.min(guide.steps.length - 1, i + 1))}
+                className="strefa-cobalt-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold disabled:opacity-40 cursor-pointer"
+              >
+                Następny etap
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Interaktywna Checklista z paskiem postępu */}
+        <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-8 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2563eb]">
+                Interaktywna Checklista Pacjenta
+              </span>
+              <h2 className="mt-1 font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
+                {guide.checklistTitle}
+              </h2>
+            </div>
+            <span className="rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-[#1d4ed8]">
+              Ukończono: {checkedIds.length} / {guide.checklist.length} ({progressPct}%)
+            </span>
+          </div>
+
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-blue-100">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#2563eb] to-emerald-500 transition-all duration-500"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            {guide.checklist.map((item) => {
+              const checked = checkedIds.includes(item.id);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => toggleCheck(item.id)}
+                  className={`rounded-2xl border p-4 text-left transition cursor-pointer flex items-start gap-3 ${
+                    checked
+                      ? 'border-emerald-400 bg-emerald-50/90 shadow-sm'
+                      : 'border-[#c5d4ee]/80 bg-white/80 hover:border-[#2563eb]/60'
+                  }`}
+                >
+                  {checked ? (
+                    <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <Circle className="h-5 w-5 text-[#94a3b8] shrink-0 mt-0.5" />
+                  )}
+                  <div className="space-y-1">
+                    <div
+                      className={`text-sm font-bold ${
+                        checked ? 'text-emerald-950 line-through decoration-emerald-500/60' : 'text-[#0c1324]'
+                      }`}
+                    >
+                      {item.label}
+                    </div>
+                    <div className="text-xs text-[#46536e] leading-relaxed">{item.detail}</div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Najczęstsze pytania (FAQ) */}
+        {guide.faqs.length > 0 && (
+          <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-8 space-y-4">
+            <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
+              Najczęstsze pytania pacjentów
+            </h2>
+            <div className="space-y-3">
+              {guide.faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="rounded-2xl border border-[#c5d4ee]/80 bg-white/85 overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                    >
+                      <span className="font-semibold text-sm sm:text-base text-[#0c1324]">{faq.q}</span>
+                      {isOpen ? (
+                        <ChevronUp className="h-4 w-4 text-[#2563eb] shrink-0" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4 text-[#2563eb] shrink-0" />
+                      )}
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-[#c5d4ee]/60 px-5 py-4 text-sm text-[#46536e] leading-relaxed">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Pozostałe przewodniki w tej samej specjalizacji */}
+        {relatedGuides.length > 0 && (
+          <section className="space-y-4">
+            <h2 className="font-[family-name:var(--font-fraunces)] text-xl sm:text-2xl font-semibold text-[#0c1324]">
+              Inne interaktywne przewodniki w tej specjalizacji
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedGuides.map((rel) => (
+                <Link
+                  key={rel.slug}
+                  href={`/przewodniki/${rel.slug}`}
+                  className="strefa-pearl-subcard group rounded-2xl p-4 flex items-center justify-between gap-3 transition hover:-translate-y-0.5"
+                >
+                  <div className="space-y-1">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#2563eb]">
+                      {rel.tag}
+                    </div>
+                    <div className="text-sm font-semibold text-[#0c1324] group-hover:text-[#1d4ed8] transition">
+                      {rel.title}
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-[#2563eb] shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </main>
+  );
+}

@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { useCart } from './CartProvider';
 import { ShoppingBag, Check } from 'lucide-react';
 
+import type { SpecialtySlug } from '@/lib/specialtyBookingConfig';
+
 interface Props {
-  service: { serviceId: string; name: string; priceGrosze: number };
+  service: { serviceId: string; name: string; priceGrosze: number; specialty?: SpecialtySlug };
   className?: string;
   label?: string;
   addedLabel?: string;

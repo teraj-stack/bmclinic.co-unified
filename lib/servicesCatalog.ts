@@ -299,7 +299,7 @@ export const E_WIZYTA_CATALOG_SERVICES: CatalogService[] = [
     slug: 'e-wizyta-proktologiczna',
     categorySlug: 'proktologia',
     name: 'Teleporada proktologiczna (telefoniczna)',
-    priceGrosze: getTeleporadaById('e-wizyta-proktologiczna')?.priceGrosze ?? 40000,
+    priceGrosze: getTeleporadaById('e-wizyta-proktologiczna')?.priceGrosze ?? 30000,
     durationMin: 20,
     seoSummary:
       'Rozmowa telefoniczna z lekarzem bez wychodzenia z domu: wywiad objawowy, analiza wyników, kwalifikacja do zabiegu laserowego LHP/FiLaC i e-recepta wg wskazań.',

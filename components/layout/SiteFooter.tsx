@@ -2,76 +2,11 @@ import Link from 'next/link';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import SocialAppIconsBar from '@/components/social/SocialAppIconsBar';
 import ConsultationButton from '@/components/shared/ConsultationButton';
-import { Phone, Mail, MapPin, Clock, ShieldCheck, HeartPulse, ChevronRight } from 'lucide-react';
+import { Phone, Mail } from 'lucide-react';
 
 export default function SiteFooter() {
   return (
     <footer className="site-footer border-t border-[var(--metal-gold)]/20 bg-[#0b0d11] text-[var(--metal-steel)]">
-      {/* Top 3 functional action cards */}
-      <div className="border-b border-white/10 bg-[#07090d] py-7">
-        <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-3">
-          <Link
-            href="/uslugi/chirurgia-ogolna"
-            className="metal-gold-edge group flex items-center justify-between gap-4 rounded-2xl bg-white/[0.03] p-4 transition hover:-translate-y-0.5 hover:bg-white/[0.06]"
-          >
-            <div className="flex items-center gap-4">
-              <div className="led-icon-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--metal-gold)]/12 text-[var(--metal-gold)]">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)] group-hover:text-[var(--metal-gold)] transition">
-                  Zabiegi 1-Dnia
-                </h4>
-                <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
-                  Szybki powrót do domu po procedurach ambulatoryjnych
-                </p>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--metal-gold)] opacity-70 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
-          </Link>
-
-          <Link
-            href="/lekarze"
-            className="site-footer-chip site-footer-chip--jan metal-chrome-edge group flex items-center justify-between gap-4 rounded-2xl p-4 transition hover:-translate-y-0.5"
-          >
-            <div className="flex items-center gap-4">
-              <div className="led-icon-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--metal-steel)]/15 text-[var(--metal-steel)]">
-                <HeartPulse className="h-5 w-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)] group-hover:text-white transition">
-                  Jan Bujok · Zespół
-                </h4>
-                <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
-                  Chirurg, flebolog, proktolog · poznaj lekarzy
-                </p>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--metal-chrome)] opacity-70 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
-          </Link>
-
-          <Link
-            href="/rezerwacja"
-            className="metal-titanium-edge group flex items-center justify-between gap-4 rounded-2xl bg-white/[0.03] p-4 transition hover:-translate-y-0.5 hover:bg-white/[0.06]"
-          >
-            <div className="flex items-center gap-4">
-              <div className="led-icon-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--metal-champagne)]/12 text-[var(--metal-champagne)]">
-                <Clock className="h-5 w-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-medium tracking-tight text-[var(--metal-chrome)] group-hover:text-[var(--metal-champagne)] transition">
-                  Rezerwacja 24/7
-                </h4>
-                <p className="mt-0.5 text-xs font-light text-[var(--metal-steel-cool)]">
-                  Terminy online synchronizowane z kalendarzem
-                </p>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--metal-champagne)] opacity-70 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
-          </Link>
-        </div>
-      </div>
-
       {/* Unified architectural obsidian/champagne-gold navigation band */}
       <div className="site-footer-metal-wrap mx-auto max-w-6xl px-4 py-6 sm:py-8">
         <div className="site-footer-metal">
@@ -142,16 +77,6 @@ export default function SiteFooter() {
                     <Link href="/strefa-pacjenta" className="site-footer-link transition">
                       Strefa Pacjenta &amp; 22 Zgody
                     </Link>
-                  </li>
-                  <li>
-                    <Link href="/relaks" className="site-footer-link transition">
-                      Strefa Spokoju (Relaks w poczekalni)
-                    </Link>
-                  </li>
-                  <li>
-                    <a href="/bioelektryczna" className="site-footer-link transition">
-                      ⚡ Aplikacja Bioelektryczna (Poczekalnia)
-                    </a>
                   </li>
                   <li>
                     <Link href="/faq" className="site-footer-link transition">

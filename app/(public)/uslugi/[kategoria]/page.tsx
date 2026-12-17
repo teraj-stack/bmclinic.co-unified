@@ -365,9 +365,6 @@ export default async function KategoriaPage({ params }: Props) {
             <p className="text-sm text-[#dce3e3] leading-relaxed">
               Zacznij spokojnie, bez pośpiechu. Poniżej opisujemy najczęstsze objawy oraz nowoczesne metody leczenia — od pierwszej wizyty po zabiegi laserowe.
             </p>
-            <div className="pt-2">
-              <BioelectricWaitingRoomBadge variant="icon" />
-            </div>
           </div>
         </section>
       )}
@@ -463,7 +460,6 @@ export default async function KategoriaPage({ params }: Props) {
             <Sparkles className="h-3.5 w-3.5" />
             Specjalizacja Kliniczna BM Clinics
           </span>
-          {!isProk && !isFleb && <BioelectricWaitingRoomBadge variant="icon" className="ml-auto" />}
           {flow && (
             <span
               className={`inline-flex items-center gap-1.5 ${isFleb ? "rounded-[12px]" : "rounded-full"} px-3 py-1 text-[11px] font-medium`}

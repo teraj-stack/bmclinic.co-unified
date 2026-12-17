@@ -29,11 +29,10 @@ interface Props {
   services: FlebologiaServiceCardItem[];
 }
 
-type FilterId = 'all' | 'flebologia' | 'usg' | 'pakiety';
+type FilterId = 'flebologia' | 'usg' | 'pakiety';
 type SymptomId = 'naczynka' | 'obrzeki' | 'bol' | 'skurcze' | 'inne';
 
 const FILTER_PILLS: Array<{ id: FilterId; label: string }> = [
-  { id: 'all', label: 'Wszystkie' },
   { id: 'flebologia', label: 'Flebologia' },
   { id: 'usg', label: 'Badania USG' },
   { id: 'pakiety', label: 'Pakiety' },
@@ -111,7 +110,7 @@ function classifyService(item: FlebologiaServiceCardItem): FilterId[] {
 
 export default function FlebologiaServiceShowcase({ services }: Props) {
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<FilterId>('all');
+  const [filter, setFilter] = useState<FilterId>('flebologia');
   const [symptom, setSymptom] = useState<SymptomId>('naczynka');
   const [step, setStep] = useState<1 | 2>(1);
   const [selectedId, setSelectedId] = useState<string>(() => {
@@ -124,7 +123,7 @@ export default function FlebologiaServiceShowcase({ services }: Props) {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return services.filter((item) => {
-      if (filter !== 'all' && !classifyService(item).includes(filter)) return false;
+      if (!classifyService(item).includes(filter)) return false;
       if (!q) return true;
       return item.name.toLowerCase().includes(q) || item.seoSummary.toLowerCase().includes(q);
     });

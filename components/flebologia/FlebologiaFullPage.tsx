@@ -335,7 +335,7 @@ export default function FlebologiaFullPage() {
             </h1>
           </div>
 
-          <div>
+          <div className="flex flex-wrap items-center gap-3.5">
             <a
               href="/bioelektryczna"
               target="_blank"
@@ -347,6 +347,15 @@ export default function FlebologiaFullPage() {
               <span>Uruchom Aplikację Bioelektryczną</span>
               <ExternalLink className="h-4 w-4" />
             </a>
+            <Link
+              href="/relaks"
+              data-bm-no-3d="true"
+              className="liquid-glass-btn liquid-glass-btn--violet inline-flex items-center justify-center gap-2.5 px-6 py-4 text-sm sm:text-base font-bold text-white"
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>Strefa Spokoju (Relaks)</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -413,11 +422,11 @@ export default function FlebologiaFullPage() {
             </p>
           </div>
           <Link
-            href="/blog"
+            href="/blog/flebologia"
             data-bm-no-3d="true"
             className="liquid-glass-pill liquid-glass-pill--active inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white"
           >
-            <span>Wszystkie artykuły na blogu</span>
+            <span>Artykuły flebologiczne</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -435,7 +444,7 @@ export default function FlebologiaFullPage() {
                   <img
                     src={art.coverSrc}
                     alt={art.title}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                   />
                 </div>
                 <div className="p-6 space-y-3">
@@ -608,7 +617,7 @@ export default function FlebologiaFullPage() {
             </p>
           </div>
           <Link
-            href="/rezerwacja?serviceId=srv-konsultacja-flebologiczna"
+            href="/rezerwacja/flebologia"
             className="bm-consultation-btn shrink-0"
           >
             <span>Umów wizytę</span>

@@ -815,7 +815,7 @@ export default function InteractiveSitemapClient() {
                               src={item.thumb}
                               alt={item.title}
                               loading="lazy"
-                              className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                              className="h-full w-full object-cover will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                             />
                             <span className="absolute top-2.5 left-2.5 rounded-full bg-black/80 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-[#e8ca64] backdrop-blur">
                               {item.badge}
@@ -831,7 +831,7 @@ export default function InteractiveSitemapClient() {
                               src={item.thumb}
                               alt={item.title}
                               loading="lazy"
-                              className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                              className="h-full w-full object-cover will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                             />
                             <span className="absolute top-2.5 left-2.5 rounded-full bg-black/80 px-2.5 py-0.5 text-[10px] font-mono font-semibold text-[#e8ca64] backdrop-blur">
                               {item.badge}

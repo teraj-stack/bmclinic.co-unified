@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import { useRouter } from 'next/navigation';
 import {
   Activity,
@@ -166,6 +165,7 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
         setPatient(data.patient);
         setAccount(data.account);
         refreshSummary();
+        window.dispatchEvent(new CustomEvent('bm-patient-session-changed'));
         router.refresh();
       } catch {
         setError('Błąd połączenia podczas weryfikacji kodu SMS.');
@@ -288,6 +288,7 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
       setPatient(data.patient);
       setAccount(data.account);
       refreshSummary();
+      window.dispatchEvent(new CustomEvent('bm-patient-session-changed'));
       router.refresh();
     } catch {
       setError('Błąd połączenia z serwerem podczas logowania.');
@@ -303,6 +304,7 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
       setPatient(null);
       setAccount(null);
       formCompletedRef.current = false;
+      window.dispatchEvent(new CustomEvent('bm-patient-session-changed'));
       router.refresh();
     } finally {
       setLoading(false);
@@ -346,37 +348,6 @@ export default function PatientZonePortalClient({ initialPatient, initialAccount
   return (
     <main className={embedded ? 'text-[#0c1324]' : 'strefa-pearl-canvas min-h-screen px-4 py-8 sm:px-6 lg:py-12'}>
       <div className={embedded ? 'space-y-8' : 'mx-auto max-w-6xl space-y-8'}>
-        {/* Intro Card with Tactile Pearl Emblem */}
-        <section className="strefa-pearl-card rounded-[28px] p-7 sm:p-10 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3.5">
-              <BujokMonogramLogo variant="light" size="lg" showWordmark={false} />
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-blue-50/90 border border-blue-200/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
-                  Strefa Pacjenta · BM Clinic
-                </span>
-                <p className="mt-1 text-[11px] font-medium tracking-[0.14em] uppercase text-[#5b6987]">
-                  WebOTP 1-Klik · Automatyzacja Maili · Dziennik Gojenia
-                </p>
-              </div>
-            </div>
-            <Link href="/" className="strefa-pearl-pill rounded-[15px] px-4 py-2 text-xs font-semibold transition">
-              ← Wróć do strony głównej
-            </Link>
-          </div>
-
-          <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl font-semibold text-[#0c1324] leading-tight">
-            {patient
-              ? 'Twoje materiały przedzabiegowe, checklisty i dziennik.'
-              : 'Szybkie wejście pacjenta — SMS 1 klik lub login.'}
-          </h2>
-          <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-[#46536e]">
-            {patient
-              ? 'Przeglądaj instrukcje krok po kroku, pobieraj materiały PDF, odhaczaj przygotowanie przed zabiegiem i zapisuj pytania do lekarza pod swoim loginem.'
-              : 'Rejestracja do Strefy Pacjenta i Sklepu została rozdzielona dla wygody: podaj numer telefonu, aby automatycznie potwierdzić wejście kodem SMS (WebOTP), lub wejdź bezpośrednio pod pseudonimem.'}
-          </p>
-        </section>
-
         {patient && account ? (
           <PatientMaterialsWorkspace
             patient={patient}

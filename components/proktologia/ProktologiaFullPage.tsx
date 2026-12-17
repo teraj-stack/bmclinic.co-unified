@@ -192,7 +192,7 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
             </h1>
           </div>
 
-          <div>
+          <div className="flex flex-wrap items-center gap-3.5">
             <a
               href="/bioelektryczna"
               target="_blank"
@@ -203,6 +203,14 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
               Uruchom Aplikację Bioelektryczną
               <ExternalLink className="h-4 w-4" />
             </a>
+            <Link
+              href="/relaks"
+              className="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-[#bce2e5]/45 bg-[#0e343e]/75 px-6 py-4 text-sm sm:text-base font-bold text-[#e6f7f8] backdrop-blur-md transition hover:bg-[#154552]/90"
+            >
+              <Sparkles className="h-4 w-4 text-teal-300" />
+              <span>Strefa Spokoju (Relaks)</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -238,10 +246,10 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
             </p>
           </div>
           <Link
-            href="/blog"
+            href="/blog/proktologia"
             className="inline-flex items-center gap-1.5 rounded-full border border-[#bce2e5]/30 bg-white/8 px-5 py-2.5 text-xs font-semibold text-[#e2f3f4] backdrop-blur-md transition hover:bg-white/14"
           >
-            Wszystkie artykuły na blogu
+            Artykuły proktologiczne
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -415,11 +423,11 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
             </h2>
             <p className="text-sm sm:text-base text-[#cde6e8] leading-relaxed">
               Zdecyduj, jaka forma konsultacji będzie dla Ciebie najwygodniejsza: wizyta stacjonarna w gabinecie,
-              teleporada (400 zł) lub rezerwacja przez ZnanyLekarz.pl.
+              teleporada (300 zł) lub rezerwacja przez ZnanyLekarz.pl.
             </p>
           </div>
           <Link
-            href="/rezerwacja?serviceId=srv-konsultacja-proktologiczna"
+            href="/rezerwacja/proktologia"
             className="bm-consultation-btn shrink-0"
           >
             <span>Umów wizytę</span>

@@ -1,18 +1,18 @@
 import Link from 'next/link';
-import { getAllBlogSlugs, getBlogPost } from '@/lib/content';
-import { BookOpen, Calendar, ArrowLeft, ArrowRight, UserCheck } from 'lucide-react';
+import { BookOpen, ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  SPECIALTY_CONFIGS,
+  SPECIALTY_SLUGS,
+  getBlogPostsBySpecialty,
+} from '@/lib/blogSpecialties';
 
 export const metadata = {
-  title: 'Artykuły i Blog Medyczny · Strefa Pacjenta',
+  title: 'Artykuły i Porady Lekarskie · Wybierz Specjalizację | BM Clinic',
   description:
-    'Praktyczne artykuły o chirurgii ambulatoryjnej, proktologii, flebologii i przygotowaniu do zabiegów pisane przez specjalistów BM Clinic.',
+    'Cztery osobne działy artykułów i porad lekarskich BM Clinic: Proktologia, Flebologia, Chirurgia ogólna oraz Medycyna estetyczna.',
 };
 
-export default function BlogListPage() {
-  const posts = getAllBlogSlugs()
-    .map((slug) => getBlogPost(slug))
-    .filter((p): p is NonNullable<typeof p> => p !== null);
-
+export default function BlogHubPage() {
   return (
     <main className="strefa-pearl-canvas min-h-screen py-10 px-4 sm:px-6 overflow-hidden">
       <div className="mx-auto max-w-5xl space-y-8 relative z-10">
@@ -24,7 +24,7 @@ export default function BlogListPage() {
                 <BookOpen className="h-5 w-5 text-[#2563eb]" />
               </div>
               <span className="inline-flex items-center gap-2 rounded-full bg-blue-50/90 border border-blue-200/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1d4ed8]">
-                Strefa Pacjenta · Baza Wiedzy &amp; Artykuły Medyczne
+                Strefa Pacjenta · Baza Wiedzy · 4 Specjalizacje
               </span>
             </div>
             <Link
@@ -41,57 +41,80 @@ export default function BlogListPage() {
               Artykuły i Porady Lekarskie BM Clinic
             </h1>
             <p className="text-sm sm:text-base text-[#46536e] leading-relaxed">
-              Spójne kompendia dla pacjentów przygotowane w jednolitym standardzie Strefy Pacjenta: przygotowanie do zabiegów, znieczulenie oraz rekonwalescencja.
+              Wybierz specjalizację, aby przeglądać wyłącznie artykuły, przewodniki i zalecenia z wybranej dziedziny medycyny.
             </p>
           </div>
         </section>
 
-        {/* Blog Post List */}
-        {posts.length === 0 ? (
-          <div className="strefa-pearl-card rounded-[24px] p-8 text-center text-sm text-[#46536e]">
-            Artykuły pojawią się wkrótce.
-          </div>
-        ) : (
-          <div className="grid gap-5 sm:grid-cols-2">
-            {posts.map((post) => (
+        {/* 4 osobne podstrony artykułów — po jednej na specjalizację */}
+        <div className="grid gap-6 sm:grid-cols-2">
+          {SPECIALTY_SLUGS.map((slug) => {
+            const cfg = SPECIALTY_CONFIGS[slug];
+            const specPosts = getBlogPostsBySpecialty(slug);
+            const countLabel =
+              specPosts.length === 1
+                ? '1 artykuł'
+                : specPosts.length >= 2 && specPosts.length <= 4
+                  ? `${specPosts.length} artykuły`
+                  : `${specPosts.length} artykułów`;
+
+            return (
               <article
-                key={post.slug}
-                className="strefa-pearl-card rounded-[24px] p-6 flex flex-col justify-between gap-4 transition hover:-translate-y-0.5"
+                key={slug}
+                className="group strefa-pearl-card overflow-hidden rounded-[26px] flex flex-col justify-between transition hover:-translate-y-0.5"
               >
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#2563eb] font-semibold mb-3">
-                    <Calendar className="h-3.5 w-3.5" />
-                    <span>{post.date}</span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1 text-[#46536e]">
-                      <UserCheck className="h-3.5 w-3.5 text-[#2563eb]" /> Zespół Medyczny BM Clinic
+                <Link href={`/blog/${slug}`} className="relative block h-48 sm:h-52 w-full overflow-hidden border-b border-[#c5d4ee]/60">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={cfg.thumbImage}
+                    alt={`Artykuły — ${cfg.label}`}
+                    className="h-full w-full object-cover will-change-transform [backface-visibility:hidden] transition-transform duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1324]/70 via-[#0c1324]/15 to-transparent"
+                  />
+                  <span className="absolute bottom-3.5 left-5 rounded-full border border-white/30 bg-[#0c1324]/70 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                    {countLabel}
+                  </span>
+                </Link>
+
+                <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+                  <div className="space-y-2">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2563eb]">
+                      {cfg.label}
                     </span>
+                    <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324] leading-snug">
+                      Artykuły — {cfg.shortLabel}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#46536e] leading-relaxed">
+                      {specPosts
+                        .slice(0, 2)
+                        .map((p) => p.title)
+                        .join(' · ')}
+                    </p>
                   </div>
 
-                  <Link href={`/blog/${post.slug}`} className="block hover:text-[#1d4ed8] transition">
-                    <h2 className="font-[family-name:var(--font-fraunces)] text-xl sm:text-2xl font-semibold text-[#0c1324] leading-snug">
-                      {post.title}
-                    </h2>
-                  </Link>
-
-                  <p className="mt-3 text-xs sm:text-sm text-[#46536e] line-clamp-3 leading-relaxed">
-                    {post.description}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[#c5d4ee]/60 flex items-center justify-between">
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="strefa-cobalt-cta inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-bold"
-                  >
-                    <span>Przeczytaj artykuł</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <div className="pt-3 border-t border-[#c5d4ee]/60 flex items-center justify-between gap-3">
+                    <Link
+                      href={`/blog/${slug}`}
+                      className="strefa-cobalt-cta inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2.5 text-xs font-bold"
+                    >
+                      <span>Otwórz artykuły ({cfg.shortLabel})</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      href={cfg.backPageHref}
+                      className="text-xs font-semibold text-[#46536e] hover:text-[#1d4ed8] transition"
+                    >
+                      Poradnia →
+                    </Link>
+                  </div>
                 </div>
               </article>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
       </div>
     </main>
   );

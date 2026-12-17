@@ -753,7 +753,9 @@ export default function MedycynaEstetycznaOfflineLanding() {
           object-fit: contain;
           padding: 6px;
           display: block;
-          transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+          will-change: transform;
+          backface-visibility: hidden;
+          transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .bm-lp-kafel:hover .bm-lp-icon-img {
           transform: scale(1.07);

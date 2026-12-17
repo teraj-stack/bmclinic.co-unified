@@ -11,6 +11,7 @@ import GeminiPanelAssistant from '@/components/ai/GeminiPanelAssistant';
 import GlobalParallelogramParallax from '@/components/shared/GlobalParallelogramParallax';
 import GoogleAdsTagAndConsent from '@/components/analytics/GoogleAdsTagAndConsent';
 import EngagementTelemetryTracker from '@/components/analytics/EngagementTelemetryTracker';
+import GlobalPatientSmsLogin from '@/components/pacjent/GlobalPatientSmsLogin';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div className="relative z-[2] flex-1">{children}</div>
             <div className="relative z-[2]"><SiteFooterSlot><SiteFooter /></SiteFooterSlot></div>
             <LiveEditorToolbar />
+            <GlobalPatientSmsLogin />
             <GeminiPanelAssistant />
           </CartProvider>
         </AuthProvider>

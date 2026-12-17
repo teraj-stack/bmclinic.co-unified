@@ -1,12 +1,17 @@
 'use client';
 
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  resolveSpecialtyFromServiceId,
+  type SpecialtySlug,
+} from '@/lib/specialtyBookingConfig';
 
 export interface CartItem {
   serviceId: string;
   name: string;
   priceGrosze: number;
   quantity: number;
+  specialty?: SpecialtySlug;
 }
 
 interface CartContextValue {
@@ -15,6 +20,8 @@ interface CartContextValue {
   removeItem: (serviceId: string) => void;
   updateQuantity: (serviceId: string, quantity: number) => void;
   clear: () => void;
+  clearSpecialty: (specialty: SpecialtySlug) => void;
+  getSpecialtyItems: (specialty: SpecialtySlug) => CartItem[];
   totalGrosze: number;
 }
 
@@ -82,17 +89,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const items = useSyncExternalStore(subscribe, getCartSnapshot, getServerSnapshot);
 
   function addItem(item: Omit<CartItem, 'quantity'>) {
+    const resolvedSpecialty =
+      item.specialty ?? resolveSpecialtyFromServiceId(item.serviceId, item.name);
+    const taggedItem = { ...item, specialty: resolvedSpecialty };
     const prev = getCartSnapshot();
-    const existing = prev.find((i) => i.serviceId === item.serviceId);
+    const existing = prev.find((i) => i.serviceId === taggedItem.serviceId);
     if (existing) {
       setCart(
         prev.map((i) =>
-          i.serviceId === item.serviceId ? { ...i, quantity: i.quantity + 1 } : i
+          i.serviceId === taggedItem.serviceId
+            ? { ...i, specialty: i.specialty ?? resolvedSpecialty, quantity: i.quantity + 1 }
+            : i
         )
       );
       return;
     }
-    setCart([...prev, { ...item, quantity: 1 }]);
+    setCart([...prev, { ...taggedItem, quantity: 1 }]);
   }
 
   function removeItem(serviceId: string) {
@@ -111,10 +123,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCart([]);
   }
 
+  function clearSpecialty(specialty: SpecialtySlug) {
+    setCart(
+      getCartSnapshot().filter(
+        (i) => (i.specialty ?? resolveSpecialtyFromServiceId(i.serviceId, i.name)) !== specialty
+      )
+    );
+  }
+
+  function getSpecialtyItems(specialty: SpecialtySlug): CartItem[] {
+    return items.filter(
+      (i) => (i.specialty ?? resolveSpecialtyFromServiceId(i.serviceId, i.name)) === specialty
+    );
+  }
+
   const totalGrosze = items.reduce((sum, i) => sum + i.priceGrosze * i.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ items, addItem, removeItem, updateQuantity, clear, totalGrosze }}>
+    <CartContext.Provider
+      value={{
+        items,
+        addItem,
+        removeItem,
+        updateQuantity,
+        clear,
+        clearSpecialty,
+        getSpecialtyItems,
+        totalGrosze,
+      }}
+    >
       {children}
     </CartContext.Provider>
   );
