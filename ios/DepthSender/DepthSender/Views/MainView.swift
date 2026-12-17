@@ -48,7 +48,7 @@ struct MainView: View {
 
                 // --- Panel sterowania ---
                 ControlPanel(viewModel: viewModel, onOpenSessions: { showExporter = true })
-                    .frame(height: 262)
+                    .frame(height: 300)
                     .background(Color(white: 0.08))
             }
         }
@@ -85,6 +85,18 @@ struct ControlPanel: View {
 
     var body: some View {
         VStack(spacing: 10) {
+            // Wiersz 0: Przełącznik czujnika LiDAR (Tył) ↔ TrueDepth (Przód)
+            Picker("Sensor", selection: Binding(
+                get: { viewModel.selectedSensor },
+                set: { viewModel.switchSensor(to: $0) }
+            )) {
+                ForEach(DepthCameraSensor.allCases) { sensor in
+                    Text(sensor.rawValue).tag(sensor)
+                }
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 16)
+
             // Wiersz 1: Parametry ekspozycji i licznik klatek
             HStack(spacing: 16) {
                 VStack(alignment: .leading, spacing: 2) {

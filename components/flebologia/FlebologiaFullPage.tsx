@@ -3,6 +3,7 @@ import DriftingPatientReviews from '@/components/shared/DriftingPatientReviews';
 import FlebologiaScopeInteractive from '@/components/flebologia/FlebologiaScopeInteractive';
 import FlebologiaWindowParallaxHero from '@/components/flebologia/FlebologiaWindowParallaxHero';
 import CompressionStockingDiagram from '@/components/flebologia/CompressionStockingDiagram';
+import DopplerVeinMapApp from '@/components/flebologia/DopplerVeinMapApp';
 import '@/components/flebologia/flebologia-liquid-glass.css';
 import {
   Sparkles,
@@ -409,6 +410,13 @@ export default function FlebologiaFullPage() {
          ===================================================================== */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-12 sm:pb-16" id="pomiar-ponczochy">
         <CompressionStockingDiagram variant="subpage" />
+      </section>
+
+      {/* =====================================================================
+          SEKCJA 02C: INTERAKTYWNY MODEL OPISU USG DOPPLER (STYL LIQUID GLASS)
+         ===================================================================== */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-12 sm:pb-16" id="mapa-usg-doppler">
+        <DopplerVeinMapApp variant="subpage" />
       </section>
 
       {/* =====================================================================

@@ -2,8 +2,21 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import {
+  ArrowRight,
+  Bandage,
+  CheckCircle2,
+  Clock,
+  Home,
+  Moon,
+  Phone,
+  Pill,
+  Sun,
+  TrendingUp,
+} from 'lucide-react';
 import LanguageTogglePill from '@/components/i18n/LanguageTogglePill';
 import WoundCarePhotoModule from '@/components/healing/WoundCarePhotoModule';
+import ClinicalQuickScanner from '@/components/scanner/ClinicalQuickScanner';
 import type { CheckInSlot, MascotId, PlushReminderCharacter } from '@/lib/healingCareStore';
 
 export type CareSpecialtyId =
@@ -620,17 +633,45 @@ function AdultCompanionBadgeSvg({
         </g>
       )}
       {id === 'bouquet' && (
-        <g stroke="#1A1528" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="40" cy="40" r="30" fill="#EDE9FE" />
-          <path d="M28 46 L40 67 L52 46 Z" fill="#334155" />
-          <circle cx="29" cy="34" r="10" fill={distressed ? '#94A3B8' : '#F472B6'} />
-          <circle cx="51" cy="34" r="10" fill={distressed ? '#CBD5E1' : '#A78BFA'} />
-          <circle cx="40" cy="27" r="11" fill={distressed ? '#E2E8F0' : '#34D399'} />
-          <line x1="34" y1="25" x2="39" y2="25" />
-          <line x1="42" y1="24" x2="47" y2="23" />
-          <circle cx="36.5" cy="27" r="1.5" fill="#1A1528" stroke="none" />
-          <circle cx="44.5" cy="27" r="1.5" fill="#1A1528" stroke="none" />
-          <path d={distressed ? 'M36 33 Q40 30 44 33' : 'M36 32 Q41 35 46 31'} fill="none" />
+        <g stroke="#1A1528" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="40" cy="40" r="30" fill="#F5F3FF" strokeWidth="2.4" />
+          {/* Zielone łodygi przewiązane wstążką */}
+          <path d="M31 40 L37 64 M40 36 L40 65 M49 40 L43 64" fill="none" stroke="#15803D" strokeWidth="3.2" />
+          {/* Liście */}
+          <path d="M26 49 C19 46, 18 39, 25 38 C28 41, 29 45, 26 49 Z" fill={distressed ? '#94A3B8' : '#22C55E'} />
+          <path d="M54 49 C61 46, 62 39, 55 38 C52 41, 51 45, 54 49 Z" fill={distressed ? '#94A3B8' : '#16A34A'} />
+          <path d="M34 24 C32 16, 39 13, 41 20 Z" fill={distressed ? '#94A3B8' : '#34D399'} />
+          {/* Lewy kwiatek (różowy, 5 płatków) */}
+          <g transform="translate(26 32)">
+            <circle cx="0" cy="-6" r="4.6" fill={distressed ? '#CBD5E1' : '#F472B6'} />
+            <circle cx="5.7" cy="-1.8" r="4.6" fill={distressed ? '#CBD5E1' : '#F472B6'} />
+            <circle cx="3.5" cy="4.8" r="4.6" fill={distressed ? '#CBD5E1' : '#F472B6'} />
+            <circle cx="-3.5" cy="4.8" r="4.6" fill={distressed ? '#CBD5E1' : '#F472B6'} />
+            <circle cx="-5.7" cy="-1.8" r="4.6" fill={distressed ? '#CBD5E1' : '#F472B6'} />
+            <circle cx="0" cy="0" r="3.4" fill="#FDE047" />
+          </g>
+          {/* Prawy kwiatek (lawendowy, 5 płatków) */}
+          <g transform="translate(54 32)">
+            <circle cx="0" cy="-6" r="4.6" fill={distressed ? '#CBD5E1' : '#A78BFA'} />
+            <circle cx="5.7" cy="-1.8" r="4.6" fill={distressed ? '#CBD5E1' : '#A78BFA'} />
+            <circle cx="3.5" cy="4.8" r="4.6" fill={distressed ? '#CBD5E1' : '#A78BFA'} />
+            <circle cx="-3.5" cy="4.8" r="4.6" fill={distressed ? '#CBD5E1' : '#A78BFA'} />
+            <circle cx="-5.7" cy="-1.8" r="4.6" fill={distressed ? '#CBD5E1' : '#A78BFA'} />
+            <circle cx="0" cy="0" r="3.4" fill="#FDE68A" />
+          </g>
+          {/* Środkowy główny kwiat (brzoskwiniowo-koralowy, 5 płatków) */}
+          <g transform="translate(40 24)">
+            <circle cx="0" cy="-7" r="5.3" fill={distressed ? '#E2E8F0' : '#FB7185'} />
+            <circle cx="6.6" cy="-2.2" r="5.3" fill={distressed ? '#E2E8F0' : '#FB7185'} />
+            <circle cx="4.1" cy="5.6" r="5.3" fill={distressed ? '#E2E8F0' : '#FB7185'} />
+            <circle cx="-4.1" cy="5.6" r="5.3" fill={distressed ? '#E2E8F0' : '#FB7185'} />
+            <circle cx="-6.6" cy="-2.2" r="5.3" fill={distressed ? '#E2E8F0' : '#FB7185'} />
+            <circle cx="0" cy="0" r="4" fill="#FACC15" />
+          </g>
+          {/* Kokardka na łodygach */}
+          <path d="M35 53 L45 53 L43 58 L37 58 Z" fill="#EC4899" />
+          <path d="M35 55.5 C29 52, 29 59, 35 56.5 Z" fill="#F472B6" />
+          <path d="M45 55.5 C51 52, 51 59, 45 56.5 Z" fill="#F472B6" />
         </g>
       )}
       {id === 'bear' && (
@@ -906,6 +947,109 @@ function CareHelperAvatar({
   );
 }
 
+/** Wyraziste, niezależne od fontów systemowych ikony SVG buziek na Tarczy Zegarowej 10:10 */
+function ClockMoodFaceSvg({
+  score,
+  side,
+}: {
+  score: number;
+  side: 'pain' | 'worry';
+}) {
+  const palette: Record<number, { bg: string; rim: string; cheek: string; ink: string }> = {
+    0: { bg: '#D1FAE5', rim: '#059669', cheek: '#6EE7B7', ink: '#064E3B' },
+    1: { bg: '#ECFCCB', rim: '#65A30D', cheek: '#BEF264', ink: '#365314' },
+    2: { bg: '#FEF9C3', rim: '#CA8A04', cheek: '#FDE047', ink: '#713F12' },
+    3: { bg: '#FFEDD5', rim: '#EA580C', cheek: '#FDBA74', ink: '#7C2D12' },
+    4: { bg: '#FFE4E6', rim: '#E11D48', cheek: '#FDA4AF', ink: '#881337' },
+    5: { bg: '#FECDD3', rim: '#BE123C', cheek: '#FB7185', ink: '#4C0519' },
+  };
+  const c = palette[score] ?? palette[1];
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
+      aria-hidden="true"
+    >
+      <circle cx="18" cy="18" r="16" fill={c.bg} stroke={c.rim} strokeWidth="2.2" />
+      <circle cx="18" cy="18" r="13.5" fill="none" stroke="rgba(255,255,255,0.65)" strokeWidth="1" />
+      {score <= 1 && (
+        <>
+          <circle cx="10.5" cy="21" r="2.2" fill={c.cheek} opacity="0.7" />
+          <circle cx="25.5" cy="21" r="2.2" fill={c.cheek} opacity="0.7" />
+        </>
+      )}
+      {/* Oczy */}
+      {score === 0 && (
+        <>
+          <path d="M10.5 15.5 Q13 12.8 15.5 15.5" fill="none" stroke={c.ink} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M20.5 15.5 Q23 12.8 25.5 15.5" fill="none" stroke={c.ink} strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      )}
+      {score === 1 && (
+        <>
+          <circle cx="13" cy="15" r="2" fill={c.ink} />
+          <circle cx="23" cy="15" r="2" fill={c.ink} />
+        </>
+      )}
+      {score === 2 && (
+        <>
+          <circle cx="13" cy="15.5" r="1.9" fill={c.ink} />
+          <circle cx="23" cy="15.5" r="1.9" fill={c.ink} />
+          {side === 'worry' && (
+            <path d="M20.5 11.5 Q23.5 10 26 11.8" fill="none" stroke={c.ink} strokeWidth="1.7" strokeLinecap="round" />
+          )}
+        </>
+      )}
+      {score === 3 && (
+        <>
+          <circle cx="13" cy="16" r="1.9" fill={c.ink} />
+          <circle cx="23" cy="16" r="1.9" fill={c.ink} />
+          <path d="M10 12.5 L15.5 11.2" fill="none" stroke={c.ink} strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M26 12.5 L20.5 11.2" fill="none" stroke={c.ink} strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      )}
+      {score === 4 && (
+        <>
+          <path d="M10.5 13.5 L15 16 L10.5 18" fill="none" stroke={c.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M25.5 13.5 L21 16 L25.5 18" fill="none" stroke={c.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )}
+      {score === 5 && (
+        <>
+          <circle cx="13" cy="15.5" r="2" fill={c.ink} />
+          <circle cx="23" cy="15.5" r="2" fill={c.ink} />
+          <path d="M10 12 L15.5 10.5" fill="none" stroke={c.ink} strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M26 12 L20.5 10.5" fill="none" stroke={c.ink} strokeWidth="1.8" strokeLinecap="round" />
+          {side === 'pain' ? (
+            <path d="M11 19 C9.5 22, 12.5 23, 12 20.5 Z" fill="#0284C7" />
+          ) : (
+            <path d="M25 19 C23.5 22, 26.5 23, 26 20.5 Z" fill="#0284C7" />
+          )}
+        </>
+      )}
+      {/* Usta */}
+      {score === 0 && (
+        <path d="M12 21.5 Q18 27 24 21.5" fill="none" stroke={c.ink} strokeWidth="2.3" strokeLinecap="round" />
+      )}
+      {score === 1 && (
+        <path d="M13 22 Q18 25.8 23 22" fill="none" stroke={c.ink} strokeWidth="2.2" strokeLinecap="round" />
+      )}
+      {score === 2 && (
+        <line x1="13" y1="23.5" x2="23" y2="23.5" stroke={c.ink} strokeWidth="2.2" strokeLinecap="round" />
+      )}
+      {score === 3 && (
+        <path d="M13 25 Q18 21.8 23 25" fill="none" stroke={c.ink} strokeWidth="2.2" strokeLinecap="round" />
+      )}
+      {score === 4 && (
+        <path d="M12.5 25.5 Q18 21 23.5 25.5" fill="none" stroke={c.ink} strokeWidth="2.3" strokeLinecap="round" />
+      )}
+      {score === 5 && (
+        <path d="M12 26 Q18 20.5 24 26" fill="none" stroke={c.ink} strokeWidth="2.4" strokeLinecap="round" />
+      )}
+    </svg>
+  );
+}
+
 /**
  * POWIĘKSZONA, ROZSTRZELONA TARCZA ZEGAROWA (WSKAZÓWKI-WĄSY 10:10)
  * - Duże emotikony buziek na każdym przycisku (jak w skali liniowej!) + zero nachodzenia!
@@ -940,8 +1084,8 @@ function MustacheClockRosetta({
     const radiusX = 41.8;
     const radiusY = 42.8;
     return {
-      left: `${50 + radiusX * Math.cos(rad)}%`,
-      top: `${50 + radiusY * Math.sin(rad)}%`,
+      left: `${(50 + radiusX * Math.cos(rad)).toFixed(3)}%`,
+      top: `${(50 + radiusY * Math.sin(rad)).toFixed(3)}%`,
     };
   };
 
@@ -1131,7 +1275,7 @@ function MustacheClockRosetta({
                     : 'sg-chip-pistachio hover:scale-105 z-10'
               }`}
             >
-              <span className="text-[24px] sm:text-[30px] leading-none shrink-0">{node.face}</span>
+              <ClockMoodFaceSvg score={node.score} side="pain" />
               <span className="text-[11px] sm:text-[12.5px] font-bold leading-tight text-left">
                 {node.shortLabel}
               </span>
@@ -1164,7 +1308,7 @@ function MustacheClockRosetta({
               <span className="text-[11px] sm:text-[12.5px] font-bold leading-tight text-right">
                 {node.shortLabel}
               </span>
-              <span className="text-[24px] sm:text-[30px] leading-none shrink-0">{node.face}</span>
+              <ClockMoodFaceSvg score={node.score} side="worry" />
             </button>
           );
         })}
@@ -1271,7 +1415,7 @@ function NineDayAscendingHealingChart({
   return (
     <section
       id="wykres-gojenia"
-      className="sg-glass-surface rounded-[28px] p-5 sm:p-7 space-y-4 overflow-hidden"
+      className="scroll-mt-32 sg-glass-surface rounded-[28px] p-5 sm:p-7 space-y-4 overflow-hidden"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -2182,13 +2326,15 @@ export default function PostOpCareLandingAndApp({
           </section>
 
           {specialty === 'rany-i-oparzenia' && (
-            <WoundCarePhotoModule
-              displayName={displayName}
-              phone={phone}
-              onDisplayNameChange={setDisplayName}
-              onPhoneChange={setPhone}
-              compactMobile={phonePreviewMode}
-            />
+            <div id="modul-rany-i-oparzenia" className="scroll-mt-32">
+              <WoundCarePhotoModule
+                displayName={displayName}
+                phone={phone}
+                onDisplayNameChange={setDisplayName}
+                onPhoneChange={setPhone}
+                compactMobile={phonePreviewMode}
+              />
+            </div>
           )}
 
           {/* =====================================================================
@@ -2410,7 +2556,7 @@ export default function PostOpCareLandingAndApp({
              ===================================================================== */}
           <section
             id="kontakt-z-milenka"
-            className="sg-glass-surface rounded-[28px] p-5 sm:p-7 space-y-6 overflow-hidden"
+            className="scroll-mt-32 sg-glass-surface rounded-[28px] p-5 sm:p-7 space-y-6 overflow-hidden"
           >
             {/* 1. 5 opcji towarzysza spokojnego procesu gojenia (z Panią Jadwigą jako 5. opcją w każdym dziale!) */}
             <div className="space-y-3">
@@ -2483,7 +2629,7 @@ export default function PostOpCareLandingAndApp({
             </div>
 
             {/* 3. Powiększona Rozeta Zegarowa 10:10 z dużymi emotikonami + regularny kontakt z Milenką */}
-            <form onSubmit={handleSubmitContact} className="space-y-4 border-t border-white/60 pt-5">
+            <form id="tarcza-zegarowa" onSubmit={handleSubmitContact} className="scroll-mt-32 space-y-4 border-t border-white/60 pt-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-[family-name:var(--font-fraunces)] text-xl sm:text-2xl font-normal text-[#1E1638]">
                   3. Tarcza Zegarowa — wiadomość do Milenki
@@ -2493,20 +2639,22 @@ export default function PostOpCareLandingAndApp({
                   <button
                     type="button"
                     onClick={() => setSlot('morning')}
-                    className={`min-h-[38px] px-3.5 py-1 text-xs font-bold cursor-pointer ${
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-1 text-xs font-bold cursor-pointer ${
                       slot === 'morning' ? 'sg-jewel-pistachio' : 'sg-chip'
                     }`}
                   >
-                    ☀️ Rano {morningSentToday ? '✓' : ''}
+                    <Sun className="h-3.5 w-3.5 text-amber-600" />
+                    <span>Rano {morningSentToday ? '✓' : ''}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setSlot('afternoon')}
-                    className={`min-h-[38px] px-3.5 py-1 text-xs font-bold cursor-pointer ${
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-1 text-xs font-bold cursor-pointer ${
                       slot === 'afternoon' ? 'sg-jewel-pistachio' : 'sg-chip'
                     }`}
                   >
-                    🌙 Popołudnie {afternoonSentToday ? '✓' : ''}
+                    <Moon className="h-3.5 w-3.5 text-indigo-600" />
+                    <span>Popołudnie {afternoonSentToday ? '✓' : ''}</span>
                   </button>
                 </div>
               </div>
@@ -2598,20 +2746,22 @@ export default function PostOpCareLandingAndApp({
                   <button
                     type="button"
                     onClick={() => handleToggleExtraMedsInteractive(false)}
-                    className={`min-h-[44px] px-4 py-2 text-xs font-bold cursor-pointer ${
+                    className={`inline-flex min-h-[44px] items-center justify-center gap-2 px-4 py-2 text-xs font-bold cursor-pointer ${
                       !extraPainMeds ? 'sg-jewel-pistachio' : 'sg-chip'
                     }`}
                   >
-                    😌 Nie, wystarczył plan podstawowy
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+                    <span>Nie, wystarczył plan podstawowy</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleToggleExtraMedsInteractive(true)}
-                    className={`min-h-[44px] px-4 py-2 text-xs font-bold cursor-pointer ${
+                    className={`inline-flex min-h-[44px] items-center justify-center gap-2 px-4 py-2 text-xs font-bold cursor-pointer ${
                       extraPainMeds ? 'sg-jewel-rose' : 'sg-chip'
                     }`}
                   >
-                    🩹 Tak, dodatkowa tabletka
+                    <Pill className="h-4 w-4 shrink-0" />
+                    <span>Tak, dodatkowa tabletka</span>
                   </button>
                 </div>
               </div>
@@ -2669,6 +2819,51 @@ export default function PostOpCareLandingAndApp({
               } catch {}
             }}
           />
+
+          {/* =====================================================================
+              SEKCJA 5B — SZYBKIE PRZEJŚCIE DO MODUŁU RAN I OPARZEŃ (POD WYKRESEM)
+             ===================================================================== */}
+          {specialty !== 'rany-i-oparzenia' && (
+            <section className="sg-glass-surface rounded-[28px] p-5 sm:p-6 border-2 border-[#A7F3D0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                  <Bandage className="h-3.5 w-3.5 text-emerald-700" />
+                  <span>5. Dział · Ambulatorium Ran i Oparzeń</span>
+                </div>
+                <h2 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold text-[#1E1638]">
+                  Moduł prowadzenia ran — codzienne zdjęcia i ocena lekarza
+                </h2>
+                <p className="text-xs sm:text-sm text-[#4B436B]">
+                  Prześlij zdjęcie rany pozabiegowej, trudno gojącej się lub oparzeniowej, zaznacz wysięk i opatrunek aktywny — zespół odpowiada w 2–3 godziny.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleSelectSpecialty('rany-i-oparzenia');
+                    setTimeout(() => {
+                      document
+                        .getElementById('modul-rany-i-oparzenia')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 80);
+                  }}
+                  className="sg-jewel-pistachio inline-flex min-h-[46px] items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer"
+                >
+                  <Bandage className="h-4 w-4" />
+                  <span>Otwórz moduł Rany i oparzenia (Skaner 3D + QR)</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </section>
+          )}
+
+          {/* =====================================================================
+              SEKCJA 5C — INTEGRALNY SEGMENT MYSCODE (GŁĘBOKI GRANAT · LIVE 4 Hz)
+             ===================================================================== */}
+          <section id="modul-myskincode" className="scroll-mt-32 space-y-3">
+            <ClinicalQuickScanner embedded initialMode="skin" />
+          </section>
 
           {/* =====================================================================
               SEKCJA 6 — POBIERZ APLIKACJĘ NA TELEFON
@@ -2774,28 +2969,41 @@ export default function PostOpCareLandingAndApp({
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex flex-col items-center gap-0.5 cursor-pointer"
+          className="flex flex-col items-center gap-1 cursor-pointer"
         >
-          <span className="text-lg leading-none">🏠</span>
+          <Home className="h-[18px] w-[18px] text-[#3B3263]" />
           <span>Działy</span>
         </button>
-        <a href="#maskotka-opatrunek" className="flex flex-col items-center gap-0.5 no-underline">
-          <span className="text-lg leading-none">👩‍⚕️</span>
-          <span>Opatrunek</span>
-        </a>
-        <a
-          href="#kontakt-z-milenka"
-          className="flex flex-col items-center gap-0.5 text-[#1D6B48] no-underline"
+        <button
+          type="button"
+          onClick={() => {
+            handleSelectSpecialty('rany-i-oparzenia');
+            setTimeout(() => {
+              document
+                .getElementById('modul-rany-i-oparzenia')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 80);
+          }}
+          className={`flex flex-col items-center gap-1 cursor-pointer ${
+            specialty === 'rany-i-oparzenia' ? 'text-[#1D6B48]' : ''
+          }`}
         >
-          <span className="text-lg leading-none">🕙</span>
+          <Bandage className="h-[18px] w-[18px]" />
+          <span>Rany</span>
+        </button>
+        <a
+          href="#tarcza-zegarowa"
+          className="flex flex-col items-center gap-1 text-[#1D6B48] no-underline"
+        >
+          <Clock className="h-[18px] w-[18px]" />
           <span>Zegar 10:10</span>
         </a>
-        <a href="#wykres-gojenia" className="flex flex-col items-center gap-0.5 no-underline">
-          <span className="text-lg leading-none">📈</span>
+        <a href="#wykres-gojenia" className="flex flex-col items-center gap-1 no-underline">
+          <TrendingUp className="h-[18px] w-[18px] text-[#3B3263]" />
           <span>9 Dni</span>
         </a>
-        <a href="tel:+48510432361" className="flex flex-col items-center gap-0.5 no-underline">
-          <span className="text-lg leading-none">📞</span>
+        <a href="tel:+48510432361" className="flex flex-col items-center gap-1 no-underline">
+          <Phone className="h-[18px] w-[18px] text-[#3B3263]" />
           <span>Telefon</span>
         </a>
       </nav>

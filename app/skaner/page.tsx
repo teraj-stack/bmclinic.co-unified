@@ -7,6 +7,19 @@ export const metadata: Metadata = {
     'Kompaktowy, bezpośredni skaner kamerowy BM Clinic z kontrolą oświetlenia, balansu bieli, ostrości i dystansu: analiza skóry MSC-MATRIX, 6-parametrowa ocena ran oraz poranny/wieczorny pomiar obrzęków kończyn dolnych i talii.',
 };
 
-export default function SkanerPage() {
-  return <ClinicalQuickScanner />;
+export default async function SkanerPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ mode?: string }>;
+}) {
+  const sp = await searchParams;
+  const raw = (sp?.mode || '').toLowerCase();
+  const initialMode =
+    raw === 'wound' || raw === 'rany'
+      ? 'wound'
+      : raw === 'retention' || raw === 'obrzek' || raw === 'obrzeki'
+        ? 'retention'
+        : 'skin';
+
+  return <ClinicalQuickScanner initialMode={initialMode} />;
 }

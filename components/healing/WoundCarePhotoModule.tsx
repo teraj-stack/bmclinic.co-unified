@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import EmbeddedWound3DScanner, {
+  type EmbeddedScanTransferPayload,
+} from '@/components/healing/EmbeddedWound3DScanner';
 import type {
   WoundEdgeRedness,
   WoundExudateLevel,
@@ -164,6 +167,20 @@ export default function WoundCarePhotoModule({
     }
   };
 
+  const handleAttachScanToReport = (payload: EmbeddedScanTransferPayload) => {
+    if (payload.photoDataUrl) {
+      setPhotoDataUrl(payload.photoDataUrl);
+      setPhotoError(null);
+    }
+    setPatientNote((prev) => {
+      const cleaned = prev.trim();
+      return cleaned ? `${cleaned}\n${payload.summaryText}` : payload.summaryText;
+    });
+    if (payload.suggestUrgent) {
+      setRedness('nasilony');
+    }
+  };
+
   const willTriggerUrgent = exudate === 'obfity' || redness === 'nasilony' || feverOrChills;
 
   return (
@@ -177,10 +194,16 @@ export default function WoundCarePhotoModule({
             Codzienne zdjęcie rany i obserwacja gojenia
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-[#4A426A] leading-relaxed">
-            Prześlij zdjęcie rany pozabiegowej, trudno gojącej się lub oparzeniowej. Lekarz prowadzący ocenia postęp naskórkowania i w razie potrzeby szybko koryguje opatrunek aktywny.
+            Wykonaj skan 3D rany (chmura punktów + siatka trójkątna + punkt ZERO) lub skontroluj obrzęk kończyn dolnych, a następnie wyślij obserwację lekarzowi prowadzącemu.
           </p>
         </div>
       </div>
+
+      <EmbeddedWound3DScanner
+        dayNumber={dayNumber}
+        compactMobile={compactMobile}
+        onAttachScanToReport={handleAttachScanToReport}
+      />
 
       <form onSubmit={handleSubmitWoundPhoto} className="space-y-4">
         {/* Dane pacjenta + dzień prowadzenia rany */}

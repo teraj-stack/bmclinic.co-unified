@@ -1,0 +1,319 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA1000010000000000000001 /* DepthSenderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000010000000000000001 /* DepthSenderApp.swift */; };
+		AA1000020000000000000002 /* CaptureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000020000000000000002 /* CaptureManager.swift */; };
+		AA1000030000000000000003 /* CaptureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000030000000000000003 /* CaptureViewModel.swift */; };
+		AA1000040000000000000004 /* DepthVisualizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000040000000000000004 /* DepthVisualizer.swift */; };
+		AA1000050000000000000005 /* FormatDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000050000000000000005 /* FormatDiscovery.swift */; };
+		AA1000060000000000000006 /* NetworkStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000060000000000000006 /* NetworkStreamer.swift */; };
+		AA1000070000000000000007 /* DataRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000070000000000000007 /* DataRecorder.swift */; };
+		AA1000080000000000000008 /* SessionExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000080000000000000008 /* SessionExporter.swift */; };
+		AA1000090000000000000009 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000090000000000000009 /* MainView.swift */; };
+		AA1000100000000000000010 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1000100000000000000010 /* PreviewView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BB0000010000000000000001 /* DepthSender.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DepthSender.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB1000010000000000000001 /* DepthSenderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthSenderApp.swift; sourceTree = "<group>"; };
+		BB1000020000000000000002 /* CaptureManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureManager.swift; sourceTree = "<group>"; };
+		BB1000030000000000000003 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
+		BB1000040000000000000004 /* DepthVisualizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthVisualizer.swift; sourceTree = "<group>"; };
+		BB1000050000000000000005 /* FormatDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatDiscovery.swift; sourceTree = "<group>"; };
+		BB1000060000000000000006 /* NetworkStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkStreamer.swift; sourceTree = "<group>"; };
+		BB1000070000000000000007 /* DataRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataRecorder.swift; sourceTree = "<group>"; };
+		BB1000080000000000000008 /* SessionExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionExporter.swift; sourceTree = "<group>"; };
+		BB1000090000000000000009 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		BB1000100000000000000010 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
+		BB1000110000000000000011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CC0000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DD0000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				DD0000020000000000000002 /* DepthSender */,
+				DD0000070000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DD0000020000000000000002 /* DepthSender */ = {
+			isa = PBXGroup;
+			children = (
+				BB1000010000000000000001 /* DepthSenderApp.swift */,
+				BB1000110000000000000011 /* Info.plist */,
+				DD0000030000000000000003 /* Capture */,
+				DD0000040000000000000004 /* Network */,
+				DD0000050000000000000005 /* Storage */,
+				DD0000060000000000000006 /* Views */,
+			);
+			path = DepthSender;
+			sourceTree = "<group>";
+		};
+		DD0000030000000000000003 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				BB1000020000000000000002 /* CaptureManager.swift */,
+				BB1000030000000000000003 /* CaptureViewModel.swift */,
+				BB1000040000000000000004 /* DepthVisualizer.swift */,
+				BB1000050000000000000005 /* FormatDiscovery.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		DD0000040000000000000004 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				BB1000060000000000000006 /* NetworkStreamer.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		DD0000050000000000000005 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				BB1000070000000000000007 /* DataRecorder.swift */,
+				BB1000080000000000000008 /* SessionExporter.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		DD0000060000000000000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB1000090000000000000009 /* MainView.swift */,
+				BB1000100000000000000010 /* PreviewView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DD0000070000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000001 /* DepthSender.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EE0000010000000000000001 /* DepthSender */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF0000020000000000000002 /* Build configuration list for PBXNativeTarget "DepthSender" */;
+			buildPhases = (
+				EE0000020000000000000002 /* Sources */,
+				CC0000010000000000000001 /* Frameworks */,
+				EE0000030000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DepthSender;
+			productName = DepthSender;
+			productReference = BB0000010000000000000001 /* DepthSender.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EE0000000000000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					EE0000010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+						DevelopmentTeam = SL3VK24WMM;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = FF0000010000000000000001 /* Build configuration list for PBXProject "DepthSender" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = pl;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				pl,
+				en,
+				Base,
+			);
+			mainGroup = DD0000010000000000000001;
+			productRefGroup = DD0000070000000000000007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EE0000010000000000000001 /* DepthSender */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EE0000030000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EE0000020000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA1000010000000000000001 /* DepthSenderApp.swift in Sources */,
+				AA1000020000000000000002 /* CaptureManager.swift in Sources */,
+				AA1000030000000000000003 /* CaptureViewModel.swift in Sources */,
+				AA1000040000000000000004 /* DepthVisualizer.swift in Sources */,
+				AA1000050000000000000005 /* FormatDiscovery.swift in Sources */,
+				AA1000060000000000000006 /* NetworkStreamer.swift in Sources */,
+				AA1000070000000000000007 /* DataRecorder.swift in Sources */,
+				AA1000080000000000000008 /* SessionExporter.swift in Sources */,
+				AA1000090000000000000009 /* MainView.swift in Sources */,
+				AA1000100000000000000010 /* PreviewView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		FF1000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FF1000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FF2000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = SL3VK24WMM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DepthSender/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DepthSender LiDAR";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.bujok.bmclinic.depthsender;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FF2000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = SL3VK24WMM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DepthSender/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DepthSender LiDAR";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.bujok.bmclinic.depthsender;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FF0000010000000000000001 /* Build configuration list for PBXProject "DepthSender" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF1000010000000000000001 /* Debug */,
+				FF1000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FF0000020000000000000002 /* Build configuration list for PBXNativeTarget "DepthSender" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF2000010000000000000001 /* Debug */,
+				FF2000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EE0000000000000000000000 /* Project object */;
+}

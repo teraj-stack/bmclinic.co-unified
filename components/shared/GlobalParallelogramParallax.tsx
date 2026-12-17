@@ -20,7 +20,10 @@ function resolveRouteFacetTheme(pathname: string | null): RouteFacetTheme | null
     path.startsWith('/vault') ||
     path.startsWith('/taskkill') ||
     path.startsWith('/sentinel-shield') ||
-    path.startsWith('/e-wizyty')
+    path.startsWith('/e-wizyty') ||
+    path.startsWith('/skaner') ||
+    path.startsWith('/diagnostyka-3d') ||
+    path.startsWith('/myskincode-ai')
   ) return null;
 
   // Landing Pages z motywem wektorowym 3D ze Sklepu (Obsydian + Czarne Szkło)

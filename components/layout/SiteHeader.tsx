@@ -127,6 +127,11 @@ export default function SiteHeader() {
   const isKoszykActive = pathname.startsWith('/sklep/koszyk');
   const isAdminActive = pathname.startsWith('/admin');
 
+  // Pełnoekranowy interfejs skanera (cały ekran iPhone do dyspozycji dla kamery + wykresu/3D)
+  if (pathname.startsWith('/skaner')) {
+    return null;
+  }
+
   return (
     <>
       <header className="bm-site-topbar" id="topbar">

@@ -9,7 +9,6 @@ const EXCLUDED_PREFIXES = [
   '/admin/visual-sitemap',
   '/design-studio',
   '/desingstudio',
-  '/skaner',
   '/myskincode-ai',
   '/bmclinics-ai',
   '/cml',
@@ -125,23 +124,28 @@ export default function GestureNavigationShell({
   useEffect(() => {
     if (isExcludedRoute) return;
 
-    let touchMode: GestureMode = 'idle';
+    let touchMode: 'idle' | 'back' | 'two_finger' = 'idle';
     let startX = 0;
     let startY = 0;
     let initialPinchDist = 0;
+    let twoFingerMidX = 0;
+    let twoFingerMidY = 0;
 
     const onTouchStart = (e: TouchEvent) => {
       if (committing) return;
-      if (isGestureBlockedTarget(e.target)) return;
 
       if (e.touches.length === 2) {
-        // Two-finger pinch-in gesture -> exit to main menu (like Dot / iOS card zoom-out)
+        // 2 palce (działa także nad canvasem 3D):
+        // - poziomy ruch 2 palcami (L→P lub P→L) = powrót do poprzedniego ekranu
+        // - zwężenie 2 palców (pinch-in) = wyjście do menu głównego
         initialPinchDist = getTouchDistance(e.touches);
-        if (initialPinchDist > 60) {
-          touchMode = 'home';
-        }
+        twoFingerMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        twoFingerMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        touchMode = 'two_finger';
         return;
       }
+
+      if (isGestureBlockedTarget(e.target)) return;
 
       if (e.touches.length === 1) {
         const t = e.touches[0];
@@ -157,11 +161,24 @@ export default function GestureNavigationShell({
     const onTouchMove = (e: TouchEvent) => {
       if (touchMode === 'idle' || committing) return;
 
-      if (touchMode === 'home' && e.touches.length === 2 && initialPinchDist > 60) {
+      if (touchMode === 'two_finger' && e.touches.length === 2) {
+        const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        const dxAbs = Math.abs(midX - twoFingerMidX);
+        const dyAbs = Math.abs(midY - twoFingerMidY);
         const currentDist = getTouchDistance(e.touches);
-        const shrinkRatio = (initialPinchDist - currentDist) / initialPinchDist;
-        if (shrinkRatio > 0.05) {
-          const next = Math.min(1, Math.max(0, (shrinkRatio - 0.05) / 0.25));
+        const shrinkRatio = initialPinchDist > 60 ? (initialPinchDist - currentDist) / initialPinchDist : 0;
+
+        // 1. Dwupalcowy gest poziomy (z lewej na prawo LUB z prawej na lewo) -> Powrót wstecz
+        if (dxAbs >= 18 && dxAbs > dyAbs * 1.2 && Math.abs(shrinkRatio) < 0.24) {
+          const next = Math.min(1, Math.max(0, (dxAbs - 16) / 92));
+          setGestureState('back', next);
+          return;
+        }
+
+        // 2. Zwężenie 2 palców (pinch-in) -> Menu główne
+        if (initialPinchDist > 60 && shrinkRatio > 0.06) {
+          const next = Math.min(1, Math.max(0, (shrinkRatio - 0.06) / 0.24));
           setGestureState('home', next);
         } else {
           setGestureState('idle', 0);

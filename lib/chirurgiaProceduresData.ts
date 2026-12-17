@@ -10,6 +10,7 @@ export interface ChirurgiaProcedureItem {
   serviceHref: string;
   bookingServiceId: string;
   calmHealHref: string;
+  articleSlugs: string[];
 }
 
 export const CHIRURGIA_PROCEDURES: ChirurgiaProcedureItem[] = [
@@ -25,7 +26,8 @@ export const CHIRURGIA_PROCEDURES: ChirurgiaProcedureItem[] = [
     aftercareNote: 'Jałowy opatrunek, odciążenie obuwia przez pierwsze dni i kontrola gojenia.',
     serviceHref: '/uslugi/chirurgia-ogolna/leczenie-wrastajacego-paznokcia',
     bookingServiceId: 'srv-leczenie-wrastajacego-paznokcia',
-    calmHealHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
+    calmHealHref: '/prowadzenie-gojenia/chirurgia-ogolna',
+    articleSlugs: ['chirurgia-wrastajacy-paznokiec-laserowa-ablacja-macierzy'],
   },
   {
     slug: 'leczenie-ran',
@@ -39,7 +41,11 @@ export const CHIRURGIA_PROCEDURES: ChirurgiaProcedureItem[] = [
     aftercareNote: 'Czytelna instrukcja domowej zmiany opatrunków i bezpośredni kontakt w razie pytań.',
     serviceHref: '/uslugi/chirurgia-ogolna/drobne-zabiegi-chirurgiczne',
     bookingServiceId: 'srv-drobne-zabiegi-chirurgiczne',
-    calmHealHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
+    calmHealHref: '/prowadzenie-gojenia/rany-i-oparzenia',
+    articleSlugs: [
+      'chirurgia-leczenie-ran-ostrych-i-trudno-gojacych-sie',
+      'chirurgia-leczenie-rany-oparzeniowej-prewencja-blizn-i-przykurczow',
+    ],
   },
   {
     slug: 'laserowe-usuwanie-zmian-skornych',
@@ -54,7 +60,11 @@ export const CHIRURGIA_PROCEDURES: ChirurgiaProcedureItem[] = [
       'Każda wycięta zmiana wymagająca weryfikacji trafia rutynowo do badania histopatologicznego (wynik w 2–3 tyg.).',
     serviceHref: '/uslugi/chirurgia-ogolna/usuwanie-znamion-chirurgiczne',
     bookingServiceId: 'srv-usuwanie-znamion-chirurgiczne',
-    calmHealHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
+    calmHealHref: '/prowadzenie-gojenia/chirurgia-ogolna',
+    articleSlugs: [
+      'chirurgia-znamiona-i-zmiany-skorne-dermatoskopia-i-usuniecie',
+      'chirurgia-kaszak-i-tluszczak-guzek-pod-skora-usuwanie',
+    ],
   },
   {
     slug: 'drobne-zabiegi-chirurgiczne',
@@ -68,7 +78,11 @@ export const CHIRURGIA_PROCEDURES: ChirurgiaProcedureItem[] = [
     aftercareNote: 'Zdjęcie szwów po 5–14 dniach w zależności od okolicy anatomicznej i plan pielęgnacji blizny.',
     serviceHref: '/uslugi/chirurgia-ogolna/drobne-zabiegi-chirurgiczne',
     bookingServiceId: 'srv-drobne-zabiegi-chirurgiczne',
-    calmHealHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
+    calmHealHref: '/prowadzenie-gojenia/chirurgia-ogolna',
+    articleSlugs: [
+      'chirurgia-kaszak-i-tluszczak-guzek-pod-skora-usuwanie',
+      'chirurgia-znamiona-i-zmiany-skorne-dermatoskopia-i-usuniecie',
+    ],
   },
   {
     slug: 'ropnie-i-stany-zapalne',
@@ -82,7 +96,8 @@ export const CHIRURGIA_PROCEDURES: ChirurgiaProcedureItem[] = [
     aftercareNote: 'Kontrola sączka i opatrunku oraz w razie wskazań celowana farmakoterapia przeciwbakteryjna.',
     serviceHref: '/uslugi/chirurgia-ogolna/usuwanie-torbieli',
     bookingServiceId: 'srv-usuwanie-torbieli',
-    calmHealHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
+    calmHealHref: '/prowadzenie-gojenia/chirurgia-ogolna',
+    articleSlugs: ['chirurgia-ropien-zastrzal-zakazony-kaszak-pilna-pomoc'],
   },
   {
     slug: 'kontrola-i-opieka-po-zabiegu',
@@ -97,7 +112,11 @@ export const CHIRURGIA_PROCEDURES: ChirurgiaProcedureItem[] = [
       'Możliwość bezpiecznego przesłania zdjęcia gojącej się rany do oceny zespołu i indywidualny plan pielęgnacji.',
     serviceHref: '/uslugi/chirurgia-ogolna/kontrola-po-zabiegu-chirurgicznym',
     bookingServiceId: 'srv-kontrola-po-zabiegu-chirurgicznym',
-    calmHealHref: '/prowadzenie-gojenia?dzial=chirurgia-ogolna',
+    calmHealHref: '/prowadzenie-gojenia/rany-i-oparzenia',
+    articleSlugs: [
+      'chirurgia-leczenie-ran-ostrych-i-trudno-gojacych-sie',
+      'chirurgia-leczenie-rany-oparzeniowej-prewencja-blizn-i-przykurczow',
+    ],
   },
 ];
 

@@ -1,11 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
+import dns from 'node:dns/promises';
 import fs from 'node:fs';
 import os from 'node:os';
 import QRCode from 'qrcode';
 
 export const dynamic = 'force-dynamic';
 
+async function isHostResolvable(originUrl: string): Promise<boolean> {
+  try {
+    const host = new URL(originUrl).hostname;
+    await dns.lookup(host);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function readCloudflareTunnel3000(): string | null {
+  try {
+    const log = fs.readFileSync('/tmp/bm-cloudflare-tunnels/tunnel-3000.log', 'utf8');
+    const matches = log.match(/https:\/\/[-a-z0-9]+\.trycloudflare\.com/g);
+    if (matches && matches.length > 0) {
+      return matches[matches.length - 1];
+    }
+  } catch {}
   try {
     const raw = fs.readFileSync(
       '/Users/krzysztofjarzyna/Documents/scratch/bmclinic-studio-vault/taskkill-assets/tunnels.json',
@@ -14,13 +32,6 @@ function readCloudflareTunnel3000(): string | null {
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed['3000'] === 'string' && parsed['3000'].startsWith('https://')) {
       return parsed['3000'].replace(/\/+$/, '');
-    }
-  } catch {}
-  try {
-    const log = fs.readFileSync('/tmp/bm-cloudflare-tunnels/tunnel-3000.log', 'utf8');
-    const matches = log.match(/https:\/\/[-a-z0-9]+\.trycloudflare\.com/g);
-    if (matches && matches.length > 0) {
-      return matches[matches.length - 1];
     }
   } catch {}
   return null;
@@ -62,7 +73,9 @@ export async function GET(req: NextRequest) {
     hostHeader.includes('vercel.app') ||
     hostHeader.endsWith('.trycloudflare.com');
 
-  const tunnelOrigin = isPublicHost ? null : readCloudflareTunnel3000();
+  const rawTunnelOrigin = isPublicHost ? null : readCloudflareTunnel3000();
+  const tunnelHealthy = rawTunnelOrigin ? await isHostResolvable(rawTunnelOrigin) : false;
+  const tunnelOrigin = tunnelHealthy ? rawTunnelOrigin : null;
   const lanIp = isPublicHost ? null : getLanIPv4();
   const portMatch = hostHeader.match(/:(\d+)$/);
   const port = portMatch ? portMatch[1] : '3000';
@@ -93,6 +106,7 @@ export async function GET(req: NextRequest) {
     url: targetUrl,
     mobileUrl: targetUrl,
     tunnelUrl: tunnelOrigin ? `${tunnelOrigin}${safePath}` : null,
+    tunnelHealthy,
     lanUrl,
     lanIp,
     port,

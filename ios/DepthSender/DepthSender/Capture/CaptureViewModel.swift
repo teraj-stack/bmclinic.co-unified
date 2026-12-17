@@ -15,9 +15,14 @@ final class CaptureViewModel: ObservableObject {
     @Published var exposureString = "—"
     @Published var whiteBalanceTemp: Float = 5500
     @Published var depthPreviewImage: UIImage?
+    @Published var selectedSensor: DepthCameraSensor = .lidar
     @Published var isRecording = false
     @Published var isStreaming = false
-    @Published var hostIP: String = "192.168.43.81"
+    @Published var hostIP: String = UserDefaults.standard.string(forKey: "ds_host_ip") ?? "172.20.10.2" {
+        didSet {
+            UserDefaults.standard.set(hostIP, forKey: "ds_host_ip")
+        }
+    }
     @Published var lastStatusMessage: String?
 
     @Published var depthFilteringEnabled = false {
@@ -45,13 +50,29 @@ final class CaptureViewModel: ObservableObject {
 
     func startCapture() {
         do {
-            try captureManager.configure()
+            try captureManager.configure(preferredSensor: selectedSensor)
+            selectedSensor = captureManager.activeSensor
             captureManager.delegate = self
             captureManager.start()
             formatInfo = captureManager.activeFormatDescription
         } catch {
             lastStatusMessage = error.localizedDescription
             print("[DS] Błąd: \(error.localizedDescription)")
+        }
+    }
+
+    func switchSensor(to sensor: DepthCameraSensor) {
+        selectedSensor = sensor
+        captureManager.stop()
+        do {
+            try captureManager.configure(preferredSensor: sensor)
+            selectedSensor = captureManager.activeSensor
+            captureManager.delegate = self
+            captureManager.start()
+            formatInfo = captureManager.activeFormatDescription
+            lastStatusMessage = captureManager.activeSensor.rawValue
+        } catch {
+            lastStatusMessage = error.localizedDescription
         }
     }
 
@@ -98,12 +119,13 @@ final class CaptureViewModel: ObservableObject {
         } else {
             let str = NetworkStreamer()
             let cleanHost = hostIP.trimmingCharacters(in: .whitespacesAndNewlines)
-            str.connect(host: cleanHost.isEmpty ? "192.168.43.81" : cleanHost, port: 9876)
+            let resolvedHost = cleanHost.isEmpty ? "172.20.10.2" : cleanHost
+            str.connect(host: resolvedHost, port: 9876)
             stateLock.lock()
             activeStreamer = str
             stateLock.unlock()
             isStreaming = true
-            lastStatusMessage = "TCP → \(cleanHost)"
+            lastStatusMessage = "TCP → \(resolvedHost):9876"
         }
     }
 

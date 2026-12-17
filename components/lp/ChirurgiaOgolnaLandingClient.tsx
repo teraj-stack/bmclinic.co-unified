@@ -416,13 +416,20 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
                 Małoinwazyjne leczenie dolegliwości, które utrudniają codzienne funkcjonowanie.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <a
                   href="#zabiegi-chirurgiczne"
                   className="inline-flex min-h-[54px] items-center gap-3 rounded-full border border-[#d8dce9] bg-gradient-to-r from-[#ffffff] via-[#f8f9fd] to-[#f2ece7] px-8 py-3.5 text-base font-semibold text-[#161538] shadow-[0_14px_30px_-8px_rgba(24,22,58,0.11)] transition hover:brightness-[1.03]"
                 >
                   <span>Zobacz zabiegi</span>
                   <ArrowRight className="h-4 w-4 text-[#746359]" />
+                </a>
+                <a
+                  href="#artykuly-chirurgia"
+                  className="inline-flex min-h-[54px] items-center gap-2.5 rounded-full border border-[#cfd5e6] bg-white/90 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#161538] shadow-sm transition hover:border-[#9fa7c5] hover:bg-white"
+                >
+                  <span>Artykuły i opisy (6)</span>
+                  <ArrowRight className="h-4 w-4 text-[#52567a]" />
                 </a>
               </div>
             </div>
@@ -461,101 +468,8 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
         </section>
       </div>
 
-      {/* 2. PRZYWITANIE GOSPODARZA — DR JAN BUJOK */}
-      <LandingSection2DoctorBujok variant="chirurgia" nextSectionAnchor="#jak-wyglada-wizyta" />
-
-      {/* 3. JAK WYGLĄDA WIZYTA I ZABIEG 1-DNIA (+ baner „Zabiegi ambulatoryjne w komfortowych warunkach” w dolnej części sekcji 3) */}
-      <LandingSection3HowVisitLooks
-        variant="chirurgia"
-        bottomSlot={
-          <div className="relative overflow-hidden rounded-[30px] border border-white bg-gradient-to-r from-[#ffffff] via-[#fafbfe] to-[#f1f3fa] shadow-[0_18px_44px_-12px_rgba(24,22,58,0.08)]">
-            <div className="grid items-center lg:grid-cols-12">
-              <div className="space-y-4 p-6 sm:p-9 lg:col-span-7">
-                <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold leading-snug text-[#161538]">
-                  Zabiegi ambulatoryjne
-                  <br />
-                  w komfortowych warunkach
-                </h3>
-                <ul className="space-y-2.5 text-sm sm:text-base font-medium text-[#1e1f42]">
-                  {[
-                    'Bez hospitalizacji',
-                    'Nowoczesne techniki',
-                    'Szybki powrót do codzienności',
-                  ].map((point) => (
-                    <li key={point} className="flex items-center gap-3">
-                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eef1f8] text-[#4e5275]">
-                        <Check className="h-3.5 w-3.5 stroke-[2.6]" />
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="relative h-52 lg:col-span-5 lg:h-60">
-                <AmbulatoryComfortRoomIllustration />
-                <a
-                  href="#czym-sie-zajmujemy"
-                  aria-label="Przejdź do sekcji Czym się zajmujemy"
-                  className="absolute right-5 bottom-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#161538] shadow-[0_10px_24px_rgba(22,21,56,0.14)] transition hover:scale-105"
-                >
-                  <ArrowRight className="h-5 w-5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        }
-      />
-
-      {/* 4. CZYM SIĘ ZAJMUJEMY */}
-      <LandingSection4ProfessionalSummary
-        variant="chirurgia"
-        hideFullPageLink
-        extraChildren={
-          <div className="space-y-5 pt-4">
-            <SafetyClearanceShield specialty="chirurgia-ogolna" compact />
-            <div className="grid gap-3.5 md:grid-cols-2">
-              {SURGERY_FAQS.slice(0, 4).map((item, idx) => {
-                const open = openFaq === idx;
-                return (
-                  <div
-                    key={item.q}
-                    className={`rounded-2xl border transition ${
-                      open
-                        ? 'border-[#bfc6dc] bg-[#fafbfe]'
-                        : 'border-[#e5e8f2] bg-white hover:border-[#bfc6dc]/70'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={open}
-                      onClick={() => setOpenFaq(open ? null : idx)}
-                      className="flex min-h-[62px] w-full items-center justify-between gap-3 p-4 sm:p-5 text-left cursor-pointer"
-                    >
-                      <span className="text-base font-semibold text-[#161538] leading-snug">
-                        {item.q}
-                      </span>
-                      {open ? (
-                        <ChevronUp className="h-5 w-5 shrink-0 text-[#7a685c]" />
-                      ) : (
-                        <ChevronDown className="h-5 w-5 shrink-0 text-[#7a685c]" />
-                      )}
-                    </button>
-                    {open && (
-                      <div className="border-t border-[#e8eaf3] px-5 py-4 text-sm leading-relaxed text-[#343654]">
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        }
-      />
-
-      {/* 4B. ARTYKUŁY I BAZA WIEDZY — CHIRURGIA OGÓLNA */}
-      <section id="artykuly-chirurgia" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-6">
+      {/* 1B. ARTYKUŁY I PEŁNE OPISY — CHIRURGIA OGÓLNA (bezpośrednio pod kaflami zabiegowymi) */}
+      <section id="artykuly-chirurgia" className="mx-auto max-w-6xl px-4 py-10 sm:py-12 sm:px-6 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#52567a]">
@@ -649,6 +563,99 @@ export default function ChirurgiaOgolnaLandingClient({ embedded = false }: { emb
           ))}
         </div>
       </section>
+
+      {/* 2. PRZYWITANIE GOSPODARZA — DR JAN BUJOK */}
+      <LandingSection2DoctorBujok variant="chirurgia" nextSectionAnchor="#jak-wyglada-wizyta" />
+
+      {/* 3. JAK WYGLĄDA WIZYTA I ZABIEG 1-DNIA (+ baner „Zabiegi ambulatoryjne w komfortowych warunkach” w dolnej części sekcji 3) */}
+      <LandingSection3HowVisitLooks
+        variant="chirurgia"
+        bottomSlot={
+          <div className="relative overflow-hidden rounded-[30px] border border-white bg-gradient-to-r from-[#ffffff] via-[#fafbfe] to-[#f1f3fa] shadow-[0_18px_44px_-12px_rgba(24,22,58,0.08)]">
+            <div className="grid items-center lg:grid-cols-12">
+              <div className="space-y-4 p-6 sm:p-9 lg:col-span-7">
+                <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold leading-snug text-[#161538]">
+                  Zabiegi ambulatoryjne
+                  <br />
+                  w komfortowych warunkach
+                </h3>
+                <ul className="space-y-2.5 text-sm sm:text-base font-medium text-[#1e1f42]">
+                  {[
+                    'Bez hospitalizacji',
+                    'Nowoczesne techniki',
+                    'Szybki powrót do codzienności',
+                  ].map((point) => (
+                    <li key={point} className="flex items-center gap-3">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eef1f8] text-[#4e5275]">
+                        <Check className="h-3.5 w-3.5 stroke-[2.6]" />
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="relative h-52 lg:col-span-5 lg:h-60">
+                <AmbulatoryComfortRoomIllustration />
+                <a
+                  href="#czym-sie-zajmujemy"
+                  aria-label="Przejdź do sekcji Czym się zajmujemy"
+                  className="absolute right-5 bottom-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#161538] shadow-[0_10px_24px_rgba(22,21,56,0.14)] transition hover:scale-105"
+                >
+                  <ArrowRight className="h-5 w-5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+      />
+
+      {/* 4. CZYM SIĘ ZAJMUJEMY */}
+      <LandingSection4ProfessionalSummary
+        variant="chirurgia"
+        hideFullPageLink
+        extraChildren={
+          <div className="space-y-5 pt-4">
+            <SafetyClearanceShield specialty="chirurgia-ogolna" compact />
+            <div className="grid gap-3.5 md:grid-cols-2">
+              {SURGERY_FAQS.slice(0, 4).map((item, idx) => {
+                const open = openFaq === idx;
+                return (
+                  <div
+                    key={item.q}
+                    className={`rounded-2xl border transition ${
+                      open
+                        ? 'border-[#bfc6dc] bg-[#fafbfe]'
+                        : 'border-[#e5e8f2] bg-white hover:border-[#bfc6dc]/70'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setOpenFaq(open ? null : idx)}
+                      className="flex min-h-[62px] w-full items-center justify-between gap-3 p-4 sm:p-5 text-left cursor-pointer"
+                    >
+                      <span className="text-base font-semibold text-[#161538] leading-snug">
+                        {item.q}
+                      </span>
+                      {open ? (
+                        <ChevronUp className="h-5 w-5 shrink-0 text-[#7a685c]" />
+                      ) : (
+                        <ChevronDown className="h-5 w-5 shrink-0 text-[#7a685c]" />
+                      )}
+                    </button>
+                    {open && (
+                      <div className="border-t border-[#e8eaf3] px-5 py-4 text-sm leading-relaxed text-[#343654]">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        }
+      />
 
       {/* 5. JAK NAS ZNALEŹĆ (ul. Targowa 44, Warszawa) */}
       <LandingSection5Location variant="chirurgia" />

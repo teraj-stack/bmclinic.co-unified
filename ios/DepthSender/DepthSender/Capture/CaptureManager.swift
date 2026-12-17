@@ -12,6 +12,12 @@ protocol CaptureManagerDelegate: AnyObject {
     func didDropFrame(reason: String)
 }
 
+enum DepthCameraSensor: String, CaseIterable, Identifiable {
+    case lidar = "LiDAR (Tył)"
+    case truedepth = "TrueDepth (Przód)"
+    var id: String { rawValue }
+}
+
 final class CaptureManager: NSObject, ObservableObject, @unchecked Sendable {
 
     weak var delegate: CaptureManagerDelegate?
@@ -30,23 +36,48 @@ final class CaptureManager: NSObject, ObservableObject, @unchecked Sendable {
     private(set) var device: AVCaptureDevice?
 
     @Published var isRunning = false
+    @Published var activeSensor: DepthCameraSensor = .lidar
     @Published var activeFormatDescription = "—"
     @Published var depthResolution = "—"
 
-    // MARK: - Konfiguracja
+    // MARK: - Konfiguracja (Rear LiDAR + Front TrueDepth z automatycznym fallbackiem)
 
-    func configure() throws {
+    func configure(preferredSensor: DepthCameraSensor = .lidar) throws {
         session.beginConfiguration()
         defer { session.commitConfiguration() }
 
+        for existingInput in session.inputs {
+            session.removeInput(existingInput)
+        }
+        for existingOutput in session.outputs {
+            session.removeOutput(existingOutput)
+        }
+
         session.sessionPreset = .photo
 
-        guard let camera = AVCaptureDevice.default(
-            .builtInTrueDepthCamera, for: .video, position: .front
-        ) else {
-            throw DSError.noTrueDepthCamera
+        let camera: AVCaptureDevice
+        let resolvedSensor: DepthCameraSensor
+
+        if preferredSensor == .lidar,
+           let lidarCam = AVCaptureDevice.default(.builtInLiDARDepthCamera, for: .video, position: .back) {
+            camera = lidarCam
+            resolvedSensor = .lidar
+        } else if preferredSensor == .truedepth,
+                  let tdCam = AVCaptureDevice.default(.builtInTrueDepthCamera, for: .video, position: .front) {
+            camera = tdCam
+            resolvedSensor = .truedepth
+        } else if let lidarFallback = AVCaptureDevice.default(.builtInLiDARDepthCamera, for: .video, position: .back) {
+            camera = lidarFallback
+            resolvedSensor = .lidar
+        } else if let tdFallback = AVCaptureDevice.default(.builtInTrueDepthCamera, for: .video, position: .front) {
+            camera = tdFallback
+            resolvedSensor = .truedepth
+        } else {
+            throw DSError.noDepthCamera
         }
+
         self.device = camera
+        self.activeSensor = resolvedSensor
 
         let input = try AVCaptureDeviceInput(device: camera)
         guard session.canAddInput(input) else { throw DSError.cannotAddInput }
@@ -72,7 +103,7 @@ final class CaptureManager: NSObject, ObservableObject, @unchecked Sendable {
         camera.activeDepthDataFormat = bestFormat.depthFormat
         camera.unlockForConfiguration()
 
-        activeFormatDescription = bestFormat.description
+        activeFormatDescription = "\(resolvedSensor == .lidar ? "LiDAR" : "TrueDepth") · \(bestFormat.description)"
         depthResolution = "\(bestFormat.depthWidth)×\(bestFormat.depthHeight)"
 
         synchronizer = AVCaptureDataOutputSynchronizer(
@@ -237,14 +268,14 @@ final class CaptureManager: NSObject, ObservableObject, @unchecked Sendable {
     }
 
     enum DSError: LocalizedError {
-        case noTrueDepthCamera
+        case noDepthCamera
         case cannotAddInput
         case cannotAddOutput
         case noDepthFormat
 
         var errorDescription: String? {
             switch self {
-            case .noTrueDepthCamera: return "Brak kamery TrueDepth"
+            case .noDepthCamera: return "Brak czujnika LiDAR i TrueDepth w tym urządzeniu"
             case .cannotAddInput: return "Nie można dodać wejścia"
             case .cannotAddOutput: return "Nie można dodać wyjścia"
             case .noDepthFormat: return "Brak obsługiwanego formatu głębokości"

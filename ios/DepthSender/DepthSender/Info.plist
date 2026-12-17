@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
     <key>NSCameraUsageDescription</key>
-    <string>DepthSender wymaga kamery TrueDepth do pomiaru głębokości twarzy 3D.</string>
+    <string>DepthSender wymaga kamery LiDAR oraz TrueDepth do precyzyjnego pomiaru głębi 3D w milimetrach.</string>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>DepthSender przesyła dane RGB + TrueDepth do komputera Mac w sieci lokalnej.</string>
+    <string>DepthSender przesyła surowe dane RGB + LiDAR / TrueDepth do komputera Mac (BM Clinic) w sieci lokalnej.</string>
     <key>NSBonjourServices</key>
     <array>
         <string>_depthsender._tcp</string>

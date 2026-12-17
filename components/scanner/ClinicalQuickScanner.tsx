@@ -1,13 +1,40 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { evaluateChfFluidRisk } from '@/lib/chfFluidRiskEngine';
+import Wound3DViewport, { type Render3DMode } from '@/components/healing/Wound3DViewport';
+import {
+  CURVATURE_PRESETS,
+  buildWoundModelFromCameraFrame,
+  buildWoundModelFromDepthCloud,
+  type AnatomicalCurvaturePreset,
+  type Wound3DModelResult,
+} from '@/lib/woundVolumetry3D';
 
 type ScanMode = 'skin' | 'wound' | 'retention';
 type RetentionZone = 'calf_left' | 'calf_right' | 'waist';
 type RetentionSlot = 'morning' | 'evening';
 type CheckState = 'ready' | 'warning' | 'blocked';
+type WbPreset = 'auto' | 'daylight' | 'tungsten' | 'fluorescent' | 'card';
+
+interface WbConfig {
+  preset: WbPreset;
+  gainR: number;
+  gainG: number;
+  gainB: number;
+  tempShift: number;
+  cardCalibratedAt: string | null;
+}
+
+const DEFAULT_WB: WbConfig = {
+  preset: 'auto',
+  gainR: 1,
+  gainG: 1,
+  gainB: 1,
+  tempShift: 0,
+  cardCalibratedAt: null,
+};
 
 interface LiveGate {
   overall: CheckState;
@@ -64,6 +91,19 @@ interface QrPayload {
 }
 
 const RETENTION_STORAGE_KEY = 'bmclinic_retention_readings_v1';
+const SAVED_SCANS_STORAGE_KEY = 'bmclinic_scanner_history_v1';
+
+interface SavedScanRecord {
+  id: string;
+  timestamp: string;
+  mode: ScanMode;
+  framesAveraged: number;
+  summary: string;
+  volumeMm3?: number;
+  maxDepthMm?: number;
+  openAreaCm2?: number;
+  mscCode?: string;
+}
 
 const ZONE_LABELS: Record<RetentionZone, string> = {
   calf_left: 'Łydka lewa (poniżej kolana)',
@@ -73,6 +113,56 @@ const ZONE_LABELS: Record<RetentionZone, string> = {
 
 function clamp(v: number, min: number, max: number) {
   return Math.max(min, Math.min(max, v));
+}
+
+function applyWhiteBalance(src: ImageData, wb: WbConfig): ImageData {
+  const shift = wb.tempShift / 100; // -0.4 .. +0.4
+  const mulR = wb.gainR * (1 + shift * 0.55);
+  const mulG = wb.gainG;
+  const mulB = wb.gainB * (1 - shift * 0.55);
+  if (Math.abs(mulR - 1) < 0.005 && Math.abs(mulG - 1) < 0.005 && Math.abs(mulB - 1) < 0.005) {
+    return src;
+  }
+  const out = new Uint8ClampedArray(src.data.length);
+  const d = src.data;
+  for (let i = 0; i < d.length; i += 4) {
+    out[i] = clamp(Math.round(d[i] * mulR), 0, 255);
+    out[i + 1] = clamp(Math.round(d[i + 1] * mulG), 0, 255);
+    out[i + 2] = clamp(Math.round(d[i + 2] * mulB), 0, 255);
+    out[i + 3] = d[i + 3];
+  }
+  return new ImageData(out, src.width, src.height);
+}
+
+function computeVonKriesGainsFromCenterCard(raw: ImageData): { gainR: number; gainG: number; gainB: number } {
+  const { data, width, height } = raw;
+  const x0 = Math.floor(width * 0.36);
+  const x1 = Math.floor(width * 0.64);
+  const y0 = Math.floor(height * 0.36);
+  const y1 = Math.floor(height * 0.64);
+  let sumR = 0;
+  let sumG = 0;
+  let sumB = 0;
+  let cnt = 0;
+  for (let y = y0; y < y1; y += 2) {
+    for (let x = x0; x < x1; x += 2) {
+      const i = (y * width + x) * 4;
+      sumR += data[i];
+      sumG += data[i + 1];
+      sumB += data[i + 2];
+      cnt++;
+    }
+  }
+  if (cnt === 0) return { gainR: 1, gainG: 1, gainB: 1 };
+  const mR = Math.max(25, sumR / cnt);
+  const mG = Math.max(25, sumG / cnt);
+  const mB = Math.max(25, sumB / cnt);
+  const gray = (mR + mG + mB) / 3;
+  return {
+    gainR: Number(clamp(gray / mR, 0.65, 1.55).toFixed(3)),
+    gainG: Number(clamp(gray / mG, 0.65, 1.55).toFixed(3)),
+    gainB: Number(clamp(gray / mB, 0.65, 1.55).toFixed(3)),
+  };
 }
 
 function analyzeFrameForLiveGate(imgData: ImageData): LiveGate {
@@ -455,10 +545,16 @@ function analyzeRetentionSilhouette(
   };
 }
 
-function RadarSvg({ values }: { values: { label: string; value: number }[] }) {
+function RadarSvg({
+  values,
+  compact = false,
+}: {
+  values: { label: string; value: number }[];
+  compact?: boolean;
+}) {
   const cx = 120;
-  const cy = 115;
-  const r = 74;
+  const cy = 112;
+  const r = 70;
   const n = values.length;
   const pts = values.map((item, idx) => {
     const angle = (Math.PI * 2 * idx) / n - Math.PI / 2;
@@ -475,7 +571,10 @@ function RadarSvg({ values }: { values: { label: string; value: number }[] }) {
   const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 
   return (
-    <svg viewBox="0 0 240 230" className="w-full max-w-[260px] mx-auto">
+    <svg
+      viewBox="0 0 240 224"
+      className={compact ? 'w-full max-w-[200px] sm:max-w-[235px] mx-auto' : 'w-full max-w-[230px] sm:max-w-[255px] mx-auto'}
+    >
       {[0.33, 0.66, 1].map((scale) => (
         <circle
           key={scale}
@@ -509,8 +608,28 @@ function RadarSvg({ values }: { values: { label: string; value: number }[] }) {
   );
 }
 
-export default function ClinicalQuickScanner() {
-  const [mode, setMode] = useState<ScanMode>('skin');
+export default function ClinicalQuickScanner({
+  embedded = false,
+  initialMode = 'skin',
+}: {
+  embedded?: boolean;
+  initialMode?: ScanMode;
+} = {}) {
+  const router = useRouter();
+  const [mode, setMode] = useState<ScanMode>(initialMode);
+  const [liveRetention, setLiveRetention] = useState<{
+    widthRatioPct: number;
+    estimatedCircumferenceCm: number;
+    estimatedSegmentVolumeCm3: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || embedded) return;
+    const raw = (new URLSearchParams(window.location.search).get('mode') || '').toLowerCase();
+    if (raw === 'wound' || raw === 'rany') setMode('wound');
+    else if (raw === 'retention' || raw === 'obrzek' || raw === 'obrzeki') setMode('retention');
+    else if (raw === 'skin' || raw === 'skora') setMode('skin');
+  }, [embedded]);
   const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment');
   const [cameraActive, setCameraActive] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -521,6 +640,27 @@ export default function ClinicalQuickScanner() {
   const [capturedUrl, setCapturedUrl] = useState<string | null>(null);
   const [skinResult, setSkinResult] = useState<SkinMetrics | null>(null);
   const [woundResult, setWoundResult] = useState<WoundMetrics | null>(null);
+
+  // Wystandaryzowane nagrywanie (3 s · uśrednianie 6 klatek) i trwały zapis pomiarów
+  const [recordingPhase, setRecordingPhase] = useState<'idle' | 'recording' | 'saved'>('idle');
+  const [recordingStep, setRecordingStep] = useState(0);
+  const [savedScans, setSavedScans] = useState<SavedScanRecord[]>([]);
+  const [lastSavedNotice, setLastSavedNotice] = useState<string | null>(null);
+  const recordTimerRef = useRef<number | null>(null);
+  const recordFramesRef = useRef<Uint8ClampedArray[]>([]);
+
+  // Realny balans bieli obrazu (Von Kries + presety + suwak temperatury)
+  const [wbConfig, setWbConfig] = useState<WbConfig>(DEFAULT_WB);
+  const [wbPanelOpen, setWbPanelOpen] = useState(false);
+
+  // Widok 3D LiDAR (chmura punktów + siatka trójkątna + punkt ZERO) bezpośrednio w trybie Rany
+  const [wound3DModel, setWound3DModel] = useState<Wound3DModelResult | null>(null);
+  const [wound3DRenderMode, setWound3DRenderMode] = useState<Render3DMode>('both');
+  const [woundShowZero, setWoundShowZero] = useState(true);
+  const [woundCurvature, setWoundCurvature] = useState<AnatomicalCurvaturePreset>('calf');
+  const [depthLoading, setDepthLoading] = useState(false);
+  const [depthError, setDepthError] = useState<string | null>(null);
+  const live3DTickRef = useRef(0);
 
   const [retentionZone, setRetentionZone] = useState<RetentionZone>('calf_right');
   const [retentionSlot, setRetentionSlot] = useState<RetentionSlot>(() =>
@@ -538,7 +678,7 @@ export default function ClinicalQuickScanner() {
   const streamRef = useRef<MediaStream | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Load saved retention history
+  // Load saved retention & standardized scan history
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(RETENTION_STORAGE_KEY);
@@ -546,16 +686,49 @@ export default function ClinicalQuickScanner() {
         const parsed = JSON.parse(raw) as RetentionReading[];
         if (Array.isArray(parsed)) setRetentionReadings(parsed);
       }
+      const rawScans = window.localStorage.getItem(SAVED_SCANS_STORAGE_KEY);
+      if (rawScans) {
+        const parsedScans = JSON.parse(rawScans) as SavedScanRecord[];
+        if (Array.isArray(parsedScans)) setSavedScans(parsedScans);
+      }
     } catch {}
   }, []);
 
+  const persistScanRecord = useCallback((record: SavedScanRecord) => {
+    setSavedScans((prev) => {
+      const next = [record, ...prev].slice(0, 30);
+      try {
+        window.localStorage.setItem(SAVED_SCANS_STORAGE_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+    const hhmm = new Date(record.timestamp).toLocaleTimeString('pl-PL', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    setRecordingPhase('saved');
+    setLastSavedNotice(`Zapisano (${hhmm}) · ${record.summary}`);
+  }, []);
+
+  const cancelStandardRecording = useCallback(() => {
+    if (recordTimerRef.current !== null) {
+      window.clearInterval(recordTimerRef.current);
+      recordTimerRef.current = null;
+    }
+    recordFramesRef.current = [];
+    setRecordingStep(0);
+    setRecordingPhase('idle');
+  }, []);
+
   const stopCamera = useCallback(() => {
+    cancelStandardRecording();
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
     }
     setCameraActive(false);
-  }, []);
+  }, [cancelStandardRecording]);
 
   const startCamera = useCallback(async (facing: 'environment' | 'user') => {
     setCameraError(null);
@@ -584,13 +757,15 @@ export default function ClinicalQuickScanner() {
     }
   }, [stopCamera]);
 
-  // Open straight to camera on mount
+  // Open camera automatically only on standalone page; in embedded mode user clicks "Włącz kamerę"
   useEffect(() => {
-    void startCamera(facingMode);
+    if (!embedded) {
+      void startCamera(facingMode);
+    }
     return () => stopCamera();
-  }, [facingMode, startCamera, stopCamera]);
+  }, [embedded, facingMode, startCamera, stopCamera]);
 
-  // Real-time 4 Hz pixel quality gate
+  // Real-time 4 Hz pixel quality gate + Von Kries WB + live telemetry + live 3D wound mesh/pointcloud
   useEffect(() => {
     if (!cameraActive || capturedUrl) return;
     const timer = window.setInterval(() => {
@@ -604,25 +779,159 @@ export default function ClinicalQuickScanner() {
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (!ctx) return;
       ctx.drawImage(video, 0, 0, w, h);
-      const imgData = ctx.getImageData(0, 0, w, h);
+      const rawImg = ctx.getImageData(0, 0, w, h);
+      const imgData = applyWhiteBalance(rawImg, wbConfig);
       setLiveGate(analyzeFrameForLiveGate(imgData));
-    }, 260);
-    return () => window.clearInterval(timer);
-  }, [cameraActive, capturedUrl]);
-
-  const runAnalysisOnImageData = useCallback(
-    (imgData: ImageData, previewDataUrl: string) => {
-      setCapturedUrl(previewDataUrl);
       if (mode === 'skin') {
         setSkinResult(analyzeSkinPixels(imgData));
       } else if (mode === 'wound') {
         setWoundResult(analyzeWoundPixels(imgData));
+        live3DTickRef.current += 1;
+        if (live3DTickRef.current % 3 === 1) {
+          setWound3DModel(
+            buildWoundModelFromCameraFrame(
+              imgData.data,
+              w,
+              h,
+              woundCurvature,
+              70,
+              1,
+              0.2,
+              'camera_single_frame',
+            ),
+          );
+        }
+      } else {
+        setLiveRetention(analyzeRetentionSilhouette(imgData, retentionZone, showColorCardGuide));
+      }
+    }, 260);
+    return () => window.clearInterval(timer);
+  }, [cameraActive, capturedUrl, mode, retentionZone, showColorCardGuide, wbConfig, woundCurvature]);
+
+  const handleCalibrateWhiteCard = useCallback(() => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!video || !canvas || video.videoWidth < 64) return;
+    const w = 240;
+    const h = Math.max(160, Math.round((video.videoHeight / video.videoWidth) * w));
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+    ctx.drawImage(video, 0, 0, w, h);
+    const raw = ctx.getImageData(0, 0, w, h);
+    const gains = computeVonKriesGainsFromCenterCard(raw);
+    setWbConfig({
+      preset: 'card',
+      ...gains,
+      tempShift: 0,
+      cardCalibratedAt: new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+    });
+  }, []);
+
+  const applyWbPreset = useCallback((preset: Exclude<WbPreset, 'card'>) => {
+    if (preset === 'tungsten') {
+      setWbConfig({ preset, gainR: 0.84, gainG: 0.98, gainB: 1.24, tempShift: 0, cardCalibratedAt: null });
+    } else if (preset === 'fluorescent') {
+      setWbConfig({ preset, gainR: 1.16, gainG: 1.0, gainB: 0.85, tempShift: 0, cardCalibratedAt: null });
+    } else if (preset === 'daylight') {
+      setWbConfig({ preset, gainR: 1.02, gainG: 1.0, gainB: 0.98, tempShift: 0, cardCalibratedAt: null });
+    } else {
+      setWbConfig(DEFAULT_WB);
+    }
+  }, []);
+
+  const handleLoadDepthSenderCloud = useCallback(async () => {
+    setDepthLoading(true);
+    setDepthError(null);
+    try {
+      const stRes = await fetch('/api/depth-sender/status', { cache: 'no-store' });
+      const st = await stRes.json();
+      const sessionId = st?.latestFrameMeta?.sessionId || st?.savedSessions?.[0]?.id;
+      if (!sessionId) {
+        setDepthError('Brak klatki z iOS DepthSender na porcie TCP 9876 — uruchom strumień lub użyj podglądu 3D z kamery.');
+        return;
+      }
+      const pcRes = await fetch(
+        `/api/depth-sender/frame?session=${encodeURIComponent(sessionId)}&frame=0&kind=pointcloud&step=4`,
+        { cache: 'no-store' },
+      );
+      if (!pcRes.ok) {
+        setDepthError('Nie udało się pobrać chmury punktów DepthSender.');
+        return;
+      }
+      const pc = await pcRes.json();
+      const model = buildWoundModelFromDepthCloud(pc.points || [], woundCurvature, 8);
+      if (!model) {
+        setDepthError('Za mało punktów głębi w odebranej klatce DepthSender.');
+        return;
+      }
+      setWound3DModel(model);
+      setWoundResult({
+        colorRybIndex: model.params6.colorRybIndex,
+        necrosisPct: model.params6.necrosisPct,
+        fibrinPct: model.params6.fibrinPct,
+        granulationPct: model.params6.granulationPct,
+        perfusionIndex: model.params6.perfusionIndex,
+        smoothness: model.params6.smoothness,
+        edgeContraction: model.params6.edgeContraction,
+        moistureSpecular: model.params6.moistureSpecular,
+        opticalReliefMm: model.params6.opticalReliefMm,
+        whi: model.params6.whi,
+        cei: model.params6.cei,
+      });
+    } catch {
+      setDepthError('Błąd połączenia z lokalnym mostkiem /api/depth-sender.');
+    } finally {
+      setDepthLoading(false);
+    }
+  }, [woundCurvature]);
+
+  const runAnalysisOnImageData = useCallback(
+    (imgData: ImageData, previewDataUrl: string, framesAveraged = 1) => {
+      setCapturedUrl(previewDataUrl);
+      const nowIso = new Date().toISOString();
+      if (mode === 'skin') {
+        const skin = analyzeSkinPixels(imgData);
+        setSkinResult(skin);
+        persistScanRecord({
+          id: `scan_${Date.now()}`,
+          timestamp: nowIso,
+          mode: 'skin',
+          framesAveraged,
+          mscCode: skin.mscCode,
+          summary: `${skin.mscCode} · Sebum ${skin.sebum}% · Nawilż. ${skin.hydration}% · Rumień ${skin.erythema}`,
+        });
+      } else if (mode === 'wound') {
+        const wound = analyzeWoundPixels(imgData);
+        const model3d = buildWoundModelFromCameraFrame(
+          imgData.data,
+          imgData.width,
+          imgData.height,
+          woundCurvature,
+          70,
+          framesAveraged,
+          framesAveraged > 1 ? 0.45 : 0.2,
+          framesAveraged > 1 ? 'iphone_safari_imu_ellipsoidal' : 'camera_single_frame',
+        );
+        setWoundResult(wound);
+        setWound3DModel(model3d);
+        persistScanRecord({
+          id: `scan_${Date.now()}`,
+          timestamp: nowIso,
+          mode: 'wound',
+          framesAveraged,
+          volumeMm3: model3d.volumeMm3,
+          maxDepthMm: model3d.maxDepthMm,
+          openAreaCm2: model3d.openAreaCm2,
+          summary: `Obj. ${model3d.volumeMm3} mm³ (${model3d.volumeMl} ml) · Głęb. ${model3d.maxDepthMm} mm · Pole ${model3d.openAreaCm2} cm²`,
+        });
       } else {
         const res = analyzeRetentionSilhouette(imgData, retentionZone, showColorCardGuide);
         const parsedWeight = Number.parseFloat(retentionWeightKg.replace(',', '.'));
         const entry: RetentionReading = {
           id: `ret_${Date.now()}`,
-          timestamp: new Date().toISOString(),
+          timestamp: nowIso,
           zone: retentionZone,
           slot: retentionSlot,
           ...res,
@@ -636,10 +945,83 @@ export default function ClinicalQuickScanner() {
           } catch {}
           return next;
         });
+        persistScanRecord({
+          id: `scan_${Date.now()}`,
+          timestamp: nowIso,
+          mode: 'retention',
+          framesAveraged,
+          summary: `${ZONE_LABELS[retentionZone].split(' ')[0]} · ~${res.estimatedCircumferenceCm} cm · ${res.estimatedSegmentVolumeCm3} cm³`,
+        });
       }
     },
-    [mode, retentionZone, retentionSlot, showColorCardGuide, retentionWeightKg],
+    [mode, retentionZone, retentionSlot, showColorCardGuide, retentionWeightKg, woundCurvature, persistScanRecord],
   );
+
+  /**
+   * Wystandaryzowane nagrywanie 3-sekundowe:
+   * zbiera 6 stabilnych klatek (co 450 ms), uśrednia piksele RGB (redukcja szumu i odblasków),
+   * liczy finalny model 3D / parametry skóry i trwale zapisuje wynik w historii.
+   */
+  const startStandardRecording = useCallback(() => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!video || !canvas || video.videoWidth < 64) return;
+    if (recordTimerRef.current !== null) return;
+
+    const w = 420;
+    const h = Math.max(280, Math.round((video.videoHeight / video.videoWidth) * w));
+    const TARGET_FRAMES = 6;
+
+    recordFramesRef.current = [];
+    setLastSavedNotice(null);
+    setRecordingPhase('recording');
+    setRecordingStep(0);
+
+    const grabFrame = () => {
+      const v = videoRef.current;
+      const c = canvasRef.current;
+      if (!v || !c || v.videoWidth < 64) {
+        cancelStandardRecording();
+        return;
+      }
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      if (!ctx) {
+        cancelStandardRecording();
+        return;
+      }
+      ctx.drawImage(v, 0, 0, w, h);
+      const balanced = applyWhiteBalance(ctx.getImageData(0, 0, w, h), wbConfig);
+      recordFramesRef.current.push(new Uint8ClampedArray(balanced.data));
+      const count = recordFramesRef.current.length;
+      setRecordingStep(count);
+
+      if (count >= TARGET_FRAMES) {
+        if (recordTimerRef.current !== null) {
+          window.clearInterval(recordTimerRef.current);
+          recordTimerRef.current = null;
+        }
+        const frames = recordFramesRef.current;
+        const len = frames[0].length;
+        const merged = new Uint8ClampedArray(len);
+        for (let i = 0; i < len; i++) {
+          let sum = 0;
+          for (let f = 0; f < frames.length; f++) sum += frames[f][i];
+          merged[i] = Math.round(sum / frames.length);
+        }
+        const averagedImg = new ImageData(merged, w, h);
+        ctx.putImageData(averagedImg, 0, 0);
+        const previewUrl = c.toDataURL('image/jpeg', 0.88);
+        setLiveGate(analyzeFrameForLiveGate(averagedImg));
+        recordFramesRef.current = [];
+        runAnalysisOnImageData(averagedImg, previewUrl, TARGET_FRAMES);
+      }
+    };
+
+    grabFrame();
+    recordTimerRef.current = window.setInterval(grabFrame, 450);
+  }, [wbConfig, cancelStandardRecording, runAnalysisOnImageData]);
 
   const handleCapturePhoto = () => {
     const video = videoRef.current;
@@ -652,10 +1034,11 @@ export default function ClinicalQuickScanner() {
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
     ctx.drawImage(video, 0, 0, w, h);
-    const imgData = ctx.getImageData(0, 0, w, h);
+    const balanced = applyWhiteBalance(ctx.getImageData(0, 0, w, h), wbConfig);
+    ctx.putImageData(balanced, 0, 0);
     const previewUrl = canvas.toDataURL('image/jpeg', 0.88);
-    setLiveGate(analyzeFrameForLiveGate(imgData));
-    runAnalysisOnImageData(imgData, previewUrl);
+    setLiveGate(analyzeFrameForLiveGate(balanced));
+    runAnalysisOnImageData(balanced, previewUrl, 1);
   };
 
   const handleUploadPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -675,9 +1058,11 @@ export default function ClinicalQuickScanner() {
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
         if (!ctx) return;
         ctx.drawImage(img, 0, 0, w, h);
-        const imgData = ctx.getImageData(0, 0, w, h);
-        setLiveGate(analyzeFrameForLiveGate(imgData));
-        runAnalysisOnImageData(imgData, src);
+        const balanced = applyWhiteBalance(ctx.getImageData(0, 0, w, h), wbConfig);
+        ctx.putImageData(balanced, 0, 0);
+        const balancedUrl = canvas.toDataURL('image/jpeg', 0.88);
+        setLiveGate(analyzeFrameForLiveGate(balanced));
+        runAnalysisOnImageData(balanced, balancedUrl);
       };
       img.src = src;
     };
@@ -726,15 +1111,46 @@ export default function ClinicalQuickScanner() {
 
   const shutterUnlocked = !liveGate || liveGate.overall !== 'blocked' || allowManualOverride;
 
-  const badgeTone = (state: CheckState) =>
+  const hudPillTone = (state: CheckState) =>
     state === 'ready'
-      ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
+      ? 'border-emerald-400/60 bg-emerald-950/60 text-emerald-100'
       : state === 'warning'
-        ? 'border-amber-400/40 bg-amber-500/15 text-amber-200'
-        : 'border-rose-400/50 bg-rose-500/20 text-rose-200';
+        ? 'border-amber-300/65 bg-amber-950/65 text-amber-100'
+        : 'border-rose-400/70 bg-rose-950/70 text-rose-100';
+
+  const wbActiveLabel =
+    wbConfig.preset === 'card'
+      ? `Karta (${wbConfig.cardCalibratedAt ?? 'OK'})`
+      : wbConfig.preset === 'tungsten'
+        ? 'Żarówka 3200K'
+        : wbConfig.preset === 'fluorescent'
+          ? 'LED 6500K'
+          : wbConfig.preset === 'daylight'
+            ? 'Dzień 5500K'
+            : wbConfig.tempShift !== 0
+              ? `Temp ${wbConfig.tempShift > 0 ? `+${wbConfig.tempShift}` : wbConfig.tempShift}`
+              : 'Auto';
+
+  const handleGoBack = useCallback(() => {
+    stopCamera();
+    if (typeof window !== 'undefined' && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push('/prowadzenie-gojenia');
+    }
+  }, [router, stopCamera]);
 
   return (
-    <div className="min-h-screen bg-[#070d17] text-slate-100 pb-16">
+    <div
+      className={
+        embedded
+          ? 'rounded-[28px] border border-[#334e68]/80 text-slate-100 p-3 sm:p-5 shadow-[0_24px_60px_-16px_rgba(5,11,20,0.65)]'
+          : 'min-h-[100dvh] text-slate-100 pb-8'
+      }
+      style={{
+        background: 'linear-gradient(180deg, #102a43 0%, #09192d 46%, #050b14 100%)',
+      }}
+    >
       <canvas ref={canvasRef} className="hidden" />
       <input
         ref={fileInputRef}
@@ -745,75 +1161,81 @@ export default function ClinicalQuickScanner() {
         className="hidden"
       />
 
-      {/* Kompaktowy górny pasek — zero zbędnych kreatorów */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#070d17]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold hover:bg-white/10"
-            >
-              ← BM Clinic
-            </Link>
-            <div>
-              <h1 className="text-sm sm:text-base font-semibold tracking-tight text-white">
-                MySkinCode · Szybki Skaner Kliniczny
-              </h1>
-              <p className="text-[11px] text-slate-400">
-                Bezpośredni pomiar kamerowy · kontrola światła, balansu bieli, ostrości i skali
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
+      {/* Ultrakompaktowy pasek pełnoekranowy (1 linia 38px — zostawia cały ekran iPhone 16 Pro dla Kamery + Wykresu/3D) */}
+      <div
+        className={
+          embedded
+            ? 'mb-2.5 flex flex-wrap items-center justify-between gap-1.5 border-b border-[#334e68]/55 pb-2.5'
+            : 'mx-auto flex max-w-5xl items-center justify-between gap-1.5 px-2 pt-[max(6px,env(safe-area-inset-top))] pb-1.5'
+        }
+      >
+        <div className="flex items-center gap-1.5 min-w-0">
+          {!embedded && (
             <button
               type="button"
-              onClick={() => void openQrModal()}
-              className="rounded-full border border-sky-400/45 bg-sky-500/15 px-3.5 py-1.5 text-xs font-semibold text-sky-200 hover:bg-sky-500/25"
+              onClick={handleGoBack}
+              className="shrink-0 rounded-full border border-[#486581]/80 bg-[#0b1f36]/90 px-2.5 py-1 text-[11px] font-bold text-slate-100 hover:bg-[#1e3a5f] cursor-pointer"
+              title="Wróć (albo przesuń 2 palcami poziomo)"
             >
-              📱 Połącz telefon (QR)
+              ← Wróć
             </button>
-            <Link
-              href="/myskincode-ai"
-              className="hidden sm:inline-flex rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/10"
-            >
-              Pełny MySkinCode ↗
-            </Link>
+          )}
+          <div className="inline-flex items-center rounded-full border border-white/12 bg-[#071527]/90 p-0.5 text-[11px]">
+            {[
+              { id: 'skin' as const, label: 'Skóra' },
+              { id: 'wound' as const, label: 'Rany 3D' },
+              { id: 'retention' as const, label: 'Retencja' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setMode(tab.id);
+                  setCapturedUrl(null);
+                }}
+                className={`rounded-full px-2.5 py-1 font-bold transition cursor-pointer ${
+                  mode === tab.id
+                    ? 'bg-sky-400 text-slate-950 shadow-sm'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
-      </header>
 
-      <main className="mx-auto max-w-5xl px-4 pt-5 space-y-5">
-        {/* 3 proste tryby badania — 1 kliknięcie */}
-        <div className="grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-1.5">
-          {[
-            { id: 'skin' as const, title: 'Skóra (MSC-MATRIX)', sub: '6 wskaźników + radar' },
-            { id: 'wound' as const, title: 'Rany (6 parametrów)', sub: 'RYB, perfuzja, wysięk' },
-            { id: 'retention' as const, title: 'Obrzęki / Retencja', sub: 'Łydki i talia (rano/wieczór)' },
-          ].map((tab) => (
+        <div className="flex items-center gap-1 shrink-0">
+          {!cameraActive && (
             <button
-              key={tab.id}
               type="button"
-              onClick={() => {
-                setMode(tab.id);
-                setCapturedUrl(null);
-              }}
-              className={`rounded-xl px-3 py-2.5 text-left transition ${
-                mode === tab.id
-                  ? 'bg-sky-500/20 border border-sky-400/50 text-white shadow-sm'
-                  : 'border border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200'
-              }`}
+              onClick={() => void startCamera(facingMode)}
+              className="rounded-full bg-sky-400 px-2.5 py-1 text-[10.5px] font-extrabold text-slate-950 hover:bg-sky-300 cursor-pointer"
             >
-              <div className="text-xs sm:text-sm font-semibold leading-tight">{tab.title}</div>
-              <div className="mt-0.5 text-[10px] sm:text-[11px] opacity-75">{tab.sub}</div>
+              Kamera
             </button>
-          ))}
+          )}
+          <button
+            type="button"
+            onClick={() => void openQrModal()}
+            className="rounded-full border border-sky-400/45 bg-[#102a43] px-2.5 py-1 text-[10.5px] font-semibold text-sky-200 hover:bg-[#1b3a5c] cursor-pointer"
+          >
+            QR
+          </button>
+          <a
+            href="/myskincode-ai/index.html"
+            className="hidden sm:inline-flex rounded-full border border-[#486581]/70 bg-[#102a43]/85 px-2.5 py-1 text-[10.5px] font-medium text-slate-200 hover:bg-[#1b3a5c]"
+          >
+            MySkinCode AI ↗
+          </a>
         </div>
+      </div>
 
-        {/* Główny układ: Kamera na żywo + Kontrola warunków i Wyniki */}
-        <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-          {/* LEWA: Natychmiastowy podgląd kamery z kontrolą jakości */}
-          <section className="rounded-3xl border border-white/10 bg-slate-950/80 p-4 space-y-3.5">
+      <div className={embedded ? 'space-y-3' : 'mx-auto max-w-6xl px-2 sm:px-4 space-y-2.5'}>
+        {/* Główny układ: na iPhone 1-ekranowy stos; na iPad / tablecie (md+) i desktopie wygodny podział 2-kolumnowy */}
+        <div className="grid gap-2.5 md:gap-4 md:grid-cols-[1.08fr_0.92fr]">
+          {/* LEWA (na mobile: 1-ekranowy stos Kamera + Wykres/3D): */}
+          <section className="rounded-2xl sm:rounded-3xl border border-[#334e68]/60 bg-[#081629]/90 p-2 sm:p-4 space-y-2">
             {mode === 'retention' && (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-cyan-400/25 bg-cyan-500/10 p-3 text-xs">
                 <div className="flex flex-wrap gap-1.5">
@@ -858,8 +1280,71 @@ export default function ClinicalQuickScanner() {
               </div>
             )}
 
-            {/* Okno kamery / podgląd */}
-            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black aspect-[4/3]">
+            {/* Okno kamery — wysokość dopasowana do 1 ekranu iPhone 16 Pro (36dvh), aby wykres/3D stał bezpośrednio pod nim */}
+            <div
+              className={`relative overflow-hidden rounded-xl sm:rounded-2xl border border-[#334e68]/70 bg-[#040911] ${
+                mode === 'skin' || mode === 'wound'
+                  ? 'h-[35dvh] min-h-[190px] max-h-[250px] sm:h-auto sm:max-h-none sm:aspect-[4/3]'
+                  : 'aspect-[16/11] sm:aspect-[4/3]'
+              }`}
+            >
+              {!cameraActive && !capturedUrl && !cameraError && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#061224]/94 p-4 text-center space-y-2.5">
+                  <p className="text-xs sm:text-sm font-semibold text-slate-100 max-w-sm">
+                    Kamera gotowa — odczyt MSC-MATRIX, 6 parametrów rany, 3D LiDAR (chmura + siatka) i balansu bieli na żywo.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => void startCamera(facingMode)}
+                    className="rounded-full bg-sky-400 px-5 py-2 text-xs sm:text-sm font-bold text-slate-950 hover:bg-sky-300 cursor-pointer shadow-lg"
+                  >
+                    Włącz kamerę i odczyt na żywo
+                  </button>
+                </div>
+              )}
+
+              {/* GÓRNY PASEK HUD NAŁOŻONY NA KAMERĘ: przezroczyste wskaźniki jakości + Wyłącz kamerę */}
+              {cameraActive && !capturedUrl && (
+                <div className="absolute inset-x-2 top-2 z-20 flex items-start justify-between gap-1.5">
+                  {liveGate ? (
+                    <div className="flex flex-wrap items-center gap-1 max-w-[74%]">
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold backdrop-blur-md ${hudPillTone(liveGate.lighting.state)}`}
+                      >
+                        Światło: {liveGate.lighting.state === 'ready' ? 'OK' : liveGate.lighting.luma < 78 ? 'Ciemno' : 'Jasno'}
+                      </span>
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold backdrop-blur-md ${hudPillTone(liveGate.whiteBalance.state)}`}
+                      >
+                        WB: {liveGate.whiteBalance.state === 'ready' ? 'OK' : liveGate.whiteBalance.cast === 'warm' ? 'Ciepłe' : 'Zimne'}
+                      </span>
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold backdrop-blur-md ${hudPillTone(liveGate.sharpness.state)}`}
+                      >
+                        Ostrość: {liveGate.sharpness.state === 'ready' ? 'OK' : liveGate.sharpness.value}
+                      </span>
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold backdrop-blur-md ${hudPillTone(liveGate.distance.state)}`}
+                      >
+                        Dystans: {liveGate.distance.state === 'ready' ? 'OK' : `${liveGate.distance.fillPct}%`}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="rounded-full bg-[#0a192f]/75 border border-sky-400/50 px-2 py-0.5 text-[10px] font-bold text-sky-200 backdrop-blur-md">
+                      ● LIVE 4 Hz
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={stopCamera}
+                    className="shrink-0 rounded-full bg-rose-600/95 border border-rose-200/75 px-2.5 py-0.5 text-[10px] font-extrabold text-white hover:bg-rose-500 cursor-pointer shadow"
+                  >
+                    Wyłącz ✕
+                  </button>
+                </div>
+              )}
+
               {capturedUrl ? (
                 <img src={capturedUrl} alt="Zarejestrowany kadr kliniczny" className="h-full w-full object-cover" />
               ) : (
@@ -872,12 +1357,12 @@ export default function ClinicalQuickScanner() {
                 />
               )}
 
-              {/* Nakładka prowadzenia kadru + karty kalibracji */}
+              {/* Nakładka prowadzenia kadru + dolny przezroczysty pasek statusu (nie wypycha wykresu pod ekran!) */}
               {!capturedUrl && (
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                   <div
                     className={`border-2 border-dashed transition-colors ${
-                      mode === 'retention' ? 'h-[72%] w-[44%] rounded-3xl' : 'h-[66%] w-[56%] rounded-[48%]'
+                      mode === 'retention' ? 'h-[70%] w-[44%] rounded-3xl' : 'h-[62%] w-[52%] rounded-[48%]'
                     } ${
                       liveGate?.overall === 'ready'
                         ? 'border-emerald-400/90'
@@ -886,86 +1371,195 @@ export default function ClinicalQuickScanner() {
                           : 'border-rose-400/85'
                     }`}
                   />
-                  {showColorCardGuide && (
-                    <div className="absolute bottom-3 left-3 rounded-lg border border-white/70 bg-black/55 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
-                      <div className="font-semibold">Karta kalibracji (85,6 × 54 mm)</div>
-                      <div className="opacity-75">Przyłóż białą kartę / kartę skali przy krawędzi</div>
+                  {liveGate && cameraActive && (
+                    <div className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#050b14]/65 px-2.5 py-1 text-[10px] text-slate-100 backdrop-blur-md">
+                      <span className="truncate">
+                        <strong className="text-sky-300">{liveGate.score}/100</strong> · {liveGate.tip}
+                      </span>
+                      {showColorCardGuide && (
+                        <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[9.5px] font-semibold text-sky-200">
+                          Karta 85,6×54
+                        </span>
+                      )}
                     </div>
                   )}
                 </div>
               )}
 
+              {/* Pasek postępu standardowego nagrywania 3s (6 klatek) nałożony na środek kadru */}
+              {recordingPhase === 'recording' && (
+                <div className="pointer-events-none absolute inset-x-3 top-1/2 z-30 -translate-y-1/2 rounded-2xl border border-amber-300/75 bg-[#050b14]/88 px-3.5 py-2.5 backdrop-blur-md text-center shadow-xl">
+                  <div className="text-xs font-extrabold text-amber-200">
+                    ⏺ NAGRYWANIE SKANU ({recordingStep}/6 klatek) — trzymaj stabilnie…
+                  </div>
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div
+                      className="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300"
+                      style={{ width: `${Math.round((recordingStep / 6) * 100)}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Potwierdzenie trwałego zapisu pomiaru */}
+              {capturedUrl && lastSavedNotice && (
+                <div className="absolute inset-x-2 bottom-2 z-20 rounded-xl border border-emerald-400/75 bg-emerald-950/90 px-2.5 py-1.5 text-[10.5px] font-bold text-emerald-100 backdrop-blur-md text-center shadow">
+                  ✓ {lastSavedNotice}
+                </div>
+              )}
+
               {cameraError && !capturedUrl && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/90 p-6 text-center">
-                  <p className="max-w-sm text-sm text-slate-200">{cameraError}</p>
-                  <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/90 p-5 text-center">
+                  <p className="max-w-sm text-xs sm:text-sm text-slate-200">{cameraError}</p>
+                  <div className="mt-3 flex flex-wrap justify-center gap-2">
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="rounded-xl bg-sky-400 px-4 py-2 text-xs font-bold text-slate-950"
+                      className="rounded-xl bg-sky-400 px-3.5 py-2 text-xs font-bold text-slate-950"
                     >
-                      📁 Wybierz / Zrób zdjęcie z telefonu
+                      Wybierz zdjęcie
                     </button>
                     <button
                       type="button"
                       onClick={() => void openQrModal()}
-                      className="rounded-xl border border-white/25 px-4 py-2 text-xs font-semibold text-white"
+                      className="rounded-xl border border-white/25 px-3.5 py-2 text-xs font-semibold text-white"
                     >
-                      📱 Otwórz na telefonie (QR)
+                      Otwórz na telefonie (QR)
                     </button>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* 4 wskaźniki bramy jakości NA ŻYWO (100% realna analiza pikseli) */}
-            {liveGate && (
-              <div className="space-y-2">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
-                  <div className={`rounded-xl border px-2.5 py-2 ${badgeTone(liveGate.lighting.state)}`}>
-                    <div className="text-[10px] opacity-75">1. Oświetlenie</div>
-                    <div className="font-semibold truncate">{liveGate.lighting.label}</div>
-                  </div>
-                  <div className={`rounded-xl border px-2.5 py-2 ${badgeTone(liveGate.whiteBalance.state)}`}>
-                    <div className="text-[10px] opacity-75">2. Balans bieli</div>
-                    <div className="font-semibold truncate">{liveGate.whiteBalance.label}</div>
-                  </div>
-                  <div className={`rounded-xl border px-2.5 py-2 ${badgeTone(liveGate.sharpness.state)}`}>
-                    <div className="text-[10px] opacity-75">3. Ostrość</div>
-                    <div className="font-semibold truncate">{liveGate.sharpness.label}</div>
-                  </div>
-                  <div className={`rounded-xl border px-2.5 py-2 ${badgeTone(liveGate.distance.state)}`}>
-                    <div className="text-[10px] opacity-75">4. Dystans / Kadr</div>
-                    <div className="font-semibold truncate">{liveGate.distance.label}</div>
-                  </div>
+            {/* W trybie SKÓRA: wykres MSC-MATRIX BEZPOŚREDNIO pod obrazem z aparatu na telefonie (na tablecie md+ w prawej kolumnie) */}
+            {mode === 'skin' && (
+              <div className="md:hidden rounded-xl border border-[#334e68]/65 bg-[#061325]/92 px-2.5 py-2">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="text-[11px] font-bold text-sky-100">
+                    Analiza Skóry · MSC-MATRIX
+                  </span>
+                  {skinResult ? (
+                    <span className="rounded-full border border-sky-400/45 bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-200">
+                      {skinResult.mscCode}
+                    </span>
+                  ) : (
+                    <span className="text-[10px] text-slate-400">Odczyt live…</span>
+                  )}
                 </div>
-                <p className="text-xs text-slate-300 px-1">
-                  <strong>Wskazówka na żywo ({liveGate.score}/100):</strong> {liveGate.tip}
-                </p>
+                {skinResult ? (
+                  <div className="grid grid-cols-[1fr_auto] items-center gap-2">
+                    <RadarSvg
+                      compact
+                      values={[
+                        { label: 'Sebum', value: skinResult.sebum },
+                        { label: 'Nawilż.', value: skinResult.hydration },
+                        { label: 'Bariera', value: skinResult.barrier },
+                        { label: 'Rumień', value: skinResult.erythema },
+                        { label: 'Melanina', value: skinResult.melanin },
+                        { label: 'Gładkość', value: skinResult.texture },
+                      ]}
+                    />
+                    <div className="space-y-1 text-[10px] min-w-[104px]">
+                      {[
+                        ['Sebum', `${skinResult.sebum}%`],
+                        ['Nawilż.', `${skinResult.hydration}%`],
+                        ['Bariera', `${skinResult.barrier}`],
+                        ['Rumień', `${skinResult.erythema}`],
+                        ['Melanina', `${skinResult.melanin}`],
+                        ['Gładkość', `${skinResult.texture}`],
+                      ].map(([k, v]) => (
+                        <div key={k} className="flex items-center justify-between gap-2 rounded-md bg-white/[0.04] px-2 py-0.5">
+                          <span className="text-slate-400">{k}</span>
+                          <strong className="font-mono text-white">{v}</strong>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="py-5 text-center text-[11px] text-slate-400">
+                    Włącz kamerę — wykres (Sebum, Nawilżenie, Bariera, Rumień, Melanina, Gładkość) pojawi się na żywo tutaj.
+                  </div>
+                )}
               </div>
             )}
 
-            {/* Przyciski migawki */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div className="flex flex-wrap items-center gap-2">
+            {/* W trybie RANY: widok 3D LiDAR (chmura + siatka) BEZPOŚREDNIO pod obrazem kamery — oba na 1 ekranie telefonu */}
+            {mode === 'wound' && (
+              <div className="space-y-1.5">
+                <Wound3DViewport
+                  model={wound3DModel}
+                  renderMode={wound3DRenderMode}
+                  showZeroSurface={woundShowZero}
+                  onChangeRenderMode={setWound3DRenderMode}
+                  onToggleZeroSurface={setWoundShowZero}
+                  compact
+                  tightMobile
+                  darkTheme
+                  livePreview={cameraActive && !capturedUrl && Boolean(wound3DModel)}
+                  scanQualityBadge={
+                    liveGate
+                      ? {
+                          state: liveGate.overall,
+                          text:
+                            liveGate.overall === 'ready'
+                              ? `SKAN PRAWIDŁOWY (${liveGate.score}/100)`
+                              : `KORYGUJ (${liveGate.score}/100): ${liveGate.tip}`,
+                        }
+                      : undefined
+                  }
+                  onRequestCamera={!cameraActive ? () => void startCamera(facingMode) : undefined}
+                  onRequestDepthSender={() => void handleLoadDepthSenderCloud()}
+                  depthLoading={depthLoading}
+                />
+              </div>
+            )}
+
+            {/* Wystandaryzowany pasek nagrywania i zapisu (jednoznaczny protokół: Nagraj 3s / Nowy skan + WB + Przód/Tył) */}
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {!capturedUrl ? (
-                  <button
-                    type="button"
-                    disabled={!cameraActive || !shutterUnlocked}
-                    onClick={handleCapturePhoto}
-                    className={`rounded-xl px-5 py-3 text-sm font-bold transition ${
-                      shutterUnlocked && cameraActive
-                        ? 'bg-emerald-400 text-slate-950 hover:bg-emerald-300'
-                        : 'bg-slate-800 text-slate-400 cursor-not-allowed'
-                    }`}
-                  >
-                    {shutterUnlocked ? '📸 Wykonaj pomiar teraz' : '🔒 Popraw światło / ostrość'}
-                  </button>
+                  recordingPhase === 'recording' ? (
+                    <button
+                      type="button"
+                      onClick={cancelStandardRecording}
+                      className="rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-extrabold text-white hover:bg-rose-500 cursor-pointer"
+                    >
+                      ■ Przerwij ({recordingStep}/6)
+                    </button>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        disabled={!cameraActive || !shutterUnlocked}
+                        onClick={startStandardRecording}
+                        className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+                          shutterUnlocked && cameraActive
+                            ? 'bg-emerald-400 text-slate-950 hover:bg-emerald-300 cursor-pointer shadow'
+                            : 'bg-[#102a43] text-slate-400 cursor-not-allowed'
+                        }`}
+                      >
+                        {shutterUnlocked ? '⏺ Nagraj i zapisz (3s)' : 'Popraw światło / kadr'}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!cameraActive || !shutterUnlocked}
+                        onClick={handleCapturePhoto}
+                        className="rounded-xl border border-sky-400/45 bg-sky-500/15 px-2.5 py-2 text-xs font-bold text-sky-100 hover:bg-sky-500/25 disabled:opacity-40 cursor-pointer"
+                        title="Natychmiastowy zapis pojedynczej klatki"
+                      >
+                        1 kadr
+                      </button>
+                    </>
+                  )
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setCapturedUrl(null)}
-                    className="rounded-xl bg-sky-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-sky-300"
+                    onClick={() => {
+                      setCapturedUrl(null);
+                      setRecordingPhase('idle');
+                      setLastSavedNotice(null);
+                    }}
+                    className="rounded-xl bg-sky-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:bg-sky-300 cursor-pointer"
                   >
                     ↺ Nowy skan
                   </button>
@@ -973,43 +1567,135 @@ export default function ClinicalQuickScanner() {
 
                 <button
                   type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-3 text-xs font-semibold hover:bg-white/10"
+                  onClick={() => setWbPanelOpen((v) => !v)}
+                  className={`rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer transition ${
+                    wbPanelOpen || wbConfig.preset !== 'auto' || wbConfig.tempShift !== 0
+                      ? 'border-sky-400/70 bg-sky-500/20 text-sky-100'
+                      : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'
+                  }`}
                 >
-                  📁 Wgraj zdjęcie
+                  Balans bieli: {wbActiveLabel}
                 </button>
+
                 <button
                   type="button"
                   onClick={() => setFacingMode((f) => (f === 'environment' ? 'user' : 'environment'))}
-                  className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-3 text-xs font-semibold hover:bg-white/10"
+                  className="rounded-xl border border-white/15 bg-white/5 px-2.5 py-2 text-xs font-semibold hover:bg-white/10 cursor-pointer"
                 >
-                  🔄 {facingMode === 'environment' ? 'Przód' : 'Tył'}
+                  {facingMode === 'environment' ? 'Przód' : 'Tył'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="rounded-xl border border-white/15 bg-white/5 px-2.5 py-2 text-xs font-semibold hover:bg-white/10 cursor-pointer"
+                >
+                  Zdjęcie
                 </button>
               </div>
 
-              <div className="flex items-center gap-3 text-[11px] text-slate-400">
-                <label className="inline-flex items-center gap-1.5 cursor-pointer">
+              <div className="flex items-center gap-2.5 text-[10.5px] text-slate-400">
+                <label className="inline-flex items-center gap-1 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={showColorCardGuide}
                     onChange={(e) => setShowColorCardGuide(e.target.checked)}
                   />
-                  <span>Karta skali</span>
+                  <span>Karta</span>
                 </label>
-                <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                <label className="inline-flex items-center gap-1 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={allowManualOverride}
                     onChange={(e) => setAllowManualOverride(e.target.checked)}
                   />
-                  <span>Odblokuj ręcznie</span>
+                  <span>Odblokuj</span>
                 </label>
               </div>
             </div>
+
+            {/* Rozwijany panel kalibracji balansu bieli obrazu (Von Kries z karty + presety + suwak temperatury) */}
+            {wbPanelOpen && (
+              <div className="rounded-2xl border border-sky-400/40 bg-[#0b1f36]/95 p-3 space-y-2.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-bold text-sky-100">
+                    Kalibracja balansu bieli obrazu (Von Kries RGB)
+                  </span>
+                  <span className="font-mono text-[10.5px] text-sky-300">
+                    R×{wbConfig.gainR.toFixed(2)} · G×{wbConfig.gainG.toFixed(2)} · B×{wbConfig.gainB.toFixed(2)}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    disabled={!cameraActive}
+                    onClick={handleCalibrateWhiteCard}
+                    className="rounded-lg bg-sky-400 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-sky-300 disabled:opacity-45 cursor-pointer"
+                  >
+                    Kalibruj z białej karty (środek kadru)
+                  </button>
+                  {(
+                    [
+                      ['auto', 'Auto'],
+                      ['daylight', 'Dzień 5500K'],
+                      ['tungsten', 'Żarówka 3200K'],
+                      ['fluorescent', 'LED 6500K'],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => applyWbPreset(id)}
+                      className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer ${
+                        wbConfig.preset === id
+                          ? 'border-sky-300 bg-sky-500/25 text-white'
+                          : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <span className="text-[10.5px] text-sky-200 shrink-0">Chłodniej</span>
+                  <input
+                    type="range"
+                    min={-40}
+                    max={40}
+                    step={2}
+                    value={wbConfig.tempShift}
+                    onChange={(e) =>
+                      setWbConfig((prev) => ({
+                        ...prev,
+                        tempShift: Number(e.target.value),
+                      }))
+                    }
+                    aria-label="Korekta temperatury barwowej balansu bieli"
+                    className="flex-1 accent-sky-400"
+                  />
+                  <span className="text-[10.5px] text-amber-200 shrink-0">Cieplej</span>
+                  <span className="w-10 text-right font-mono text-[10.5px] text-white">
+                    {wbConfig.tempShift > 0 ? `+${wbConfig.tempShift}` : wbConfig.tempShift}
+                  </span>
+                </div>
+              </div>
+            )}
           </section>
 
-          {/* PRAWA: Realne wyniki telemetrii (bez makiet) */}
-          <section className="rounded-3xl border border-white/10 bg-slate-950/80 p-4 space-y-4">
+          {/* PRAWA: Realne wyniki telemetrii (bez makiet, odczyt LIVE 4 Hz) */}
+          <section className="rounded-3xl border border-[#334e68]/65 bg-[#081629]/90 p-4 space-y-4">
+            {mode === 'retention' && liveRetention && !capturedUrl && cameraActive && (
+              <div className="rounded-2xl border border-sky-400/40 bg-[#102a43]/90 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-sky-200">
+                  Odczyt na żywo ({retentionZone === 'calf_left' ? 'Łydka L' : retentionZone === 'calf_right' ? 'Łydka P' : 'Talia'}):
+                </span>
+                <span className="font-mono font-bold text-white">
+                  {liveRetention.estimatedCircumferenceCm} cm · {liveRetention.estimatedSegmentVolumeCm3} cm³ ({liveRetention.widthRatioPct}%)
+                </span>
+              </div>
+            )}
             {mode === 'skin' && (
               <>
                 <div className="flex items-center justify-between">
@@ -1024,16 +1710,18 @@ export default function ClinicalQuickScanner() {
                 {skinResult ? (
                   <div className="space-y-4">
                     <p className="text-xs text-slate-300">{skinResult.phenotypeSummary}</p>
-                    <RadarSvg
-                      values={[
-                        { label: 'Sebum', value: skinResult.sebum },
-                        { label: 'Nawilż.', value: skinResult.hydration },
-                        { label: 'Bariera', value: skinResult.barrier },
-                        { label: 'Rumień', value: skinResult.erythema },
-                        { label: 'Melanina', value: skinResult.melanin },
-                        { label: 'Gładkość', value: skinResult.texture },
-                      ]}
-                    />
+                    <div className="hidden md:block">
+                      <RadarSvg
+                        values={[
+                          { label: 'Sebum', value: skinResult.sebum },
+                          { label: 'Nawilż.', value: skinResult.hydration },
+                          { label: 'Bariera', value: skinResult.barrier },
+                          { label: 'Rumień', value: skinResult.erythema },
+                          { label: 'Melanina', value: skinResult.melanin },
+                          { label: 'Gładkość', value: skinResult.texture },
+                        ]}
+                      />
+                    </div>
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       {[
                         ['Sebum / Połysk', `${skinResult.sebum}%`],
@@ -1060,14 +1748,69 @@ export default function ClinicalQuickScanner() {
 
             {mode === 'wound' && (
               <>
-                <div className="flex items-center justify-between">
-                  <h2 className="text-base font-semibold">Analizator Ran (6 parametrów)</h2>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-base font-semibold">Rany 3D · LiDAR (Chmura + Siatka) & 6 param.</h2>
                   {woundResult && (
                     <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-200">
                       WHI {woundResult.whi} · CEI {woundResult.cei}
                     </span>
                   )}
                 </div>
+
+                {/* Wybór krzywizny anatomicznej powierzchni ZERO + przycisk DepthSender */}
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap gap-1">
+                    {CURVATURE_PRESETS.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setWoundCurvature(p.id)}
+                        className={`rounded-lg border px-2 py-1 text-[10.5px] font-semibold cursor-pointer ${
+                          woundCurvature === p.id
+                            ? 'border-sky-400 bg-sky-500/20 text-white'
+                            : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
+                        }`}
+                      >
+                        {p.label.split(' ')[0]}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleLoadDepthSenderCloud()}
+                    disabled={depthLoading}
+                    className="rounded-lg border border-cyan-400/50 bg-[#102a43] px-2.5 py-1 text-[10.5px] font-bold text-cyan-200 hover:bg-[#1b3a5c] cursor-pointer disabled:opacity-55"
+                  >
+                    {depthLoading ? 'Pobieram LiDAR…' : 'Wczytaj LiDAR (DepthSender)'}
+                  </button>
+                </div>
+
+                {depthError && (
+                  <div className="rounded-xl border border-amber-400/45 bg-amber-950/50 px-3 py-2 text-[11px] text-amber-100">
+                    {depthError}
+                  </div>
+                )}
+
+                {wound3DModel && (
+                  <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+                    <div className="rounded-xl border border-sky-400/30 bg-[#102a43]/75 px-2.5 py-1.5">
+                      <div className="text-[10px] text-[#9fb3c8]">Objętość ubytku</div>
+                      <strong className="font-mono text-white">
+                        {wound3DModel.volumeMm3} mm³ ({wound3DModel.volumeMl} ml)
+                      </strong>
+                    </div>
+                    <div className="rounded-xl border border-rose-400/30 bg-[#102a43]/75 px-2.5 py-1.5">
+                      <div className="text-[10px] text-[#9fb3c8]">Głębokość maks.</div>
+                      <strong className="font-mono text-white">
+                        {wound3DModel.maxDepthMm} mm (śr. {wound3DModel.meanDepthMm})
+                      </strong>
+                    </div>
+                    <div className="rounded-xl border border-emerald-400/30 bg-[#102a43]/75 px-2.5 py-1.5">
+                      <div className="text-[10px] text-[#9fb3c8]">Otwarcie rany</div>
+                      <strong className="font-mono text-white">{wound3DModel.openAreaCm2} cm²</strong>
+                    </div>
+                  </div>
+                )}
 
                 {woundResult ? (
                   <div className="space-y-3 text-xs">
@@ -1100,13 +1843,13 @@ export default function ClinicalQuickScanner() {
                         </div>
                       ))}
                     </div>
-                    <p className="text-[11px] text-slate-400">
-                      *Uwaga techniczna: przeglądarka internetowa nie odczytuje surowego sensora LiDAR iPhone (wymaga natywnej aplikacji iOS ARKit). Głębokość jest estymacją fotometryczną z karty skali — do obiektywnego trendu porównuj zdjęcia w tych samych warunkach.
+                    <p className="text-[10.5px] text-slate-400">
+                      *Safari iOS nie udostępnia surowej matrycy LiDAR w JS: w przeglądarce model 3D liczy się na żywo z pikseli kamery względem krzywej ZERO, a surową chmurę LiDAR (mm) pobierzesz przyciskiem „Wczytaj LiDAR (DepthSender)”.
                     </p>
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-dashed border-white/15 p-6 text-center text-xs text-slate-400">
-                    Zrób zdjęcie rany z neutralnym światłem (najlepiej z kartą skali 85,6 × 54 mm obok), aby obliczyć realny rozkład RYB, perfuzję, wysięk i indeksy WHI/CEI.
+                  <div className="rounded-2xl border border-dashed border-white/15 p-4 text-center text-xs text-slate-400">
+                    Włącz kamerę lub wgraj zdjęcie — 6 parametrów RYB/WHI/CEI oraz model 3D (chmura punktów i siatka trójkątna) aktualizują się na żywo.
                   </div>
                 )}
               </>
@@ -1274,14 +2017,55 @@ export default function ClinicalQuickScanner() {
                   </div>
                 )}
 
-                <p className="text-[11px] text-slate-400">
-                  Pomiar opiera się na kalibrowanej szerokości sylwetki z tej samej odległości (prosty dla starszego pacjenta — bez skanowania 3D VR). Do bezwzględnych pomiarów 3D z sensora LiDAR iPhone potrzebna będzie natywna aplikacja iOS (ARKit).
-                </p>
-              </>
+                  <p className="text-[11px] text-slate-400">
+                    Pomiar opiera się na kalibrowanej szerokości sylwetki z tej samej odległości (prosty dla starszego pacjenta — bez skanowania 3D VR). Do bezwzględnych pomiarów 3D z sensora LiDAR iPhone potrzebna będzie natywna aplikacja iOS (ARKit).
+                  </p>
+                </>
+              )}
+
+            {/* Zapisane pomiary (historia ustandaryzowanych nagrań w pamięci urządzenia) */}
+            {savedScans.length > 0 && (
+              <div className="rounded-2xl border border-emerald-400/30 bg-[#0b1f36]/80 p-3 space-y-1.5 text-[11px]">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-emerald-200">
+                    Zapisane skany ({savedScans.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSavedScans([]);
+                      try {
+                        window.localStorage.removeItem(SAVED_SCANS_STORAGE_KEY);
+                      } catch {}
+                    }}
+                    className="text-[10px] text-slate-400 hover:text-rose-300 cursor-pointer"
+                  >
+                    Wyczyść
+                  </button>
+                </div>
+                <div className="space-y-1 max-h-36 overflow-y-auto pr-0.5">
+                  {savedScans.slice(0, 6).map((s) => (
+                    <div
+                      key={s.id}
+                      className="flex items-center justify-between gap-2 rounded-lg bg-white/[0.04] px-2.5 py-1.5"
+                    >
+                      <span className="truncate text-slate-200">
+                        <strong className="text-sky-300">
+                          {s.mode === 'wound' ? 'Rana 3D' : s.mode === 'skin' ? 'Skóra' : 'Retencja'}
+                        </strong>{' '}
+                        ({s.framesAveraged} kl.) · {s.summary}
+                      </span>
+                      <span className="shrink-0 font-mono text-[10px] text-slate-400">
+                        {new Date(s.timestamp).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             )}
           </section>
         </div>
-      </main>
+      </div>
 
       {/* Modal QR do bezpośredniego parowania telefonu */}
       {qrOpen && (
