@@ -99,7 +99,6 @@
       curPath.indexOf('/taskkill') === 0 ||
       curPath.indexOf('/sentinel-shield') === 0 ||
       curPath.indexOf('/sentinel-toolkit') === 0 ||
-      curPath.indexOf('/relaks') === 0 ||
       curPath.indexOf('/strefa-pacjenta') === 0 ||
       curPath.indexOf('/bioelektryczna') === 0 ||
       curPath.indexOf('/uslugi/') === 0

@@ -14,6 +14,16 @@ import {
 import { dispatchWelcomeEmail } from '@/lib/patientEmailTemplates';
 import { PATIENT_COOKIE_NAME, signPatientSession, type PatientSessionUser } from '@/lib/patientSession';
 import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
+import { dispatchSmsOtp, getConfiguredSmsProvider, normalizePhoneForSms } from '@/lib/smsGateway';
+
+export async function GET() {
+  const provider = getConfiguredSmsProvider();
+  return NextResponse.json({
+    ok: true,
+    configured: provider !== 'none',
+    provider,
+  });
+}
 
 function buildSessionUser(acc: PatientZoneAccount): PatientSessionUser {
   return {
@@ -52,46 +62,73 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === 'send') {
-      const challenge = createOtpChallenge({ phone, accountScope, interest });
+      const normalized = normalizePhoneForSms(phone);
+      const canonicalPhone = normalized?.e164 || phone;
+      const challenge = createOtpChallenge({ phone: canonicalPhone, accountScope, interest });
       recordFunnelEvent({
         step: 'sms_sent',
         mode: 'sms_otp',
         accountScope,
-        meta: `SMS WebOTP do ${phone.slice(-4)}`,
+        meta: `SMS WebOTP do ${canonicalPhone.slice(-4)}`,
       });
 
       const host = req.headers.get('host') || 'www.bmclinic.co';
       const webOtpSmsPayload = `Twój kod dostępu BM Clinic: ${challenge.code}\n\n@${host.split(':')[0]} #${challenge.code}`;
 
-      let smsDispatchedExternally = false;
-      const smsWebhook = process.env.SMS_WEBHOOK_URL?.trim();
-      if (smsWebhook) {
-        try {
-          const hookRes = await fetch(smsWebhook, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ phone, code: challenge.code, message: webOtpSmsPayload }),
-          });
-          smsDispatchedExternally = hookRes.ok;
-        } catch {
-          smsDispatchedExternally = false;
+      const provider = getConfiguredSmsProvider();
+      const isProduction = process.env.NODE_ENV === 'production';
+
+      if (provider !== 'none') {
+        const dispatch = await dispatchSmsOtp(canonicalPhone, challenge.code, webOtpSmsPayload);
+        if (!dispatch.sent) {
+          return NextResponse.json(
+            {
+              error:
+                dispatch.error ||
+                'Nie udało się wysłać wiadomości SMS. Spróbuj ponownie za chwilę lub zadzwoń do rejestracji: +48 510 432 361.',
+              provider: dispatch.provider,
+            },
+            { status: 502 },
+          );
         }
+
+        return NextResponse.json({
+          ok: true,
+          challengeId: challenge.id,
+          expiresAt: challenge.expiresAt,
+          smsDispatchedExternally: true,
+          provider: dispatch.provider,
+        });
+      }
+
+      if (isProduction) {
+        return NextResponse.json(
+          {
+            error:
+              'Bramka SMS nie została jeszcze aktywowana na koncie (brak tokenu SMSAPI_TOKEN w ustawieniach Vercela). Skontaktuj się z rejestracją: +48 510 432 361.',
+            provider: 'none',
+          },
+          { status: 503 },
+        );
       }
 
       return NextResponse.json({
         ok: true,
         challengeId: challenge.id,
         expiresAt: challenge.expiresAt,
-        smsDispatchedExternally,
-        // Expose demoCode cleanly when real SMS gateway webhook is unconfigured so 1-click flow works locally
-        demoCode: smsDispatchedExternally ? undefined : challenge.code,
+        smsDispatchedExternally: false,
+        provider: 'none',
+        // Wyłącznie w trybie lokalnego dewelopmentu (NODE_ENV !== 'production')
+        demoCode: challenge.code,
         webOtpFormat: `@${host.split(':')[0]} #${challenge.code}`,
       });
     }
 
     // Verify 6-digit SMS code (WebOTP / manual)
+    const normalizedVerify = normalizePhoneForSms(phone);
+    const verifyPhone = normalizedVerify?.e164 || phone;
     const code = String(body?.code ?? '').trim();
-    const verified = verifyOtpChallenge(phone, code);
+    const verified = verifyOtpChallenge(verifyPhone, code) || verifyOtpChallenge(phone, code);
     if (!verified) {
       return NextResponse.json(
         { error: 'Kod SMS jest nieprawidłowy lub wygasł. Wyślij nowy kod jednym kliknięciem.' },

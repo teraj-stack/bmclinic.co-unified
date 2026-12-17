@@ -335,7 +335,7 @@ export default function FlebologiaFullPage() {
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3.5">
+          <div>
             <a
               href="/bioelektryczna"
               target="_blank"
@@ -347,15 +347,6 @@ export default function FlebologiaFullPage() {
               <span>Uruchom Aplikację Bioelektryczną</span>
               <ExternalLink className="h-4 w-4" />
             </a>
-            <Link
-              href="/relaks"
-              data-bm-no-3d="true"
-              className="liquid-glass-btn liquid-glass-btn--violet inline-flex items-center justify-center gap-2.5 px-6 py-4 text-sm sm:text-base font-bold text-white"
-            >
-              <Sparkles className="h-4 w-4" />
-              <span>Strefa Spokoju (Relaks)</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ import AestheticTechnologiesClient, {
 } from '@/components/lovable/AestheticTechnologiesClient';
 import AcousticTriangularMesh from '@/components/estetyka/AcousticTriangularMesh';
 import DriftingPatientReviews from '@/components/shared/DriftingPatientReviews';
-import ArchitecturalWindowParallaxHero from '@/components/shared/ArchitecturalWindowParallaxHero';
+import AmbientVideoIntervalHero from '@/components/shared/AmbientVideoIntervalHero';
 
 export const metadata = {
   title: 'Medycyna Estetyczna i Technologie Laserowe · BMClinics.ai',
@@ -85,12 +85,14 @@ export default function MedycynaEstetycznaPage() {
 
   return (
     <div className="relative z-[2] min-h-screen bg-transparent text-[#1d1b18]">
-      {/* POCZEKALNIA MEDYCYNY ESTETYCZNEJ — pełnoekranowy nagłówek z paralaksą wyłącznie za szybami */}
+      {/* POCZEKALNIA MEDYCYNY ESTETYCZNEJ — niskozasobowa animacja wideo (8s) z 15-sekundową przerwą na statyczną grafikę w pętli */}
       <section className="relative min-h-[78vh] w-full overflow-hidden flex items-end">
-        <ArchitecturalWindowParallaxHero
-          scene="medycyna-estetyczna-waiting-room"
-          src="/assets/medycyna-estetyczna-waiting-room.webp?v=4"
+        <AmbientVideoIntervalHero
+          hevcSrc="/assets/estetyka-hero-hevc.mp4"
+          h264Src="/assets/estetyka-hero-h264.mp4"
+          posterSrc="/assets/estetyka-hero-poster.webp"
           alt="Poczekalnia Poradni Medycyny Estetycznej BM Clinic Warszawa o zachodzie słońca"
+          restMs={15000}
         />
         <div
           className="pointer-events-none absolute inset-0"
@@ -127,14 +129,6 @@ export default function MedycynaEstetycznaPage() {
               <span>Aplikacja Bioelektryczna</span>
               <ExternalLink className="h-4 w-4 opacity-80" />
             </a>
-            <Link
-              href="/relaks"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#e3c68a]/40 bg-[#10161e]/70 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#f3dfc2] backdrop-blur-md transition hover:bg-[#1a222e]/90"
-            >
-              <Sparkles className="h-4 w-4 text-[#e7c667]" />
-              <span>Strefa Spokoju (Relaks)</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
         </div>
       </section>

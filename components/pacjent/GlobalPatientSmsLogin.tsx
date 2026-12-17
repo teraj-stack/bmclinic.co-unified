@@ -102,7 +102,6 @@ export default function GlobalPatientSmsLogin() {
 
   const hiddenOnRoute =
     pathname.startsWith('/admin') ||
-    pathname.startsWith('/relaks') ||
     pathname.startsWith('/bioelektryczna');
 
   const fetchSession = useCallback(async () => {
