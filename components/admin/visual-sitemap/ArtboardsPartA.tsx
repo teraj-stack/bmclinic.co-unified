@@ -37,7 +37,7 @@ export function HomeArtboard() {
     },
     {
       q: 'Jak wygląda opieka po zabiegu w BM Clinic?',
-      a: 'Każdy pacjent otrzymuje pisemne zalecenia pozabiegowe oraz dostęp do dedykowanej aplikacji CalmHeal (CH) z harmonogramem pielęgnacji i bezpośrednim kontaktem z zespołem kliniki.',
+      a: 'Każdy pacjent otrzymuje pisemne zalecenia pozabiegowe oraz dostęp do dedykowanej aplikacji Bezpieczne gojenie z harmonogramem pielęgnacji i bezpośrednim kontaktem z zespołem kliniki.',
     },
   ];
 
@@ -71,7 +71,7 @@ export function HomeArtboard() {
             </h1>
             <p className="max-w-xl text-[16px] leading-relaxed text-[#D8E1EC]">
               Łączymy wiedzę lekarzy specjalistów, 11 certyfikowanych systemów laserowych oraz spokojną,
-              dyskretna opiekę pozabiegową CalmHeal (CH). Naturalne rezultaty oparte na diagnostyce, bez pośpiechu.
+              dyskretna opiekę pozabiegową Bezpieczne gojenie. Naturalne rezultaty oparte na diagnostyce, bez pośpiechu.
             </p>
             <div className="flex items-center gap-4 pt-2">
               <span
@@ -219,7 +219,7 @@ export function HomeArtboard() {
               },
               {
                 icon: HeartPulse,
-                title: 'Aplikacja opieki CalmHeal (CH)',
+                title: 'Aplikacja Bezpieczne gojenie',
                 desc: 'Prowadzimy pacjenta dzień po dniu w okresie rekonwalescencji ze wsparciem kliniki.',
               },
               {
@@ -260,7 +260,7 @@ export function HomeArtboard() {
               {
                 name: 'Tomasz W.',
                 proc: 'Flebologia · USG Doppler & EVLT',
-                text: 'Konkretne badanie bez naciągania na niepotrzebne procedury. Zabieg laserowy przebiegł komfortowo, a aplikacja CalmHeal świetnie prowadziła mnie po wizycie.',
+                text: 'Konkretne badanie bez naciągania na niepotrzebne procedury. Zabieg laserowy przebiegł komfortowo, a aplikacja Bezpieczne gojenie świetnie prowadziła mnie po wizycie.',
               },
               {
                 name: 'Anna K.',
@@ -417,7 +417,7 @@ export function OKliniceArtboard() {
               desc: 'Stosujemy wyłącznie protokoły potwierdzone badaniami klinicznymi i rekomendacjami towarzystw lekarskich.',
             },
             {
-              title: 'Ciągłość opieki CalmHeal (CH)',
+              title: 'Ciągłość opieki Bezpieczne gojenie',
               desc: 'Po zabiegu pacjent nie zostaje sam — prowadzi go dedykowany harmonogram gojenia i opieka zespołu.',
             },
           ].map((s, idx) => (
@@ -870,7 +870,7 @@ export function ZabiegSzczegolyArtboard() {
               ['01', 'Diagnostyka i fototyp', 'Lekarz ocenia głębokość pigmentu i dobiera długość fali.'],
               ['02', 'Przygotowanie skóry', 'Oczyszczenie, dokumentacja zdjęciowa oraz opcjonalny krem znieczulający.'],
               ['03', 'Sesja PicoKing', 'Precyzyjne skanowanie obszaru z chłodzeniem komfortowym (ok. 20 min).'],
-              ['04', 'Kojenie & CalmHeal', 'Maska regenerująca, filtr SPF 50+ oraz plan opieki w aplikacji CH.'],
+              ['04', 'Kojenie & Bezpieczne gojenie', 'Maska regenerująca, filtr SPF 50+ oraz plan opieki w aplikacji Bezpieczne gojenie.'],
             ].map(([n, t, d]) => (
               <div key={n} className="rounded-2xl border border-[#E5DFD5] bg-white p-5 space-y-2">
                 <div className="text-[12px] font-bold text-[#8F724D]">KROK {n}</div>
@@ -1027,9 +1027,9 @@ export function ZespolArtboard() {
     {
       name: 'Milenka Kowalska',
       cat: 'opieka',
-      spec: 'Koordynator opieki pozabiegowej CalmHeal (CH)',
+      spec: 'Koordynator opieki pozabiegowej Bezpieczne gojenie',
       pwz: 'Opieka pacjenta',
-      bio: 'Dba o komfort pacjenta przed i po zabiegu, harmonogram kontroli oraz wsparcie w aplikacji CalmHeal.',
+      bio: 'Dba o komfort pacjenta przed i po zabiegu, harmonogram kontroli oraz wsparcie w aplikacji Bezpieczne gojenie.',
       initials: 'MK',
     },
   ];

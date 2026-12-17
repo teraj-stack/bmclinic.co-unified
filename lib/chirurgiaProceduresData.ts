@@ -86,13 +86,13 @@ export const CHIRURGIA_PROCEDURES: ChirurgiaProcedureItem[] = [
   },
   {
     slug: 'kontrola-i-opieka-po-zabiegu',
-    code: '06 · CalmHeal (CH)',
+    code: '06 · Bezpieczne gojenie',
     title: 'Kontrola i opieka po zabiegu',
     subtitle: 'Spokojny powrót do aktywności',
     graphicKind: 'care',
     clinicalDetail:
-      'Profesjonalna zmiana opatrunków, delikatne zdjęcie szwów, ocena procesu gojenia i blizny oraz codzienne wsparcie w aplikacji opieki pozabiegowej CalmHeal (CH) z wykresem gojenia i przypomnieniami.',
-    anesthesiaAndTime: 'Wizyta kontrolna ok. 15–20 minut (bezbolesna) + stały dostęp do aplikacji CalmHeal (CH).',
+      'Profesjonalna zmiana opatrunków, delikatne zdjęcie szwów, ocena procesu gojenia i blizny oraz codzienne wsparcie w aplikacji Bezpieczne gojenie z wykresem gojenia i przypomnieniami.',
+    anesthesiaAndTime: 'Wizyta kontrolna ok. 15–20 minut (bezbolesna) + stały dostęp do aplikacji Bezpieczne gojenie.',
     aftercareNote:
       'Możliwość bezpiecznego przesłania zdjęcia gojącej się rany do oceny zespołu i indywidualny plan pielęgnacji.',
     serviceHref: '/uslugi/chirurgia-ogolna/kontrola-po-zabiegu-chirurgicznym',

@@ -85,7 +85,7 @@ export function buildPatientWelcomeEmail(input: WelcomeInput) {
 
   const previewText = isShop
     ? 'Szybki dostęp do zamówień, zestawów CML i płatności Przelewy24 w BM Clinic.'
-    : `Twoje materiały przygotowawcze, checklisty i aplikacja CalmHeal (CH) (${focus}) są gotowe.`;
+    : `Twoje materiały przygotowawcze, checklisty i aplikacja Bezpieczne gojenie (${focus}) są gotowe.`;
 
   const htmlBody = `<!DOCTYPE html>
 <html lang="pl">
@@ -107,7 +107,7 @@ export function buildPatientWelcomeEmail(input: WelcomeInput) {
           ${
             isShop
               ? 'Twoje odrębne <strong>Konto Sklepu</strong> pozwala wygodnie zarządzać zakupami zestawów pozabiegowych CML oraz e-voucherami zabiegowymi — niezależnie od dokumentacji medycznej.'
-              : `Odblokowaliśmy dla Ciebie spersonalizowane poradniki, checklisty przygotowania do zabiegu oraz aplikację opieki pozabiegowej <strong>CalmHeal (CH)</strong> w zakresie: <strong>${focus}</strong>.`
+              : `Odblokowaliśmy dla Ciebie spersonalizowane poradniki, checklisty przygotowania do zabiegu oraz aplikację <strong>Bezpieczne gojenie</strong> w zakresie: <strong>${focus}</strong>.`
           }
         </p>
         <p style="margin:0 0 22px;">
@@ -164,14 +164,14 @@ export function buildVisitBookingWelcomeEmail(input: VisitBookingEmailInput) {
           <div style="font-size:12px;color:#9aa3b2;">Numer rezerwacji: ${input.visitId}</div>
         </div>
         <p style="margin:0 0 18px;">
-          Aby wizyta przebiegła w pełnym spokoju i bez pośpiechu, przygotowaliśmy dla Ciebie <strong>Strefę Pacjenta</strong> (przewodniki przygotowania i wzory zgód) oraz aplikację opieki pozabiegowej <strong>CalmHeal (CH)</strong> prowadzoną przez naszą opiekunkę pacjentów — Milenkę.
+          Aby wizyta przebiegła w pełnym spokoju i bez pośpiechu, przygotowaliśmy dla Ciebie <strong>Strefę Pacjenta</strong> (przewodniki przygotowania i wzory zgód) oraz aplikację <strong>Bezpieczne gojenie</strong> prowadzoną przez naszą opiekunkę pacjentów — Milenkę.
         </p>
         <div style="margin:0 0 10px;">
           <a href="${origin}/strefa-pacjenta" style="display:inline-block;margin:0 10px 10px 0;padding:12px 20px;background:linear-gradient(180deg,#e7c667 0%,#c89f37 100%);color:#14120d;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
             Przewodnik przed wizytą (Strefa Pacjenta) →
           </a>
           <a href="${origin}/prowadzenie-gojenia" style="display:inline-block;margin:0 0 10px 0;padding:12px 18px;background:#1c3d30;border:1px solid rgba(154,230,180,0.45);color:#d9f9e6;text-decoration:none;font-weight:700;border-radius:10px;font-size:13px;">
-            Poznaj aplikację CalmHeal (CH) →
+            Poznaj aplikację Bezpieczne gojenie →
           </a>
         </div>
         <div style="margin:14px 0 4px;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,55,0.45);background:#080706;">

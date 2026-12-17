@@ -141,7 +141,7 @@ export function CennikArtboard() {
                 name: 'Pakiet Przebarwienia & Blask',
                 price: '3 060 zł',
                 save: 'Oszczędzasz 540 zł',
-                items: ['3 × Laser pikosekundowy PicoKing', 'Diagnostyka skóry przed serią', 'Opieka CalmHeal (CH) w cenie'],
+                items: ['3 × Laser pikosekundowy PicoKing', 'Diagnostyka skóry przed serią', 'Opieka Bezpieczne gojenie w cenie'],
               },
               {
                 name: 'Pakiet Lifting Virtue RF',
@@ -153,7 +153,7 @@ export function CennikArtboard() {
                 name: 'Pakiet Flebologia Kompleks',
                 price: '5 100 zł',
                 save: 'Pełna diagnostyka + zabieg',
-                items: ['Konsultacja + USG Doppler obu nóg', 'Zabieg laserowy EVLT', 'Kontrola USG po 14 dniach + CalmHeal'],
+                items: ['Konsultacja + USG Doppler obu nóg', 'Zabieg laserowy EVLT', 'Kontrola USG po 14 dniach + Bezpieczne gojenie'],
               },
             ].map((pkg, i) => (
               <div
@@ -231,7 +231,7 @@ export function EfektyArtboard() {
       id: 'c1',
       cat: 'przebarwienia',
       title: 'Redukcja melasmy i przebarwień posłonecznych',
-      protocol: 'Laser pikosekundowy PicoKing + protokół CalmHeal (CH)',
+      protocol: 'Laser pikosekundowy PicoKing + protokół Bezpieczne gojenie',
       sessions: '2 sesje w odstępie 4 tygodni',
       doctor: 'dr n. med. Ewa Nowak',
       quote: 'Skóra odzyskała jednolity koloryt bez konieczności ukrywania plam pod ciężkim podkładem.',
@@ -399,7 +399,7 @@ export function BazaWiedzyArtboard() {
     },
     {
       cat: 'laser',
-      tag: 'Opieka CalmHeal',
+      tag: 'Opieka Bezpieczne gojenie',
       title: 'Pierwsze 7 dni po laserze frakcyjnym lub RF — checklista pielęgnacji barierowej',
       time: '5 min czytania',
       reviewer: 'mgr Anna Wiśniewska',
@@ -551,7 +551,7 @@ export function BazaWiedzyArtykulArtboard() {
               <li>2. Mechanizm fotoakustyczny PicoKing</li>
               <li>3. Kiedy wygrywa laser tulowy 1927 nm?</li>
               <li>4. Porównanie rekonwalescencji i serii</li>
-              <li>5. Ochrona barierowa w CalmHeal (CH)</li>
+              <li>5. Ochrona barierowa w Bezpieczne gojenie</li>
             </ol>
           </div>
 
@@ -599,7 +599,7 @@ export function BazaWiedzyArtykulArtboard() {
             </div>
             <p className="text-[14px] text-[#1E293B]">
               U pacjentów ze skórą skłonną do przebarwień pozapalnych łączymy delikatną energię pikosekundową z
-              wyciszającą Zimną Plazmą He-Tech oraz 15-dniowym protokołem pielęgnacji w aplikacji CalmHeal (CH).
+              wyciszającą Zimną Plazmą He-Tech oraz 15-dniowym protokołem pielęgnacji w aplikacji Bezpieczne gojenie.
             </p>
           </div>
 
@@ -685,7 +685,7 @@ export function FaqArtboard() {
     },
     {
       cat: 'bezpieczenstwo',
-      q: 'Co zawiera opieka pozabiegowa w aplikacji CalmHeal (CH)?',
+      q: 'Co zawiera opieka pozabiegowa w aplikacji Bezpieczne gojenie?',
       a: 'Harmonogram pielęgnacji dzień po dniu, instrukcje opatrunkowe, listę objawów prawidłowych i alarmowych oraz szybki kontakt z koordynatorem opieki BM Clinic.',
     },
     {
@@ -718,7 +718,7 @@ export function FaqArtboard() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Wpisz frazę, np. przygotowanie, znieczulenie, raty, CalmHeal..."
+              placeholder="Wpisz frazę, np. przygotowanie, znieczulenie, raty, Bezpieczne gojenie..."
               className="w-full rounded-2xl border border-white/20 bg-white/10 py-3.5 pl-11 pr-4 text-[14px] text-white placeholder:text-[#94A3B8] focus:border-[#DFC6A7] focus:outline-none"
             />
           </div>

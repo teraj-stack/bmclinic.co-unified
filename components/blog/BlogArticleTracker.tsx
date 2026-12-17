@@ -48,7 +48,7 @@ export function BlogArticleTracker({
           onClick={() => trackClick('cta_click')}
           className="strefa-pearl-pill rounded-[15px] px-4 py-2 text-xs font-semibold"
         >
-          Checklisty &amp; Materiały PDF
+          Interaktywne Przewodniki &amp; Zgody
         </Link>
         <Link
           href="/rezerwacja"

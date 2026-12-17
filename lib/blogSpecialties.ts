@@ -32,7 +32,19 @@ export function classifyBlogPostSpecialty(post: Pick<BlogPost, 'slug' | 'title' 
   return 'medycyna-estetyczna';
 }
 
+const APPROVED_PROKTOLOGIA_SLUGS = [
+  'proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik',
+  'proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa',
+  'proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt',
+  'proktologia-plastyka-okolicy-odbytu-faldy-laserowo',
+];
+
 export function getBlogPostsBySpecialty(specialty: SpecialtySlug): BlogPost[] {
+  if (specialty === 'proktologia') {
+    return APPROVED_PROKTOLOGIA_SLUGS.map((slug) => getBlogPost(slug)).filter(
+      (p): p is BlogPost => p !== null,
+    );
+  }
   return getAllBlogSlugs()
     .map((slug) => getBlogPost(slug))
     .filter((p): p is BlogPost => p !== null)

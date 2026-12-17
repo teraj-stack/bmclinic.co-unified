@@ -37,7 +37,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
   {
     id: 'proktologia',
     shortLabel: 'Proktologia',
-    fullTitle: 'Proktologia · CalmHeal (CH)',
+    fullTitle: 'Proktologia · Bezpieczne gojenie',
     subtitle: 'Zabiegi LHP, FiLaC, SiLaC i proktologia',
     icon: '🍑',
     defaultMascot: 'peach',
@@ -90,7 +90,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
   {
     id: 'flebologia',
     shortLabel: 'Flebologia',
-    fullTitle: 'Flebologia · CalmHeal (CH)',
+    fullTitle: 'Flebologia · Bezpieczne gojenie',
     subtitle: 'EVLT, CLaCS i skleroterapia naczynek',
     icon: '🦩',
     defaultMascot: 'flamingo',
@@ -135,7 +135,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
         day: 9,
         label: 'Doba 8–9',
         title: 'Koniec ostrej fazy pozabiegowej',
-        normal: 'Wysoka krzywa po 7. dobie potwierdza spokojne gojenie przed kontrolą USG.',
+        normal: 'Wysoka krzywa po 7. dobie potwierdza bezpieczne gojenie przed kontrolą USG.',
         careTip: 'Ciesz się codziennymi spacerami bez dawnej ciężkości nóg.',
       },
     ],
@@ -143,7 +143,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
   {
     id: 'chirurgia',
     shortLabel: 'Chirurgia',
-    fullTitle: 'Chirurgia · CalmHeal (CH)',
+    fullTitle: 'Chirurgia · Bezpieczne gojenie',
     subtitle: 'Znamiona, szwy, kaszaki i drobne zabiegi',
     icon: '🐹',
     defaultMascot: 'jadzia',
@@ -196,7 +196,7 @@ const SPECIALTY_MODULES: SpecialtyModuleConfig[] = [
   {
     id: 'medycyna-estetyczna',
     shortLabel: 'Estetyka',
-    fullTitle: 'Medycyna Estetyczna · CalmHeal (CH)',
+    fullTitle: 'Medycyna Estetyczna · Bezpieczne gojenie',
     subtitle: 'Laser tulowy, RF mikroigłowa i MySkinCode',
     icon: '💐',
     defaultMascot: 'bouquet',
@@ -1650,11 +1650,11 @@ export default function PostOpCareLandingAndApp({
     if (typeof window !== 'undefined' && 'Notification' in window) {
       try {
         if (Notification.permission === 'granted') {
-          new Notification(`${plushLabel} · CalmHeal (CH)`, { body: msg });
+          new Notification(`${plushLabel} · Bezpieczne gojenie`, { body: msg });
         } else if (Notification.permission !== 'denied') {
           const perm = await Notification.requestPermission();
           if (perm === 'granted') {
-            new Notification(`${plushLabel} · CalmHeal (CH)`, { body: msg });
+            new Notification(`${plushLabel} · Bezpieczne gojenie`, { body: msg });
           }
         }
       } catch {}
@@ -1994,7 +1994,7 @@ export default function PostOpCareLandingAndApp({
               ← BM Clinic
             </Link>
             <span className="font-[family-name:var(--font-fraunces)] text-base sm:text-xl font-semibold text-[#231C3D]">
-              😊 CalmHeal <span className="text-xs sm:text-sm font-normal text-[#4B436B]">· CH</span>
+              😊 Bezpieczne gojenie
             </span>
           </div>
 
@@ -2005,7 +2005,7 @@ export default function PostOpCareLandingAndApp({
               onClick={handleInstallSafeHealPwa}
               className="sg-jewel-pistachio inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-1 text-xs font-bold cursor-pointer"
             >
-              📲 Zainstaluj CalmHeal
+              📲 Zainstaluj Bezpieczne gojenie
             </button>
             <button
               type="button"
@@ -2609,7 +2609,7 @@ export default function PostOpCareLandingAndApp({
           >
             <div className="space-y-1">
               <h2 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold text-[#1E1638]">
-                📲 Zainstaluj aplikację „CalmHeal” na ekranie telefonu
+                📲 Zainstaluj aplikację „Bezpieczne gojenie” na ekranie telefonu
               </h2>
               <p className="text-xs sm:text-sm text-[#4B436B]">
                 Działa pełnoekranowo z ikony na telefonie (iOS / Android) i łączy się w czasie rzeczywistym z bazą danych BM Clinic oraz opieką Pani Milenki.
@@ -2622,11 +2622,11 @@ export default function PostOpCareLandingAndApp({
                 onClick={handleInstallSafeHealPwa}
                 className="sg-jewel-pistachio inline-flex min-h-[48px] flex-1 sm:flex-initial items-center justify-center gap-2 px-6 py-2.5 text-sm font-bold cursor-pointer"
               >
-                📲 Dodaj CalmHeal do telefonu
+                📲 Dodaj Bezpieczne gojenie do telefonu
               </button>
               <a
                 href="/api/healing-care/app-bundle"
-                download="CalmHeal-BM-Clinic.html"
+                download="Bezpieczne-gojenie-BM-Clinic.html"
                 className="sg-chip inline-flex min-h-[48px] items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold no-underline"
               >
                 ⬇️ Plik skrótu HTML
@@ -2646,9 +2646,9 @@ export default function PostOpCareLandingAndApp({
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/brand/icons/safeheal-192.png" alt="CalmHeal" width={48} height={48} className="h-12 w-12 rounded-2xl shadow-md" />
+                    <img src="/brand/icons/safeheal-192.png" alt="Bezpieczne gojenie" width={48} height={48} className="h-12 w-12 rounded-2xl shadow-md" />
                     <div>
-                      <h3 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold">CalmHeal · BM Clinic</h3>
+                      <h3 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold">Bezpieczne gojenie · BM Clinic</h3>
                       <p className="text-xs text-[#4B436B]">Aplikacja przeglądarkowa spójna z bazą kliniki</p>
                     </div>
                   </div>
@@ -2677,10 +2677,10 @@ export default function PostOpCareLandingAndApp({
                 <div className="flex items-center justify-between gap-2 pt-1">
                   <a
                     href="/api/healing-care/app-bundle"
-                    download="CalmHeal-BM-Clinic.html"
+                    download="Bezpieczne-gojenie-BM-Clinic.html"
                     className="sg-chip px-4 py-2.5 text-xs font-bold no-underline"
                   >
-                    ⬇️ Pobierz plik CalmHeal.html
+                    ⬇️ Pobierz plik Bezpieczne-gojenie.html
                   </a>
                   <button
                     type="button"
@@ -2698,7 +2698,7 @@ export default function PostOpCareLandingAndApp({
 
       {/* Dolny pasek mobilny */}
       <nav
-        aria-label="Dolny pasek aplikacji CalmHeal (CH)"
+        aria-label="Dolny pasek aplikacji Bezpieczne gojenie"
         className="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[min(95vw,460px)] sg-glass-surface rounded-full px-4 py-2.5 flex items-center justify-around text-[11px] font-bold text-[#2F284F]"
       >
         <button

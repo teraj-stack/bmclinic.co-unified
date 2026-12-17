@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import { INTERACTIVE_GUIDES } from '@/lib/interactiveGuidesData';
@@ -73,149 +73,53 @@ const THEMATIC_ZONES: Array<{
 ];
 
 const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
-  // Strefa 1: Proktologia
+  // Strefa 1: Proktologia — wyłącznie 4 zredagowane artykuły BM Clinic
   {
-    id: 'quiz-hemoroidy',
+    id: 'proktologia-lhp',
     zone: 'proktologia',
     type: 'edukacja',
-    badge: 'Proktologia · Quiz 9 pytań',
-    title: 'Test ryzyka hemoroidów',
-    desc: 'Prosty test objawów w minutę — sprawdź, na co zwrócić uwagę przed wizytą.',
-    href: '/mcml/dla-pacjenta/quiz-hemoroidy?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
+    badge: 'Proktologia · 01 Laser LHP',
+    title: 'Laserowy zabieg LHP na hemoroidy',
+    desc: 'Współczesne leczenie bez skalpela: skąd się biorą objawy hemoroidów, dlaczego laser LHP działa tak dobrze oraz bezpieczne gojenie bez szwów.',
+    href: '/blog/proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik',
+    externalMcml: false,
+    specialtyHref: '/proktologia',
     specialtyLabel: 'Strefa Proktologii',
   },
   {
-    id: 'szczelina-odbytu',
+    id: 'proktologia-diagnostyka-wizyta',
     zone: 'proktologia',
     type: 'edukacja',
-    badge: 'Proktologia · Artykuł',
-    title: 'Szczelina odbytu — ostra i przewlekła',
-    desc: 'Przyczyny bólu przy wypróżnieniu i ścieżka leczenia od farmakoterapii po metody małoinwazyjne.',
-    href: '/mcml/leczenie/szczelina?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
+    badge: 'Proktologia · 02 Diagnostyka',
+    title: 'Diagnostyka i komfort pacjenta — Pierwsza wizyta u proktologa',
+    desc: 'Najważniejsza zasada: badanie nie ma prawa boleć (zawsze tylko do granicy bólu). Jak oswoić lęk przed pierwszą wizytą, rola badań obrazowych (USG przezrektalne) i bezpieczne gojenie.',
+    href: '/blog/proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa',
+    externalMcml: false,
+    specialtyHref: '/proktologia',
     specialtyLabel: 'Strefa Proktologii',
   },
   {
     id: 'przetoka-okoloodbytnicza-nowy',
     zone: 'proktologia',
     type: 'edukacja',
-    badge: 'Proktologia · Przetoki okołoodbytnicze',
-    title: 'Przetoka okołoodbytnicza — objawy, laser, gojenie i koszt',
-    desc: 'Bolesny guzek, sączenie śluzu, brudzenie bielizny, ryzyko dla mięśnia zwieracza, kwalifikacja do zabiegu laserowego (7–8 tys. zł) i 4–6 tygodni gojenia.',
+    badge: 'Proktologia · 03 Przetoki FiLaC',
+    title: 'Przetoki okołoodbytnicze FiLaC',
+    desc: 'Rola USG przezrektalnego bez zbędnej zwłoki, dlaczego przetoka nie goi się sama, etapy zabiegu laserowego FiLaC chroniącego zwieracze oraz opieka pozabiegowa.',
     href: '/blog/proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt',
     externalMcml: false,
-    specialtyHref: '/lp/proktologia',
+    specialtyHref: '/proktologia',
     specialtyLabel: 'Strefa Proktologii',
   },
   {
-    id: 'proktologia-mikrobiota-pelny',
+    id: 'proktologia-plastyka-faldy',
     zone: 'proktologia',
     type: 'edukacja',
-    badge: 'Proktologia · Edukacja Pacjenta',
-    title: 'Czy można dobrze się odżywiać, a niedostatecznie odżywiać jelito?',
-    desc: 'Rola bakterii jelitowych, maślanu, błonnika i przygotowania jelita przed zabiegiem proktologicznym.',
-    href: '/blog/proktologia-odzywianie-jelita-mikrobiota-blonnik-zaparcia',
+    badge: 'Proktologia · 04 Plastyka laserowa',
+    title: 'Plastyka okolicy odbytu (usuwanie fałdów okołoodbytniczych)',
+    desc: 'Prekursorskie doświadczenie BM Clinic od 2017 roku: klinowe usunięcie fałdów laserem bez szwów, niewidoczna lokalizacja i 1–2 dni rekonwalescencji.',
+    href: '/blog/proktologia-plastyka-okolicy-odbytu-faldy-laserowo',
     externalMcml: false,
-    specialtyHref: '/lp/proktologia',
-    specialtyLabel: 'Strefa Proktologii',
-  },
-  {
-    id: 'proktologia-zaparcia-woda-ruch',
-    zone: 'proktologia',
-    type: 'edukacja',
-    badge: 'Proktologia · Zaparcia i Ruch',
-    title: 'Zaparcia, woda i ruch – o czym zapominamy przy wypróżnieniach?',
-    desc: 'Ile wody naprawdę potrzebujesz, dlaczego spacer wygrywa z garścią błonnika i jak przerwać błędne koło bólu przy szczelinie odbytu.',
-    href: '/blog/proktologia-zaparcia-woda-ruch-wyproznienia',
-    externalMcml: false,
-    specialtyHref: '/lp/proktologia',
-    specialtyLabel: 'Strefa Proktologii',
-  },
-  {
-    id: 'proktologia-kogo-karmisz',
-    zone: 'proktologia',
-    type: 'edukacja',
-    badge: 'Proktologia · Bakterie Jelitowe',
-    title: 'Kogo naprawdę karmisz przy obiedzie? Lokatorzy z jelita',
-    desc: 'Jak bakterie Firmicutes i Clostridium butyricum wytwarzają kwas masłowy i dlaczego urozmaicona dieta wygrywa z przypadkowym probiotykiem.',
-    href: '/blog/proktologia-kogo-karmisz-przy-obiedzie-bakterie-jelitowe',
-    externalMcml: false,
-    specialtyHref: '/lp/proktologia',
-    specialtyLabel: 'Strefa Proktologii',
-  },
-  {
-    id: 'anusitis-faldy-spazm',
-    zone: 'proktologia',
-    type: 'edukacja',
-    badge: 'Proktologia · Diagnostyka',
-    title: 'Anusitis, Fałdy odbytu i Spazm m. łonowo-odbytniczego',
-    desc: 'Diagnostyka świądu i pieczenia, kwalifikacja fałdów brzeżnych oraz przewlekły ból dna miednicy.',
-    href: '/mcml/leczenie/anusitis?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
-    specialtyLabel: 'Strefa Proktologii',
-  },
-  {
-    id: 'ebm-hemoroidy',
-    zone: 'proktologia',
-    type: 'edukacja',
-    badge: 'Proktologia · Profilaktyka',
-    title: 'Hemoroidy — jak zapobiegać nawrotom na co dzień',
-    desc: 'Proste zasady dotyczące diety, błonnika i nawyków w toalecie, które chronią przed nawrotem.',
-    href: '/mcml/dla-pacjenta/ebm-hemoroidy?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
-    specialtyLabel: 'Strefa Proktologii',
-  },
-  {
-    id: 'dziennik-hemoroidy',
-    zone: 'proktologia',
-    type: 'edukacja',
-    badge: 'Proktologia · Narzędzie',
-    title: 'Dziennik objawów przed konsultacją',
-    desc: 'Uporządkuj obserwacje dolegliwości przed wizytą u specjalisty — bez zgadywania rozpoznania.',
-    href: '/mcml/dla-pacjenta/dziennik-hemoroidy?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
-    specialtyLabel: 'Strefa Proktologii',
-  },
-  {
-    id: 'proktolog-faq',
-    zone: 'proktologia',
-    type: 'edukacja',
-    badge: 'Proktologia · FAQ',
-    title: 'Hemoroidy i wizyta u proktologa — FAQ',
-    desc: 'Najczęstsze pytania o przebieg badania, komfort, prywatność oraz nowoczesne zabiegi.',
-    href: '/mcml/dla-pacjenta/proktolog-faq?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
-    specialtyLabel: 'Strefa Proktologii',
-  },
-  {
-    id: 'przyg-lhp',
-    zone: 'proktologia',
-    type: 'przygotowanie',
-    badge: 'Proktologia · Checklista',
-    title: 'Przygotowanie do zabiegów LHP, FiLaC i SiLaC',
-    desc: 'Praktyczna lista wskazówek przed laserowym leczeniem proktologicznym: leki, dieta i powrót do domu.',
-    href: '/mcml/dla-pacjenta/przygotowanie-lhp?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
-    specialtyLabel: 'Strefa Proktologii',
-  },
-  {
-    id: 'zal-lhp',
-    zone: 'proktologia',
-    type: 'zalecenia',
-    badge: 'Proktologia · Po zabiegu',
-    title: 'Zalecenia po zabiegach LHP, FiLaC i SiLaC',
-    desc: 'Higiena po zabiegu, dieta bogata w błonnik, bezpieczny ruch oraz objawy wymagające kontaktu z lekarzem.',
-    href: '/mcml/dla-pacjenta/zalecenia-po-lhp?strefa=pacjent',
-    externalMcml: true,
-    specialtyHref: '/uslugi/proktologia',
+    specialtyHref: '/proktologia',
     specialtyLabel: 'Strefa Proktologii',
   },
 
@@ -426,7 +330,7 @@ const CONSENT_FORMS: Array<{
 
 const TYPE_TABS: Array<{ id: WiedzaType; label: string }> = [
   { id: 'przewodniki', label: 'Interaktywne Przewodniki & Schematy' },
-  { id: 'edukacja', label: 'Edukacja & Quizy' },
+  { id: 'edukacja', label: 'Edukacja & Artykuły' },
   { id: 'przygotowanie', label: 'Przygotowanie przed zabiegiem' },
   { id: 'zalecenia', label: 'Zalecenia po zabiegu' },
 ];
@@ -437,6 +341,30 @@ export default function WiedzaMcmlClient() {
   const [query, setQuery] = useState('');
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewTitle, setPreviewTitle] = useState<string>('');
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get('strefa') || params.get('dziedzina') || '').trim().toLowerCase();
+      if (raw === 'proktologia') setZone('proktologia');
+      else if (raw === 'flebologia' || raw === 'zylaki-naczynka') setZone('flebologia');
+      else if (raw === 'chirurgia' || raw === 'chirurgia-ogolna') setZone('chirurgia');
+      else if (raw === 'estetyka' || raw === 'medycyna-estetyczna') setZone('estetyka');
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const selectZone = (next: WiedzaZone) => {
+    setZone(next);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('strefa', next);
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // ignore
+    }
+  };
 
   const blogZoneHref =
     zone === 'estetyka'
@@ -529,7 +457,7 @@ export default function WiedzaMcmlClient() {
               <button
                 key={z.id}
                 type="button"
-                onClick={() => setZone(z.id)}
+                onClick={() => selectZone(z.id)}
                 className={`text-left rounded-[16px] p-5 min-h-[104px] flex flex-col justify-between gap-3 ${
                   isSelected
                     ? 'strefa-cobalt-cta'
@@ -749,7 +677,9 @@ export default function WiedzaMcmlClient() {
                     href={item.href}
                     className="strefa-cobalt-cta inline-flex rounded-[15px] items-center gap-1.5 rounded-full px-5 py-3 text-[11px] font-bold"
                   >
-                    <span>Czytaj artykuł</span>
+                    <span>
+                      {item.href.startsWith('/blog/') ? 'Czytaj artykuł' : 'Otwórz aplikację'}
+                    </span>
                     <ArrowRight className="h-3 w-3" />
                   </Link>
                 )}
@@ -765,8 +695,8 @@ export default function WiedzaMcmlClient() {
         </section>
       )}
 
-      {/* Interaktywne Przewodniki, Schematy i Checklisty (zamiast ciężkich PDF) */}
-      {(tab === 'przewodniki' || tab === 'edukacja') && filteredGuides.length > 0 && (
+      {/* Interaktywne Przewodniki i Schematy z opcją zapisu na profilu pacjenta (ukryte dla proktologii na czas publikacji samych 4 artykułów) */}
+      {zone !== 'proktologia' && (tab === 'przewodniki' || tab === 'edukacja') && filteredGuides.length > 0 && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
@@ -775,10 +705,10 @@ export default function WiedzaMcmlClient() {
               </div>
               <div>
                 <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
-                  Interaktywne Przewodniki, Schematy i Checklisty
+                  Interaktywne Przewodniki i Schematy
                 </h2>
                 <p className="text-xs text-[#5b6987]">
-                  Szybkie, lekkie podstrony z animowanymi schematami, interaktywnymi przyciskami i checklistą — bez ciężkich plików PDF.
+                  Szybkie, lekkie podstrony z animowanymi schematami, interaktywnymi przyciskami i zapisem na Twoim profilu w Strefie Pacjenta.
                 </p>
               </div>
             </div>
@@ -815,7 +745,7 @@ export default function WiedzaMcmlClient() {
                 </div>
                 <div className="flex items-center justify-between border-t border-slate-200/70 pt-3">
                   <span className="text-[11px] font-semibold text-[#1d4ed8]">
-                    {guide.steps.length} kroki · {guide.checklist.length} pkt checklisty
+                    {guide.steps.length} interaktywne etapy · zapis na profilu
                   </span>
                   <span className="strefa-cobalt-cta inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[11px] font-bold">
                     <span>Otwórz schemat</span>

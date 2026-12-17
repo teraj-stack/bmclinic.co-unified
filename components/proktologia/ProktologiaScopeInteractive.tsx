@@ -52,7 +52,7 @@ const SCOPE_PROCEDURES: ScopeProcedure[] = [
     howItWorks:
       'Technika FiLaC wykorzystuje radialne włókno laserowe, które równomiernie obkurcza i zamyka kanał przetoki od wewnątrz, w pełni chroniąc mięśnie zwieracze przed przecięciem.',
     recovery:
-      'Zabieg bez pobytu w szpitalu. Pacjent otrzymuje przejrzysty protokół pielęgnacji, wsparcie w aplikacji Healing App oraz zaplanowane wizyty kontrolne.',
+      'Zabieg bez pobytu w szpitalu. Pacjent otrzymuje przejrzysty protokół pielęgnacji, wsparcie w aplikacji Bezpieczne gojenie oraz zaplanowane wizyty kontrolne.',
     detailHref: '/uslugi/proktologia/laserowe-leczenie-przetoki-okoloodbytniczej',
     bookingServiceId: 'srv-laserowe-leczenie-przetoki-okoloodbytniczej',
   },
@@ -95,9 +95,9 @@ const SCOPE_PROCEDURES: ScopeProcedure[] = [
     whatItIs:
       'Przerośnięte fałdy skórne (tzw. fałdy brzeżne) utrudniające codzienną higienę, powodujące otarcia, podrażnienia lub dyskomfort estetyczny.',
     howItWorks:
-      'Precyzyjne usunięcie nadmiaru tkanek wiązką lasera w znieczuleniu miejscowym — z minimalnym krwawieniem i równą, estetyczną linią gojenia.',
+      'Klinowe usunięcie nadmiaru tkanek wiązką lasera w znieczuleniu miejscowym bez zakładania szwów — rana podciąga się do kanału odbytu, pozostając niewidoczną na zewnątrz.',
     recovery:
-      'Zabieg ambulatoryjny bez hospitalizacji. Proste zasady higieny w domu i kontrola gojenia w gabinecie.',
+      'Rekonwalescencja trwa zwykle 1–2 dni (najczęściej bez leków przeciwbólowych). Proste zasady higieny wspierane przez aplikację Bezpieczne gojenie.',
     detailHref: '/uslugi/proktologia/laserowa-plastyka-okolicy-odbytu',
     bookingServiceId: 'srv-laserowa-plastyka-okolicy-odbytu',
   },

@@ -139,7 +139,7 @@ export const HOLO_SCENES: Record<'1' | '2' | '3', HoloSceneConfig> = {
       },
       {
         id: 's1-desk-patient-app',
-        label: '😊 Aplikacja CalmHeal (CH) (Widok Pacjenta)',
+        label: '😊 Aplikacja Bezpieczne gojenie (Widok Pacjenta)',
         subtitle: 'Mobilna opieka Milenki: Miś, Chomik, Brzoskwinka i skale obrazkowe',
         badge: 'APLIKACJA 🩹',
         href: '/prowadzenie-gojenia',

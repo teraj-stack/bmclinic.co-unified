@@ -144,6 +144,10 @@ export default function PatientMaterialsWorkspace({
     await patchWorkspace({ action: 'delete_note', noteId });
   }
 
+  async function handleRemoveSavedGuide(slug: string) {
+    await patchWorkspace({ action: 'remove_saved_guide', slug });
+  }
+
   async function handleSaveContact(e: React.FormEvent) {
     e.preventDefault();
     setContactMsg('');
@@ -376,6 +380,71 @@ export default function PatientMaterialsWorkspace({
           </div>
         </div>
       </section>
+
+      {/* Zapisane interaktywne przewodniki na profilu pacjenta */}
+      {(account.savedGuides?.length ?? 0) > 0 && (
+        <section className="strefa-pearl-card rounded-[26px] p-5 sm:p-7 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#2563eb]">
+                Twój Profil · Zapisane Materiały Interaktywne
+              </span>
+              <h3 className="font-[family-name:var(--font-fraunces)] text-xl sm:text-2xl font-semibold text-[#0c1324]">
+                Zapisane przewodniki i Twoje notatki ({account.savedGuides?.length})
+              </h3>
+            </div>
+          </div>
+
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {(account.savedGuides || []).map((g) => {
+              const pct =
+                g.totalChecklist > 0
+                  ? Math.round((g.checkedIds.length / g.totalChecklist) * 100)
+                  : 0;
+              return (
+                <div
+                  key={g.slug}
+                  className="strefa-pearl-subcard rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-bold uppercase tracking-wider text-[#2563eb]">
+                        {g.zone}
+                      </span>
+                      <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-bold text-emerald-800">
+                        Postęp: {pct}% ({g.checkedIds.length}/{g.totalChecklist})
+                      </span>
+                    </div>
+                    <div className="text-sm font-bold text-[#0c1324]">{g.title}</div>
+                    {g.note && (
+                      <p className="rounded-xl bg-white/80 border border-slate-200/80 p-2.5 text-xs text-[#334155] leading-relaxed">
+                        „{g.note}”
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                    <Link
+                      href={`/przewodniki/${g.slug}`}
+                      className="strefa-cobalt-cta inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white no-underline"
+                    >
+                      <span>Kontynuuj pracę</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveSavedGuide(g.slug)}
+                      className="text-xs font-semibold text-rose-600 hover:text-rose-800 cursor-pointer"
+                    >
+                      Usuń z zapisanych
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {activeTab === 'materials' ? (
         <section className="grid gap-6 lg:grid-cols-[340px_1fr] items-start">

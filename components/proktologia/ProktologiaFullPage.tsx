@@ -28,51 +28,35 @@ interface ProktologiaArticle {
 const PROKTOLOGIA_ARTICLES: ProktologiaArticle[] = [
   {
     slug: 'proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik',
-    title: 'Laserowy zabieg na hemoroidy (LHP) i proktologia laserowa — prosty przewodnik dla pacjenta',
+    title: 'Laserowy zabieg LHP na hemoroidy',
     description:
-      'Prosto i bez medycznego żargonu: czym są hemoroidy, na czym polega laserowe leczenie metodą LHP, kiedy wraca się do pracy i siedzenia oraz co jeszcze leczy proktologia laserowa.',
-    readTime: '6 min czytania',
-    badge: 'Proktologia laserowa',
-  },
-  {
-    slug: 'proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt',
-    title: 'Przetoka okołoodbytnicza — objawy, kwalifikacja, leczenie laserowe i okres gojenia',
-    description:
-      'Jak rozpoznać przetokę okołoodbytniczą (bolesny guzek, sączenie śluzu), dlaczego nie wolno jej odkładać, jak przebiega zabieg FiLaC oraz ile trwa gojenie.',
-    readTime: '5 min czytania',
-    badge: 'Metoda FiLaC',
+      'Współczesne leczenie bez skalpela: skąd się biorą objawy hemoroidów, dlaczego laser LHP działa tak dobrze oraz bezpieczne gojenie bez szwów.',
+    readTime: '3 min czytania',
+    badge: '01 · Laser LHP',
   },
   {
     slug: 'proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa',
-    title: 'Wizyta u proktologa bez stresu: lewatywa, badanie i hemoroidy',
+    title: 'Diagnostyka i komfort pacjenta — Pierwsza wizyta u proktologa',
     description:
-      'Odpowiadamy prosto na najczęstsze pytania przed pierwszą wizytą: czy badanie boli, czy trzeba robić lewatywę i jak odróżnić hemoroidy od szczeliny odbytu.',
+      'Najważniejsza zasada: badanie nie ma prawa boleć (zawsze tylko do granicy bólu). Jak oswoić lęk przed pierwszą wizytą, rola badań obrazowych (USG przezrektalne) i bezpieczne gojenie.',
+    readTime: '3 min czytania',
+    badge: '02 · Diagnostyka',
+  },
+  {
+    slug: 'proktologia-przetoka-okoloodbytnicza-objawy-laser-gojenie-koszt',
+    title: 'Przetoki okołoodbytnicze FiLaC',
+    description:
+      'Rola USG przezrektalnego bez zbędnej zwłoki, dlaczego przetoka nie goi się sama, etapy zabiegu laserowego FiLaC chroniącego zwieracze oraz opieka pozabiegowa.',
     readTime: '4 min czytania',
-    badge: 'Pierwsza wizyta',
+    badge: '03 · Przetoki FiLaC',
   },
   {
-    slug: 'proktologia-zaparcia-woda-ruch-wyproznienia',
-    title: 'Zaparcia, woda i ruch – o czym zapominamy, dbając o wypróżnienia?',
+    slug: 'proktologia-plastyka-okolicy-odbytu-faldy-laserowo',
+    title: 'Plastyka okolicy odbytu (usuwanie fałdów okołoodbytniczych)',
     description:
-      'Ile wody naprawdę potrzebujesz, dlaczego ruch jest ważniejszy niż garść błonnika oraz jak przerwać błędne koło bólu przy szczelinie odbytu i hemoroidach.',
-    readTime: '5 min czytania',
-    badge: 'Profilaktyka',
-  },
-  {
-    slug: 'proktologia-odzywianie-jelita-mikrobiota-blonnik-zaparcia',
-    title: 'Czy można dobrze się odżywiać, a jednocześnie niedostatecznie odżywiać własne jelito?',
-    description:
-      'Rola mikrobioty jelitowej, błonnika i mądrego przygotowania przewodu pokarmowego przed konsultacją i zabiegiem proktologicznym.',
-    readTime: '6 min czytania',
-    badge: 'Mikrobiom i dieta',
-  },
-  {
-    slug: 'proktologia-kogo-karmisz-przy-obiedzie-bakterie-jelitowe',
-    title: 'Kogo naprawdę karmisz przy obiedzie? Poznaj swoich lokatorów z jelita',
-    description:
-      'Dlaczego po posiłku pojawia się dyskomfort, wzdęcia albo gazy mimo zdrowej diety? Rola kwasu masłowego i bakterii jelitowych w gojeniu.',
-    readTime: '4 min czytania',
-    badge: 'Fizjologia jelit',
+      'Prekursorskie doświadczenie BM Clinic od 2017 roku: klinowe usunięcie fałdów laserem bez szwów, niewidoczna lokalizacja i 1–2 dni rekonwalescencji.',
+    readTime: '3 min czytania',
+    badge: '04 · Plastyka laserowa',
   },
 ];
 
@@ -103,7 +87,7 @@ const LASER_PROTOCOLS = [
     name: 'Leczenie szczeliny odbytu (toksyna botulinowa i protokół zachowawczy)',
     summary:
       'Celowane zniesienie bolesnego skurczu mięśnia zwieracza wewnętrznego poprawia ukrwienie śluzówki i umożliwia spokojne, trwałe wygojenie przewlekłej szczeliny odbytu.',
-    highlights: ['Szybkie przerwanie błędnego koła bólu', 'Bezpieczna procedura ambulatoryjna', 'Połączenie z opieką pozabiegową Healing App'],
+    highlights: ['Szybkie przerwanie błędnego koła bólu', 'Bezpieczna procedura ambulatoryjna', 'Połączenie z aplikacją Bezpieczne gojenie'],
   },
 ];
 
@@ -248,7 +232,7 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
           </Link>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2">
           {PROKTOLOGIA_ARTICLES.map((art) => (
             <Link
               key={art.slug}

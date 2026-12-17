@@ -9,6 +9,17 @@ export interface PatientJournalNote {
   createdAt: string;
 }
 
+export interface SavedInteractiveGuide {
+  slug: string;
+  title: string;
+  zone: string;
+  activeStep: number;
+  checkedIds: string[];
+  totalChecklist: number;
+  note: string;
+  updatedAt: string;
+}
+
 export interface PatientZoneAccount {
   id: string;
   login: string;
@@ -21,6 +32,7 @@ export interface PatientZoneAccount {
   viewedMaterials: string[];
   checklistDone: string[];
   notes: PatientJournalNote[];
+  savedGuides?: SavedInteractiveGuide[];
   callbackRequestedAt?: string;
   callbackTopic?: string;
 }
@@ -167,6 +179,7 @@ export function upsertPatientAccount(input: {
     viewedMaterials: [],
     checklistDone: [],
     notes: [],
+    savedGuides: [],
   };
   state.accounts.unshift(created);
   writeState(state);
@@ -215,6 +228,17 @@ export function updatePatientWorkspace(
     | { type: 'delete_note'; noteId: string }
     | { type: 'update_contact'; login?: string; email?: string; phone?: string; interest?: string }
     | { type: 'request_callback'; topic?: string }
+    | {
+        type: 'save_guide';
+        slug: string;
+        title: string;
+        zone: string;
+        activeStep: number;
+        checkedIds: string[];
+        totalChecklist: number;
+        note: string;
+      }
+    | { type: 'remove_saved_guide'; slug: string }
 ): PatientZoneAccount | null {
   const state = readState();
   const idx = state.accounts.findIndex((a) => a.id === accountId);
@@ -266,6 +290,22 @@ export function updatePatientWorkspace(
   } else if (action.type === 'request_callback') {
     acc.callbackRequestedAt = now;
     acc.callbackTopic = action.topic || 'Prośba o kontakt ze Strefy Pacjenta';
+  } else if (action.type === 'save_guide') {
+    const existing = Array.isArray(acc.savedGuides) ? acc.savedGuides : [];
+    const entry: SavedInteractiveGuide = {
+      slug: action.slug,
+      title: action.title,
+      zone: action.zone,
+      activeStep: action.activeStep,
+      checkedIds: Array.from(new Set(action.checkedIds)),
+      totalChecklist: action.totalChecklist,
+      note: action.note.trim().slice(0, 2000),
+      updatedAt: now,
+    };
+    acc.savedGuides = [entry, ...existing.filter((g) => g.slug !== action.slug)].slice(0, 30);
+    acc.lastLoginAt = now;
+  } else if (action.type === 'remove_saved_guide') {
+    acc.savedGuides = (acc.savedGuides || []).filter((g) => g.slug !== action.slug);
   }
 
   state.accounts[idx] = acc;

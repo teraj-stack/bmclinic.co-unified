@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
+  BookmarkCheck,
+  BookmarkPlus,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -179,6 +181,14 @@ export default function InteractiveGuideClient({
   const [activeStepIdx, setActiveStepIdx] = useState(0);
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [note, setNote] = useState('');
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [savedOnProfile, setSavedOnProfile] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState('');
+  const [pendingSyncAfterLogin, setPendingSyncAfterLogin] = useState(false);
+
+  const storageKey = `bm-interactive-guide:${guide.slug}`;
 
   const activeStep = guide.steps[activeStepIdx] ?? guide.steps[0];
   const progressPct =
@@ -186,10 +196,136 @@ export default function InteractiveGuideClient({
       ? Math.round((checkedIds.length / guide.checklist.length) * 100)
       : 0;
 
+  const saveToProfileApi = useCallback(
+    async (stepIdx: number, checked: string[], noteText: string) => {
+      setSaving(true);
+      setSaveMessage('');
+      try {
+        const res = await fetch('/api/pacjent/workspace', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'save_guide',
+            slug: guide.slug,
+            title: guide.title,
+            zone: guide.zone,
+            activeStep: stepIdx,
+            checkedIds: checked,
+            totalChecklist: guide.checklist.length,
+            note: noteText,
+          }),
+        });
+        const data = await res.json();
+        if (res.status === 401) {
+          setIsLoggedIn(false);
+          setPendingSyncAfterLogin(true);
+          setSaveMessage('Zaloguj się 1-klikiem SMS, aby zapisać ten przewodnik na swoim profilu pacjenta.');
+          window.dispatchEvent(new CustomEvent('bm-open-patient-sms-login'));
+          return false;
+        }
+        if (!res.ok || !data.ok) {
+          setSaveMessage(data?.error || 'Nie udało się zapisać na profilu.');
+          return false;
+        }
+        setIsLoggedIn(true);
+        setSavedOnProfile(true);
+        setPendingSyncAfterLogin(false);
+        setSaveMessage('Zapisano na Twoim profilu w Strefie Pacjenta.');
+        return true;
+      } catch {
+        setSaveMessage('Błąd połączenia podczas zapisu na profilu.');
+        return false;
+      } finally {
+        setSaving(false);
+      }
+    },
+    [guide.checklist.length, guide.slug, guide.title, guide.zone],
+  );
+
+  // Restore draft from localStorage & sync from logged-in patient profile
+  useEffect(() => {
+    try {
+      const cached = localStorage.getItem(storageKey);
+      if (cached) {
+        const parsed = JSON.parse(cached) as {
+          activeStepIdx?: number;
+          checkedIds?: string[];
+          note?: string;
+        };
+        if (typeof parsed.activeStepIdx === 'number') setActiveStepIdx(parsed.activeStepIdx);
+        if (Array.isArray(parsed.checkedIds)) setCheckedIds(parsed.checkedIds);
+        if (typeof parsed.note === 'string') setNote(parsed.note);
+      }
+    } catch {
+      // ignore
+    }
+
+    const loadProfileState = async () => {
+      try {
+        const res = await fetch('/api/pacjent/workspace', { cache: 'no-store' });
+        if (!res.ok) {
+          setIsLoggedIn(false);
+          return;
+        }
+        const data = await res.json();
+        if (data?.ok && data.account) {
+          setIsLoggedIn(true);
+          const savedList = Array.isArray(data.account.savedGuides) ? data.account.savedGuides : [];
+          const found = savedList.find((g: { slug?: string }) => g.slug === guide.slug);
+          if (found) {
+            setSavedOnProfile(true);
+            if (typeof found.activeStep === 'number') setActiveStepIdx(found.activeStep);
+            if (Array.isArray(found.checkedIds)) setCheckedIds(found.checkedIds);
+            if (typeof found.note === 'string') setNote(found.note);
+          }
+        }
+      } catch {
+        // ignore
+      }
+    };
+
+    loadProfileState();
+  }, [guide.slug, storageKey]);
+
+  // Persist local working copy automatically
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify({ activeStepIdx, checkedIds, note }),
+      );
+    } catch {
+      // ignore
+    }
+  }, [activeStepIdx, checkedIds, note, storageKey]);
+
+  // Auto-save to profile immediately after patient completes 1-click SMS login
+  useEffect(() => {
+    const onSessionChange = async () => {
+      try {
+        const res = await fetch('/api/pacjent/session', { cache: 'no-store' });
+        const data = await res.json();
+        const logged = Boolean(data?.ok && data.patient);
+        setIsLoggedIn(logged);
+        if (logged && pendingSyncAfterLogin) {
+          await saveToProfileApi(activeStepIdx, checkedIds, note);
+        }
+      } catch {
+        // ignore
+      }
+    };
+    window.addEventListener('bm-patient-session-changed', onSessionChange);
+    return () => window.removeEventListener('bm-patient-session-changed', onSessionChange);
+  }, [activeStepIdx, checkedIds, note, pendingSyncAfterLogin, saveToProfileApi]);
+
   const toggleCheck = (id: string) => {
     setCheckedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
+  };
+
+  const handleSaveToProfile = () => {
+    saveToProfileApi(activeStepIdx, checkedIds, note);
   };
 
   return (
@@ -199,11 +335,11 @@ export default function InteractiveGuideClient({
         <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-10 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
-              href="/strefa-pacjenta"
+              href={`/strefa-pacjenta?strefa=${guide.zone}`}
               className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-semibold"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-[#2563eb]" />
-              Wróć do Strefy Pacjenta
+              Wróć do Strefy Pacjenta ({guide.zone === 'proktologia' ? 'Proktologia' : guide.zone === 'flebologia' ? 'Flebologia' : guide.zone === 'chirurgia' ? 'Chirurgia Ogólna' : 'Medycyna Estetyczna'})
             </Link>
             <div className="flex flex-wrap items-center gap-2.5">
               <Link href="/prowadzenie-gojenia" className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-semibold">
@@ -390,6 +526,71 @@ export default function InteractiveGuideClient({
                 </button>
               );
             })}
+          </div>
+
+          {/* Własne notatki pacjenta + zapis bezpośrednio na profilu w Strefie Pacjenta */}
+          <div className="rounded-2xl border border-[#c5d4ee]/90 bg-white/85 p-5 space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#1d4ed8]">
+                  Twoja praca z materiałem · Zapis w Strefie Pacjenta
+                </div>
+                <p className="text-xs text-[#46536e]">
+                  Zapisz zaznaczone punkty oraz własne pytania do lekarza bezpośrednio na swoim profilu pacjenta, aby wrócić do nich w dowolnej chwili.
+                </p>
+              </div>
+              {savedOnProfile && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+                  <BookmarkCheck className="h-3.5 w-3.5" />
+                  Zapisano na profilu
+                </span>
+              )}
+            </div>
+
+            <textarea
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              rows={3}
+              placeholder="Twoje notatki lub pytania do lekarza dotyczące tego materiału (np. przyjmowane leki, objawy, termin wizyty)…"
+              className="strefa-pearl-input w-full rounded-xl p-3.5 text-sm text-[#0c1324] placeholder:text-[#64748b] focus:outline-none"
+            />
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={handleSaveToProfile}
+                  className="strefa-cobalt-cta inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-60"
+                >
+                  {savedOnProfile ? (
+                    <BookmarkCheck className="h-4 w-4" />
+                  ) : (
+                    <BookmarkPlus className="h-4 w-4" />
+                  )}
+                  <span>
+                    {saving
+                      ? 'Zapisywanie…'
+                      : savedOnProfile
+                        ? 'Zaktualizuj zapis na moim profilu'
+                        : isLoggedIn
+                          ? 'Zapisz na moim profilu w Strefie Pacjenta'
+                          : 'Zaloguj SMS (1 klik) i zapisz na moim profilu'}
+                  </span>
+                </button>
+                {savedOnProfile && (
+                  <Link
+                    href="/strefa-pacjenta"
+                    className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-xl px-4 py-3 text-xs font-semibold"
+                  >
+                    Otwórz mój profil →
+                  </Link>
+                )}
+              </div>
+              {saveMessage && (
+                <span className="text-xs font-semibold text-emerald-800">{saveMessage}</span>
+              )}
+            </div>
           </div>
         </section>
 

@@ -166,22 +166,16 @@ const PROK_WIEDZA_ITEMS = [
     href: '/mcml/dla-pacjenta/przygotowanie-filac',
   },
   {
-    tag: 'Rekonwalescencja',
-    title: 'Zalecenia po zabiegach FiLaC, SiLaC i LHP',
-    desc: 'Pielęgnacja pozabiegowa krok po kroku oraz objawy wymagające kontaktu z kliniką.',
-    href: '/mcml/dla-pacjenta/zalecenia-po-filac',
+    tag: 'Opieka pozabiegowa',
+    title: 'Aplikacja Bezpieczne gojenie — Wirtualny Asystent',
+    desc: 'Indywidualne prowadzenie gojenia dzień po dniu: codzienne raporty samopoczucia, wykres postępów i przypomnienia o higienie.',
+    href: '/prowadzenie-gojenia',
   },
   {
-    tag: 'Narzędzie pacjenta',
-    title: 'Dziennik objawów i Quiz ryzyka (9 pytań)',
-    desc: 'Uporządkuj objawy (ból, krwawienie, wyciek) przed wejściem do gabinetu.',
-    href: '/mcml/dla-pacjenta/dziennik-hemoroidy',
-  },
-  {
-    tag: 'Profilaktyka i dieta',
-    title: 'Nawyki w toalecie i dieta — jak unikać nawrotów',
-    desc: 'Dowody naukowe na temat pracy jelit, nawyków w toalecie i profilaktyki nawrotów.',
-    href: '/mcml/dla-pacjenta/ebm-hemoroidy',
+    tag: 'Aplikacja interaktywna',
+    title: 'Podsumowanie objawów przed konsultacją',
+    desc: 'Uporządkuj i podsumuj objawy (ból, krwawienie, czas trwania, leki) przed wizytą u lekarza — z zapisem na profilu.',
+    href: '/proktologia/dziennik-objawow',
   },
   {
     tag: 'Interaktywny przewodnik',
@@ -226,7 +220,7 @@ export default function ProktologiaMcmlShowcase() {
             className={`prok-glow-pill ${sectionTab === 'wiedza' ? 'is-primary' : ''}`}
           >
             <BookOpen className="h-3.5 w-3.5" />
-            Wiedza, Przygotowanie &amp; PDF
+            Wiedza &amp; Przygotowanie
           </button>
         </div>
       </div>
@@ -258,7 +252,7 @@ export default function ProktologiaMcmlShowcase() {
 
           <div className="prok-detail-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl p-5">
             <div className="text-sm text-[#c7e6e2]">
-              Dodatkowe artykuły i materiały PDF czekają także w głównym centrum wiedzy BM Clinic.
+              Dodatkowe artykuły i interaktywne przewodniki z opcją zapisu na profilu czekają w Strefie Pacjenta BM Clinic.
             </div>
             <Link href="/strefa-pacjenta" className="prok-glow-pill is-primary">
               <span>Otwórz Strefę Pacjenta (Wiedza) →</span>

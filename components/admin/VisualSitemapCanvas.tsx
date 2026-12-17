@@ -88,7 +88,7 @@ const LIVE_CORE_SCREENS: LiveScreenSpec[] = [
   { kind: 'live', id: 'live-estetyka', index: '05', label: '/medycyna-estetyczna', shortLabel: 'Estetyka', category: 'Specjalizacja', url: '/medycyna-estetyczna', defaultHeight: 3800 },
   { kind: 'live', id: 'live-objawy', index: '06', label: '/proktologia/objawy', shortLabel: 'Objawy', category: 'Aplikacja', url: '/proktologia/objawy', defaultHeight: 2800 },
   { kind: 'live', id: 'live-pilne', index: '07', label: '/proktologia/pilne-objawy', shortLabel: 'Pilne objawy', category: 'Alarmowe', url: '/proktologia/pilne-objawy', defaultHeight: 2000 },
-  { kind: 'live', id: 'live-calmheal', index: '08', label: '/prowadzenie-gojenia', shortLabel: 'CalmHeal (CH)', category: 'Aplikacja', url: '/prowadzenie-gojenia', defaultHeight: 3600 },
+  { kind: 'live', id: 'live-calmheal', index: '08', label: '/prowadzenie-gojenia', shortLabel: 'Bezpieczne gojenie', category: 'Aplikacja', url: '/prowadzenie-gojenia', defaultHeight: 3600 },
   { kind: 'live', id: 'live-lekarze', index: '09', label: '/lekarze', shortLabel: 'Lekarze', category: 'Zespół', url: '/lekarze', defaultHeight: 3000 },
   { kind: 'live', id: 'live-cennik', index: '10', label: '/cennik', shortLabel: 'Cennik', category: 'Ceny', url: '/cennik', defaultHeight: 3400 },
   { kind: 'live', id: 'live-faq', index: '11', label: '/faq', shortLabel: 'FAQ', category: 'Pomoc', url: '/faq', defaultHeight: 2800 },

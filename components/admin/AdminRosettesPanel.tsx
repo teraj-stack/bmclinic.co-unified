@@ -46,7 +46,7 @@ const ROSETTES: RosetteGroup[] = [
       { num: '03', title: 'LumaDepth 3D', sub: 'Nakładka 3D', href: '/lumadepth/index.html', staticApp: true },
       { num: '04', title: 'Skaner 3D', sub: 'DepthSender', href: '/diagnostyka-3d' },
       { num: '05', title: 'Holo Sceny', sub: 'Centrum Holo 1–3', href: '/admin/holo/1' },
-      { num: '06', title: 'Gojenie App', sub: 'CalmHeal (CH)', href: '/prowadzenie-gojenia', variant: 'pink-heart' },
+      { num: '06', title: 'Gojenie App', sub: 'Bezpieczne gojenie', href: '/prowadzenie-gojenia', variant: 'pink-heart' },
     ],
   },
   {

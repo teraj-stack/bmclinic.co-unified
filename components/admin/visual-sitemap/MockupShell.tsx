@@ -96,7 +96,7 @@ export function MockupFooter() {
             </div>
             <p className="text-[12.5px] leading-relaxed text-[#94A3B8]">
               Nowoczesna klinika medycyny estetycznej, laseroterapii oraz chirurgii małoinwazyjnej w sercu Warszawy.
-              Kwalifikacja lekarska, certyfikowane technologie i opieka pozabiegowa CalmHeal (CH).
+              Kwalifikacja lekarska, certyfikowane technologie i opieka pozabiegowa Bezpieczne gojenie.
             </p>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-200">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -122,7 +122,7 @@ export function MockupFooter() {
               <li>Cennik zabiegów i pakiety</li>
               <li>Efekty terapii i metamorfozy</li>
               <li>Baza wiedzy lekarskiej i FAQ</li>
-              <li>Aplikacja opieki CalmHeal (CH)</li>
+              <li>Aplikacja Bezpieczne gojenie</li>
             </ul>
           </div>
 

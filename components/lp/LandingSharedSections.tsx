@@ -199,7 +199,7 @@ const VISIT_STEPS_BY_VARIANT: Record<
         num: '04',
         shortBtn: '04 · Opieka w domu',
         title: '9-dniowe prowadzenie gojenia z zespołem',
-        desc: 'Po zabiegu nie zostajesz sam — otrzymujesz dostęp do aplikacji CalmHeal (CH) i stały kontakt z koordynatorem opieki.',
+        desc: 'Po zabiegu nie zostajesz sam — otrzymujesz dostęp do aplikacji Bezpieczne gojenie i stały kontakt z koordynatorem opieki.',
         reassurance: 'Szybki kontakt telefoniczny zawsze, gdy pojawi się pytanie.',
       },
     ],
@@ -271,7 +271,7 @@ const VISIT_STEPS_BY_VARIANT: Record<
         num: '04',
         shortBtn: '04 · Powrót do domu',
         title: 'Jasne zalecenia opatrunkowe i kontrola',
-        desc: 'Bezpośrednio po zabiegu wracasz do domu z instrukcją pielęgnacji rany, aplikacją CalmHeal (CH) i terminem zdjęcia szwów.',
+        desc: 'Bezpośrednio po zabiegu wracasz do domu z instrukcją pielęgnacji rany, aplikacją Bezpieczne gojenie i terminem zdjęcia szwów.',
         reassurance: 'Stały kontakt z kliniką przez cały 9-dniowy okres gojenia.',
       },
     ],
@@ -464,7 +464,7 @@ const WHAT_WE_DO_BY_VARIANT: Record<
         badge: 'Opieka 9-dniowa',
         title: 'Drobne zabiegi ambulatoryjne, szwy i kontrola gojenia',
         bullet1: 'Zaopatrzenie drobnych zmian, wymiana opatrunków, zdjęcie szwów i omówienie wyniku histopatologii.',
-        bullet2: 'Wsparcie aplikacji CalmHeal (CH) przez pierwsze 9 dni po zabiegu.',
+        bullet2: 'Wsparcie aplikacji Bezpieczne gojenie przez pierwsze 9 dni po zabiegu.',
         recovery: 'Indywidualny plan pielęgnacji blizny (żele silikonowe + SPF).',
         detailHref: '/uslugi/chirurgia-ogolna/drobne-zabiegi-chirurgiczne',
       },
@@ -991,7 +991,7 @@ export function LandingSection3HowVisitLooks({
                 </a>
               )}
               <Link href={cfg.healingHref} className={`${t.secondaryBtn} w-full`}>
-                <span>Aplikacja CalmHeal (CH) →</span>
+                <span>Aplikacja Bezpieczne gojenie →</span>
               </Link>
             </div>
           </div>

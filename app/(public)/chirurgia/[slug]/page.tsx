@@ -98,7 +98,7 @@ export default async function ChirurgiaProcedureSubpage({ params }: PageProps) {
                 href={item.calmHealHref}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#dce0ee] bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#161538] hover:border-[#7c6b60] transition"
               >
-                <span>Aplikacja CalmHeal (CH) →</span>
+                <span>Aplikacja Bezpieczne gojenie →</span>
               </Link>
             </div>
           </div>

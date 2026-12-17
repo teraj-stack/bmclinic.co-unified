@@ -695,7 +695,7 @@ export const INTERACTIVE_GUIDES: InteractiveGuide[] = [
       'Wszystko, co warto wiedzieć przed usunięciem zmiany skórnej, kaszaka, tłuszczaka lub wrastającego paznokcia.',
     readTime: 'Schemat 4 etapów · Chirurgia 1-dnia',
     diagramType: 'chirurgia-wound',
-    diagramCaption: 'Schemat bezpiecznej drogi zabiegowej: kwalifikacja → znieczulenie miejscowe → estetyczny szew/laser → spokojne gojenie.',
+    diagramCaption: 'Schemat bezpiecznej drogi zabiegowej: kwalifikacja → znieczulenie miejscowe → estetyczny szew/laser → bezpieczne gojenie.',
     highlights: [
       'Zabieg w znieczuleniu miejscowym bez szpitala',
       'Jasne zasady mycia rany i zmiany opatrunku',
@@ -812,7 +812,7 @@ export const INTERACTIVE_GUIDES: InteractiveGuide[] = [
       { id: 'es-1', label: 'Brak świeżej opalenizny i samoopalacza (min. 4 tyg.)', detail: 'Warunek bezpiecznej pracy każdą wiązką laserową.' },
       { id: 'es-2', label: 'Odstawione retinoidy i kwasy na 7–10 dni przed wizytą', detail: 'Zapobiega nadmiernemu podrażnieniu naskórka.' },
       { id: 'es-3', label: 'Sprawdzone leki i zioła pod kątem fotouczulenia', detail: 'Zgłoś antybiotyki, dziurawiec, nagietek oraz skłonność do opryszczki.' },
-      { id: 'es-4', label: 'Przygotowany krem SPF 50+ i krem regenerujący', detail: 'Podstawa spokojnego gojenia od pierwszego dnia po zabiegu.' },
+      { id: 'es-4', label: 'Przygotowany krem SPF 50+ i krem regenerujący', detail: 'Podstawa bezpiecznego gojenia od pierwszego dnia po zabiegu.' },
     ],
     faqs: [
       {

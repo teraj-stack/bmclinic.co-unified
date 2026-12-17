@@ -890,7 +890,7 @@ export default function FlebologiaPlatformClient({
                         className="flebo-pill-btn !min-h-[48px] !px-4 !text-xs"
                       >
                         <Printer className="h-4 w-4" />
-                        <span>Drukuj / Zapisz PDF</span>
+                        <span>Drukuj podsumowanie</span>
                       </button>
                     </div>
 
@@ -1176,7 +1176,7 @@ export default function FlebologiaPlatformClient({
               href="/prowadzenie-gojenia?dzial=flebologia"
               className="flebo-pill-btn !text-xs"
             >
-              <span>🦵 Aplikacja Opieki Pozabiegowej (CalmHeal (CH)) →</span>
+              <span>🦵 Aplikacja Bezpieczne gojenie →</span>
             </Link>
           </div>
 

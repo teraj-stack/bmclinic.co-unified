@@ -624,12 +624,12 @@ export function buildPreOpProcedureEmail(input: PreOpEmailRenderInput) {
           ${bulletsHtml}
         </ul>
 
-        <!-- KARTA APLIKACJI OPIEKI POZABIEGOWEJ SPOKOJNE GOJENIE -->
+        <!-- KARTA APLIKACJI OPIEKI POZABIEGOWEJ BEZPIECZNE GOJENIE -->
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:20px;border-radius:16px;background:${p.boxBg};border:1px solid ${p.boxBorder};">
           <tr>
             <td style="padding:16px 20px;">
               <div style="font-size:13px;font-weight:700;color:${p.bodyText};margin-bottom:4px;">
-                Opieka po zabiegu · Aplikacja „CalmHeal (CH)”
+                Opieka po zabiegu · Aplikacja „Bezpieczne gojenie”
               </div>
               <div style="font-size:13px;line-height:1.55;color:${p.mutedText};margin-bottom:12px;">
                 Po zabiegu nie zostajesz sam — nasz przewodnik dzień po dniu podpowie zasady pielęgnacji i umożliwi szybki kontakt z Panią Milenką.

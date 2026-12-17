@@ -89,7 +89,7 @@ export default async function RezerwacjaTerminPage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#e7c667] mt-1.5 shrink-0" />
-                  Po zabiegu opieka w aplikacji CalmHeal (CH).
+                  Po zabiegu opieka w aplikacji Bezpieczne gojenie.
                 </li>
               </ul>
             </div>

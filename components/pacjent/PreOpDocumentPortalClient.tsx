@@ -228,7 +228,7 @@ export default function PreOpDocumentPortalClient({
                 href={activeDoc.healingHref}
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-emerald-700 bg-white px-5 py-2.5 text-xs font-bold text-emerald-950"
               >
-                <span>Zobacz aplikację CalmHeal (CH) →</span>
+                <span>Zobacz aplikację Bezpieczne gojenie →</span>
               </Link>
             </div>
           </div>

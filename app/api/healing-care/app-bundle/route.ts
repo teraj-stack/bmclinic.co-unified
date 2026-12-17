@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#E6F4EC" />
-  <title>CalmHeal (CH) — Opieka Milenki · BM Clinic</title>
+  <title>Bezpieczne gojenie — Opieka Milenki · BM Clinic</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -86,7 +86,7 @@ export async function GET(req: NextRequest) {
   <div class="shell">
     <div class="glass-panel">
       <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#1D6B48;">
-        <span>BM CLINIC</span><span>😊 CalmHeal (CH) · 9 Dni</span>
+        <span>BM CLINIC</span><span>😊 Bezpieczne gojenie · 9 Dni</span>
       </div>
       <h1>Cześć, tu Milenka i Pani Jadwiga 🩹</h1>
       <p id="tipBox">Wybierz swój dział i wysyłaj 2 krótkie wiadomości dziennie (rano i po południu).</p>

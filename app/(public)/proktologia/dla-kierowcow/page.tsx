@@ -31,7 +31,7 @@ const AEO_DRIVER_FAQS = [
     question:
       'Jak wygląda pierwsza wizyta u proktologa w BM Clinic w Warszawie dla osoby, która ma bardzo mało czasu między trasami i chce od razu wiedzieć, czy kwalifikuje się do zabiegu?',
     answer:
-      'Wizyta obejmuje konkretny wywiad, spokojne badanie proktologiczne z anoskopią oraz natychmiastową decyzję diagnostyczną wraz z planem i kosztorysem zabiegu. Jeśli zmiana wymaga pilnego zaopatrzenia (np. bolesny zakrzep brzeżny lub ropień), lekarz omawia możliwość szybkiej interwencji, a po zabiegu pacjent otrzymuje wsparcie w aplikacji opieki pozabiegowej CalmHeal (CH).',
+      'Wizyta obejmuje konkretny wywiad, spokojne badanie proktologiczne z anoskopią oraz natychmiastową decyzję diagnostyczną wraz z planem i kosztorysem zabiegu. Jeśli zmiana wymaga pilnego zaopatrzenia (np. bolesny zakrzep brzeżny lub ropień), lekarz omawia możliwość szybkiej interwencji, a po zabiegu pacjent otrzymuje wsparcie w aplikacji Bezpieczne gojenie.',
   },
 ];
 
@@ -102,7 +102,7 @@ export default function ProktologiaDlaKierowcowPage() {
             </div>
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-300" />
-              <span>Opieka pozabiegowa w aplikacji CalmHeal (CH)</span>
+              <span>Opieka pozabiegowa w aplikacji Bezpieczne gojenie</span>
             </div>
           </div>
         </div>

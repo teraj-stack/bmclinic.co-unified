@@ -247,7 +247,7 @@ export default function AdminCoreTreePanel({ liveMetrics }: { liveMetrics: LiveC
         { code: '05', name: 'Jednolitość kolorytu', score: 84, base: 50, normMin: 76, normMax: 96, displayVal: '84%', subLabel: '+34% poprawa' },
         { code: '06', name: 'Bariera lipidowa', score: 94, base: 54, normMin: 80, normMax: 100, displayVal: '94%', subLabel: 'Strefa optymalna' },
         { code: '07', name: 'Tekstura / pory', score: 79, base: 47, normMin: 74, normMax: 95, displayVal: '79%', subLabel: '+32% wygładzenie' },
-        { code: '08', name: 'Komfort gojenia', score: 96, base: 68, normMin: 82, normMax: 100, displayVal: '96/100', subLabel: 'CalmHeal (CH)' },
+        { code: '08', name: 'Komfort gojenia', score: 96, base: 68, normMin: 82, normMax: 100, displayVal: '96/100', subLabel: 'Bezpieczne gojenie' },
       ];
     }
 

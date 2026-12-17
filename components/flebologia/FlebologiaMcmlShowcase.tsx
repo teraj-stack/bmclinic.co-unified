@@ -234,7 +234,7 @@ export default function FlebologiaMcmlShowcase() {
 
           <div className="flebo-glass-card flex flex-wrap items-center justify-between gap-3 rounded-3xl p-5">
             <div className="text-sm text-[#32365e]">
-              Chcesz zobaczyć pełną Bazę Wiedzy z artykułami, quizami i wszystkimi plikami PDF do pobrania?
+              Chcesz zobaczyć pełną Bazę Wiedzy z artykułami, quizami i interaktywnymi przewodnikami z opcją zapisu na własnym profilu?
             </div>
             <Link href="/strefa-pacjenta" className="flebo-pill-btn is-primary">
               Przejdź do Strefy Pacjenta (Wiedza) →

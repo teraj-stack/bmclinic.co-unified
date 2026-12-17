@@ -182,6 +182,48 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ ok: true, account: updated });
     }
 
+    if (action === 'save_guide') {
+      const slug = String(body?.slug || '').trim();
+      const title = String(body?.title || '').trim();
+      const zone = String(body?.zone || 'proktologia').trim();
+      const activeStep = Number.isFinite(Number(body?.activeStep)) ? Math.max(0, Math.floor(Number(body.activeStep))) : 0;
+      const checkedIds = Array.isArray(body?.checkedIds) ? body.checkedIds.map(String).slice(0, 50) : [];
+      const totalChecklist = Number.isFinite(Number(body?.totalChecklist)) ? Math.max(0, Math.floor(Number(body.totalChecklist))) : 0;
+      const note = String(body?.note || '').trim().slice(0, 2000);
+      if (!slug || !title) {
+        return NextResponse.json({ error: 'Brak danych przewodnika do zapisu.' }, { status: 400 });
+      }
+      if (note) {
+        const safety = assertSuperagentSafePayload({ note, title });
+        if (!safety.allowed) {
+          return NextResponse.json(
+            { error: safety.verdict.reasoning, cwe_codes: safety.verdict.cwe_codes },
+            { status: 403 }
+          );
+        }
+      }
+      const updated = updatePatientWorkspace(current.id, {
+        type: 'save_guide',
+        slug,
+        title,
+        zone,
+        activeStep,
+        checkedIds,
+        totalChecklist,
+        note,
+      });
+      return NextResponse.json({ ok: true, account: updated });
+    }
+
+    if (action === 'remove_saved_guide') {
+      const slug = String(body?.slug || '').trim();
+      if (!slug) {
+        return NextResponse.json({ error: 'Brak identyfikatora przewodnika.' }, { status: 400 });
+      }
+      const updated = updatePatientWorkspace(current.id, { type: 'remove_saved_guide', slug });
+      return NextResponse.json({ ok: true, account: updated });
+    }
+
     return NextResponse.json({ error: 'Nieznana akcja.' }, { status: 400 });
   } catch {
     return NextResponse.json({ error: 'Błąd aktualizacji Strefy Pacjenta.' }, { status: 500 });

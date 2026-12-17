@@ -210,7 +210,7 @@ const VISIT_STEPS = [
   {
     num: '04',
     title: 'Jasny plan i opieka',
-    description: 'Wychodzisz z rozpisanymi zaleceniami oraz dostępem do aplikacji CalmHeal (CH) Pani Milenki.',
+    description: 'Wychodzisz z rozpisanymi zaleceniami oraz dostępem do aplikacji Bezpieczne gojenie.',
   },
 ];
 

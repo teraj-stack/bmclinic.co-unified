@@ -134,7 +134,7 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
                   href="/prowadzenie-gojenia?dzial=medycyna-estetyczna"
                   className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-4 py-3 text-xs font-bold text-emerald-200 hover:bg-emerald-500/25 transition"
                 >
-                  <span>💐 Aplikacja CalmHeal</span>
+                  <span>💐 Aplikacja Bezpieczne gojenie</span>
                 </Link>
                 <Link
                   href="/"
