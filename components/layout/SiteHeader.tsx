@@ -57,7 +57,11 @@ const PRIMARY_NAV = [
       p.startsWith('/medycyna-estetyczna') ||
       p.startsWith('/bmclinics-ai') ||
       p.startsWith('/technologie') ||
-      p.startsWith('/wskazania'),
+      p.startsWith('/wskazania') ||
+      p.startsWith('/rozwiazania') ||
+      p.startsWith('/diagnostyka-skory-warszawa') ||
+      p.startsWith('/renasculpt') ||
+      p.startsWith('/bezpieczenstwo-zabiegow-laserowych'),
   },
 ];
 
