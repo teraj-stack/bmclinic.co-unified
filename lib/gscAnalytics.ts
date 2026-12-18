@@ -186,10 +186,10 @@ export const SPECIALTY_META: Array<{ key: SpecialtyKey; label: string }> = [
 
 export function classifyUrlToSpecialty(rawUrl: string): SpecialtyKey | null {
   const u = rawUrl.toLowerCase();
-  if (/proktologi|hemoroid|przetok|szczelin|filac|lhp|zaparc|mikrobiom/.test(u)) return 'proktologia';
-  if (/flebologi|zylak|naczyn|evla|skleroterap|doppler|obrzek|brzydkie-nogi/.test(u)) return 'flebologia';
-  if (/chirurgi|przepuklin|tarczyc|blizn|wrastajac|znamion|kaszak|tluszczak/.test(u)) return 'chirurgia';
-  if (/estetycz|renasculpt|technologi|wskazani|diagnostyka-skory|bmclinics-ai|hifu|zmarszcz|brzuch|skora/.test(u)) {
+  if (/proktologi|hemoroid|przetok|szczelin|filac|silac|lhp|zaparc|mikrobiom|powrot-do-komfortu/.test(u)) return 'proktologia';
+  if (/flebologi|zylak|naczyn|evlt|evla|clacs|skleroterap|doppler|obrzek|brzydkie-nogi|ponczoch/.test(u)) return 'flebologia';
+  if (/chirurgi|przepuklin|tarczyc|blizn|wrastajac|znamion|kaszak|tluszczak|ropien|leczenie-ran/.test(u)) return 'chirurgia';
+  if (/estetycz|renasculpt|technologi|wskazani|diagnostyka-skory|bmclinics-ai|rozwiazania|bezpieczenstwo-zabiegow|hifu|zmarszcz|brzuch|skora/.test(u)) {
     return 'estetyka';
   }
   return null;
@@ -328,7 +328,7 @@ export async function fetchGoogleSearchConsole() {
   const configuredSite = process.env.GSC_SITE_URL?.trim();
   const candidateSites = configuredSite
     ? [configuredSite]
-    : ['sc-domain:bmclinic.co', 'https://www.bmclinic.co/', 'https://bmclinic.co/'];
+    : ['https://www.bmclinic.co/', 'sc-domain:bmclinic.co', 'https://bmclinic.co/'];
 
   type GscRow = { keys?: string[]; clicks?: number; impressions?: number; ctr?: number; position?: number };
   const quotaProject = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID || '';
