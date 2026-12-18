@@ -637,7 +637,7 @@ export default function EmbeddedWound3DScanner({
         return;
       }
       const pcRes = await fetch(
-        `/api/depth-sender/frame?session=${encodeURIComponent(sessionId)}&frame=0&kind=pointcloud&step=4`,
+        `/api/depth-sender/frame?session=${encodeURIComponent(sessionId)}&frame=0&kind=pointcloud&step=1`,
         { cache: 'no-store' }
       );
       if (!pcRes.ok) {

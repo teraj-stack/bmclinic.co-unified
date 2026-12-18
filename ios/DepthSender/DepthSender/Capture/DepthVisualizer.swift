@@ -23,7 +23,7 @@ final class DepthVisualizer: Sendable {
             let row = y * floatsPerRow
             for x in 0..<width {
                 let v = floatBuffer[row + x]
-                if v.isFinite && v > 0.08 && v < 2.5 {
+                if v.isFinite && v > 0.08 && v < 4.5 {
                     minVal = min(minVal, v)
                     maxVal = max(maxVal, v)
                 }

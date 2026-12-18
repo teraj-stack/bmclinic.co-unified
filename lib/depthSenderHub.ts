@@ -82,7 +82,8 @@ export async function renderBgraToPng(bgra: Buffer, width: number, height: numbe
     rgba[off + 2] = bgra[off];     // B
     rgba[off + 3] = 255;
   }
-  return sharp(rgba, { raw: { width, height, channels: 4 } }).png().toBuffer();
+  const img = sharp(rgba, { raw: { width, height, channels: 4 } });
+  return (width > height ? img.rotate(90) : img).png().toBuffer();
 }
 
 export async function renderDepthFloat32ToPng(
@@ -96,14 +97,14 @@ export async function renderDepthFloat32ToPng(
 
   for (let i = 0; i < count; i++) {
     const v = depthBuf.readFloatLE(i * 4);
-    if (Number.isFinite(v) && v > 0.1 && v < 1.2) {
+    if (Number.isFinite(v) && v > 0.08 && v < 4.5) {
       if (v < minVal) minVal = v;
       if (v > maxVal) maxVal = v;
     }
   }
   if (!Number.isFinite(minVal) || maxVal <= minVal) {
     minVal = 0.25;
-    maxVal = 0.65;
+    maxVal = 2.5;
   }
   const range = maxVal - minVal;
   const rgba = Buffer.allocUnsafe(width * height * 4);
@@ -111,7 +112,7 @@ export async function renderDepthFloat32ToPng(
   for (let i = 0; i < count; i++) {
     const v = depthBuf.readFloatLE(i * 4);
     const off = i * 4;
-    if (Number.isFinite(v) && v > 0.05 && v < 1.5) {
+    if (Number.isFinite(v) && v > 0.05 && v < 4.5) {
       // Closer surfaces (nose tip) warmer red/yellow, farther cheeks/background cooler blue
       const norm = 1 - Math.max(0, Math.min(1, (v - minVal) / range));
       const [r, g, b] = turboColor(norm);
@@ -126,7 +127,8 @@ export async function renderDepthFloat32ToPng(
       rgba[off + 3] = 255;
     }
   }
-  return sharp(rgba, { raw: { width, height, channels: 4 } }).png().toBuffer();
+  const img = sharp(rgba, { raw: { width, height, channels: 4 } });
+  return (width > height ? img.rotate(90) : img).png().toBuffer();
 }
 
 export function extractPointCloudFromBuffers(
@@ -136,7 +138,7 @@ export function extractPointCloudFromBuffers(
   rgbBuf: Buffer | null,
   rgbW: number,
   rgbH: number,
-  step = 5
+  step = 1
 ) {
   const points: Array<{ x: number; y: number; z: number; r: number; g: number; b: number }> = [];
   let minM = Number.POSITIVE_INFINITY;
@@ -144,11 +146,12 @@ export function extractPointCloudFromBuffers(
   let validCount = 0;
   let totalSampled = 0;
 
-  // TrueDepth pinhole approximation (fx ~ 0.92 * width)
-  const fx = depthW * 0.92;
-  const fy = depthW * 0.92;
+  // TrueDepth / LiDAR pinhole approximation (fx ~ 0.88 * width)
+  const fx = depthW * 0.88;
+  const fy = depthW * 0.88;
   const cx = depthW / 2;
   const cy = depthH / 2;
+  const rotatePortrait = depthW > depthH;
 
   for (let y = 0; y < depthH; y += step) {
     for (let x = 0; x < depthW; x += step) {
@@ -156,13 +159,15 @@ export function extractPointCloudFromBuffers(
       const idx = (y * depthW + x) * 4;
       if (idx + 4 > depthBuf.length) continue;
       const z = depthBuf.readFloatLE(idx);
-      if (!Number.isFinite(z) || z < 0.12 || z > 0.95) continue;
+      if (!Number.isFinite(z) || z < 0.08 || z > 4.5) continue;
       validCount++;
       if (z < minM) minM = z;
       if (z > maxM) maxM = z;
 
-      const X = ((x - cx) * z) / fx;
-      const Y = -((y - cy) * z) / fy;
+      const xs = ((x - cx) * z) / fx;
+      const ys = ((y - cy) * z) / fy;
+      const X = rotatePortrait ? -ys : xs;
+      const Y = rotatePortrait ? -xs : -ys;
 
       let r = 220, g = 195, b = 175;
       if (rgbBuf && rgbW > 0 && rgbH > 0) {
@@ -200,12 +205,236 @@ export function extractPointCloudFromBuffers(
   };
 }
 
+/**
+ * Ultra-fast binary packed point cloud (16 bytes/point: Float32 x,y,z in mm + Uint8 r,g,b,0)
+ * Supports edge-preserving 2x bilinear supersampling (up to ~307,000 points from 320x240 LiDAR).
+ */
+export function extractPackedPointCloudBinary(
+  depthBuf: Buffer,
+  depthW: number,
+  depthH: number,
+  rgbBuf: Buffer | null,
+  rgbW: number,
+  rgbH: number,
+  supersample = 2
+): Buffer {
+  const ss = Math.max(1, Math.min(2, Math.round(supersample)));
+  const outW = depthW * ss;
+  const outH = depthH * ss;
+  const maxPoints = outW * outH;
+  const headerBytes = 32;
+  const out = Buffer.allocUnsafe(headerBytes + maxPoints * 16);
+
+  const fx = depthW * 0.88;
+  const fy = depthW * 0.88;
+  const cx = depthW * 0.5;
+  const cy = depthH * 0.5;
+  const rotatePortrait = depthW > depthH;
+  const hasRgb = Boolean(rgbBuf && rgbW > 0 && rgbH > 0);
+  const depthCount = Math.floor(depthBuf.length / 4);
+
+  let minM = Number.POSITIVE_INFINITY;
+  let maxM = 0;
+  let count = 0;
+  let writeOff = headerBytes;
+
+  const readD = (ix: number, iy: number): number => {
+    const idx = iy * depthW + ix;
+    if (idx < 0 || idx >= depthCount) return 0;
+    return depthBuf.readFloatLE(idx * 4);
+  };
+
+  for (let oy = 0; oy < outH; oy++) {
+    const fyCoord = (oy + 0.5) / ss - 0.5;
+    const y0 = Math.max(0, Math.min(depthH - 1, Math.floor(fyCoord)));
+    const y1 = Math.min(depthH - 1, y0 + 1);
+    const wy = Math.max(0, Math.min(1, fyCoord - y0));
+
+    for (let ox = 0; ox < outW; ox++) {
+      const fxCoord = (ox + 0.5) / ss - 0.5;
+      const x0 = Math.max(0, Math.min(depthW - 1, Math.floor(fxCoord)));
+      const x1 = Math.min(depthW - 1, x0 + 1);
+      const wx = Math.max(0, Math.min(1, fxCoord - x0));
+
+      let z: number;
+      if (ss === 1) {
+        z = readD(x0, y0);
+      } else {
+        const d00 = readD(x0, y0);
+        const d10 = readD(x1, y0);
+        const d01 = readD(x0, y1);
+        const d11 = readD(x1, y1);
+        if (
+          !Number.isFinite(d00) || d00 < 0.08 || d00 > 4.5 ||
+          !Number.isFinite(d10) || d10 < 0.08 || d10 > 4.5 ||
+          !Number.isFinite(d01) || d01 < 0.08 || d01 > 4.5 ||
+          !Number.isFinite(d11) || d11 < 0.08 || d11 > 4.5
+        ) {
+          continue;
+        }
+        const dMin = Math.min(d00, d10, d01, d11);
+        const dMax = Math.max(d00, d10, d01, d11);
+        // Reject flying edge-bridge artifacts on steep depth discontinuities
+        if (dMax - dMin > 0.085) {
+          z = d00;
+        } else {
+          const top = d00 + (d10 - d00) * wx;
+          const bot = d01 + (d11 - d01) * wx;
+          z = top + (bot - top) * wy;
+        }
+      }
+
+      if (!Number.isFinite(z) || z < 0.08 || z > 4.5) continue;
+      if (z < minM) minM = z;
+      if (z > maxM) maxM = z;
+
+      const xs = ((fxCoord - cx) * z) / fx;
+      const ys = ((fyCoord - cy) * z) / fy;
+      const X = (rotatePortrait ? -ys : xs) * 1000;
+      const Y = (rotatePortrait ? -xs : -ys) * 1000;
+      const Z = z * 1000;
+
+      let r = 220, g = 195, b = 175;
+      if (hasRgb && rgbBuf) {
+        const rx = Math.min(rgbW - 1, Math.max(0, Math.floor(((ox + 0.5) / outW) * rgbW)));
+        const ry = Math.min(rgbH - 1, Math.max(0, Math.floor(((oy + 0.5) / outH) * rgbH)));
+        const roff = (ry * rgbW + rx) * 4;
+        if (roff + 4 <= rgbBuf.length) {
+          b = rgbBuf[roff];
+          g = rgbBuf[roff + 1];
+          r = rgbBuf[roff + 2];
+        }
+      }
+
+      out.writeFloatLE(X, writeOff);
+      out.writeFloatLE(Y, writeOff + 4);
+      out.writeFloatLE(Z, writeOff + 8);
+      out[writeOff + 12] = r;
+      out[writeOff + 13] = g;
+      out[writeOff + 14] = b;
+      out[writeOff + 15] = 255;
+      writeOff += 16;
+      count++;
+    }
+  }
+
+  // 32-byte header: [count, width, height, coveragePct, minMm, maxMm, reliefMm, supersample]
+  const coveragePct = maxPoints > 0 ? Math.round((count / maxPoints) * 100) : 0;
+  const minMm = Number.isFinite(minM) ? minM * 1000 : 0;
+  const maxMm = maxM > 0 ? maxM * 1000 : 0;
+  const reliefMm = Number.isFinite(minM) && maxM > minM ? (maxM - minM) * 1000 : 0;
+
+  out.writeUInt32LE(count, 0);
+  out.writeUInt32LE(outW, 4);
+  out.writeUInt32LE(outH, 8);
+  out.writeUInt32LE(coveragePct, 12);
+  out.writeFloatLE(minMm, 16);
+  out.writeFloatLE(maxMm, 20);
+  out.writeFloatLE(reliefMm, 24);
+  out.writeUInt32LE(ss, 28);
+
+  return out.subarray(0, writeOff);
+}
+
+/**
+ * Ultra-compact raw depth+RGB grid for 30 FPS WebGL2 triangular mesh rendering on Mac.
+ * Format:
+ *  - 28-byte header: [depthW(u32), depthH(u32), rotatePortrait(u32), coveragePct(u32), minMm(f32), maxMm(f32), validCount(u32)]
+ *  - depthW * depthH * Uint16LE (depth in 0.1 mm units, 0 = invalid; range up to 6.55 m with 0.1 mm precision)
+ *  - depthW * depthH * 3 Uint8 (R, G, B)
+ * Total size for 320x240 = ~384 KB (13x smaller than expanded point cloud -> 25-30 FPS zero-lag!).
+ */
+export function extractDepthGridBinary(
+  depthBuf: Buffer,
+  depthW: number,
+  depthH: number,
+  rgbBuf: Buffer | null,
+  rgbW: number,
+  rgbH: number
+): Buffer {
+  const total = depthW * depthH;
+  const headerBytes = 28;
+  const depthSectionBytes = total * 2;
+  const rgbSectionBytes = total * 3;
+  const out = Buffer.allocUnsafe(headerBytes + depthSectionBytes + rgbSectionBytes);
+
+  const depthCount = Math.floor(depthBuf.length / 4);
+  const hasRgb = Boolean(rgbBuf && rgbW > 0 && rgbH > 0);
+  const rotatePortrait = depthW > depthH ? 1 : 0;
+
+  let minM = Number.POSITIVE_INFINITY;
+  let maxM = 0;
+  let validCount = 0;
+
+  const rgbBaseOff = headerBytes + depthSectionBytes;
+
+  for (let y = 0; y < depthH; y++) {
+    const ry = hasRgb ? Math.min(rgbH - 1, Math.floor((y / depthH) * rgbH)) : 0;
+    const rgbRow = ry * rgbW;
+    const row = y * depthW;
+
+    for (let x = 0; x < depthW; x++) {
+      const idx = row + x;
+      let dTenthsMm = 0;
+      if (idx < depthCount) {
+        const z = depthBuf.readFloatLE(idx * 4);
+        if (Number.isFinite(z) && z >= 0.08 && z <= 4.5) {
+          validCount++;
+          if (z < minM) minM = z;
+          if (z > maxM) maxM = z;
+          dTenthsMm = Math.min(65535, Math.max(1, Math.round(z * 10000)));
+        }
+      }
+      out.writeUInt16LE(dTenthsMm, headerBytes + idx * 2);
+
+      let r = 190, g = 210, b = 225;
+      if (hasRgb && rgbBuf) {
+        const rx = Math.min(rgbW - 1, Math.floor((x / depthW) * rgbW));
+        const roff = (rgbRow + rx) * 4;
+        if (roff + 4 <= rgbBuf.length) {
+          b = rgbBuf[roff];
+          g = rgbBuf[roff + 1];
+          r = rgbBuf[roff + 2];
+        }
+      }
+      const cOff = rgbBaseOff + idx * 3;
+      out[cOff] = r;
+      out[cOff + 1] = g;
+      out[cOff + 2] = b;
+    }
+  }
+
+  const coveragePct = total > 0 ? Math.round((validCount / total) * 100) : 0;
+  const minMm = Number.isFinite(minM) ? minM * 1000 : 0;
+  const maxMm = maxM > 0 ? maxM * 1000 : 0;
+
+  out.writeUInt32LE(depthW, 0);
+  out.writeUInt32LE(depthH, 4);
+  out.writeUInt32LE(rotatePortrait, 8);
+  out.writeUInt32LE(coveragePct, 12);
+  out.writeFloatLE(minMm, 16);
+  out.writeFloatLE(maxMm, 20);
+  out.writeUInt32LE(validCount, 24);
+
+  return out;
+}
+
+export interface LiveMeshSnapshot {
+  sessionId: string;
+  vertexCount: number;
+  indexCount: number;
+  triangleCount: number;
+  payload: Buffer; // [vertexCount(u32), indexCount(u32), vertices(16B each: f32 x,y,z + u8 r,g,b,a), indices(u32 each)]
+  receivedAt: number;
+}
+
 class DepthSenderHub {
   private server: net.Server | null = null;
   private isListening = false;
   private port = DEFAULT_PORT;
   private connectedRemote: string | null = null;
   private latestFrame: LiveFrameSnapshot | null = null;
+  private latestMesh: LiveMeshSnapshot | null = null;
   private activeSessionId: string | null = null;
   private recentTimestamps: number[] = [];
   private lastError: string | null = null;
@@ -236,17 +465,59 @@ class DepthSenderHub {
 
       socket.on('data', (chunk) => {
         buffer = Buffer.concat([buffer, chunk]);
-        while (buffer.length >= 28) {
-          if (
-            buffer[0] !== 0xde ||
-            buffer[1] !== 0xad ||
-            buffer[2] !== 0xfa ||
-            buffer[3] !== 0xce
-          ) {
-            const nextMagic = buffer.indexOf(Buffer.from([0xde, 0xad, 0xfa, 0xce]), 1);
-            buffer = nextMagic !== -1 ? buffer.subarray(nextMagic) : Buffer.alloc(0);
+        while (buffer.length >= 12) {
+          const isFrameMagic =
+            buffer[0] === 0xde &&
+            buffer[1] === 0xad &&
+            buffer[2] === 0xfa &&
+            buffer[3] === 0xce;
+          const isMeshMagic =
+            buffer[0] === 0x4d && // 'M'
+            buffer[1] === 0x45 && // 'E'
+            buffer[2] === 0x53 && // 'S'
+            buffer[3] === 0x48;   // 'H'
+
+          if (!isFrameMagic && !isMeshMagic) {
+            const nextFrame = buffer.indexOf(Buffer.from([0xde, 0xad, 0xfa, 0xce]), 1);
+            const nextMesh = buffer.indexOf(Buffer.from([0x4d, 0x45, 0x53, 0x48]), 1);
+            const candidates = [nextFrame, nextMesh].filter((i) => i !== -1);
+            const nextIdx = candidates.length > 0 ? Math.min(...candidates) : -1;
+            buffer = nextIdx !== -1 ? buffer.subarray(nextIdx) : Buffer.alloc(0);
             continue;
           }
+
+          if (isMeshMagic) {
+            if (buffer.length < 12) break;
+            const vertexCount = buffer.readUInt32LE(4);
+            const indexCount = buffer.readUInt32LE(8);
+            // Sanity bounds (< 600k vertices, < 3M indices)
+            if (vertexCount > 600000 || indexCount > 3000000) {
+              buffer = buffer.subarray(4);
+              continue;
+            }
+            const bodySize = vertexCount * 16 + indexCount * 4;
+            const totalPacket = 12 + bodySize;
+            if (buffer.length < totalPacket) break;
+
+            const payload = Buffer.from(buffer.subarray(4, totalPacket));
+            buffer = buffer.subarray(totalPacket);
+
+            const now = Date.now();
+            this.recentTimestamps.push(now);
+            this.recentTimestamps = this.recentTimestamps.filter((t) => now - t <= 1000);
+
+            this.latestMesh = {
+              sessionId,
+              vertexCount,
+              indexCount,
+              triangleCount: Math.floor(indexCount / 3),
+              payload,
+              receivedAt: now,
+            };
+            continue;
+          }
+
+          if (buffer.length < 28) break;
 
           const timestamp = buffer.readDoubleLE(4);
           rgbW = buffer.readUInt16LE(12);
@@ -265,9 +536,12 @@ class DepthSenderHub {
 
           const idx = frameIndex++;
           const id = String(idx).padStart(6, '0');
-          fs.writeFileSync(path.join(sessionDir, 'rgb', `${id}.raw`), rgbBuf);
-          fs.writeFileSync(path.join(sessionDir, 'depth', `${id}.raw`), depthBuf);
-          tsRows.push(`${idx},${timestamp}`);
+          // Keep live RAM buffer zero-lag; persist snapshot to disk only every 20th frame to avoid blocking event loop
+          if (idx === 0 || idx % 20 === 0) {
+            fs.writeFile(path.join(sessionDir, 'rgb', `${id}.raw`), rgbBuf, () => {});
+            fs.writeFile(path.join(sessionDir, 'depth', `${id}.raw`), depthBuf, () => {});
+            tsRows.push(`${idx},${timestamp}`);
+          }
 
           const now = Date.now();
           this.recentTimestamps.push(now);
@@ -584,6 +858,14 @@ class DepthSenderHub {
     return false;
   }
 
+  getLatestMesh(): LiveMeshSnapshot | null {
+    return this.latestMesh;
+  }
+
+  clearLatestMesh() {
+    this.latestMesh = null;
+  }
+
   getStatus() {
     const now = Date.now();
     this.recentTimestamps = this.recentTimestamps.filter((t) => now - t <= 1000);
@@ -594,7 +876,16 @@ class DepthSenderHub {
       connectedRemote: this.connectedRemote,
       activeSessionId: this.activeSessionId,
       liveFps: this.recentTimestamps.length,
-      hasLiveFrame: Boolean(this.latestFrame),
+      hasLiveFrame: Boolean(this.latestFrame || this.latestMesh),
+      hasLiveMesh: Boolean(this.latestMesh && this.latestMesh.vertexCount > 0),
+      latestMeshMeta: this.latestMesh
+        ? {
+            sessionId: this.latestMesh.sessionId,
+            vertexCount: this.latestMesh.vertexCount,
+            triangleCount: this.latestMesh.triangleCount,
+            receivedAt: this.latestMesh.receivedAt,
+          }
+        : null,
       latestFrameMeta: this.latestFrame
         ? {
             sessionId: this.latestFrame.sessionId,

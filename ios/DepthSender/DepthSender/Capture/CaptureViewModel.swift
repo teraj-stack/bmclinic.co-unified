@@ -6,6 +6,7 @@ import CoreImage
 final class CaptureViewModel: ObservableObject {
 
     let captureManager = CaptureManager()
+    let pointCloudStore = PointCloudStore()
 
     // UI State
     @Published var formatInfo = "—"
@@ -18,12 +19,42 @@ final class CaptureViewModel: ObservableObject {
     @Published var selectedSensor: DepthCameraSensor = .lidar
     @Published var isRecording = false
     @Published var isStreaming = false
-    @Published var hostIP: String = UserDefaults.standard.string(forKey: "ds_host_ip") ?? "172.20.10.2" {
+    @Published var isStreamConnected = false
+    @Published var hostIP: String = {
+        let saved = UserDefaults.standard.string(forKey: "ds_host_ip")
+        if let saved = saved, !saved.isEmpty, saved != "172.20.10.2" {
+            return saved
+        }
+        return "192.168.43.164"
+    }() {
         didSet {
             UserDefaults.standard.set(hostIP, forKey: "ds_host_ip")
         }
     }
     @Published var lastStatusMessage: String?
+
+    // Real-time 3D LiDAR Point Cloud visualization controls
+    @Published var displayMode: PointCloudDisplayMode = .arOverlay
+    @Published var colorMode: PointCloudColorMode = .lidarNeon
+    @Published var density: PointCloudDensity = .max3x {
+        didSet {
+            stateLock.lock()
+            currentDensity = density
+            stateLock.unlock()
+        }
+    }
+    @Published var pointSize: Float = 2.6
+    @Published var cameraDimOpacity: Double = 0.56
+    @Published var isCloudFrozen: Bool = false {
+        didSet {
+            pointCloudStore.setFrozen(isCloudFrozen)
+        }
+    }
+    @Published var pointCount: Int = 0
+    @Published var centerDepthMeters: Float?
+    @Published var minDepthMeters: Float = 0
+    @Published var maxDepthMeters: Float = 0
+    @Published var resetCameraTrigger: Int = 0
 
     @Published var depthFilteringEnabled = false {
         didSet { captureManager.isFilteringEnabled = depthFilteringEnabled }
@@ -44,14 +75,21 @@ final class CaptureViewModel: ObservableObject {
     nonisolated(unsafe) private var activeStreamer: NetworkStreamer?
     nonisolated(unsafe) private var snapshotPending = false
     nonisolated(unsafe) private var previewCounter: Int = 0
+    nonisolated(unsafe) private var currentIsFrontMirrored: Bool = false
+    nonisolated(unsafe) private var currentDisplayModeRaw: Int = 0 // 0=ar, 1=3d, 2=camera
+    nonisolated(unsafe) private var currentDensity: PointCloudDensity = .max3x
 
     private var fpsCounter = FPSCounter()
     private let depthVisualizer = DepthVisualizer()
+    private let depthStatsAnalyzer = DepthStatsAnalyzer()
 
     func startCapture() {
         do {
             try captureManager.configure(preferredSensor: selectedSensor)
             selectedSensor = captureManager.activeSensor
+            stateLock.lock()
+            currentIsFrontMirrored = (selectedSensor == .truedepth)
+            stateLock.unlock()
             captureManager.delegate = self
             captureManager.start()
             formatInfo = captureManager.activeFormatDescription
@@ -63,10 +101,14 @@ final class CaptureViewModel: ObservableObject {
 
     func switchSensor(to sensor: DepthCameraSensor) {
         selectedSensor = sensor
+        isCloudFrozen = false
         captureManager.stop()
         do {
             try captureManager.configure(preferredSensor: sensor)
             selectedSensor = captureManager.activeSensor
+            stateLock.lock()
+            currentIsFrontMirrored = (selectedSensor == .truedepth)
+            stateLock.unlock()
             captureManager.delegate = self
             captureManager.start()
             formatInfo = captureManager.activeFormatDescription
@@ -74,6 +116,17 @@ final class CaptureViewModel: ObservableObject {
         } catch {
             lastStatusMessage = error.localizedDescription
         }
+    }
+
+    func setDisplayMode(_ mode: PointCloudDisplayMode) {
+        displayMode = mode
+        stateLock.lock()
+        currentDisplayModeRaw = (mode == .camera) ? 2 : (mode == .cloud3D ? 1 : 0)
+        stateLock.unlock()
+    }
+
+    func reset3DCamera() {
+        resetCameraTrigger &+= 1
     }
 
     func stopCapture() {
@@ -115,17 +168,25 @@ final class CaptureViewModel: ObservableObject {
             stateLock.unlock()
             str?.disconnect()
             isStreaming = false
+            isStreamConnected = false
             lastStatusMessage = nil
         } else {
             let str = NetworkStreamer()
             let cleanHost = hostIP.trimmingCharacters(in: .whitespacesAndNewlines)
-            let resolvedHost = cleanHost.isEmpty ? "172.20.10.2" : cleanHost
+            let resolvedHost = cleanHost.isEmpty ? "192.168.43.164" : cleanHost
+            str.onStatusChange = { [weak self] msg, connected in
+                Task { @MainActor [weak self] in
+                    guard let self = self else { return }
+                    self.lastStatusMessage = msg
+                    self.isStreamConnected = connected
+                }
+            }
             str.connect(host: resolvedHost, port: 9876)
             stateLock.lock()
             activeStreamer = str
             stateLock.unlock()
             isStreaming = true
-            lastStatusMessage = "TCP → \(resolvedHost):9876"
+            isStreamConnected = false
         }
     }
 
@@ -154,7 +215,11 @@ extension CaptureViewModel: CaptureManagerDelegate {
         let takeSnap = snapshotPending
         if takeSnap { snapshotPending = false }
         previewCounter &+= 1
-        let shouldRenderPreview = (previewCounter % 5 == 0)
+        let isFront = currentIsFrontMirrored
+        let modeRaw = currentDisplayModeRaw
+        let densityNow = currentDensity
+        let shouldRenderHeatmap = (modeRaw == 2) && (previewCounter % 4 == 0)
+        let shouldPushUIStats = (previewCounter % 3 == 0)
         stateLock.unlock()
 
         var didRecord = false
@@ -170,7 +235,23 @@ extension CaptureViewModel: CaptureManagerDelegate {
 
         str?.sendFrame(rgb: rgb, depth: depthMap, timestamp: timestamp.seconds)
 
-        let previewImg: UIImage? = shouldRenderPreview ? depthVisualizer.visualize(depthMap) : nil
+        // Zero-copy Metal GPU supersampling (up to ~690,000 live 3D points @ 60 FPS!)
+        var metrics: PointCloudFrameMetrics?
+        if modeRaw != 2 {
+            let analyzed = depthStatsAnalyzer.analyze(
+                rgb: rgb,
+                depth: depthMap,
+                calibration: calibration,
+                isFrontMirrored: isFront,
+                density: densityNow
+            )
+            pointCloudStore.update(packet: analyzed.packet)
+            if shouldPushUIStats {
+                metrics = analyzed.metrics
+            }
+        }
+
+        let previewImg: UIImage? = shouldRenderHeatmap ? depthVisualizer.visualize(depthMap) : nil
         let iso = captureManager.currentISO
         let expSeconds = captureManager.currentExposureDuration.seconds
 
@@ -184,6 +265,12 @@ extension CaptureViewModel: CaptureManagerDelegate {
             self.currentISO = iso
             if expSeconds > 0 {
                 self.exposureString = "1/\(max(1, Int(1.0 / expSeconds)))"
+            }
+            if let m = metrics {
+                self.pointCount = m.pointCount
+                self.centerDepthMeters = m.centerDepthMeters
+                self.minDepthMeters = m.minDepthMeters
+                self.maxDepthMeters = m.maxDepthMeters
             }
             if let img = previewImg {
                 self.depthPreviewImage = img

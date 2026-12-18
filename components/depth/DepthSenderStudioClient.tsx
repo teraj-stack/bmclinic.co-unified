@@ -4,6 +4,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import BrandAiVortexIcon from '@/components/brand/BrandAiVortexIcon';
 import FluidRetentionOrbitalScanner from '@/components/depth/FluidRetentionOrbitalScanner';
+import WebGL3DMeshCanvas, {
+  type MeshRenderMode,
+  type WebGLSceneData,
+} from '@/components/depth/WebGL3DMeshCanvas';
 import {
   Activity,
   Camera,
@@ -41,6 +45,13 @@ interface HubStatus {
   activeSessionId: string | null;
   liveFps: number;
   hasLiveFrame: boolean;
+  hasLiveMesh?: boolean;
+  latestMeshMeta?: {
+    sessionId: string;
+    vertexCount: number;
+    triangleCount: number;
+    receivedAt: number;
+  } | null;
   latestFrameMeta: {
     sessionId: string;
     frameIndex: number;
@@ -55,36 +66,23 @@ interface HubStatus {
   scansDir: string;
 }
 
-interface Point3D {
-  x: number;
-  y: number;
-  z: number;
-  r: number;
-  g: number;
-  b: number;
+interface SceneStats {
+  minMm: number;
+  maxMm: number;
+  reliefMm: number;
+  width: number;
+  height: number;
+  pointCount: number;
+  triangleCount?: number;
+  coveragePct: number;
+  isAccumulatedMesh?: boolean;
 }
 
-interface CloudPayload {
+interface StudioSceneState {
   sessionId: string;
   frameIndex: number;
-  points: Point3D[];
-  stats: {
-    minMm: number;
-    maxMm: number;
-    reliefMm: number;
-    width: number;
-    height: number;
-    pointCount: number;
-    coveragePct: number;
-  };
-}
-
-function turboRgb(t: number): [number, number, number] {
-  const c = Math.max(0, Math.min(1, t));
-  if (c < 0.25) return [0, Math.round((c / 0.25) * 255), 255];
-  if (c < 0.5) return [0, 255, Math.round((1 - (c - 0.25) / 0.25) * 255)];
-  if (c < 0.75) return [Math.round(((c - 0.5) / 0.25) * 255), 255, 0];
-  return [255, Math.round((1 - (c - 0.75) / 0.25) * 255), 0];
+  webgl: WebGLSceneData;
+  stats: SceneStats;
 }
 
 export default function DepthSenderStudioClient() {
@@ -100,22 +98,19 @@ export default function DepthSenderStudioClient() {
   }, []);
   const [selectedSession, setSelectedSession] = useState<string>('live');
   const [frameIndex, setFrameIndex] = useState<number>(0);
-  const [cloud, setCloud] = useState<CloudPayload | null>(null);
+  const [cloud, setCloud] = useState<StudioSceneState | null>(null);
+  const [renderMode, setRenderMode] = useState<MeshRenderMode>('wireframe');
   const [colorMode, setColorMode] = useState<'rgb' | 'depth'>('depth');
   const [showMidline, setShowMidline] = useState<boolean>(true);
   const [busy, setBusy] = useState<boolean>(false);
   const [frameTick, setFrameTick] = useState<number>(0);
 
-  // Orbit camera state for 3D point cloud canvas
-  const [yaw, setYaw] = useState<number>(0.32);
+  // Orbit camera state for 3D WebGL2 viewport
+  const [yaw, setYaw] = useState<number>(0.28);
   const [pitch, setPitch] = useState<number>(-0.12);
-  const [zoom, setZoom] = useState<number>(1.85);
-  const draggingRef = useRef<{ active: boolean; x: number; y: number }>({
-    active: false,
-    x: 0,
-    y: 0,
-  });
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [zoom, setZoom] = useState<number>(1.75);
+  const statusRef = useRef<HubStatus | null>(null);
+  statusRef.current = status;
 
   const fetchStatus = useCallback(async () => {
     try {
@@ -123,30 +118,119 @@ export default function DepthSenderStudioClient() {
       if (!res.ok) return;
       const data = (await res.json()) as HubStatus;
       setStatus(data);
-      if (selectedSession === 'live' && !data.hasLiveFrame && data.savedSessions.length > 0) {
+      if (data.hasLiveFrame && selectedSession !== 'live') {
+        setSelectedSession('live');
+        setFrameIndex(0);
+      } else if (selectedSession === 'live' && !data.hasLiveFrame && data.savedSessions.length > 0) {
         setSelectedSession(data.savedSessions[0].id);
       }
     } catch {}
   }, [selectedSession]);
 
-  const fetchPointCloud = useCallback(async (sess: string, frame: number) => {
+  const fetchScene = useCallback(async (sess: string, frame: number) => {
     try {
+      const st = statusRef.current;
+      const meshMeta = st?.latestMeshMeta;
+      const frameMeta = st?.latestFrameMeta;
+      const preferArkMesh =
+        sess === 'live' &&
+        Boolean(st?.hasLiveMesh && meshMeta) &&
+        (!frameMeta || (meshMeta!.receivedAt >= frameMeta.receivedAt - 2000));
+
+      if (preferArkMesh) {
+        const res = await fetch('/api/depth-sender/frame?session=live&kind=mesh_bin', {
+          cache: 'no-store',
+        });
+        if (res.ok) {
+          const raw = await res.arrayBuffer();
+          if (raw.byteLength >= 8) {
+            const dv = new DataView(raw);
+            const vertexCount = dv.getUint32(0, true);
+            const indexCount = dv.getUint32(4, true);
+            const triangleCount = Math.floor(indexCount / 3);
+            setCloud({
+              sessionId: res.headers.get('X-Session-Id') || 'arkit_mesh',
+              frameIndex: 0,
+              webgl: {
+                kind: 'arkit_mesh',
+                raw,
+                vertexCount,
+                indexCount,
+                triangleCount,
+                minMm: 0,
+                maxMm: 4500,
+              },
+              stats: {
+                minMm: 150,
+                maxMm: 4500,
+                reliefMm: 0,
+                width: 0,
+                height: 0,
+                pointCount: vertexCount,
+                triangleCount,
+                coveragePct: 100,
+                isAccumulatedMesh: true,
+              },
+            });
+            return;
+          }
+        }
+      }
+
       const res = await fetch(
-        `/api/depth-sender/frame?session=${encodeURIComponent(sess)}&frame=${frame}&kind=pointcloud&step=4`,
+        `/api/depth-sender/frame?session=${encodeURIComponent(sess)}&frame=${frame}&kind=grid_bin`,
         { cache: 'no-store' }
       );
       if (!res.ok) {
         setCloud(null);
         return;
       }
-      const payload = (await res.json()) as CloudPayload;
-      setCloud(payload);
+      const raw = await res.arrayBuffer();
+      if (raw.byteLength < 28) {
+        setCloud(null);
+        return;
+      }
+      const dv = new DataView(raw);
+      const width = dv.getUint32(0, true);
+      const height = dv.getUint32(4, true);
+      const rotatePortrait = dv.getUint32(8, true) === 1;
+      const coveragePct = dv.getUint32(12, true);
+      const minMm = Number(dv.getFloat32(16, true).toFixed(1));
+      const maxMm = Number(dv.getFloat32(20, true).toFixed(1));
+      const validCount = dv.getUint32(24, true);
+      const reliefMm = Number(Math.max(0, maxMm - minMm).toFixed(1));
+
+      setCloud({
+        sessionId: res.headers.get('X-Session-Id') || sess,
+        frameIndex: Number(res.headers.get('X-Frame-Index') || frame),
+        webgl: {
+          kind: 'grid',
+          raw,
+          width,
+          height,
+          rotatePortrait,
+          minMm,
+          maxMm,
+          validCount,
+        },
+        stats: {
+          minMm,
+          maxMm,
+          reliefMm,
+          width,
+          height,
+          pointCount: validCount,
+          triangleCount: Math.floor((width / 2) * (height / 2) * 2),
+          coveragePct,
+          isAccumulatedMesh: false,
+        },
+      });
     } catch {
       setCloud(null);
     }
   }, []);
 
-  // Auto-start TCP receiver on mount + poll status while listening
+  // Auto-start TCP receiver on mount + low-frequency status poll (every 1.2s)
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -161,115 +245,40 @@ export default function DepthSenderStudioClient() {
     })();
     const id = setInterval(() => {
       fetchStatus();
-      if (selectedSession === 'live') {
-        setFrameTick((t) => t + 1);
-      }
-    }, 1500);
+    }, 1200);
     return () => {
       alive = false;
       clearInterval(id);
     };
-  }, [fetchStatus, selectedSession]);
+  }, [fetchStatus]);
 
+  // Ultra-smooth WebGL2 live pump (~20-30 FPS, single request in flight so CPU/app stay silky smooth)
   useEffect(() => {
-    fetchPointCloud(selectedSession, frameIndex);
-  }, [selectedSession, frameIndex, frameTick, fetchPointCloud]);
-
-  // Render interactive 3D TrueDepth Point Cloud onto HTML5 Canvas
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const W = canvas.width;
-    const H = canvas.height;
-    ctx.fillStyle = '#07090e';
-    ctx.fillRect(0, 0, W, H);
-
-    // Subtle diagnostic grid
-    ctx.strokeStyle = 'rgba(212, 175, 55, 0.08)';
-    ctx.lineWidth = 1;
-    for (let gx = 40; gx < W; gx += 40) {
-      ctx.beginPath();
-      ctx.moveTo(gx, 0);
-      ctx.lineTo(gx, H);
-      ctx.stroke();
-    }
-    for (let gy = 40; gy < H; gy += 40) {
-      ctx.beginPath();
-      ctx.moveTo(0, gy);
-      ctx.lineTo(W, gy);
-      ctx.stroke();
-    }
-
-    if (!cloud || cloud.points.length === 0) {
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '14px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(
-        'Oczekiwanie na skan TrueDepth z iPhone’a lub kliknij „Wygeneruj próbny skan 3D”',
-        W / 2,
-        H / 2
-      );
+    if (selectedSession !== 'live') {
+      fetchScene(selectedSession, frameIndex);
       return;
     }
-
-    const { points, stats } = cloud;
-    const centerZ = (stats.minMm + stats.maxMm) / 2;
-    const cosY = Math.cos(yaw);
-    const sinY = Math.sin(yaw);
-    const cosP = Math.cos(pitch);
-    const sinP = Math.sin(pitch);
-
-    const projected: Array<{ sx: number; sy: number; rz: number; r: number; g: number; b: number }> = [];
-    const range = Math.max(1, stats.maxMm - stats.minMm);
-
-    for (let i = 0; i < points.length; i++) {
-      const p = points[i];
-      const px = p.x;
-      const py = p.y;
-      const pz = p.z - centerZ;
-
-      // Rotate yaw (Y) then pitch (X)
-      const x1 = px * cosY - pz * sinY;
-      const z1 = px * sinY + pz * cosY;
-      const y2 = py * cosP - z1 * sinP;
-      const z2 = py * sinP + z1 * cosP;
-
-      const persp = 460 / (460 + z2);
-      const sx = W / 2 + x1 * zoom * persp;
-      const sy = H / 2 - y2 * zoom * persp;
-
-      let r = p.r, g = p.g, b = p.b;
-      if (colorMode === 'depth') {
-        const norm = 1 - Math.max(0, Math.min(1, (p.z - stats.minMm) / range));
-        [r, g, b] = turboRgb(norm);
+    let cancelled = false;
+    let lastThumbAt = performance.now();
+    const pump = async () => {
+      while (!cancelled) {
+        const t0 = performance.now();
+        await fetchScene('live', 0);
+        const now = performance.now();
+        if (!cancelled && now - lastThumbAt >= 1200) {
+          lastThumbAt = now;
+          setFrameTick((v) => v + 1);
+        }
+        const elapsed = now - t0;
+        const waitMs = Math.max(12, 34 - elapsed);
+        await new Promise((r) => setTimeout(r, waitMs));
       }
-      projected.push({ sx, sy, rz: z2, r, g, b });
-    }
-
-    // Painter's sort back-to-front
-    projected.sort((a, b) => b.rz - a.rz);
-
-    const dotSize = Math.max(2.2, Math.min(4.6, zoom * 1.45));
-    for (let i = 0; i < projected.length; i++) {
-      const pt = projected[i];
-      ctx.fillStyle = `rgb(${pt.r},${pt.g},${pt.b})`;
-      ctx.fillRect(pt.sx - dotSize / 2, pt.sy - dotSize / 2, dotSize, dotSize);
-    }
-
-    if (showMidline) {
-      ctx.strokeStyle = 'rgba(231, 198, 103, 0.55)';
-      ctx.setLineDash([6, 6]);
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(W / 2, 18);
-      ctx.lineTo(W / 2, H - 18);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-  }, [cloud, yaw, pitch, zoom, colorMode, showMidline]);
+    };
+    pump();
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedSession, frameIndex, fetchScene]);
 
   async function runAction(action: string, extra?: Record<string, unknown>) {
     setBusy(true);
@@ -475,9 +484,46 @@ export default function DepthSenderStudioClient() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e7c667]">
                   <Cpu className="h-4 w-4" />
-                  <span>Interaktywna Chmura Punktów 3D (przeciągnij myszą, aby obrócić)</span>
+                  <span>
+                    {cloud?.stats.isAccumulatedMesh
+                      ? `Akumulowany Model 3D ARKit (${(cloud.stats.triangleCount ?? 0).toLocaleString('pl-PL')} △ · WebGL2)`
+                      : 'Siatka Triangularna 3D na żywo (WebGL2 · przeciągnij, aby obrócić)'}
+                  </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setRenderMode('wireframe')}
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
+                      renderMode === 'wireframe'
+                        ? 'bg-cyan-400 text-slate-950'
+                        : 'bg-white/10 text-slate-300 hover:bg-white/15'
+                    }`}
+                  >
+                    Siatka △
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRenderMode('surface')}
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
+                      renderMode === 'surface'
+                        ? 'bg-cyan-400 text-slate-950'
+                        : 'bg-white/10 text-slate-300 hover:bg-white/15'
+                    }`}
+                  >
+                    Powierzchnia 3D
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRenderMode('points')}
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
+                      renderMode === 'points'
+                        ? 'bg-cyan-400 text-slate-950'
+                        : 'bg-white/10 text-slate-300 hover:bg-white/15'
+                    }`}
+                  >
+                    Chmura pkt.
+                  </button>
                   <button
                     type="button"
                     onClick={() => setColorMode('depth')}
@@ -487,7 +533,7 @@ export default function DepthSenderStudioClient() {
                         : 'bg-white/10 text-slate-300 hover:bg-white/15'
                     }`}
                   >
-                    Mapa głębi (Turbo mm)
+                    Głębia
                   </button>
                   <button
                     type="button"
@@ -498,7 +544,7 @@ export default function DepthSenderStudioClient() {
                         : 'bg-white/10 text-slate-300 hover:bg-white/15'
                     }`}
                   >
-                    Tekstura RGB
+                    RGB
                   </button>
                   <button
                     type="button"
@@ -507,14 +553,14 @@ export default function DepthSenderStudioClient() {
                       showMidline ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/40' : 'bg-white/10 text-slate-300'
                     }`}
                   >
-                    Oś symetrii
+                    Oś
                   </button>
                   <button
                     type="button"
                     onClick={() => {
-                      setYaw(0.32);
+                      setYaw(0.28);
                       setPitch(-0.12);
-                      setZoom(1.85);
+                      setZoom(1.75);
                     }}
                     className="rounded-lg bg-white/10 p-1.5 text-slate-200 hover:bg-white/20 cursor-pointer"
                     title="Resetuj kamerę 3D"
@@ -524,32 +570,21 @@ export default function DepthSenderStudioClient() {
                 </div>
               </div>
 
-              <canvas
-                ref={canvasRef}
-                width={840}
-                height={430}
-                onMouseDown={(e) => {
-                  draggingRef.current = { active: true, x: e.clientX, y: e.clientY };
+              <WebGL3DMeshCanvas
+                data={cloud?.webgl ?? null}
+                renderMode={renderMode}
+                colorMode={colorMode}
+                yaw={yaw}
+                pitch={pitch}
+                zoom={zoom}
+                showMidline={showMidline}
+                onDragDelta={(dx, dy) => {
+                  setYaw((y) => y + dx * 0.009);
+                  setPitch((p) => Math.max(-1.35, Math.min(1.35, p + dy * 0.009)));
                 }}
-                onMouseMove={(e) => {
-                  if (!draggingRef.current.active) return;
-                  const dx = e.clientX - draggingRef.current.x;
-                  const dy = e.clientY - draggingRef.current.y;
-                  draggingRef.current = { active: true, x: e.clientX, y: e.clientY };
-                  setYaw((y) => y + dx * 0.01);
-                  setPitch((p) => Math.max(-1.1, Math.min(1.1, p + dy * 0.01)));
+                onZoomDelta={(deltaY) => {
+                  setZoom((z) => Math.max(0.55, Math.min(4.8, z - deltaY * 0.002)));
                 }}
-                onMouseUp={() => {
-                  draggingRef.current.active = false;
-                }}
-                onMouseLeave={() => {
-                  draggingRef.current.active = false;
-                }}
-                onWheel={(e) => {
-                  e.preventDefault();
-                  setZoom((z) => Math.max(0.8, Math.min(4.2, z - e.deltaY * 0.002)));
-                }}
-                className="w-full h-[360px] sm:h-[420px] rounded-2xl border border-white/10 cursor-grab active:cursor-grabbing"
               />
 
               {maxFrame > 0 && (
