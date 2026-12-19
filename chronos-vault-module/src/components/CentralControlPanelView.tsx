@@ -857,32 +857,47 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
             value: `${kpiSummary.avgSeo}/100`,
             sub: `${seoAssets.length} monitorowanych stron i postów`,
             accent: 'text-slate-900 dark:text-white',
+            beam: 'linear-gradient(90deg, #00e5ff 0%, #3b82f6 100%)',
+            glow: 'rgba(0, 229, 255, 0.36)',
           },
           {
             title: 'Gotowość Cytowań AEO (Silniki AI)',
             value: `${kpiSummary.avgAeo}/100`,
             sub: `Próg alertu luki AEO: ${anomalyThresholds.minAeoScoreThreshold} pkt`,
             accent: 'text-blue-600 dark:text-sky-400',
+            beam: 'linear-gradient(90deg, #3b82f6 0%, #7c3aed 100%)',
+            glow: 'rgba(124, 58, 237, 0.36)',
           },
           {
             title: 'Łączny Zasięg (Organiczny + Social)',
             value: (kpiSummary.totalOrganic + kpiSummary.totalSocial).toLocaleString('pl-PL'),
             sub: `Org: ${kpiSummary.totalOrganic.toLocaleString('pl-PL')} · Social: ${kpiSummary.totalSocial.toLocaleString('pl-PL')}`,
             accent: 'text-emerald-600 dark:text-emerald-400',
+            beam: 'linear-gradient(90deg, #10b981 0%, #06b6d4 100%)',
+            glow: 'rgba(16, 185, 129, 0.36)',
           },
           {
             title: 'Siła Wskazująca Modelu Online',
             value: `${kpiSummary.avgPred}/100`,
             sub: `Dopasowanie R²=${modelOutput.modelR2Fit} · Wygaszone: ${modelOutput.attenuatedStaleCount}`,
             accent: 'text-amber-600 dark:text-amber-400',
+            beam: 'linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff1e56 100%)',
+            glow: 'rgba(236, 72, 153, 0.36)',
           },
         ].map((kpi) => (
           <motion.div
             key={kpi.title}
             variants={syncCardVariants}
             transition={syncTransition}
-            className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5"
+            className="relative overflow-hidden p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5"
           >
+            <div
+              className="absolute inset-x-0 top-0 h-[3px]"
+              style={{
+                background: kpi.beam,
+                boxShadow: `0 2px 12px ${kpi.glow}`,
+              }}
+            />
             <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
               {kpi.title}
             </div>
@@ -896,33 +911,39 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
         ))}
       </motion.div>
 
-      {/* Sub-Console Segmented Navigation with Shared Framer Motion layoutId */}
+      {/* Sub-Console Segmented Navigation with Shared Framer Motion layoutId & 3D Light Pill */}
       <LayoutGroup id="central-control-tabs">
-        <div className="flex items-center gap-1.5 overflow-x-auto p-1.5 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="ctrl-subtab-rail flex items-center gap-2 overflow-x-auto p-2 rounded-2xl">
           {SUB_TABS.map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
+                data-active={active ? 'true' : 'false'}
                 onClick={() => {
                   setActiveTab(tab.id);
                   setSyncWaveKey((k) => k + 1);
                 }}
-                className={`relative px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`ctrl-subtab-btn relative px-4 py-2.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'text-slate-900 dark:text-white'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'text-white'
+                    : 'text-[#31215e] hover:text-[#1b0e3e]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="activeControlSubTabBg"
                     transition={syncTransition}
-                    className="absolute inset-0 rounded-lg bg-white dark:bg-slate-800 shadow-xs border border-slate-200/80 dark:border-slate-700"
+                    className="ctrl-subtab-pill absolute inset-0"
                   />
                 )}
-                <span className="relative z-10">{tab.label}</span>
+                <span
+                  className="relative z-10"
+                  style={active ? { color: '#ffffff', textShadow: '0 1px 2px rgba(15,6,42,0.45)' } : undefined}
+                >
+                  {tab.label}
+                </span>
               </button>
             );
           })}
@@ -1438,29 +1459,53 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
                   </div>
                 </div>
 
-                <div className="space-y-2.5 pt-2">
-                  {modelOutput.weights.map((w) => (
-                    <div key={w.key} className="space-y-1">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-700 dark:text-slate-300">{w.label}</span>
-                        <span className="font-mono tabular-nums text-slate-900 dark:text-white font-semibold">
-                          {w.normalizedImpactPct.toFixed(1)}%
-                        </span>
-                      </div>
-                      <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                        <motion.div
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={syncTransition}
+                <div className="space-y-3 pt-2">
+                  {modelOutput.weights.map((w, idx) => {
+                    const barGradients = [
+                      'linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.06) 46%, rgba(0,0,0,0.20) 100%), linear-gradient(90deg, #06b6d4 0%, #3b82f6 100%)',
+                      'linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.06) 46%, rgba(0,0,0,0.20) 100%), linear-gradient(90deg, #3b82f6 0%, #7c3aed 100%)',
+                      'linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.06) 46%, rgba(0,0,0,0.20) 100%), linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%)',
+                      'linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.06) 46%, rgba(0,0,0,0.20) 100%), linear-gradient(90deg, #10b981 0%, #06b6d4 100%)',
+                      'linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.06) 46%, rgba(0,0,0,0.20) 100%), linear-gradient(90deg, #ec4899 0%, #ff1e56 100%)',
+                    ];
+                    const barGlows = [
+                      'rgba(59, 130, 246, 0.42)',
+                      'rgba(124, 58, 237, 0.42)',
+                      'rgba(236, 72, 153, 0.42)',
+                      'rgba(16, 185, 129, 0.40)',
+                      'rgba(255, 30, 86, 0.42)',
+                    ];
+                    return (
+                      <div key={w.key} className="space-y-1.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-medium text-slate-700 dark:text-slate-300">{w.label}</span>
+                          <span className="font-mono tabular-nums text-slate-900 dark:text-white font-bold">
+                            {w.normalizedImpactPct.toFixed(1)}%
+                          </span>
+                        </div>
+                        <div
+                          className="h-3 rounded-full overflow-hidden p-[2px]"
                           style={{
-                            width: `${Math.min(100, w.normalizedImpactPct * 2.2)}%`,
-                            transformOrigin: 'left',
+                            background: 'linear-gradient(180deg, rgba(206, 200, 238, 0.72) 0%, rgba(242, 239, 255, 0.9) 100%)',
+                            boxShadow: 'inset 0 2px 5px rgba(72, 42, 148, 0.22), 0 1px 0 rgba(255, 255, 255, 0.92)',
                           }}
-                          className="h-full bg-blue-600 dark:bg-sky-400"
-                        />
+                        >
+                          <motion.div
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={syncTransition}
+                            style={{
+                              width: `${Math.min(100, w.normalizedImpactPct * 2.2)}%`,
+                              transformOrigin: 'left',
+                              background: barGradients[idx % barGradients.length],
+                              boxShadow: `inset 0 1px 1.5px rgba(255,255,255,0.78), 0 3px 10px ${barGlows[idx % barGlows.length]}`,
+                            }}
+                            className="h-full rounded-full"
+                          />
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
@@ -1537,18 +1582,91 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
                   </div>
                 </div>
 
-                <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                  <div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                <div
+                  className="p-4 rounded-2xl flex items-center justify-between gap-4"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 80% 70% at 15% 0%, rgba(0, 229, 255, 0.14) 0%, rgba(124, 58, 237, 0.10) 52%, rgba(6, 11, 27, 0.96) 100%)',
+                    border: '1px solid rgba(56, 189, 248, 0.30)',
+                    boxShadow:
+                      'inset 0 1.5px 0 rgba(224,242,254,0.18), 0 16px 32px -12px rgba(28, 18, 68, 0.45)',
+                  }}
+                >
+                  <div className="space-y-1">
+                    <div className="text-xs font-semibold" style={{ color: '#e2e8f0' }}>
                       Wyznaczona Siła Wskazująca (Predykcyjna)
                     </div>
-                    <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 font-mono tabular-nums">
+                    <div className="text-xs font-mono tabular-nums" style={{ color: '#67e8f9' }}>
                       Aktywna waga świeżości danych: {simulatedPrediction.freshnessPct}%
                     </div>
+                    <div className="text-[11px]" style={{ color: '#94a3b8' }}>
+                      Symulacja online 3D · λ={forgettingLambda.toFixed(2)}
+                    </div>
                   </div>
-                  <div className="text-3xl font-bold font-mono tabular-nums text-blue-600 dark:text-sky-400">
-                    {simulatedPrediction.strength}/100
-                  </div>
+                  {(() => {
+                    const score = Math.max(0, Math.min(100, simulatedPrediction.strength));
+                    const r = 34;
+                    const c = 2 * Math.PI * r;
+                    const dash = `${((score / 100) * c).toFixed(1)} ${c.toFixed(1)}`;
+                    return (
+                      <svg viewBox="0 0 92 92" className="h-22 w-22 shrink-0 overflow-visible">
+                        <defs>
+                          <linearGradient id="simGauge3DGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#a5f3fc" />
+                            <stop offset="40%" stopColor="#00e5ff" />
+                            <stop offset="72%" stopColor="#7c3aed" />
+                            <stop offset="100%" stopColor="#ec4899" />
+                          </linearGradient>
+                          <radialGradient id="simGaugeHub" cx="35%" cy="28%" r="72%">
+                            <stop offset="0%" stopColor="#1e295b" />
+                            <stop offset="68%" stopColor="#070d24" />
+                            <stop offset="100%" stopColor="#030612" />
+                          </radialGradient>
+                        </defs>
+                        {/* Grounded cast shadow */}
+                        <circle
+                          cx="46"
+                          cy="50"
+                          r={r}
+                          fill="none"
+                          stroke="#01030b"
+                          strokeOpacity="0.82"
+                          strokeWidth="10"
+                          style={{ filter: 'blur(3px)' }}
+                        />
+                        <circle cx="46" cy="46" r="28" fill="url(#simGaugeHub)" stroke="rgba(125,211,252,0.28)" strokeWidth="1" />
+                        <g transform="rotate(-90 46 46)">
+                          <circle cx="46" cy="46" r={r} fill="none" stroke="rgba(148,163,184,0.18)" strokeWidth="9" />
+                          <circle
+                            cx="46"
+                            cy="46"
+                            r={r}
+                            fill="none"
+                            stroke="url(#simGauge3DGrad)"
+                            strokeWidth="9.5"
+                            strokeDasharray={dash}
+                            strokeLinecap="round"
+                            style={{ filter: 'drop-shadow(0 0 8px rgba(0,229,255,0.75))' }}
+                          />
+                        </g>
+                        <circle cx="46" cy="46" r={r + 4} fill="none" stroke="rgba(255,255,255,0.24)" strokeWidth="1" />
+                        <text
+                          x="46"
+                          y="45"
+                          textAnchor="middle"
+                          fill="#ffffff"
+                          fontSize="16"
+                          fontWeight="800"
+                          fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                        >
+                          {score}
+                        </text>
+                        <text x="46" y="57" textAnchor="middle" fill="#67e8f9" fontSize="8" fontWeight="700">
+                          / 100
+                        </text>
+                      </svg>
+                    );
+                  })()}
                 </div>
               </div>
             </div>
@@ -1619,40 +1737,105 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3">
-                {anomalySplits.map((split) => (
-                  <div
-                    key={split.id}
-                    className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-                        {split.title}
-                      </h3>
-                      <span className="font-mono tabular-nums text-xs font-bold text-slate-700 dark:text-slate-300">
-                        {split.items.length}
-                      </span>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3.5">
+                {anomalySplits.map((split, sIdx) => {
+                  const splitThemes = [
+                    {
+                      beam: 'linear-gradient(90deg, #ff1e56 0%, #f43f5e 100%)',
+                      badge: 'radial-gradient(circle at 30% 25%, #fecdd3 0%, #f43f5e 52%, #9f1239 100%)',
+                      glow: 'rgba(244, 63, 94, 0.42)',
+                    },
+                    {
+                      beam: 'linear-gradient(90deg, #f59e0b 0%, #ec4899 100%)',
+                      badge: 'radial-gradient(circle at 30% 25%, #fde68a 0%, #f59e0b 54%, #b45309 100%)',
+                      glow: 'rgba(245, 158, 11, 0.42)',
+                    },
+                    {
+                      beam: 'linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%)',
+                      badge: 'radial-gradient(circle at 30% 25%, #e9d5ff 0%, #8b5cf6 54%, #5b21b6 100%)',
+                      glow: 'rgba(139, 92, 246, 0.42)',
+                    },
+                    {
+                      beam: 'linear-gradient(90deg, #00e5ff 0%, #3b82f6 100%)',
+                      badge: 'radial-gradient(circle at 30% 25%, #cffafe 0%, #0ea5e9 54%, #1d4ed8 100%)',
+                      glow: 'rgba(14, 165, 233, 0.44)',
+                    },
+                    {
+                      beam: 'linear-gradient(90deg, #10b981 0%, #06b6d4 100%)',
+                      badge: 'radial-gradient(circle at 30% 25%, #a7f3d0 0%, #10b981 54%, #047857 100%)',
+                      glow: 'rgba(16, 185, 129, 0.42)',
+                    },
+                  ];
+                  const theme = splitThemes[sIdx % splitThemes.length];
+                  const sharePct =
+                    seoAssets.length > 0 ? Math.round((split.items.length / seoAssets.length) * 100) : 0;
+
+                  return (
+                    <div
+                      key={split.id}
+                      className="relative overflow-hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5"
+                    >
+                      <div
+                        className="absolute inset-x-0 top-0 h-[3px]"
+                        style={{
+                          background: theme.beam,
+                          boxShadow: `0 2px 10px ${theme.glow}`,
+                        }}
+                      />
+                      <div className="flex items-start justify-between gap-2 pt-0.5">
+                        <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                          {split.title}
+                        </h3>
+                        <span
+                          className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full px-1.5 font-mono tabular-nums text-[11px] font-extrabold"
+                          style={{
+                            background: theme.badge,
+                            color: '#ffffff',
+                            border: '1px solid rgba(255,255,255,0.68)',
+                            boxShadow: `inset 0 1.5px 2px rgba(255,255,255,0.72), 0 5px 12px -2px ${theme.glow}`,
+                          }}
+                        >
+                          {split.items.length}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        {split.description}
+                      </p>
+                      {/* 3D proportional share mini-bar */}
+                      <div
+                        className="h-2 w-full rounded-full overflow-hidden p-[1.5px]"
+                        style={{
+                          background: 'linear-gradient(180deg, rgba(206,200,238,0.65) 0%, rgba(244,242,255,0.88) 100%)',
+                          boxShadow: 'inset 0 1.5px 3px rgba(72,42,148,0.20)',
+                        }}
+                      >
+                        <div
+                          className="h-full rounded-full transition-all duration-500"
+                          style={{
+                            width: `${split.items.length > 0 ? Math.max(12, sharePct) : 0}%`,
+                            background: theme.beam,
+                            boxShadow: `0 0 8px ${theme.glow}`,
+                          }}
+                        />
+                      </div>
+                      <div className="space-y-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+                        {split.items.length === 0 ? (
+                          <div className="text-[11px] text-slate-400">Brak pozycji w tym paśmie</div>
+                        ) : (
+                          split.items.map((item) => (
+                            <div
+                              key={item.id}
+                              className="text-[11px] text-slate-700 dark:text-slate-300 truncate"
+                              title={item.title}
+                            >
+                              • {item.title}
+                            </div>
+                          ))
+                        )}
+                      </div>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                      {split.description}
-                    </p>
-                    <div className="space-y-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800">
-                      {split.items.length === 0 ? (
-                        <div className="text-[11px] text-slate-400">Brak pozycji w tym paśmie</div>
-                      ) : (
-                        split.items.map((item) => (
-                          <div
-                            key={item.id}
-                            className="text-[11px] text-slate-700 dark:text-slate-300 truncate"
-                            title={item.title}
-                          >
-                            • {item.title}
-                          </div>
-                        ))
-                      )}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </motion.div>
@@ -1668,7 +1851,14 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
             transition={syncTransition}
             className="grid grid-cols-1 xl:grid-cols-2 gap-5 items-start"
           >
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div className="relative overflow-hidden p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+              <div
+                className="absolute inset-x-0 top-0 h-[3px]"
+                style={{
+                  background: 'linear-gradient(90deg, #00e5ff 0%, #3b82f6 50%, #7c3aed 100%)',
+                  boxShadow: '0 2px 12px rgba(59, 130, 246, 0.42)',
+                }}
+              />
               <div>
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   Konfiguracja Cyklicznych Raportów PDF z Wysyłką na E-mail
@@ -1805,8 +1995,15 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
             </div>
 
             {/* Email Dispatch Receipts & RFC-5322 MIME Verification */}
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-              <div className="flex items-center justify-between">
+            <div className="relative overflow-hidden p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+              <div
+                className="absolute inset-x-0 top-0 h-[3px]"
+                style={{
+                  background: 'linear-gradient(90deg, #7c3aed 0%, #ec4899 55%, #ff1e56 100%)',
+                  boxShadow: '0 2px 12px rgba(236, 72, 153, 0.42)',
+                }}
+              />
+              <div className="flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Rejestr Wysłanych Raportów Cyklicznych i Potwierdzeń SHA-256
@@ -1815,6 +2012,21 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
                     Następne uruchomienie harmonogramu: {reportSchedule.nextRunAt.replace('T', ' ')}
                   </p>
                 </div>
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold shrink-0"
+                  style={{
+                    background: schedActive
+                      ? 'linear-gradient(135deg, #14b8a6 0%, #059669 100%)'
+                      : 'linear-gradient(135deg, #64748b 0%, #475569 100%)',
+                    color: '#ffffff',
+                    border: '1px solid rgba(255,255,255,0.65)',
+                    boxShadow: schedActive
+                      ? 'inset 0 1.5px 2px rgba(255,255,255,0.72), 0 6px 14px -4px rgba(5,150,105,0.52)'
+                      : 'inset 0 1.5px 2px rgba(255,255,255,0.45), 0 4px 10px -4px rgba(71,85,105,0.42)',
+                  }}
+                >
+                  {schedActive ? 'Harmonogram aktywny' : 'Wstrzymany'}
+                </span>
               </div>
 
               {!controlPlane || controlPlane.emailReceipts.length === 0 ? (
@@ -2057,53 +2269,132 @@ export const CentralControlPanelView: React.FC<CentralControlPanelViewProps> = (
                   </div>
                 </div>
 
-                {/* Live SVG Performance Curve */}
-                <svg
-                  viewBox="0 0 520 120"
-                  className="w-full h-28 overflow-visible"
-                  role="img"
-                  aria-label="Wykres obciążenia CPU i latencji w czasie"
+                {/* Live 3D Neon Obsidian SVG Performance Curve (CPU + Latencja p95) */}
+                <div
+                  className="rounded-2xl p-3.5 space-y-2"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 84% 72% at 18% 0%, rgba(0, 229, 255, 0.16) 0%, rgba(124, 58, 237, 0.10) 48%, rgba(236, 72, 153, 0.08) 80%, rgba(4, 7, 18, 0.96) 100%)',
+                    border: '1px solid rgba(56, 189, 248, 0.28)',
+                    boxShadow:
+                      'inset 0 1.5px 0 rgba(224,242,254,0.16), 0 18px 34px -14px rgba(0,0,0,0.72)',
+                  }}
                 >
-                  <line
-                    x1={0}
-                    x2={520}
-                    y1={105}
-                    y2={105}
-                    stroke="currentColor"
-                    className="text-slate-200 dark:text-slate-800"
-                  />
-                  {(() => {
-                    const hist = controlPlane?.telemetryHistory || [];
-                    if (hist.length < 2) return null;
-                    const step = 500 / (hist.length - 1);
-                    const cpuPts = hist
-                      .map((p, idx) => `${10 + idx * step},${105 - Math.min(95, p.cpuLoadPct)}`)
-                      .join(' ');
-                    const latPts = hist
-                      .map(
-                        (p, idx) =>
-                          `${10 + idx * step},${105 - Math.min(95, (p.p95LatencyMs / 400) * 95)}`
-                      )
-                      .join(' ');
-                    return (
-                      <>
-                        <polyline
-                          fill="none"
-                          stroke="#0EA5E9"
-                          strokeWidth="2"
-                          points={cpuPts}
-                        />
-                        <polyline
-                          fill="none"
-                          stroke="#10B981"
-                          strokeWidth="2"
-                          strokeDasharray="4 2"
-                          points={latPts}
-                        />
-                      </>
-                    );
-                  })()}
-                </svg>
+                  <svg
+                    viewBox="0 0 520 132"
+                    className="w-full h-32 overflow-visible"
+                    role="img"
+                    aria-label="Wykres 3D obciążenia CPU i latencji w czasie"
+                  >
+                    <defs>
+                      <linearGradient id="opsCpuArea3D" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="rgba(0, 229, 255, 0.52)" />
+                        <stop offset="55%" stopColor="rgba(59, 130, 246, 0.18)" />
+                        <stop offset="100%" stopColor="rgba(0, 229, 255, 0)" />
+                      </linearGradient>
+                      <linearGradient id="opsCpuLine3D" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stopColor="#a5f3fc" />
+                        <stop offset="45%" stopColor="#00e5ff" />
+                        <stop offset="100%" stopColor="#3b82f6" />
+                      </linearGradient>
+                      <linearGradient id="opsLatArea3D" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="rgba(236, 72, 153, 0.44)" />
+                        <stop offset="55%" stopColor="rgba(168, 85, 247, 0.14)" />
+                        <stop offset="100%" stopColor="rgba(236, 72, 153, 0)" />
+                      </linearGradient>
+                      <linearGradient id="opsLatLine3D" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stopColor="#fbcfe8" />
+                        <stop offset="50%" stopColor="#ec4899" />
+                        <stop offset="100%" stopColor="#ff1e56" />
+                      </linearGradient>
+                    </defs>
+
+                    {[20, 50, 80, 110].map((gy) => (
+                      <line
+                        key={gy}
+                        x1={10}
+                        x2={510}
+                        y1={gy}
+                        y2={gy}
+                        stroke={gy === 110 ? 'rgba(56,189,248,0.34)' : 'rgba(148,163,184,0.16)'}
+                        strokeDasharray={gy === 110 ? undefined : '4 5'}
+                        strokeWidth={1}
+                      />
+                    ))}
+
+                    {(() => {
+                      const hist = controlPlane?.telemetryHistory || [];
+                      if (hist.length < 2) return null;
+                      const step = 496 / (hist.length - 1);
+                      const baseY = 110;
+                      const buildSmooth = (pts: Array<[number, number]>) => {
+                        let d = `M ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+                        for (let i = 0; i < pts.length - 1; i++) {
+                          const p0 = pts[Math.max(0, i - 1)];
+                          const p1 = pts[i];
+                          const p2 = pts[i + 1];
+                          const p3 = pts[Math.min(pts.length - 1, i + 2)];
+                          const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+                          const cp1y = Math.max(12, Math.min(baseY, p1[1] + (p2[1] - p0[1]) / 6));
+                          const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+                          const cp2y = Math.max(12, Math.min(baseY, p2[1] - (p3[1] - p1[1]) / 6));
+                          d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+                        }
+                        return d;
+                      };
+
+                      const cpuCoords: Array<[number, number]> = hist.map((p, idx) => [
+                        12 + idx * step,
+                        baseY - Math.min(94, p.cpuLoadPct),
+                      ]);
+                      const latCoords: Array<[number, number]> = hist.map((p, idx) => [
+                        12 + idx * step,
+                        baseY - Math.min(94, (p.p95LatencyMs / 400) * 94),
+                      ]);
+
+                      const cpuLine = buildSmooth(cpuCoords);
+                      const cpuArea = `${cpuLine} L ${cpuCoords[cpuCoords.length - 1][0].toFixed(1)},${baseY} L ${cpuCoords[0][0].toFixed(1)},${baseY} Z`;
+                      const latLine = buildSmooth(latCoords);
+                      const latArea = `${latLine} L ${latCoords[latCoords.length - 1][0].toFixed(1)},${baseY} L ${latCoords[0][0].toFixed(1)},${baseY} Z`;
+
+                      const cpuEnd = cpuCoords[cpuCoords.length - 1];
+                      const latEnd = latCoords[latCoords.length - 1];
+
+                      return (
+                        <>
+                          {/* 3D Vertical Area Curtains */}
+                          <path d={cpuArea} fill="url(#opsCpuArea3D)" />
+                          <path d={latArea} fill="url(#opsLatArea3D)" />
+                          {/* Floating Cast Shadows */}
+                          <path d={cpuLine} transform="translate(0, 4.5)" fill="none" stroke="#01030b" strokeOpacity="0.78" strokeWidth="4.2" strokeLinecap="round" style={{ filter: 'blur(1.8px)' }} />
+                          <path d={latLine} transform="translate(0, 4.5)" fill="none" stroke="#01030b" strokeOpacity="0.78" strokeWidth="4.2" strokeLinecap="round" style={{ filter: 'blur(1.8px)' }} />
+                          {/* Luminous Sculpted Tubes */}
+                          <path d={cpuLine} fill="none" stroke="url(#opsCpuLine3D)" strokeWidth="2.8" strokeLinecap="round" style={{ filter: 'drop-shadow(0 0 8px rgba(0,229,255,0.75))' }} />
+                          <path d={latLine} fill="none" stroke="url(#opsLatLine3D)" strokeWidth="2.8" strokeLinecap="round" style={{ filter: 'drop-shadow(0 0 8px rgba(236,72,153,0.75))' }} />
+                          {/* Top White Glass Specular Filaments */}
+                          <path d={cpuLine} transform="translate(0, -0.9)" fill="none" stroke="#ffffff" strokeOpacity="0.56" strokeWidth="0.9" strokeLinecap="round" />
+                          <path d={latLine} transform="translate(0, -0.9)" fill="none" stroke="#ffffff" strokeOpacity="0.52" strokeWidth="0.9" strokeLinecap="round" />
+                          {/* Glowing 3D End-Cap Spheres */}
+                          <circle cx={cpuEnd[0]} cy={cpuEnd[1]} r="4" fill="#ffffff" stroke="#00e5ff" strokeWidth="2" style={{ filter: 'drop-shadow(0 0 8px #00e5ff)' }} />
+                          <circle cx={latEnd[0]} cy={latEnd[1]} r="4" fill="#ffffff" stroke="#ec4899" strokeWidth="2" style={{ filter: 'drop-shadow(0 0 8px #ec4899)' }} />
+                        </>
+                      );
+                    })()}
+                  </svg>
+                  <div className="flex items-center justify-between text-[11px] font-mono pt-1 border-t border-cyan-400/15">
+                    <div className="flex items-center gap-4">
+                      <span className="inline-flex items-center gap-1.5" style={{ color: '#e2e8f0' }}>
+                        <i className="w-3.5 h-2 rounded-full inline-block" style={{ background: 'linear-gradient(90deg, #00e5ff, #3b82f6)', boxShadow: '0 0 8px #00e5ff' }} />
+                        CPU (%)
+                      </span>
+                      <span className="inline-flex items-center gap-1.5" style={{ color: '#e2e8f0' }}>
+                        <i className="w-3.5 h-2 rounded-full inline-block" style={{ background: 'linear-gradient(90deg, #ec4899, #ff1e56)', boxShadow: '0 0 8px #ec4899' }} />
+                        Latencja p95 (ms)
+                      </span>
+                    </div>
+                    <span style={{ color: '#67e8f9' }}>Telemetria 3D Live</span>
+                  </div>
+                </div>
               </div>
 
               {/* Dynamic Auto-Scaler Console */}

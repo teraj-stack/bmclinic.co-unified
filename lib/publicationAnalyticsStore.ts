@@ -356,19 +356,39 @@ export function getPublicationEffectivenessSnapshot() {
   ];
 
   // Dynamicznie sprawdzamy pokrycie każdej frazy przez istniejące i nowo opublikowane artykuły MDX
+  const STOP_WORDS = new Set([
+    'oraz', 'albo', 'jaki', 'jakie', 'kiedy', 'gdzie', 'czym', 'tego', 'ktory', 'ktore',
+    'jest', 'przy', 'przez', 'przed', 'warszawa', 'warszawie', 'zabieg', 'zabiegu', 'zabiegi',
+    'leczenie', 'usuwanie', 'skory', 'skóra', 'skóry', 'bólu', 'bolu', 'bez', 'jak',
+  ]);
+  const extractStemTokens = (phrase: string): string[] =>
+    phrase
+      .toLowerCase()
+      .replace(/[^a-ząćęłńóśźż0-9\s]+/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 4 && !STOP_WORDS.has(t))
+      .map((t) => (t.length >= 7 ? t.slice(0, 6) : t.slice(0, 5)));
+
   const enrichedKeywords = allKeywords.map((kw) => {
     const rawClean = kw.rawPhrase.replace(/\s*\(powtórzone\)/i, '').trim().toLowerCase();
     const normFirst = kw.normalizedPhrase.split(/[—/]/)[0].replace(/[„”"]/g, '').trim().toLowerCase();
+    const stemTokens = extractStemTokens(rawClean);
 
     let matchedSlug = kw.coveredByArticleSlug || null;
+    if (matchedSlug && !articles.some((a) => a.slug === matchedSlug)) {
+      matchedSlug = null;
+    }
     if (!matchedSlug) {
       const found = articles.find((art) => {
         const hay = `${art.title} ${art.description} ${art.keywords.join(' ')} ${art.content}`.toLowerCase();
-        return (
-          art.keywords.some((k) => k.toLowerCase() === kw.rawPhrase.toLowerCase()) ||
-          (rawClean.length >= 4 && hay.includes(rawClean)) ||
-          (normFirst.length >= 5 && hay.includes(normFirst))
-        );
+        if (art.keywords.some((k) => k.toLowerCase() === kw.rawPhrase.toLowerCase())) return true;
+        if (rawClean.length >= 4 && hay.includes(rawClean)) return true;
+        if (normFirst.length >= 5 && hay.includes(normFirst)) return true;
+        if (stemTokens.length >= 2) {
+          const hits = stemTokens.filter((st) => hay.includes(st)).length;
+          return hits >= Math.ceil(stemTokens.length * 0.72);
+        }
+        return false;
       });
       if (found) matchedSlug = found.slug;
     }

@@ -94,50 +94,50 @@ const PATIENT_ROUTES: Record<PatientRouteId, PatientRouteMeta> = {
     id: 'route_fast_buy',
     label: 'Szlak 1: Szybki zakup i konsultacja',
     shortLabel: 'Szybki zakup (LP ↔ Sklep)',
-    color: '#f59e0b',
-    glow: 'rgba(245, 158, 11, 0.55)',
-    pillBg: 'rgba(245, 158, 11, 0.16)',
-    pillBorder: 'rgba(245, 158, 11, 0.65)',
+    color: '#00e5ff',
+    glow: 'rgba(0, 229, 255, 0.55)',
+    pillBg: 'rgba(0, 229, 255, 0.14)',
+    pillBorder: 'rgba(0, 229, 255, 0.65)',
     patientPerspective: 'Pacjent zdecydowany: przechodzi z Landing Page lub Cennika prosto do Sklepu/Koszyka po konsultację albo pakiet.',
   },
   route_education: {
     id: 'route_education',
     label: 'Szlak 2: Edukacja i zaufanie',
     shortLabel: 'Edukacja (LP → Blog → Strefa)',
-    color: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.55)',
-    pillBg: 'rgba(56, 189, 248, 0.16)',
-    pillBorder: 'rgba(56, 189, 248, 0.65)',
+    color: '#3b82f6',
+    glow: 'rgba(59, 130, 246, 0.55)',
+    pillBg: 'rgba(59, 130, 246, 0.16)',
+    pillBorder: 'rgba(59, 130, 246, 0.65)',
     patientPerspective: 'Pacjent szukający wiedzy: czyta artykuły na Blogu o objawach i metodach, a następnie wchodzi do Strefy Pacjenta.',
   },
   route_care: {
     id: 'route_care',
     label: 'Szlak 3: Opieka, przygotowanie i gojenie',
     shortLabel: 'Opieka i gojenie (Sklep ↔ Strefa → Wizyta)',
-    color: '#10b981',
-    glow: 'rgba(16, 185, 129, 0.55)',
-    pillBg: 'rgba(16, 185, 129, 0.16)',
-    pillBorder: 'rgba(16, 185, 129, 0.65)',
+    color: '#a855f7',
+    glow: 'rgba(168, 85, 247, 0.55)',
+    pillBg: 'rgba(168, 85, 247, 0.16)',
+    pillBorder: 'rgba(168, 85, 247, 0.65)',
     patientPerspective: 'Pacjent w trakcie procesu: sprawdza dokumenty przed zabiegiem, zestawy pozabiegowe, dziennik gojenia i umawia kontrolę.',
   },
   route_pricing: {
     id: 'route_pricing',
     label: 'Szlak 4: Weryfikacja kosztów',
     shortLabel: 'Weryfikacja cen (Strefa ↔ Cennik)',
-    color: '#a855f7',
-    glow: 'rgba(168, 85, 247, 0.55)',
-    pillBg: 'rgba(168, 85, 247, 0.16)',
-    pillBorder: 'rgba(168, 85, 247, 0.65)',
+    color: '#ec4899',
+    glow: 'rgba(236, 72, 153, 0.55)',
+    pillBg: 'rgba(236, 72, 153, 0.16)',
+    pillBorder: 'rgba(236, 72, 153, 0.65)',
     patientPerspective: 'Pacjent porównujący zakres i cenę: weryfikuje 26 usług w Cenniku po zapoznaniu się ze Strefą Pacjenta.',
   },
   route_booking: {
     id: 'route_booking',
     label: 'Szlak 5: Finałowa rezerwacja wizyty',
     shortLabel: 'Rezerwacja (Cennik → Wizyta)',
-    color: '#fb7185',
-    glow: 'rgba(251, 113, 133, 0.55)',
-    pillBg: 'rgba(251, 113, 133, 0.16)',
-    pillBorder: 'rgba(251, 113, 133, 0.65)',
+    color: '#ff2a5f',
+    glow: 'rgba(255, 42, 95, 0.6)',
+    pillBg: 'rgba(255, 42, 95, 0.16)',
+    pillBorder: 'rgba(255, 42, 95, 0.65)',
     patientPerspective: 'Pacjent gotowy do zapisu: po akceptacji ceny wybiera termin w kalendarzu kliniki, e-wizytę lub ZnanyLekarz.',
   },
 };
@@ -175,7 +175,7 @@ interface MindEdgeDef {
   description: string;
 }
 
-const NODE_W = 192;
+const NODE_W = 190;
 const NODE_H = 110;
 const HALF_W = NODE_W / 2;
 const HALF_H = NODE_H / 2;
@@ -186,8 +186,8 @@ const FLOW_NODES: MindNodeDef[] = [
     label: 'Landing Pages (START)',
     shortLabel: 'Landing Pages',
     role: 'START · WEJŚCIE 1',
-    x: 130,
-    y: 120,
+    x: 118,
+    y: 122,
     isStart: true,
     routes: [
       { href: '/lp', label: '/lp (Hub 4 LP)' },
@@ -204,8 +204,8 @@ const FLOW_NODES: MindNodeDef[] = [
     label: 'Blog & Artykuły Pacjenckie',
     shortLabel: 'Blog & Artykuły',
     role: 'WEJŚCIE 2 · BLOG',
-    x: 130,
-    y: 345,
+    x: 118,
+    y: 360,
     routes: [
       { href: '/blog', label: '/blog (Artykuły)' },
       { href: '/wiedza', label: '/wiedza' },
@@ -222,8 +222,8 @@ const FLOW_NODES: MindNodeDef[] = [
     label: 'Sklep CML & Koszyk',
     shortLabel: 'Sklep CML',
     role: 'ETAP 2A · SKLEP',
-    x: 470,
-    y: 120,
+    x: 472,
+    y: 122,
     routes: [
       { href: '/sklep', label: '/sklep (Katalog CML)' },
       { href: '/sklep/koszyk', label: '/sklep/koszyk' },
@@ -237,8 +237,8 @@ const FLOW_NODES: MindNodeDef[] = [
     label: 'Strefa Pacjenta & Gojenie',
     shortLabel: 'Strefa Pacjenta',
     role: 'ETAP 2B · OPIEKA',
-    x: 470,
-    y: 345,
+    x: 472,
+    y: 360,
     routes: [
       { href: '/strefa-pacjenta', label: '/strefa-pacjenta' },
       { href: '/pacjent', label: '/pacjent' },
@@ -252,8 +252,8 @@ const FLOW_NODES: MindNodeDef[] = [
     label: 'Cennik (26 usług)',
     shortLabel: 'Cenniki',
     role: 'ETAP 3 · KOSZT',
-    x: 785,
-    y: 232,
+    x: 826,
+    y: 241,
     routes: [{ href: '/cennik', label: '/cennik (26 pozycji)' }],
     uxHint: 'Punkt weryfikacji ceny: pacjenci wchodzą ze Strefy Pacjenta, a wychodzą do Rezerwacji (/rezerwacja, /e-wizyty) lub do Sklepu/Koszyka (/sklep/koszyk).',
   },
@@ -262,8 +262,8 @@ const FLOW_NODES: MindNodeDef[] = [
     label: 'Rezerwacja & ZnanyLekarz',
     shortLabel: 'Rezerwacja / Wizyta',
     role: 'ETAP 4 · KONWERSJA',
-    x: 1030,
-    y: 232,
+    x: 1164,
+    y: 241,
     routes: [
       { href: '/rezerwacja', label: '/rezerwacja' },
       { href: '/konsultacja', label: '/konsultacja' },
@@ -287,7 +287,7 @@ const FLOW_EDGES: MindEdgeDef[] = [
     category: 'lp_sklep',
     routeId: 'route_fast_buy',
     priorityHighlight: true,
-    labelOffsetY: -18,
+    labelOffsetY: -22,
     description: 'Przejścia pomiędzy Landing Page (start przepływu) a Sklepem CML i koszykiem zabiegowym.',
   },
   {
@@ -299,7 +299,7 @@ const FLOW_EDGES: MindEdgeDef[] = [
     label: 'LP → Blog',
     category: 'core',
     routeId: 'route_education',
-    labelOffsetX: -52,
+    labelOffsetX: 68,
     description: 'Pacjenci z Landing Page przechodzący na Blog po szczegółowe wyjaśnienie zabiegu przed decyzją.',
   },
   {
@@ -308,11 +308,11 @@ const FLOW_EDGES: MindEdgeDef[] = [
     to: 'strefa_pacjenta',
     fromAnchor: 'right',
     toAnchor: 'left',
-    label: 'Blog → Strefa Pacjenta',
+    label: 'Blog → Strefa',
     category: 'core',
     routeId: 'route_education',
     priorityHighlight: true,
-    labelOffsetY: 18,
+    labelOffsetY: 22,
     description: 'Realny przepływ z artykułów Bloga (/blog/[slug] → /strefa-pacjenta): przygotowanie do zabiegu i protokół gojenia.',
   },
   {
@@ -326,7 +326,7 @@ const FLOW_EDGES: MindEdgeDef[] = [
     category: 'sklep_strefa',
     routeId: 'route_care',
     priorityHighlight: true,
-    labelOffsetX: 64,
+    labelOffsetX: 74,
     description: 'Przejścia pomiędzy Sklepem (zestawy pooperacyjne i konsultacje) a Strefą Pacjenta i prowadzeniem gojenia.',
   },
   {
@@ -341,7 +341,7 @@ const FLOW_EDGES: MindEdgeDef[] = [
     routeId: 'route_pricing',
     priorityHighlight: true,
     curveBendY: 22,
-    labelOffsetY: 20,
+    labelOffsetY: 26,
     description: 'Przejścia pomiędzy Strefą Pacjenta (przygotowanie, dokumenty, gojenie) a Cennikiem 26 usług.',
   },
   {
@@ -350,11 +350,11 @@ const FLOW_EDGES: MindEdgeDef[] = [
     to: 'sklep',
     fromAnchor: 'left',
     toAnchor: 'right',
-    label: 'Cennik → Sklep/Koszyk',
+    label: 'Cennik → Koszyk',
     category: 'lp_sklep',
     routeId: 'route_fast_buy',
     curveBendY: -22,
-    labelOffsetY: -20,
+    labelOffsetY: -26,
     description: 'Realny link z /cennik do /sklep/koszyk (przedpłata konsultacji lub pakietu zabiegowego).',
   },
   {
@@ -363,11 +363,11 @@ const FLOW_EDGES: MindEdgeDef[] = [
     to: 'rezerwacja',
     fromAnchor: 'right',
     toAnchor: 'left',
-    label: 'Cennik → Rezerwacja',
+    label: 'Cennik → Wizyta',
     category: 'core',
     routeId: 'route_booking',
     priorityHighlight: true,
-    labelOffsetY: -20,
+    labelOffsetY: -24,
     description: 'Konwersja z Cennika bezpośrednio do kalendarza Rezerwacji / e-wizyt / ZnanyLekarz.',
   },
   {
@@ -376,11 +376,11 @@ const FLOW_EDGES: MindEdgeDef[] = [
     to: 'rezerwacja',
     fromAnchor: 'bottom',
     toAnchor: 'bottom',
-    label: 'Strefa → Rezerwacja',
+    label: 'Strefa → Wizyta',
     category: 'core',
     routeId: 'route_care',
-    curveBendY: 66,
-    labelOffsetY: 46,
+    curveBendY: 64,
+    labelOffsetY: 50,
     description: 'Realny link ze Strefy Pacjenta bezpośrednio do rezerwacji wizyty kontrolnej lub konsultacji.',
   },
 ];
@@ -516,9 +516,9 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
     if (!svg) return null;
     const rect = svg.getBoundingClientRect();
     if (!rect.width || !rect.height) return null;
-    const x = ((clientX - rect.left) / rect.width) * 1160;
-    const y = ((clientY - rect.top) / rect.height) * 495;
-    return [Math.max(10, Math.min(1150, x)), Math.max(10, Math.min(485, y))];
+    const x = ((clientX - rect.left) / rect.width) * 1280;
+    const y = ((clientY - rect.top) / rect.height) * 510;
+    return [Math.max(10, Math.min(1270, x)), Math.max(10, Math.min(500, y))];
   }, []);
 
   const toggleManualWeakStage = useCallback(
@@ -645,26 +645,26 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
   const strefaToCennik = getEdgeCount(FLOW_EDGES[4]);
 
   return (
-    <section className={`shop-stage-bg rounded-3xl ${compact ? 'p-4 sm:p-5' : 'p-5 sm:p-6'} text-[#f1f3f5] space-y-5`}>
+    <section className={`gsc-neon-stage rounded-3xl ${compact ? 'p-4 sm:p-5' : 'p-5 sm:p-6'} text-[#f8fafc] space-y-5`}>
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#d4af37]/20 pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-cyan-400/15 pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c667]">
-              <GitBranch className="h-3.5 w-3.5" />
-              Mapa Myśli Przepływów · Telemetria Ruchu Na Żywo
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/12 px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#67e8f9]">
+              <GitBranch className="h-3.5 w-3.5 text-[#00e5ff]" />
+              Synteza Przepływów Pacjenta · Telemetria Na Żywo
             </span>
-            <span className="shop-alu-inset rounded-full px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
+            <span className="gsc-neon-inset rounded-full px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
               {summary.totalVisits > 0
                 ? `● Aktywny ruch: ${summary.totalVisits} wejść`
                 : '● Stan startowy: 0 wejść (przed indeksacją)'}
             </span>
           </div>
           <h2 className="mt-2 font-[family-name:var(--font-fraunces)] text-xl font-semibold text-white">
-            Realne przepływy: Landing Pages → Sklep / Blog → Strefa Pacjenta → Cennik → Rezerwacja
+            Ścieżki pacjenta: Landing Pages &amp; Blog → Sklep / Strefa Pacjenta → Cennik → Rezerwacja
           </h2>
           <p className="mt-1 text-xs text-slate-300">
-            Start od Landing Pages i Bloga (z Bloga logiczne przejście do Strefy Pacjenta, bez nielogicznego skoku do Cennika). Wyraźne strzałki wskazują kierunek przepływu, a wskaźniki na węzłach pokazują rezygnacje i utratę uwagi.
+            Wizualizacja pokazuje dokładny przebieg wizyty na stronie od wejścia po zapis. Kolorowe strumienie oznaczają 5 scenariuszy pacjenta, a wskaźniki na węzłach alarmują o rezygnacjach.
           </p>
         </div>
 
@@ -672,9 +672,9 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
           type="button"
           disabled={loading}
           onClick={() => void loadTelemetry()}
-          className="shop-alu-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition disabled:opacity-50"
+          className="gsc-neon-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
         >
-          <RefreshCw className={`h-3.5 w-3.5 text-[#e7c667] ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-3.5 w-3.5 text-[#00e5ff] ${loading ? 'animate-spin' : ''}`} />
           Odśwież telemetrię
         </button>
       </div>
@@ -688,11 +688,11 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             setSelectedEdgeId('edge-lp-sklep');
             setSelectedNodeId(null);
           }}
-          className={`shop-alu-card rounded-2xl p-3.5 text-left transition cursor-pointer ${
-            filter === 'lp_sklep' ? 'ring-1 ring-[#e7c667]' : ''
+          className={`gsc-neon-card rounded-2xl p-4 text-left transition cursor-pointer ${
+            filter === 'lp_sklep' ? 'ring-1 ring-[#00e5ff]' : ''
           }`}
         >
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-[#e7c667]">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-[#00e5ff]">
             <span className="flex items-center gap-1.5 font-semibold">
               <ShoppingBag className="h-3.5 w-3.5" /> LP ↔ Sklep
             </span>
@@ -711,11 +711,11 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             setSelectedEdgeId('edge-sklep-strefa');
             setSelectedNodeId(null);
           }}
-          className={`shop-alu-card rounded-2xl p-3.5 text-left transition cursor-pointer ${
-            filter === 'sklep_strefa' ? 'ring-1 ring-[#e7c667]' : ''
+          className={`gsc-neon-card rounded-2xl p-4 text-left transition cursor-pointer ${
+            filter === 'sklep_strefa' ? 'ring-1 ring-[#a855f7]' : ''
           }`}
         >
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-[#e7c667]">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-[#c084fc]">
             <span className="flex items-center gap-1.5 font-semibold">
               <UserCheck className="h-3.5 w-3.5" /> Sklep ↔ Strefa Pacjenta
             </span>
@@ -734,11 +734,11 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             setSelectedEdgeId('edge-strefa-cennik');
             setSelectedNodeId(null);
           }}
-          className={`shop-alu-card rounded-2xl p-3.5 text-left transition cursor-pointer ${
-            filter === 'strefa_cennik' ? 'ring-1 ring-[#e7c667]' : ''
+          className={`gsc-neon-card rounded-2xl p-4 text-left transition cursor-pointer ${
+            filter === 'strefa_cennik' ? 'ring-1 ring-[#ec4899]' : ''
           }`}
         >
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-[#e7c667]">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-[#f472b6]">
             <span className="flex items-center gap-1.5 font-semibold">
               <Wallet className="h-3.5 w-3.5" /> Strefa Pacjenta ↔ Cennik
             </span>
@@ -753,11 +753,11 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
         <button
           type="button"
           onClick={() => setFilter(filter === 'dropoffs' ? 'all' : 'dropoffs')}
-          className={`shop-alu-card rounded-2xl p-3.5 text-left transition cursor-pointer ${
-            filter === 'dropoffs' ? 'ring-1 ring-rose-400' : ''
+          className={`gsc-neon-card rounded-2xl p-4 text-left transition cursor-pointer ${
+            filter === 'dropoffs' ? 'ring-1 ring-[#ff2a5f]' : ''
           }`}
         >
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-rose-300">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-[#ff5c8a]">
             <span className="flex items-center gap-1.5 font-semibold">
               <LogOut className="h-3.5 w-3.5" /> Rezygnacje &amp; Uwaga
             </span>
@@ -775,7 +775,7 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
 
       {/* Filter Pills */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="shop-alu-inset inline-flex flex-wrap rounded-xl p-1 text-xs font-semibold">
+        <div className="gsc-neon-inset inline-flex flex-wrap rounded-xl p-1 text-xs font-semibold">
           {(
             [
               ['all', 'Wszystkie przepływy'],
@@ -792,9 +792,9 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
               className={`rounded-lg px-3 py-1.5 transition cursor-pointer ${
                 filter === key
                   ? key === 'dropoffs'
-                    ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40'
-                    : 'shop-gold-cta text-[#14120d]'
-                  : 'text-slate-400 hover:text-[#e7c667]'
+                    ? 'bg-pink-500/25 text-pink-100 border border-pink-400/50'
+                    : 'gsc-neon-cta text-white'
+                  : 'text-slate-400 hover:text-cyan-200'
               }`}
             >
               {label}
@@ -804,22 +804,22 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
 
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-400" /> Ryzyko rezygnacji / spadku uwagi
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ff2a5f] shadow-[0_0_8px_#ff2a5f]" /> Ryzyko rezygnacji / spadku uwagi
           </span>
         </div>
       </div>
 
       {/* Color-Coded Patient Information Flow Routes Legend & Filter */}
-      <div className="shop-alu-inset space-y-2 rounded-2xl px-3.5 py-3 text-xs">
+      <div className="gsc-neon-inset space-y-2.5 rounded-2xl px-3.5 py-3 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-bold uppercase tracking-wider text-[#e7c667] text-[11px]">
+          <span className="font-bold uppercase tracking-wider text-[#67e8f9] text-[11px]">
             Szlaki przepływu informacji z punktu widzenia pacjenta (kliknij szlak, aby wyizolować):
           </span>
           {filter.startsWith('route_') && (
             <button
               type="button"
               onClick={() => setFilter('all')}
-              className="rounded-full border border-slate-600 px-2.5 py-0.5 text-[11px] text-slate-200 hover:border-slate-400 cursor-pointer"
+              className="rounded-full border border-cyan-400/40 px-2.5 py-0.5 text-[11px] text-cyan-200 hover:border-cyan-300 cursor-pointer"
             >
               Pokaż wszystkie szlaki
             </button>
@@ -835,19 +835,19 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                 onClick={() => setFilter(active ? 'all' : route.id)}
                 className="flex flex-col items-start gap-1 rounded-xl border px-3 py-2 text-left transition cursor-pointer"
                 style={{
-                  background: active ? route.pillBg : 'rgba(15, 23, 42, 0.55)',
-                  borderColor: active ? route.color : 'rgba(148, 163, 184, 0.25)',
-                  boxShadow: active ? `0 0 14px ${route.glow}` : undefined,
+                  background: active ? route.pillBg : 'rgba(6, 12, 30, 0.72)',
+                  borderColor: active ? route.color : 'rgba(56, 189, 248, 0.2)',
+                  boxShadow: active ? `0 0 16px ${route.glow}` : undefined,
                 }}
               >
                 <span className="inline-flex items-center gap-2 font-bold text-slate-100 text-[11px]">
                   <span
                     className="h-3 w-3 shrink-0 rounded-full ring-2 ring-white/25"
-                    style={{ backgroundColor: route.color }}
+                    style={{ backgroundColor: route.color, boxShadow: `0 0 8px ${route.color}` }}
                   />
                   {route.shortLabel}
                 </span>
-                <span className="text-[10.5px] leading-snug text-slate-300/90">
+                <span className="text-[10.5px] leading-snug text-slate-300">
                   {route.patientPerspective}
                 </span>
               </button>
@@ -857,8 +857,8 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
       </div>
 
       {/* Interactive Flow Circling & Drop-off Audit Toolbar */}
-      <div className="shop-alu-inset flex flex-wrap items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs">
-        <span className="font-bold uppercase tracking-wider text-[#9be5ee] text-[11px]">
+      <div className="gsc-neon-inset flex flex-wrap items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs">
+        <span className="font-bold uppercase tracking-wider text-[#67e8f9] text-[11px]">
           Narzędzia zaznaczania przepływów i rezygnacji:
         </span>
         <button
@@ -948,12 +948,12 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
         </span>
       </div>
 
-      {/* Interactive SVG Flow MindMap */}
-      <div className="shop-alu-card overflow-x-auto rounded-2xl p-3 sm:p-4">
+      {/* Interactive SVG Flow MindMap (Image 3 Luminous Convergence Aesthetic) */}
+      <div className="gsc-neon-card overflow-x-auto rounded-2xl p-3 sm:p-4">
         <div className="relative min-w-[880px]">
         <svg
           ref={svgRef}
-          viewBox="0 0 1160 495"
+          viewBox="0 0 1280 510"
           onPointerDown={handleSvgPointerDown}
           onPointerMove={handleSvgPointerMove}
           onPointerUp={handleSvgPointerUp}
@@ -964,35 +964,30 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
         >
           <defs>
             <filter id="mmTealShadow" x="-16%" y="-18%" width="132%" height="150%">
-              <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#021216" floodOpacity="0.72" />
+              <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#020512" floodOpacity="0.82" />
             </filter>
             <linearGradient id="mmBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#072228" />
-              <stop offset="50%" stopColor="#0B3037" />
-              <stop offset="100%" stopColor="#0f3f4c" />
+              <stop offset="0%" stopColor="#040818" />
+              <stop offset="52%" stopColor="#07112b" />
+              <stop offset="100%" stopColor="#130826" />
             </linearGradient>
-            <linearGradient id="mmGoldEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#5ec2ce" />
-              <stop offset="50%" stopColor="#b9f0f6" />
-              <stop offset="100%" stopColor="#7cd4dd" />
+            <radialGradient id="mmCenterHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.18" />
+              <stop offset="48%" stopColor="#a855f7" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#040818" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="mmNodeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#0b1738" />
+              <stop offset="100%" stopColor="#050b1f" />
             </linearGradient>
-            <linearGradient id="mmNodeBg" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0B3037" />
-              <stop offset="100%" stopColor="#134E5E" />
+            <linearGradient id="mmStartBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#0e224d" />
+              <stop offset="100%" stopColor="#061028" />
             </linearGradient>
-            <linearGradient id="mmStartBg" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#134E5E" />
-              <stop offset="100%" stopColor="#0B3037" />
+            <linearGradient id="mmScrollGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#00e5ff" />
+              <stop offset="100%" stopColor="#ec4899" />
             </linearGradient>
-            <marker id="mmArrowGoldEnd" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
-              <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#b9f0f6" />
-            </marker>
-            <marker id="mmArrowGoldStart" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
-              <path d="M 11 1.5 L 1 6 L 11 10.5 L 8.8 6 Z" fill="#7cd4dd" />
-            </marker>
-            <marker id="mmArrowSilverEnd" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
-              <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#8abec6" />
-            </marker>
             {PATIENT_ROUTE_LIST.map((route) => (
               <React.Fragment key={route.id}>
                 <marker id={`mmArrowEnd-${route.id}`} viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
@@ -1005,28 +1000,30 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             ))}
           </defs>
 
-          <rect x="4" y="4" width="1152" height="487" rx="22" fill="url(#mmBgGrad)" stroke="rgba(165,225,232,0.28)" />
+          <rect x="4" y="4" width="1272" height="502" rx="22" fill="url(#mmBgGrad)" stroke="rgba(56,189,248,0.28)" />
+          {/* Image 3 Central Luminous Convergence Aura */}
+          <ellipse cx="640" cy="248" rx="370" ry="190" fill="url(#mmCenterHalo)" />
 
           {/* Stage lane headers */}
-          <text x="130" y="34" textAnchor="middle" fill="#e7c667" fontSize="10.5" fontWeight="700" letterSpacing="1.6">
+          <text x="118" y="34" textAnchor="middle" fill="#00e5ff" fontSize="10.5" fontWeight="700" letterSpacing="1.6">
             ETAP 1 · START (LP &amp; BLOG)
           </text>
-          <text x="470" y="34" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontWeight="600" letterSpacing="1.6">
+          <text x="472" y="34" textAnchor="middle" fill="#93c5fd" fontSize="10.5" fontWeight="700" letterSpacing="1.6">
             ETAP 2 · SKLEP &amp; STREFA PACJENTA
           </text>
-          <text x="785" y="34" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontWeight="600" letterSpacing="1.6">
+          <text x="826" y="34" textAnchor="middle" fill="#f472b6" fontSize="10.5" fontWeight="700" letterSpacing="1.6">
             ETAP 3 · CENNIK (26 USŁUG)
           </text>
-          <text x="1030" y="34" textAnchor="middle" fill="#e7c667" fontSize="10.5" fontWeight="700" letterSpacing="1.6">
+          <text x="1164" y="34" textAnchor="middle" fill="#ff2a5f" fontSize="10.5" fontWeight="700" letterSpacing="1.6">
             ETAP 4 · REZERWACJA
           </text>
 
           {/* Subtle vertical lane dividers */}
-          <line x1="295" y1="48" x2="295" y2="472" stroke="rgba(212,175,55,0.08)" strokeDasharray="4 6" />
-          <line x1="630" y1="48" x2="630" y2="472" stroke="rgba(212,175,55,0.08)" strokeDasharray="4 6" />
-          <line x1="905" y1="48" x2="905" y2="472" stroke="rgba(212,175,55,0.08)" strokeDasharray="4 6" />
+          <line x1="295" y1="48" x2="295" y2="486" stroke="rgba(56,189,248,0.14)" strokeDasharray="4 6" />
+          <line x1="650" y1="48" x2="650" y2="486" stroke="rgba(168,85,247,0.16)" strokeDasharray="4 6" />
+          <line x1="995" y1="48" x2="995" y2="486" stroke="rgba(236,72,153,0.16)" strokeDasharray="4 6" />
 
-          {/* Flow MindMap Nodes (rendered first, edges connect to outer borders with clear arrowheads) */}
+          {/* Flow MindMap Nodes (crisp high-contrast glass cards) */}
           {FLOW_NODES.map((node) => {
             const st = stageMap.get(node.id);
             const visits = st?.visits ?? 0;
@@ -1037,10 +1034,12 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             const isRisk = Boolean(st?.attentionLossRisk) || isManualWeak;
             const isSelected = selectedNodeId === node.id;
             const borderStroke = isRisk
-              ? '#fb7185'
-              : isSelected || node.isStart
-                ? 'rgba(195,242,248,0.72)'
-                : 'rgba(165,225,232,0.38)';
+              ? '#ff2a5f'
+              : isSelected
+                ? '#00e5ff'
+                : node.isStart
+                  ? 'rgba(0,229,255,0.62)'
+                  : 'rgba(96,165,250,0.42)';
 
             return (
               <g
@@ -1058,15 +1057,15 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                   y="0"
                   width={NODE_W}
                   height={NODE_H}
-                  rx="36"
+                  rx="18"
                   fill={node.isStart ? 'url(#mmStartBg)' : 'url(#mmNodeBg)'}
                   stroke={borderStroke}
-                  strokeWidth={isSelected || isRisk || node.isStart ? 1.8 : 1.1}
+                  strokeWidth={isSelected || isRisk || node.isStart ? 2 : 1.3}
                   filter="url(#mmTealShadow)"
                 />
-                <line x1="34" y1="1.5" x2={NODE_W - 34} y2="1.5" stroke="rgba(210,245,250,0.24)" strokeWidth="1" />
+                <line x1="18" y1="1.5" x2={NODE_W - 18} y2="1.5" stroke="rgba(224,242,254,0.34)" strokeWidth="1.2" />
 
-                <text x="20" y="22" fill="#9ad8e0" fontSize="8" fontWeight="600" letterSpacing="1.6">
+                <text x="16" y="21" fill="#67e8f9" fontSize="8.2" fontWeight="700" letterSpacing="1.3">
                   {node.role}
                 </text>
 
@@ -1074,40 +1073,40 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                   cx={NODE_W - 16}
                   cy="17"
                   r="4.5"
-                  fill={isRisk ? '#fb7185' : visits > 0 ? '#34d399' : '#64748b'}
+                  fill={isRisk ? '#ff2a5f' : visits > 0 ? '#00e5ff' : '#475569'}
                 />
 
-                <text x="20" y="41" fill="#e8f8fa" fontSize="12" fontWeight="600" letterSpacing="0.6">
+                <text x="16" y="42" fill="#ffffff" fontSize="13" fontWeight="700">
                   {node.shortLabel}
                 </text>
 
-                <text x="20" y="58" fill="#b4dce2" fontSize="9.5">
+                <text x="16" y="59" fill="#cbd5e1" fontSize="9.8" fontWeight="500">
                   Wejścia: {visits} · Skupienie: {avgAtt}s
                 </text>
 
-                <rect x="20" y="68" width={NODE_W - 40} height="5" rx="2.5" fill="rgba(255,255,255,0.10)" />
+                <rect x="16" y="69" width={NODE_W - 32} height="5.5" rx="2.75" fill="rgba(148,163,184,0.16)" />
                 <rect
-                  x="20"
-                  y="68"
-                  width={Math.max(visits > 0 ? 8 : 0, Math.round((avgScroll / 100) * (NODE_W - 40)))}
-                  height="5"
-                  rx="2.5"
-                  fill={isRisk ? '#fb7185' : '#7cd4dd'}
+                  x="16"
+                  y="69"
+                  width={Math.max(visits > 0 ? 8 : 0, Math.round((avgScroll / 100) * (NODE_W - 32)))}
+                  height="5.5"
+                  rx="2.75"
+                  fill={isRisk ? '#ff2a5f' : 'url(#mmScrollGrad)'}
                 />
 
-                <text x="20" y="89" fill={isRisk ? '#fda4af' : '#8ec4cc'} fontSize="8.8">
+                <text x="16" y="90" fill={isRisk ? '#fda4af' : '#94a3b8'} fontSize="9">
                   {isRisk
                     ? `⚠ Rezygnacja ${dropPct}% · Scroll ${avgScroll}%`
                     : `Rezygnacje: ${dropPct}% · Scroll: ${avgScroll}%`}
                 </text>
-                <text x="20" y="101" fill="#669da6" fontSize="7.8">
-                  {node.routes.length} aktywnych tras na serwerze
+                <text x="16" y="102" fill="#64748b" fontSize="8">
+                  {node.routes.length} aktywnych tras
                 </text>
               </g>
             );
           })}
 
-          {/* Flow Transition Edges with distinct patient-route colors, arrowheads & animated direction dots */}
+          {/* Flow Transition Edges with multi-layered Image 3 luminous fibers & directional pulses */}
           {FLOW_EDGES.map((edge, idx) => {
             const fromNode = nodeById.get(edge.from)!;
             const toNode = nodeById.get(edge.to)!;
@@ -1134,8 +1133,17 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                   setSelectedNodeId(null);
                 }}
                 className="cursor-pointer"
-                opacity={isDimmed ? 0.16 : 1}
+                opacity={isDimmed ? 0.14 : 1}
               >
+                {/* Wide soft luminous neural aura */}
+                <path
+                  d={path}
+                  fill="none"
+                  stroke={routeMeta.color}
+                  strokeWidth={isHighlighted ? 8.5 : 5.5}
+                  strokeOpacity={isHighlighted ? 0.22 : 0.12}
+                  strokeLinecap="round"
+                />
                 <path
                   id={pathDomId}
                   d={path}
@@ -1145,11 +1153,11 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                   strokeLinecap="round"
                   markerEnd={`url(#mmArrowEnd-${edge.routeId})`}
                   markerStart={edge.bidirectional ? `url(#mmArrowStart-${edge.routeId})` : undefined}
-                  style={{ filter: isHighlighted ? `drop-shadow(0 0 6px ${routeMeta.glow})` : undefined }}
+                  style={{ filter: isHighlighted ? `drop-shadow(0 0 7px ${routeMeta.glow})` : undefined }}
                 />
                 {/* Animated directional pulse traveling along the exact flow direction */}
                 {!isDimmed && (
-                  <circle r={isHighlighted ? '3.8' : '2.8'} fill={routeMeta.color}>
+                  <circle r={isHighlighted ? '4.2' : '3'} fill="#ffffff" stroke={routeMeta.color} strokeWidth="1.6">
                     <animateMotion dur={`${3.2 + (idx % 3) * 0.6}s`} repeatCount="indefinite">
                       <mpath href={`#${pathDomId}`} />
                     </animateMotion>
@@ -1158,25 +1166,25 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                 {/* Wide transparent hit target */}
                 <path d={path} fill="none" stroke="transparent" strokeWidth="18" />
 
-                {/* Interactive label pill */}
+                {/* Interactive high-contrast label pill */}
                 <g transform={`translate(${midX}, ${midY})`}>
                   <rect
-                    x="-76"
+                    x="-66"
                     y="-12"
-                    width="152"
+                    width="132"
                     height="24"
                     rx="12"
-                    fill="#071d22"
+                    fill="#050b1d"
                     stroke={routeMeta.color}
-                    strokeWidth={selectedEdgeId === edge.id || (isRouteFilter && matchesFilter) ? 2.1 : 1.2}
+                    strokeWidth={selectedEdgeId === edge.id || (isRouteFilter && matchesFilter) ? 2.1 : 1.3}
                   />
-                  <circle cx="-63" cy="0" r="3.6" fill={routeMeta.color} />
+                  <circle cx="-54" cy="0" r="3.4" fill={routeMeta.color} />
                   <text
                     x="4"
-                    y="3.5"
+                    y="3.6"
                     textAnchor="middle"
-                    fill="#f1f5f9"
-                    fontSize="9.3"
+                    fill="#ffffff"
+                    fontSize="9.4"
                     fontWeight="700"
                   >
                     {edge.label} · {counts.total}
@@ -1209,8 +1217,8 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             <div
               key={pin.id}
               style={{
-                left: `${(pin.x / 1160) * 100}%`,
-                top: `${(pin.y / 495) * 100}%`,
+                left: `${(pin.x / 1280) * 100}%`,
+                top: `${(pin.y / 510) * 100}%`,
                 background: meta.bg,
                 borderColor: meta.border,
                 color: meta.text,
@@ -1294,30 +1302,30 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
       </div>
 
       {/* Interactive Inspector Panel */}
-      <div className="shop-alu-card rounded-2xl p-4 sm:p-5">
+      <div className="gsc-neon-card rounded-2xl p-4 sm:p-5">
         {selectedEdge ? (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#e7c667]" />
+                <Sparkles className="h-4 w-4 text-[#00e5ff]" />
                 <h3 className="text-sm font-semibold text-white">
-                  Przejście na mapie myśli: {selectedEdge.label}
+                  Przejście na mapie przepływów: {selectedEdge.label}
                 </h3>
               </div>
-              <span className="shop-alu-inset rounded-full px-3 py-1 font-mono text-xs text-[#e7c667]">
+              <span className="gsc-neon-inset rounded-full px-3 py-1 font-mono text-xs text-[#00e5ff]">
                 Łącznie przejść: {getEdgeCount(selectedEdge).total}
               </span>
             </div>
             <p className="text-xs text-slate-300">{selectedEdge.description}</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="shop-alu-inset rounded-xl p-3 text-xs">
+              <div className="gsc-neon-inset rounded-xl p-3 text-xs">
                 <p className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
                   Kierunek główny ({nodeById.get(selectedEdge.from)?.shortLabel} → {nodeById.get(selectedEdge.to)?.shortLabel})
                 </p>
-                <p className="mt-1 text-xl font-bold text-[#e7c667]">{getEdgeCount(selectedEdge).forward}</p>
+                <p className="mt-1 text-xl font-bold text-[#00e5ff]">{getEdgeCount(selectedEdge).forward}</p>
               </div>
               {selectedEdge.bidirectional && (
-                <div className="shop-alu-inset rounded-xl p-3 text-xs">
+                <div className="gsc-neon-inset rounded-xl p-3 text-xs">
                   <p className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
                     Kierunek powrotny ({nodeById.get(selectedEdge.to)?.shortLabel} → {nodeById.get(selectedEdge.from)?.shortLabel})
                   </p>
@@ -1330,32 +1338,32 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
           <div className="space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e7c667]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#00e5ff]">
                   Inspektor gałęzi · {selectedNode.role}
                 </p>
                 <h3 className="mt-0.5 text-base font-semibold text-white">{selectedNode.label}</h3>
                 <p className="mt-1 text-xs text-slate-300">{selectedNode.uxHint}</p>
               </div>
               <div className="flex flex-wrap gap-2 text-xs">
-                <span className="shop-alu-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5">
-                  <Eye className="h-3.5 w-3.5 text-[#e7c667]" />
+                <span className="gsc-neon-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5">
+                  <Eye className="h-3.5 w-3.5 text-[#00e5ff]" />
                   Skupienie: <strong className="text-white">{selectedNodeStats?.avgAttentionSec ?? 0}s</strong>
                 </span>
-                <span className="shop-alu-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5">
-                  <MousePointerClick className="h-3.5 w-3.5 text-[#e7c667]" />
+                <span className="gsc-neon-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5">
+                  <MousePointerClick className="h-3.5 w-3.5 text-[#ec4899]" />
                   CTR CTA: <strong className="text-white">{selectedNodeStats?.ctrPct ?? 0}%</strong>
                 </span>
-                <span className="shop-alu-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5">
-                  <LogOut className="h-3.5 w-3.5 text-rose-300" />
-                  Rezygnacje: <strong className="text-rose-200">{selectedNodeStats?.dropOffRatePct ?? 0}%</strong>
+                <span className="gsc-neon-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5">
+                  <LogOut className="h-3.5 w-3.5 text-[#ff5c8a]" />
+                  Rezygnacje: <strong className="text-pink-200">{selectedNodeStats?.dropOffRatePct ?? 0}%</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => toggleManualWeakStage(selectedNode.id)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-bold transition cursor-pointer ${
                     manualWeakStages.includes(selectedNode.id)
-                      ? 'bg-rose-500 text-white shadow-[0_0_16px_rgba(244,63,94,0.55)]'
-                      : 'border border-rose-400/40 bg-rose-500/15 text-rose-200 hover:bg-rose-500/30'
+                      ? 'bg-[#ff2a5f] text-white shadow-[0_0_16px_rgba(255,42,95,0.55)]'
+                      : 'border border-pink-400/40 bg-pink-500/15 text-pink-200 hover:bg-pink-500/30'
                   }`}
                 >
                   <AlertTriangle className="h-3.5 w-3.5" />
@@ -1367,7 +1375,7 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
             </div>
 
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-              <div className="shop-alu-inset rounded-xl p-3.5 space-y-2">
+              <div className="gsc-neon-inset rounded-xl p-3.5 space-y-2">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                   Aktywne podstrony tej gałęzi na serwerze ({selectedNode.routes.length})
                 </p>
@@ -1376,16 +1384,16 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                     <Link
                       key={r.href}
                       href={r.href}
-                      className="shop-alu-btn inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition"
+                      className="gsc-neon-btn inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition"
                     >
-                      <Compass className="h-3 w-3 text-[#e7c667]" />
+                      <Compass className="h-3 w-3 text-[#00e5ff]" />
                       {r.label}
                     </Link>
                   ))}
                 </div>
               </div>
 
-              <div className="shop-alu-inset rounded-xl p-3.5 space-y-2">
+              <div className="gsc-neon-inset rounded-xl p-3.5 space-y-2">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                   Gdzie pacjenci tracą zainteresowanie (pomijane sekcje &amp; wyjścia)
                 </p>
@@ -1394,7 +1402,7 @@ export default function PatientFlowMindMap({ compact = false }: { compact?: bool
                     {selectedNodeStats.topIgnoredSections.map((sec) => (
                       <span
                         key={sec.section}
-                        className="rounded-lg border border-rose-400/30 bg-rose-500/10 px-2.5 py-1 text-xs text-rose-200"
+                        className="rounded-lg border border-pink-400/35 bg-pink-500/12 px-2.5 py-1 text-xs text-pink-200"
                       >
                         {sec.section} · pominięto {sec.count}×
                       </span>

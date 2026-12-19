@@ -39,7 +39,7 @@ export const HOLO_SCENES: Record<'1' | '2' | '3', HoloSceneConfig> = {
     hotspots: [
       {
         id: 's1-seo-db1',
-        label: 'BAZA 1 · SEO / AEO & 44 Frazy',
+        label: 'BAZA 1 · SEO / AEO & 53 Frazy',
         subtitle: 'Analityka samokrytycznych fraz i Studio Blog AI',
         badge: 'DB-1 · LIVE',
         href: '/admin/artykuly-ai',

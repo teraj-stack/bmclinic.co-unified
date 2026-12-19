@@ -53,34 +53,45 @@ export default async function AdminSeoAnalyticsPage() {
   const revenueZl = Number((paidGrosze / 100).toFixed(2));
 
   return (
-    <div className="shop-graphite-canvas space-y-8 text-[#f1f3f5]">
-      <div className="shop-alu-card rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+    <div className="gsc-neon-canvas space-y-8 text-[#f8fafc]">
+      <div className="gsc-neon-stage relative overflow-hidden rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+          style={{
+            background: 'linear-gradient(90deg, #00e5ff 0%, #3b82f6 38%, #ec4899 75%, #ff1e56 100%)',
+          }}
+        />
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#e7c667]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#00e5ff]">
             Google Search Control · Centrum Analizy Danych BM Clinic
           </p>
           <h1 className="mt-1 font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-white">
-            Google Search Control: Drzewo Rdzenia 3D &amp; Wykresy SEO / AEO
+            Wykresy Spektrum SEO, Przepływy Pacjenta i Drzewo Rdzenia 3D
           </h1>
-          <p className="mt-1 text-sm text-slate-300">
-            Pokrycie fraz pacjentek: <strong className="text-[#e7c667]">{pubSnap.summary.weightedCoveragePct}%</strong> ({pubSnap.summary.coveredCount}/{pubSnap.summary.totalKeywords}) · Odsłony artykułów: <strong className="text-white">{pubSnap.summary.totalViews}</strong> · Rezerwacje z treści: <strong className="text-[#e7c667]">{pubSnap.summary.totalBookings}</strong>.
+          <p className="mt-1.5 text-sm text-slate-300">
+            Pokrycie fraz pacjentek:{' '}
+            <strong className="text-[#00e5ff]">{pubSnap.summary.weightedCoveragePct}%</strong> ({pubSnap.summary.coveredCount}/{pubSnap.summary.totalKeywords}) · Odsłony artykułów:{' '}
+            <strong className="text-white">{pubSnap.summary.totalViews}</strong> · Rezerwacje z treści:{' '}
+            <strong className="text-[#f472b6]">{pubSnap.summary.totalBookings}</strong>.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/artykuly-ai"
-            className="shop-gold-cta rounded-xl px-3.5 py-2 text-xs font-bold transition hover:brightness-105"
+            className="gsc-neon-cta rounded-xl px-4 py-2 text-xs font-bold transition"
           >
-            Artykuły AI (44 frazy) →
+            Artykuły AI ({pubSnap.summary.totalKeywords} fraz) →
           </Link>
           <Link
             href="/blog"
-            className="shop-alu-btn rounded-xl px-3.5 py-2 text-xs font-medium transition"
+            className="gsc-neon-btn rounded-xl px-3.5 py-2 text-xs font-semibold transition"
           >
             Blog &amp; Wiedza ↗
           </Link>
         </div>
       </div>
+
+      <AdminGscChartsPanel />
 
       <AdminCoreTreePanel
         liveMetrics={{
@@ -102,8 +113,6 @@ export default async function AdminSeoAnalyticsPage() {
       />
 
       <PatientFlowMindMap />
-
-      <AdminGscChartsPanel />
     </div>
   );
 }

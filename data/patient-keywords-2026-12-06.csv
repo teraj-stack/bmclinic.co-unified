@@ -1,45 +1,54 @@
-fraza,wartosc
-duże ramiona,71
-obwisłe uda,46
-wypryski,82
-odskórnik,93
-fałdy na brzuchu,92
-udach,100
-szyi,50
-opadające policzki,47
-galaretka,63
-fałdki,80
-paski,74
-sztywne nogi,71
-suche nogi,49
-brzydkie nogi,70
-blizny,91
-grube uda,78
-tłuste plecy,67
-stare szyje,67
-grube nogi,77
-wiotka skóra,72
-brzydka skóra,66
-cienka skóra,70
-gruba skóra,73
-stara skóra,60
-pomy na twarzy,86
-rozszerzone pory na twarzy,77
-przebarwienia na twarzy,82
-ulamy brzuch,100
-ulame nogi,100
-pryszcze na nogach,71
-meczynka na twarzy,71
-widoczne żyły na nogach,87
-żylaki,91
-widoczne żyły na twarzy,67
-opuchnięte nogi,97
-wory pod oczami,52
-duże brody,72
-złe oczy,100
-skóra na brzuchu,58
-stare twarze,40
-boczki,35
-boczki (powtórzone),92
-redukcja zmarszczek,65
-dajki i nidyki,82
+fraza,wartosc,klaster,ton
+proktolog warszawa bez bólu,100,proktologia-jelita,potoczna-objawowa
+czy badanie u proktologa boli i czy trzeba robić lewatywę,96,proktologia-jelita,potoczna-objawowa
+laserowe leczenie hemoroidów lhp warszawa,100,proktologia-jelita,proceduralna
+świeża krew na papierze i silny ból przy wypróżnianiu,99,proktologia-jelita,potoczna-objawowa
+przetoka okołoodbytnicza objawy leczenie laserowe filac,97,proktologia-jelita,proceduralna
+usuwanie fałdów okołoodbytniczych plastyka odbytu laserem,92,proktologia-jelita,proceduralna
+hemoroidy u kierowcy zawodowego szybki zabieg warszawa,98,proktologia-jelita,proceduralna
+silny ból i krwawienie przy siedzeniu za kierownicą proktolog,96,proktologia-jelita,potoczna-objawowa
+ile dni po laserowym zabiegu hemoroidów powrót do pracy,95,proktologia-jelita,proceduralna
+skąd się biorą przewlekłe zaparcia mechanizm i leczenie,94,proktologia-jelita,potoczna-objawowa
+mikrobiom jelitowy i maślan jak odbudować zdrową florę,93,proktologia-jelita,potoczna-objawowa
+szczelina odbytu ból piekący po wypróżnieniu leczenie warszawa,97,proktologia-jelita,potoczna-objawowa
+usg doppler żył kończyn dolnych warszawa,99,flebologia-nogi,proceduralna
+laserowe leczenie żylaków evlt warszawa,99,flebologia-nogi,proceduralna
+usuwanie pajączków na nogach metodą clacs warszawa,97,flebologia-nogi,proceduralna
+opuchnięte i ciężkie nogi wieczorem przyczyny,96,flebologia-nogi,potoczna-objawowa
+widoczne pajączki i żylaki na nogach jak usunąć,94,flebologia-nogi,potoczna-objawowa
+jak dobrać pończochy uciskowe na żylaki pomiary nogi,91,flebologia-nogi,proceduralna
+pajączki i żylaki przed ślubem lub latem kiedy zrobić zabieg,93,flebologia-nogi,samokrytyczna
+ciężkie obrzmiałe nogi w pracy stojącej badania żył,90,flebologia-nogi,potoczna-objawowa
+jak przygotować się do zabiegu zamykania naczynek na nogach,88,flebologia-nogi,proceduralna
+uczucie ciężkości i skurcze łydek w nocy czy to żylaki,89,flebologia-nogi,potoczna-objawowa
+zakrzepica żył głębokich objawy w łydce kiedy pilne usg doppler,95,flebologia-nogi,potoczna-objawowa
+pilne nacięcie ropnia i zastrzału chirurg warszawa,99,blizny-chirurgia,proceduralna
+bolesny zapalony kaszak pod skórą pilne usunięcie warszawa,98,blizny-chirurgia,potoczna-objawowa
+usuwanie kaszaka i tłuszczaka z torebką chirurg warszawa,96,blizny-chirurgia,proceduralna
+wrastający paznokieć nie mogę chodzić laserowa ablacja macierzy,99,blizny-chirurgia,potoczna-objawowa
+dermatoskopia i chirurgiczne usuwanie znamion w jednej wizycie,95,blizny-chirurgia,proceduralna
+leczenie ran trudno gojących się i owrzodzeń chirurg warszawa,94,blizny-chirurgia,proceduralna
+leczenie rany oparzeniowej jak uniknąć blizn i przykurczów,91,blizny-chirurgia,potoczna-objawowa
+chirurgia jednego dnia mycie rany i zdjęcie szwów po zabiegu,89,blizny-chirurgia,proceduralna
+laserowe usuwanie blizn potrądzikowych i pooperacyjnych warszawa,95,blizny-chirurgia,proceduralna
+blizny po cesarskim cięciu i operacji wygładzanie laserem frakcyjnym,90,blizny-chirurgia,potoczna-objawowa
+naturalne odmładzanie twarzy bez efektu sztuczności warszawa,97,twarz-skora-msc,samokrytyczna
+zabiegi laserowe a słońce kiedy najlepiej wykonać i przeciwwskazania,92,twarz-skora-msc,proceduralna
+zmęczona ziemista skóra i rozszerzone pory od czego zacząć,91,twarz-skora-msc,samokrytyczna
+przebarwienia posłoneczne i melasma na twarzy jak usunąć laserem,96,twarz-skora-msc,potoczna-objawowa
+popękane naczynka na twarzy i rumień zamykanie laserem warszawa,96,twarz-skora-msc,potoczna-objawowa
+trądzik różowaty i nawracające zaczerwienienie policzków laser,93,twarz-skora-msc,potoczna-objawowa
+opadający owal twarzy i policzki hifu czy radiofrekwencja mikroigłowa,95,twarz-skora-msc,potoczna-objawowa
+wiotka skóra twarzy i utrata jędrności biostymulacja bez wypełniaczy,92,twarz-skora-msc,potoczna-objawowa
+opadające powieki i worki pod oczami bez operacji warszawa,91,twarz-skora-msc,potoczna-objawowa
+odmładzanie szyi i dekoltu wiotka skóra i zmarszczki poprzeczne,89,twarz-skora-msc,potoczna-objawowa
+podwójny podbródek i rozmyta linia żuchwy jak ujędrnić bez skalpela,88,twarz-skora-msc,samokrytyczna
+komputerowa diagnostyka skóry twarzy 3d przed zabiegiem warszawa,94,twarz-skora-msc,proceduralna
+zabiegi na twarz przed ważnym wydarzeniem ślubem lub wystąpieniem,94,twarz-skora-msc,samokrytyczna
+wiotki brzuch po ciąży i luźna skóra jak ujędrnić bez operacji,94,sylwetka-cialo,samokrytyczna
+modelowanie sylwetki i oporne boczki renasculpt warszawa,91,sylwetka-cialo,proceduralna
+utrata jędrności skóry na udach i cellulit ujędrnianie lekarskie,88,sylwetka-cialo,samokrytyczna
+usuwanie rozstępów na brzuchu i udach laser frakcyjny czy rf,91,sylwetka-cialo,proceduralna
+wiotka skóra ramion pelikany jak ujędrnić zabiegowo,85,sylwetka-cialo,samokrytyczna
+zapalenie mieszków włosowych po goleniu nóg depilacja laserowa,89,sylwetka-cialo,potoczna-objawowa
+zabiegi na ciało przed wakacjami plan ujędrniania bez skalpela,87,sylwetka-cialo,samokrytyczna
