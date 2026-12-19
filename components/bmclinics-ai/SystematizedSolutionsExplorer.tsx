@@ -441,8 +441,9 @@ export default function SystematizedSolutionsExplorer({ initialConcernSlug }: Pr
               <button
                 key={item.slug}
                 type="button"
+                data-bm-no-3d="1"
                 onClick={() => setActiveSlug(item.slug)}
-                className={`group shop-alu-card rounded-2xl p-4 text-left flex flex-col justify-between gap-3 min-h-[336px] transition cursor-pointer ${
+                className={`group shop-alu-card rounded-2xl p-4 text-left flex flex-col justify-between gap-3 min-h-[336px] transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
                   active
                     ? 'ring-2 ring-[#e7c667] -translate-y-0.5'
                     : 'opacity-90 hover:opacity-100 hover:-translate-y-0.5'

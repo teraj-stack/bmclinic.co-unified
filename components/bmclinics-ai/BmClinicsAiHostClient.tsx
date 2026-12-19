@@ -74,6 +74,16 @@ export default function BmClinicsAiHostClient({ initialRoute = '/' }: BmClinicsA
           main {
             padding-top: 12px !important;
           }
+          img[class*="group-hover:scale"],
+          img[class*="hover:scale"],
+          [class*="group-hover:scale"],
+          [class*="hover:scale"] {
+            will-change: transform, scale;
+            backface-visibility: hidden;
+            transition-property: transform, scale, translate, rotate, filter !important;
+            transition-duration: 1350ms, 1350ms, 1350ms, 1350ms, 260ms !important;
+            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), ease !important;
+          }
         `;
         doc.head.appendChild(st);
       }

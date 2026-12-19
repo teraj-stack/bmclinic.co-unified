@@ -442,8 +442,8 @@
     } catch (e) {}
   }
 
-  var BTN_SELECTOR = 'button:not(#bmHapticWidget *), a[href]:not(#bmHapticWidget *), [role="button"]:not(#bmHapticWidget *), [role="tab"]:not(#bmHapticWidget *), summary:not(#bmHapticWidget *), .nav-item, .gallery-nav-btn, .specialty-card-link, .hero-gallery-btn, .ghost-action, .story-branch, .chir-glow-pill, .chir-glass-btn, .prok-glow-pill, .prok-glass-btn, .flebo-pill-btn,.flebo-pay-cta, .btn-gold, .btn-navy, .deposit-sheen-btn, .symptom-choice, .flebo-mcml-btn, .chir-pill-cta, .flebo-pill-cta, .primary-cta, .consent-all, .bm-time-slot, [data-bm-haptic]';
-  var BTN_ACTIVE_SELECTOR = 'button:not(#bmHapticWidget *):not(:disabled):active, a[href]:not(#bmHapticWidget *):active, [role="button"]:not(#bmHapticWidget *):active, .nav-item:active, .gallery-nav-btn:active, .specialty-card-link:active, .hero-gallery-btn:active, .ghost-action:active, .story-branch:active, .chir-glow-pill:active, .chir-glass-btn:active, .prok-glow-pill:active, .prok-glass-btn:active, .flebo-pill-btn:active,.flebo-pay-cta:active, .btn-gold:active, .btn-navy:active, .deposit-sheen-btn:active, .symptom-choice:active, .flebo-mcml-btn:active, .chir-pill-cta:active, .flebo-pill-cta:active, .primary-cta:active, .consent-all:active, .bm-time-slot:active, [data-bm-haptic]:active';
+  var BTN_SELECTOR = 'button:not(#bmHapticWidget *):not([data-bm-no-3d]):not(.bm-lp-kafel):not(.group), a[href]:not(#bmHapticWidget *):not([data-bm-no-3d]):not(.group), [role="button"]:not(#bmHapticWidget *):not([data-bm-no-3d]):not(.specialty-card):not(.group), [role="tab"]:not(#bmHapticWidget *), summary:not(#bmHapticWidget *), .nav-item, .gallery-nav-btn, .specialty-card-link, .hero-gallery-btn, .ghost-action, .story-branch, .chir-glow-pill, .chir-glass-btn, .prok-glow-pill, .prok-glass-btn, .flebo-pill-btn,.flebo-pay-cta, .btn-gold, .btn-navy, .deposit-sheen-btn, .symptom-choice, .flebo-mcml-btn, .chir-pill-cta, .flebo-pill-cta, .primary-cta, .consent-all, .bm-time-slot, [data-bm-haptic]';
+  var BTN_ACTIVE_SELECTOR = 'button:not(#bmHapticWidget *):not([data-bm-no-3d]):not(.bm-lp-kafel):not(.group):not(:disabled):active, a[href]:not(#bmHapticWidget *):not([data-bm-no-3d]):not(.group):active, [role="button"]:not(#bmHapticWidget *):not([data-bm-no-3d]):not(.specialty-card):not(.group):active, .nav-item:active, .gallery-nav-btn:active, .specialty-card-link:active, .hero-gallery-btn:active, .ghost-action:active, .story-branch:active, .chir-glow-pill:active, .chir-glass-btn:active, .prok-glow-pill:active, .prok-glass-btn:active, .flebo-pill-btn:active,.flebo-pay-cta:active, .btn-gold:active, .btn-navy:active, .deposit-sheen-btn:active, .symptom-choice:active, .flebo-mcml-btn:active, .chir-pill-cta:active, .flebo-pill-cta:active, .primary-cta:active, .consent-all:active, .bm-time-slot:active, [data-bm-haptic]:active';
 
   function applyGlobalAppearanceCss(dampId) {
     var d = DAMPING[dampId || getDampId()] || DAMPING['2'];
@@ -471,7 +471,7 @@
 
     styleEl.textContent =
       BTN_SELECTOR + '{' +
-      'transition:transform 160ms cubic-bezier(0.22,1,0.36,1),filter 160ms ease,background-color ' + dur + ',border-color ' + dur + ',box-shadow ' + dur + ',opacity ' + dur + '!important;' +
+      'transition:transform 160ms cubic-bezier(0.22,1,0.36,1),translate 160ms cubic-bezier(0.22,1,0.36,1),scale 160ms cubic-bezier(0.22,1,0.36,1),filter 160ms ease,background-color ' + dur + ',border-color ' + dur + ',box-shadow ' + dur + ',opacity ' + dur + '!important;' +
       '}' +
       BTN_ACTIVE_SELECTOR + '{' +
       'transform:translateY(1.5px) scale(0.985)!important;transition-duration:55ms!important;' +

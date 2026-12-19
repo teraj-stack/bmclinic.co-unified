@@ -726,10 +726,10 @@ export default function MedycynaEstetycznaOfflineLanding() {
           text-align: center;
           color: inherit;
           width: 100%;
-          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+          transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.65s ease, border-color 0.45s ease;
         }
         .bm-lp-kafel:hover {
-          transform: translateY(-3px);
+          transform: translateY(-2px);
           box-shadow: 0 22px 42px -20px rgba(0, 0, 0, 0.65);
           border-color: var(--accent-lt);
         }
@@ -1100,6 +1100,7 @@ export default function MedycynaEstetycznaOfflineLanding() {
                     <button
                       key={tile.num}
                       type="button"
+                      data-bm-no-3d="1"
                       className="bm-lp-kafel"
                       data-selected={isSelected ? 'true' : 'false'}
                       onClick={() => handleSelectTile(tile)}

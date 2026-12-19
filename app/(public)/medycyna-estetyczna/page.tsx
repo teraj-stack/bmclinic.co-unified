@@ -358,7 +358,8 @@ export default function MedycynaEstetycznaPage() {
               <Link
                 key={area.href}
                 href={area.href}
-                className="group flex flex-col justify-between gap-3 rounded-none border border-[#e4dacb] bg-white p-4 text-left transition duration-300 hover:-translate-y-1 hover:border-[#9f825e] hover:bg-[#fcfaf6] hover:shadow-[0_20px_38px_-24px_rgba(29,27,24,0.38)]"
+                data-bm-no-3d="1"
+                className="group flex flex-col justify-between gap-3 rounded-none border border-[#e4dacb] bg-white p-4 text-left transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#9f825e] hover:bg-[#fcfaf6] hover:shadow-[0_20px_38px_-24px_rgba(29,27,24,0.38)]"
               >
                 <div className="flex items-start gap-3.5">
                   <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-none border border-[#d6c4ac] bg-[#f7f2ea] p-0">
@@ -454,7 +455,8 @@ export default function MedycynaEstetycznaPage() {
               href="/estetyka/zimna-plazma-he-tech.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-start justify-between gap-4 rounded-none border border-[#e4dacb] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#9f825e] hover:shadow-[0_20px_38px_-24px_rgba(29,27,24,0.35)]"
+              data-bm-no-3d="1"
+              className="group flex items-start justify-between gap-4 rounded-none border border-[#e4dacb] bg-white p-5 transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#9f825e] hover:shadow-[0_20px_38px_-24px_rgba(29,27,24,0.35)]"
             >
               <div className="flex items-start gap-4">
                 <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-none border border-[#d6c4ac] bg-[#f7f2ea] p-0">
@@ -484,7 +486,8 @@ export default function MedycynaEstetycznaPage() {
               href="/estetyka/bm-clinic-medycyna-estetyczna-offline.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-start justify-between gap-4 rounded-none border border-[#e4dacb] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#9f825e] hover:shadow-[0_20px_38px_-24px_rgba(29,27,24,0.35)]"
+              data-bm-no-3d="1"
+              className="group flex items-start justify-between gap-4 rounded-none border border-[#e4dacb] bg-white p-5 transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#9f825e] hover:shadow-[0_20px_38px_-24px_rgba(29,27,24,0.35)]"
             >
               <div className="flex items-start gap-4">
                 <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-none border border-[#d6c4ac] bg-[#f7f2ea] p-0">

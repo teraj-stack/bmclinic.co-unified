@@ -3413,19 +3413,26 @@ header a[href="#umow-konsultacje"]:not([data-bm-plain]) {
   }
 }
 
-/* Globalne spowolnienie powiększenia wszystkich miniatur (1:1 ze stroną główną i Drzewem Myśli) */
+/* Globalne spowolnienie powiększenia wszystkich miniatur i ikon (Tailwind v4 używa osobnej właściwości CSS `scale`) */
 img[class*="group-hover:scale"],
-img[class*="hover:scale"] {
-  will-change: transform;
+img[class*="hover:scale"],
+svg[class*="group-hover:scale"],
+svg[class*="hover:scale"],
+.bm-lp-kafel .bm-lp-icon-img {
+  will-change: transform, scale;
   backface-visibility: hidden;
-  transition-property: transform, filter !important;
-  transition-duration: 1350ms, 180ms !important;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease !important;
+  transition-property: transform, scale, translate, rotate, filter !important;
+  transition-duration: 1350ms, 1350ms, 1350ms, 1350ms, 260ms !important;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), ease !important;
 }
 @media (prefers-reduced-motion: reduce) {
   img[class*="group-hover:scale"],
-  img[class*="hover:scale"] {
+  img[class*="hover:scale"],
+  svg[class*="group-hover:scale"],
+  svg[class*="hover:scale"],
+  .bm-lp-kafel .bm-lp-icon-img {
     transition: none !important;
     transform: none !important;
+    scale: 1 !important;
   }
 }
