@@ -1,9 +1,22 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import type { EditorialArticleItem } from '@/lib/publicationAnalyticsStore';
 import type { KeywordToneType, PatientKeywordEntry } from '@/lib/patientKeywordsDataset';
+
+const SeoGalaxyWebGL3D = dynamic(
+  () => import('@/components/admin/SeoGalaxyWebGL3D'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="gsc-neon-card flex h-[420px] items-center justify-center rounded-3xl text-xs font-mono text-cyan-200/80">
+        Inicjalizacja Galaktyki 53 Fraz SEO/AEO 3D WebGL2...
+      </div>
+    ),
+  }
+);
 
 type EnrichedKeyword = PatientKeywordEntry & { isCovered: boolean };
 
@@ -555,6 +568,19 @@ export function AdminEffectivenessAndArticlesClient({
         <strong>Gotowość AEO (0–100)</strong> sprawdza strukturę ważną dla Google i silników AI (tytuł, opis meta, nagłówki H2/H3, listy, pytania FAQ, głębia ≥550 słów, CTA).{' '}
         <strong>Pokrycie fraz</strong> dotyczy wyłącznie naszej lokalnej listy {snapshot.summary.totalKeywords} zapytań pacjentów — rzeczywisty udział w rynku wyszukiwań sprawdza się w Google Search Console / Semrush.
       </div>
+
+      {/* Etap 1B: Interaktywna Galaktyka 3D 53 Fraz SEO/AEO i 5 Klastrów (WebGL2) */}
+      <SeoGalaxyWebGL3D
+        keywords={snapshot.keywords}
+        clusterStats={snapshot.clusterStats}
+        onSelectGapPhrase={(phrase) => {
+          setSelectedPhrases((prev) => Array.from(new Set([phrase, ...prev])));
+          setStatusBanner({
+            tone: 'ok',
+            text: `Wybrano z Galaktyki 3D frazę do generatora AI: „${phrase}”.`,
+          });
+        }}
+      />
 
       {/* 1B. KARTA ZEWNĘTRZNEGO AUDYTU LIVE (GOOGLE PAGESPEED + GOOGLE SUGGEST + STATUS SEMRUSH/GSC) */}
       <section className="glass-card p-5 space-y-4 border border-sky-400/25">

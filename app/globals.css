@@ -3562,9 +3562,9 @@ body:has(.gsc-neon-canvas) {
     0 4px 10px -3px rgba(0, 0, 0, 0.92) !important;
 }
 
-/* Sculpted 3D domed glass bevel + studio play of light + grounded cast shadow for ALL buttons & action pills in Admin SEO/AEO panels */
-.admin-crisp-shell :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not([data-no-3d-btn]):not(:disabled),
-.gsc-neon-canvas :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not([data-no-3d-btn]):not(:disabled) {
+/* Sculpted 3D domed glass bevel + studio play of light + grounded cast shadow for ALL buttons & action pills in Admin SEO/AEO panels (preserves brushed-gold & explicit gradient CTAs) */
+.admin-crisp-shell :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not(.shop-gold-cta):not(.btn-gold):not([class*="bg-gradient"]):not([data-no-3d-btn]):not(:disabled),
+.gsc-neon-canvas :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not(.shop-gold-cta):not(.btn-gold):not([class*="bg-gradient"]):not([data-no-3d-btn]):not(:disabled) {
   background-image:
     radial-gradient(ellipse 70% 48% at 24% 8%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 64%),
     linear-gradient(
@@ -3582,8 +3582,8 @@ body:has(.gsc-neon-canvas) {
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease, color 220ms ease, background-color 220ms ease, filter 220ms ease;
 }
 
-.admin-crisp-shell :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not([data-no-3d-btn]):not(:disabled):hover,
-.gsc-neon-canvas :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not([data-no-3d-btn]):not(:disabled):hover {
+.admin-crisp-shell :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not(.shop-gold-cta):not(.btn-gold):not([class*="bg-gradient"]):not([data-no-3d-btn]):not(:disabled):hover,
+.gsc-neon-canvas :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not(.shop-gold-cta):not(.btn-gold):not([class*="bg-gradient"]):not([data-no-3d-btn]):not(:disabled):hover {
   filter: brightness(1.09);
   transform: translateY(-2px);
   box-shadow:
@@ -3593,10 +3593,25 @@ body:has(.gsc-neon-canvas) {
     0 6px 20px -5px rgba(0, 229, 255, 0.44) !important;
 }
 
-.admin-crisp-shell :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not([data-no-3d-btn]):not(:disabled):active,
-.gsc-neon-canvas :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not([data-no-3d-btn]):not(:disabled):active {
+.admin-crisp-shell :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not(.shop-gold-cta):not(.btn-gold):not([class*="bg-gradient"]):not([data-no-3d-btn]):not(:disabled):active,
+.gsc-neon-canvas :is(button, a[class*="rounded-"]):not(.gsc-neon-cta):not(.gsc-neon-btn):not(.shop-gold-cta):not(.btn-gold):not([class*="bg-gradient"]):not([data-no-3d-btn]):not(:disabled):active {
   transform: translateY(1.5px);
   box-shadow:
     inset 0 2.5px 6px rgba(0, 0, 0, 0.76),
     0 3px 8px -3px rgba(0, 0, 0, 0.92) !important;
+}
+
+/* Preserve high-contrast 3D brushed-gold CTAs inside Admin shell */
+.admin-crisp-shell :is(.shop-gold-cta, .btn-gold) {
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 252, 232, 0.78),
+    inset 0 -2.5px 4px rgba(102, 74, 24, 0.48),
+    0 12px 24px -5px rgba(0, 0, 0, 0.88),
+    0 6px 18px -4px rgba(212, 175, 55, 0.44) !important;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 220ms ease;
+}
+
+.admin-crisp-shell :is(.shop-gold-cta, .btn-gold):hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -19,6 +20,18 @@ import {
 } from '@/lib/googleAdsConfig';
 import { trackGoogleAdsConversion } from '@/components/analytics/GoogleAdsTagAndConsent';
 import SocialCampaigns12Panel from '@/components/admin/SocialCampaigns12Panel';
+
+const ConversionFunnelWebGL3D = dynamic(
+  () => import('@/components/admin/ConversionFunnelWebGL3D'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="gsc-neon-card flex h-[420px] items-center justify-center rounded-3xl text-xs font-mono text-cyan-200/80">
+        Inicjalizacja Kaskady Konwersji 3D WebGL2...
+      </div>
+    ),
+  }
+);
 
 interface BaseStat {
   specialty: string;
@@ -155,6 +168,9 @@ export default function AdminGoogleAdsPage() {
             </p>
           </div>
         </section>
+
+        {/* Etap 1: Interaktywna Kaskada Konwersji Pacjentów 3D (WebGL2 + GLSL) */}
+        <ConversionFunnelWebGL3D stats={stats} />
 
         {simResult && (
           <div className="rounded-2xl border border-emerald-400/50 bg-emerald-950/60 px-5 py-3.5 text-xs sm:text-sm font-semibold text-emerald-200 flex items-center gap-2.5">

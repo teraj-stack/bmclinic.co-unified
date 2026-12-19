@@ -1,10 +1,13 @@
 import { prisma } from '@/lib/prisma';
 import { getCmsState } from '@/lib/cmsStore';
+import { getClinicalBomState } from '@/lib/clinicalBomStore';
+import OrdersFinancial3DClient from '@/components/admin/OrdersFinancial3DClient';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminOrdersPage() {
   const cms = getCmsState();
+  const bomState = getClinicalBomState();
   let orders: {
     id: string;
     createdAt: Date;
@@ -36,9 +39,21 @@ export default async function AdminOrdersPage() {
     }
   }
 
+  const paidRevenuePln = Math.round(
+    orders
+      .filter((o) => o.status === 'PAID')
+      .reduce((sum, o) => sum + o.amountGrosze, 0) / 100
+  );
+
   return (
-    <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Zamówienia ({orders.length})</h1>
+    <div className="space-y-6">
+      <OrdersFinancial3DClient
+        bomState={bomState}
+        ordersRevenuePln={paidRevenuePln}
+        ordersCount={orders.length}
+      />
+      <div className="space-y-4">
+        <h1 className="text-xl font-semibold">Zamówienia ({orders.length})</h1>
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b" style={{ borderColor: 'var(--border-color)' }}>
@@ -61,6 +76,7 @@ export default async function AdminOrdersPage() {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

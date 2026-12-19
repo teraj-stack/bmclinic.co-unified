@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import {
   Activity,
   AlertTriangle,
@@ -13,6 +14,18 @@ import {
   Zap,
 } from 'lucide-react';
 import type { ClinicalBomState } from '@/lib/clinicalBomStore';
+
+const FinancialBomForecastWebGL3D = dynamic(
+  () => import('@/components/admin/FinancialBomForecastWebGL3D'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="gsc-neon-card flex h-[430px] items-center justify-center rounded-3xl text-xs font-mono text-cyan-200/80">
+        Inicjalizacja Krajobrazu Finansowego i Magazynu BOM 3D WebGL2...
+      </div>
+    ),
+  }
+);
 
 interface Props {
   initialState: ClinicalBomState;
@@ -84,7 +97,10 @@ export default function ClinicalBomPanel({ initialState }: Props) {
   }
 
   return (
-    <section className="mx-auto mb-8 max-w-7xl px-4 pt-6 sm:px-6">
+    <section className="mx-auto mb-8 max-w-7xl px-4 pt-6 sm:px-6 space-y-6">
+      {/* Etap 3: Interaktywny Krajobraz Finansowy & Magazyn BOM 3D (WebGL2 + GLSL) */}
+      <FinancialBomForecastWebGL3D bomState={state} />
+
       <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
           <div>

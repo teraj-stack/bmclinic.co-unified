@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import type {
   CarePhoneFollowUp,
@@ -10,6 +11,18 @@ import type {
   WoundHygieneLogRecord,
   WoundPhotoEntryRecord,
 } from '@/lib/healingCareStore';
+
+const HealingOutcomesWebGL3D = dynamic(
+  () => import('@/components/admin/HealingOutcomesWebGL3D'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="gsc-neon-card flex h-[420px] items-center justify-center rounded-3xl text-xs font-mono text-emerald-200/80">
+        Inicjalizacja Radaru 3D „Bezpieczne gojenie” WebGL2...
+      </div>
+    ),
+  }
+);
 
 function getSpecialtyVisualBadge(specialty: CareSpecialtyKey, distressed = false): {
   icon: string;
@@ -257,6 +270,14 @@ export default function AdminHealingCareClient({
           </Link>
         </div>
       </div>
+
+      {/* Etap 2: Interaktywny Radar 3D Aplikacji „Bezpieczne gojenie” i Krzywych Gojenia */}
+      <HealingOutcomesWebGL3D
+        journeys={journeys}
+        checkIns={checkIns}
+        woundPhotos={woundPhotos}
+        onSelectSpecialty={(spec) => setSpecFilter(spec)}
+      />
 
       {milenkaPwaOpen && (
         <div

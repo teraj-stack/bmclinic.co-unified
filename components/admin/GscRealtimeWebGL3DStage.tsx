@@ -695,31 +695,53 @@ export default function GscRealtimeWebGL3DStage({
     });
     resizeObserver.observe(container);
 
-    // Offscreen + Tab-Hidden Auto-Pause (0% idle CPU/GPU when scrolled away)
+    // True Offscreen + Tab-Hidden Auto-Pause (cancels requestAnimationFrame completely)
     let isVisible = true;
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { threshold: 0.05 }
-    );
-    io.observe(container);
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dummy = new THREE.Object3D();
-
     let rafId = 0;
     let lastTime = performance.now();
     let frameCount = 0;
     let fpsAccumulator = 0;
     let lastRaycastAt = 0;
 
-    const animate = (now: number) => {
-      rafId = window.requestAnimationFrame(animate);
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dummy = new THREE.Object3D();
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (!rafId && isVisible && !document.hidden) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(animate);
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && !document.hidden) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(container);
+
+    const onVisibility = () => {
+      if (document.hidden) stopLoop();
+      else if (isVisible) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    function animate(now: number) {
       if (!isVisible || document.hidden) {
-        lastTime = now;
+        rafId = 0;
         return;
       }
+      rafId = window.requestAnimationFrame(animate);
 
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
@@ -877,12 +899,13 @@ export default function GscRealtimeWebGL3DStage({
       }
 
       renderer.render(scene, camera);
-    };
+    }
 
-    rafId = window.requestAnimationFrame(animate);
+    startLoop();
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
+      document.removeEventListener('visibilitychange', onVisibility);
       io.disconnect();
       resizeObserver.disconnect();
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
