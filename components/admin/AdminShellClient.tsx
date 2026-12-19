@@ -49,14 +49,28 @@ export default function AdminShellClient({ children }: { children: ReactNode }) 
         }
         html body .admin-crisp-shell .metal-chrome-edge,
         html[data-bm-skin] body .admin-crisp-shell .metal-chrome-edge {
-          background: #172233 !important;
+          background-color: #172233 !important;
+          background-image:
+            radial-gradient(ellipse 68% 45% at 24% 8%, rgba(224, 242, 254, 0.34) 0%, rgba(255, 255, 255, 0) 64%),
+            linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(125, 211, 252, 0.08) 42%, rgba(6, 12, 30, 0.24) 55%, rgba(1, 3, 12, 0.56) 100%) !important;
           color: #f8fafc !important;
-          border: 1px solid rgba(255, 255, 255, 0.2) !important;
+          border: 1px solid rgba(125, 211, 252, 0.32) !important;
+          border-bottom: 2px solid rgba(0, 0, 0, 0.78) !important;
+          box-shadow:
+            inset 0 1.5px 1px rgba(224, 242, 254, 0.45),
+            inset 0 -2.5px 4px rgba(0, 0, 0, 0.66),
+            0 11px 22px -5px rgba(0, 0, 0, 0.92),
+            0 4px 10px -2px rgba(0, 0, 0, 0.74) !important;
         }
         html body .admin-crisp-shell .metal-chrome-edge:hover,
         html[data-bm-skin] body .admin-crisp-shell .metal-chrome-edge:hover {
-          background: #213148 !important;
-          border-color: rgba(56, 189, 248, 0.55) !important;
+          background-color: #213148 !important;
+          border-color: rgba(56, 189, 248, 0.68) !important;
+          box-shadow:
+            inset 0 1.8px 1.5px rgba(224, 242, 254, 0.62),
+            inset 0 -2.5px 4px rgba(0, 0, 0, 0.54),
+            0 16px 28px -5px rgba(0, 0, 0, 0.96),
+            0 6px 20px -5px rgba(0, 229, 255, 0.42) !important;
         }
       `}</style>
 

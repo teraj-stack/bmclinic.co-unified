@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   RefreshCw,
@@ -15,6 +16,7 @@ import {
   CalendarCheck2,
   BarChart3,
   Activity,
+  Box,
 } from 'lucide-react';
 import { GeminiTriggerButton } from '@/components/ai/GeminiPanelAssistant';
 import GscIsometric3DChart from '@/components/admin/GscIsometric3DChart';
@@ -24,6 +26,18 @@ import {
   subscribeGeminiAction,
   unregisterGeminiPanelContext,
 } from '@/lib/geminiPanelBus';
+
+const GscRealtimeWebGL3DStage = dynamic(
+  () => import('@/components/admin/GscRealtimeWebGL3DStage'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="gsc-neon-card flex h-[480px] w-full items-center justify-center rounded-3xl p-6 text-xs font-mono text-cyan-200/80">
+        Inicjalizacja sceny WebGL2 (Three.js + GLSL Shaders)...
+      </div>
+    ),
+  }
+);
 
 interface DailyPoint {
   date: string;
@@ -217,6 +231,7 @@ export default function AdminGscChartsPanel() {
   const [loading, setLoading] = useState(true);
   const [metric, setMetric] = useState<'clicks' | 'impressions' | 'ctrPct' | 'position'>('impressions');
   const [trendMode, setTrendMode] = useState<'spectrum' | 'area'>('spectrum');
+  const [stage3dMode, setStage3dMode] = useState<'webgl' | 'iso' | 'both'>('webgl');
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [hoveredBubbleIdx, setHoveredBubbleIdx] = useState<number | null>(null);
   const [excludedQueries, setExcludedQueries] = useState<string[]>([]);
@@ -725,17 +740,64 @@ export default function AdminGscChartsPanel() {
         ))}
       </div>
 
-      {/* Flagship 3D Isometric Oblique Telemetry Cockpit (Image 1 Angled Glass Deck) */}
-      <GscIsometric3DChart
-        dailyTrend={active.dailyTrend}
-        topQueries={active.topQueries}
-        devicesBySpecialty={active.devicesBySpecialty}
-        totalClicks={active.totalClicks}
-        totalImpressions={active.totalImpressions}
-        avgCtrPct={active.avgCtrPct}
-        avgPosition={active.avgPosition}
-        confirmedVisits28d={zlSummary?.last28dConfirmed ?? 0}
-      />
+      {/* 3D Visualization Mode Switcher: Real-Time WebGL2 Three.js + GLSL vs Isometric 2.5D Cockpit */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-200">
+            <Box className="h-4 w-4 text-[#00e5ff]" />
+            <span>Tryb wizualizacji 3D Google Search Control</span>
+          </div>
+          <div className="gsc-neon-inset inline-flex rounded-xl p-1 text-xs font-semibold">
+            {(
+              [
+                { id: 'webgl', label: 'Scena 3D WebGL2 (Three.js + GLSL)' },
+                { id: 'iso', label: 'Kokpit 2.5D SVG' },
+                { id: 'both', label: 'Oba widoki' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                data-bm-no-3d="1"
+                onClick={() => setStage3dMode(opt.id)}
+                className={`rounded-lg px-3 py-1.5 transition cursor-pointer ${
+                  stage3dMode === opt.id
+                    ? 'gsc-neon-cta text-white'
+                    : 'text-slate-400 hover:text-cyan-200'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {(stage3dMode === 'webgl' || stage3dMode === 'both') && (
+          <GscRealtimeWebGL3DStage
+            dailyTrend={active.dailyTrend}
+            topQueries={active.topQueries}
+            devicesBySpecialty={active.devicesBySpecialty}
+            totalClicks={active.totalClicks}
+            totalImpressions={active.totalImpressions}
+            avgCtrPct={active.avgCtrPct}
+            avgPosition={active.avgPosition}
+            confirmedVisits28d={zlSummary?.last28dConfirmed ?? 0}
+          />
+        )}
+
+        {(stage3dMode === 'iso' || stage3dMode === 'both') && (
+          <GscIsometric3DChart
+            dailyTrend={active.dailyTrend}
+            topQueries={active.topQueries}
+            devicesBySpecialty={active.devicesBySpecialty}
+            totalClicks={active.totalClicks}
+            totalImpressions={active.totalImpressions}
+            avgCtrPct={active.avgCtrPct}
+            avgPosition={active.avgPosition}
+            confirmedVisits28d={zlSummary?.last28dConfirmed ?? 0}
+          />
+        )}
+      </div>
 
       {/* Chart 1: 28-Day Neon Spectrum Histogram + Trend Curve (Signature Image 1 Chart) */}
       <div className="gsc-neon-card rounded-2xl p-4 sm:p-6">
