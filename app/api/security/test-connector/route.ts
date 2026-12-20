@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isSafeExternalUrl } from '@/lib/securityConnectorHelpers';
+import { isSafeExternalUrlWithDns } from '@/lib/securityConnectorHelpers';
+import { denyUnauthorized } from '@/lib/authGuard';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+  if (denied) return denied;
+
   try {
     const body = (await req.json().catch(() => ({}))) as {
       scannerEndpointUrl?: string;
@@ -44,7 +48,7 @@ export async function POST(req: NextRequest) {
 
     if (body.scannerEndpointUrl && body.scannerEndpointUrl.trim()) {
       const trimmedUrl = body.scannerEndpointUrl.trim();
-      if (!isSafeExternalUrl(trimmedUrl)) {
+      if (!(await isSafeExternalUrlWithDns(trimmedUrl))) {
         return NextResponse.json(
           { error: 'Podany adres URL konektora jest nieprawidłowy lub wskazuje na zablokowaną sieć lokalną.' },
           { status: 400 }
@@ -63,6 +67,7 @@ export async function POST(req: NextRequest) {
         const customResp = await fetch(trimmedUrl, {
           method: 'POST',
           headers,
+          redirect: 'error',
           body: JSON.stringify({ event: 'connector_ping', timestamp: new Date().toISOString() }),
           signal: AbortSignal.timeout(5000),
           cache: 'no-store',

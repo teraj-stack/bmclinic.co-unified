@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { denyUnauthorized } from '@/lib/authGuard';
 import {
   buildCompleteFrontendBundle,
   readProjects,
@@ -36,6 +37,8 @@ interface CreateProjectPayload {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
   try {
     const body = (await req.json()) as CreateProjectPayload;
     const safety = assertSuperagentSafePayload({
@@ -251,6 +254,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
   const id = req.nextUrl.searchParams.get('id');
   if (!id) {
     return NextResponse.json({ ok: false, error: 'Brak parametru id.' }, { status: 400 });

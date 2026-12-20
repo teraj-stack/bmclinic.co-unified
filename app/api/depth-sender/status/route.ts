@@ -1,15 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { denyUnauthorized } from '@/lib/authGuard';
 import { getDepthSenderHub } from '@/lib/depthSenderHub';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function GET() {
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+  if (denied) return denied;
   const hub = getDepthSenderHub();
-  return NextResponse.json(hub.getStatus());
+  return NextResponse.json(hub.getStatus(), { headers: { 'Cache-Control': 'no-store' } });
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+  if (denied) return denied;
   try {
     const body = await req.json();
     const hub = getDepthSenderHub();

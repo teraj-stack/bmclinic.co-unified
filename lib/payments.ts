@@ -76,6 +76,9 @@ export interface WebhookPayload {
 }
 
 export function verifyWebhookSign(payload: WebhookPayload): boolean {
+  if (!CRC || typeof payload?.sign !== 'string' || !payload.sign) {
+    return false;
+  }
   const expected = crypto
     .createHash('sha384')
     .update(
@@ -93,7 +96,9 @@ export function verifyWebhookSign(payload: WebhookPayload): boolean {
       })
     )
     .digest('hex');
-  return expected === payload.sign;
+  const a = Buffer.from(expected, 'utf8');
+  const b = Buffer.from(payload.sign, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
 export async function verifyTransaction(sessionId: string, amountGrosze: number, orderId: number) {

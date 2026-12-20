@@ -3,9 +3,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   callGeminiJson,
   extractDependenciesForOSV,
-  isSafeExternalUrl,
+  isSafeExternalUrlWithDns,
   queryOSVMalwareAndVulns,
 } from '@/lib/securityConnectorHelpers';
+import { denyUnauthorized } from '@/lib/authGuard';
 
 export const dynamic = 'force-dynamic';
 
@@ -103,6 +104,9 @@ function runStaticScanAndRemediate(code: string) {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+  if (denied) return denied;
+
   try {
     const body = (await req.json().catch(() => null)) as {
       fileName?: string;
@@ -141,7 +145,7 @@ export async function POST(req: NextRequest) {
 
     if (body?.scannerEndpointUrl && body.scannerEndpointUrl.trim()) {
       const targetUrl = body.scannerEndpointUrl.trim();
-      if (isSafeExternalUrl(targetUrl)) {
+      if (await isSafeExternalUrlWithDns(targetUrl)) {
         try {
           const headers: Record<string, string> = {
             'Content-Type': 'application/json',
@@ -153,6 +157,7 @@ export async function POST(req: NextRequest) {
           const extResp = await fetch(targetUrl, {
             method: 'POST',
             headers,
+            redirect: 'error',
             body: JSON.stringify({
               event: 'code_malware_scan',
               fileName,

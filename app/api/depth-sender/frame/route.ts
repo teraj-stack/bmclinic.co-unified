@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { denyUnauthorized } from '@/lib/authGuard';
 import {
   extractDepthGridBinary,
   extractPackedPointCloudBinary,
@@ -12,6 +13,8 @@ export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function GET(req: NextRequest) {
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+  if (denied) return denied;
   const { searchParams } = new URL(req.url);
   const sessionId = searchParams.get('session') || 'live';
   const frameIndex = Number(searchParams.get('frame') || 0);

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { callGeminiJson } from '@/lib/securityConnectorHelpers';
+import { denyUnauthorized } from '@/lib/authGuard';
 
 export const dynamic = 'force-dynamic';
 
@@ -128,6 +129,9 @@ function buildDeterministicAudit(projectName: string, currentIsoTime: string, ta
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+  if (denied) return denied;
+
   try {
     const body = (await req.json().catch(() => null)) as {
       projectName?: string;

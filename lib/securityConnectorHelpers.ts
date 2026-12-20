@@ -1,3 +1,6 @@
+import dns from 'node:dns/promises';
+import net from 'node:net';
+
 export interface ExtractedDep {
   name: string;
   ecosystem: 'npm' | 'PyPI';
@@ -13,28 +16,113 @@ export interface OSVFindingItem {
   isMalwareAdvisory: boolean;
 }
 
+export function isPrivateOrReservedIp(rawIp: string): boolean {
+  const ip = rawIp.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  if (!ip) return true;
+  if (ip === '::' || ip === '::1') return true;
+
+  if (ip.startsWith('::ffff:')) {
+    const v4Part = ip.slice(7);
+    if (net.isIPv4(v4Part)) return isPrivateOrReservedIp(v4Part);
+    return true;
+  }
+
+  if (net.isIPv6(ip)) {
+    return (
+      /^fe[89ab][0-9a-f]:/i.test(ip) ||
+      /^f[cd][0-9a-f]{2}:/i.test(ip) ||
+      /^ff[0-9a-f]{2}:/i.test(ip) ||
+      /^0*:0*:0*:0*:0*:0*:0*:[01]$/i.test(ip) ||
+      ip.startsWith('2001:db8:')
+    );
+  }
+
+  if (net.isIPv4(ip)) {
+    const parts = ip.split('.').map(Number);
+    if (parts.length !== 4 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) {
+      return true;
+    }
+    const [a, b] = parts;
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    if (a >= 224) return true;
+    return false;
+  }
+
+  return true;
+}
+
 export function isSafeExternalUrl(rawUrl: string): boolean {
   try {
     const parsed = new URL(rawUrl);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
-    const host = parsed.hostname.toLowerCase();
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
     if (
+      !host ||
       host === 'localhost' ||
-      host === '127.0.0.1' ||
-      host === '::1' ||
-      host === '0.0.0.0' ||
+      host.endsWith('.localhost') ||
       host.endsWith('.local') ||
-      host.startsWith('10.') ||
-      host.startsWith('192.168.') ||
-      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
-      host.startsWith('169.254.')
+      host.endsWith('.internal') ||
+      host.endsWith('.home.arpa')
     ) {
       return false;
+    }
+    if (net.isIP(host) !== 0) {
+      return !isPrivateOrReservedIp(host);
     }
     return true;
   } catch {
     return false;
   }
+}
+
+export async function isSafeExternalUrlWithDns(rawUrl: string): Promise<boolean> {
+  if (!isSafeExternalUrl(rawUrl)) return false;
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    if (net.isIP(host) !== 0) {
+      return !isPrivateOrReservedIp(host);
+    }
+    const records = await dns.lookup(host, { all: true, verbatim: true });
+    if (!records || records.length === 0) return false;
+    return records.every((r) => !isPrivateOrReservedIp(r.address));
+  } catch {
+    return false;
+  }
+}
+
+export async function safeExternalFetch(
+  rawUrl: string,
+  init: RequestInit & { maxRedirects?: number } = {}
+): Promise<Response> {
+  const maxRedirects = init.maxRedirects ?? 3;
+  let currentUrl = rawUrl;
+  for (let hop = 0; hop <= maxRedirects; hop++) {
+    if (!(await isSafeExternalUrlWithDns(currentUrl))) {
+      throw new Error('Zablokowano żądanie do prywatnego lub niedozwolonego adresu.');
+    }
+    const { maxRedirects: _omit, ...restInit } = init;
+    void _omit;
+    const resp = await fetch(currentUrl, {
+      ...restInit,
+      redirect: 'manual',
+    });
+    if (resp.status >= 300 && resp.status < 400) {
+      const loc = resp.headers.get('location');
+      if (!loc || hop === maxRedirects) {
+        throw new Error('Zablokowano niedozwolone przekierowanie HTTP.');
+      }
+      currentUrl = new URL(loc, currentUrl).toString();
+      continue;
+    }
+    return resp;
+  }
+  throw new Error('Przekroczono limit przekierowań.');
 }
 
 export function extractDependenciesForOSV(fileName: string, sourceCode: string): ExtractedDep[] {
@@ -121,10 +209,13 @@ export async function callGeminiJson(prompt: string, systemInstruction: string):
   if (!apiKey) return null;
   const model = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const resp = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemInstruction }] },
         contents: [{ role: 'user', parts: [{ text: prompt }] }],

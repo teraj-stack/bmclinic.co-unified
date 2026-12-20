@@ -131,7 +131,30 @@ export async function middleware(req: NextRequest) {
     }
   }
 
+  const isAdminPath = pathname === '/admin' || pathname.startsWith('/admin/');
+  const isDoctorPath = pathname === '/lekarz' || pathname.startsWith('/lekarz/');
+  const isPatientPath = pathname === '/pacjent' || pathname.startsWith('/pacjent/');
+
+  if (isAdminPath || isDoctorPath || isPatientPath) {
+    const localAdminDev = isLocalAdminDevRequest(req);
+    const token = localAdminDev ? null : await getToken({ req, secret: AUTH_SECRET });
+
+    if (isAdminPath && !localAdminDev && token?.role !== 'ADMIN') {
+      return NextResponse.redirect(new URL('/logowanie', req.url));
+    }
+    if (isDoctorPath && !localAdminDev && !['DOCTOR', 'ADMIN'].includes(token?.role as string)) {
+      return NextResponse.redirect(new URL('/logowanie', req.url));
+    }
+    if (isPatientPath) {
+      const patientCookieOk = token || localAdminDev ? true : await hasValidPatientCookie(req);
+      if (!patientCookieOk) {
+        return NextResponse.redirect(new URL('/strefa-pacjenta', req.url));
+      }
+    }
+  }
+
   // 100% Native apps consolidated directly inside bmclinic.co-unified (zero external port dependencies!)
+  // Uwaga bezpieczeństwa: sprawdzenie ról dla /admin/* i /lekarz/* wykonuje się POWYŻEJ, przed przepisaniem ścieżek.
   const nativePublicApps: Record<string, string> = {
     '/vault': '/vault/index.html',
     '/vault/': '/vault/index.html',
@@ -180,28 +203,6 @@ export async function middleware(req: NextRequest) {
   if (pathname.startsWith('/dla-pacjenta/') || pathname.startsWith('/leczenie/')) {
     const q = req.nextUrl.search ? req.nextUrl.search : '?strefa=pacjent';
     return NextResponse.redirect(new URL('/mcml' + pathname + q, req.url));
-  }
-
-  const isAdminPath = pathname === '/admin' || pathname.startsWith('/admin/');
-  const isDoctorPath = pathname === '/lekarz' || pathname.startsWith('/lekarz/');
-  const isPatientPath = pathname === '/pacjent' || pathname.startsWith('/pacjent/');
-
-  if (isAdminPath || isDoctorPath || isPatientPath) {
-    const localAdminDev = isLocalAdminDevRequest(req);
-    const token = localAdminDev ? null : await getToken({ req, secret: AUTH_SECRET });
-
-    if (isAdminPath && !localAdminDev && token?.role !== 'ADMIN') {
-      return NextResponse.redirect(new URL('/logowanie', req.url));
-    }
-    if (isDoctorPath && !localAdminDev && !['DOCTOR', 'ADMIN'].includes(token?.role as string)) {
-      return NextResponse.redirect(new URL('/logowanie', req.url));
-    }
-    if (isPatientPath) {
-      const patientCookieOk = token || localAdminDev ? true : await hasValidPatientCookie(req);
-      if (!patientCookieOk) {
-        return NextResponse.redirect(new URL('/strefa-pacjenta', req.url));
-      }
-    }
   }
 
   const res = NextResponse.next();

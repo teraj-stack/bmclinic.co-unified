@@ -85,25 +85,9 @@ export default function WoundCarePhotoModule({
   );
   const [history, setHistory] = useState<WoundPhotoEntryRecord[]>([]);
 
-  useEffect(() => {
-    let active = true;
-    fetch('/api/healing-care', { cache: 'no-store' })
-      .then((r) => r.json())
-      .then((data) => {
-        if (!active || !data?.ok || !Array.isArray(data.woundPhotos)) return;
-        setHistory(data.woundPhotos as WoundPhotoEntryRecord[]);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const visibleHistory = displayName.trim()
-    ? history.filter(
-        (h) => h.patientName.toLowerCase() === displayName.trim().toLowerCase()
-      )
-    : history.slice(0, 4);
+  // RODO: nie pobieramy nigdy cudzych zdjęć ani historii innych pacjentów z serwera.
+  // Widoczne są wyłącznie zgłoszenia wysłane w bieżącej sesji przeglądarki użytkownika.
+  const visibleHistory = history;
 
   const handlePhotoSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setPhotoError(null);
@@ -154,8 +138,13 @@ export default function WoundCarePhotoModule({
               'Zdjęcie i obserwacja rany dotarły do lekarza prowadzącego w BM Clinic (odpowiedź w 2–3 h).'
           ),
         });
-        if (Array.isArray(data.snapshot?.woundPhotos)) {
-          setHistory(data.snapshot.woundPhotos);
+        if (data.entry && typeof data.entry === 'object') {
+          const submittedEntry: WoundPhotoEntryRecord = {
+            ...(data.entry as WoundPhotoEntryRecord),
+            phone: phone.trim(),
+            photoDataUrl,
+          };
+          setHistory((prev) => [submittedEntry, ...prev].slice(0, 10));
         }
         setPhotoDataUrl('');
         setPatientNote('');

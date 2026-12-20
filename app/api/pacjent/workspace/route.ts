@@ -141,6 +141,7 @@ export async function PATCH(req: NextRequest) {
       const res = NextResponse.json({ ok: true, patient: nextSession, account: updated });
       res.cookies.set(PATIENT_COOKIE_NAME, signPatientSession(nextSession), {
         httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
         path: '/',
         maxAge: 60 * 60 * 24 * 30,

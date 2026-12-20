@@ -1,23 +1,8 @@
 import { denyUnauthorized } from '@/lib/authGuard';
-
-function isBlockedHost(hostname: string): boolean {
-  const h = hostname.toLowerCase().replace(/^\[|\]$/g, '');
-  return (
-    h === 'localhost' ||
-    h === '0.0.0.0' ||
-    h === '::1' ||
-    h.endsWith('.local') ||
-    h.endsWith('.internal') ||
-    h.startsWith('127.') ||
-    h.startsWith('10.') ||
-    h.startsWith('169.254.') ||
-    h.startsWith('192.168.') ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
-    /^f[cd][0-9a-f]{2}:/i.test(h) ||
-    /^fe80:/i.test(h)
-  );
-}
+import { isSafeExternalUrlWithDns, safeExternalFetch } from '@/lib/securityConnectorHelpers';
 import { NextRequest, NextResponse } from 'next/server';
+
+const MAX_PROXY_IMAGE_BYTES = 15 * 1024 * 1024;
 
 async function fetchBestCandidate(rawUrl: string): Promise<Response | null> {
   const headers = {
@@ -49,9 +34,9 @@ async function fetchBestCandidate(rawUrl: string): Promise<Response | null> {
   for (const url of candidates) {
     try {
       const parsed = new URL(url);
-      const res = await fetch(parsed.toString(), {
-        redirect: 'follow',
+      const res = await safeExternalFetch(parsed.toString(), {
         headers: { ...headers, Referer: `${parsed.origin}/` },
+        signal: AbortSignal.timeout(12000),
       });
       if (res.ok && (res.headers.get('content-type') || '').startsWith('image/')) {
         return res;
@@ -71,15 +56,22 @@ export async function GET(req: NextRequest) {
   try {
     const normalized = /^https?:\/\//i.test(rawUrl.trim()) ? rawUrl.trim() : `https://${rawUrl.trim()}`;
     const parsed = new URL(normalized);
-    if (!['http:', 'https:'].includes(parsed.protocol) || isBlockedHost(parsed.hostname)) {
+    if (!(await isSafeExternalUrlWithDns(parsed.toString()))) {
       return NextResponse.json({ error: 'Niedozwolony adres docelowy' }, { status: 400 });
     }
     const upstream = await fetchBestCandidate(parsed.toString());
     if (!upstream) {
       return NextResponse.json({ error: 'Błąd pobierania obrazu' }, { status: 502 });
     }
+    const contentLen = Number(upstream.headers.get('content-length') || 0);
+    if (contentLen > MAX_PROXY_IMAGE_BYTES) {
+      return NextResponse.json({ error: 'Obraz przekracza limit 15 MB' }, { status: 413 });
+    }
     const contentType = upstream.headers.get('content-type') || 'image/jpeg';
     const buf = await upstream.arrayBuffer();
+    if (buf.byteLength > MAX_PROXY_IMAGE_BYTES) {
+      return NextResponse.json({ error: 'Obraz przekracza limit 15 MB' }, { status: 413 });
+    }
     return new NextResponse(buf, {
       status: 200,
       headers: {

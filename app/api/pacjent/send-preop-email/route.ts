@@ -2,10 +2,17 @@ import nodemailer from 'nodemailer';
 import { NextRequest, NextResponse } from 'next/server';
 import { buildPreOpProcedureEmail } from '@/lib/preOpProcedureEmails';
 import { logOutboxEmail } from '@/lib/patientAutomationStore';
+import { denyUnauthorized } from '@/lib/authGuard';
+import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
 
 export const dynamic = 'force-dynamic';
 
+const SIMPLE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     const to = String(body.to || '').trim();
@@ -14,10 +21,24 @@ export async function POST(req: NextRequest) {
     const procedureDateLabel = String(body.procedureDateLabel || '').trim();
     const customDoctorNote = String(body.customDoctorNote || '').trim();
 
-    if (!to || !to.includes('@')) {
+    if (!to || !SIMPLE_EMAIL_RE.test(to) || /[\r\n]/.test(to)) {
       return NextResponse.json(
         { ok: false, error: 'Podaj prawidłowy adres e-mail pacjenta.' },
         { status: 400 }
+      );
+    }
+
+    const safety = assertSuperagentSafePayload({
+      to,
+      patientName,
+      consentCode,
+      procedureDateLabel,
+      customDoctorNote,
+    });
+    if (!safety.allowed) {
+      return NextResponse.json(
+        { ok: false, error: safety.verdict.reasoning, cwe_codes: safety.verdict.cwe_codes },
+        { status: 403 }
       );
     }
 

@@ -34,6 +34,7 @@ function buildSessionUser(acc: PatientZoneAccount): PatientSessionUser {
 function attachPatientCookie(res: NextResponse, user: PatientSessionUser): NextResponse {
   res.cookies.set(PATIENT_COOKIE_NAME, signPatientSession(user), {
     httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
     maxAge: 60 * 60 * 24 * 30,

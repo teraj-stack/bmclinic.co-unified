@@ -1,36 +1,61 @@
 {
-  "generatedAt": "2026-11-27T16:37:34.524Z",
-  "totalFiles": 367,
+  "generatedAt": "2026-12-20T21:04:10.716Z",
+  "totalFiles": 614,
   "algorithm": "sha256",
   "files": {
+    "app/(panel)/admin/artykuly-ai/page.tsx": {
+      "sha256": "47d2bb6096eb33fabefe00a53f48029dc9196fdbbb340ab3ff6217e5de2d5ba6",
+      "bytes": 1431,
+      "mode": "644"
+    },
     "app/(panel)/admin/bezpieczenstwo/page.tsx": {
       "sha256": "83293391b975c90a6f69b8525c89efd274f83086e9fd2a326ba9c2b0888efa6e",
       "bytes": 9071,
       "mode": "644"
     },
-    "app/(panel)/admin/chronos/page.tsx": {
-      "sha256": "332347e3e04d33769d2c86a852e3de0929ea4862296b00fa9a62148476fc77ef",
-      "bytes": 254,
+    "app/(panel)/admin/google-ads/page.tsx": {
+      "sha256": "3575abbfa419b06810575ef53511b765dbe943649c61e2600dfc4675b64b4213",
+      "bytes": 12485,
+      "mode": "644"
+    },
+    "app/(panel)/admin/holo/[sceneId]/page.tsx": {
+      "sha256": "77ecaefdc0427a7d543ae127d20d1da1dca47a203c022b42002caca01fe7a142",
+      "bytes": 393,
+      "mode": "644"
+    },
+    "app/(panel)/admin/holo/page.tsx": {
+      "sha256": "c2f8be08b396c98fca8796ef342de59b7467ae71b56d1f9ba285ac331ce19912",
+      "bytes": 123,
       "mode": "644"
     },
     "app/(panel)/admin/layout.tsx": {
-      "sha256": "b0835e123718e51d03577c729fd4a0f6db502251eacdfe33f0dea4332f67618e",
-      "bytes": 1021,
+      "sha256": "53aacf9388005cbb06346663607187246384168be379d3dde8f0ca1581602871",
+      "bytes": 295,
       "mode": "644"
     },
     "app/(panel)/admin/lekarze/page.tsx": {
-      "sha256": "3f7617be47ade3fe540d8dfce0866b70e4d09d2b479ff0994654b02af08befeb",
-      "bytes": 2045,
+      "sha256": "c9ca4083050bab870cf7c6f9832354127db57acdf9a593dc3d160be45fffdd45",
+      "bytes": 3846,
       "mode": "644"
     },
     "app/(panel)/admin/magazyn/page.tsx": {
-      "sha256": "a06e70be0e1cccce287e1c0c09032e389c2220e5564821affb7696c8957615cc",
-      "bytes": 429,
+      "sha256": "55f53cc36cbb9065f4a1f922219dc39077cd5fe0e0a076b70e237cfdc1e30814",
+      "bytes": 679,
+      "mode": "644"
+    },
+    "app/(panel)/admin/opieka-gojenie/page.tsx": {
+      "sha256": "591214e71aed1c0864a924f41fd3ee2718153298ae4ef438731c29d69710772d",
+      "bytes": 994,
       "mode": "644"
     },
     "app/(panel)/admin/page.tsx": {
-      "sha256": "161275fe369cd3bca9aa6d50deed1a8af13d86dad80e3ab4d4c04f0627cc2a07",
-      "bytes": 5461,
+      "sha256": "9be8767909fe7015e27acd2b6b4e535b9c43b03f8b5a01708467caf0438aa70f",
+      "bytes": 397,
+      "mode": "644"
+    },
+    "app/(panel)/admin/seo-analityka/page.tsx": {
+      "sha256": "6adb65bae2dff4fbc7d3c4483758d88151c35fa75daf9f2c5039655947b5da0a",
+      "bytes": 4781,
       "mode": "644"
     },
     "app/(panel)/admin/uslugi/actions.ts": {
@@ -43,9 +68,19 @@
       "bytes": 3165,
       "mode": "644"
     },
+    "app/(panel)/admin/visual-sitemap/page.tsx": {
+      "sha256": "2bb842b5893a20a0b57981af2c3660b8573b00939cff3ab2e4376faa48be73d6",
+      "bytes": 481,
+      "mode": "644"
+    },
     "app/(panel)/admin/zamowienia/page.tsx": {
-      "sha256": "d4fd2516590e0a902d11a41105e0e7fa38a766873c93b7c1c227467c7d1facb4",
-      "bytes": 2265,
+      "sha256": "3e4ab285a61bc33cd71ddb4b197374a9f38fb34adbcede69c2c2733d4813d58d",
+      "bytes": 2799,
+      "mode": "644"
+    },
+    "app/(panel)/admin/znanylekarz/page.tsx": {
+      "sha256": "63a29c79b329e70bab79fab90a3c801023ca1d6773427edda15001931a29e19e",
+      "bytes": 13289,
       "mode": "644"
     },
     "app/(panel)/lekarz/actions.ts": {
@@ -53,24 +88,19 @@
       "bytes": 2118,
       "mode": "644"
     },
-    "app/(panel)/lekarz/chronos/page.tsx": {
-      "sha256": "af2e1a119f1fad590229aeb246248ce2ec0bdf61b83752b1790a807b13cb78c3",
-      "bytes": 248,
-      "mode": "644"
-    },
     "app/(panel)/lekarz/kalendarz/page.tsx": {
-      "sha256": "db96a4a44c4bb13fa76439790d3bacc3652fdbd497a225bb38fd68a9c9928f2b",
-      "bytes": 2756,
+      "sha256": "827f23168f4eeefd8a567bce2a8e17c885299266ed888193c38bd19d371f7334",
+      "bytes": 3312,
       "mode": "644"
     },
     "app/(panel)/lekarz/layout.tsx": {
-      "sha256": "9b7c4befed773b8ed3cef0ebad9e128054101b79eca688b00dde49dd3e135472",
-      "bytes": 839,
+      "sha256": "6bce66ca0aff64f1c1b7877c22492d58bbd4031c07a1837989876960b0076248",
+      "bytes": 2625,
       "mode": "644"
     },
     "app/(panel)/lekarz/page.tsx": {
-      "sha256": "d11a2e0fda3bb06c8ab6add9705401ab64efd6ddce83691125ef51a8be491c4b",
-      "bytes": 3144,
+      "sha256": "be2ee7aee8a4de7a215c0e9297c4be7b8a673a468ccbf6e17e8b9c574d8fe62c",
+      "bytes": 4187,
       "mode": "644"
     },
     "app/(panel)/lekarz/protokoly/page.tsx": {
@@ -79,33 +109,33 @@
       "mode": "644"
     },
     "app/(panel)/pacjent/actions.ts": {
-      "sha256": "ca1fb88898180fd828d8cf0aca60f95ef5de70de8c6edd51cb9445e84cff645b",
-      "bytes": 1724,
+      "sha256": "9eb038107d04ca86e002141e8c1d7c7ef81e0ac53d2781924a06b45894d393f9",
+      "bytes": 2762,
       "mode": "644"
     },
     "app/(panel)/pacjent/layout.tsx": {
-      "sha256": "4792b7b5f05144cca7ce2bc98d653593908655bfeae6a33e6e44a2a354ba06ca",
-      "bytes": 776,
+      "sha256": "5fd52e7628d1c3edeec48996e3cf72aec90a2d17b6ea5fc7f279cfe7744f89a4",
+      "bytes": 2534,
+      "mode": "644"
+    },
+    "app/(panel)/pacjent/materialy/page.tsx": {
+      "sha256": "21f0f5c82cb9ce31bbb89dccd297f404f9a2161f444afeb061f0fa0367529e9c",
+      "bytes": 664,
       "mode": "644"
     },
     "app/(panel)/pacjent/page.tsx": {
-      "sha256": "d704de601d78ee1e6af49424930c82878dd7ad65c71904083f142eb38569f787",
-      "bytes": 3121,
+      "sha256": "e4dc28d80d2bd27d60d21238a8f27fcd82af2208bf2924c2b6db97ae45d265db",
+      "bytes": 5130,
       "mode": "644"
     },
     "app/(panel)/pacjent/profil/page.tsx": {
-      "sha256": "6e0299ba5c72ce6c5405363f9cd3fb1fb34b9869af5132ec14b938e4d851da97",
-      "bytes": 1606,
+      "sha256": "8214d9b5a7e81552161da43f3e55e91287a78fccd334e2de21b19c1d5448ff5b",
+      "bytes": 2835,
       "mode": "644"
     },
     "app/(public)/agent-llm/page.tsx": {
-      "sha256": "e143141e16d11581eee23802355a0b7508f013f9275afcc24497e3683501da0e",
-      "bytes": 26611,
-      "mode": "644"
-    },
-    "app/(public)/akceleracja-gojenia/page.tsx": {
-      "sha256": "149a8a67ff39800ed7e8548cd10c0fbba033f8487dcfaeadce247d33a4da81fd",
-      "bytes": 3050,
+      "sha256": "afa3bfd27569f32e5c5a1076f014634914bd679b2e1da749e817de5831eb3178",
+      "bytes": 27623,
       "mode": "644"
     },
     "app/(public)/bezpieczenstwo-zabiegow-laserowych/page.tsx": {
@@ -114,23 +144,23 @@
       "mode": "644"
     },
     "app/(public)/blog/[slug]/page.tsx": {
-      "sha256": "d608acc628aea8f0e241664985d5944041bc551fc7765d0ed5bb8041757e0400",
-      "bytes": 1945,
+      "sha256": "9f96008463f20055a75db28be05f9511ecf89785a289a8fda3e073febfb50f3f",
+      "bytes": 10200,
       "mode": "644"
     },
     "app/(public)/blog/page.tsx": {
-      "sha256": "f7e7ccbb93cec3b88be65aecf11bcfdaf604dc067dd605d680bab3b2e3c0ebd9",
-      "bytes": 3957,
+      "sha256": "eddef29384da779e3c2a3e12847bee82526ef281069959817f456dfaa9b452a9",
+      "bytes": 5881,
       "mode": "644"
     },
     "app/(public)/bmclinics-ai/page.tsx": {
-      "sha256": "6c7a01f3de87710bf2732e0173b3e4865bf29290004940b238adac0190cf3be9",
-      "bytes": 606,
+      "sha256": "7607395e74b8c1e5906803a1468856eb0640d76067c3031bb3636d36db4f6067",
+      "bytes": 600,
       "mode": "644"
     },
     "app/(public)/bmclinics/page.tsx": {
-      "sha256": "d56993548c1bc2e3ec59668738c35879f46744a62c64f3ce72d5c6a966bc9eee",
-      "bytes": 321,
+      "sha256": "8dc60ea74fc5fa80a3023cdb646bb53225888e2b7b8898c8d85bf590a2ed8c38",
+      "bytes": 282,
       "mode": "644"
     },
     "app/(public)/bmsolutions/page.tsx": {
@@ -139,13 +169,23 @@
       "mode": "644"
     },
     "app/(public)/cennik/page.tsx": {
-      "sha256": "6ab504edb5e8f2c371b9ea5a75fab22a0ce711306fa6d710290a8bed6ccb9457",
-      "bytes": 6991,
+      "sha256": "675d31195687c09adb6f97cdd73fdb94189e131f17a901dd0eccebd79857b791",
+      "bytes": 18022,
+      "mode": "644"
+    },
+    "app/(public)/chirurgia/[slug]/page.tsx": {
+      "sha256": "c6c5cd6fdde658aff5dbaa7dae2f456bdb3588d757e0a32da5579378a1e7e075",
+      "bytes": 9482,
+      "mode": "644"
+    },
+    "app/(public)/chirurgia/page.tsx": {
+      "sha256": "d88c0e66bb491aa3b24075923b4e516b2347255ee823c3c47a88fe533808d7c1",
+      "bytes": 137,
       "mode": "644"
     },
     "app/(public)/cml/layout.tsx": {
-      "sha256": "c72d9aaff0d0a984a01e4208cb0409a68f911f4afa80ea147270c28343343529",
-      "bytes": 705,
+      "sha256": "2b2678a317878c30c94d78cf10fed85914d12bd45e8cd67e0e261e36dd13b74d",
+      "bytes": 555,
       "mode": "644"
     },
     "app/(public)/cml/route.ts": {
@@ -153,14 +193,9 @@
       "bytes": 1456,
       "mode": "644"
     },
-    "app/(public)/design-studio/page.tsx": {
-      "sha256": "946bde7a2f8305a74d114f81c28b19b19236983baf5959b354fb04ab01cb05bf",
-      "bytes": 619,
-      "mode": "644"
-    },
-    "app/(public)/desingstudio/page.tsx": {
-      "sha256": "74e8d8c2aacb40174dbc0411a5541fb191cc9d8b38118cbe08a0645981d05329",
-      "bytes": 59,
+    "app/(public)/diagnostyka-3d/page.tsx": {
+      "sha256": "6508f5fd071518d9bf1739aa73fd1cbfdf8c2ae351f6cd856edef72ed6280cc2",
+      "bytes": 431,
       "mode": "644"
     },
     "app/(public)/diagnostyka-skory-warszawa/page.tsx": {
@@ -168,14 +203,54 @@
       "bytes": 303,
       "mode": "644"
     },
+    "app/(public)/dokumenty-przed-zabiegiem/page.tsx": {
+      "sha256": "4232ecb71f3c7f943888b17a82f0843b8771040bb503fa10112eefa270913588",
+      "bytes": 667,
+      "mode": "644"
+    },
+    "app/(public)/e-wizyty/page.tsx": {
+      "sha256": "b4c7a62c239802e4d99d81a4a754fa3a1d53abfe2d337d856b3d97065355e38b",
+      "bytes": 10886,
+      "mode": "644"
+    },
     "app/(public)/faq/page.tsx": {
-      "sha256": "8d280934f3fe98490a6cc9de6df55fc93df8fe32d81776b2ba6678e8a2f38953",
-      "bytes": 4204,
+      "sha256": "942fdeced984c54e52f5e4e58faeafe54d911032f66b62e5e0ae0837cfb714c5",
+      "bytes": 1711,
+      "mode": "644"
+    },
+    "app/(public)/flebologia/[slug]/page.tsx": {
+      "sha256": "bd4da7e97b7b32f2f450a645f5de555d7700129aa9621bb85d39a285c219c6b9",
+      "bytes": 6742,
+      "mode": "644"
+    },
+    "app/(public)/flebologia/objawy/page.tsx": {
+      "sha256": "e57e9c0f9bd56533ce36e0ca0f7ff6bd9f32c6b6b2f5c4bd06c23a2c49ff354e",
+      "bytes": 520,
+      "mode": "644"
+    },
+    "app/(public)/flebologia/page.tsx": {
+      "sha256": "7f1ac9193175f41229c9252690260caf2847b931750ce9e588bea9f507d454f6",
+      "bytes": 559,
+      "mode": "644"
+    },
+    "app/(public)/flebologia/wynik-usg-doppler/page.tsx": {
+      "sha256": "3d2e72fa0291fd4182310d52bec00ed9a92f9e9008d08f7450469cfbdcfae7fc",
+      "bytes": 1762,
       "mode": "644"
     },
     "app/(public)/funkcje-offline/page.tsx": {
       "sha256": "8c74b942c4284f4afb5e50208816609fc8431c9231eba66666a5fcb184a3161d",
       "bytes": 293,
+      "mode": "644"
+    },
+    "app/(public)/ikony-telefon/page.tsx": {
+      "sha256": "eefdbb75f46c949a19f0af3e948f86fb31d97f848eb2d51532fc1e74297b184e",
+      "bytes": 6958,
+      "mode": "644"
+    },
+    "app/(public)/ikony/page.tsx": {
+      "sha256": "b44d241728711659ddd30fd7a5fd99457e5b6dce4627f569168f77aefe09040d",
+      "bytes": 1019,
       "mode": "644"
     },
     "app/(public)/klinika/page.tsx": {
@@ -189,8 +264,13 @@
       "mode": "644"
     },
     "app/(public)/kontakt/page.tsx": {
-      "sha256": "920d0d6af9d86b3201100ea8b365e2674ac4e8f71a77e6aac86d757007200181",
-      "bytes": 5237,
+      "sha256": "dadf4d0e5fa12a0e2b76b820be96b24093f99ae09efa9b4c08e08bd1e105f8b0",
+      "bytes": 7308,
+      "mode": "644"
+    },
+    "app/(public)/koszyk/[specialty]/page.tsx": {
+      "sha256": "bbef974c5bd6d6dc5f6f061b45e2a85c49b5794aca445db16be93c8962a9b08b",
+      "bytes": 1068,
       "mode": "644"
     },
     "app/(public)/laurka/page.tsx": {
@@ -204,18 +284,58 @@
       "mode": "644"
     },
     "app/(public)/lekarze/page.tsx": {
-      "sha256": "96b2613206d8adc1210962671c3f8a095faea9cf8f1ab96a72d591f26a7397fa",
-      "bytes": 307,
+      "sha256": "afab31eed62118ad2e86978df888b07b9236a084b3ce32857031fa74f475f6ea",
+      "bytes": 288,
       "mode": "644"
     },
     "app/(public)/logowanie/page.tsx": {
-      "sha256": "dd530b2153aa5cd141ec6baa953b576c1a152adc0a5e2f9ca74d1b11bfb55c64",
-      "bytes": 9570,
+      "sha256": "5588179054f73b013275c9c834f42d61807edd8f7dd4693aabc600a6cba89c62",
+      "bytes": 9494,
+      "mode": "644"
+    },
+    "app/(public)/lp/chirurgia-ogolna/page.tsx": {
+      "sha256": "01f9d8b17d8860173163326bded30d7c985b7d1711e5184f59f11b77db880d2b",
+      "bytes": 481,
+      "mode": "644"
+    },
+    "app/(public)/lp/flebologia/page.tsx": {
+      "sha256": "b07739a5305606f65bea78885f722d1035b5e9d3acab8ce754da69871c3df4a7",
+      "bytes": 488,
+      "mode": "644"
+    },
+    "app/(public)/lp/google-ads/page.tsx": {
+      "sha256": "d351e48fe3643e249a7bd8389cc10d2b3c81702fa02e009f221548ae0a794b4c",
+      "bytes": 257,
+      "mode": "644"
+    },
+    "app/(public)/lp/layout.tsx": {
+      "sha256": "df2156e62c9ae4dac6703e28ad3f41ac27a4091232586761e7e3ea840e42547e",
+      "bytes": 2426,
+      "mode": "644"
+    },
+    "app/(public)/lp/medycyna-estetyczna/page.tsx": {
+      "sha256": "f690cf3f10ec0a980034f2d8e28e129e5eb75e49132eb870af61dc6e205898c9",
+      "bytes": 454,
+      "mode": "644"
+    },
+    "app/(public)/lp/page.tsx": {
+      "sha256": "1741035ca895ede3be7651b63486f11ba454bec20997e321346f88308b83fe11",
+      "bytes": 9347,
+      "mode": "644"
+    },
+    "app/(public)/lp/proktologia-ruta/page.tsx": {
+      "sha256": "0602ce7d322a9ccf3b924ae63a972fbbc96cf48be6cf5fa01e19ee0f59d1890c",
+      "bytes": 136,
+      "mode": "644"
+    },
+    "app/(public)/lp/proktologia/page.tsx": {
+      "sha256": "e05fa51bff460d9d9904f068126aebab469012eda54153e1df4415ac4fe5e4da",
+      "bytes": 461,
       "mode": "644"
     },
     "app/(public)/magazyn/page.tsx": {
-      "sha256": "863aed6c12d0405b4d1962d88c8819ec3b1ed850b0d7e12023027a507a453f4a",
-      "bytes": 714,
+      "sha256": "5626732144b29f5793348d02552aa877d746c4be44b7344962bffdaef9a22d1a",
+      "bytes": 1017,
       "mode": "644"
     },
     "app/(public)/mapa-strony/page.tsx": {
@@ -224,18 +344,18 @@
       "mode": "644"
     },
     "app/(public)/medycyna-estetyczna/page.tsx": {
-      "sha256": "f29ab6badf9da90629952ed593bb2c581429e48ab7a785005a4603c7a9e6174b",
-      "bytes": 5716,
+      "sha256": "75ab9a1473898092e0b19392fc22dc099c3b4f84ceaf4c1ff14c8a0749090784",
+      "bytes": 34789,
       "mode": "644"
     },
-    "app/(public)/o-nas/page.tsx": {
-      "sha256": "5b78bc9395314e605e3a3f03a1105e72146d89d1b9eac3053e1b5598282d41fc",
-      "bytes": 6446,
+    "app/(public)/medycyna-estetyczna/rezonans/page.tsx": {
+      "sha256": "ed87c9ad5c97fa44c851b688465f334ecc72c116cfaa25a921d3faf7c61eb1b2",
+      "bytes": 7520,
       "mode": "644"
     },
-    "app/(public)/polityka/page.tsx": {
-      "sha256": "fcf307984eedb157b0e0352b2d0205c6a0b7aec24740e26764ecae08ddb8dc73",
-      "bytes": 1487,
+    "app/(public)/polityka-prywatnosci/page.tsx": {
+      "sha256": "cf5fe093ffc221c658ddae9148d624d501431c52377bb88322cc8286b3cc3b05",
+      "bytes": 6246,
       "mode": "644"
     },
     "app/(public)/potrzeby/page.tsx": {
@@ -243,14 +363,54 @@
       "bytes": 275,
       "mode": "644"
     },
+    "app/(public)/proktologia/dla-kierowcow/page.tsx": {
+      "sha256": "38fcc7e5f4c018f36c4670f18bbad03d2cd578771b6a0f3dde076069a69eaa9a",
+      "bytes": 10912,
+      "mode": "644"
+    },
+    "app/(public)/proktologia/dziennik-objawow/page.tsx": {
+      "sha256": "5c4c1102817fa4140739c7614759b6b5f5c999dd2e471c51d1c3a7a509b9209a",
+      "bytes": 548,
+      "mode": "644"
+    },
+    "app/(public)/proktologia/objawy/page.tsx": {
+      "sha256": "00e04f9dff53be2d3d642076f2454358ef968879b37cc70f4c2535ca987c7e84",
+      "bytes": 531,
+      "mode": "644"
+    },
+    "app/(public)/proktologia/page.tsx": {
+      "sha256": "8838faee817d0853cab65f41f513a923a5b735be8de28593125cae6d84c19e34",
+      "bytes": 677,
+      "mode": "644"
+    },
+    "app/(public)/proktologia/pilne-objawy/page.tsx": {
+      "sha256": "38a4710ea5cf7e418f9361c3342e76c1fef431b2be0b3e50b25ae316f07524ea",
+      "bytes": 7241,
+      "mode": "644"
+    },
     "app/(public)/promedion/page.tsx": {
-      "sha256": "15854c9ea33ddc838a3781c952eed203896d2825a3a0041014c911dac69cd9ca",
-      "bytes": 329,
+      "sha256": "46a195a123c077a9a3630222f9179ebdd0003ab2505c7a6d9f6ae2d312007f77",
+      "bytes": 308,
+      "mode": "644"
+    },
+    "app/(public)/prowadzenie-gojenia/[specialty]/page.tsx": {
+      "sha256": "20c479a069aa4e11df7f286ea11fd202d48cb5ad49e6fd80838e7f5dfedda05a",
+      "bytes": 633,
+      "mode": "644"
+    },
+    "app/(public)/prowadzenie-gojenia/page.tsx": {
+      "sha256": "38d159387bc6548004192693179ff586a39cc7c50b34ac309b1a2f6785b71756",
+      "bytes": 802,
+      "mode": "644"
+    },
+    "app/(public)/przewodniki/[slug]/page.tsx": {
+      "sha256": "73f1f0e2321cf81dba9949961d59082186bd610ebd7dbe308a5b0fbd10b06bc1",
+      "bytes": 1124,
       "mode": "644"
     },
     "app/(public)/regulamin/page.tsx": {
-      "sha256": "291d4da20ad26f92972d406a5722590b8ed6002949bffcf31fd92ce7416526b9",
-      "bytes": 1441,
+      "sha256": "98d92f9759b6a57299b7eddc780e27b813f31f9207ca583da892ba3ff8dcc4a6",
+      "bytes": 3825,
       "mode": "644"
     },
     "app/(public)/renasculpt/page.tsx": {
@@ -258,39 +418,74 @@
       "bytes": 286,
       "mode": "644"
     },
+    "app/(public)/rezerwacja/[specialty]/page.tsx": {
+      "sha256": "e278ba4a500f408c48f5692b4bda6cc008ffdbb1d27a1746b46a5d247160a31a",
+      "bytes": 1392,
+      "mode": "644"
+    },
+    "app/(public)/rezerwacja/[specialty]/termin/page.tsx": {
+      "sha256": "b6153f352870a9e9404fe0549fc1d4acfefd642cc8899d4ef6fb56887bebe7d8",
+      "bytes": 6952,
+      "mode": "644"
+    },
     "app/(public)/rezerwacja/page.tsx": {
-      "sha256": "ec2eb2a224c47c91bf44283de68e7b0b0e7e4964fb77d92ed93f2c243a0201cc",
-      "bytes": 4506,
+      "sha256": "b236960d6d6eaa02aae18dd0e8a07f7ab451f6321f1ed0f71e1f81551732b97c",
+      "bytes": 6594,
+      "mode": "644"
+    },
+    "app/(public)/rezerwacja/termin/page.tsx": {
+      "sha256": "c1e5929e7e1f321d234d588f3a61057023e8dfe754aad816ca5c2cccf935c30d",
+      "bytes": 5049,
       "mode": "644"
     },
     "app/(public)/rozwiazania/page.tsx": {
-      "sha256": "7610b8c7fd2a204737f3f62b746c49ab28f666b912cbf4be7d9f3635bc96ce9d",
-      "bytes": 276,
+      "sha256": "42f61bff2fe5c4a3e2d7a268a350f062bd868c65ff1a5c9680f4fc9a9fe3df6b",
+      "bytes": 478,
+      "mode": "644"
+    },
+    "app/(public)/sentinel-shield-preview/page.tsx": {
+      "sha256": "9c4db688b858408e3ed52926dab4da6bd052c5290aa5ba7614c10d69c3f3752e",
+      "bytes": 679,
+      "mode": "644"
+    },
+    "app/(public)/sklep/[specialty]/page.tsx": {
+      "sha256": "be6056549bb5d099c6ea3f7d600b8abf3d3185e4682eed7d4a0ce072b1b820e9",
+      "bytes": 1386,
       "mode": "644"
     },
     "app/(public)/sklep/koszyk/page.tsx": {
-      "sha256": "18d9be66f99d87c9a8cb233bf1070d87cf86942a548ab7548261915313496617",
-      "bytes": 10217,
+      "sha256": "9ab3016a83bb73dbadcfd54e680d10cc8eb7d4669936921bec3557151e775fa1",
+      "bytes": 10139,
       "mode": "644"
     },
     "app/(public)/sklep/layout.tsx": {
-      "sha256": "fa6e82dcf7b079e404e425e2d9bf498d6fded48b5db1cde948d866f60fe64cba",
-      "bytes": 674,
+      "sha256": "171f575bbe34d6a85a6d67039ec0a9e133f93d235913501df98dd2f1b3fbf9d9",
+      "bytes": 1193,
       "mode": "644"
     },
     "app/(public)/sklep/page.tsx": {
-      "sha256": "7881a6f6de586503dd5b818d02b97189a7b96cbddf67f0740085519ec74c16ac",
-      "bytes": 6245,
+      "sha256": "f6053a1cbca247fccf11120aace39f7b8c8815014f1c2254f4883079bdf1f160",
+      "bytes": 157,
       "mode": "644"
     },
     "app/(public)/sklep/podsumowanie/page.tsx": {
-      "sha256": "f7c3504e30eb40687600ebf4bb4d1f55b2f72c75cd574a37b396fcb962b55c0f",
-      "bytes": 3808,
+      "sha256": "65d4833738409c91fe28b5a38a259c8c75ff16a67047af1fd33fa4ebbda65153",
+      "bytes": 4189,
+      "mode": "644"
+    },
+    "app/(public)/strefa-pacjenta/page.tsx": {
+      "sha256": "72b8e6a61bde9394c7426657ec157898c10f61110c392bce7c36b7c4cfde2287",
+      "bytes": 3972,
       "mode": "644"
     },
     "app/(public)/superagent/page.tsx": {
-      "sha256": "bd8e3bf29171b9f794707deb1808c747d1d963c39dbcb06b44af7f30567dd705",
-      "bytes": 20710,
+      "sha256": "08092281b5b4f77c184e4e29718f55d01d51c1c0c818ff242d2192682099008d",
+      "bytes": 24436,
+      "mode": "644"
+    },
+    "app/(public)/szablony/page.tsx": {
+      "sha256": "be17954d12fa72f40d5be0c33b7e277e3b23c650a22c5c961353fcc809651007",
+      "bytes": 10966,
       "mode": "644"
     },
     "app/(public)/technologie/[slug]/page.tsx": {
@@ -309,23 +504,28 @@
       "mode": "644"
     },
     "app/(public)/uslugi/[kategoria]/[uslugaSlug]/page.tsx": {
-      "sha256": "a2bccae3912ebedff74d5bfa3843f853603510311ccae04bc1945ecffbb61827",
-      "bytes": 4250,
+      "sha256": "405fda370f6b449d104bb2389115240ff9f1fbb9f9b760418db744335649c929",
+      "bytes": 15787,
       "mode": "644"
     },
     "app/(public)/uslugi/[kategoria]/layout.tsx": {
-      "sha256": "3855bb72f7e74b61f906d833ee8f46a63649b3ac6ca6b5b0c3cb18258448387c",
-      "bytes": 1488,
+      "sha256": "a7278e4fea7751c9ad051d194cd209d4fede621edccb37dc11610460f4ed9a47",
+      "bytes": 1458,
       "mode": "644"
     },
     "app/(public)/uslugi/[kategoria]/page.tsx": {
-      "sha256": "6cfab976e411251f56da7c438290f5cb8bee8b7f7b6b58826ee8c4533ffd5e81",
-      "bytes": 27780,
+      "sha256": "fa6c516e246035c581152ffabfb4f878e85c5f148aa6143b7fdc75fe45b8d1d0",
+      "bytes": 43637,
       "mode": "644"
     },
     "app/(public)/voice-builder/page.tsx": {
-      "sha256": "1f39b69886094a7641b8e54096807a09bb03f3802598f068c22869e98b0dcca5",
-      "bytes": 22829,
+      "sha256": "ee17c877d325cb1b75b582a915e72ead9c68a960518ada96f916c3dfe0df3839",
+      "bytes": 22846,
+      "mode": "644"
+    },
+    "app/(public)/wiedza/page.tsx": {
+      "sha256": "13d751dda8e5eea84c5adc32ed565a09d359bc42d3228b6d118a212e5361a7d8",
+      "bytes": 118,
       "mode": "644"
     },
     "app/(public)/wskazania/[slug]/page.tsx": {
@@ -338,24 +538,84 @@
       "bytes": 284,
       "mode": "644"
     },
+    "app/api/[...chronos]/route.ts": {
+      "sha256": "54a7bdfbdda95d1bb07f25735247727a411da955e7b0fbe0ffe97bcc532516ae",
+      "bytes": 18529,
+      "mode": "644"
+    },
+    "app/api/admin/articles-ai/route.ts": {
+      "sha256": "92917485fad6f3ce6143f10fc8028755cc6cf4ddf2e496f72a5f0fc4819b61f2",
+      "bytes": 22127,
+      "mode": "644"
+    },
+    "app/api/admin/clinical-bom/route.ts": {
+      "sha256": "209320d72b94f597e557246db1cdff23a367acb79bc3b584880ff11d408b2d56",
+      "bytes": 1671,
+      "mode": "644"
+    },
+    "app/api/admin/google-ads/export/route.ts": {
+      "sha256": "f9a0dd72831befc0adb151baaa9f4690e5f42ac1d8d85ccdb8cf18aaf027c594",
+      "bytes": 3501,
+      "mode": "644"
+    },
+    "app/api/admin/seo-external/route.ts": {
+      "sha256": "028bf3f9d9edae6c7a9a35b51be807b1da30222cd544615e33a5a91a5f99e7a2",
+      "bytes": 5631,
+      "mode": "644"
+    },
+    "app/api/admin/social-campaigns/export/route.ts": {
+      "sha256": "da6490e6b1f55676e66f1d3ccb788df6cdaeecc5857cdd1f68567fa4f4a27de4",
+      "bytes": 2133,
+      "mode": "644"
+    },
+    "app/api/admin/visual-sitemap-capture/route.ts": {
+      "sha256": "52b56262732e43689dba62a904ca1fb0a5e402d01cc3150fd826f1b1f97aba90",
+      "bytes": 1686,
+      "mode": "644"
+    },
     "app/api/agent-llm/chat/route.ts": {
-      "sha256": "b2966dc2f1f5a4ccbea435b0ad8287cc9fe4d047678d42b034bc02c0936db982",
-      "bytes": 5986,
+      "sha256": "3a1d9e4d522126ff84759667836698c520288a8bf876532347692bda268d17d8",
+      "bytes": 6597,
       "mode": "644"
     },
     "app/api/agent-llm/status/route.ts": {
-      "sha256": "d7e8c95d9521ba6c8c499143f79abba38afd05206255de18f350e061257e28f8",
-      "bytes": 390,
+      "sha256": "2ab5fd408d5e86b799f43bd74417d7e5dbc60deb8c347eb4a2dd7e1146f8ae75",
+      "bytes": 522,
       "mode": "644"
     },
     "app/api/agent-llm/tts/route.ts": {
-      "sha256": "dbaa79c95c1062facebbc776393aeabeeee664802274d59b4dc5c42133357b23",
-      "bytes": 2471,
+      "sha256": "baf3eb27aa9865f85decdea29b6a11bc3a43f277532f34ac95dbecd3a917d28f",
+      "bytes": 7026,
       "mode": "644"
     },
     "app/api/agent-llm/warmup/route.ts": {
-      "sha256": "9492c2e3c05aad8de1c6077fdb2443eb1b70409f697bf83f0691ea215341d550",
-      "bytes": 392,
+      "sha256": "8b72c03cb8a76f595ad19c8aac9abbe4beddd0a2cd4fefd0ddc4942801e69aec",
+      "bytes": 524,
+      "mode": "644"
+    },
+    "app/api/ai/extract-checklist/route.ts": {
+      "sha256": "bf432a34f21a59ae1922ef1f17069b6170918f4710949c6b1b1d84edbc4973fe",
+      "bytes": 5940,
+      "mode": "644"
+    },
+    "app/api/ai/optimize-and-verify-work/route.ts": {
+      "sha256": "2a2311c12686c07b54689b458375b6cfd72eb58a5d3937769e7b9b6531a8cf53",
+      "bytes": 8706,
+      "mode": "644"
+    },
+    "app/api/ai/transcribe-voice/route.ts": {
+      "sha256": "e724f5d103a19a3d05d970d7729d142e8040a650da36dc38d81899f04a75bdeb",
+      "bytes": 7558,
+      "mode": "644"
+    },
+    "app/api/analytics/engagement/route.ts": {
+      "sha256": "1f935cd6f30a3eea545ced8262acc2cab2c7f837598263dfae57a8323dbb2127",
+      "bytes": 1792,
+      "mode": "644"
+    },
+    "app/api/analytics/publication/route.ts": {
+      "sha256": "c47319afb85cbf649c751d92b92465c8ca41be6360d9485e2712d3c7476af4be",
+      "bytes": 722,
       "mode": "644"
     },
     "app/api/auth/[...nextauth]/route.ts": {
@@ -374,58 +634,123 @@
       "mode": "644"
     },
     "app/api/booking/availability/route.ts": {
-      "sha256": "7025da86a96264e86f03b299026c9ae867c4b90af93f10c20a7fbcee7ae21eaa",
-      "bytes": 2415,
+      "sha256": "144d57508a9c015beaf1fc920a47a5c32d1008c555fbcf50a5bd3093bfd5fde1",
+      "bytes": 3215,
+      "mode": "644"
+    },
+    "app/api/booking/reminders/route.ts": {
+      "sha256": "6a6f222033fc686b320b8a6afc268c5c1a2ae95919ea23e6c4d9ef08a5393b25",
+      "bytes": 3310,
       "mode": "644"
     },
     "app/api/booking/route.ts": {
-      "sha256": "9aaf83b37b879a7db98af4d7641945bf3668b1f03355a8e3f626e7d69ea3ba10",
-      "bytes": 4874,
+      "sha256": "f4ee79559debccfcad70583a5c1dc9fb2931f22e4e8fa93ba7b8a86a7f02f7b1",
+      "bytes": 8620,
+      "mode": "644"
+    },
+    "app/api/campaign/track/route.ts": {
+      "sha256": "6b18586aa474cd8260869760a53da190e5f092e8f395ab5740a71c80188c3fa5",
+      "bytes": 1975,
+      "mode": "644"
+    },
+    "app/api/chronos-seo/status/route.ts": {
+      "sha256": "b556669c6b82932a7c2a0926e2c4c1968a9a0babdeaa43b20287603f5723b3d2",
+      "bytes": 642,
+      "mode": "644"
+    },
+    "app/api/chronos/sandbox/route.ts": {
+      "sha256": "d3e2f63a677a8f8596c8876270acade4596e30587fdb1543615076c827bfebe6",
+      "bytes": 1789,
+      "mode": "644"
+    },
+    "app/api/cms/public/route.ts": {
+      "sha256": "cfe515720dffb86d9e5c0eed58e330fab9a9e78fbdff8f432ee7348f1dde1d72",
+      "bytes": 644,
       "mode": "644"
     },
     "app/api/cms/route.ts": {
-      "sha256": "e42b3d8d9764f2d31d979652b88ef21512c30e95c66c893929928f94b50fa1bc",
-      "bytes": 3770,
+      "sha256": "d70115b366df60c64f9566929f8131bed7b4cccdc3ba46dfdd99f704c7f73213",
+      "bytes": 3982,
       "mode": "644"
     },
     "app/api/code-analyze/route.ts": {
-      "sha256": "da32a540b061866adc119efdaa015b5e54dec12d04a5c96eab356b4323f4c2a3",
-      "bytes": 234,
+      "sha256": "b05d54343d422c0994ce7262892853394ea99eff6af03237c5cd48ef09c03075",
+      "bytes": 366,
       "mode": "644"
     },
     "app/api/config-scan/route.ts": {
-      "sha256": "141a2a8f0acfecf86531418972951ed9acd6e98e1d083bd7868e9cc1d3dad3e1",
-      "bytes": 232,
+      "sha256": "dc12604652531a6ee9eb25174646b4988865ae36a02b0b38283add92cc06b5b4",
+      "bytes": 364,
+      "mode": "644"
+    },
+    "app/api/cron/gsc-daily-report/route.ts": {
+      "sha256": "e7a3f66436829cac3d6e36b64c029a6591355f9f3b050d801e21dd7d1545b4a9",
+      "bytes": 9701,
+      "mode": "644"
+    },
+    "app/api/depth-sender/frame/route.ts": {
+      "sha256": "05f57212ce2e65599855c8a42e4606d9a351a36acc03114473af508542ee739c",
+      "bytes": 3592,
+      "mode": "644"
+    },
+    "app/api/depth-sender/status/route.ts": {
+      "sha256": "a4a41a4f5fdcb0a1fc2cc0125cb30a3de5bd9b0419a4c4751646d07b067aa456",
+      "bytes": 1918,
       "mode": "644"
     },
     "app/api/design-studio/drivers/route.ts": {
-      "sha256": "def2fd697e41c4399c6bc34f88f5204154875e6002748b9a870ffd4937c8d3d2",
-      "bytes": 3683,
+      "sha256": "294fc35f3b867942b5fb0d53a80f644b6fc9b6e08bb47cedd333a5496db21518",
+      "bytes": 4405,
       "mode": "644"
     },
     "app/api/design-studio/projects/route.ts": {
-      "sha256": "14de72d103d9da9437e83daa4f0b2c123f25bea709856f7c6c53198edbe3b88b",
-      "bytes": 5433,
+      "sha256": "117e645fbd2319beacc182e8f7ad3fd390006fe18e6ed75a3671da802a7adeb4",
+      "bytes": 10339,
       "mode": "644"
     },
     "app/api/github/accounts/route.ts": {
-      "sha256": "8216bfb0f1c3441db47b6da1350ddc55b6d953cccb7a8e363dad3e30aa1794a9",
-      "bytes": 203,
+      "sha256": "4c25c838b10c49bc0c09037acdcdb744b438b2962a17499fecbe8226b33984df",
+      "bytes": 335,
       "mode": "644"
     },
     "app/api/github/auth/url/route.ts": {
-      "sha256": "dbfbb8a6a3efa048359bd28e0de20b96a9936e7b88d076dcae43b86d796f4f8f",
-      "bytes": 697,
+      "sha256": "8ca8ec8e258a9291ba95ebd14766db06540bc3fbd840007f6abeca1bf9d1fef3",
+      "bytes": 829,
       "mode": "644"
     },
     "app/api/github/status/route.ts": {
-      "sha256": "d771a9169bd31ac3f5690d3b74aff1fa84cc1f3c5d67d1633daac0329b5dc2c2",
-      "bytes": 368,
+      "sha256": "d6fb7f6068f29a5252eaf9033ff0cd26c345e2a4944dd269de6f9e279e710235",
+      "bytes": 500,
+      "mode": "644"
+    },
+    "app/api/healing-care/app-bundle/route.ts": {
+      "sha256": "4fcd3c66c7917e542e5383958d93a14e61778705d749942757086387a5dc6d30",
+      "bytes": 10347,
+      "mode": "644"
+    },
+    "app/api/healing-care/route.ts": {
+      "sha256": "393f2590fbbefd37e058ce79d048e63b56a1b57dafa9cd8342905e14686ee6af",
+      "bytes": 8830,
+      "mode": "644"
+    },
+    "app/api/health-check/route.ts": {
+      "sha256": "efc9a4d1895944001a381fb59b1db7501a69c590f944029ea38deb83077eae52",
+      "bytes": 385,
       "mode": "644"
     },
     "app/api/holding/telemetry/route.ts": {
-      "sha256": "86e32a0ae14d8429b90dc7e438b07db3b3587902175351648fae3f3f410cb5f0",
-      "bytes": 690,
+      "sha256": "b30456b120270b0dacb495e2126e62e1311e1c25f8fda365b22a7607d79af3cd",
+      "bytes": 902,
+      "mode": "644"
+    },
+    "app/api/integrations/znanylekarz/config/route.ts": {
+      "sha256": "cc05550e51c53b9e407a0a262a2fa12b55c18b0b2ed73410089fc7f43e0be317",
+      "bytes": 2865,
+      "mode": "644"
+    },
+    "app/api/integrations/znanylekarz/webhook/route.ts": {
+      "sha256": "6e7d10549743d92b3c18b897c3b83d88425200a971c3f78244ee5492fcbb4ece",
+      "bytes": 2964,
       "mode": "644"
     },
     "app/api/kontakt/route.ts": {
@@ -433,9 +758,89 @@
       "bytes": 2563,
       "mode": "644"
     },
+    "app/api/layout/route.ts": {
+      "sha256": "ab65627d44fdf6d0da0493ed6c2122737a0c8463b2211bab5b7d0d0a1490c3c1",
+      "bytes": 361,
+      "mode": "644"
+    },
+    "app/api/lumadepth/extract-gallery/route.ts": {
+      "sha256": "d5f126bd919c2fdff6bda4a4998d5dee3b8bf703d91ead3bd30a0efddf4f05f4",
+      "bytes": 4111,
+      "mode": "644"
+    },
+    "app/api/lumadepth/proxy-image/route.ts": {
+      "sha256": "fa3b23eeda620515fef30b6d898490850b8698a180152fd3bb88c725f072f668",
+      "bytes": 3388,
+      "mode": "644"
+    },
+    "app/api/lumadepth/save-to-disk/route.ts": {
+      "sha256": "5ca90aabaf7c67967caaf41f2d1c84d8d7506ccc3c14b8f7edf4858dcc480f82",
+      "bytes": 3234,
+      "mode": "644"
+    },
+    "app/api/mindmaps/route.ts": {
+      "sha256": "f5f1a6dbb39bb62ee40aa2a9928a18b3909382038f097304b11a2583c06be46f",
+      "bytes": 1108,
+      "mode": "644"
+    },
+    "app/api/mobile-icons-pack/route.ts": {
+      "sha256": "d6fddd014130340e92816a16a7798ee0b57143655aed95d0bdc7dbd1574249f6",
+      "bytes": 4705,
+      "mode": "644"
+    },
+    "app/api/mobile-qr/route.ts": {
+      "sha256": "de45e1ace3956a83cd3ac57408082fae9e99c6815750ff2838a363007e7f87fb",
+      "bytes": 3784,
+      "mode": "644"
+    },
+    "app/api/pacjent/funnel/route.ts": {
+      "sha256": "2c96d417a002c4961af364da1b34d15053a722db6d4a75522feec69cd9efd298",
+      "bytes": 1178,
+      "mode": "644"
+    },
+    "app/api/pacjent/logout/route.ts": {
+      "sha256": "1669f24811b05004c6ae4d5b95af6ef3ab897c3f678c05b8363820ef5d090f8c",
+      "bytes": 321,
+      "mode": "644"
+    },
+    "app/api/pacjent/otp/route.ts": {
+      "sha256": "22f1fb6deff348445f5ececbcb556de28bb063efa31a091b973458b609359c83",
+      "bytes": 6237,
+      "mode": "644"
+    },
+    "app/api/pacjent/preop-form/route.ts": {
+      "sha256": "fce6c2e7bcfb5d24e0ebdb8b39e3f3084489dbce9a84d30cd64e27e8b8983f0c",
+      "bytes": 4092,
+      "mode": "644"
+    },
+    "app/api/pacjent/register/route.ts": {
+      "sha256": "9d4e68c6e9ad527555892121648c68e01cc8d5ffc2cbf06a7462e28478f16702",
+      "bytes": 6922,
+      "mode": "644"
+    },
+    "app/api/pacjent/send-preop-email/route.ts": {
+      "sha256": "81d32a8714b044f7ca37264af4de8f64c27020259abde75373628fb445f2fa73",
+      "bytes": 2988,
+      "mode": "644"
+    },
+    "app/api/pacjent/session/route.ts": {
+      "sha256": "aaa652901e489ca386bcc978c8a8a7f7a2a7b053db03ca2ff6ff90649f3a0615",
+      "bytes": 586,
+      "mode": "644"
+    },
+    "app/api/pacjent/test-email/route.ts": {
+      "sha256": "49f3f2d6d9fd81b1f599c52b7fda1a683bb19e51cb8faee4dfc8a1e3123ff36c",
+      "bytes": 2170,
+      "mode": "644"
+    },
+    "app/api/pacjent/workspace/route.ts": {
+      "sha256": "0e67f8627dfb12c908b8010a2e7a5795679a8799381b67d6f708d3c42cfdcdb5",
+      "bytes": 8564,
+      "mode": "644"
+    },
     "app/api/payments/checkout/route.ts": {
-      "sha256": "771e596118cf4c7d70b449854c7b3fe25caac86dd1d4b443d9bd60766074e370",
-      "bytes": 1567,
+      "sha256": "2123052130b2b46573de54eb87e5f4b46292dd8993a69a5c445a1f9f2047643a",
+      "bytes": 2414,
       "mode": "644"
     },
     "app/api/payments/webhook/route.ts": {
@@ -449,63 +854,88 @@
       "mode": "644"
     },
     "app/api/security/recent-scans/route.ts": {
-      "sha256": "19306b827830ddedff7ac9e4f7b467657a58ecd3c332c4129ef8f0b1f752b87c",
-      "bytes": 234,
+      "sha256": "509b3213ad7b18c2cffaee6f0cec5bde0b4ee3b1227efffa6e59b00261220b7b",
+      "bytes": 366,
+      "mode": "644"
+    },
+    "app/api/security/scan-and-remediate/route.ts": {
+      "sha256": "7603bbefa641897fb87bf10f21b2d02dd83e582d77437f6617b228717b08a607",
+      "bytes": 9548,
       "mode": "644"
     },
     "app/api/security/scan-url/route.ts": {
-      "sha256": "b21434641eff1736852d33a3ff8ecd67d8790576dea1dce65a8de047d2fa2890",
-      "bytes": 2209,
+      "sha256": "3eff79663fe48f98687dbd503415be9ab26af50cf51cd1f35ddc6f75b4ef26bb",
+      "bytes": 2341,
       "mode": "644"
     },
     "app/api/security/test-bridge/route.ts": {
-      "sha256": "a793cf7ff0075bf7d19726b44b39181de3842a82a0ce5fa5cdfecdb9a2676a7c",
-      "bytes": 429,
+      "sha256": "a7ea7977b32f85c2bab14547c3ed70997c3f9f49fe618ba330c93316dc4979a8",
+      "bytes": 561,
+      "mode": "644"
+    },
+    "app/api/security/test-connector/route.ts": {
+      "sha256": "5226ca93da01467ab5f127eb4aadbbc939a0965630709e762582c5fbbca66e50",
+      "bytes": 3715,
       "mode": "644"
     },
     "app/api/security/webhook/scan-result/route.ts": {
-      "sha256": "3638799aba4165b5b4af7545de67d75ace1eb221dc09e0ae54cb9cdb476be654",
-      "bytes": 602,
+      "sha256": "77b54b279619d33af4bdfd4ce215c348b394b9388e1accaf8408e9ccf067f8ba",
+      "bytes": 1414,
       "mode": "644"
     },
     "app/api/seo-aeo-config/route.ts": {
-      "sha256": "2fb4434786b46f24888816e4bb0632aef08c1a7c04bf28b09c362ee01b9bcc52",
-      "bytes": 782,
+      "sha256": "96f7b75ca151abc5e6eb4e9df1a28061e5b2667c2311b2d1b6073dc03215c518",
+      "bytes": 994,
       "mode": "644"
     },
     "app/api/shop/inventory/route.ts": {
-      "sha256": "12f3447af0a5fc4532070912873f70deb0bbd8f2ee1119b15006c69cdab0fcc9",
-      "bytes": 3350,
+      "sha256": "77a54e0e2a59f67959fe4d01fdb870c8eee3ee426d2a6a364066d49f863fae36",
+      "bytes": 4005,
       "mode": "644"
     },
     "app/api/superagent/guard/route.ts": {
-      "sha256": "09a9e5598632acc08dd881dcee7545903a9f1a7ecbaaba76972deca9c2c0db01",
-      "bytes": 658,
+      "sha256": "8cf93577de4262e9ce2f7ebfacada1c0bb8a6106d338a79d80db3f718be00f45",
+      "bytes": 790,
       "mode": "644"
     },
     "app/api/superagent/redact/route.ts": {
-      "sha256": "50809a5ce1cade25af2888c2a6100a3baecd28e4a8756ef30fa5096889437e9c",
-      "bytes": 669,
+      "sha256": "38143196c46ac82fc3c55e581975dd625dd4464c04300ce9143564b277837029",
+      "bytes": 801,
       "mode": "644"
     },
     "app/api/superagent/status/route.ts": {
-      "sha256": "af5e588c0b7f3f76bc673131f195d9ef2849b4bc92fd27effe98546c28c0fd32",
-      "bytes": 196,
+      "sha256": "3a563fa5d73203707ff531b8e83a652145e7ba8c6a60a93af882f9b0140c37c6",
+      "bytes": 328,
+      "mode": "644"
+    },
+    "app/api/system-readiness/route.ts": {
+      "sha256": "e70be117f369107d29c52017573d9b9c19adde8a55b84b4a323d3dafeb1613ef",
+      "bytes": 5149,
+      "mode": "644"
+    },
+    "app/api/tasks/route.ts": {
+      "sha256": "a86a8f63d78581a877df3fdb1d0afb4ea90cbe1394979614378ab2b2425903f2",
+      "bytes": 361,
       "mode": "644"
     },
     "app/api/voice-builder/command/route.ts": {
-      "sha256": "b6d5b027458dc2fb475997e27b3c9a6ef2e299ba5d3e4b8c053fda5ac0fe01e8",
-      "bytes": 804,
+      "sha256": "95c6d910facc9e3368510ab2cb03d8a81eeb9f64e19f444888631dfbe24d5f33",
+      "bytes": 936,
       "mode": "644"
     },
     "app/api/voice-builder/status/route.ts": {
-      "sha256": "ee68eaf261155789d9bcd9c50f35779f3b83345861b617fa6bf5836de400727e",
-      "bytes": 406,
+      "sha256": "3bd0fc5be92340d8dd23e7751e85bef093a0d65f1073ba97ffedee54f1fc587f",
+      "bytes": 538,
+      "mode": "644"
+    },
+    "app/chronos-sandbox/page.tsx": {
+      "sha256": "a0c65802eb7adb6bb2695966d373c72f299d1aa59dd1538bdce44ed48df03574",
+      "bytes": 1304,
       "mode": "644"
     },
     "app/demo/cab-booking/layout.tsx": {
-      "sha256": "87f6cfb50dd74009f8b66a685c97aa6a2bff746ba9de09c24a27ac0745555b7a",
-      "bytes": 789,
+      "sha256": "9658da3825777df794405663980cdbbd5505553a6f92228c831f36b6a4b4504f",
+      "bytes": 564,
       "mode": "644"
     },
     "app/demo/cab-booking/page.tsx": {
@@ -514,8 +944,8 @@
       "mode": "644"
     },
     "app/demo/raycast-element/layout.tsx": {
-      "sha256": "5196b9421788874e6f306b93943b90afde79be96e91ddc4f7ba926902a5e5701",
-      "bytes": 548,
+      "sha256": "134852e5692beb614a1740035a5f8ede535ecd6ef4f66bcca99929efd3bd2cd4",
+      "bytes": 436,
       "mode": "644"
     },
     "app/demo/raycast-element/page.tsx": {
@@ -523,60 +953,75 @@
       "bytes": 377,
       "mode": "644"
     },
+    "app/design-studio/page.tsx": {
+      "sha256": "946bde7a2f8305a74d114f81c28b19b19236983baf5959b354fb04ab01cb05bf",
+      "bytes": 619,
+      "mode": "644"
+    },
     "app/globals.css": {
-      "sha256": "2c513f2f25f8d2112049d215cb33637fd364bc0639548d873bc898799b6fa0a6",
-      "bytes": 41472,
+      "sha256": "ae95f9c05e890507e779b264dbcfdc3bcd8835bb83d9f5ed31e277ad90bf6307",
+      "bytes": 105213,
       "mode": "644"
     },
     "app/layout.tsx": {
-      "sha256": "7aafcbf2d161c526fa190566128e1df371adbdf5dc4072496130d65cae3d90d7",
-      "bytes": 1393,
+      "sha256": "437c24a6c132652c30b6a359d8db6350d5a649ef5287eaa1eebf4a6ba20f7149",
+      "bytes": 2495,
       "mode": "644"
     },
     "app/page.tsx": {
-      "sha256": "78044aabf2522412efd5a826efc94d6c9e0124287221f8e22b4851bfed6b4d28",
-      "bytes": 7390,
+      "sha256": "14506c243daecaa297787cef1e187212e0d1af77de841ce0d34995e7dc64f274",
+      "bytes": 7243,
       "mode": "644"
     },
     "app/sitemap.ts": {
-      "sha256": "d84b29a6be6e5087753a82c4d39bb7cf5f557844aa81dea2829c4b302f9605ac",
-      "bytes": 2062,
+      "sha256": "cdb4a7914d13e769983e828eb70696d3927ee053e2ef687d3e06ab629f4d4e4f",
+      "bytes": 6557,
+      "mode": "644"
+    },
+    "app/skaner/page.tsx": {
+      "sha256": "07dd59cdd6d55142dc9a565614da9a3863b6f73c1b14c9a609ae9aea8c209b61",
+      "bytes": 940,
+      "mode": "644"
+    },
+    "app/taskkill/[[...asset]]/route.ts": {
+      "sha256": "37727ac8312120abadf56792bd8c3ca94c8f4a6a9eba13437b002789bc1c08ef",
+      "bytes": 2042,
+      "mode": "644"
+    },
+    "chronos-vault-module/data/shop-inventory 2.json": {
+      "sha256": "1352c788be13946d828b4832444a97050648193e427079e9b435c1743a802b64",
+      "bytes": 5093,
       "mode": "644"
     },
     "chronos-vault-module/data/shop-inventory.json": {
-      "sha256": "888575924f23e7b53f74dba90f5fd9724089d67d35d1a88abe9b73f0dee4fa0b",
-      "bytes": 4971,
-      "mode": "644"
-    },
-    "chronos-vault-module/data/voice-notes/index.json": {
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "bytes": 2,
+      "sha256": "a395ff760dbf8452b234ddf5ea68cd9c00a7c780e135e31b26baeccd15bdf824",
+      "bytes": 5078,
       "mode": "644"
     },
     "chronos-vault-module/eslint.config.mjs": {
       "sha256": "7f75e098304327a9cbb52ec3459944d37d1ef03ca951560179dc20c9b38491bf",
       "bytes": 202,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/firebase-applet-config.json": {
       "sha256": "d697e555ba625c801542735bf08227a989c6ad8326f6594e0c7818d38e75dbe8",
       "bytes": 547,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/firebase-blueprint.json": {
       "sha256": "ecf5a85dafbf8465c7dbf5232a8e698ed696684b9abc9dcc95f669273c7128b7",
       "bytes": 23412,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/firestore.rules.test.ts": {
       "sha256": "f98388b37763991207718a227c083f0c41db11e7e9e13556d750fb43600f56e2",
       "bytes": 3307,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/metadata.json": {
       "sha256": "edf8405cdbb4d81469804fa65bcaea767e191f8f171e95422e20d108f2a1f656",
       "bytes": 436,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/package-lock.json": {
       "sha256": "30a731ac1d8e704822ce6af182996d179be8ad3aa04efdfff8d67bff80d85bb0",
@@ -586,7 +1031,7 @@
     "chronos-vault-module/package.json": {
       "sha256": "ecde99f3294290dc896ec203a1217d51cd17b0c3c5216e206316e782e653e3f3",
       "bytes": 1155,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/public/sentinel-pack/8_SENTINEL_NEUTRALIZED_THREATS_AND_GNIDA_SIGNATURES.json": {
       "sha256": "b8b9f017eacd9a4edd033624073b70d1f17886d6297024bbe5aacb2e46dad14d",
@@ -1056,7 +1501,7 @@
     "chronos-vault-module/public/sentinel-telemetry-reference.json": {
       "sha256": "619cbaa50f1a5a220791fa76ff89fa8c9203f62d4af810fb38e1ba385e91eb79",
       "bytes": 4282,
-      "mode": "600"
+      "mode": "644"
     },
     "chronos-vault-module/public/sentinel-toolkit/_aistudio-iframe.js": {
       "sha256": "d22be5dc147bd8a5b430b05b0885d87ef15cead551eb9398138df4289c59cc55",
@@ -1251,42 +1696,42 @@
     "chronos-vault-module/server.ts": {
       "sha256": "4826d2d96e00232e4250ac20e75a59e53b47a011233ec1204315418faf8c108a",
       "bytes": 80918,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/App.tsx": {
-      "sha256": "8be22b5b88b0a227553a5a4a63643eb1b067fdc3b1b5af818f390bf7f52cb7c1",
-      "bytes": 194843,
-      "mode": "664"
+      "sha256": "e2c3f0bd51f16d8f58798b4a342ec6a45e1d0c48a79ab7729dab3aeb006137de",
+      "bytes": 236156,
+      "mode": "644"
     },
     "chronos-vault-module/src/components/AIWorkOptimizerAndMalwareView.tsx": {
       "sha256": "061ca96b4c4f5f91eea56611cc94e444f7755b13f87d116b597dffbcec840a3e",
       "bytes": 65482,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/components/AnalyticsAndReportsView.tsx": {
-      "sha256": "dccdd6203a787465059e0a21b4b89981ecf6bc6aa929fa24e841277adbc2848a",
-      "bytes": 40634,
-      "mode": "664"
+      "sha256": "30a0b7e4630d124bef8a77d0cbf5596279651175b5673f6e92f10a449505a4d7",
+      "bytes": 50011,
+      "mode": "644"
     },
     "chronos-vault-module/src/components/CalendarSyncView.tsx": {
-      "sha256": "e5c02be48004e6372d641c562102dccc16551de869ad69d289f606833e6fe763",
-      "bytes": 58059,
-      "mode": "664"
+      "sha256": "12e17afd5126ab331679c6495faca0f9fc705a78c5a907d9c391cbbc61e3e958",
+      "bytes": 62662,
+      "mode": "644"
     },
     "chronos-vault-module/src/components/CentralControlPanelView.tsx": {
-      "sha256": "bf9ea517a3f60561cd2855be5da4bb47cc89429320cebaf87053fcbd5d095efa",
-      "bytes": 117096,
-      "mode": "664"
+      "sha256": "04af69f46466f96bcbe7174a8a93255651d6e71a83ad2a2ab00734ff27966d6b",
+      "bytes": 136344,
+      "mode": "644"
     },
     "chronos-vault-module/src/components/ClinicDeviceTwin3D.tsx": {
-      "sha256": "03f03f0be14c166da55077d291adab87f91c17c602c33a7ad9e934f84ed00575",
-      "bytes": 25485,
+      "sha256": "384d28ed42dcbcb0e99c53fe02646068414944c19fc5714a7a793edddc71da0d",
+      "bytes": 28587,
       "mode": "644"
     },
     "chronos-vault-module/src/components/ClinicEquipmentView.tsx": {
-      "sha256": "71f2264d23826ced2af45d077ce4076a217511d2173c33901a3ca02ebd1f9030",
-      "bytes": 81903,
-      "mode": "664"
+      "sha256": "0ca2a2c5c02e73d012d4c2ea43126c3a4fd93bce10c0257c5d829d861bae238c",
+      "bytes": 110330,
+      "mode": "644"
     },
     "chronos-vault-module/src/components/HolographicSeo3DCharts.tsx": {
       "sha256": "6185c81daa82f3a2c8d36c03ba3354a3717f6d20ad1441040e3d3788de790812",
@@ -1296,27 +1741,47 @@
     "chronos-vault-module/src/components/NextJs3dArchitectureDocPanel.tsx": {
       "sha256": "b85dc1aac06fc609dc63832e7a1e25e5a369bc3f06563d5d87a7da24694a1ef2",
       "bytes": 21571,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/components/PDFReportSearchPanel.tsx": {
       "sha256": "e9b634a3a98b09ea72686fef57b387b3874fbb297ed084b6bfc8e251fc05a7a9",
       "bytes": 26554,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/components/PWAWidgets.tsx": {
       "sha256": "9d970195947cd19d5793e4d4d47c2a0a373071c1f3eb86642f8b99dc9c813fb0",
       "bytes": 2865,
-      "mode": "664"
+      "mode": "644"
+    },
+    "chronos-vault-module/src/components/RunTaskEvolutionModal.tsx": {
+      "sha256": "ab3d98444295b0cba2401c6396cf0bebf2205a94e38122e18e35fbff29229f46",
+      "bytes": 26255,
+      "mode": "644"
+    },
+    "chronos-vault-module/src/components/SentinelUnifiedCommandCenter.tsx": {
+      "sha256": "a624f20db6295d1b1cf6eca8c6d8a97db3f292755f6aed6e655e6dfbee073126",
+      "bytes": 1835,
+      "mode": "644"
+    },
+    "chronos-vault-module/src/components/SeoCharts2D.tsx": {
+      "sha256": "7d287f1f95482b32a6b9871ac5f0e3052fbc42ccff3a4cde761550336496de1f",
+      "bytes": 17373,
+      "mode": "644"
     },
     "chronos-vault-module/src/components/TeamAndSecurityModal.tsx": {
       "sha256": "62a8c35dec5d55f0e2a939e0130cf1aa8410bcdd34e3677ca9ccebd9127a62e5",
       "bytes": 12500,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/components/VoiceAndHandwritingModal.tsx": {
       "sha256": "b12b4df6606c5073add17e02e9af38492b26c61bd8ebd3c9b64c84f1ff2a1f13",
       "bytes": 37904,
-      "mode": "664"
+      "mode": "644"
+    },
+    "chronos-vault-module/src/components/WindowParallaxToolView.tsx": {
+      "sha256": "022a17a00f9d3a8f2a493073ec21c2508b8b65d57e827d349d4df1e2a0f19822",
+      "bytes": 15550,
+      "mode": "644"
     },
     "chronos-vault-module/src/components/WorkspaceInviteOnboarding.tsx": {
       "sha256": "8ab236420e749fae7ea34922fd530f688209f7e552b8245ebc0a8f7a4d3bb46d",
@@ -1324,54 +1789,59 @@
       "mode": "644"
     },
     "chronos-vault-module/src/index.css": {
-      "sha256": "c4fe490178bad24144f71c4d48f0bedccd211f37480f263429eb818325132a7e",
-      "bytes": 2289,
-      "mode": "664"
+      "sha256": "b70e3969a18cd83bf0609b72c6e91c294d9bfcd932d71656307b4cbb2d3d14c8",
+      "bytes": 38271,
+      "mode": "644"
     },
     "chronos-vault-module/src/lib/calendarSync.ts": {
       "sha256": "9c2e61dc5c07a70bfe9f2e0bffeb0e98c13b9079945071c59c6fd07f3e11844a",
       "bytes": 10431,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/lib/clinicModels.ts": {
-      "sha256": "b70c9d7cfd8e920bab604a086a872dd9ace06ed7dfae243725186d704d512e08",
-      "bytes": 7237,
-      "mode": "664"
+      "sha256": "7ed46b8be3ab00eed92ab663c2f66c0d8ec486d27794265d7969d1bba1059196",
+      "bytes": 28604,
+      "mode": "644"
+    },
+    "chronos-vault-module/src/lib/cloudFetch.ts": {
+      "sha256": "e7770198a6414cd96d240fefbe07399ea575c8653f8bcbe46c19f159350ab168",
+      "bytes": 2610,
+      "mode": "644"
     },
     "chronos-vault-module/src/lib/crypto.ts": {
       "sha256": "579fc1d085a54aa32c5330b96e0cc13415353dc607e268a0c27ee742975257ba",
       "bytes": 3611,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/lib/export.ts": {
       "sha256": "4a0c07712d7837bacbd69d3d9f87cb818fc9c53d449deffc7b7d17394b3d6a96",
       "bytes": 21813,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/lib/firebase.ts": {
-      "sha256": "637cc89adaac89acc7849e3cadacb8e115c80f08a3b8be85f67d2a4f7b155375",
-      "bytes": 8150,
-      "mode": "664"
+      "sha256": "40b8e4820191f5d09a822e55726627420c773ef861208cb851e460a44362e41a",
+      "bytes": 5337,
+      "mode": "644"
     },
     "chronos-vault-module/src/lib/pdfSearchIndex.ts": {
       "sha256": "4e5ea1e1f6d7848c37575f8bb2577181e7bea80b591d72d9150aae6cf2c7d788",
       "bytes": 19969,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/lib/pwa.ts": {
       "sha256": "b4ccbacb372f66ec9f035610afcd256c3c656a643261a98885d54a87589c7b06",
       "bytes": 3460,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/lib/seoPredictiveEngine.ts": {
-      "sha256": "2fdf7d1d7d577e5ae3b496c03ac7eeaf46d3e03a32ffc8a00e924bcf4a8f69be",
-      "bytes": 24918,
-      "mode": "664"
+      "sha256": "23bd3ab36d3603170ab85b96d967f67007059e5ea33a39cc23dc833697f4b002",
+      "bytes": 24379,
+      "mode": "644"
     },
     "chronos-vault-module/src/main.tsx": {
-      "sha256": "60b9f5322f85293d8d65238a10320e89aaa3ef7209f1b8aeb601047c64c263be",
-      "bytes": 521,
-      "mode": "664"
+      "sha256": "5166470150c2449257cfe295ff1a43cad3d91dcc4bca7252df8248b0e8a56e43",
+      "bytes": 1796,
+      "mode": "644"
     },
     "chronos-vault-module/src/server/aetherBridge.ts": {
       "sha256": "e2b3c35a2f9a9f51776826dbacf4aa528a1673b3ed3a4392667c4b7734c9571d",
@@ -1386,7 +1856,7 @@
     "chronos-vault-module/src/server/cloudFunctionsEngine.ts": {
       "sha256": "af2f9e01c0701f97c87287aad60c5ff76e64248561ebd20089f22dbb985aaee0",
       "bytes": 17515,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/src/server/googleDriveSync.ts": {
       "sha256": "2c5aab7631e3332cdbfb7a939f058e17e4f7260b6176f47439a33326cabf5167",
@@ -1401,46 +1871,236 @@
     "chronos-vault-module/tsconfig.json": {
       "sha256": "01a54f95b49f1c648548c6981076e6d100a542bf420a5c08cd9244db91adddd6",
       "bytes": 587,
-      "mode": "664"
+      "mode": "644"
     },
     "chronos-vault-module/vite.config.ts": {
       "sha256": "091986399f805f3620800bd8701b00fa4a6d2e8ca9e0ec35caefc63ea083a3e2",
       "bytes": 3325,
-      "mode": "664"
+      "mode": "644"
+    },
+    "components/admin/AdminCoreTreePanel.tsx": {
+      "sha256": "6bf7af919f5dc21f84a7d9f54d6d65fd1b545d74794d8474e9bb1a1379d02757",
+      "bytes": 58066,
+      "mode": "644"
+    },
+    "components/admin/AdminEffectivenessAndArticlesClient.tsx": {
+      "sha256": "68c8abc9a395e6c08390237f633ceadb4f5ee0245d54cd13f6b70899cd6a4235",
+      "bytes": 66931,
+      "mode": "644"
+    },
+    "components/admin/AdminGscChartsPanel.tsx": {
+      "sha256": "8b9686fcf004610e99809e281e08332d2e9dd4114f4247772781aab794b9faa5",
+      "bytes": 91327,
+      "mode": "644"
+    },
+    "components/admin/AdminHealingCareClient.tsx": {
+      "sha256": "8adbb3b30775d2c922332f7730aed4c866346aa19dcde44b6a0a69643fb47aee",
+      "bytes": 40639,
+      "mode": "644"
+    },
+    "components/admin/AdminRosettesPanel.tsx": {
+      "sha256": "597633269259d28ba9e1bf98ea5975b49b1a524198c06a0949862de636071e77",
+      "bytes": 46506,
+      "mode": "644"
+    },
+    "components/admin/AdminShellClient.tsx": {
+      "sha256": "2ddd4592a9c6676872e346a7f34d5400c748e6bd5b0afdfd10053afd14ce3562",
+      "bytes": 6631,
+      "mode": "644"
+    },
+    "components/admin/ClinicalBomPanel.tsx": {
+      "sha256": "fb9fc67098ffcf9f6522749c6fdf4a14261618062d40d8d586e31a4af82e0dc6",
+      "bytes": 16474,
+      "mode": "644"
+    },
+    "components/admin/ConversionFunnelWebGL3D.tsx": {
+      "sha256": "1da903ab87564e5c24e287489939e5c8e0095a0aaeb7a795438731885cb50612",
+      "bytes": 21470,
+      "mode": "644"
+    },
+    "components/admin/FinancialBomForecastWebGL3D.tsx": {
+      "sha256": "311fcbf3bb3a779ce7cbb1a258cb2d856f1e8dfd5b12cc247cb215aed4f7a0b4",
+      "bytes": 31324,
+      "mode": "644"
+    },
+    "components/admin/GscIsometric3DChart.tsx": {
+      "sha256": "379483e3d722f640534f22a71d6e331de2139de9f12f71dbfc9d1433bdd4a9a8",
+      "bytes": 34349,
+      "mode": "644"
+    },
+    "components/admin/GscRealtimeWebGL3DStage.tsx": {
+      "sha256": "9c22546bffec5afa8880fd5827e29b716732fc2a4bb6ae08d37d751e67f1d3c9",
+      "bytes": 40427,
+      "mode": "644"
+    },
+    "components/admin/HealingOutcomesWebGL3D.tsx": {
+      "sha256": "526fcb3db325fbcdf764c23adf7671fdbd4389cd8b5b3bf910e5bfc648e098ce",
+      "bytes": 23484,
+      "mode": "644"
+    },
+    "components/admin/HoloCommandDeckClient.tsx": {
+      "sha256": "2ca30e97c19b89dc421a09f4aa1f9adca0cc511c1dd662a5c135d8872a587ddd",
+      "bytes": 22294,
+      "mode": "644"
     },
     "components/admin/InventoryManagerClient.tsx": {
-      "sha256": "d0fdec092ab2f49f8b23759c08072a68e938d129f79b85c9e0136de14d0224f1",
-      "bytes": 17251,
+      "sha256": "488c3794da17517d486b2eb945b37dce5a3f9946ef0a8ef76f1637459dce75fe",
+      "bytes": 30597,
+      "mode": "644"
+    },
+    "components/admin/OrdersFinancial3DClient.tsx": {
+      "sha256": "7768e8103407d4211f6b7d160960a0bef9c1b14a170f082d1a91302ad1f7c1ea",
+      "bytes": 825,
+      "mode": "644"
+    },
+    "components/admin/SeoGalaxyWebGL3D.tsx": {
+      "sha256": "dbc177d6808a6a325853278e902f7287af833fc4700f4a31e673c5203ed64dac",
+      "bytes": 21657,
+      "mode": "644"
+    },
+    "components/admin/SocialCampaigns12Panel.tsx": {
+      "sha256": "389f652ce57e089109604f832f3599c7d7a93f6bf701b3253059855a753a9e3d",
+      "bytes": 11161,
+      "mode": "644"
+    },
+    "components/admin/VisualSitemapCanvas.tsx": {
+      "sha256": "bbf299ce9b7bcb0e54b321ad91b91581065fec971941af59106305d316f3c104",
+      "bytes": 44399,
+      "mode": "644"
+    },
+    "components/admin/visual-sitemap/ArtboardsPartA.tsx": {
+      "sha256": "89d73e5ba7367cdd8b4e82719b5aee59011b4b52634e4b4664cc565d93ee4ab5",
+      "bytes": 53125,
+      "mode": "644"
+    },
+    "components/admin/visual-sitemap/ArtboardsPartB.tsx": {
+      "sha256": "3b8013de7b673dfe5d226462e8f5b4834d74e767b1bd09b7386ea335d0d8de03",
+      "bytes": 46959,
+      "mode": "644"
+    },
+    "components/admin/visual-sitemap/MockupShell.tsx": {
+      "sha256": "6fdfb454b56577f988aa2609e623afb1192d2ad7ea458b326dc996678da1fba9",
+      "bytes": 8657,
+      "mode": "644"
+    },
+    "components/ai/GeminiPanelAssistant.tsx": {
+      "sha256": "7cb395ac250a2c0c0dc308a1056c8fa8c9e645ea5961f8aaa0fdb372097a833f",
+      "bytes": 21264,
+      "mode": "644"
+    },
+    "components/analytics/EngagementTelemetryTracker.tsx": {
+      "sha256": "f6f48704f546c5c9df9eccfe63bfcf25be8cd0a7a8340324ef570d4682917e28",
+      "bytes": 5393,
+      "mode": "644"
+    },
+    "components/analytics/GoogleAdsTagAndConsent.tsx": {
+      "sha256": "fe56664b1812f031a6238eaa952fb22e73e275a3caeddaeaf1eb1afff2d7f128",
+      "bytes": 10465,
+      "mode": "644"
+    },
+    "components/analytics/PatientFlowMindMap.tsx": {
+      "sha256": "b01a7ac15632a651161141ece804e608f6b922df85e641f91fcc4054446d998e",
+      "bytes": 57647,
+      "mode": "644"
+    },
+    "components/analytics/PurchaseConversionBeacon.tsx": {
+      "sha256": "7996b3e0cc242304dde1c784edbce0198cf4cc1d0501f7daa8eea92b2d6ef161",
+      "bytes": 1549,
+      "mode": "644"
+    },
+    "components/anatomy/InteractiveLimbMap.tsx": {
+      "sha256": "f08275974340aa814630db8680a607d92270fa0b51114c376474d9c820865608",
+      "bytes": 9494,
       "mode": "644"
     },
     "components/auth/AuthProvider.tsx": {
-      "sha256": "c72a055e8cfa621a823482270a03e854d818882deec9ab560716d3a0c2675260",
-      "bytes": 209,
+      "sha256": "0d680594915ee494813241df64069cffb38ca4f3c71da0b91690649de99c2443",
+      "bytes": 339,
+      "mode": "644"
+    },
+    "components/auth/FirebaseAuthProvider.tsx": {
+      "sha256": "ecb591281e223c81edcd52294215987408b9012792505eaa6ef01d0e6c43f7d9",
+      "bytes": 3362,
+      "mode": "644"
+    },
+    "components/auth/GoogleSignInCard.tsx": {
+      "sha256": "7bbb3d15ed5bc313552076eade60ec9815ec0bfd19dbd825eb9e5a38bc105977",
+      "bytes": 6910,
+      "mode": "644"
+    },
+    "components/blog/BlogArticleTracker.tsx": {
+      "sha256": "ade05036630d02362c5154818ae082e592a0680d4c8b868c43f417dfa97928a1",
+      "bytes": 2041,
       "mode": "644"
     },
     "components/bmclinics-ai/BmClinicsAiHostClient.tsx": {
-      "sha256": "eb4e4c9a005dc74c7229767bd6ebaedb263cb807d702315ec80f9bc5ecd7f382",
-      "bytes": 5592,
+      "sha256": "31f641c11159f6804f7abb222aec0f7f4c797d1dd9684e90eaedbf81f3b6d9a2",
+      "bytes": 10457,
+      "mode": "644"
+    },
+    "components/bmclinics-ai/SystematizedSolutionsExplorer.tsx": {
+      "sha256": "9f628bea268b8c1029d49da3d7a02a67c71260fc5110f1695056ed15f98db4d7",
+      "bytes": 25164,
       "mode": "644"
     },
     "components/booking/BookingForm.tsx": {
-      "sha256": "6fc1fa7d551ebab62157d27eb0014790c409a9b1def8be6c81c5e8a6d412d468",
-      "bytes": 12301,
+      "sha256": "d808ec3e61c714d4012de41bf6d79c3f5554fbd4f987beb79258bef607547888",
+      "bytes": 21142,
+      "mode": "644"
+    },
+    "components/booking/TeleporadaBookingForm.tsx": {
+      "sha256": "e6461b4577c6a5c3dc56cbe45dd08840560de01810c526f90e15aaeb52757748",
+      "bytes": 16567,
+      "mode": "644"
+    },
+    "components/booking/ZnanyLekarzBookingWidget.tsx": {
+      "sha256": "65ae7088806044db336f515f444a2a530f3e89aa753fe99d6af9192ee462bacc",
+      "bytes": 1991,
+      "mode": "644"
+    },
+    "components/brand/BrandAiVortexIcon.tsx": {
+      "sha256": "44ce32c9297423ad9864c1c42c1fa0d07437aba2493facc73280691c2d249043",
+      "bytes": 548,
+      "mode": "644"
+    },
+    "components/brand/BujokMonogramLogo.tsx": {
+      "sha256": "853ef42d5798a72f4664f850953176c977216861309d8a07a52de46fad4959a7",
+      "bytes": 2198,
       "mode": "644"
     },
     "components/cart/AddToCartButton.tsx": {
-      "sha256": "df29c673835218bbb1c263e71a4eccb35502ce762e7008847663e6e2680e67c5",
-      "bytes": 1051,
+      "sha256": "de2886c096cd620e2efb40304f44d4b96435f9360467ea5395ffe6d4fd452160",
+      "bytes": 1820,
+      "mode": "644"
+    },
+    "components/cart/BookingDepositBanner.tsx": {
+      "sha256": "96310f771f22761b5c849bb28a000b3e9702613a7f42ff4f3ae2fbfafb5b55ff",
+      "bytes": 2363,
       "mode": "644"
     },
     "components/cart/CartIndicator.tsx": {
-      "sha256": "eac5548fc08285ae3a4d303cd6e1c93c9fa7d4db755bfb4ecd1697fd08ddcf70",
-      "bytes": 1250,
+      "sha256": "d572e8bfa57c16a3d35dbe148a0e384232f17b4d22ec3d2e5199d733e0cd3b35",
+      "bytes": 1383,
       "mode": "644"
     },
     "components/cart/CartProvider.tsx": {
-      "sha256": "8ec2d4a519e33e1a7369a86ba2eeca997c2a54810f429c7daf20f6c6a0194216",
-      "bytes": 3206,
+      "sha256": "e14fe3bae9962838358f23a0cf30f6557fb76412103ba22c3a074279408cb39b",
+      "bytes": 4254,
+      "mode": "644"
+    },
+    "components/cart/MobileCartPreview.tsx": {
+      "sha256": "e7657fc7dba26fda747688f8ae20d8bbbadbff72fa7cedadc8a80bf4221d54dd",
+      "bytes": 10077,
+      "mode": "644"
+    },
+    "components/cart/SpecialtyCartClient.tsx": {
+      "sha256": "fb58d94b3fed665d64b450f8008cd3e2038d4f09808d0b1a943cb149211de9c5",
+      "bytes": 9711,
+      "mode": "644"
+    },
+    "components/chirurgia/ChirurgiaShowcase.tsx": {
+      "sha256": "2a3ba130c95551ab69533bf04b9f80620236c7f7bfd6ace814347eb7b7091bb8",
+      "bytes": 9752,
       "mode": "644"
     },
     "components/chronos/AIWorkOptimizerAndMalwareView.tsx": {
@@ -1464,13 +2124,13 @@
       "mode": "644"
     },
     "components/chronos/VoiceAndHandwritingModal.tsx": {
-      "sha256": "b12b4df6606c5073add17e02e9af38492b26c61bd8ebd3c9b64c84f1ff2a1f13",
-      "bytes": 37904,
+      "sha256": "858cd5779cd9a1c8690a433ea204af81d0871a144412b7f5bb863c5c14174d45",
+      "bytes": 37909,
       "mode": "644"
     },
     "components/cms/LiveEditorToolbar.tsx": {
-      "sha256": "7a66f0ac63cb2e015dba3918bcc3e7248711a1fc92fbd5cd787a312aadf78d42",
-      "bytes": 34996,
+      "sha256": "3c438632a68d75d39a8af785825599bd17816d2f5adab97d2ba157e4ac22221a",
+      "bytes": 35492,
       "mode": "644"
     },
     "components/contact/ContactForm.tsx": {
@@ -1488,19 +2148,114 @@
       "bytes": 8934,
       "mode": "644"
     },
+    "components/depth/DepthSenderStudioClient.tsx": {
+      "sha256": "39e0da10dec4ca6f78edccc288fea519bc3647f117f8e4d58b99c866d4f7a2e8",
+      "bytes": 31389,
+      "mode": "644"
+    },
+    "components/depth/FluidRetentionOrbitalScanner.tsx": {
+      "sha256": "c0cd4c13e439577e867665e541d33fa34e8833b21473f07aeba4946aca715d7e",
+      "bytes": 43745,
+      "mode": "644"
+    },
+    "components/depth/WebGL3DMeshCanvas.tsx": {
+      "sha256": "dd401250f3eaf3e2c4f53486ed402d959ffb1f56acc0c0996c7143be3fa69e55",
+      "bytes": 18789,
+      "mode": "644"
+    },
     "components/design/DesignStudioAetherClient.tsx": {
-      "sha256": "dd3061794eaf3724ce5fadfcb93fddec43559a81f237cf6cefc774c08d78c6c8",
-      "bytes": 77901,
+      "sha256": "3f6e5c53515259fed624528b0ff7894658500b30d61960ec0592439ee09cc9ad",
+      "bytes": 91539,
       "mode": "644"
     },
     "components/design/MobileDesignStudioClient.tsx": {
-      "sha256": "21f69694fa095e0c3bc2b2c24fa15f90c77932e170ea62627e0db16d39af1360",
-      "bytes": 23748,
+      "sha256": "87edcf02296cce301193d4b078be8a0ae9370dbeca5c81938ecba42e732f3d2b",
+      "bytes": 23756,
       "mode": "644"
     },
     "components/dev/KillNextPortal.tsx": {
       "sha256": "5d44a2a6814a92c0e1054d8d8e494964c5b26e2d3184801eb8495fe8891d6ece",
       "bytes": 721,
+      "mode": "644"
+    },
+    "components/estetyka/AcousticTriangularMesh.tsx": {
+      "sha256": "108477544d407e940daf2879f0fc2582743a1d9eb930b6e624b376ff35c5b8d5",
+      "bytes": 8935,
+      "mode": "644"
+    },
+    "components/faq/SpecialtyFaqClient.tsx": {
+      "sha256": "41907695c0a5faf90cd9e1792321261b7d3fa3fc5c325541ed17a82ac89bb9fc",
+      "bytes": 8269,
+      "mode": "644"
+    },
+    "components/flebologia/CompressionStockingDiagram.tsx": {
+      "sha256": "7fb82759ce38971bb50508a696f3cd093d7747ade78b638b05c5be309b9656e6",
+      "bytes": 39254,
+      "mode": "644"
+    },
+    "components/flebologia/DopplerVeinMapApp.tsx": {
+      "sha256": "a658e82e6380d3fea60a5aa3cba4fb05f929763560838106ffc2979a731b0e16",
+      "bytes": 47063,
+      "mode": "644"
+    },
+    "components/flebologia/FleboAnatomicalIcons.tsx": {
+      "sha256": "fbf8e65a48b3c20d37dfc89f251ed68b0e00bdd71b2f7845c892102b80817374",
+      "bytes": 6063,
+      "mode": "644"
+    },
+    "components/flebologia/FlebologiaFullPage.tsx": {
+      "sha256": "d15f97b1bc2f969c867edd0555e637fef5fe1f6bc2b0fe3166ace454e0d1cfb3",
+      "bytes": 30923,
+      "mode": "644"
+    },
+    "components/flebologia/FlebologiaMcmlShowcase.tsx": {
+      "sha256": "b60824ae289aea820c29fd569f333a8cd4fcd1a59b922cff89a3b731ec84ff04",
+      "bytes": 19619,
+      "mode": "644"
+    },
+    "components/flebologia/FlebologiaScopeInteractive.tsx": {
+      "sha256": "74ea9fe9e6c0f7c5c64ce6a14039bfde34cdbdfa743fba320812b3e384a6d2ff",
+      "bytes": 12120,
+      "mode": "644"
+    },
+    "components/flebologia/FlebologiaServiceShowcase.tsx": {
+      "sha256": "dacb1de04263ca55faa54378cd9a7892036ba2c64cb2b2116893f91e2e068003",
+      "bytes": 19576,
+      "mode": "644"
+    },
+    "components/flebologia/FlebologiaSymptomApp.tsx": {
+      "sha256": "7ab04812191db16b6a3be1053f0783496fbdc80b953eb9d15486b77314dc6fc1",
+      "bytes": 21955,
+      "mode": "644"
+    },
+    "components/flebologia/FlebologiaWindowParallaxHero.tsx": {
+      "sha256": "f4701ce2257dfeea7c3b458e7dba09d94c95446b875c295b7305fba07721001f",
+      "bytes": 733,
+      "mode": "644"
+    },
+    "components/flebologia/flebologia-liquid-glass.css": {
+      "sha256": "beddb2e5e532c8d7f9ed501a71660ea3a104e27e79a43c8b597bf5c0c5053287",
+      "bytes": 11568,
+      "mode": "644"
+    },
+    "components/healing/EmbeddedWound3DScanner.tsx": {
+      "sha256": "c7256ccd259e5b62cf2f7762ad6cf3768a8a8ffac1b17403713d48b83a570cbe",
+      "bytes": 72940,
+      "mode": "644"
+    },
+    "components/healing/PostOpCareLandingAndApp.tsx": {
+      "sha256": "aeae65e4ca6cc228221547d19365ecf4e7537012de88715502bedb3af2af21f8",
+      "bytes": 129205,
+      "mode": "644"
+    },
+    "components/healing/Wound3DViewport.tsx": {
+      "sha256": "1f078d12aa551dcc068387eb6db6ccbcc18fb40e05285dc8cdf5ea412817fe85",
+      "bytes": 25939,
+      "mode": "644"
+    },
+    "components/healing/WoundCarePhotoModule.tsx": {
+      "sha256": "6f45dc9c92f83b7c5fd37a765d0c07f2d4ab673d8dbcadc911ae0021d31d2f6d",
+      "bytes": 21570,
       "mode": "644"
     },
     "components/home/HeroClinicBackdrop.tsx": {
@@ -1509,8 +2264,13 @@
       "mode": "644"
     },
     "components/home/ZakresCareSection.tsx": {
-      "sha256": "9268c9a6c4104f4ca758db8d5d6982f589c6b1a64d1c07ef1cd41059be7db8ff",
-      "bytes": 9860,
+      "sha256": "5837551dd24f571b21026647ee55def84c3ccdd32366d755512af568a88addc7",
+      "bytes": 9836,
+      "mode": "644"
+    },
+    "components/i18n/LanguageTogglePill.tsx": {
+      "sha256": "9c83a4f56a994bf0da8a336045edf6f60904c5e3eda1db238b6d5f842a31ffce",
+      "bytes": 2349,
       "mode": "644"
     },
     "components/landing/LandingFrame.tsx": {
@@ -1518,24 +2278,29 @@
       "bytes": 1447,
       "mode": "644"
     },
+    "components/layout/GestureNavigationShell.tsx": {
+      "sha256": "9352a45ae81e985a786cdd2ba841598b637b4abc3aa0ea5c6c8868f8af26adc7",
+      "bytes": 12399,
+      "mode": "644"
+    },
     "components/layout/SiteFooter.tsx": {
-      "sha256": "0c518a24a0af7806f558936078ef2415558b9a81a4a420a20ac21afc1f24602c",
-      "bytes": 10612,
+      "sha256": "aac49a78ebf089b3c1e3de2a16cfd8609439d702cc7110d698c105d6bf2ea77f",
+      "bytes": 9000,
+      "mode": "644"
+    },
+    "components/layout/SiteFooterSlot.tsx": {
+      "sha256": "36c360cabcc7ccbcbdc0839790fdd2de9ce89b4d9c1c3257e5a66c3f5bf66ee6",
+      "bytes": 669,
       "mode": "644"
     },
     "components/layout/SiteHeader.tsx": {
-      "sha256": "9156773756c8d619d1139ff5f203cac53f2284405174537ab20a4438a13aa9e0",
-      "bytes": 7715,
+      "sha256": "24f632eebade11734db4f807b5b49add18a125dddffe203731c1b246a569673e",
+      "bytes": 12263,
       "mode": "644"
     },
     "components/lovable/AestheticTechnologiesClient.tsx": {
-      "sha256": "15274367d300b7c54bebc1e727d99763429bc25047688369e6e323176b4a2a7a",
-      "bytes": 5050,
-      "mode": "644"
-    },
-    "components/lovable/HealingChecklistClient.tsx": {
-      "sha256": "af182bcf2c57abf8fe218a9102dbe1111b070b0439ac117f85a9dc8fae3238dc",
-      "bytes": 4875,
+      "sha256": "9b97acaf88ac39234063bbe75ac4608c01a109f100b6a13e9b036c9296641ea0",
+      "bytes": 13427,
       "mode": "644"
     },
     "components/lovable/LaserProtocolsViewer.tsx": {
@@ -1543,24 +2308,189 @@
       "bytes": 2215,
       "mode": "644"
     },
+    "components/lp/CampaignConversionModule.tsx": {
+      "sha256": "0c8adafbbf51d9af953c161f32987d3ad724ddf99209f63387286a7ce9232cf2",
+      "bytes": 9218,
+      "mode": "644"
+    },
+    "components/lp/ChirurgiaOgolnaLandingClient.tsx": {
+      "sha256": "6ca2770fb54f8bfe9d3d0a6d94ac56688bd4a356b7d5fa4af7e027adaa54d68b",
+      "bytes": 30755,
+      "mode": "644"
+    },
+    "components/lp/FlebologiaLandingClient.tsx": {
+      "sha256": "3334b0571f55d09b6facfb524bed9b1eeabba24d1a8f987bae7c1e4ec6be6b5f",
+      "bytes": 17850,
+      "mode": "644"
+    },
+    "components/lp/LandingSharedSections.tsx": {
+      "sha256": "5f3112c81c81bf0dafbae0af273298c885bba865f349ace22a83d28ae8a74930",
+      "bytes": 83338,
+      "mode": "644"
+    },
+    "components/lp/MedycynaEstetycznaOfflineLanding.tsx": {
+      "sha256": "3f8b342ec0bafdf3d493ab6a131786e3b4938eaceac9336b0e57d75989fb2d9a",
+      "bytes": 55569,
+      "mode": "644"
+    },
+    "components/lp/ProktologiaLandingClient.tsx": {
+      "sha256": "200f3880898189462db28a02508b3565582ad8cf05b0555f8648b78eeb752e84",
+      "bytes": 28164,
+      "mode": "644"
+    },
+    "components/pacjent/BioelectricWaitingRoomBadge.tsx": {
+      "sha256": "3c2c0d69bfba96c558b4d5ee8ac2ad6340304235920bf125525baf7230840577",
+      "bytes": 4842,
+      "mode": "644"
+    },
+    "components/pacjent/PatientMaterialsWorkspace.tsx": {
+      "sha256": "d6275644d275bf131a1145bc9b5030bfbe1d789b25d900c092b199c1f761aca9",
+      "bytes": 31731,
+      "mode": "644"
+    },
+    "components/pacjent/PatientZonePortalClient.tsx": {
+      "sha256": "f2d65cf022cf80236256b556087030fb2cd89c07e200eb7a05d2d0914df07581",
+      "bytes": 40692,
+      "mode": "644"
+    },
+    "components/pacjent/PreOpDocumentPortalClient.tsx": {
+      "sha256": "1722c89d72d57af4add05a9d058e06cf4fb86400247bcc23ac2cee083b524fa4",
+      "bytes": 17188,
+      "mode": "644"
+    },
+    "components/pacjent/PreOpEmailStudioClient.tsx": {
+      "sha256": "c6087b1a598eb86bb5de49fd17cc52806e4e30d75aab74622f2b17867607b9d3",
+      "bytes": 12820,
+      "mode": "644"
+    },
+    "components/patient-flow/FlebologiaPlatformClient.tsx": {
+      "sha256": "cc3d7ece0f3b04c9d53e8dad4ed27cba0383e5ef2f84ce406fa32a5fbcaa94bb",
+      "bytes": 65909,
+      "mode": "644"
+    },
+    "components/proktologia/ProktologiaFullPage.tsx": {
+      "sha256": "e5848dc06e7a78d861344ccfd5f9911478cd05574f617ea4018083adabb8bcc5",
+      "bytes": 22335,
+      "mode": "644"
+    },
+    "components/proktologia/ProktologiaMcmlShowcase.tsx": {
+      "sha256": "e0b40fdc560e1323e599193d577e6d90a7f180926053ad843a3ff7d09aaa1bc1",
+      "bytes": 16576,
+      "mode": "644"
+    },
+    "components/proktologia/ProktologiaScopeInteractive.tsx": {
+      "sha256": "e3e7b293cc12d4c3440a600a2514d7a2eccee4175d1dddd22eb37de69fec6ce1",
+      "bytes": 11030,
+      "mode": "644"
+    },
+    "components/proktologia/ProktologiaSection1Symptoms.tsx": {
+      "sha256": "260a25a265ef0bccdf811e454209885945317cd6675e6c63b8179f67d93132f8",
+      "bytes": 13777,
+      "mode": "644"
+    },
+    "components/proktologia/ProktologiaSymptomApp.tsx": {
+      "sha256": "6a52b34c692982627b20e1fc2a02d3380282a6678428fcb30914b8af2db149de",
+      "bytes": 24347,
+      "mode": "644"
+    },
+    "components/proktologia/ProktologiaSymptomExperience.tsx": {
+      "sha256": "6347ae913e60befc06b76b19bcb6d516c3622a66de8d4d5364ef271741085039",
+      "bytes": 12672,
+      "mode": "644"
+    },
+    "components/proktologia/SymptomDiaryClient.tsx": {
+      "sha256": "e312a89cb8b473b4b831bc2771d0b98f8cf9de8092cb6daa5ac96297b04dbcfd",
+      "bytes": 21625,
+      "mode": "644"
+    },
+    "components/scanner/ClinicalQuickScanner.tsx": {
+      "sha256": "5b4283495e618b9ce932732173c19031bd671c7e77bf0bc5e47ecb9c39fc5459",
+      "bytes": 91530,
+      "mode": "644"
+    },
+    "components/shared/AmbientVideoIntervalHero.tsx": {
+      "sha256": "f512aa859a4d6b1815cd599db4230695fa15841166c74c3df61615d0900f5152",
+      "bytes": 5090,
+      "mode": "644"
+    },
+    "components/shared/ArchitecturalWindowParallaxHero.tsx": {
+      "sha256": "3f10912a65058225a6aaece361e2fd64c1d60e7c9a2aafcc9fe6d4eba49ec14d",
+      "bytes": 12651,
+      "mode": "644"
+    },
+    "components/shared/CategoryParallaxPhoto.tsx": {
+      "sha256": "3669b6fdbe4b57bdf64b70e82f49ee891cb02bdd187351b5ae076f8b5384dd65",
+      "bytes": 1116,
+      "mode": "644"
+    },
+    "components/shared/ClinicGoldMapCard.tsx": {
+      "sha256": "727d6e58c151d10df694620ba2bb000a63b7eb9b60a77232a5fbb7b71c1a6ae0",
+      "bytes": 3699,
+      "mode": "644"
+    },
+    "components/shared/ConsultationButton.tsx": {
+      "sha256": "7c722db1d45fb481229d804c898cbc1a0a1e300bd4ae7e0c5428814e62af5e07",
+      "bytes": 1894,
+      "mode": "644"
+    },
+    "components/shared/DriftingPatientReviews.tsx": {
+      "sha256": "f405a124a6deb69456302eead8121c0d3350f1516e35361bb204bb8498e3e4b0",
+      "bytes": 14228,
+      "mode": "644"
+    },
+    "components/shared/GlobalParallelogramParallax.tsx": {
+      "sha256": "44688fad10ff4b8964d7d9303b1a9b0867dfaa48c0da4a472ce4049cd1478334",
+      "bytes": 5706,
+      "mode": "644"
+    },
+    "components/shared/SafetyClearanceShield.tsx": {
+      "sha256": "62c75810d50c17be2bdec0beca3c9458f61c3ada9a86a5e65874373e5f0cd4ab",
+      "bytes": 8624,
+      "mode": "644"
+    },
     "components/shop/ShopCmlCatalogClient.tsx": {
-      "sha256": "318c5e1d2ed083c733f2ca0efbf7b8e7b60918ea1a225e555175f7ef1f835048",
-      "bytes": 7508,
+      "sha256": "2a4dc321e3cea7d50e2fb8ff97a11b6f41d66344bc5afb5f9e9b209c88b1af66",
+      "bytes": 9647,
+      "mode": "644"
+    },
+    "components/shop/ShopPlaqueCarousel3D.tsx": {
+      "sha256": "eea83aa090424b0eba93dbf024845136d6c27dbd0142858e1f1b69b1382a6d36",
+      "bytes": 27894,
+      "mode": "644"
+    },
+    "components/shop/SpecialtyStoreStandardView.tsx": {
+      "sha256": "3e09235cb560e608971fc72a71e0ef1f261ee138182d5ea9db11ab6c029f6211",
+      "bytes": 15596,
       "mode": "644"
     },
     "components/sitemap/InteractiveSitemapClient.tsx": {
-      "sha256": "2af78d4d59e3304a2cc1558fe865f9d9c6dd672828d3cad525ec6caf4202a49c",
-      "bytes": 39151,
+      "sha256": "de258c98db267cf2005d2e75c684d0acfa3fc13aa75767cd810a6f1bbc9a8dba",
+      "bytes": 40232,
+      "mode": "644"
+    },
+    "components/social/SocialAppIconsBar.tsx": {
+      "sha256": "84f9d113cd5b365f04740fa887d4a9e192d03826e8878cb0dc5f747ad587aa19",
+      "bytes": 4290,
+      "mode": "644"
+    },
+    "components/social/SocialIconsGalleryV3Client.tsx": {
+      "sha256": "39a4ede0b2baa25cbcfc1d9aa2e814d64c305f4b343201b9897c9efa3c0f00d9",
+      "bytes": 16088,
+      "mode": "644"
+    },
+    "components/social/SocialIconsShowcaseClient.tsx": {
+      "sha256": "39a4ede0b2baa25cbcfc1d9aa2e814d64c305f4b343201b9897c9efa3c0f00d9",
+      "bytes": 16088,
       "mode": "644"
     },
     "components/theme/CategoryBackground.tsx": {
-      "sha256": "daf2fbb7f4a378dc83c2f40fc1b92b4b35a8a6d860ecdec4d9bdd63dd01325cb",
-      "bytes": 733,
+      "sha256": "5475d35f6b096c26e50f122584bc87f17b1c1f7a9a4321bb7705ec6d09f39fa1",
+      "bytes": 954,
       "mode": "644"
     },
     "components/theme/CategoryBackgroundMotion.tsx": {
-      "sha256": "ab63db7a4ea71657dd86e72bbea79cc844a03532fd5e36d655711c91b4e9faa6",
-      "bytes": 1404,
+      "sha256": "fc5f101ae4b4e9616d84c146a784dd4e5d63ed9e5e739cb5bb55150fc03b6f81",
+      "bytes": 4403,
       "mode": "644"
     },
     "components/theme/CategorySubthemeShell.tsx": {
@@ -1568,24 +2498,74 @@
       "bytes": 4043,
       "mode": "644"
     },
+    "components/wiedza/InteractiveGuideClient.tsx": {
+      "sha256": "fc4dad6268dd9c6edf5a13a0cb090869f77edacaaab255c80e0ba0b4940bee8c",
+      "bytes": 27268,
+      "mode": "644"
+    },
+    "components/wiedza/WiedzaMcmlClient.tsx": {
+      "sha256": "22e4bda26af1200266453b1839a65a1294def2f9ee67c5170421b3a5ba2eb3bc",
+      "bytes": 36633,
+      "mode": "644"
+    },
+    "config/clinical/flebologiaRules.ts": {
+      "sha256": "31d1e829049bede93b93ddad3aa5356e0dc8c9651097fc00f624606696764114",
+      "bytes": 17610,
+      "mode": "644"
+    },
     "lib/agentLlmEngine.ts": {
-      "sha256": "5438ceda04d2c873486cbd59eebc0ff480f56272a7e78e2ee3ff5a052f8bb8be",
-      "bytes": 6807,
+      "sha256": "21977e47730e3b8dca59de209216c1a09847644e61203cc632b7b91aa6f56199",
+      "bytes": 7487,
       "mode": "644"
     },
     "lib/authGuard.ts": {
-      "sha256": "aed34a532c989dd5a0a3ac2334a0dbc945ad8905bcb44c2fb8f97995e1838ab2",
-      "bytes": 476,
+      "sha256": "88bdfc7e936a0bce4bdee53806798f283e2049b82fc9f3c015670a79b211d44f",
+      "bytes": 1518,
       "mode": "644"
     },
     "lib/authOptions.ts": {
-      "sha256": "c9be7c0a8e53ce0cf800a3d2baa09a2a17c807fa7f5c56b5c905cc60640b02e9",
-      "bytes": 3635,
+      "sha256": "68031e357a95581c239288d949e607ec86f8140903b31137adde59a618018b4a",
+      "bytes": 7097,
+      "mode": "644"
+    },
+    "lib/authSession.ts": {
+      "sha256": "79b0e2da8b3f489afacf67ad031eab9c265f5e4155e4cfa09562c6ff5b33d248",
+      "bytes": 415,
+      "mode": "644"
+    },
+    "lib/blogSpecialties.ts": {
+      "sha256": "20775aeef4958bf1f2c4b323ea55269d3ba46f09a0a43e962818c37c934807e9",
+      "bytes": 2920,
+      "mode": "644"
+    },
+    "lib/calendarAuthorization.ts": {
+      "sha256": "4837d7992bceb3f70da72d14998bfdd8932c2ef21ec6218ac435b78190ebf1c7",
+      "bytes": 2005,
+      "mode": "644"
+    },
+    "lib/campaignTracker.ts": {
+      "sha256": "7f9613afa2bc407b7b81b156ba8a940bfe260b8fb03c9d52102f90d91652458d",
+      "bytes": 4176,
       "mode": "644"
     },
     "lib/categoryThemes.ts": {
-      "sha256": "5ca683455feeced95326720a7303c098f6b2ac4e88bd394bf5f4fa9430d65a97",
-      "bytes": 2285,
+      "sha256": "ff3cdeda9511daa6096e6bf808374383d5a0b457fa200cf58c5520b94f45a7b3",
+      "bytes": 2275,
+      "mode": "644"
+    },
+    "lib/chfFluidRiskEngine.ts": {
+      "sha256": "d6af2da78ec6f3345f1a1c6976be472b7739f25088f795ab4de8ae9e883ff4ab",
+      "bytes": 19242,
+      "mode": "644"
+    },
+    "lib/chirurgiaProceduresData.ts": {
+      "sha256": "fb9c8b7fdb46a6f409afb337b7365326beb35f5b43d1438d92429423dbcacd64",
+      "bytes": 6589,
+      "mode": "644"
+    },
+    "lib/chronos-seo/predictive.ts": {
+      "sha256": "a31df5ad81a94db7cab0209d73d29976c60271afc448c2001ce1d09493e94595",
+      "bytes": 9591,
       "mode": "644"
     },
     "lib/chronos/calendarSync.ts": {
@@ -1594,8 +2574,33 @@
       "mode": "644"
     },
     "lib/chronos/clinicModels.ts": {
-      "sha256": "b70c9d7cfd8e920bab604a086a872dd9ace06ed7dfae243725186d704d512e08",
-      "bytes": 7237,
+      "sha256": "7ed46b8be3ab00eed92ab663c2f66c0d8ec486d27794265d7969d1bba1059196",
+      "bytes": 28604,
+      "mode": "644"
+    },
+    "lib/chronos/cloudAi.ts": {
+      "sha256": "b25eb2db2346857a1aa2370e7823ea90b1866d06ccc1cc4b20331c60735b130b",
+      "bytes": 4470,
+      "mode": "644"
+    },
+    "lib/chronos/cloudAiSchemas.ts": {
+      "sha256": "2e608d369c59b19f98b5e885226b4dc6cabbe375148aea8e1f021d58bd5bcce3",
+      "bytes": 10569,
+      "mode": "644"
+    },
+    "lib/chronos/cloudAuth.ts": {
+      "sha256": "1060d1605f37d73881219dc4cc1eda9c81e60b17727c2c0431b159c86a3afd56",
+      "bytes": 5474,
+      "mode": "644"
+    },
+    "lib/chronos/cloudDocuments.ts": {
+      "sha256": "0b00997e3db8692dd4b7d41687530432c5549db65cf9b15b281bf1469c39a63d",
+      "bytes": 1761,
+      "mode": "644"
+    },
+    "lib/chronos/cloudStore.ts": {
+      "sha256": "869359cf6ab3dd626ae673f1a530092fca3927c64c29ce5f1093b877c8fb95ae",
+      "bytes": 1881,
       "mode": "644"
     },
     "lib/chronos/export.ts": {
@@ -1609,23 +2614,38 @@
       "mode": "644"
     },
     "lib/clientSpeech.ts": {
-      "sha256": "51eac25486d9ccbf5b3f3adc6307819f081380bcc2deadabeeec173590f2275e",
-      "bytes": 10519,
+      "sha256": "8a086ddfa6d8d6258423600ef441ba7a2a7dc9aeb048fb88aaeba9b645fccfa8",
+      "bytes": 18166,
+      "mode": "644"
+    },
+    "lib/clinicalBomStore.ts": {
+      "sha256": "f6554e9fee9bae58aaf8dfbf576be13524591f7c6b9ea5ec206330dc8ec34984",
+      "bytes": 18251,
       "mode": "644"
     },
     "lib/cmsStore.ts": {
-      "sha256": "962dff52b5050f2d65505b381ed5c392bb486246f1f24cbde1dab2e20d090180",
-      "bytes": 9532,
+      "sha256": "e6bfa8f345d41ea7cc2bf2f6b0d9767f7fc1ddd0da6a35032bfe85efc2e677a7",
+      "bytes": 7406,
       "mode": "644"
     },
     "lib/content.ts": {
-      "sha256": "620dad204693124c10faf0a2d115257edf475ebf20f76d452e2c6c9401466f29",
-      "bytes": 1907,
+      "sha256": "73eeddc0804e83545b219edd79f9e7d6296ecce96c61119a5795e3eb2c279653",
+      "bytes": 2753,
+      "mode": "644"
+    },
+    "lib/db/threeDatabasesConfig.ts": {
+      "sha256": "ea3f3890935f76567e06b7545f6093d0b3a37b41f9d433448c95f924a5d3c3e1",
+      "bytes": 2599,
+      "mode": "644"
+    },
+    "lib/depthSenderHub.ts": {
+      "sha256": "97798d6d5823253733b34b220678e192cfdb2f2a397efc6dd19223f245198d9e",
+      "bytes": 30976,
       "mode": "644"
     },
     "lib/designLibraryData.ts": {
-      "sha256": "48c08fb532ec701c03837523434b2ba7cb89d953c6f4edc2e9f9f67106e79776",
-      "bytes": 25053,
+      "sha256": "5c4f6a0b33872ec06d695cf3442f197e1aa9aa6e82c545cf043a66aab5e30cad",
+      "bytes": 34459,
       "mode": "644"
     },
     "lib/designStudioPresets.ts": {
@@ -1634,8 +2654,8 @@
       "mode": "644"
     },
     "lib/designStudioStore.ts": {
-      "sha256": "af8fd21f6bad9eb95c0d536b0f56133b88d93f3ff6d91800412fe6f605596b91",
-      "bytes": 21802,
+      "sha256": "930dabe7aa9e40bafc18fb72121e258447cc8c1fff2ecc09d8ef1e5d32dd97d1",
+      "bytes": 26995,
       "mode": "644"
     },
     "lib/doctors.ts": {
@@ -1643,14 +2663,64 @@
       "bytes": 1046,
       "mode": "644"
     },
+    "lib/dopplerVeinMapData.ts": {
+      "sha256": "8c8a4a8efbeaedcfa9fc7b87ad2e400484cc0bc51c053c1891cb6d65a5c15e0e",
+      "bytes": 20626,
+      "mode": "644"
+    },
+    "lib/engagementTelemetryStore.ts": {
+      "sha256": "5c25f132cf31e3463d97c33df2e6a94528e2104856789bfaa7e5099f596874f3",
+      "bytes": 12541,
+      "mode": "644"
+    },
+    "lib/firebase.ts": {
+      "sha256": "7aaee1a4eaa4915216e60c23a153c72ca5eb5392befd35a1e03163c212a6c928",
+      "bytes": 2979,
+      "mode": "644"
+    },
+    "lib/firebaseTokenVerify.ts": {
+      "sha256": "1252b0b2065b0b6b06be74381eee3496194f16c2a671a7366baab841c2af80a9",
+      "bytes": 3388,
+      "mode": "644"
+    },
+    "lib/geminiChatStream.ts": {
+      "sha256": "9a27926033cb730f76ca1c3f6908bbc2c8e832dfaf924afea4a372187c673904",
+      "bytes": 7894,
+      "mode": "644"
+    },
+    "lib/geminiPanelBus.ts": {
+      "sha256": "f534415a47083f71db3c1b8fe39504b66f330a1293f51b9d892fabde2e3639d9",
+      "bytes": 2452,
+      "mode": "644"
+    },
+    "lib/googleAdsConfig.ts": {
+      "sha256": "b191fd4a8c4387dee022dc5dcb4afa0e180731ce98d564b73156d9823fc33dd3",
+      "bytes": 10684,
+      "mode": "644"
+    },
     "lib/googleCalendar.ts": {
       "sha256": "18066edb0b218c2a08692cc4821f517c4ec1f83720749f93d39fb5bb766ffccc",
       "bytes": 2091,
       "mode": "644"
     },
+    "lib/gscAnalytics.ts": {
+      "sha256": "9242ee8cc19ee02c84d36a57f08eda9efade86a520fc5b8866d4a58543a69621",
+      "bytes": 22923,
+      "mode": "644"
+    },
+    "lib/healingCareStore.ts": {
+      "sha256": "ca571c2da38853a7d6bdcb8092fca29f0b42962a7492f2f4692fbf6a5ff4b2d2",
+      "bytes": 31688,
+      "mode": "644"
+    },
     "lib/holdingSecurity.ts": {
-      "sha256": "1590de74d3bf96293b86c371c0fb67db88d183b72a0381ca40d83c4a6fbd1f4c",
-      "bytes": 13957,
+      "sha256": "56687801b20df39be1866727162d110e0b9ddcf0f1b48e330bc22818b4c2b1a7",
+      "bytes": 13964,
+      "mode": "644"
+    },
+    "lib/interactiveGuidesData.ts": {
+      "sha256": "9dd32165bfe17c3d0f9935fb5ca3e730d5168ac57d8cc3b7ccc0312725028751",
+      "bytes": 42421,
       "mode": "644"
     },
     "lib/kms.ts": {
@@ -1659,13 +2729,8 @@
       "mode": "644"
     },
     "lib/lovable/aestheticTechnologies.json": {
-      "sha256": "8ce7d58a3407818d3036485171785cda111e389cac25933d4d18c44cb4e52872",
-      "bytes": 34487,
-      "mode": "644"
-    },
-    "lib/lovable/healingSchedule.json": {
-      "sha256": "1ccbb5e33197a750c4fa722ffe7e192b88a191af22d12cc99b71e517ae4096cb",
-      "bytes": 6854,
+      "sha256": "129841875ed4893866290b9ea1d5a290b110845fa98d881e36bebd953e4e205d",
+      "bytes": 36203,
       "mode": "644"
     },
     "lib/lovable/knowledge-base/device_catalog.json": {
@@ -1708,39 +2773,144 @@
       "bytes": 1283,
       "mode": "644"
     },
+    "lib/patientAutomationStore.ts": {
+      "sha256": "ef473978aeb1b6d4f3dcedecc6b38a2db335113c8c176e402c803f2c309598db",
+      "bytes": 8789,
+      "mode": "644"
+    },
+    "lib/patientEmailTemplates.ts": {
+      "sha256": "c5adc5937e31fdec8462797997b50df001dcd3f1eeb7ab42ef87dd5b8cc04819",
+      "bytes": 15875,
+      "mode": "644"
+    },
+    "lib/patientKeywordsDataset.ts": {
+      "sha256": "0e1c95b98cc83e3a43e88eec7618b480a6ab7f6c77793e2cdba19b8bbe2b416c",
+      "bytes": 32072,
+      "mode": "644"
+    },
+    "lib/patientMaterials.ts": {
+      "sha256": "6ab04d8bfb85274ed68837dc3dd513dc981f8d20b3981a478149a74cfc5ac183",
+      "bytes": 17622,
+      "mode": "644"
+    },
+    "lib/patientSession.ts": {
+      "sha256": "b6f40afbcb8cb21144051bb314d5c486e8a8dfff1014395d05d4cd8f534c9a0f",
+      "bytes": 3034,
+      "mode": "644"
+    },
+    "lib/patientZoneStore.ts": {
+      "sha256": "b29af4c98d517344978a72058d07ad0ca1e1560f200d058dc6f2208c83770e77",
+      "bytes": 9546,
+      "mode": "644"
+    },
     "lib/patients.ts": {
       "sha256": "cbb6b491671c431df97f114564d4f8ff9b586e1caa67621fd8b2f07a64cb9e86",
       "bytes": 616,
       "mode": "644"
     },
     "lib/payments.ts": {
-      "sha256": "34a8a65475aa56a75d25acdd942f7e3a12f4f1cc3acc171f6f1932d133d5fa6a",
-      "bytes": 3489,
+      "sha256": "31b0b3e0b80a5d41fcbba75e2ede3c8919b8ee9e9cb78e95e09ffb3fa6776631",
+      "bytes": 3697,
+      "mode": "644"
+    },
+    "lib/preOpProcedureEmails.ts": {
+      "sha256": "c190d24c26c6b7e43ccf4bd0c7a5e0c5645b126e42e4f58ed1a3b8162d5f091f",
+      "bytes": 34721,
       "mode": "644"
     },
     "lib/prisma.ts": {
-      "sha256": "8fff91875b6be6c8f1f4a38cd9285dfe8fdc3ba889e89037287d24dc1c73ce45",
-      "bytes": 270,
+      "sha256": "230240a35851420e02aba8188d0a717d5b20f8346edf91c785f8fc7e9843e109",
+      "bytes": 788,
+      "mode": "644"
+    },
+    "lib/publicationAnalyticsStore.ts": {
+      "sha256": "4f1fbbdd0825754f7a75537629e59e74237a3d30c4209b81e2c70a3ad55d0486",
+      "bytes": 16902,
+      "mode": "644"
+    },
+    "lib/realtime/gscTelemetryRingBuffer.ts": {
+      "sha256": "a686f4fd29d21b2d8488f06d2a2692cb1b5b6d3e5bba585687aa62c381bc3bfe",
+      "bytes": 1665,
+      "mode": "644"
+    },
+    "lib/securityConnectorHelpers.ts": {
+      "sha256": "616849d515facfe3c1a1a8b4a74da115b3d67a3787b4b3fc285b0565aa57ce40",
+      "bytes": 7621,
+      "mode": "644"
+    },
+    "lib/seoPatientProfilesStrategy.ts": {
+      "sha256": "976c5b674b4a074bd2069b57143751c292e29422f4be8e2765851a53cb5d46b2",
+      "bytes": 9398,
       "mode": "644"
     },
     "lib/servicesCatalog.ts": {
-      "sha256": "1e3e5d5016a28e167185e8a0893847032e5c6f7bf050aea29276bfc82c6e4417",
-      "bytes": 15753,
+      "sha256": "dbdfb285ca740f397ed3e3e11c98740764ef6303eefcd80702568fc14a5fe8c8",
+      "bytes": 20372,
       "mode": "644"
     },
     "lib/shopInventoryStore.ts": {
-      "sha256": "4d1ca34549a3e31e2450567ea41159b2e9e37d670ac2c3095113a5f0e876d531",
-      "bytes": 9417,
+      "sha256": "e687a1f4d2ecffebee6ef86e7106ac50a7ed878ad677ebd639a7898b4bc08968",
+      "bytes": 20734,
+      "mode": "644"
+    },
+    "lib/shopThemeTokens.ts": {
+      "sha256": "69ad1a9f8c6f40dc1cb47d58065e664b1c1a6cc956a6c8598612f6947745c3f3",
+      "bytes": 591,
+      "mode": "644"
+    },
+    "lib/smoothScrollInertia.ts": {
+      "sha256": "5a49ce2edcc6b1196191a763ed36ff97f05a3e36b1e699a4c221a388cb9f31ad",
+      "bytes": 3572,
+      "mode": "644"
+    },
+    "lib/smsGateway.ts": {
+      "sha256": "327b949a0175e8b90e9c890cc401954a393f349343be4213aadbc40ca0f53661",
+      "bytes": 6556,
+      "mode": "644"
+    },
+    "lib/socialCampaignsConfig.ts": {
+      "sha256": "89d807f8c66caacff3dc185e933cef64cd857ee1517bcda8b4a1117e8adfcb79",
+      "bytes": 21760,
+      "mode": "644"
+    },
+    "lib/socialIconsCatalog.ts": {
+      "sha256": "cbd90192816586d7e23855bd11b4419660fcf87e9c48cf12284db2969c22816f",
+      "bytes": 5470,
+      "mode": "644"
+    },
+    "lib/specialtyBookingConfig.ts": {
+      "sha256": "7acf2e4d68fc0d0721a0c6245bee0a8b62f9d51f69f835339e4bd968c316143f",
+      "bytes": 9762,
       "mode": "644"
     },
     "lib/superagentEdgeGuard.ts": {
-      "sha256": "0e4b94c0df626f049c20d2cc4ced123b1678ac96e6186d898b149fc69bef0da3",
-      "bytes": 3289,
+      "sha256": "02b92477258e9379397e82eb20e806e670015551cfb308a4f9ae18147f0f0078",
+      "bytes": 4628,
       "mode": "644"
     },
     "lib/superagentEngine.ts": {
-      "sha256": "9ebc6dbdba05ff05bf39738fbba04426c17faf46b9329e10c9c37504f8c512da",
-      "bytes": 9688,
+      "sha256": "ac0b5671939a552f28c9637ed07a3762a4518607a7b2ca060d62c4302c07f424",
+      "bytes": 10559,
+      "mode": "644"
+    },
+    "lib/taskkillSharedStore.ts": {
+      "sha256": "5a4b9f27c6e3e026bcf42c155ba68b14db740a3047501506620d4d619397d98a",
+      "bytes": 7427,
+      "mode": "644"
+    },
+    "lib/taskkillSnapshot.ts": {
+      "sha256": "900307b01b60c8f0543381d40ac1b8060c790ddbe6487e3d2cb09c2ec2e0ba3a",
+      "bytes": 2716,
+      "mode": "644"
+    },
+    "lib/teleporadyCatalog.ts": {
+      "sha256": "60d6dbd2cb912e14f98fba489675e372950cb08c66b1dd872965349ab1a2d23d",
+      "bytes": 3250,
+      "mode": "644"
+    },
+    "lib/three/neonSpectrumShaders.ts": {
+      "sha256": "3af6e575fca4785c7be1998e28f1a42d37bd650f7e534afa762fbc3a40c2678a",
+      "bytes": 9975,
       "mode": "644"
     },
     "lib/usePerformanceTier.ts": {
@@ -1754,23 +2924,33 @@
       "mode": "644"
     },
     "lib/voiceBuilderEngine.ts": {
-      "sha256": "9d573f17baedf6e5fe6fe72a940dfd2db0f1c71dc11924dc513d60e1bcaf9133",
-      "bytes": 20758,
+      "sha256": "613ddab9b65a15d91b0146320374d7dd1ceec7395c1a66002ad578d6db491d3c",
+      "bytes": 21095,
+      "mode": "644"
+    },
+    "lib/woundVolumetry3D.ts": {
+      "sha256": "2383676b37aecb564ee6fcded3af45719a60962aa8e7a411c8c1fe9e2651643f",
+      "bytes": 27490,
+      "mode": "644"
+    },
+    "lib/znanyLekarzStore.ts": {
+      "sha256": "2f1f3e89a74421757be4a71c45ec4cddb9b8907575583efdaa38877624d3cdec",
+      "bytes": 18404,
       "mode": "644"
     },
     "next.config.ts": {
-      "sha256": "0f5fce9391d4a46e1cefff092e3678a0ae6f465a926b568fb1d0eab2c0cb28c3",
-      "bytes": 2447,
+      "sha256": "65eb95802ad2be2acac169a2427a2505577d0da874ae354e432aae9454678eb6",
+      "bytes": 4797,
       "mode": "644"
     },
     "package.json": {
-      "sha256": "ef6eed4af8b350313969de6f5732fff6561778621d79567dd32b85b9c242dba6",
-      "bytes": 1526,
+      "sha256": "719a157e343d29cf42532d91a384680b408f3032598cb193328dcf08f3a6bb1a",
+      "bytes": 2383,
       "mode": "644"
     },
     "public/bm-unified-shell.js": {
-      "sha256": "7148fa16bf0bda9f8134f9930bd24706f7c8fe8192a8f13233e781e032cd8b4b",
-      "bytes": 14143,
+      "sha256": "35bcd6956e6381ef3be2f329e01d02762074f48aa3b172278f096f36d13e1a90",
+      "bytes": 8989,
       "mode": "644"
     },
     "scripts/bm-vision-cutout.swift": {
@@ -1788,6 +2968,61 @@
       "bytes": 24198,
       "mode": "644"
     },
+    "scripts/capture-visual-sitemap.mjs": {
+      "sha256": "1cb0018f22d8b45291ee132ebb4cb8b6b43e85065c0f12218e24662930c3904b",
+      "bytes": 11518,
+      "mode": "644"
+    },
+    "scripts/copy-standalone-public.mjs": {
+      "sha256": "e0c5067e6b12963ff18f8a88e9edf897e9f0f4e3dab0f5a04f6289ab3b9cf69e",
+      "bytes": 426,
+      "mode": "644"
+    },
+    "scripts/direct-ollama-oci-pull.mjs": {
+      "sha256": "6f8e56c0941f40761571fcb968cf7b852e8f35b10a3a8a15fe4d4aff64d06f36",
+      "bytes": 8308,
+      "mode": "755"
+    },
+    "scripts/generate-ai-app-icons.mjs": {
+      "sha256": "5fb9a209ae73ca231a7c48d5d7496503f01e14d1d7b2184ba1519fcc687f6e53",
+      "bytes": 14309,
+      "mode": "644"
+    },
+    "scripts/generate-gold-map-and-ai-vortex.mjs": {
+      "sha256": "2bcb4c084184fde8afc9f9863e30248e464a9c905747c306239ffaf5db2ce540",
+      "bytes": 29810,
+      "mode": "644"
+    },
+    "scripts/generate-photorealistic-icons.mjs": {
+      "sha256": "4e03859c825175ba269df4b1eaf1a3082ab929ac199164dfecec5e159c917567",
+      "bytes": 23971,
+      "mode": "644"
+    },
+    "scripts/generate-social-icons.mjs": {
+      "sha256": "50478b5e70825af0a7030a2cc26706be74fec14fe0fbc5f981a34328cc416058",
+      "bytes": 25225,
+      "mode": "644"
+    },
+    "scripts/keepalive-localhost.mjs": {
+      "sha256": "6e8cb334925b6dfab58c8cc4d6fc5f30d31d129e470d716752a292d461e64201",
+      "bytes": 4679,
+      "mode": "755"
+    },
+    "scripts/vault.vite.config.mjs": {
+      "sha256": "a9fbb6abff24a09ec4945fe9fa82abe631ccffee1d903d70f29b6a7cb066c3a0",
+      "bytes": 466,
+      "mode": "644"
+    },
+    "scripts/vercel-connect-redirect-domains.mjs": {
+      "sha256": "bdb04494d090ace96cba63664e388d619db07dd155a3b7b335f882a12cc8c185",
+      "bytes": 4660,
+      "mode": "755"
+    },
+    "scripts/verify-26-domains.mjs": {
+      "sha256": "fe59370710e22d3c08d43bfe56d73b5e15498874a784621c4712b8b8da3670dc",
+      "bytes": 1026,
+      "mode": "755"
+    },
     "scripts/verify-all-security.mjs": {
       "sha256": "b9ec1b9a7a686c11ea7097ff69feb6c55ae4c8bb91971f7035214fd521e5f0e2",
       "bytes": 6210,
@@ -1799,13 +3034,13 @@
       "mode": "644"
     },
     "taskkill-assets/app.js": {
-      "sha256": "13eb837adad9a62e386414245d0dd51438a83bb86df2aa2d1d68e2fe4d7bde1b",
-      "bytes": 159898,
+      "sha256": "3435a15926ae8c1cf56a5e40177f989d53989b281c6274653d32c7d37c69d13f",
+      "bytes": 245511,
       "mode": "644"
     },
     "taskkill-assets/index.html": {
-      "sha256": "68e665f63a6912c6c39d3ed06193712949768491cd28986bc1bcdf4de5ed2c16",
-      "bytes": 11008,
+      "sha256": "60cf09924f38a86500635b61f8c0d9bb49936b4e7c2bf786750d85ddef74813b",
+      "bytes": 20302,
       "mode": "644"
     },
     "taskkill-assets/mindmaps/invites.json": {
@@ -1814,8 +3049,8 @@
       "mode": "644"
     },
     "taskkill-assets/mindmaps/registry.json": {
-      "sha256": "b469688f9fea4a84d758141684288375bf942d329a8d78efd2d2e47b8630bd1f",
-      "bytes": 250,
+      "sha256": "fd4e80b8ffd347881b4e2a42b51de61a00e3f873bd276f6ac5d65587992f5756",
+      "bytes": 237,
       "mode": "644"
     },
     "taskkill-assets/mindmaps/voice-builder-log.json": {

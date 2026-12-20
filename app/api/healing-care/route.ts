@@ -19,6 +19,7 @@ import {
   type WoundTypeKey,
 } from '@/lib/healingCareStore';
 import { denyUnauthorized } from '@/lib/authGuard';
+import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,8 +32,13 @@ const VALID_SPECS: CareSpecialtyKey[] = [
 ];
 
 export async function GET() {
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+  if (denied) return denied;
   const snap = getHealingCareSnapshot();
-  return NextResponse.json({ ok: true, ...snap });
+  return NextResponse.json(
+    { ok: true, ...snap },
+    { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+  );
 }
 
 export async function POST(req: NextRequest) {
@@ -98,6 +104,18 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === 'submit-wound-photo') {
+      const safety = assertSuperagentSafePayload({
+        displayName: body.displayName,
+        phone: body.phone,
+        activeDressing: body.activeDressing,
+        patientNote: body.patientNote,
+      });
+      if (!safety.allowed) {
+        return NextResponse.json(
+          { ok: false, error: safety.verdict.reasoning, cwe_codes: safety.verdict.cwe_codes },
+          { status: 403 }
+        );
+      }
       const res = submitWoundPhotoEntry({
         displayName: typeof body.displayName === 'string' ? body.displayName : undefined,
         phone: typeof body.phone === 'string' ? body.phone : undefined,
@@ -110,7 +128,29 @@ export async function POST(req: NextRequest) {
         photoDataUrl: typeof body.photoDataUrl === 'string' ? body.photoDataUrl : undefined,
         patientNote: typeof body.patientNote === 'string' ? body.patientNote : undefined,
       });
-      return NextResponse.json({ ...res, snapshot: getHealingCareSnapshot() });
+      return NextResponse.json(
+        {
+          ok: res.ok,
+          urgentAlert: res.urgentAlert,
+          reassuranceMessage: res.reassuranceMessage,
+          entry: {
+            id: res.entry.id,
+            journeyId: res.entry.journeyId,
+            patientName: res.entry.patientName,
+            woundType: res.entry.woundType,
+            dayNumber: res.entry.dayNumber,
+            exudate: res.entry.exudate,
+            redness: res.entry.redness,
+            feverOrChills: res.entry.feverOrChills,
+            activeDressing: res.entry.activeDressing,
+            patientNote: res.entry.patientNote,
+            urgentAlert: res.entry.urgentAlert,
+            slaTargetHours: res.entry.slaTargetHours,
+            createdAt: res.entry.createdAt,
+          },
+        },
+        { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+      );
     }
 
     const specialty: CareSpecialtyKey = VALID_SPECS.includes(body.specialty)
@@ -118,6 +158,16 @@ export async function POST(req: NextRequest) {
       : 'proktologia';
 
     if (action === 'log-wound-care') {
+      const safety = assertSuperagentSafePayload({
+        displayName: body.displayName,
+        note: body.note,
+      });
+      if (!safety.allowed) {
+        return NextResponse.json(
+          { ok: false, error: safety.verdict.reasoning, cwe_codes: safety.verdict.cwe_codes },
+          { status: 403 }
+        );
+      }
       const taskType: WoundCareTaskType =
         body.taskType === 'dressing_change' ? 'dressing_change' : 'wound_hygiene';
       const rawPlush = body.plushMascot || body.mascot;
@@ -130,11 +180,23 @@ export async function POST(req: NextRequest) {
         taskType,
         note: typeof body.note === 'string' ? body.note : undefined,
       });
-      return NextResponse.json({
-        ok: true,
-        entry,
-        snapshot: getHealingCareSnapshot(),
-      });
+      return NextResponse.json(
+        { ok: true, entry },
+        { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+      );
+    }
+
+    const safety = assertSuperagentSafePayload({
+      displayName: body.displayName,
+      phone: body.phone,
+      procedureName: body.procedureName,
+      patientNote: body.patientNote,
+    });
+    if (!safety.allowed) {
+      return NextResponse.json(
+        { ok: false, error: safety.verdict.reasoning, cwe_codes: safety.verdict.cwe_codes },
+        { status: 403 }
+      );
     }
 
     const slot: CheckInSlot = body.slot === 'afternoon' ? 'afternoon' : 'morning';
@@ -163,7 +225,10 @@ export async function POST(req: NextRequest) {
       patientNote: typeof body.patientNote === 'string' ? body.patientNote : undefined,
     });
 
-    return NextResponse.json({ ...res, snapshot: getHealingCareSnapshot() });
+    return NextResponse.json(
+      { ...res },
+      { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+    );
   } catch {
     return NextResponse.json(
       { ok: false, error: 'Nie udało się zapisać wiadomości dla Milenki.' },

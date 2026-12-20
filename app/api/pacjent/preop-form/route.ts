@@ -3,6 +3,8 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getConsentByCode } from '@/lib/preOpProcedureEmails';
+import { denyUnauthorized } from '@/lib/authGuard';
+import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,13 +51,33 @@ function saveSubmission(item: PreOpSubmission) {
 }
 
 export async function GET() {
+  const denied = await denyUnauthorized(['ADMIN', 'DOCTOR']);
+  if (denied) return denied;
   const items = readSubmissions();
-  return NextResponse.json({ ok: true, count: items.length, recent: items.slice(0, 25) });
+  return NextResponse.json(
+    { ok: true, count: items.length, recent: items.slice(0, 25) },
+    { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+  );
 }
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    const safety = assertSuperagentSafePayload({
+      fullName: body.fullName,
+      phone: body.phone,
+      email: body.email,
+      medications: body.medications,
+      allergies: body.allergies,
+      chronicConditions: body.chronicConditions,
+      questionsForDoctor: body.questionsForDoctor,
+    });
+    if (!safety.allowed) {
+      return NextResponse.json(
+        { ok: false, error: safety.verdict.reasoning, cwe_codes: safety.verdict.cwe_codes },
+        { status: 403 }
+      );
+    }
     const fullName = String(body.fullName || '').trim();
     const phone = String(body.phone || '').trim();
     if (!fullName || !phone) {
@@ -84,7 +106,18 @@ export async function POST(req: NextRequest) {
       submittedAt: new Date().toISOString(),
     };
     saveSubmission(entry);
-    return NextResponse.json({ ok: true, submission: entry });
+    return NextResponse.json(
+      {
+        ok: true,
+        submission: {
+          id: entry.id,
+          consentCode: entry.consentCode,
+          procedureTitle: entry.procedureTitle,
+          submittedAt: entry.submittedAt,
+        },
+      },
+      { headers: { 'Cache-Control': 'no-store, max-age=0' } }
+    );
   } catch {
     return NextResponse.json(
       { ok: false, error: 'Nie udało się zapisać formularza przedzabiegowego.' },

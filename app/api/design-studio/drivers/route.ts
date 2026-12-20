@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { denyUnauthorized } from '@/lib/authGuard';
 import { readDrivers, writeDrivers, type DriverPackageEntry } from '@/lib/designStudioStore';
 import { assertSuperagentSafePayload } from '@/lib/superagentEngine';
 
@@ -35,16 +36,18 @@ async function probeAetherAndOllama() {
     aetherLive = false;
   }
 
-  try {
-    const res = await fetch('http://127.0.0.1:11434/api/tags', {
-      signal: AbortSignal.timeout(2200),
-    });
-    if (res.ok) {
-      const data = (await res.json()) as { models?: Array<{ name?: string }> };
-      ollamaModels = (data.models || []).map((m) => m.name || '').filter(Boolean);
+  if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+    try {
+      const res = await fetch('http://127.0.0.1:11434/api/tags', {
+        signal: AbortSignal.timeout(2200),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { models?: Array<{ name?: string }> };
+        ollamaModels = (data.models || []).map((m) => m.name || '').filter(Boolean);
+      }
+    } catch {
+      ollamaModels = [];
     }
-  } catch {
-    ollamaModels = [];
   }
 
   return { aetherLive, aetherCalibration, ollamaModels };
@@ -67,6 +70,8 @@ interface DriversPostPayload {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await denyUnauthorized('ADMIN');
+  if (denied) return denied;
   try {
     const body = (await req.json()) as DriversPostPayload;
     const safety = assertSuperagentSafePayload(body);

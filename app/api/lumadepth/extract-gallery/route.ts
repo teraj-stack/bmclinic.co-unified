@@ -1,22 +1,5 @@
 import { denyUnauthorized } from '@/lib/authGuard';
-
-function isBlockedHost(hostname: string): boolean {
-  const h = hostname.toLowerCase().replace(/^\[|\]$/g, '');
-  return (
-    h === 'localhost' ||
-    h === '0.0.0.0' ||
-    h === '::1' ||
-    h.endsWith('.local') ||
-    h.endsWith('.internal') ||
-    h.startsWith('127.') ||
-    h.startsWith('10.') ||
-    h.startsWith('169.254.') ||
-    h.startsWith('192.168.') ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
-    /^f[cd][0-9a-f]{2}:/i.test(h) ||
-    /^fe80:/i.test(h)
-  );
-}
+import { isSafeExternalUrlWithDns, safeExternalFetch } from '@/lib/securityConnectorHelpers';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(req: NextRequest) {
@@ -34,17 +17,17 @@ export async function POST(req: NextRequest) {
     }
 
     const parsed = new URL(rawUrl);
-    if (!['http:', 'https:'].includes(parsed.protocol) || isBlockedHost(parsed.hostname)) {
+    if (!(await isSafeExternalUrlWithDns(parsed.toString()))) {
       return NextResponse.json({ error: 'Niedozwolony adres docelowy.' }, { status: 400 });
     }
 
-    const upstream = await fetch(parsed.toString(), {
-      redirect: 'follow',
+    const upstream = await safeExternalFetch(parsed.toString(), {
       headers: {
         'User-Agent':
           'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
         Accept: 'text/html,application/xhtml+xml,image/avif,image/webp,image/*,*/*;q=0.8',
       },
+      signal: AbortSignal.timeout(12000),
     });
     if (!upstream.ok) {
       return NextResponse.json(
