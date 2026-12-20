@@ -278,14 +278,14 @@ export default function MedycynaEstetycznaPage() {
                 </Link>
                 <Link
                   href="/bmclinics-ai"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e3d9ca] bg-white px-4 py-3 text-xs font-semibold text-[#7c6142] transition hover:border-[#9f825e] hover:text-[#1d1b18]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e3d9ca] bg-white px-4 py-3 text-xs font-semibold text-[#5a4329] transition hover:border-[#9f825e] hover:text-[#1d1b18]"
                 >
                   <span>Portal BMClinics.ai</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
                   href="#zgody-estetyka"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e3d9ca] bg-white px-4 py-3 text-xs font-semibold text-[#7c6142] transition hover:border-[#9f825e] hover:text-[#1d1b18]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e3d9ca] bg-white px-4 py-3 text-xs font-semibold text-[#5a4329] transition hover:border-[#9f825e] hover:text-[#1d1b18]"
                 >
                   <span>Zgody Przedzabiegowe (DOCX)</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -468,7 +468,7 @@ export default function MedycynaEstetycznaPage() {
                   />
                 </div>
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8d6e49]">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#684e30]">
                     Protokół Kliniczny · He-Tech
                   </div>
                   <div className="mt-1 font-[family-name:var(--font-fraunces)] text-xl font-medium text-[#1d1b18]">
@@ -499,7 +499,7 @@ export default function MedycynaEstetycznaPage() {
                   />
                 </div>
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8d6e49]">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#684e30]">
                     Pełne Kompendium · HTML
                   </div>
                   <div className="mt-1 font-[family-name:var(--font-fraunces)] text-xl font-medium text-[#1d1b18]">
@@ -551,10 +551,10 @@ export default function MedycynaEstetycznaPage() {
                 className="flex items-center justify-between gap-3 rounded-xl border border-[#e3d9ca] bg-[#faf8f4] p-4 transition hover:border-[#9f825e] hover:bg-[#f5efe5]"
               >
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#8d6e49]">{item.code} · Świadoma zgoda</div>
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#684e30]">{item.code} · Świadoma zgoda</div>
                   <div className="mt-1 text-xs font-semibold text-[#1d1b18] leading-snug">{item.title}</div>
                 </div>
-                <span className="shrink-0 text-xs font-bold text-[#8d6e49]">DOCX ↓</span>
+                <span className="shrink-0 text-xs font-bold text-[#684e30]">DOCX ↓</span>
               </a>
             ))}
           </div>

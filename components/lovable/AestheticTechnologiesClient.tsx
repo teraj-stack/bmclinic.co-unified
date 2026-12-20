@@ -252,7 +252,7 @@ export default function AestheticTechnologiesClient({
                 <button
                   type="button"
                   onClick={() => setExpanded(isOpen ? null : tech.slug)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7c6142] hover:text-[#1d1b18] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5a4329] hover:text-[#1d1b18] cursor-pointer"
                 >
                   <span>{isOpen ? 'Zwiń szczegóły' : 'Mechanizm i cennik'}</span>
                   <ArrowRight

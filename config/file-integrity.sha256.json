@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T21:04:10.716Z",
+  "generatedAt": "2026-12-20T21:31:31.603Z",
   "totalFiles": 614,
   "algorithm": "sha256",
   "files": {
@@ -344,7 +344,7 @@
       "mode": "644"
     },
     "app/(public)/medycyna-estetyczna/page.tsx": {
-      "sha256": "75ab9a1473898092e0b19392fc22dc099c3b4f84ceaf4c1ff14c8a0749090784",
+      "sha256": "8f43477105953ff88a8a53826cfdef0f0220a9a8a03bb3f3c7fbf75cab1cca64",
       "bytes": 34789,
       "mode": "644"
     },
@@ -959,8 +959,8 @@
       "mode": "644"
     },
     "app/globals.css": {
-      "sha256": "ae95f9c05e890507e779b264dbcfdc3bcd8835bb83d9f5ed31e277ad90bf6307",
-      "bytes": 105213,
+      "sha256": "435a3d484437e508f7921dedccd9b6b7ac79726fc7c3cbfd66b7aecae9e6d4df",
+      "bytes": 108028,
       "mode": "644"
     },
     "app/layout.tsx": {
@@ -1789,8 +1789,8 @@
       "mode": "644"
     },
     "chronos-vault-module/src/index.css": {
-      "sha256": "b70e3969a18cd83bf0609b72c6e91c294d9bfcd932d71656307b4cbb2d3d14c8",
-      "bytes": 38271,
+      "sha256": "aa2e6fdf9f6edd18fdf1d72c7b19dfe34ece7a9f308d7c69fcb7acee7d27fd3b",
+      "bytes": 39937,
       "mode": "644"
     },
     "chronos-vault-module/src/lib/calendarSync.ts": {
@@ -1899,7 +1899,7 @@
       "mode": "644"
     },
     "components/admin/AdminRosettesPanel.tsx": {
-      "sha256": "597633269259d28ba9e1bf98ea5975b49b1a524198c06a0949862de636071e77",
+      "sha256": "0058c729c42a4dfbaecc5f412310d00b9785707ec9824635a08a91b0167ff0ff",
       "bytes": 46506,
       "mode": "644"
     },
@@ -2194,8 +2194,8 @@
       "mode": "644"
     },
     "components/flebologia/DopplerVeinMapApp.tsx": {
-      "sha256": "a658e82e6380d3fea60a5aa3cba4fb05f929763560838106ffc2979a731b0e16",
-      "bytes": 47063,
+      "sha256": "eea2e2f9a56c42bcaec8da1eb8df9ea864190ba7764163fd5dbc194417f7c076",
+      "bytes": 47060,
       "mode": "644"
     },
     "components/flebologia/FleboAnatomicalIcons.tsx": {
@@ -2244,7 +2244,7 @@
       "mode": "644"
     },
     "components/healing/PostOpCareLandingAndApp.tsx": {
-      "sha256": "aeae65e4ca6cc228221547d19365ecf4e7537012de88715502bedb3af2af21f8",
+      "sha256": "4869367e5a95c6740db95d07357482224eb18d1eb1ce910b0ca9690a06de698e",
       "bytes": 129205,
       "mode": "644"
     },
@@ -2299,7 +2299,7 @@
       "mode": "644"
     },
     "components/lovable/AestheticTechnologiesClient.tsx": {
-      "sha256": "9b97acaf88ac39234063bbe75ac4608c01a109f100b6a13e9b036c9296641ea0",
+      "sha256": "1c0e02916f2604e2df5d8cab888d7f26572e828383e5ff5660ba53b5035eb48e",
       "bytes": 13427,
       "mode": "644"
     },
@@ -2664,7 +2664,7 @@
       "mode": "644"
     },
     "lib/dopplerVeinMapData.ts": {
-      "sha256": "8c8a4a8efbeaedcfa9fc7b87ad2e400484cc0bc51c053c1891cb6d65a5c15e0e",
+      "sha256": "28988272381fb5ca5fc1c56beec663b8ddaaeb7f0294f2b22cc73d9a274d58f0",
       "bytes": 20626,
       "mode": "644"
     },

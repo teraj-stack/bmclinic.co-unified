@@ -104,7 +104,7 @@ export const STATUS_META: Record<
     shortLabel: 'Niewydolna',
     stroke: '#e11d48',
     glow: 'rgba(225, 29, 72, 0.78)',
-    pillBg: 'bg-rose-600',
+    pillBg: 'bg-rose-700',
     pillBorder: 'border-rose-200',
     pillText: 'text-white',
     dotClass: 'bg-rose-500',

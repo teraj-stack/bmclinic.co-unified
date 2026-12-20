@@ -370,7 +370,7 @@ export default function DopplerVeinMapApp({ variant = 'subpage' }: Props) {
           <button
             type="button"
             onClick={handleResetAll}
-            className="inline-flex items-center gap-1 rounded-full border border-rose-200/90 bg-white/70 px-3 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-50 transition cursor-pointer ml-auto"
+            className="inline-flex items-center gap-1 rounded-full border border-rose-300 bg-white/95 px-3 py-1 text-[11px] font-bold text-rose-800 hover:bg-rose-50 transition cursor-pointer ml-auto"
           >
             <RotateCcw className="h-3 w-3" />
             <span>Wyczyść</span>
@@ -420,7 +420,7 @@ export default function DopplerVeinMapApp({ variant = 'subpage' }: Props) {
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                   view === 'anterior'
                     ? 'bg-white text-[#1e1b4b] shadow-sm'
-                    : 'text-[#4c537a] hover:text-[#111530]'
+                    : 'text-[#2c3357] hover:text-[#111530]'
                 }`}
               >
                 <span>Przód (GSV)</span>
@@ -434,7 +434,7 @@ export default function DopplerVeinMapApp({ variant = 'subpage' }: Props) {
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                   view === 'posterior'
                     ? 'bg-white text-[#1e1b4b] shadow-sm'
-                    : 'text-[#4c537a] hover:text-[#111530]'
+                    : 'text-[#2c3357] hover:text-[#111530]'
                 }`}
               >
                 <span>Tył (SSV)</span>
@@ -720,7 +720,7 @@ export default function DopplerVeinMapApp({ variant = 'subpage' }: Props) {
                         className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-[11px] font-extrabold transition cursor-pointer ${
                           active
                             ? st === 'niewydolna'
-                              ? 'bg-rose-600 text-white border-rose-700 shadow-sm'
+                              ? 'bg-rose-700 text-white border-rose-800 shadow-sm'
                               : st === 'graniczna'
                                 ? 'bg-amber-500 text-white border-amber-600 shadow-sm'
                                 : st === 'po-zabiegu'

@@ -880,7 +880,7 @@ export default function AdminRosettesPanel() {
             <button
               type="button"
               onClick={() => setAndSaveTheme('dark')}
-              className={`rounded-lg px-3 py-1.5 transition ${theme === 'dark' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+              className={`rounded-lg px-3 py-1.5 transition ${theme === 'dark' ? 'bg-white text-slate-900 shadow' : 'text-slate-800 hover:text-slate-950'}`}
             >
               Ciemny 3D (sześciokąty)
             </button>
@@ -891,21 +891,21 @@ export default function AdminRosettesPanel() {
               <button
                 type="button"
                 onClick={() => setAndSaveLightBg('facets')}
-                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'facets' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'facets' ? 'bg-white text-slate-900 shadow' : 'text-slate-800 hover:text-slate-950'}`}
               >
                 Tło: Kryształ 3D
               </button>
               <button
                 type="button"
                 onClick={() => setAndSaveLightBg('silk')}
-                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'silk' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'silk' ? 'bg-white text-slate-900 shadow' : 'text-slate-800 hover:text-slate-950'}`}
               >
                 Tło: Jedwab &amp; Złoto
               </button>
               <button
                 type="button"
                 onClick={() => setAndSaveLightBg('clean')}
-                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'clean' ? 'bg-white text-slate-900 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+                className={`rounded-lg px-2.5 py-1.5 transition ${lightBg === 'clean' ? 'bg-white text-slate-900 shadow' : 'text-slate-800 hover:text-slate-950'}`}
               >
                 Gładkie
               </button>
@@ -947,7 +947,7 @@ export default function AdminRosettesPanel() {
         <a href="/lekarz" className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500/40 px-3.5 py-2 text-xs font-bold text-white shadow transition no-underline">
           🩺 Wizyty Lekarza
         </a>
-        <a href="/admin/seo-analityka" className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow transition no-underline">
+        <a href="/admin/seo-analityka" className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 px-3.5 py-2 text-xs font-bold text-slate-950 shadow transition no-underline">
           🔍 Google Search Control
         </a>
       </div>

@@ -2167,10 +2167,10 @@ export default function PostOpCareLandingAndApp({
           border: 1.5px solid rgba(255, 232, 246, 0.82);
           background: linear-gradient(
             180deg,
-            #CE8AB7 0%,
-            #934278 48%,
-            #6E2656 85%,
-            #B2689B 100%
+            #9E4A82 0%,
+            #7E2E64 48%,
+            #5C1B47 85%,
+            #7A2D60 100%
           );
           box-shadow:
             inset 0 2.5px 4px rgba(255, 255, 255, 0.84),
