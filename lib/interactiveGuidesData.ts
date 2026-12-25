@@ -1,4 +1,8 @@
 import type { SpecialtySlug } from '@/lib/specialtyBookingConfig';
+import {
+  POST_OP_PROCEDURES,
+  type PostOpArticleSection,
+} from '@/lib/postOpRecommendationsData';
 
 export type GuideDiagramType =
   | 'lhp-laser'
@@ -46,9 +50,15 @@ export interface InteractiveGuide {
   checklist: GuideChecklistItem[];
   faqs: GuideFaqItem[];
   highlights: string[];
+  isPostOpRecommendation?: boolean;
+  procedureCode?: string;
+  protectedReadOnly?: boolean;
+  keyAlert?: string;
+  sections?: PostOpArticleSection[];
+  redFlags?: string[];
 }
 
-export const INTERACTIVE_GUIDES: InteractiveGuide[] = [
+const BASE_INTERACTIVE_GUIDES: InteractiveGuide[] = [
   {
     slug: 'powrot-do-komfortu',
     zone: 'proktologia',
@@ -821,6 +831,34 @@ export const INTERACTIVE_GUIDES: InteractiveGuide[] = [
       },
     ],
   },
+];
+
+export const POST_OP_INTERACTIVE_GUIDES: InteractiveGuide[] = POST_OP_PROCEDURES.map((proc) => ({
+  slug: proc.slug,
+  zone: proc.zone,
+  specialtySlug: proc.specialtySlug,
+  tag: proc.badge,
+  title: proc.title,
+  subtitle: proc.subtitle,
+  readTime: proc.readTime,
+  diagramType: proc.diagramType,
+  diagramCaption: proc.diagramCaption,
+  steps: proc.steps,
+  checklistTitle: proc.checklistTitle,
+  checklist: proc.checklist,
+  faqs: proc.faqs,
+  highlights: proc.highlights,
+  isPostOpRecommendation: true,
+  procedureCode: proc.code,
+  protectedReadOnly: true,
+  keyAlert: proc.keyAlert,
+  sections: proc.sections,
+  redFlags: proc.redFlags,
+}));
+
+export const INTERACTIVE_GUIDES: InteractiveGuide[] = [
+  ...BASE_INTERACTIVE_GUIDES,
+  ...POST_OP_INTERACTIVE_GUIDES,
 ];
 
 export function getInteractiveGuideBySlug(slug: string): InteractiveGuide | undefined {

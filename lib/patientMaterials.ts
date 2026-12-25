@@ -1,3 +1,5 @@
+import { POST_OP_PROCEDURES } from '@/lib/postOpRecommendationsData';
+
 export type PatientMaterialCategory =
   | 'all'
   | 'proktologia'
@@ -32,6 +34,10 @@ export interface PatientMaterial {
   secondaryPdfLabel?: string;
   relatedHref: string;
   relatedLabel: string;
+  isPostOp?: boolean;
+  procedureCode?: string;
+  protectedReadOnly?: boolean;
+  keyAlert?: string;
 }
 
 export const MATERIAL_CATEGORIES: { id: PatientMaterialCategory; label: string }[] = [
@@ -42,7 +48,7 @@ export const MATERIAL_CATEGORIES: { id: PatientMaterialCategory; label: string }
   { id: 'estetyka', label: 'Medycyna Estetyczna' },
 ];
 
-export const PATIENT_MATERIALS: PatientMaterial[] = [
+const BASE_PATIENT_MATERIALS: PatientMaterial[] = [
   {
     id: 'proktologia-przygotowanie',
     category: 'proktologia',
@@ -337,4 +343,32 @@ export const PATIENT_MATERIALS: PatientMaterial[] = [
     relatedHref: '/medycyna-estetyczna',
     relatedLabel: 'Strefa Medycyny Estetycznej',
   },
+];
+
+export const POST_OP_PATIENT_MATERIALS: PatientMaterial[] = POST_OP_PROCEDURES.map((proc) => ({
+  id: `postop-${proc.slug}`,
+  category: proc.zone,
+  badge: proc.badge,
+  title: proc.title,
+  readingTime: proc.readTime,
+  summary: proc.subtitle,
+  sections: proc.sections,
+  checklist: proc.checklist.map((c) => ({
+    id: `pm-${c.id}`,
+    label: c.label,
+  })),
+  redFlags: proc.redFlags,
+  pdfHref: `/przewodniki/${proc.slug}`,
+  pdfLabel: 'Otwórz pełny przewodnik ze schematem →',
+  relatedHref: proc.relatedHref,
+  relatedLabel: proc.relatedLabel,
+  isPostOp: true,
+  procedureCode: proc.code,
+  protectedReadOnly: true,
+  keyAlert: proc.keyAlert,
+}));
+
+export const PATIENT_MATERIALS: PatientMaterial[] = [
+  ...POST_OP_PATIENT_MATERIALS,
+  ...BASE_PATIENT_MATERIALS,
 ];

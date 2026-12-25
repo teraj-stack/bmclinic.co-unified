@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T21:31:31.603Z",
-  "totalFiles": 614,
+  "generatedAt": "2026-12-23T21:27:39.420Z",
+  "totalFiles": 616,
   "algorithm": "sha256",
   "files": {
     "app/(panel)/admin/artykuly-ai/page.tsx": {
@@ -2344,8 +2344,8 @@
       "mode": "644"
     },
     "components/pacjent/PatientMaterialsWorkspace.tsx": {
-      "sha256": "d6275644d275bf131a1145bc9b5030bfbe1d789b25d900c092b199c1f761aca9",
-      "bytes": 31731,
+      "sha256": "be329cb2c63d63d79530b013889a68204435477ea60b098e20671c97de69b77b",
+      "bytes": 34293,
       "mode": "644"
     },
     "components/pacjent/PatientZonePortalClient.tsx": {
@@ -2361,6 +2361,11 @@
     "components/pacjent/PreOpEmailStudioClient.tsx": {
       "sha256": "c6087b1a598eb86bb5de49fd17cc52806e4e30d75aab74622f2b17867607b9d3",
       "bytes": 12820,
+      "mode": "644"
+    },
+    "components/pacjent/ProtectedClinicalContent.tsx": {
+      "sha256": "d69d394743c784a12e1d2e2464b4af3e01d9e639f9a71fd8f23696194e89316e",
+      "bytes": 6647,
       "mode": "644"
     },
     "components/patient-flow/FlebologiaPlatformClient.tsx": {
@@ -2499,13 +2504,13 @@
       "mode": "644"
     },
     "components/wiedza/InteractiveGuideClient.tsx": {
-      "sha256": "fc4dad6268dd9c6edf5a13a0cb090869f77edacaaab255c80e0ba0b4940bee8c",
-      "bytes": 27268,
+      "sha256": "515093456e228daabcc619c363dba52b6e469068546aa2a3fbca8f6d28438d87",
+      "bytes": 31762,
       "mode": "644"
     },
     "components/wiedza/WiedzaMcmlClient.tsx": {
-      "sha256": "22e4bda26af1200266453b1839a65a1294def2f9ee67c5170421b3a5ba2eb3bc",
-      "bytes": 36633,
+      "sha256": "22a0ef51775c8f1dc83657cce443bed19690959c7c5f809a17fe7481a67c4405",
+      "bytes": 40825,
       "mode": "644"
     },
     "config/clinical/flebologiaRules.ts": {
@@ -2719,8 +2724,8 @@
       "mode": "644"
     },
     "lib/interactiveGuidesData.ts": {
-      "sha256": "9dd32165bfe17c3d0f9935fb5ca3e730d5168ac57d8cc3b7ccc0312725028751",
-      "bytes": 42421,
+      "sha256": "5ef9b8c4a63c232e584a2990eeb63a2e61265a6638b1e2dfa04414a325ea82c4",
+      "bytes": 43470,
       "mode": "644"
     },
     "lib/kms.ts": {
@@ -2789,8 +2794,8 @@
       "mode": "644"
     },
     "lib/patientMaterials.ts": {
-      "sha256": "6ab04d8bfb85274ed68837dc3dd513dc981f8d20b3981a478149a74cfc5ac183",
-      "bytes": 17622,
+      "sha256": "3c87848316a7583fba6e00a6f57607e9fba7d2c4045f021852a135ede4117ef8",
+      "bytes": 18573,
       "mode": "644"
     },
     "lib/patientSession.ts": {
@@ -2811,6 +2816,11 @@
     "lib/payments.ts": {
       "sha256": "31b0b3e0b80a5d41fcbba75e2ede3c8919b8ee9e9cb78e95e09ffb3fa6776631",
       "bytes": 3697,
+      "mode": "644"
+    },
+    "lib/postOpRecommendationsData.ts": {
+      "sha256": "fb1c2c807712c2a2dc2a87bccdf6be183d8873acc6d1812806aa301839113537",
+      "bytes": 146714,
       "mode": "644"
     },
     "lib/preOpProcedureEmails.ts": {

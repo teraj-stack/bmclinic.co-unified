@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import { INTERACTIVE_GUIDES } from '@/lib/interactiveGuidesData';
+import { POST_OP_PROCEDURES } from '@/lib/postOpRecommendationsData';
 import {
   Activity,
   ArrowRight,
@@ -13,6 +14,7 @@ import {
   HeartPulse,
   HelpCircle,
   Layers,
+  Lock,
   Search,
   ShieldCheck,
   Sparkles,
@@ -390,6 +392,7 @@ export default function WiedzaMcmlClient() {
   const filteredGuides = useMemo(() => {
     const q = query.trim().toLowerCase();
     return INTERACTIVE_GUIDES.filter((g) => {
+      if (g.isPostOpRecommendation) return false;
       const zoneOk = g.zone === zone;
       const qOk =
         !q ||
@@ -406,6 +409,20 @@ export default function WiedzaMcmlClient() {
       if (c.zone !== zone) return false;
       if (!q) return true;
       return c.title.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
+    });
+  }, [zone, query]);
+
+  const filteredPostOpArticles = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return POST_OP_PROCEDURES.filter((d) => {
+      if (d.zone !== zone) return false;
+      if (!q) return true;
+      return (
+        d.title.toLowerCase().includes(q) ||
+        d.shortTitle.toLowerCase().includes(q) ||
+        d.subtitle.toLowerCase().includes(q) ||
+        d.code.toLowerCase().includes(q)
+      );
     });
   }, [zone, query]);
 
@@ -671,7 +688,11 @@ export default function WiedzaMcmlClient() {
                     className="strefa-cobalt-cta inline-flex rounded-[15px] items-center gap-1.5 rounded-full px-5 py-3 text-[11px] font-bold"
                   >
                     <span>
-                      {item.href.startsWith('/blog/') ? 'Czytaj artykuł' : 'Otwórz aplikację'}
+                      {item.href.startsWith('/blog/')
+                        ? 'Czytaj artykuł'
+                        : item.href.startsWith('/przewodniki/')
+                          ? 'Otwórz zalecenia'
+                          : 'Otwórz aplikację'}
                     </span>
                     <ArrowRight className="h-3 w-3" />
                   </Link>
@@ -742,6 +763,68 @@ export default function WiedzaMcmlClient() {
                   </span>
                   <span className="strefa-cobalt-cta inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[11px] font-bold">
                     <span>Otwórz schemat</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Chronione interaktywne artykuły z zaleceniami pozabiegowymi (wyłącznie online, bez pobierania DOCX) */}
+      {(tab === 'przewodniki' || tab === 'zalecenia') && filteredPostOpArticles.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="strefa-pearl-emblem flex h-9 w-9 items-center justify-center rounded-xl shrink-0">
+                <ShieldCheck className="h-4 w-4 text-[#2563eb]" />
+              </div>
+              <div>
+                <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
+                  Zalecenia pozabiegowe dla konkretnych zabiegów ({filteredPostOpArticles.length})
+                </h2>
+                <p className="text-xs text-[#5b6987]">
+                  Autorskie artykuły i checklisty BM Clinic dostępne wyłącznie w interaktywnym trybie online — kliknij swój zabieg, aby otworzyć plan gojenia.
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/90 px-3 py-1.5 text-[11px] font-semibold text-[#1d4ed8]">
+              <Lock className="h-3.5 w-3.5" />
+              Chroniona treść online · bez pobierania
+            </span>
+          </div>
+
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredPostOpArticles.map((d) => (
+              <Link
+                key={d.slug}
+                href={`/przewodniki/${d.slug}`}
+                className="strefa-pearl-subcard group rounded-2xl p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-0.5 hover:border-blue-300"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2563eb]">
+                      {d.code} · Zalecenia po zabiegu
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 border border-blue-200/80 px-2 py-0.5 text-[10px] font-semibold text-[#1d4ed8]">
+                      <Lock className="h-2.5 w-2.5" />
+                      Online
+                    </span>
+                  </div>
+                  <div className="text-sm font-bold text-[#0c1324] group-hover:text-[#1d4ed8] transition leading-snug">
+                    {d.shortTitle}
+                  </div>
+                  <p className="text-xs leading-relaxed text-[#46536e] line-clamp-2">
+                    {d.subtitle}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between border-t border-slate-200/70 pt-3">
+                  <span className="text-[11px] font-semibold text-[#1d4ed8]">
+                    {d.steps.length} etapy · checklista ({d.checklist.length})
+                  </span>
+                  <span className="strefa-cobalt-cta inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[11px] font-bold text-white">
+                    <span>Otwórz zalecenia</span>
                     <ArrowRight className="h-3 w-3" />
                   </span>
                 </div>

@@ -3,10 +3,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BookmarkCheck,
   BookmarkPlus,
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -17,6 +19,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { InteractiveGuide } from '@/lib/interactiveGuidesData';
+import ProtectedClinicalContent from '@/components/pacjent/ProtectedClinicalContent';
 
 function AnimatedGuideDiagram({
   type,
@@ -327,60 +330,66 @@ export default function InteractiveGuideClient({
     saveToProfileApi(activeStepIdx, checkedIds, note);
   };
 
-  return (
-    <main className="strefa-pearl-canvas min-h-screen py-10 px-4 sm:px-6 overflow-hidden">
-      <div className="mx-auto max-w-5xl space-y-8 relative z-10">
-        {/* Nagłówek przewodnika */}
-        <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-10 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link
-              href={`/strefa-pacjenta?strefa=${guide.zone}`}
-              className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-semibold"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#2563eb]" />
-              Wróć do Strefy Pacjenta ({guide.zone === 'proktologia' ? 'Proktologia' : guide.zone === 'flebologia' ? 'Flebologia' : guide.zone === 'chirurgia' ? 'Chirurgia Ogólna' : 'Medycyna Estetyczna'})
+  const guideContent = (
+    <div className="mx-auto max-w-5xl space-y-8 relative z-10">
+      {/* Nagłówek przewodnika */}
+      <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-10 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href={`/strefa-pacjenta?strefa=${guide.zone}`}
+            className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-semibold"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-[#2563eb]" />
+            Wróć do Strefy Pacjenta ({guide.zone === 'proktologia' ? 'Proktologia' : guide.zone === 'flebologia' ? 'Flebologia' : guide.zone === 'chirurgia' ? 'Chirurgia Ogólna' : 'Medycyna Estetyczna'})
+          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link href="/prowadzenie-gojenia" className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-semibold">
+              <HeartPulse className="h-3.5 w-3.5 text-emerald-600" />
+              Bezpieczne gojenie
             </Link>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link href="/prowadzenie-gojenia" className="strefa-pearl-pill inline-flex items-center gap-1.5 rounded-[15px] px-4 py-2 text-xs font-semibold">
-                <HeartPulse className="h-3.5 w-3.5 text-emerald-600" />
-                Bezpieczne gojenie
-              </Link>
-              <Link href={`/rezerwacja/${guide.specialtySlug}`} className="bm-consultation-btn">
-                <span>Umów wizytę</span>
-                <span aria-hidden="true">↗</span>
-              </Link>
+            <Link href={`/rezerwacja/${guide.specialtySlug}`} className="bm-consultation-btn">
+              <span>Umów wizytę</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="space-y-3 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#1d4ed8]">
+              {guide.tag}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/80 border border-[#c5d4ee] px-3 py-1 text-[11px] font-semibold text-[#46536e]">
+              <Clock className="h-3 w-3 text-[#2563eb]" />
+              {guide.readTime}
+            </span>
+          </div>
+
+          <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0c1324] leading-tight">
+            {guide.title}
+          </h1>
+          <p className="text-sm sm:text-base text-[#46536e] leading-relaxed">{guide.subtitle}</p>
+        </div>
+
+        {guide.keyAlert && (
+          <div className="rounded-2xl border border-blue-300/80 bg-blue-50/90 p-4 sm:p-5 flex items-start gap-3 text-xs sm:text-sm font-semibold text-[#0c1324] leading-relaxed">
+            <ShieldCheck className="h-5 w-5 text-[#1d4ed8] shrink-0 mt-0.5" />
+            <span>{guide.keyAlert}</span>
+          </div>
+        )}
+
+        <div className="grid gap-2.5 sm:grid-cols-3 pt-1">
+          {guide.highlights.map((h) => (
+            <div
+              key={h}
+              className="strefa-pearl-subcard rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-[#0c1324]"
+            >
+              <ShieldCheck className="h-4 w-4 text-[#2563eb] shrink-0" />
+              <span>{h}</span>
             </div>
-          </div>
-
-          <div className="space-y-3 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#1d4ed8]">
-                {guide.tag}
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/80 border border-[#c5d4ee] px-3 py-1 text-[11px] font-semibold text-[#46536e]">
-                <Clock className="h-3 w-3 text-[#2563eb]" />
-                {guide.readTime}
-              </span>
-            </div>
-
-            <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0c1324] leading-tight">
-              {guide.title}
-            </h1>
-            <p className="text-sm sm:text-base text-[#46536e] leading-relaxed">{guide.subtitle}</p>
-          </div>
-
-          <div className="grid gap-2.5 sm:grid-cols-3 pt-1">
-            {guide.highlights.map((h) => (
-              <div
-                key={h}
-                className="strefa-pearl-subcard rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-[#0c1324]"
-              >
-                <ShieldCheck className="h-4 w-4 text-[#2563eb] shrink-0" />
-                <span>{h}</span>
-              </div>
-            ))}
-          </div>
-        </section>
+          ))}
+        </div>
+      </section>
 
         {/* Interaktywny Schemat + Przełącznik Kroków */}
         <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-8 space-y-6">
@@ -470,7 +479,51 @@ export default function InteractiveGuideClient({
           </div>
         </section>
 
-        {/* Interaktywna Checklista z paskiem postępu */}
+          {/* Pełna treść artykułu zaleceń (sekcje medyczne) */}
+          {guide.sections && guide.sections.length > 0 && (
+            <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-8 space-y-6">
+              <div className="flex items-center gap-2.5 border-b border-[#c5d4ee]/65 pb-4">
+                <div className="strefa-pearl-emblem flex h-9 w-9 items-center justify-center rounded-xl shrink-0">
+                  <BookOpen className="h-4 w-4 text-[#2563eb]" />
+                </div>
+                <div>
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2563eb]">
+                    Szczegółowe zalecenia lekarskie BM Clinic
+                  </span>
+                  <h2 className="font-[family-name:var(--font-fraunces)] text-2xl font-semibold text-[#0c1324]">
+                    Zasady postępowania krok po kroku
+                  </h2>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                {guide.sections.map((section) => (
+                  <article
+                    key={section.heading}
+                    className="rounded-2xl border border-[#c5d4ee]/75 bg-white/80 p-5 sm:p-6 space-y-3"
+                  >
+                    <h3 className="text-base sm:text-lg font-bold text-[#0c1324]">{section.heading}</h3>
+                    <p className="text-sm leading-relaxed text-[#364159]">{section.body}</p>
+                    {section.bullets.length > 0 && (
+                      <ul className="space-y-2 pt-1">
+                        {section.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[#364159]"
+                          >
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563eb]" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Interaktywna Checklista z paskiem postępu */}
         <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-8 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -547,6 +600,7 @@ export default function InteractiveGuideClient({
             </div>
 
             <textarea
+              data-allow-copy-input="true"
               value={note}
               onChange={(e) => setNote(e.target.value)}
               rows={3}
@@ -593,6 +647,32 @@ export default function InteractiveGuideClient({
           </div>
         </section>
 
+        {/* Objawy alarmowe — pilny kontakt z BM Clinic */}
+        {guide.redFlags && guide.redFlags.length > 0 && (
+          <section className="strefa-pearl-card rounded-[28px] border-2 border-rose-200/90 bg-rose-50/45 p-6 sm:p-8 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-rose-800">
+                <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
+                <span>Kiedy pilnie skontaktować się z BM Clinic (+48 510 432 361)</span>
+              </div>
+              <a
+                href="tel:+48510432361"
+                className="rounded-full bg-rose-600 px-3.5 py-1.5 text-xs font-bold text-white no-underline hover:bg-rose-700 transition"
+              >
+                Zadzwoń: +48 510 432 361
+              </a>
+            </div>
+            <ul className="space-y-1.5 text-sm text-rose-950 leading-relaxed">
+              {guide.redFlags.map((flag) => (
+                <li key={flag} className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-600" />
+                  <span>{flag}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Najczęstsze pytania (FAQ) */}
         {guide.faqs.length > 0 && (
           <section className="strefa-pearl-card rounded-[28px] p-6 sm:p-8 space-y-4">
@@ -632,11 +712,13 @@ export default function InteractiveGuideClient({
           </section>
         )}
 
-        {/* Pozostałe przewodniki w tej samej specjalizacji */}
+        {/* Pozostałe przewodniki i zalecenia w tej samej specjalizacji */}
         {relatedGuides.length > 0 && (
           <section className="space-y-4">
             <h2 className="font-[family-name:var(--font-fraunces)] text-xl sm:text-2xl font-semibold text-[#0c1324]">
-              Inne interaktywne przewodniki w tej specjalizacji
+              {guide.isPostOpRecommendation
+                ? 'Zalecenia po innych zabiegach w tej specjalizacji'
+                : 'Inne interaktywne przewodniki w tej specjalizacji'}
             </h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {relatedGuides.map((rel) => (
@@ -659,7 +741,22 @@ export default function InteractiveGuideClient({
             </div>
           </section>
         )}
-      </div>
+    </div>
+  );
+
+  return (
+    <main className="strefa-pearl-canvas min-h-screen py-10 px-4 sm:px-6 overflow-hidden">
+      {guide.protectedReadOnly ? (
+        <ProtectedClinicalContent
+          enableGlobalShortcutGuard
+          badgeLabel={`Autorskie zalecenia BM Clinic (${guide.procedureCode || 'ONLINE'}) · Tylko do odczytu na stronie`}
+          className="mx-auto max-w-5xl"
+        >
+          {guideContent}
+        </ProtectedClinicalContent>
+      ) : (
+        guideContent
+      )}
     </main>
   );
 }

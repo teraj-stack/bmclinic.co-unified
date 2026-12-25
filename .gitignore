@@ -73,3 +73,7 @@ data/voice-notes/
 # Firebase CLI debug logs
 firebase-debug.log
 firebase-debug.*.log
+
+# Local patient data & 3D depth scans (never commit)
+data/patient-inquiries.jsonl
+data/depth-scans/

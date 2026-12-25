@@ -9,18 +9,20 @@ import {
   Calendar,
   CheckCircle2,
   ClipboardList,
-  Download,
   Edit3,
+  Lock,
   LogOut,
   Mail,
   MessageSquarePlus,
   Phone,
   PhoneCall,
   Search,
+  ShieldCheck,
   Sparkles,
   Trash2,
   UserCheck,
 } from 'lucide-react';
+import ProtectedClinicalContent from '@/components/pacjent/ProtectedClinicalContent';
 import type { PatientSessionUser } from '@/lib/patientSession';
 import type { PatientZoneAccount } from '@/lib/patientZoneStore';
 import {
@@ -51,10 +53,13 @@ export default function PatientMaterialsWorkspace({
 }: Props) {
   const [account, setAccount] = useState<PatientZoneAccount>(initialAccount);
   const [activeTab, setActiveTab] = useState<'materials' | 'journal'>('materials');
+  const [materialScope, setMaterialScope] = useState<'postop' | 'all'>('postop');
   const [category, setCategory] = useState<PatientMaterialCategory>('all');
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string>(() => {
-    const preferred = PATIENT_MATERIALS.find((m) => m.category === initialAccount.interest);
+    const preferred = PATIENT_MATERIALS.find(
+      (m) => m.isPostOp && m.category === initialAccount.interest
+    );
     return preferred?.id || PATIENT_MATERIALS[0].id;
   });
 
@@ -74,9 +79,15 @@ export default function PatientMaterialsWorkspace({
   );
   const [busy, setBusy] = useState(false);
 
+  const postOpCount = useMemo(
+    () => PATIENT_MATERIALS.filter((m) => m.isPostOp).length,
+    []
+  );
+
   const filteredMaterials = useMemo(() => {
     const q = query.trim().toLowerCase();
     return PATIENT_MATERIALS.filter((item) => {
+      if (materialScope === 'postop' && !item.isPostOp) return false;
       if (category !== 'all' && item.category !== category) return false;
       if (!q) return true;
       return (
@@ -85,7 +96,7 @@ export default function PatientMaterialsWorkspace({
         item.badge.toLowerCase().includes(q)
       );
     });
-  }, [category, query]);
+  }, [materialScope, category, query]);
 
   const activeMaterial = useMemo(() => {
     return (
@@ -462,6 +473,32 @@ export default function PatientMaterialsWorkspace({
             </div>
 
             <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setMaterialScope('postop')}
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                  materialScope === 'postop'
+                    ? 'strefa-cobalt-cta text-white'
+                    : 'strefa-pearl-pill'
+                }`}
+              >
+                <Lock className="h-3 w-3" />
+                Zalecenia po zabiegach ({postOpCount})
+              </button>
+              <button
+                type="button"
+                onClick={() => setMaterialScope('all')}
+                className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
+                  materialScope === 'all'
+                    ? 'strefa-cobalt-cta text-white'
+                    : 'strefa-pearl-pill'
+                }`}
+              >
+                Wszystkie ({PATIENT_MATERIALS.length})
+              </button>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
               {MATERIAL_CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
@@ -528,22 +565,37 @@ export default function PatientMaterialsWorkspace({
             </div>
           </div>
 
-          {/* Full readable material view */}
-          <article className="strefa-pearl-card rounded-[26px] p-6 sm:p-8 shadow-md space-y-6">
-            <div className="space-y-3 border-b border-slate-200 pb-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 px-3 py-1 text-[11px] font-semibold text-[#1d4ed8]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  {activeMaterial.badge}
-                </span>
-                <span className="text-xs text-slate-500">{activeMaterial.readingTime}</span>
+          {/* Full readable material view — chroniony przed kopiowaniem i pobieraniem */}
+          <ProtectedClinicalContent
+            enableGlobalShortcutGuard={Boolean(activeMaterial.protectedReadOnly)}
+            badgeLabel={
+              activeMaterial.procedureCode
+                ? `Autorskie zalecenia BM Clinic (${activeMaterial.procedureCode}) · Tylko do odczytu w Panelu Pacjenta`
+                : 'Autorskie materiały BM Clinic · Tylko do odczytu w Panelu Pacjenta'
+            }
+          >
+            <article className="strefa-pearl-card rounded-[26px] p-6 sm:p-8 shadow-md space-y-6">
+              <div className="space-y-3 border-b border-slate-200 pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 px-3 py-1 text-[11px] font-semibold text-[#1d4ed8]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {activeMaterial.badge}
+                  </span>
+                  <span className="text-xs text-slate-500">{activeMaterial.readingTime}</span>
+                </div>
+
+                <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-normal text-[#0c1324] leading-snug">
+                  {activeMaterial.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-600">{activeMaterial.summary}</p>
               </div>
 
-              <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-normal text-[#0c1324] leading-snug">
-                {activeMaterial.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-slate-600">{activeMaterial.summary}</p>
-            </div>
+              {activeMaterial.keyAlert && (
+                <div className="rounded-2xl border border-blue-300/80 bg-blue-50/90 p-4 flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-[#0c1324] leading-relaxed">
+                  <ShieldCheck className="h-4 w-4 text-[#1d4ed8] shrink-0 mt-0.5" />
+                  <span>{activeMaterial.keyAlert}</span>
+                </div>
+              )}
 
             <div className="space-y-6">
               {activeMaterial.sections.map((section) => (
@@ -612,46 +664,47 @@ export default function PatientMaterialsWorkspace({
               </div>
             )}
 
-            {/* Interactive Guides & Specialty CTA */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
-              <div className="flex flex-wrap gap-2">
-                {activeMaterial.pdfHref && (
-                  <Link
-                    href={activeMaterial.pdfHref}
-                    className="inline-flex items-center gap-2 rounded-xl strefa-cobalt-cta px-4 py-2.5 text-xs font-semibold text-white transition"
-                  >
-                    <ArrowRight className="h-3.5 w-3.5 text-white" />
-                    {activeMaterial.pdfLabel || 'Otwórz interaktywny przewodnik'}
-                  </Link>
-                )}
-                {activeMaterial.secondaryPdfHref && (
-                  <Link
-                    href={activeMaterial.secondaryPdfHref}
-                    className="inline-flex items-center gap-2 rounded-xl strefa-pearl-pill px-4 py-2.5 text-xs font-semibold transition"
-                  >
-                    <ArrowRight className="h-3.5 w-3.5 text-[#2563eb]" />
-                    {activeMaterial.secondaryPdfLabel || 'Dodatkowy przewodnik'}
-                  </Link>
-                )}
-              </div>
+              {/* Interactive Guides & Specialty CTA (wyłącznie podstrony na bmclinic.co, bez pobierania DOCX) */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
+                <div className="flex flex-wrap gap-2">
+                  {activeMaterial.pdfHref && (
+                    <Link
+                      href={activeMaterial.pdfHref}
+                      className="inline-flex items-center gap-2 rounded-xl strefa-cobalt-cta px-4 py-2.5 text-xs font-semibold text-white transition"
+                    >
+                      <ArrowRight className="h-3.5 w-3.5 text-white" />
+                      {activeMaterial.pdfLabel || 'Otwórz interaktywny przewodnik'}
+                    </Link>
+                  )}
+                  {activeMaterial.secondaryPdfHref && (
+                    <Link
+                      href={activeMaterial.secondaryPdfHref}
+                      className="inline-flex items-center gap-2 rounded-xl strefa-pearl-pill px-4 py-2.5 text-xs font-semibold transition"
+                    >
+                      <ArrowRight className="h-3.5 w-3.5 text-[#2563eb]" />
+                      {activeMaterial.secondaryPdfLabel || 'Dodatkowy przewodnik'}
+                    </Link>
+                  )}
+                </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  href={activeMaterial.relatedHref}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d4ed8] hover:underline"
-                >
-                  {activeMaterial.relatedLabel}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/rezerwacja"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/95 strefa-pearl-pill px-5 py-3 text-xs font-semibold text-[#1d4ed8]  transition"
-                >
-                  Umów konsultację
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href={activeMaterial.relatedHref}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d4ed8] hover:underline"
+                  >
+                    {activeMaterial.relatedLabel}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Link
+                    href="/rezerwacja"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/95 strefa-pearl-pill px-5 py-3 text-xs font-semibold text-[#1d4ed8]  transition"
+                  >
+                    Umów konsultację
+                  </Link>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </ProtectedClinicalContent>
         </section>
       ) : (
         /* Patient Journal / Notes Tab */
