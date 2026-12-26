@@ -27,7 +27,8 @@ const STORAGE_CONFIG_KEY = 'bmclinics_cms_site_config_v1';
 export default function LiveEditorToolbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { data: session } = useSession();
+  const { data: session, status: sessionStatus } = useSession();
+  const isAdminSession = session?.user?.role === 'ADMIN';
 
   const [cmsState, setCmsState] = useState<CmsState | null>(null);
   const [inlineMode, setInlineMode] = useState(false);
@@ -47,9 +48,10 @@ export default function LiveEditorToolbar() {
   // Load CMS state from API + merge with local browser overrides
   const fetchCms = useCallback(async () => {
     try {
-      const res = await fetch('/api/cms', { cache: 'no-store' });
+      const endpoint = isAdminSession ? '/api/cms' : '/api/cms/public';
+      const res = await fetch(endpoint, { cache: 'no-store' });
       if (!res.ok) return;
-      const data = (await res.json()) as CmsState;
+      const data = (await res.json()) as Partial<CmsState>;
 
       const localOverrides: Record<string, string> = {};
       try {
@@ -76,24 +78,31 @@ export default function LiveEditorToolbar() {
       let mergedConfig = data.siteConfig;
       try {
         const rawCfg = localStorage.getItem(STORAGE_CONFIG_KEY);
-        if (rawCfg) mergedConfig = { ...mergedConfig, ...JSON.parse(rawCfg) };
+        if (rawCfg && mergedConfig) mergedConfig = { ...mergedConfig, ...JSON.parse(rawCfg) };
       } catch {
         // ignore
       }
 
-      setCmsState({
-        ...data,
-        siteConfig: mergedConfig,
-        inlineOverrides: mergedOverrides,
-      });
+      if (mergedConfig) {
+        setCmsState({
+          services: Array.isArray(data.services) ? data.services : [],
+          doctors: Array.isArray(data.doctors) ? data.doctors : [],
+          visits: Array.isArray(data.visits) ? data.visits : [],
+          orders: Array.isArray(data.orders) ? data.orders : [],
+          siteConfig: mergedConfig,
+          inlineOverrides: mergedOverrides,
+          updatedAt: data.updatedAt ?? new Date().toISOString(),
+        });
+        setSiteConfigDraft(mergedConfig);
+      }
       setPendingOverrides(mergedOverrides);
-      setSiteConfigDraft(mergedConfig);
     } catch {
       // ignore offline
     }
-  }, []);
+  }, [isAdminSession]);
 
   useEffect(() => {
+    if (sessionStatus === 'loading') return;
     fetchCms();
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -104,7 +113,7 @@ export default function LiveEditorToolbar() {
         setDrawerOpen(true);
       }
     }
-  }, [fetchCms]);
+  }, [fetchCms, sessionStatus]);
 
   // Apply inline text overrides and data-cms-field values to the DOM
   useEffect(() => {

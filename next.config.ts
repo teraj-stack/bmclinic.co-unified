@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
       { source: '/uslugi/medycyna-estetyczna', destination: '/medycyna-estetyczna', permanent: true },
       { source: '/uslugi/proktologia', destination: '/proktologia', permanent: true },
       { source: '/uslugi/zylaki-naczynka', destination: '/flebologia', permanent: true },
+      { source: '/estetyka/Twoj%20problem.dc.html', destination: '/twoj-problem', permanent: true },
+      { source: '/estetyka/Twoj problem.dc.html', destination: '/twoj-problem', permanent: true },
     ];
   },
 

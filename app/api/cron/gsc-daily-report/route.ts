@@ -115,11 +115,15 @@ async function handleReport(req: NextRequest, isManualPost: boolean) {
     .map((sp) => `${sp.label}: ${sp.confirmed}`)
     .join(', ');
 
+  const gsc7d = 'last7d' in gsc && gsc.last7d ? gsc.last7d : null;
   const rawFacts = [
     `Data raportu: ${new Date().toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' })}`,
     `GSC Połączenie: ${gsc.connected ? `TAK (${gsc.siteUrl})` : `NIE (${gsc.reason || 'brak'})`}`,
-    `Zakres GSC: ${'dateRange' in gsc && gsc.dateRange ? gsc.dateRange : 'ostatnie 28 dni'}`,
-    `Realne KPI GSC: kliknięcia=${'totalClicks' in gsc ? gsc.totalClicks ?? 0 : 0}, wyświetlenia=${'totalImpressions' in gsc ? gsc.totalImpressions ?? 0 : 0}, CTR=${'avgCtrPct' in gsc ? gsc.avgCtrPct ?? 0 : 0}%, śr. pozycja=${'avgPosition' in gsc && gsc.avgPosition != null ? gsc.avgPosition : 0}`,
+    `Zakres GSC (28d): ${'dateRange' in gsc && gsc.dateRange ? gsc.dateRange : 'ostatnie 28 dni'}`,
+    `Realne KPI GSC (28d): kliknięcia=${'totalClicks' in gsc ? gsc.totalClicks ?? 0 : 0}, wyświetlenia=${'totalImpressions' in gsc ? gsc.totalImpressions ?? 0 : 0}, CTR=${'avgCtrPct' in gsc ? gsc.avgCtrPct ?? 0 : 0}%, śr. pozycja=${'avgPosition' in gsc && gsc.avgPosition != null ? gsc.avgPosition : 0}`,
+    gsc7d
+      ? `Realne KPI GSC (ostatnie 7 dni · ${gsc7d.dateRange}): kliknięcia=${gsc7d.clicks}, wyświetlenia=${gsc7d.impressions}, CTR=${gsc7d.ctrPct}%, śr. pozycja=${gsc7d.avgPosition ?? 0}`
+      : 'Realne KPI GSC (ostatnie 7 dni): brak danych (0)',
     `ZnanyLekarz.pl (wizyty i gotowość): potwierdzone 28d=${zlSummary.last28dConfirmed}, 7d=${zlSummary.last7dConfirmed}, łącznie=${zlSummary.totalVisits} (przesunięte=${zlSummary.movedCount}, odwołane=${zlSummary.cancelledCount}) | wg specjalizacji: ${zlSpecLines} | FacilityID=${zlSummary.facilityIdConfigured ? 'OK' : 'BRAK'}, DoctorID=${zlSummary.doctorIdConfigured ? 'OK' : 'BRAK'}, WebhookSecret=${zlSummary.webhookSecretConfigured ? 'OK' : 'BRAK'}, Baza=${zlSummary.storageBackend}`,
     `Telemetria uwagi i CTR ścieżek (faza od 0): wejścia=${engSnap.summary.totalVisits}, kliknięcia=${engSnap.summary.totalClicks}, CTR ścieżek=${engSnap.summary.overallPathCtrPct}%, śr. czas przebywania=${engSnap.summary.avgDwellSec}s, śr. skupienie=${engSnap.summary.avgAttentionSec}s, śr. rezygnacja=${engSnap.summary.avgExitSec}s`,
     `Najważniejsze ścieżki:\n${topPathLines}`,
@@ -136,9 +140,11 @@ async function handleReport(req: NextRequest, isManualPost: boolean) {
     return NextResponse.json({
       ok: true,
       preview: true,
+      emailServerConfigured: Boolean(process.env.EMAIL_SERVER?.trim()),
       recipient: REPORT_RECIPIENT,
       warsawHour,
       gscConnected: gsc.connected,
+      gsc7d,
       znanyLekarz: zlSummary,
       engagement: engSnap.summary,
       clinicHoursPlan: gsc.clinicHoursPlan,
@@ -148,8 +154,30 @@ async function handleReport(req: NextRequest, isManualPost: boolean) {
   }
   const emailServer = process.env.EMAIL_SERVER?.trim();
   if (!emailServer) {
+    // Automated Vercel Cron should complete cleanly without triggering daily 503 alerts when SMTP is not yet configured;
+    // manual POST dispatch still returns 503 so operators immediately see SMTP is required.
+    if (!isManualPost) {
+      return NextResponse.json({
+        ok: true,
+        emailSent: false,
+        emailServerConfigured: false,
+        skippedReason: 'Brak EMAIL_SERVER w konfiguracji SMTP na Vercel — raport wygenerowano bez wysyłki e-mail.',
+        recipient: REPORT_RECIPIENT,
+        warsawHour,
+        gscConnected: gsc.connected,
+        gsc7d,
+        preview: briefing,
+      });
+    }
     return NextResponse.json(
-      { ok: false, error: 'Brak EMAIL_SERVER w konfiguracji SMTP.', recipient: REPORT_RECIPIENT, preview: briefing },
+      {
+        ok: false,
+        emailSent: false,
+        emailServerConfigured: false,
+        error: 'Brak EMAIL_SERVER w konfiguracji SMTP na Vercel. Dodaj EMAIL_SERVER (np. smtp://...) w Settings -> Environment Variables.',
+        recipient: REPORT_RECIPIENT,
+        preview: briefing,
+      },
       { status: 503 }
     );
   }

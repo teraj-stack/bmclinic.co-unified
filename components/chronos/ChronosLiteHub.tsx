@@ -144,6 +144,7 @@ export function ChronosLiteHub({
   const [syncBadge, setSyncBadge] = useState<string>('Łączenie...');
   const rawMetaRef = useRef<Map<string, RawTaskKillItem>>(new Map());
   const lastPushedJsonRef = useRef<string>('');
+  const lastEtagRef = useRef<string | null>(null);
 
   const pullSharedTasks = useCallback(async (targetMapId: string) => {
     setIsSyncing(true);
@@ -163,6 +164,8 @@ export function ChronosLiteHub({
         setSyncBadge(`Brak zdalnych zadań (${targetMapId}) — tryb lokalny`);
         return;
       }
+      const etag = res.headers.get('etag');
+      if (etag) lastEtagRef.current = etag;
       const items: RawTaskKillItem[] = await res.json();
       if (!Array.isArray(items) || items.length === 0) return;
 
@@ -256,22 +259,32 @@ export function ChronosLiteHub({
       lastPushedJsonRef.current = payloadJson;
 
       try {
+        const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+        if (lastEtagRef.current) {
+          headers['If-Match'] = lastEtagRef.current;
+        }
         const res = await fetch(`/api/tasks?map=${encodeURIComponent(targetMapId)}`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers,
           body: payloadJson,
         });
         if (res.ok) {
+          const nextEtag = res.headers.get('etag');
+          if (nextEtag) lastEtagRef.current = nextEtag;
           const nextMeta = new Map<string, RawTaskKillItem>();
           serialized.forEach((item) => nextMeta.set(`tk_${item.id}`, item));
           rawMetaRef.current = nextMeta;
           setSyncBadge(`Zsynchronizowano (${serialized.length}) ↔ /vault/ & /taskkill/`);
+        } else if (res.status === 409 || res.status === 412 || res.status === 428) {
+          lastPushedJsonRef.current = '';
+          setSyncBadge('Odświeżanie wersji tablicy zadań...');
+          void pullSharedTasks(targetMapId);
         }
       } catch {
         setSyncBadge('Błąd zapisu do API — zapisano lokalnie');
       }
     },
-    []
+    [pullSharedTasks]
   );
 
   const persistTasks = (updater: (prev: ExportableTask[]) => ExportableTask[]) => {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import BmClinicsAiHostClient from '@/components/bmclinics-ai/BmClinicsAiHostClient';
 import aestheticTechnologiesData from '@/lib/lovable/aestheticTechnologies.json';
 
@@ -12,14 +13,6 @@ const TECH_MAP = new Map<string, AestheticTechMeta>(
   (aestheticTechnologiesData as AestheticTechMeta[]).map((item) => [item.slug, item])
 );
 
-function formatSlug(slug: string): string {
-  return slug
-    .split('-')
-    .filter(Boolean)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -27,18 +20,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tech = TECH_MAP.get(slug);
-  if (tech) {
-    const cleanName = tech.name.replace(/\s*\n\s*/g, ' ');
+  if (!tech) {
     return {
-      title: `${cleanName} Warszawa — Technologia BMClinics.ai`,
-      description: `${tech.shortDesc} Kwalifikacja lekarska, bezpieczeństwo zabiegu i cennik w BM Clinic Warszawa (ul. Targowa 44).`,
-      alternates: { canonical: `/technologie/${slug}` },
+      title: 'Nie znaleziono technologii',
+      robots: { index: false, follow: false },
     };
   }
-  const label = formatSlug(slug);
+  const cleanName = tech.name.replace(/\s*\n\s*/g, ' ').trim();
+  const shortDesc = tech.shortDesc.replace(/\s+/g, ' ').trim();
+  const fullDesc = `${shortDesc} Kwalifikacja lekarska i zabiegi w BM Clinic Warszawa.`.slice(0, 158);
   return {
-    title: `${label} — Technologia Laserowa i Estetyczna`,
-    description: `Szczegóły technologii ${label} w BM Clinic Warszawa (BMClinics.ai): wskazania, bezpieczeństwo zabiegu, przebieg i kwalifikacja lekarska.`,
+    title: `${cleanName} — Warszawa`,
+    description: fullDesc,
     alternates: { canonical: `/technologie/${slug}` },
   };
 }
@@ -49,5 +42,8 @@ export default async function TechnologieDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (!TECH_MAP.has(slug)) {
+    notFound();
+  }
   return <BmClinicsAiHostClient initialRoute={`/technologie/${slug}`} />;
 }

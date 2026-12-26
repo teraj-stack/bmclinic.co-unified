@@ -1,8 +1,8 @@
 import LandingFrame from '@/components/landing/LandingFrame';
 
 export const metadata = {
-  title: 'Dla Milenki ♥ — Interaktywna Laurka BM Clinic',
-  description: 'Okolicznościowa strona interaktywna BM Clinic.',
+  title: 'Dla Milenki ♥ — Interaktywna Laurka',
+  description: 'Okolicznościowa strona interaktywna.',
   alternates: { canonical: '/laurka' },
   robots: { index: false, follow: false },
 };

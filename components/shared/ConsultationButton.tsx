@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Calendar } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { resolveSpecialtyFromServiceId } from '@/lib/specialtyBookingConfig';
 
 export interface ConsultationButtonProps {
   /** Target reservation URL — always points to /rezerwacja (optionally with query params like serviceId) */
@@ -37,7 +38,10 @@ export default function ConsultationButton({
   ariaLabel,
 }: ConsultationButtonProps) {
   const resolvedHref =
-    href ?? (serviceId ? `/rezerwacja?serviceId=${encodeURIComponent(serviceId)}` : '/rezerwacja');
+    href ??
+    (serviceId
+      ? `/rezerwacja/${resolveSpecialtyFromServiceId(serviceId)}?serviceId=${encodeURIComponent(serviceId)}`
+      : '/rezerwacja');
   const resolvedTrailing = trailingIcon === undefined ? <span aria-hidden="true">↗</span> : trailingIcon;
 
   return (

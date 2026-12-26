@@ -97,11 +97,13 @@ export async function GET(req: NextRequest) {
   const rawPath = req.nextUrl.searchParams.get('path') || '/blog';
   const safePath = rawPath.startsWith('/') ? rawPath : '/blog';
   const targetUrl = `https://www.bmclinic.co${safePath}`;
+  const rawDays = Number(req.nextUrl.searchParams.get('days') || '28');
+  const days = Number.isFinite(rawDays) && [7, 14, 28, 90].includes(rawDays) ? rawDays : 28;
 
   const [pageSpeed, googleSearchConsole, znanyLekarz, ...suggestLists] = await Promise.all([
     fetchPageSpeedInsights(targetUrl),
-    fetchGoogleSearchConsole(),
-    getZnanyLekarzAnalyticsSummary(28),
+    fetchGoogleSearchConsole({ days }),
+    getZnanyLekarzAnalyticsSummary(days),
     ...SEED_QUERIES.map((q) => fetchGoogleSuggest(q)),
   ]);
 
@@ -129,6 +131,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     ok: true,
     checkedAt: new Date().toISOString(),
+    days,
     pageSpeed,
     googleSuggest: {
       source: 'Google Autocomplete / Suggest API (PL — live)',
@@ -140,5 +143,14 @@ export async function GET(req: NextRequest) {
     googleSearchConsole,
     gsc: googleSearchConsole,
     znanyLekarz,
+    diagnostics: {
+      gscServiceAccountConfigured: Boolean(
+        process.env.GSC_SERVICE_ACCOUNT_JSON?.trim() || process.env.GSC_ACCESS_TOKEN?.trim()
+      ),
+      gscSiteUrl: process.env.GSC_SITE_URL?.trim() || 'https://www.bmclinic.co/',
+      emailServerConfigured: Boolean(process.env.EMAIL_SERVER?.trim()),
+      cronSecretConfigured: Boolean(process.env.CRON_SECRET?.trim()),
+      googleAdsConfigured: Boolean(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim()),
+    },
   });
 }

@@ -6,15 +6,13 @@ import type { AgentChatMessage } from '@/lib/agentLlmEngine';
  * dzięki czemu /api/agent-llm/chat działa bez zmian po stronie klienta.
  */
 export const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
-export const DEFAULT_GEMINI_MODEL = 'gemini-3-flash-preview';
+export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 export const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
 
 const GEMINI_FLASH_FALLBACK_MODELS = [
+  'gemini-2.5-flash',
   'gemini-3-flash-preview',
-  'gemini-3.5-flash',
-  'gemini-3.5-flash-lite',
-  'gemini-3.8-flash',
-  'gemini-3.7-flash',
+  'gemini-2.5-flash-lite',
   'gemini-flash-latest',
 ];
 
@@ -65,12 +63,15 @@ export async function fetchGeminiGenerateContent(
   }
 
   const candidates = getGeminiFlashCandidates(options?.model);
-  const timeoutMs = options?.timeoutMs ?? 25000;
+  const totalBudgetMs = Math.min(options?.timeoutMs ?? 25000, 42000);
+  const deadline = Date.now() + totalBudgetMs;
   let lastResponse: Response | null = null;
   let lastModel = candidates[0];
   let lastError: unknown = null;
 
   for (const model of candidates) {
+    const remainingMs = deadline - Date.now();
+    if (remainingMs < 1500) break;
     lastModel = model;
     try {
       const response = await fetch(
@@ -82,7 +83,7 @@ export async function fetchGeminiGenerateContent(
             'x-goog-api-key': apiKey,
           },
           body: JSON.stringify(body),
-          signal: AbortSignal.timeout(timeoutMs),
+          signal: AbortSignal.timeout(Math.min(remainingMs, 18000)),
         }
       );
 
@@ -141,9 +142,12 @@ export async function openGeminiChatStream(
   };
 
   const candidates = getGeminiFlashCandidates();
+  const streamDeadline = Date.now() + 42000;
   let upstream: Response | null = null;
 
   for (const model of candidates) {
+    const remainingMs = streamDeadline - Date.now();
+    if (remainingMs < 2000) break;
     try {
       const res = await fetch(
         `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
@@ -151,7 +155,7 @@ export async function openGeminiChatStream(
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
           body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(45000),
+          signal: AbortSignal.timeout(Math.min(remainingMs, 20000)),
         }
       );
 

@@ -23,9 +23,24 @@ export function taskkillSharedConfigured() {
   return Boolean(databaseUrl());
 }
 
+function normalizePgSslMode(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    const mode = parsed.searchParams.get('sslmode');
+    if (mode && ['prefer', 'require', 'verify-ca'].includes(mode) && !parsed.searchParams.has('uselibpqcompat')) {
+      parsed.searchParams.set('sslmode', 'verify-full');
+      return parsed.toString();
+    }
+    return rawUrl;
+  } catch {
+    return rawUrl;
+  }
+}
+
 async function database() {
-  const connectionString = databaseUrl();
-  if (!connectionString) throw new Error('TaskKill database is unavailable.');
+  const rawConnectionString = databaseUrl();
+  if (!rawConnectionString) throw new Error('TaskKill database is unavailable.');
+  const connectionString = normalizePgSslMode(rawConnectionString);
   pool ??= new Pool({ connectionString });
   initialization ??= (async () => {
     await pool!.query(`

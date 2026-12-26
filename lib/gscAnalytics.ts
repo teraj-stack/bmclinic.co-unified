@@ -286,7 +286,16 @@ async function getGscAccessTokenFromServiceAccount(
   }
 }
 
-export async function fetchGoogleSearchConsole() {
+export interface GscLast7dSummary {
+  clicks: number;
+  impressions: number;
+  ctrPct: number;
+  avgPosition: number | null;
+  dateRange: string;
+}
+
+export async function fetchGoogleSearchConsole(options?: { days?: number }) {
+  const days = Math.max(1, Math.min(90, Math.round(options?.days ?? 28)));
   const saJson = process.env.GSC_SERVICE_ACCOUNT_JSON?.trim();
   const staticToken = process.env.GSC_ACCESS_TOKEN?.trim();
   const makeDisconnected = (reason: string) => {
@@ -295,6 +304,7 @@ export async function fetchGoogleSearchConsole() {
     const emptySuburbs = buildEmptyWarsawSuburbs();
     return {
       connected: false as const,
+      days,
       reason,
       devicesBySpecialty: emptyDevices,
       deviceUxRecommendations: buildDeviceUxRecommendations(emptyDevices),
@@ -322,13 +332,20 @@ export async function fetchGoogleSearchConsole() {
   }
 
   const endDate = new Date();
-  const startDate = new Date(endDate.getTime() - 86400000 * 28);
+  const startDate = new Date(endDate.getTime() - 86400000 * days);
   const fmt = (d: Date) => d.toISOString().slice(0, 10);
 
   const configuredSite = process.env.GSC_SITE_URL?.trim();
-  const candidateSites = configuredSite
-    ? [configuredSite]
-    : ['https://www.bmclinic.co/', 'sc-domain:bmclinic.co', 'https://bmclinic.co/'];
+  const candidateSites = Array.from(
+    new Set(
+      [
+        ...(configuredSite ? [configuredSite] : []),
+        'https://www.bmclinic.co/',
+        'sc-domain:bmclinic.co',
+        'https://bmclinic.co/',
+      ].filter(Boolean)
+    )
+  );
 
   type GscRow = { keys?: string[]; clicks?: number; impressions?: number; ctr?: number; position?: number };
   const quotaProject = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID || '';
@@ -358,6 +375,29 @@ export async function fetchGoogleSearchConsole() {
   }
 
   let lastErr = 'Brak dostępu do usługi bmclinic.co w Google Search Console.';
+  let zeroTrafficConnectedResult: {
+    connected: true;
+    days: number;
+    source: string;
+    siteUrl: string;
+    dateRange: string;
+    totalClicks: number;
+    totalImpressions: number;
+    avgCtrPct: number;
+    avgPosition: number | null;
+    last7d: GscLast7dSummary;
+    dailyTrend: Array<{ date: string; clicks: number; impressions: number; ctrPct: number; position: number }>;
+    topQueries: Array<{ query: string; clicks: number; impressions: number; ctrPct: number; position: number }>;
+    topPages: Array<{ page: string; clicks: number; impressions: number; ctrPct: number; position: number }>;
+    devices: Array<{ device: string; clicks: number; impressions: number; ctrPct: number; position: number }>;
+    devicesBySpecialty: SpecialtyDevicesGroup[];
+    deviceUxRecommendations: DeviceUxRecommendation[];
+    warsawDistricts: WarsawDistrictRow[];
+    warsawSuburbs: WarsawDistrictRow[];
+    clinicHoursPlan: ClinicHoursPlan;
+    countries: Array<{ country: string; clicks: number; impressions: number; ctrPct: number }>;
+  } | null = null;
+
   for (const siteUrl of candidateSites) {
     try {
       const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
@@ -385,7 +425,7 @@ export async function fetchGoogleSearchConsole() {
       const queryRows = qJson.rows || [];
 
       const [dateRows, pageRows, deviceRows, countryRows, pageDeviceRows, districtQueryRows] = await Promise.all([
-        queryDims(endpoint, ['date'], 31),
+        queryDims(endpoint, ['date'], Math.max(31, days + 3)),
         queryDims(endpoint, ['page'], 12),
         queryDims(endpoint, ['device'], 5),
         queryDims(endpoint, ['country'], 8),
@@ -441,10 +481,34 @@ export async function fetchGoogleSearchConsole() {
       const totalClicks = Math.round(aggSource.reduce((sum, r) => sum + (r.clicks || 0), 0));
       const totalImpressions = Math.round(aggSource.reduce((sum, r) => sum + (r.impressions || 0), 0));
       const avgCtrPct = totalImpressions > 0 ? Number(((totalClicks / totalImpressions) * 100).toFixed(2)) : 0;
+      const weightedPosSum = aggSource.reduce(
+        (sum, r) => sum + (r.position || 0) * Math.max(1, r.impressions || 0),
+        0
+      );
+      const weightDenom = aggSource.reduce((sum, r) => sum + Math.max(1, r.impressions || 0), 0);
       const avgPosition =
-        aggSource.length > 0
-          ? Number((aggSource.reduce((sum, r) => sum + (r.position || 0), 0) / aggSource.length).toFixed(1))
+        aggSource.length > 0 && weightDenom > 0
+          ? Number((weightedPosSum / weightDenom).toFixed(1))
           : null;
+
+      // Compute last 7-day rolling summary from daily rows
+      const sortedDateRows = [...dateRows].sort((a, b) => (a.keys?.[0] || '').localeCompare(b.keys?.[0] || ''));
+      const cutoff7d = fmt(new Date(endDate.getTime() - 86400000 * 7));
+      const rows7d = sortedDateRows.filter((r) => (r.keys?.[0] || '') >= cutoff7d);
+      const clicks7d = Math.round(rows7d.reduce((sum, r) => sum + (r.clicks || 0), 0));
+      const imps7d = Math.round(rows7d.reduce((sum, r) => sum + (r.impressions || 0), 0));
+      const posWeight7d = rows7d.reduce((sum, r) => sum + Math.max(1, r.impressions || 0), 0);
+      const posSum7d = rows7d.reduce((sum, r) => sum + (r.position || 0) * Math.max(1, r.impressions || 0), 0);
+      const last7d: GscLast7dSummary = {
+        clicks: clicks7d,
+        impressions: imps7d,
+        ctrPct: imps7d > 0 ? Number(((clicks7d / imps7d) * 100).toFixed(2)) : 0,
+        avgPosition: rows7d.length > 0 && posWeight7d > 0 ? Number((posSum7d / posWeight7d).toFixed(1)) : null,
+        dateRange:
+          rows7d.length > 0
+            ? `${rows7d[0].keys?.[0] || cutoff7d} – ${rows7d[rows7d.length - 1].keys?.[0] || fmt(endDate)}`
+            : `${cutoff7d} – ${fmt(endDate)}`,
+      };
 
       // Aggregate devices per sub-specialty
       const specMap = new Map<SpecialtyKey, Record<string, { clicks: number; impressions: number; posSum: number; count: number }>>();
@@ -492,16 +556,18 @@ export async function fetchGoogleSearchConsole() {
         };
       });
 
-      return {
-        connected: true,
-        source: `Google Search Console API (live · 28 dni · ${siteUrl})`,
+      const result = {
+        connected: true as const,
+        days,
+        source: `Google Search Console API (live · ${days} dni · ${siteUrl})`,
         siteUrl,
         dateRange: `${fmt(startDate)} – ${fmt(endDate)}`,
         totalClicks,
         totalImpressions,
         avgCtrPct,
         avgPosition,
-        dailyTrend: dateRows.map((r) => ({
+        last7d,
+        dailyTrend: sortedDateRows.map((r) => ({
           date: r.keys?.[0] || '',
           clicks: Math.round(r.clicks || 0),
           impressions: Math.round(r.impressions || 0),
@@ -541,21 +607,22 @@ export async function fetchGoogleSearchConsole() {
           ctrPct: Number(((r.ctr || 0) * 100).toFixed(1)),
         })),
       };
+
+      // If this property has real traffic, return it immediately; otherwise keep as fallback and check sc-domain/other variants
+      if (totalClicks > 0 || totalImpressions > 0) {
+        return result;
+      }
+      if (!zeroTrafficConnectedResult) {
+        zeroTrafficConnectedResult = result;
+      }
     } catch (err) {
       lastErr = err instanceof Error ? err.message : 'Błąd zapytania GSC';
     }
   }
 
-  const emptyDevices = buildEmptyDevicesBySpecialty();
-  const emptyDistricts = buildEmptyWarsawDistricts();
-  const emptySuburbs = buildEmptyWarsawSuburbs();
-  return {
-    connected: false,
-    reason: lastErr,
-    devicesBySpecialty: emptyDevices,
-    deviceUxRecommendations: buildDeviceUxRecommendations(emptyDevices),
-    warsawDistricts: emptyDistricts,
-    warsawSuburbs: emptySuburbs,
-    clinicHoursPlan: buildClinicHoursPlan(emptyDistricts, emptySuburbs),
-  };
+  if (zeroTrafficConnectedResult) {
+    return zeroTrafficConnectedResult;
+  }
+
+  return makeDisconnected(lastErr);
 }

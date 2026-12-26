@@ -107,8 +107,25 @@ interface ZnanyLekarzSummary {
   lastReceivedAt: string | null;
 }
 
+interface GscLast7dSummary {
+  clicks: number;
+  impressions: number;
+  ctrPct: number;
+  avgPosition: number | null;
+  dateRange: string;
+}
+
+interface GscDiagnostics {
+  gscServiceAccountConfigured: boolean;
+  gscSiteUrl: string;
+  emailServerConfigured: boolean;
+  cronSecretConfigured: boolean;
+  googleAdsConfigured: boolean;
+}
+
 interface GscPayload {
   connected: boolean;
+  days?: number;
   source?: string;
   siteUrl?: string;
   dateRange?: string;
@@ -117,6 +134,7 @@ interface GscPayload {
   totalImpressions?: number;
   avgCtrPct?: number;
   avgPosition?: number | null;
+  last7d?: GscLast7dSummary;
   dailyTrend?: DailyPoint[];
   topQueries?: QueryRow[];
   topPages?: PageRow[];
@@ -212,9 +230,9 @@ function buildSparklineGeometry(
 const LAST_SEEN_KEY = 'bm_gsc_last_seen_traffic_v1';
 const EXCLUDED_QUERIES_KEY = 'bm_gsc_excluded_queries_v1';
 
-function buildZeroDailyTrend(): DailyPoint[] {
-  return Array.from({ length: 28 }, (_, i) => {
-    const d = new Date(Date.now() - (27 - i) * 86400000);
+function buildZeroDailyTrend(days = 28): DailyPoint[] {
+  return Array.from({ length: days }, (_, i) => {
+    const d = new Date(Date.now() - (days - 1 - i) * 86400000);
     return {
       date: d.toISOString().slice(0, 10),
       clicks: 0,
@@ -227,6 +245,8 @@ function buildZeroDailyTrend(): DailyPoint[] {
 
 export default function AdminGscChartsPanel() {
   const [gsc, setGsc] = useState<GscPayload | null>(null);
+  const [diagnostics, setDiagnostics] = useState<GscDiagnostics | null>(null);
+  const [days, setDays] = useState<7 | 28>(28);
   const [zlSummary, setZlSummary] = useState<ZnanyLekarzSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [metric, setMetric] = useState<'clicks' | 'impressions' | 'ctrPct' | 'position'>('impressions');
@@ -259,15 +279,26 @@ export default function AdminGscChartsPanel() {
     }
   }, []);
 
-  const loadGsc = useCallback(async () => {
+  const loadGsc = useCallback(async (selectedDays: 7 | 28 = days) => {
     setLoading(true);
     try {
-      const res = await fetch('/api/admin/seo-external', { cache: 'no-store' });
+      const res = await fetch(`/api/admin/seo-external?days=${selectedDays}`, { cache: 'no-store' });
+      if (!res.ok) {
+        setGsc({
+          connected: false,
+          reason: `Błąd odpowiedzi /api/admin/seo-external (HTTP ${res.status}). Sprawdź sesję administratora.`,
+        });
+        return;
+      }
       const data = (await res.json()) as {
         gsc?: GscPayload;
         googleSearchConsole?: GscPayload;
         znanyLekarz?: ZnanyLekarzSummary;
+        diagnostics?: GscDiagnostics;
       };
+      if (data.diagnostics) {
+        setDiagnostics(data.diagnostics);
+      }
       const liveGsc = data.googleSearchConsole ?? data.gsc;
       if (data.znanyLekarz) {
         setZlSummary(data.znanyLekarz);
@@ -299,11 +330,11 @@ export default function AdminGscChartsPanel() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [days]);
 
   useEffect(() => {
-    void loadGsc();
-  }, [loadGsc]);
+    void loadGsc(days);
+  }, [loadGsc, days]);
 
   useEffect(() => {
     return subscribeGeminiAction((action) => {
@@ -335,7 +366,7 @@ export default function AdminGscChartsPanel() {
     });
   }, [loadGsc, persistExcluded]);
 
-  const zeroTrend = useMemo(() => buildZeroDailyTrend(), []);
+  const zeroTrend = useMemo(() => buildZeroDailyTrend(days), [days]);
 
   const active = useMemo(() => {
     const liveDaily = gsc?.dailyTrend ?? [];
@@ -569,7 +600,7 @@ export default function AdminGscChartsPanel() {
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="font-[family-name:var(--font-fraunces)] text-xl font-semibold tracking-tight text-white">
-              Google Search Control — Wykresy Spektrum SEO (28 dni)
+              Google Search Control — Wykresy Spektrum SEO ({days} dni)
             </h2>
             {gsc?.connected ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-200 shadow-[0_0_16px_rgba(0,229,255,0.22)]">
@@ -593,6 +624,23 @@ export default function AdminGscChartsPanel() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-xl border border-cyan-400/25 bg-slate-950/70 p-0.5">
+            {([7, 28] as const).map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                disabled={loading}
+                onClick={() => setDays(opt)}
+                className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  days === opt
+                    ? 'bg-cyan-500/25 text-cyan-100 shadow-[0_0_12px_rgba(0,229,255,0.25)]'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {opt} dni
+              </button>
+            ))}
+          </div>
           <GeminiTriggerButton
             label="Raport Gemini (ruch i indeksowanie)"
             prompt="Podaj zwięzły raport ze stanu Google Search Control dla bmclinic.co: ile jest teraz realnych odsłon i kliknięć oraz jaki jest status indeksowania."
@@ -600,7 +648,7 @@ export default function AdminGscChartsPanel() {
           <button
             type="button"
             disabled={loading}
-            onClick={() => void loadGsc()}
+            onClick={() => void loadGsc(days)}
             className="gsc-neon-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 text-[#00e5ff] ${loading ? 'animate-spin' : ''}`} />
@@ -608,6 +656,18 @@ export default function AdminGscChartsPanel() {
           </button>
         </div>
       </div>
+
+      {/* SMTP / Cron Diagnostic Notice when EMAIL_SERVER is missing */}
+      {diagnostics && !diagnostics.emailServerConfigured ? (
+        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-100">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+          <span>
+            <strong className="text-amber-200">Poranny raport e-mail (07:00) wstrzymany:</strong> brak zmiennej{' '}
+            <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">EMAIL_SERVER</code> (SMTP) w Vercel.
+            Cron generuje podgląd bez błędu 503, a po dodaniu <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">EMAIL_SERVER</code> wysyłka ruszy automatycznie.
+          </span>
+        </div>
+      ) : null}
 
       {/* Live Status Strip */}
       {geminiAlertNote ? (
@@ -619,9 +679,13 @@ export default function AdminGscChartsPanel() {
         <div className="gsc-neon-inset flex items-center gap-2.5 rounded-2xl px-4 py-3 text-xs text-slate-200">
           <Bell className="h-4 w-4 shrink-0 text-[#00e5ff]" />
           <span>
-            <strong className="text-white">Monitoring na żywo:</strong> wszystkie wskaźniki poniżej pokazują wyłącznie realne dane z Google Search Console (aktualnie{' '}
+            <strong className="text-white">Monitoring na żywo ({days} dni):</strong> wszystkie wskaźniki poniżej pokazują wyłącznie realne dane z Google Search Console (aktualnie{' '}
             <strong className="text-[#00e5ff]">{active.totalClicks} kliknięć</strong> i{' '}
-            <strong className="text-[#f472b6]">{active.totalImpressions} wyświetleń</strong>).
+            <strong className="text-[#f472b6]">{active.totalImpressions} wyświetleń</strong>
+            {days === 28 && gsc?.last7d
+              ? ` · ostatnie 7 dni: ${gsc.last7d.clicks} kl. / ${gsc.last7d.impressions} wyśw.`
+              : ''}
+            ).
           </span>
         </div>
       )}
@@ -630,17 +694,17 @@ export default function AdminGscChartsPanel() {
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
-            label: 'Kliknięcia (28 dni)',
+            label: `Kliknięcia (${days} dni)`,
             val: active.totalClicks.toLocaleString('pl-PL'),
-            sub: 'Wejścia z Google',
+            sub: days === 28 && gsc?.last7d ? `Ostatnie 7 dni: ${gsc.last7d.clicks}` : 'Wejścia z Google',
             accent: '#00e5ff',
             spark: sparkClicks,
             gradId: 'kpiSparkClicks',
           },
           {
-            label: 'Wyświetlenia (28 dni)',
+            label: `Wyświetlenia (${days} dni)`,
             val: active.totalImpressions.toLocaleString('pl-PL'),
-            sub: 'Widoczność w wynikach',
+            sub: days === 28 && gsc?.last7d ? `Ostatnie 7 dni: ${gsc.last7d.impressions}` : 'Widoczność w wynikach',
             accent: '#3b82f6',
             spark: sparkImps,
             gradId: 'kpiSparkImps',

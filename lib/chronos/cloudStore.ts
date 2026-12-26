@@ -1,11 +1,26 @@
 import { documentStore } from './cloudDocuments';
 import { Pool } from 'pg';
 
+function normalizePgSslMode(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    const mode = parsed.searchParams.get('sslmode');
+    if (mode && ['prefer', 'require', 'verify-ca'].includes(mode) && !parsed.searchParams.has('uselibpqcompat')) {
+      parsed.searchParams.set('sslmode', 'verify-full');
+      return parsed.toString();
+    }
+    return rawUrl;
+  } catch {
+    return rawUrl;
+  }
+}
+
 // Deliberately separate tables/namespace: never read or seed clinical/TaskKill data.
 let pool: Pool | undefined;
 export function cloudPool() {
-  const connectionString = process.env.TASKKILL_POSTGRES_PRISMA_URL || process.env.TASKKILL_DATABASE_URL || process.env.POSTGRES_PRISMA_URL || process.env.DATABASE_URL;
-  if (!connectionString) throw new Error('CHRONOS_DATABASE_NOT_CONFIGURED');
+  const rawConnectionString = process.env.TASKKILL_POSTGRES_PRISMA_URL || process.env.TASKKILL_DATABASE_URL || process.env.POSTGRES_PRISMA_URL || process.env.DATABASE_URL;
+  if (!rawConnectionString) throw new Error('CHRONOS_DATABASE_NOT_CONFIGURED');
+  const connectionString = normalizePgSslMode(rawConnectionString);
   return pool ??= new Pool({ connectionString, max: 3, connectionTimeoutMillis: 8000 });
 }
 let initialized: Promise<void> | undefined;

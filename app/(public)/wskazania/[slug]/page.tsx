@@ -1,51 +1,44 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import BmClinicsAiHostClient from '@/components/bmclinics-ai/BmClinicsAiHostClient';
 
 const WSKAZANIA_META: Record<string, { title: string; description: string }> = {
   'przebarwienia-warszawa': {
-    title: 'Laser na przebarwienia i melasmę Warszawa — Diagnostyka i leczenie',
+    title: 'Laser na przebarwienia i melasmę — Warszawa',
     description:
-      'Skuteczne usuwanie przebarwień posłonecznych, melasmy i plam pigmentacyjnych w BM Clinic Warszawa: laser tulowy 1927 nm, PicoKing i kwalifikacja lekarska.',
+      'Usuwanie przebarwień posłonecznych i melasmy w BM Clinic Warszawa: laser tulowy 1927 nm, PicoKing i kwalifikacja lekarska.',
   },
   'naczynka-rumien-warszawa': {
-    title: 'Laserowe zamykanie naczynek na twarzy i leczenie rumienia Warszawa',
+    title: 'Laserowe zamykanie naczynek i rumienia — Warszawa',
     description:
-      'Bezpieczne zamykanie naczynek, redukcja rumienia i wsparcie w trądziku różowatym w BM Clinic Warszawa: system IPL, laser Nd:YAG i opieka lekarza.',
+      'Zamykanie naczynek, redukcja rumienia i wsparcie w trądziku różowatym w BM Clinic Warszawa: IPL, laser Nd:YAG i opieka lekarza.',
   },
   'wiotkosc-owalu-twarzy-warszawa': {
-    title: 'Wiotkość owalu twarzy i lifting bez skalpela Warszawa (HIFU, Virtue RF)',
+    title: 'Wiotkość owalu twarzy i lifting bez skalpela',
     description:
-      'Nieoperacyjny lifting owalu twarzy i ujędrnianie skóry w BM Clinic Warszawa: HIFU SMAS, radiofrekwencja mikroigłowa Virtue RF i indywidualny plan terapii.',
+      'Nieoperacyjny lifting owalu twarzy i ujędrnianie skóry w BM Clinic Warszawa: HIFU SMAS, radiofrekwencja mikroigłowa Virtue RF.',
   },
   'blizny-potradzikowe-warszawa': {
-    title: 'Blizny potrądzikowe i rozszerzone pory Warszawa — Laser i RF mikroigłowa',
+    title: 'Blizny potrądzikowe i pory — Laser i RF',
     description:
-      'Redukcja blizn potrądzikowych i wygładzanie struktury skóry w BM Clinic Warszawa: Virtue RF, laser pikosekundowy PicoKing i protokoły regeneracyjne.',
+      'Redukcja blizn potrądzikowych i wygładzanie struktury skóry w BM Clinic Warszawa: Virtue RF, laser PicoKing i protokoły regeneracyjne.',
   },
   'rozstepy-warszawa': {
-    title: 'Usuwanie rozstępów Warszawa — Radiofrekwencja mikroigłowa i lasery',
+    title: 'Usuwanie rozstępów Warszawa — RF i lasery',
     description:
-      'Nowoczesna redukcja rozstępów na brzuchu, udach i biodrach w BM Clinic Warszawa: przebudowa kolagenu RF mikroigłową, laseroterapią i zimną plazmą.',
+      'Redukcja rozstępów na brzuchu, udach i biodrach w BM Clinic Warszawa: przebudowa kolagenu RF mikroigłową, laseroterapią i zimną plazmą.',
   },
   'tradzik-warszawa': {
-    title: 'Leczenie trądziku i stanów zapalnych skóry Warszawa — Zimna plazma i LED',
+    title: 'Leczenie trądziku Warszawa — Zimna plazma i LED',
     description:
-      'Terapie wspierające skórę trądzikową i łojotokową w BM Clinic Warszawa: zimna plazma atmosferyczna, peeling węglowy laserowy i fotobiomodulacja LED.',
+      'Terapie wspierające skórę trądzikową i łojotokową w BM Clinic Warszawa: zimna plazma, peeling węglowy laserowy i fotobiomodulacja LED.',
   },
   'wypadanie-wlosow-warszawa': {
-    title: 'Wypadanie włosów i regeneracja skóry głowy Warszawa — Diagnostyka i terapia',
+    title: 'Wypadanie włosów i skóra głowy — Warszawa',
     description:
-      'Wsparcie w leczeniu wypadania włosów i osłabienia mieszków włosowych w BM Clinic Warszawa: diagnostyka, fotobiomodulacja LED i zabiegi stymulujące.',
+      'Wsparcie w leczeniu wypadania włosów w BM Clinic Warszawa: diagnostyka skóry głowy, fotobiomodulacja LED i zabiegi stymulujące.',
   },
 };
-
-function formatSlug(slug: string): string {
-  return slug
-    .split('-')
-    .filter(Boolean)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-}
 
 export async function generateMetadata({
   params,
@@ -54,17 +47,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const known = WSKAZANIA_META[slug];
-  if (known) {
+  if (!known) {
     return {
-      title: known.title,
-      description: known.description,
-      alternates: { canonical: `/wskazania/${slug}` },
+      title: 'Nie znaleziono wskazania',
+      robots: { index: false, follow: false },
     };
   }
-  const label = formatSlug(slug);
   return {
-    title: `${label} — Wskazania i Terapie Skóry`,
-    description: `Diagnostyka i leczenie wskazania: ${label} w BM Clinic Warszawa. Indywidualny plan zabiegów laserowych i opieka lekarza.`,
+    title: known.title,
+    description: known.description,
     alternates: { canonical: `/wskazania/${slug}` },
   };
 }
@@ -75,5 +66,8 @@ export default async function WskazaniaDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (!WSKAZANIA_META[slug]) {
+    notFound();
+  }
   return <BmClinicsAiHostClient initialRoute={`/wskazania/${slug}`} />;
 }

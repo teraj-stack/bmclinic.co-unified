@@ -4,7 +4,7 @@ import FlebologiaFullPage from '@/components/flebologia/FlebologiaFullPage';
 export const metadata: Metadata = {
   title: 'Flebologia Warszawa — Dr Jan Bujok',
   description:
-    'Poradnia flebologiczna w Warszawie (ul. Targowa 44): badanie USG Duplex Doppler żył, laserowe leczenie żylaków (EVLT), zamykanie pajączków (CLaCS), skleroterapia i miniflebektomia.',
+    'Poradnia flebologiczna Warszawa (ul. Targowa 44): USG Duplex Doppler żył, laserowe leczenie żylaków (EVLT), zamykanie pajączków CLaCS i skleroterapia.',
   alternates: {
     canonical: '/flebologia',
   },

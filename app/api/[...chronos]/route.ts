@@ -1,10 +1,42 @@
 import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import nodePath from 'node:path';
+import nodemailer from 'nodemailer';
 import { NextRequest, NextResponse } from 'next/server';
 import { cloudIdentity, CloudError, jsonBody } from '@/lib/chronos/cloudAuth';
 import { readDocument, writeDocument } from '@/lib/chronos/cloudStore';
 import { runCloudAi } from '@/lib/chronos/cloudAi';
+
+const CLINIC_ADMIN_EMAILS = new Set([
+  'mlasers0110@gmail.com',
+  'mlasers0110@icloud.com',
+  'admin@bmclinic.co',
+  'kontakt@bmclinic.co',
+  'jan.bujok@bmclinic.co',
+  'admin@bmclinic.net',
+  'kontakt@bujokmedical.pl',
+]);
+
+function isAuthorizedChronosAiUser(identity: { owner: string; sandbox: boolean; email?: string }): boolean {
+  if (identity.sandbox) return false;
+  const uid = identity.owner.replace(/^firebase:/, '');
+  const allowedUids = (process.env.CHRONOS_AI_ALLOWED_UIDS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (allowedUids.includes(uid)) return true;
+
+  if (identity.email) {
+    const extraEmails = [process.env.ADMIN_EMAIL, process.env.ADMIN_EMAILS]
+      .filter(Boolean)
+      .flatMap((raw) => String(raw).split(','))
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+    const allowedEmails = new Set([...CLINIC_ADMIN_EMAILS, ...extraEmails]);
+    if (allowedEmails.has(identity.email.toLowerCase())) return true;
+  }
+  return false;
+}
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -325,13 +357,77 @@ async function handler(req: NextRequest, context: { params: Promise<{ chronos: s
     }
     if ((path.startsWith('ai/') || path === 'seo-control/analyze-and-optimize' || path === 'security/scan-and-remediate') && req.method === 'POST') {
       if (identity.sandbox) throw new CloudError(403, 'Piaskownica nie wysyła danych do płatnych usług AI. Użyj zweryfikowanego konta Google i skonfiguruj dostawcę.');
-      const allowed = (process.env.CHRONOS_AI_ALLOWED_UIDS || '').split(',').map(s => s.trim());
-      if (!allowed.includes(owner.replace(/^firebase:/, ''))) throw new CloudError(403, 'Administrator musi przyznać temu kontu dostęp do płatnych operacji AI.');
+      if (!isAuthorizedChronosAiUser(identity)) throw new CloudError(403, 'Administrator musi przyznać temu kontu dostęp do płatnych operacji AI.');
       return json(await runCloudAi(path, object(await jsonBody(req))));
+    }
+    if (path === 'seo-control/dispatch-report-email' && req.method === 'POST') {
+      if (!isAuthorizedChronosAiUser(identity)) {
+        throw new CloudError(403, 'Wysyłka raportów SEO jest dostępna wyłącznie dla zweryfikowanego konta administratora BM Clinic.');
+      }
+      const emailServer = process.env.EMAIL_SERVER?.trim();
+      if (!emailServer) {
+        throw new CloudError(503, 'Brak zmiennej EMAIL_SERVER (SMTP) w konfiguracji Vercel. Raport możesz pobrać lokalnie lub dodać EMAIL_SERVER w panelu Vercel.');
+      }
+      const body = object(await jsonBody(req));
+      const subject = String(body.subject || '[BM Clinic · SEO Control] Raport SEO/AEO').slice(0, 180);
+      const reportText = String(body.text || body.report || body.summary || '').trim().slice(0, 40000);
+      if (!reportText) throw new CloudError(400, 'Brak treści raportu do wysyłki.');
+      // Always send strictly to verified clinic recipient list (no open SMTP relay)
+      const recipient = process.env.GSC_REPORT_EMAIL?.trim() || 'kontakt@bmclinic.co';
+      const from = process.env.EMAIL_FROM?.trim() || 'BM Clinic SEO Control <kontakt@bmclinic.co>';
+      const transporter = nodemailer.createTransport(emailServer);
+      await transporter.sendMail({ from, to: recipient, subject, text: reportText });
+      return json({ ok: true, sentTo: recipient, sentAt: new Date().toISOString() });
+    }
+    if (path === 'system/control-plane' && req.method === 'GET') {
+      const mem = process.memoryUsage();
+      const nowIso = new Date().toISOString();
+      const rssMemoryMb = Math.round((mem.rss / 1024 / 1024) * 10) / 10;
+      const heapUsedMb = Math.round((mem.heapUsed / 1024 / 1024) * 10) / 10;
+      const point = {
+        timestamp: nowIso,
+        rssMemoryMb,
+        heapUsedMb,
+        cpuLoadPct: 0,
+        eventLoopLagMs: 0,
+        p95LatencyMs: 0,
+        requestsPerMinute: 0,
+        activeInstances: 1,
+      };
+      return json({
+        serverTimestamp: nowIso,
+        uptimeSeconds: Math.round(process.uptime()),
+        nodeVersion: process.version,
+        runtime: `vercel-serverless (${process.env.VERCEL_REGION || 'fra1'})`,
+        latestTelemetry: point,
+        latencyStats: {
+          p50Ms: 0,
+          p95Ms: 0,
+          p99Ms: 0,
+          avgMs: 0,
+          requestsPerMinute: 0,
+          bytesLast2Min: 0,
+        },
+        telemetryHistory: [point],
+        autoScale: {
+          autoScaleEnabled: false,
+          minInstances: 1,
+          maxInstances: 1,
+          currentInstances: 1,
+          targetLatencyMs: 250,
+          scaleUpLoadPct: 75,
+          maxBatchDocsPerInstance: 500,
+          activeQueueDepth: 0,
+          lastScaledAt: nowIso,
+          lastScaleReason: 'Autoskalowanie zarządzane automatycznie przez Vercel Serverless (fra1).',
+        },
+        cloudEvents: [],
+        reportedErrors: [],
+        emailReceipts: [],
+      });
     }
     if (path.startsWith('system/')) throw new CloudError(501, 'Lokalny symulator autoskalowania nie steruje infrastrukturą chmurową. Monitoring dostępny w Vercel.');
     if (path.startsWith('invites')) throw new CloudError(503, 'Zaproszenia zespołowe wymagają konfiguracji członkostwa. Nie nadano uprawnień.');
-    if (path === 'seo-control/dispatch-report-email') throw new CloudError(503, 'Wysyłka raportów wymaga konfiguracji zweryfikowanego dostawcy poczty. Raport możesz pobrać lokalnie.');
     if (path === 'security/test-connector') throw new CloudError(503, 'Zewnętrzny konektor skanera nie jest skonfigurowany. Nie wykonano skanowania.');
     throw new CloudError(405, 'Metoda niedozwolona.');
   } catch (error) {

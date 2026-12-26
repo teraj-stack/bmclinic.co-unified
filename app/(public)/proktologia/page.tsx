@@ -3,9 +3,9 @@ import { getServicesByCategory } from '@/lib/servicesCatalog';
 import ProktologiaFullPage from '@/components/proktologia/ProktologiaFullPage';
 
 export const metadata: Metadata = {
-  title: 'Proktologia i Leczenie Hemoroidów Warszawa — Dr Jan Bujok',
+  title: 'Proktologia i Hemoroidy Warszawa',
   description:
-    'Poradnia proktologiczna i lekarz od hemoroidów w Warszawie (ul. Targowa 44): spokojna konsultacja, anoskopia, gumkowanie hemoroidów metodą Barrona, laserowe leczenie hemoroidów (LHP), hemoroidy zewnętrzne, przetoki (FiLaC) i szczelina odbytu.',
+    'Poradnia proktologiczna Warszawa (ul. Targowa 44): konsultacja, anoskopia, gumkowanie Barrona, laserowe leczenie hemoroidów (LHP), przetok i szczeliny.',
   alternates: { canonical: '/proktologia' },
 };
 

@@ -24,7 +24,10 @@ function decodeBase64UrlJson<T>(segment: string): T {
   return JSON.parse(Buffer.from(padded, 'base64').toString('utf8')) as T;
 }
 
-async function verifyFirebaseIdToken(idToken: string, projectId: string): Promise<{ uid: string; email_verified?: boolean }> {
+async function verifyFirebaseIdToken(
+  idToken: string,
+  projectId: string
+): Promise<{ uid: string; email?: string; email_verified?: boolean }> {
   const parts = idToken.split('.');
   if (parts.length !== 3) throw new Error('malformed_jwt');
   const [headerB64, payloadB64, sigB64] = parts;
@@ -51,6 +54,7 @@ async function verifyFirebaseIdToken(idToken: string, projectId: string): Promis
     aud?: string;
     iss?: string;
     sub?: string;
+    email?: string;
     email_verified?: boolean;
   }>(payloadB64);
 
@@ -62,7 +66,11 @@ async function verifyFirebaseIdToken(idToken: string, projectId: string): Promis
   if (payload.iss !== `https://securetoken.google.com/${projectId}`) throw new Error('invalid_iss');
   if (typeof payload.sub !== 'string' || !payload.sub || payload.sub.length > 128) throw new Error('invalid_sub');
 
-  return { uid: payload.sub, email_verified: payload.email_verified };
+  return {
+    uid: payload.sub,
+    email: typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : undefined,
+    email_verified: payload.email_verified,
+  };
 }
 
 export class CloudError extends Error {
@@ -76,14 +84,14 @@ export function assertSameOrigin(req: NextRequest) {
   const origin = req.headers.get('origin');
   if (!origin || new URL(origin).host !== req.headers.get('host')) throw new CloudError(403, 'Niedozwolone źródło żądania.');
 }
-export async function cloudIdentity(req: NextRequest) {
+export async function cloudIdentity(req: NextRequest): Promise<{ owner: string; sandbox: boolean; email?: string }> {
   if (req.method !== 'GET') assertSameOrigin(req);
   const bearer = req.headers.get('authorization');
   if (bearer?.startsWith('Bearer ')) {
     try {
       const token = await verifyFirebaseIdToken(bearer.slice(7), config.projectId);
       if (!token.email_verified) throw new Error('unverified');
-      return { owner: `firebase:${token.uid}`, sandbox: false };
+      return { owner: `firebase:${token.uid}`, sandbox: false, email: token.email };
     } catch { throw new CloudError(401, 'Zaloguj się ponownie przez Google (zweryfikowane konto).'); }
   }
   if (sandboxEnabled()) {

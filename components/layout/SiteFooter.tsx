@@ -163,16 +163,10 @@ export default function SiteFooter() {
                 <Link href="/regulamin" className="site-footer-legal__link transition">
                   Regulamin
                 </Link>
-                <Link href="/szablony" className="site-footer-legal__link transition">
-                  Szablony E-mail
-                </Link>
-                <Link href="/ikony" className="site-footer-legal__link transition">
-                  Ikony &amp; Kanały
-                </Link>
                 <Link href="/mapa-strony" className="site-footer-legal__link transition">
                   Mapa strony
                 </Link>
-                <Link href="/logowanie" className="site-footer-legal__link transition opacity-80">
+                <Link href="/logowanie" rel="nofollow" className="site-footer-legal__link transition opacity-80">
                   Logowanie personelu
                 </Link>
               </div>

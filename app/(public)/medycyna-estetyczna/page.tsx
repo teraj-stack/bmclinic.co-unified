@@ -10,9 +10,9 @@ import DriftingPatientReviews from '@/components/shared/DriftingPatientReviews';
 import AmbientVideoIntervalHero from '@/components/shared/AmbientVideoIntervalHero';
 
 export const metadata = {
-  title: 'Medycyna Estetyczna i Technologie Laserowe · BMClinics.ai',
+  title: 'Medycyna Estetyczna i Lasery Warszawa',
   description:
-    'Certyfikowane zabiegi medycyny estetycznej i laserowej w BM Clinic: laser na przebarwienia, zamykanie naczynek, ujędrnianie skóry i opieka lekarza.',
+    'Zabiegi medycyny estetycznej i laserowej w BM Clinic Warszawa: usuwanie przebarwień, zamykanie naczynek, ujędrnianie skóry i opieka lekarza.',
   alternates: {
     canonical: '/medycyna-estetyczna',
   },

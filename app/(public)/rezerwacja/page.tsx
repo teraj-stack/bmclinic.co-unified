@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 import { ArrowRight, ShoppingBag, Calendar, PhoneCall } from 'lucide-react';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 import {
@@ -33,7 +33,7 @@ export default async function RezerwacjaPage({
     if (sp.serviceId) qs.set('serviceId', sp.serviceId);
     if (sp.tryb) qs.set('tryb', sp.tryb);
     const suffix = qs.toString() ? `?${qs.toString()}` : '';
-    redirect(`/rezerwacja/${resolved}${suffix}`);
+    permanentRedirect(`/rezerwacja/${resolved}${suffix}`);
   }
 
   return (

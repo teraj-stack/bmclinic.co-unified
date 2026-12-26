@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T21:27:39.420Z",
-  "totalFiles": 616,
+  "generatedAt": "2026-12-26T14:30:02.808Z",
+  "totalFiles": 623,
   "algorithm": "sha256",
   "files": {
     "app/(panel)/admin/artykuly-ai/page.tsx": {
@@ -133,54 +133,59 @@
       "bytes": 2835,
       "mode": "644"
     },
+    "app/(public)/agent-llm/layout.tsx": {
+      "sha256": "0cebe0272d308a9e02bcdb16c06642b758eff482577515bd8eecb642e9e9a5a8",
+      "bytes": 441,
+      "mode": "644"
+    },
     "app/(public)/agent-llm/page.tsx": {
       "sha256": "afa3bfd27569f32e5c5a1076f014634914bd679b2e1da749e817de5831eb3178",
       "bytes": 27623,
       "mode": "644"
     },
     "app/(public)/bezpieczenstwo-zabiegow-laserowych/page.tsx": {
-      "sha256": "30172dc2c15f907e9f5066913344df89192274cb6d94a3e3ea05076ca9b7f61a",
-      "bytes": 322,
+      "sha256": "85574eec6a7fca9a1569bc44a500fd2474dcaeb42e80d105dba96a16605a275a",
+      "bytes": 619,
       "mode": "644"
     },
     "app/(public)/blog/[slug]/page.tsx": {
-      "sha256": "9f96008463f20055a75db28be05f9511ecf89785a289a8fda3e073febfb50f3f",
-      "bytes": 10200,
+      "sha256": "3509f6284cf012f3f19c2c8ffe3eaa520027e125a94ba3742e0fd26614b18252",
+      "bytes": 10278,
       "mode": "644"
     },
     "app/(public)/blog/page.tsx": {
-      "sha256": "eddef29384da779e3c2a3e12847bee82526ef281069959817f456dfaa9b452a9",
-      "bytes": 5881,
+      "sha256": "a4329003988f14279bf3b58c438c9ced6c491e8ba05157c47b8835d01d6f8874",
+      "bytes": 5907,
       "mode": "644"
     },
     "app/(public)/bmclinics-ai/page.tsx": {
-      "sha256": "7607395e74b8c1e5906803a1468856eb0640d76067c3031bb3636d36db4f6067",
-      "bytes": 600,
+      "sha256": "44a277d559dd956bf09d99c76ac22cc5d5f78b98080dd5258d2bdf0f55df23fc",
+      "bytes": 646,
       "mode": "644"
     },
     "app/(public)/bmclinics/page.tsx": {
-      "sha256": "8dc60ea74fc5fa80a3023cdb646bb53225888e2b7b8898c8d85bf590a2ed8c38",
-      "bytes": 282,
+      "sha256": "09a20747fd89aa4638cbdee6c36d7a8f45962b24d18ecdce26d805f0cd4bfafb",
+      "bytes": 388,
       "mode": "644"
     },
     "app/(public)/bmsolutions/page.tsx": {
-      "sha256": "d21fc9f6ed0545ffa2e79be5ca1880afdbc3abe9e2923b3d52bcc4866ecb9b04",
-      "bytes": 316,
+      "sha256": "ed34e357e68aef49248fd847275612f6638f14ecadadd1192d25047ceee400ca",
+      "bytes": 474,
       "mode": "644"
     },
     "app/(public)/cennik/page.tsx": {
-      "sha256": "675d31195687c09adb6f97cdd73fdb94189e131f17a901dd0eccebd79857b791",
-      "bytes": 18022,
+      "sha256": "2a21a7fd5cf382884e85c99f66899e1766886faccc78500adb5aada00e0f9cc9",
+      "bytes": 18038,
       "mode": "644"
     },
     "app/(public)/chirurgia/[slug]/page.tsx": {
-      "sha256": "c6c5cd6fdde658aff5dbaa7dae2f456bdb3588d757e0a32da5579378a1e7e075",
-      "bytes": 9482,
+      "sha256": "7dff0e24c0a7ca59ddced5a87ac9e2c6630f8c9363593d011ec012fc653ee48f",
+      "bytes": 9458,
       "mode": "644"
     },
     "app/(public)/chirurgia/page.tsx": {
-      "sha256": "d88c0e66bb491aa3b24075923b4e516b2347255ee823c3c47a88fe533808d7c1",
-      "bytes": 137,
+      "sha256": "f3ffba741019a92509f539fdb7f008c10f72b32ee7f081c7d4d74a1b690e5ffa",
+      "bytes": 155,
       "mode": "644"
     },
     "app/(public)/cml/layout.tsx": {
@@ -194,18 +199,18 @@
       "mode": "644"
     },
     "app/(public)/diagnostyka-3d/page.tsx": {
-      "sha256": "6508f5fd071518d9bf1739aa73fd1cbfdf8c2ae351f6cd856edef72ed6280cc2",
-      "bytes": 431,
+      "sha256": "506344c28c820ae56926015c59696fd2911cc9ff72e59e5d8dd15ac43d213f77",
+      "bytes": 479,
       "mode": "644"
     },
     "app/(public)/diagnostyka-skory-warszawa/page.tsx": {
-      "sha256": "6d52cd83a8dfa398626d8ab63a851f4086c425670382d5fee536cde71413779e",
-      "bytes": 303,
+      "sha256": "a1158084823b5b2052e4691ce85b9dd4f7dfef0b7218367b8a40697870d8b5a0",
+      "bytes": 528,
       "mode": "644"
     },
     "app/(public)/dokumenty-przed-zabiegiem/page.tsx": {
-      "sha256": "4232ecb71f3c7f943888b17a82f0843b8771040bb503fa10112eefa270913588",
-      "bytes": 667,
+      "sha256": "dba675d474fa7786abb557356d128d85a9dddbf04b613976017b897626ee6719",
+      "bytes": 726,
       "mode": "644"
     },
     "app/(public)/e-wizyty/page.tsx": {
@@ -214,33 +219,38 @@
       "mode": "644"
     },
     "app/(public)/faq/page.tsx": {
-      "sha256": "942fdeced984c54e52f5e4e58faeafe54d911032f66b62e5e0ae0837cfb714c5",
-      "bytes": 1711,
+      "sha256": "ed18448d6c399b293a9824b90b59a8af7ed33cd1c4e0a13590538a0d59aaf5c7",
+      "bytes": 1748,
       "mode": "644"
     },
     "app/(public)/flebologia/[slug]/page.tsx": {
-      "sha256": "bd4da7e97b7b32f2f450a645f5de555d7700129aa9621bb85d39a285c219c6b9",
-      "bytes": 6742,
+      "sha256": "78b9d45bc6bd571177a0081edd95b756d61b7336f0a5995d156b76c83c72139c",
+      "bytes": 6788,
       "mode": "644"
     },
     "app/(public)/flebologia/objawy/page.tsx": {
-      "sha256": "e57e9c0f9bd56533ce36e0ca0f7ff6bd9f32c6b6b2f5c4bd06c23a2c49ff354e",
-      "bytes": 520,
-      "mode": "644"
-    },
-    "app/(public)/flebologia/page.tsx": {
-      "sha256": "7f1ac9193175f41229c9252690260caf2847b931750ce9e588bea9f507d454f6",
+      "sha256": "532d9367c8e680b555940e6edb953261c1e00dedc97a422c550fb5d277c7af91",
       "bytes": 559,
       "mode": "644"
     },
+    "app/(public)/flebologia/page.tsx": {
+      "sha256": "b915919a1c719fcf4debbe751885f0b3871601c3a825800cc36984841bf77383",
+      "bytes": 517,
+      "mode": "644"
+    },
     "app/(public)/flebologia/wynik-usg-doppler/page.tsx": {
-      "sha256": "3d2e72fa0291fd4182310d52bec00ed9a92f9e9008d08f7450469cfbdcfae7fc",
-      "bytes": 1762,
+      "sha256": "28e19259938d8311b1d6e22e093d756877825ee8bce6e78d3a49d69060f7346e",
+      "bytes": 1754,
       "mode": "644"
     },
     "app/(public)/funkcje-offline/page.tsx": {
-      "sha256": "8c74b942c4284f4afb5e50208816609fc8431c9231eba66666a5fcb184a3161d",
-      "bytes": 293,
+      "sha256": "6970265486275c04cf81f6817b785b21db3b4462a282ca8d6e543ef85426fcea",
+      "bytes": 569,
+      "mode": "644"
+    },
+    "app/(public)/ikony-telefon/layout.tsx": {
+      "sha256": "055fb76249d20d63e9d196efa2fbb2d4c199f891f6e1c5fa7fe79809b17d4812",
+      "bytes": 450,
       "mode": "644"
     },
     "app/(public)/ikony-telefon/page.tsx": {
@@ -249,43 +259,48 @@
       "mode": "644"
     },
     "app/(public)/ikony/page.tsx": {
-      "sha256": "b44d241728711659ddd30fd7a5fd99457e5b6dce4627f569168f77aefe09040d",
-      "bytes": 1019,
+      "sha256": "d3315eb0a94c967e0cd29983db996c412163781ff31d3a568190fe887ef22714",
+      "bytes": 1101,
       "mode": "644"
     },
     "app/(public)/klinika/page.tsx": {
-      "sha256": "b7354948ae9af7156cd95b3b993e63b9b9d7c9d2c34541cb936334931dd252d5",
-      "bytes": 64,
+      "sha256": "58a81bc3742f662d7b53c6600d656b2766ddcef507da7aaa2d91575404d54cc8",
+      "bytes": 430,
       "mode": "644"
     },
     "app/(public)/konsultacja/page.tsx": {
-      "sha256": "90d8b0b443a82e7a066cc8add05cd0b9ecb0e1c366361deba1d0a1f1eec64f46",
-      "bytes": 275,
+      "sha256": "47ff77452d429427c012064681eed9ea1117bc52232be9a63fc253d0a9ebb1d8",
+      "bytes": 535,
       "mode": "644"
     },
     "app/(public)/kontakt/page.tsx": {
-      "sha256": "dadf4d0e5fa12a0e2b76b820be96b24093f99ae09efa9b4c08e08bd1e105f8b0",
-      "bytes": 7308,
+      "sha256": "f6155d716b90151737086d0da79b4ff5ef686dce71e25a0856d3b9b8e8a85ae4",
+      "bytes": 7349,
       "mode": "644"
     },
     "app/(public)/koszyk/[specialty]/page.tsx": {
-      "sha256": "bbef974c5bd6d6dc5f6f061b45e2a85c49b5794aca445db16be93c8962a9b08b",
-      "bytes": 1068,
+      "sha256": "8e45c8fe5ec3c101882bc8708ab6d57760472ca6da696ef7435f9d3505239123",
+      "bytes": 1208,
       "mode": "644"
     },
     "app/(public)/laurka/page.tsx": {
-      "sha256": "ea6b20d26af710aea9dc75b73098d170a7a1e2ef1c8afd7e42ae3509c2e731fa",
-      "bytes": 347,
+      "sha256": "10ce3d54c73b28c9c9bc4531ea2956ccc0fd19a4a3049dfb975492686ab8c0e3",
+      "bytes": 476,
       "mode": "644"
     },
     "app/(public)/lekarze/[slug]/page.tsx": {
-      "sha256": "eb0b870f5c4839fe02c5e9075ce3f6e8b4b0058791834d1664e08dc09f0a5c5f",
-      "bytes": 298,
+      "sha256": "38f9bb2d043f55e58e4d71a11dae9c3a107b9979332cdf951d40385c8040001c",
+      "bytes": 1558,
       "mode": "644"
     },
     "app/(public)/lekarze/page.tsx": {
-      "sha256": "afab31eed62118ad2e86978df888b07b9236a084b3ce32857031fa74f475f6ea",
-      "bytes": 288,
+      "sha256": "6013b78294ef28900e5864d9bd5f0774f451d2bd29d1a11ca2165d23b1458cb9",
+      "bytes": 487,
+      "mode": "644"
+    },
+    "app/(public)/logowanie/layout.tsx": {
+      "sha256": "ddedf33fcfa2994960aadc1ef3f72df03510c88fb062e0ee1317f73c1a16bbdb",
+      "bytes": 437,
       "mode": "644"
     },
     "app/(public)/logowanie/page.tsx": {
@@ -294,163 +309,168 @@
       "mode": "644"
     },
     "app/(public)/lp/chirurgia-ogolna/page.tsx": {
-      "sha256": "01f9d8b17d8860173163326bded30d7c985b7d1711e5184f59f11b77db880d2b",
-      "bytes": 481,
+      "sha256": "93e1f26f1e63ce42e1f35b75a4abe86a2d746a42056b850eb1595dfbff5fa942",
+      "bytes": 534,
       "mode": "644"
     },
     "app/(public)/lp/flebologia/page.tsx": {
-      "sha256": "b07739a5305606f65bea78885f722d1035b5e9d3acab8ce754da69871c3df4a7",
-      "bytes": 488,
+      "sha256": "9c3e90f1ce759f46ae6c99c31c0f91d5c1ca7e465ac0dc379f0746bc3feef61a",
+      "bytes": 535,
       "mode": "644"
     },
     "app/(public)/lp/google-ads/page.tsx": {
-      "sha256": "d351e48fe3643e249a7bd8389cc10d2b3c81702fa02e009f221548ae0a794b4c",
-      "bytes": 257,
+      "sha256": "badc3a5901d3050c58766884373c2224415ddd18e3e896801c42d8d566e1c440",
+      "bytes": 462,
       "mode": "644"
     },
     "app/(public)/lp/layout.tsx": {
-      "sha256": "df2156e62c9ae4dac6703e28ad3f41ac27a4091232586761e7e3ea840e42547e",
-      "bytes": 2426,
+      "sha256": "d2b9b342b64d1efed8438125490bb34e3b9429e739d30e6eb32c7b76e0d03d00",
+      "bytes": 2444,
       "mode": "644"
     },
     "app/(public)/lp/medycyna-estetyczna/page.tsx": {
-      "sha256": "f690cf3f10ec0a980034f2d8e28e129e5eb75e49132eb870af61dc6e205898c9",
-      "bytes": 454,
+      "sha256": "d63692d127ed779e3c4c5dde62c1b9882868418df7153d1bd78286cc0758e486",
+      "bytes": 510,
       "mode": "644"
     },
     "app/(public)/lp/page.tsx": {
-      "sha256": "1741035ca895ede3be7651b63486f11ba454bec20997e321346f88308b83fe11",
-      "bytes": 9347,
+      "sha256": "5b6b644a0a12363dc479611b838edec77fbc816fc1c3d5fe931a667818d22975",
+      "bytes": 9383,
       "mode": "644"
     },
     "app/(public)/lp/proktologia-ruta/page.tsx": {
-      "sha256": "0602ce7d322a9ccf3b924ae63a972fbbc96cf48be6cf5fa01e19ee0f59d1890c",
-      "bytes": 136,
+      "sha256": "300e192f492253304886b3333b99970ceb5af08b5e31c263a2b2886821d57dc4",
+      "bytes": 154,
       "mode": "644"
     },
     "app/(public)/lp/proktologia/page.tsx": {
-      "sha256": "e05fa51bff460d9d9904f068126aebab469012eda54153e1df4415ac4fe5e4da",
-      "bytes": 461,
+      "sha256": "6179fa9c03e514647fb3a4ca8a6409e362405e68b4c5cfc72833aba53e8060ab",
+      "bytes": 509,
       "mode": "644"
     },
     "app/(public)/magazyn/page.tsx": {
-      "sha256": "5626732144b29f5793348d02552aa877d746c4be44b7344962bffdaef9a22d1a",
-      "bytes": 1017,
+      "sha256": "2bf6ed8bbbfd31155a08fc59581c13ae2bcf0a592cfa48c7a794542f06741908",
+      "bytes": 1101,
       "mode": "644"
     },
     "app/(public)/mapa-strony/page.tsx": {
-      "sha256": "6480d07a421687a0a63c706eaf41d14fae13e84685084e6c3b4945863a2ea64d",
-      "bytes": 508,
+      "sha256": "7370f0637a97476a3ccfc620eaf788ee27f6bb0bac9e769763aa106608af90fb",
+      "bytes": 495,
       "mode": "644"
     },
     "app/(public)/medycyna-estetyczna/page.tsx": {
-      "sha256": "8f43477105953ff88a8a53826cfdef0f0220a9a8a03bb3f3c7fbf75cab1cca64",
-      "bytes": 34789,
+      "sha256": "d1935ce9647d284d12fd87d6e8276ecda4dfb04081b293b12aa9609f71f011b5",
+      "bytes": 34822,
       "mode": "644"
     },
     "app/(public)/medycyna-estetyczna/rezonans/page.tsx": {
-      "sha256": "ed87c9ad5c97fa44c851b688465f334ecc72c116cfaa25a921d3faf7c61eb1b2",
-      "bytes": 7520,
+      "sha256": "734b04ff142e40532e7cd7787b937e23d9c9f918a5570b09c572fe0b38846d23",
+      "bytes": 7582,
       "mode": "644"
     },
     "app/(public)/polityka-prywatnosci/page.tsx": {
-      "sha256": "cf5fe093ffc221c658ddae9148d624d501431c52377bb88322cc8286b3cc3b05",
-      "bytes": 6246,
+      "sha256": "a891c15ead4f61495a0df5d460543312ca83e02a27904f87a1dccf246bef4510",
+      "bytes": 6237,
       "mode": "644"
     },
     "app/(public)/potrzeby/page.tsx": {
-      "sha256": "72c0ba1921bd3f04b9f66793da86d9a3c2c48a8066f14b146a1014f95643afda",
-      "bytes": 275,
+      "sha256": "526c71432c77743c73f73d4eb6add8911589865978b37b52234b68b6e9403cf6",
+      "bytes": 530,
       "mode": "644"
     },
     "app/(public)/proktologia/dla-kierowcow/page.tsx": {
-      "sha256": "38fcc7e5f4c018f36c4670f18bbad03d2cd578771b6a0f3dde076069a69eaa9a",
-      "bytes": 10912,
+      "sha256": "155bd92b26ec3f58fb9f4e7305d65d14177e7b2f5af8c639f66966c8b2e613cd",
+      "bytes": 10971,
       "mode": "644"
     },
     "app/(public)/proktologia/dziennik-objawow/page.tsx": {
-      "sha256": "5c4c1102817fa4140739c7614759b6b5f5c999dd2e471c51d1c3a7a509b9209a",
-      "bytes": 548,
+      "sha256": "537b139c5a0d3f8cbb6308ceef63f0279d686c9c4312564a5fc188bc55ced41c",
+      "bytes": 610,
       "mode": "644"
     },
     "app/(public)/proktologia/objawy/page.tsx": {
-      "sha256": "00e04f9dff53be2d3d642076f2454358ef968879b37cc70f4c2535ca987c7e84",
-      "bytes": 531,
+      "sha256": "02fd809f2b15ce0d6782fe2144c38268acb9f84a774863a46590d3c6821b596a",
+      "bytes": 571,
       "mode": "644"
     },
     "app/(public)/proktologia/page.tsx": {
-      "sha256": "8838faee817d0853cab65f41f513a923a5b735be8de28593125cae6d84c19e34",
-      "bytes": 677,
+      "sha256": "dcd351dff678d81d1be7e1d76b1cc98810ed0ab6dee8777192163dbd07d7a3c8",
+      "bytes": 656,
       "mode": "644"
     },
     "app/(public)/proktologia/pilne-objawy/page.tsx": {
-      "sha256": "38a4710ea5cf7e418f9361c3342e76c1fef431b2be0b3e50b25ae316f07524ea",
-      "bytes": 7241,
+      "sha256": "acc7b7857933c4d4c9f3b60af02933f1c158dc55dca428033082bccb7c93d367",
+      "bytes": 7287,
       "mode": "644"
     },
     "app/(public)/promedion/page.tsx": {
-      "sha256": "46a195a123c077a9a3630222f9179ebdd0003ab2505c7a6d9f6ae2d312007f77",
-      "bytes": 308,
+      "sha256": "c1763c3fcdce62511e0db1fdafea03d46a117f9879aa9135a0484617fd494127",
+      "bytes": 487,
       "mode": "644"
     },
     "app/(public)/prowadzenie-gojenia/[specialty]/page.tsx": {
-      "sha256": "20c479a069aa4e11df7f286ea11fd202d48cb5ad49e6fd80838e7f5dfedda05a",
-      "bytes": 633,
+      "sha256": "3d54ae8f0fed2fc1cda51c53c91880ab369b05d99d26a2ce3cbc1bb13bdbc07c",
+      "bytes": 3122,
       "mode": "644"
     },
     "app/(public)/prowadzenie-gojenia/page.tsx": {
-      "sha256": "38d159387bc6548004192693179ff586a39cc7c50b34ac309b1a2f6785b71756",
-      "bytes": 802,
+      "sha256": "f397d99f3bc5a248eb56562a02f9e62a35e80d437a807f5ca65c634329cf62d6",
+      "bytes": 862,
       "mode": "644"
     },
     "app/(public)/przewodniki/[slug]/page.tsx": {
-      "sha256": "73f1f0e2321cf81dba9949961d59082186bd610ebd7dbe308a5b0fbd10b06bc1",
-      "bytes": 1124,
+      "sha256": "6bf25b3a304f5cbe5d094a5a0195b179cf7affa8e20d56f9fd8b8a96b996674d",
+      "bytes": 1161,
       "mode": "644"
     },
     "app/(public)/regulamin/page.tsx": {
-      "sha256": "98d92f9759b6a57299b7eddc780e27b813f31f9207ca583da892ba3ff8dcc4a6",
-      "bytes": 3825,
+      "sha256": "3141a2a3ecadf489de33d92f3075495dfb031d44005d10e3dcc2eb0c3192bdf9",
+      "bytes": 3868,
       "mode": "644"
     },
     "app/(public)/renasculpt/page.tsx": {
-      "sha256": "0ddad1155308bace5c8e257f177cf4b3e98631cb5a377efc692cda46caa7309c",
-      "bytes": 286,
+      "sha256": "86869cb2300a34b97ec280c6ebd459fccb226e9859c93b703ed5c942f8f09515",
+      "bytes": 542,
       "mode": "644"
     },
     "app/(public)/rezerwacja/[specialty]/page.tsx": {
-      "sha256": "e278ba4a500f408c48f5692b4bda6cc008ffdbb1d27a1746b46a5d247160a31a",
-      "bytes": 1392,
+      "sha256": "59edac86cacf6c6e9cb4eb24e68b0e9ad47430f61eceb44b1b3a9630413eb28e",
+      "bytes": 1459,
       "mode": "644"
     },
     "app/(public)/rezerwacja/[specialty]/termin/page.tsx": {
-      "sha256": "b6153f352870a9e9404fe0549fc1d4acfefd642cc8899d4ef6fb56887bebe7d8",
-      "bytes": 6952,
+      "sha256": "ba30506cc480e5e5520fba765a056e9b41f8a90dc11d31418ee6fe0d2b5f1b6a",
+      "bytes": 7125,
       "mode": "644"
     },
     "app/(public)/rezerwacja/page.tsx": {
-      "sha256": "b236960d6d6eaa02aae18dd0e8a07f7ab451f6321f1ed0f71e1f81551732b97c",
-      "bytes": 6594,
+      "sha256": "73f7d099ec2999df436dcdcb211ad205b26caaf4dc41a5c18bc8e09196059511",
+      "bytes": 6651,
       "mode": "644"
     },
     "app/(public)/rezerwacja/termin/page.tsx": {
-      "sha256": "c1e5929e7e1f321d234d588f3a61057023e8dfe754aad816ca5c2cccf935c30d",
-      "bytes": 5049,
+      "sha256": "077a04649b080b2fc45cc121deffae68383a310d4c8245ffeec884fb7b97627f",
+      "bytes": 5149,
       "mode": "644"
     },
     "app/(public)/rozwiazania/page.tsx": {
-      "sha256": "42f61bff2fe5c4a3e2d7a268a350f062bd868c65ff1a5c9680f4fc9a9fe3df6b",
-      "bytes": 478,
+      "sha256": "02f91b662cbecc79922bfbd9d9fd246b92b9172e7e7ac64afe6cab178fabc799",
+      "bytes": 523,
       "mode": "644"
     },
     "app/(public)/sentinel-shield-preview/page.tsx": {
-      "sha256": "9c4db688b858408e3ed52926dab4da6bd052c5290aa5ba7614c10d69c3f3752e",
-      "bytes": 679,
+      "sha256": "1cd90de8d901267aba5eb318a94f845dce756a70c3854c7bd80f294b87b88a3f",
+      "bytes": 779,
       "mode": "644"
     },
     "app/(public)/sklep/[specialty]/page.tsx": {
-      "sha256": "be6056549bb5d099c6ea3f7d600b8abf3d3185e4682eed7d4a0ce072b1b820e9",
-      "bytes": 1386,
+      "sha256": "9c3e6cc5e0fcbca3851082e9c4c75f0bea33b4d77680cb9484ccf3f1f0ab2138",
+      "bytes": 1554,
+      "mode": "644"
+    },
+    "app/(public)/sklep/koszyk/layout.tsx": {
+      "sha256": "24c443679ec4b2813ab05a98643a3f0b12c08b4e4c9f80d759f01c4cb07084ad",
+      "bytes": 475,
       "mode": "644"
     },
     "app/(public)/sklep/koszyk/page.tsx": {
@@ -464,18 +484,23 @@
       "mode": "644"
     },
     "app/(public)/sklep/page.tsx": {
-      "sha256": "f6053a1cbca247fccf11120aace39f7b8c8815014f1c2254f4883079bdf1f160",
-      "bytes": 157,
+      "sha256": "49cd1dd289daef4428524b2e5b3a08fcc2e8b10c2a415d20a2e60b3c4ed23b56",
+      "bytes": 175,
       "mode": "644"
     },
     "app/(public)/sklep/podsumowanie/page.tsx": {
-      "sha256": "65d4833738409c91fe28b5a38a259c8c75ff16a67047af1fd33fa4ebbda65153",
-      "bytes": 4189,
+      "sha256": "e39c165a73ae18902231642221d6cf853097de630609db7b00819e988032c70e",
+      "bytes": 4507,
       "mode": "644"
     },
     "app/(public)/strefa-pacjenta/page.tsx": {
-      "sha256": "72b8e6a61bde9394c7426657ec157898c10f61110c392bce7c36b7c4cfde2287",
-      "bytes": 3972,
+      "sha256": "86415bb6aa51efcc6c11e548dbc33f48874c18f9490832143466a69714b7f9ef",
+      "bytes": 4021,
+      "mode": "644"
+    },
+    "app/(public)/superagent/layout.tsx": {
+      "sha256": "0d642af82b25382cc0166f5178c47432cc157814e1acf482ab4f5eda58894687",
+      "bytes": 478,
       "mode": "644"
     },
     "app/(public)/superagent/page.tsx": {
@@ -484,38 +509,43 @@
       "mode": "644"
     },
     "app/(public)/szablony/page.tsx": {
-      "sha256": "be17954d12fa72f40d5be0c33b7e277e3b23c650a22c5c961353fcc809651007",
-      "bytes": 10966,
+      "sha256": "33fb09741ce745cc2bfdb22d3b9687986fba7dc7a167fba83953949f439c1f87",
+      "bytes": 11051,
       "mode": "644"
     },
     "app/(public)/technologie/[slug]/page.tsx": {
-      "sha256": "3bb28453a8a6d790628094cebda649dfc3488b9a2ceb4d7a1dca31fffcb296ed",
-      "bytes": 306,
+      "sha256": "e469049957960363ded8c3cbdb50f45d8135e4ed480b7d41d2b1899070cb6194",
+      "bytes": 1434,
       "mode": "644"
     },
     "app/(public)/technologie/page.tsx": {
-      "sha256": "73f262f32dcc078db443cb003d13383fed3c6926b6793fbd6010e84167f7fb01",
-      "bytes": 291,
+      "sha256": "333c7b0f45e2c95921c27890236707ba1d3587308545bb259f850178fdce837d",
+      "bytes": 546,
       "mode": "644"
     },
     "app/(public)/twoj-problem/page.tsx": {
-      "sha256": "ea3342a40b221c31d4225757a45e0ec1f2fc60e8dd685078c960cd8a5be71236",
-      "bytes": 393,
+      "sha256": "7cea5340afaddc1bedaa1c449aad0fb07c4fcbc5d51e079c978d62830831a38d",
+      "bytes": 581,
       "mode": "644"
     },
     "app/(public)/uslugi/[kategoria]/[uslugaSlug]/page.tsx": {
-      "sha256": "405fda370f6b449d104bb2389115240ff9f1fbb9f9b760418db744335649c929",
-      "bytes": 15787,
+      "sha256": "2c3d8b3193453366eec3e8b8d9a6502bd162a73f9fb3d35ab7919087f6295a91",
+      "bytes": 15878,
       "mode": "644"
     },
     "app/(public)/uslugi/[kategoria]/layout.tsx": {
-      "sha256": "a7278e4fea7751c9ad051d194cd209d4fede621edccb37dc11610460f4ed9a47",
-      "bytes": 1458,
+      "sha256": "98a6e3e28068381bb19f85478f47ad98cf23a138437e26980066e48b0b9b15e9",
+      "bytes": 1524,
       "mode": "644"
     },
     "app/(public)/uslugi/[kategoria]/page.tsx": {
-      "sha256": "fa6c516e246035c581152ffabfb4f878e85c5f148aa6143b7fdc75fe45b8d1d0",
-      "bytes": 43637,
+      "sha256": "dea59e5c6e62beba224b041f8567909c1d8c1b773fc6ba75646dd22ca10e37aa",
+      "bytes": 43655,
+      "mode": "644"
+    },
+    "app/(public)/voice-builder/layout.tsx": {
+      "sha256": "0aacdc6a7da4f2cd5f0a295d10dc8bab7eb954065f479e48362d491a66f2b772",
+      "bytes": 447,
       "mode": "644"
     },
     "app/(public)/voice-builder/page.tsx": {
@@ -524,23 +554,23 @@
       "mode": "644"
     },
     "app/(public)/wiedza/page.tsx": {
-      "sha256": "13d751dda8e5eea84c5adc32ed565a09d359bc42d3228b6d118a212e5361a7d8",
-      "bytes": 118,
+      "sha256": "93ca8c2425dd1d1de95e9c658edd331609bb88de2c1d05ca5dda88251cf85534",
+      "bytes": 136,
       "mode": "644"
     },
     "app/(public)/wskazania/[slug]/page.tsx": {
-      "sha256": "5a0625aa5785e921149788a77efc8b1c51d892cc1e33f8f7f20d0a6170b13c66",
-      "bytes": 302,
+      "sha256": "92a34aa79e9bf8ac96789a6d1f991a408ada08718018da0d46fd3ff48bb17d0a",
+      "bytes": 2779,
       "mode": "644"
     },
     "app/(public)/wskazania/page.tsx": {
-      "sha256": "ebd3243662a49dfa2f6f0ed1a58cf42e58609b1feb8f65fc5edafb61a89bfbfd",
-      "bytes": 284,
+      "sha256": "816ede2c23f6e0ba4caf7ba19cc11953d31827193d4770250cacd3132f6a0ef8",
+      "bytes": 489,
       "mode": "644"
     },
     "app/api/[...chronos]/route.ts": {
-      "sha256": "54a7bdfbdda95d1bb07f25735247727a411da955e7b0fbe0ffe97bcc532516ae",
-      "bytes": 18529,
+      "sha256": "2803726e1688b875de92ab53288baac570226c19b659e9782fd11baebe3eed49",
+      "bytes": 22199,
       "mode": "644"
     },
     "app/api/admin/articles-ai/route.ts": {
@@ -559,8 +589,8 @@
       "mode": "644"
     },
     "app/api/admin/seo-external/route.ts": {
-      "sha256": "028bf3f9d9edae6c7a9a35b51be807b1da30222cd544615e33a5a91a5f99e7a2",
-      "bytes": 5631,
+      "sha256": "711189844a444f5aa44aa2f004981b3726d1b3be0c4ea2a5b23175b8afd76150",
+      "bytes": 6295,
       "mode": "644"
     },
     "app/api/admin/social-campaigns/export/route.ts": {
@@ -619,8 +649,8 @@
       "mode": "644"
     },
     "app/api/auth/[...nextauth]/route.ts": {
-      "sha256": "d92d2268ceabb52505010bcb7622d6fa4fea6dd2a9994e758037635e6442a7db",
-      "bytes": 167,
+      "sha256": "0b5b8e97ba9830e723ad24e9e6c4d36f85a0fc4eb35855e7e9b814909e2f50f7",
+      "bytes": 813,
       "mode": "644"
     },
     "app/api/auth/google/callback/route.ts": {
@@ -654,8 +684,8 @@
       "mode": "644"
     },
     "app/api/chronos-seo/status/route.ts": {
-      "sha256": "b556669c6b82932a7c2a0926e2c4c1968a9a0babdeaa43b20287603f5723b3d2",
-      "bytes": 642,
+      "sha256": "bcade96bea80673343aff44149777dc1fa25024443865bf3189eff6783f7af6a",
+      "bytes": 1109,
       "mode": "644"
     },
     "app/api/chronos/sandbox/route.ts": {
@@ -684,8 +714,8 @@
       "mode": "644"
     },
     "app/api/cron/gsc-daily-report/route.ts": {
-      "sha256": "e7a3f66436829cac3d6e36b64c029a6591355f9f3b050d801e21dd7d1545b4a9",
-      "bytes": 9701,
+      "sha256": "81a85b134074ad6b4d33679b7c7d33e8ff2f6c82e5915434a637200157a54404",
+      "bytes": 10938,
       "mode": "644"
     },
     "app/api/depth-sender/frame/route.ts": {
@@ -928,6 +958,11 @@
       "bytes": 538,
       "mode": "644"
     },
+    "app/chronos-sandbox/layout.tsx": {
+      "sha256": "fe65323a8f7f892374783464101b026105df08b63985ba72940845411e0a5feb",
+      "bytes": 447,
+      "mode": "644"
+    },
     "app/chronos-sandbox/page.tsx": {
       "sha256": "a0c65802eb7adb6bb2695966d373c72f299d1aa59dd1538bdce44ed48df03574",
       "bytes": 1304,
@@ -954,8 +989,8 @@
       "mode": "644"
     },
     "app/design-studio/page.tsx": {
-      "sha256": "946bde7a2f8305a74d114f81c28b19b19236983baf5959b354fb04ab01cb05bf",
-      "bytes": 619,
+      "sha256": "72a8678f00058bea83c9d1b4a9fb099f7daf7e1287c198f091821adccc416872",
+      "bytes": 535,
       "mode": "644"
     },
     "app/globals.css": {
@@ -964,8 +999,8 @@
       "mode": "644"
     },
     "app/layout.tsx": {
-      "sha256": "437c24a6c132652c30b6a359d8db6350d5a649ef5287eaa1eebf4a6ba20f7149",
-      "bytes": 2495,
+      "sha256": "fd9a62c52f49b197853d09f6f9efc863859cc50818939e7a9dc5e5025b69c6f6",
+      "bytes": 2569,
       "mode": "644"
     },
     "app/page.tsx": {
@@ -974,13 +1009,13 @@
       "mode": "644"
     },
     "app/sitemap.ts": {
-      "sha256": "cdb4a7914d13e769983e828eb70696d3927ee053e2ef687d3e06ab629f4d4e4f",
-      "bytes": 6557,
+      "sha256": "dde7824989d2b4f9eb282e0529066af073e80eac10fe4c03aee3f485a4fb71f5",
+      "bytes": 7250,
       "mode": "644"
     },
     "app/skaner/page.tsx": {
-      "sha256": "07dd59cdd6d55142dc9a565614da9a3863b6f73c1b14c9a609ae9aea8c209b61",
-      "bytes": 940,
+      "sha256": "1f1dc3517c540942bd903bee0d34208ff9d99b78810d834980fd19ce64f6241c",
+      "bytes": 968,
       "mode": "644"
     },
     "app/taskkill/[[...asset]]/route.ts": {
@@ -1889,8 +1924,8 @@
       "mode": "644"
     },
     "components/admin/AdminGscChartsPanel.tsx": {
-      "sha256": "8b9686fcf004610e99809e281e08332d2e9dd4114f4247772781aab794b9faa5",
-      "bytes": 91327,
+      "sha256": "785e28590a8de08de6100bf9f46cdeeb640589c94aa9898c30c3ec0861776d0a",
+      "bytes": 94142,
       "mode": "644"
     },
     "components/admin/AdminHealingCareClient.tsx": {
@@ -2114,8 +2149,8 @@
       "mode": "644"
     },
     "components/chronos/ChronosLiteHub.tsx": {
-      "sha256": "8fd49d62c44bf74fd408a53bc6c236c831f9168fd87c66a26e1cc97657ccd2c8",
-      "bytes": 20381,
+      "sha256": "a9867a0199264b300d2b22059e2843551ca3c961a0075289629ff92ef9c02279",
+      "bytes": 21027,
       "mode": "644"
     },
     "components/chronos/PDFReportSearchPanel.tsx": {
@@ -2129,8 +2164,8 @@
       "mode": "644"
     },
     "components/cms/LiveEditorToolbar.tsx": {
-      "sha256": "3c438632a68d75d39a8af785825599bd17816d2f5adab97d2ba157e4ac22221a",
-      "bytes": 35492,
+      "sha256": "64990a8511ed2ba58d766c3bad355a448a925ca682d98af3abcf51495ba1738f",
+      "bytes": 36103,
       "mode": "644"
     },
     "components/contact/ContactForm.tsx": {
@@ -2194,8 +2229,8 @@
       "mode": "644"
     },
     "components/flebologia/DopplerVeinMapApp.tsx": {
-      "sha256": "eea2e2f9a56c42bcaec8da1eb8df9ea864190ba7764163fd5dbc194417f7c076",
-      "bytes": 47060,
+      "sha256": "7d724c3756f76bf54313e0e18752b15e4f5fb308daeef51ce4f83e219da4e6f7",
+      "bytes": 47459,
       "mode": "644"
     },
     "components/flebologia/FleboAnatomicalIcons.tsx": {
@@ -2284,8 +2319,8 @@
       "mode": "644"
     },
     "components/layout/SiteFooter.tsx": {
-      "sha256": "aac49a78ebf089b3c1e3de2a16cfd8609439d702cc7110d698c105d6bf2ea77f",
-      "bytes": 9000,
+      "sha256": "d09354462f73de1926e214e13855582f9fc564174a14893f3ac2583ebf1995f6",
+      "bytes": 8717,
       "mode": "644"
     },
     "components/layout/SiteFooterSlot.tsx": {
@@ -2324,8 +2359,8 @@
       "mode": "644"
     },
     "components/lp/LandingSharedSections.tsx": {
-      "sha256": "5f3112c81c81bf0dafbae0af273298c885bba865f349ace22a83d28ae8a74930",
-      "bytes": 83338,
+      "sha256": "9ab48811b324fed6a9eb9134d981818c8242c907b83a56403147e15a633fb607",
+      "bytes": 83362,
       "mode": "644"
     },
     "components/lp/MedycynaEstetycznaOfflineLanding.tsx": {
@@ -2369,13 +2404,13 @@
       "mode": "644"
     },
     "components/patient-flow/FlebologiaPlatformClient.tsx": {
-      "sha256": "cc3d7ece0f3b04c9d53e8dad4ed27cba0383e5ef2f84ce406fa32a5fbcaa94bb",
-      "bytes": 65909,
+      "sha256": "cdfc7f7b78edf69c15d00b124e542949bd26fac93bf2b15f67eec11a5867739c",
+      "bytes": 66172,
       "mode": "644"
     },
     "components/proktologia/ProktologiaFullPage.tsx": {
-      "sha256": "e5848dc06e7a78d861344ccfd5f9911478cd05574f617ea4018083adabb8bcc5",
-      "bytes": 22335,
+      "sha256": "a7d141bafd11401f878949051586d6a6b6069343de204cc112434a7d920262c8",
+      "bytes": 28784,
       "mode": "644"
     },
     "components/proktologia/ProktologiaMcmlShowcase.tsx": {
@@ -2434,8 +2469,8 @@
       "mode": "644"
     },
     "components/shared/ConsultationButton.tsx": {
-      "sha256": "7c722db1d45fb481229d804c898cbc1a0a1e300bd4ae7e0c5428814e62af5e07",
-      "bytes": 1894,
+      "sha256": "5db702885e0585b9fa1e927f5bd5e1073aef543878a01057512edff912d4189a",
+      "bytes": 2032,
       "mode": "644"
     },
     "components/shared/DriftingPatientReviews.tsx": {
@@ -2469,8 +2504,8 @@
       "mode": "644"
     },
     "components/sitemap/InteractiveSitemapClient.tsx": {
-      "sha256": "de258c98db267cf2005d2e75c684d0acfa3fc13aa75767cd810a6f1bbc9a8dba",
-      "bytes": 40232,
+      "sha256": "fccf31a6b6ccf3a0f4007f7bfcc4049bf9169e8ce81e52fdb165a97c028c6f06",
+      "bytes": 40208,
       "mode": "644"
     },
     "components/social/SocialAppIconsBar.tsx": {
@@ -2509,8 +2544,8 @@
       "mode": "644"
     },
     "components/wiedza/WiedzaMcmlClient.tsx": {
-      "sha256": "22a0ef51775c8f1dc83657cce443bed19690959c7c5f809a17fe7481a67c4405",
-      "bytes": 40825,
+      "sha256": "9ec93a4f12d32f2e93972254fb0bc947e3cc213a8599079805709fbf16331952",
+      "bytes": 40818,
       "mode": "644"
     },
     "config/clinical/flebologiaRules.ts": {
@@ -2594,8 +2629,8 @@
       "mode": "644"
     },
     "lib/chronos/cloudAuth.ts": {
-      "sha256": "1060d1605f37d73881219dc4cc1eda9c81e60b17727c2c0431b159c86a3afd56",
-      "bytes": 5474,
+      "sha256": "9465302ecae8383b5056ef9d3bc87c64fb6ace534c4594f49887cb7d5f4267b2",
+      "bytes": 5704,
       "mode": "644"
     },
     "lib/chronos/cloudDocuments.ts": {
@@ -2604,8 +2639,8 @@
       "mode": "644"
     },
     "lib/chronos/cloudStore.ts": {
-      "sha256": "869359cf6ab3dd626ae673f1a530092fca3927c64c29ce5f1093b877c8fb95ae",
-      "bytes": 1881,
+      "sha256": "c766dae555e4e68b24787298f1c03c39548a5a9d96edebfb3c3c4ca374690f0e",
+      "bytes": 2373,
       "mode": "644"
     },
     "lib/chronos/export.ts": {
@@ -2689,8 +2724,8 @@
       "mode": "644"
     },
     "lib/geminiChatStream.ts": {
-      "sha256": "9a27926033cb730f76ca1c3f6908bbc2c8e832dfaf924afea4a372187c673904",
-      "bytes": 7894,
+      "sha256": "9f5a01a7edc5348ba619f1105d63d59954bd085b7c10e1d3ff5271f87ea01f1a",
+      "bytes": 8169,
       "mode": "644"
     },
     "lib/geminiPanelBus.ts": {
@@ -2709,8 +2744,8 @@
       "mode": "644"
     },
     "lib/gscAnalytics.ts": {
-      "sha256": "9242ee8cc19ee02c84d36a57f08eda9efade86a520fc5b8866d4a58543a69621",
-      "bytes": 22923,
+      "sha256": "dde8bbd2ba8942c3cf3cdf53e324963103d8d5345401fd80d27480e85a1e4678",
+      "bytes": 25817,
       "mode": "644"
     },
     "lib/healingCareStore.ts": {
@@ -2719,8 +2754,8 @@
       "mode": "644"
     },
     "lib/holdingSecurity.ts": {
-      "sha256": "56687801b20df39be1866727162d110e0b9ddcf0f1b48e330bc22818b4c2b1a7",
-      "bytes": 13964,
+      "sha256": "b432e83fb68f7c99ef3d7560de88bb9bf3b4db70e3bfe618e63043beaeb65d37",
+      "bytes": 13968,
       "mode": "644"
     },
     "lib/interactiveGuidesData.ts": {
@@ -2789,8 +2824,8 @@
       "mode": "644"
     },
     "lib/patientKeywordsDataset.ts": {
-      "sha256": "0e1c95b98cc83e3a43e88eec7618b480a6ab7f6c77793e2cdba19b8bbe2b416c",
-      "bytes": 32072,
+      "sha256": "5677cc05cc5db47b74d793cbb20aef0ee82773ab909853e74b4c0aef89cdf449",
+      "bytes": 32114,
       "mode": "644"
     },
     "lib/patientMaterials.ts": {
@@ -2854,8 +2889,8 @@
       "mode": "644"
     },
     "lib/servicesCatalog.ts": {
-      "sha256": "dbdfb285ca740f397ed3e3e11c98740764ef6303eefcd80702568fc14a5fe8c8",
-      "bytes": 20372,
+      "sha256": "df03c780cdab3eede2a71cc1e1cadc1de01cd6a863e1c8a004875d8cc38ed81a",
+      "bytes": 20459,
       "mode": "644"
     },
     "lib/shopInventoryStore.ts": {
@@ -2904,8 +2939,8 @@
       "mode": "644"
     },
     "lib/taskkillSharedStore.ts": {
-      "sha256": "5a4b9f27c6e3e026bcf42c155ba68b14db740a3047501506620d4d619397d98a",
-      "bytes": 7427,
+      "sha256": "13b31af8fe055525bd25c13e80a7696eafee5a644a1115ed352c123305c2254e",
+      "bytes": 7919,
       "mode": "644"
     },
     "lib/taskkillSnapshot.ts": {
@@ -2949,13 +2984,13 @@
       "mode": "644"
     },
     "next.config.ts": {
-      "sha256": "65eb95802ad2be2acac169a2427a2505577d0da874ae354e432aae9454678eb6",
-      "bytes": 4797,
+      "sha256": "72601e322c00d6fa696e420b74076f68ce17b20876e55b7b29349fa99f95ee3a",
+      "bytes": 5189,
       "mode": "644"
     },
     "package.json": {
-      "sha256": "719a157e343d29cf42532d91a384680b408f3032598cb193328dcf08f3a6bb1a",
-      "bytes": 2383,
+      "sha256": "a6f2b36099c8c6dbf7cd9ddfe62354cdc5b51417f57706d41f41a674bbb055e7",
+      "bytes": 2418,
       "mode": "644"
     },
     "public/bm-unified-shell.js": {
