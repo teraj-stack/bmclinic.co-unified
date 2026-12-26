@@ -25,13 +25,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (isSpecialtySlug(slug)) {
     const cfg = SPECIALTY_CONFIGS[slug];
     return {
-      title: `Artykuły i Porady — ${cfg.shortLabel} · BM Clinic`,
+      title: `Artykuły i Porady — ${cfg.shortLabel}`,
       description: `Artykuły medyczne, przewodniki przygotowania do zabiegów i porady lekarskie z zakresu: ${cfg.label} w BM Clinic Warszawa.`,
+      alternates: { canonical: `/blog/${slug}` },
     };
   }
   const post = getBlogPost(slug);
   if (!post) return {};
-  return { title: `${post.title} · BM Clinic`, description: post.description };
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: { canonical: `/blog/${slug}` },
+  };
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {

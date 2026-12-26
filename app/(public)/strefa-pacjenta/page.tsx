@@ -11,6 +11,7 @@ export const metadata = {
   title: 'Strefa Pacjenta — Wiedza, Prowadzenie Gojenia i Materiały',
   description:
     'Pełna podstrona Strefy Pacjenta BM Clinic: aplikacja do prowadzenia gojenia, interaktywne przewodniki ze schematami i checklistami, przygotowanie do zabiegów, zalecenia oraz dziennik pacjenta.',
+  alternates: { canonical: '/strefa-pacjenta' },
 };
 
 export default async function StrefaPacjentaPage() {

@@ -188,9 +188,9 @@ export const INITIAL_ITEMS: SitemapItemDef[] = [
     defaultSegmentId: 'seg-chronos',
     title: 'Sklep Zabiegowy & Preparaty Pooperacyjne CML',
     subtitle: 'Pakiety konsultacji/zabiegów oraz katalog preparatów pooperacyjnych (LHP, HOCl) z koszykiem.',
-    href: '/sklep',
+    href: '/cennik',
     thumb: '/assets/hd_031.webp',
-    badge: '/sklep',
+    badge: '/cennik',
     spec: 'Sklep + Koszyk',
     connections: ['Magazyn SKU', 'Koszyk'],
   },
@@ -640,9 +640,9 @@ export default function InteractiveSitemapClient() {
                 Mapa Całej Strony Pogrupowana w 6 Segmentów
               </h1>
               <p className="max-w-3xl text-sm text-[#b8c0be] leading-relaxed">
-                Wszystkie połączone moduły na jednym hoście <code className="text-emerald-300">localhost:3016</code>:
-                klinika, wpięty <strong>Chronos Vault</strong> (/vault/ + Kalendarz + Sklep + Magazyn), 55 widoków{' '}
-                <strong>BMClinics.ai</strong>, Baza MCML, <strong>Design Studio (:3017)</strong>, 3D oraz Holding z Agentami AI.
+                Wszystkie połączone moduły w jednym serwisie <code className="text-emerald-300">www.bmclinic.co</code>:
+                klinika, wpięty <strong>Chronos Vault</strong> (/vault/ + Kalendarz + Cennik + Magazyn), widoki{' '}
+                <strong>BMClinics.ai</strong>, Baza MCML, <strong>Design Studio</strong> oraz moduły 3D.
                 Każdy kafelek możesz filtrować lub przenieść między segmentami.
               </p>
             </div>

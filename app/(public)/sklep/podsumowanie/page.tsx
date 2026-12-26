@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
@@ -5,6 +6,13 @@ import PurchaseConversionBeacon from '@/components/analytics/PurchaseConversionB
 import { CheckCircle2, Clock, ArrowRight, Calendar } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Podsumowanie zamówienia i płatności',
+  description: 'Potwierdzenie zamówienia i status płatności online w BM Clinic Warszawa.',
+  alternates: { canonical: '/sklep/podsumowanie' },
+  robots: { index: false, follow: false },
+};
 
 export default async function PodsumowaniePage({
   searchParams,

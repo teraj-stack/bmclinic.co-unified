@@ -1,9 +1,11 @@
 import DesignStudioAetherClient from '@/components/design/DesignStudioAetherClient';
 
 export const metadata = {
-  title: 'BM Clinic × Aether Design Studio (:3016 + :3017) — Galeria, Generator Kodu, Kity UI & Sterowniki',
+  title: 'Aether Design Studio — Panel Wewnętrzny',
   description:
-    'Połączone Design Studio z silnikiem animacji i haptyki Aether :3017, galerią modelową z generatorem całych projektów frontendowych, automatyzacjami, Web-Kit, Mobile-Kit, sterownikami i szablonami Vercel.',
+    'Wewnętrzne studio projektowe komponentów UI, animacji i szablonów dla zespołu BM Clinic.',
+  alternates: { canonical: '/design-studio' },
+  robots: { index: false, follow: false },
 };
 
 export default function DesignStudioPage() {

@@ -7,6 +7,8 @@ export const metadata = {
   title: 'Ikony Aplikacji i Kanałów (10 Wariantów · 120 Ikon)',
   description:
     '10 luksusowych wariantów ikon (w tym Rubin Jubilerski & Pavé Brylantów, Kremowa Perła & Brylanty oraz Antigravity, Google AI Studio i Google Cloud).',
+  alternates: { canonical: '/ikony' },
+  robots: { index: false, follow: false },
 };
 
 export default function IkonySpolecznosciowePage() {

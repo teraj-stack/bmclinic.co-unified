@@ -21,12 +21,15 @@ export async function generateMetadata({
 }) {
   const { specialty } = await params;
   if (!isSpecialtySlug(specialty)) {
-    return { title: 'Zapłać online | BM Clinic' };
+    return { title: 'Rezerwacja i płatności online' };
   }
   const cfg = SPECIALTY_CONFIGS[specialty];
   return {
-    title: `Zapłać online — ${cfg.shortLabel} | BM Clinic`,
+    title: `Rezerwacja i pakiety — ${cfg.shortLabel}`,
     description: cfg.shopSubtitle,
+    alternates: {
+      canonical: `/rezerwacja/${specialty}`,
+    },
   };
 }
 

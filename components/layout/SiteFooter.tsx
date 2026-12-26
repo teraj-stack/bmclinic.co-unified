@@ -157,7 +157,7 @@ export default function SiteFooter() {
             <div className="site-footer-legal mt-4 flex flex-col items-center justify-between gap-3 text-xs font-light sm:flex-row">
               <p>© {new Date().getFullYear()} BM Clinic · Bujok Medical. Wszelkie prawa zastrzeżone.</p>
               <div className="flex flex-wrap justify-center gap-5">
-                <Link href="/polityka" className="site-footer-legal__link transition">
+                <Link href="/polityka-prywatnosci" className="site-footer-legal__link transition">
                   Prywatność &amp; RODO
                 </Link>
                 <Link href="/regulamin" className="site-footer-legal__link transition">

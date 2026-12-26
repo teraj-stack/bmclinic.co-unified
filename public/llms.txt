@@ -1,0 +1,42 @@
+# BM Clinic — Klinika Chirurgiczna Warszawa
+
+> BM Clinic (https://www.bmclinic.co) to nowoczesna klinika chirurgii ambulatoryjnej i medycyny laserowej w Warszawie (ul. Targowa 44), prowadzona przez dr. Jana Bujoka. Specjalizacje: proktologia laserowa, flebologia i USG Doppler żył, chirurgia ogólna oraz medycyna estetyczna (BMClinics.ai).
+
+## Informacje podstawowe
+
+- **Nazwa:** BM Clinic — Klinika Chirurgiczna
+- **Adres:** ul. Targowa 44, Warszawa, Polska
+- **Strona główna:** https://www.bmclinic.co/
+- **Mapa witryny (XML):** https://www.bmclinic.co/sitemap.xml
+- **Lekarz prowadzący:** dr Jan Bujok
+
+## Główne specjalizacje
+
+- [Proktologia laserowa](https://www.bmclinic.co/proktologia): Diagnostyka (anoskopia) i małoinwazyjne leczenie hemoroidów (LHP, gumkowanie), szczeliny odbytu, przetok (FiLaC) i zatoki włosowej (SiLaC).
+- [Flebologia i USG Doppler żył](https://www.bmclinic.co/flebologia): Kompleksowa diagnostyka żył kończyn dolnych, laserowe leczenie żylaków (EVLT), skleroterapia, metoda hybrydowa CLaCS i leczenie pajączków.
+- [Chirurgia ogólna](https://www.bmclinic.co/uslugi/chirurgia-ogolna): Zabiegi chirurgii ambulatoryjnej w znieczuleniu miejscowym — usuwanie znamion, tłuszczaków, kaszaków, wrastających paznokci, ginekomastia.
+- [Medycyna estetyczna (BMClinics.ai)](https://www.bmclinic.co/medycyna-estetyczna): Diagnostyka skóry, laseroterapia, zabiegi estetyczne i technologie regeneracyjne.
+
+## Kluczowe podstrony dla pacjentów
+
+- [Zespół lekarski](https://www.bmclinic.co/lekarze): Lekarze i specjaliści BM Clinic Warszawa.
+- [O klinice](https://www.bmclinic.co/klinika): Standardy opieki, filozofia leczenia i lokalizacja.
+- [Rezerwacja wizyty online](https://www.bmclinic.co/rezerwacja): Wybór poradni i terminów wizyt stacjonarnych oraz e-wizyt.
+- [Teleporady i e-wizyty](https://www.bmclinic.co/e-wizyty): Konsultacje telefoniczne i kwalifikacja do zabiegów.
+- [Cennik usług](https://www.bmclinic.co/cennik): Przejrzysty cennik konsultacji, diagnostyki i zabiegów.
+- [Strefa Pacjenta](https://www.bmclinic.co/strefa-pacjenta): Materiały edukacyjne, przygotowanie do zabiegu i opieka pozabiegowa.
+- [Bezpieczne gojenie](https://www.bmclinic.co/prowadzenie-gojenia): Interaktywna aplikacja opieki pozabiegowej po zabiegach w BM Clinic.
+- [Blog i wiedza medyczna](https://www.bmclinic.co/blog): Artykuły eksperckie z proktologii, flebologii, chirurgii i medycyny estetycznej.
+- [FAQ — Najczęstsze pytania](https://www.bmclinic.co/faq): Odpowiedzi na najczęstsze pytania pacjentów.
+- [Kontakt](https://www.bmclinic.co/kontakt): Adres ul. Targowa 44 w Warszawie, dojazd i rejestracja.
+
+## Narzędzia objawowe i przewodniki
+
+- [Objawy proktologiczne](https://www.bmclinic.co/proktologia/objawy)
+- [Pilne objawy proktologiczne](https://www.bmclinic.co/proktologia/pilne-objawy)
+- [Proktologia dla kierowców zawodowych](https://www.bmclinic.co/proktologia/dla-kierowcow)
+- [Objawy flebologiczne](https://www.bmclinic.co/flebologia/objawy)
+- [Interaktywny opis badania USG Doppler żył](https://www.bmclinic.co/flebologia/wynik-usg-doppler)
+- [Diagnostyka skóry Warszawa](https://www.bmclinic.co/diagnostyka-skory-warszawa)
+- [Technologie medyczne i laserowe](https://www.bmclinic.co/technologie)
+- [Bezpieczeństwo zabiegów laserowych](https://www.bmclinic.co/bezpieczenstwo-zabiegow-laserowych)

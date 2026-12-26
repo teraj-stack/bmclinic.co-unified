@@ -11,9 +11,12 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Rezerwacja wizyty online — wybierz poradnię | BM Clinic',
+  title: 'Rezerwacja wizyty online — wybierz poradnię',
   description:
     'Wybierz poradnię BM Clinic (Proktologia, Flebologia, Chirurgia ogólna, Medycyna estetyczna), aby umówić wizytę stacjonarną lub teleporadę.',
+  alternates: {
+    canonical: '/rezerwacja',
+  },
 };
 
 export default async function RezerwacjaPage({

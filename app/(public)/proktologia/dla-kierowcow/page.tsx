@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'Proktolog dla kierowców zawodowych — szybki zabieg hemoroidów',
   description:
     'Ból lub krwawienie uniemożliwiają jazdę? Szybka kwalifikacja i laserowe leczenie hemoroidów (LHP) dla kierowców w BM Clinic Warszawa (ul. Targowa 44). Szybki powrót do pracy za kierownicą.',
+  alternates: { canonical: '/proktologia/dla-kierowcow' },
 };
 
 const AEO_DRIVER_FAQS = [

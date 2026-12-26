@@ -9,6 +9,7 @@ export const metadata = {
   title: '4 Specjalizacje — Bujok Medical',
   description:
     'Wybierz swój gabinet i poznaj objawy, badania oraz proste przygotowanie do wizyty w każdej ze specjalizacji.',
+  alternates: { canonical: '/lp' },
 };
 
 const LANDINGS = [

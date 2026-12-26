@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ShieldCheck, ArrowLeft } from 'lucide-react';
 
 export const metadata = {
-  title: 'Polityka Prywatności i RODO · BM Clinic Warszawa',
+  title: 'Polityka Prywatności i RODO — Warszawa',
   description:
     'Polityka Prywatności, RODO oraz zasady przetwarzania danych Google API (Limited Use) w serwisie bmclinic.co (BM Clinic · ul. Targowa 44, Warszawa).',
   alternates: {

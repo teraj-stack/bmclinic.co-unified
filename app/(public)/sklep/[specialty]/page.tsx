@@ -21,12 +21,16 @@ export async function generateMetadata({
 }) {
   const { specialty } = await params;
   if (!isSpecialtySlug(specialty)) {
-    return { title: 'Zapłać online | BM Clinic' };
+    return { title: 'Sklep zabiegowy online', robots: { index: false, follow: true } };
   }
   const cfg = SPECIALTY_CONFIGS[specialty];
   return {
-    title: `Zapłać online — ${cfg.shortLabel} | BM Clinic`,
-    description: cfg.shopSubtitle,
+    title: `Sklep zabiegowy — ${cfg.shortLabel}`,
+    description: `Sklep zabiegowy i płatności online (${cfg.shortLabel}) w BM Clinic Warszawa: ${cfg.shopSubtitle}`,
+    robots: {
+      index: false,
+      follow: true,
+    },
   };
 }
 

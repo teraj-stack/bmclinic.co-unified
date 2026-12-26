@@ -1857,7 +1857,7 @@ export function LandingFooterContactBookPay({
                   />
                   <span>
                     Wyrażam zgodę na poufny kontakt telefoniczny w celu udzielenia odpowiedzi i umówienia wizyty zgodnie z{' '}
-                    <Link href="/polityka" className="underline font-semibold">
+                    <Link href="/polityka-prywatnosci" className="underline font-semibold">
                       Polityką prywatności
                     </Link>
                     .
@@ -1906,7 +1906,7 @@ export function LandingFooterContactBookPay({
             <Link href="/kontakt" className="hover:underline">
               Formularz kontaktowy
             </Link>
-            <Link href="/polityka" className="hover:underline">
+            <Link href="/polityka-prywatnosci" className="hover:underline">
               Polityka prywatności
             </Link>
           </div>

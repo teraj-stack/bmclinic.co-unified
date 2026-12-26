@@ -6,6 +6,7 @@ export const metadata = {
   title: 'Piękno nie potrzebuje hałasu · Medycyna Estetyczna BM Clinic',
   description:
     'Odbudowana podstrona z interaktywną siecią triangularną reagującą na rezonans fal — adaptacja dla Medycyny Estetycznej BM Clinic.',
+  alternates: { canonical: '/medycyna-estetyczna/rezonans' },
 };
 
 export default function MedycynaEstetycznaRezonansPage() {

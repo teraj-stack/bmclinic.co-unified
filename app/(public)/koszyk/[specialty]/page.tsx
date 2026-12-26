@@ -19,12 +19,19 @@ export async function generateMetadata({
 }) {
   const { specialty } = await params;
   if (!isSpecialtySlug(specialty)) {
-    return { title: 'Koszyk | BM Clinic' };
+    return { title: 'Koszyk', robots: { index: false, follow: false } };
   }
   const cfg = SPECIALTY_CONFIGS[specialty];
   return {
-    title: `${cfg.cartTitle} | BM Clinic`,
+    title: cfg.cartTitle,
     description: `Koszyk i płatności online dla poradni: ${cfg.label} w BM Clinic Warszawa.`,
+    alternates: {
+      canonical: `/koszyk/${specialty}`,
+    },
+    robots: {
+      index: false,
+      follow: false,
+    },
   };
 }
 

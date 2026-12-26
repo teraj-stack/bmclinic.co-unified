@@ -25,13 +25,16 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { uslugaSlug } = await params;
+  const { kategoria, uslugaSlug } = await params;
   const service = await getServiceBySlug(uslugaSlug);
   if (!service) return {};
 
   return {
     title: `${service.name} – cena, przebieg zabiegu`,
     description: service.seoSummary,
+    alternates: {
+      canonical: `/uslugi/${kategoria}/${uslugaSlug}`,
+    },
     openGraph: { title: service.name, description: service.seoSummary },
   };
 }

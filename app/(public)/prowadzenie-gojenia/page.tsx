@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Bezpieczne gojenie — Aplikacja Opieki Pozabiegowej',
   description:
     'Bezpieczne gojenie — przeglądarkowa aplikacja mobilna opieki pozabiegowej BM Clinic połączona z bazą danych kliniki (PL / EN). Tarcza 10:10, Pani Jadwiga, kalendarz 9 dni i kontakt z Panią Milenką.',
+  alternates: {
+    canonical: '/prowadzenie-gojenia',
+  },
   manifest: '/manifest-safeheal.json',
   appleWebApp: {
     capable: true,

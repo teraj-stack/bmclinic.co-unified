@@ -17,6 +17,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${theme.label}`,
     description: theme.seoSummary,
+    alternates: {
+      canonical: `/uslugi/${kategoria}`,
+    },
     openGraph: {
       title: `${theme.label}`,
       description: theme.seoSummary,

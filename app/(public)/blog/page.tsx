@@ -7,9 +7,10 @@ import {
 } from '@/lib/blogSpecialties';
 
 export const metadata = {
-  title: 'Artykuły i Porady Lekarskie · Wybierz Specjalizację | BM Clinic',
+  title: 'Artykuły i Porady Lekarskie · Wybierz Specjalizację',
   description:
     'Cztery osobne działy artykułów i porad lekarskich BM Clinic: Proktologia, Flebologia, Chirurgia ogólna oraz Medycyna estetyczna.',
+  alternates: { canonical: '/blog' },
 };
 
 export default function BlogHubPage() {

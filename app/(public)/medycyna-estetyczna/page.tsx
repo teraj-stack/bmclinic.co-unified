@@ -13,6 +13,9 @@ export const metadata = {
   title: 'Medycyna Estetyczna i Technologie Laserowe · BMClinics.ai',
   description:
     'Certyfikowane zabiegi medycyny estetycznej i laserowej w BM Clinic: laser na przebarwienia, zamykanie naczynek, ujędrnianie skóry i opieka lekarza.',
+  alternates: {
+    canonical: '/medycyna-estetyczna',
+  },
 };
 
 const AESTHETIC_AREAS: Array<{
@@ -171,7 +174,7 @@ export default function MedycynaEstetycznaPage() {
             <p className="text-[11px] font-light uppercase tracking-[0.42em] text-[#c9a45c]">
               Medycyna Estetyczna — Klinika Autorska
             </p>
-            <h1 className="font-[family-name:var(--font-fraunces)] text-4xl font-light leading-[1.06] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
+            <h2 className="font-[family-name:var(--font-fraunces)] text-4xl font-light leading-[1.06] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
               <span className="block">Piękno nie</span>
               <span className="block">
                 potrzebuje{' '}
@@ -197,7 +200,7 @@ export default function MedycynaEstetycznaPage() {
                   zrozumienia.
                 </span>
               </span>
-            </h1>
+            </h2>
             <p className="max-w-xl text-sm font-light leading-relaxed text-[#cfccc3]/90 sm:text-base">
               Dotknij ekranu lub kliknij tło, aby wzbudzić falę rezonansu. Każdy zabieg poprzedza
               precyzyjna diagnostyka skóry i kwalifikacja lekarska.

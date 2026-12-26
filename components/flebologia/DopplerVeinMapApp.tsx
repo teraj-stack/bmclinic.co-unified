@@ -287,11 +287,19 @@ export default function DopplerVeinMapApp({ variant = 'subpage' }: Props) {
             <Activity className="h-3.5 w-3.5" />
             USG Duplex Doppler · Interaktywna mapa żył 3D
           </div>
-          <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-[#111530] leading-tight">
-            {mode === 'patient'
-              ? 'Twój interaktywny wynik badania USG Doppler'
-              : 'Model opisu badania USG Doppler kończyn dolnych'}
-          </h3>
+          {variant === 'standalone' ? (
+            <h1 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-[#111530] leading-tight">
+              {mode === 'patient'
+                ? 'Twój interaktywny wynik badania USG Doppler'
+                : 'Model opisu badania USG Doppler kończyn dolnych'}
+            </h1>
+          ) : (
+            <h3 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-3xl font-semibold text-[#111530] leading-tight">
+              {mode === 'patient'
+                ? 'Twój interaktywny wynik badania USG Doppler'
+                : 'Model opisu badania USG Doppler kończyn dolnych'}
+            </h3>
+          )}
           <p className="text-xs sm:text-sm text-[#3c4369] leading-relaxed">
             {mode === 'patient'
               ? 'Kliknij dowolną żyłę lub perforator na szklanym modelu nogi, aby zobaczyć zrozumiałe wyjaśnienie stanu naczynia.'

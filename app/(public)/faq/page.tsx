@@ -5,6 +5,7 @@ export const metadata = {
   title: 'Najczęściej Zadawane Pytania (FAQ) · Podział na Specjalizacje',
   description:
     'Oddzielne sekcje FAQ dla Proktologii, Flebologii (żylaki i naczynka), Chirurgii ogólnej oraz Medycyny estetycznej w BM Clinic.',
+  alternates: { canonical: '/faq' },
 };
 
 function resolveInitial(raw?: string): FaqSpecialtyKey {

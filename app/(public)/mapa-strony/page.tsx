@@ -3,9 +3,10 @@ import InteractiveSitemapClient from '@/components/sitemap/InteractiveSitemapCli
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Mapa Całej Strony w Segmentach — BM Clinic × Chronos Vault × BMClinics.ai',
+  title: 'Mapa Całej Strony w Segmentach — Poradnie, Zabiegi i Strefa Pacjenta',
   description:
-    'Kompletna mapa 6 segmentów systemu BM Clinic na localhost:3016: Klinika, Chronos Vault, BMClinics.ai, Baza MCML, Design Studio (:3017) oraz Holding AI.',
+    'Kompletna mapa działów i podstron BM Clinic Warszawa (www.bmclinic.co): proktologia, flebologia, chirurgia ogólna, medycyna estetyczna, cennik i strefa pacjenta.',
+  alternates: { canonical: '/mapa-strony' },
 };
 
 export default function MapaStronyPage() {

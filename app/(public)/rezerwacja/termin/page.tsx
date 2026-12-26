@@ -8,9 +8,16 @@ import BujokMonogramLogo from '@/components/brand/BujokMonogramLogo';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Wybierz datę i godzinę wizyty | BM Clinic',
+  title: 'Wybierz datę i godzinę wizyty',
   description:
     'Wybierz dogodny termin wizyty w BM Clinic przy ul. Targowej 44 w Warszawie i potwierdź rezerwację online.',
+  alternates: {
+    canonical: '/rezerwacja/termin',
+  },
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function RezerwacjaTerminPage() {

@@ -4,6 +4,8 @@ export const metadata: Metadata = {
   title: 'Sentinel Shield • Zjednoczone Centrum Wojskowe (SPEC-OPS)',
   description:
     'Oryginalny wojskowy Sentinel Shield: latające drony, Desant G.R.O.M., Stół Hologramowy, skrypty offline, Watchdog, analiza fal Wi-Fi/Bluetooth, Rezonans Studio i HoloArch 3D.',
+  alternates: { canonical: '/sentinel-shield-preview' },
+  robots: { index: false, follow: false },
 };
 
 export default function SentinelShieldPreviewPage() {

@@ -24,12 +24,22 @@ export async function generateMetadata({
 }) {
   const { specialty } = await params;
   if (!isSpecialtySlug(specialty)) {
-    return { title: 'Wybierz termin wizyty | BM Clinic' };
+    return {
+      title: 'Wybierz termin wizyty',
+      robots: { index: false, follow: false },
+    };
   }
   const cfg = SPECIALTY_CONFIGS[specialty];
   return {
-    title: `Wybierz termin — ${cfg.shortLabel} | BM Clinic`,
+    title: `Wybierz termin — ${cfg.shortLabel}`,
     description: `Wybierz wizytę stacjonarną lub teleporadę (${cfg.shortLabel}) oraz dogodny dzień i godzinę w BM Clinic przy ul. Targowej 44 w Warszawie.`,
+    alternates: {
+      canonical: `/rezerwacja/${specialty}/termin`,
+    },
+    robots: {
+      index: false,
+      follow: false,
+    },
   };
 }
 

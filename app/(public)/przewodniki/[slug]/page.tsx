@@ -17,10 +17,13 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const guide = getInteractiveGuideBySlug(slug);
-  if (!guide) return { title: 'Interaktywny Przewodnik | BM Clinic' };
+  if (!guide) return { title: 'Interaktywny Przewodnik' };
   return {
-    title: `${guide.title} | BM Clinic`,
+    title: guide.title,
     description: guide.subtitle,
+    alternates: {
+      canonical: `/przewodniki/${slug}`,
+    },
   };
 }
 

@@ -21,10 +21,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const item = getChirurgiaProcedureBySlug(slug);
   if (!item) {
-    return { title: 'Chirurgia ogólna | BM Clinic' };
+    return { title: 'Chirurgia ogólna' };
   }
   return {
-    title: `${item.title} — Chirurgia ogólna | BM Clinic Warszawa`,
+    title: `${item.title} — Chirurgia ogólna Warszawa`,
     description: item.clinicalDetail,
     alternates: { canonical: `/chirurgia/${item.slug}` },
   };

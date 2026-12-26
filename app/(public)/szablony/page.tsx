@@ -11,6 +11,8 @@ export const metadata = {
   title: 'Zestaw Maili Przedzabiegowych i Powitalnych',
   description:
     'Zestaw gotowych wiadomości dla pacjentów zdecydowanych na zabieg z atrakcyjnymi przyciskami prowadzącymi bezpośrednio do wypełnienia ankiety i świadomych zgód.',
+  alternates: { canonical: '/szablony' },
+  robots: { index: false, follow: false },
 };
 
 const PREOP_SHOWCASE = [

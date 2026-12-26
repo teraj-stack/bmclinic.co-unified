@@ -59,7 +59,7 @@ let activeSeoAeoConfig = {
   siteTitle: 'BM Clinic × BM Holding — Klinika & Panel Publikacji SEO/AEO',
   metaDescription:
     'Zintegrowana platforma kliniczna BM Clinic oraz panel publikacji, SEO, AEO, skanera antywirusowego i synchronizacji Google Workspace.',
-  canonicalUrl: 'https://bmclinic.co',
+  canonicalUrl: 'https://www.bmclinic.co',
   keywords: 'BM Clinic, BM Holding, proktologia, flebologia, chirurgia, SEO, AEO, Warszawa',
   organizationName: 'BM Clinic / BM Holding',
   ceoOrOwnerName: 'lek. Jan Bujok',

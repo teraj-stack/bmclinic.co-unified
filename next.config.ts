@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
       { source: '/lp/zylaki-naczynka', destination: '/lp/flebologia', permanent: true },
       { source: '/chirurgia-ogolna', destination: '/uslugi/chirurgia-ogolna', permanent: true },
       { source: '/rezerwacja/chirurgia', destination: '/rezerwacja/chirurgia-ogolna', permanent: true },
+      { source: '/uslugi/medycyna-estetyczna', destination: '/medycyna-estetyczna', permanent: true },
     ];
   },
 
@@ -38,7 +39,6 @@ const nextConfig: NextConfig = {
         { source: '/ikona', destination: '/ikony' },
         { source: '/icons', destination: '/ikony' },
         { source: '/ikony-spolecznosciowe', destination: '/ikony' },
-        { source: '/uslugi/medycyna-estetyczna', destination: '/medycyna-estetyczna' },
         { source: '/myskincode-ai', destination: '/myskincode-ai/index.html' },
         { source: '/ai-studio-app', destination: '/ai-studio-app/index.html' },
         { source: '/sentinel-shield', destination: '/sentinel-shield/index.html' },

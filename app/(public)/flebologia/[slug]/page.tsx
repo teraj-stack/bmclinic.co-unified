@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   const page = FLEBOLOGIA_SEO_SUBPAGES[slug];
   if (!page) return {};
   return {
-    title: page.metaTitle,
+    title: page.metaTitle.replace(/\s*\|\s*BM\s*Clinic$/i, ''),
     description: page.metaDescription,
     alternates: {
       canonical: `/flebologia/${page.slug}`,
@@ -159,7 +159,7 @@ export default async function FlebologiaSubpage({ params }: RouteProps) {
       </article>
 
       {/* Pełny interaktywny konfigurator ustawiony na właściwą ścieżkę wejścia danej podstrony */}
-      <FlebologiaPlatformClient initialConcern={page.defaultConcern} />
+      <FlebologiaPlatformClient initialConcern={page.defaultConcern} embedded />
     </div>
   );
 }

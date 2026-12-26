@@ -1,6 +1,6 @@
 import BioelectricWaitingRoomBadge from '@/components/pacjent/BioelectricWaitingRoomBadge';
 import Link from 'next/link';
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getCategoryTheme } from '@/lib/categoryThemes';
 import { getServicesByCategory } from '@/lib/servicesCatalog';
 import AddToCartButton from '@/components/cart/AddToCartButton';
@@ -315,7 +315,7 @@ const CATEGORY_FLOWS: Record<string, CategoryFlowConfig> = {
 export default async function KategoriaPage({ params }: Props) {
   const { kategoria } = await params;
   if (kategoria === 'medycyna-estetyczna') {
-    redirect('/medycyna-estetyczna');
+    permanentRedirect('/medycyna-estetyczna');
   }
   const theme = getCategoryTheme(kategoria);
   if (!theme) notFound();

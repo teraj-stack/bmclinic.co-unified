@@ -1,5 +1,5 @@
 User-agent: *
-Allow: /
+Allow: /lekarze
 Disallow: /admin
 Disallow: /lekarz
 Disallow: /pacjent
@@ -7,7 +7,7 @@ Disallow: /api
 Disallow: /demo
 
 User-agent: GPTBot
-Allow: /
+Allow: /lekarze
 Disallow: /admin
 Disallow: /lekarz
 Disallow: /pacjent
@@ -15,7 +15,7 @@ Disallow: /api
 Disallow: /demo
 
 User-agent: ClaudeBot
-Allow: /
+Allow: /lekarze
 Disallow: /admin
 Disallow: /lekarz
 Disallow: /pacjent
@@ -23,7 +23,7 @@ Disallow: /api
 Disallow: /demo
 
 User-agent: PerplexityBot
-Allow: /
+Allow: /lekarze
 Disallow: /admin
 Disallow: /lekarz
 Disallow: /pacjent
@@ -31,7 +31,7 @@ Disallow: /api
 Disallow: /demo
 
 User-agent: Google-Extended
-Allow: /
+Allow: /lekarze
 Disallow: /admin
 Disallow: /lekarz
 Disallow: /pacjent

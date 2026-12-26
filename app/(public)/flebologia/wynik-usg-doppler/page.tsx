@@ -4,7 +4,7 @@ import { ArrowLeft, Phone } from 'lucide-react';
 import DopplerVeinMapApp from '@/components/flebologia/DopplerVeinMapApp';
 
 export const metadata: Metadata = {
-  title: 'Interaktywny opis badania USG Doppler żył | BM Clinic Warszawa',
+  title: 'Interaktywny opis badania USG Doppler żył — Warszawa',
   description:
     'Interaktywny model 3D układu żylnego kończyn dolnych do przejrzystego przedstawienia wyniku badania USG Duplex Doppler (GSV, SSV, AASV, perforatory).',
   alternates: {

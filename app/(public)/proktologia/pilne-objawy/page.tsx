@@ -4,9 +4,10 @@ import { AlertTriangle, ArrowLeft, Phone } from 'lucide-react';
 import ConsultationButton from '@/components/shared/ConsultationButton';
 
 export const metadata: Metadata = {
-  title: 'Objawy wymagające pilnej wizyty lekarskiej — Proktologia | BM Clinic',
+  title: 'Objawy wymagające pilnej wizyty lekarskiej — Proktologia',
   description:
     'Obfite krwawienie, czarny stolec, omdlenie, gorączka z bolesnym obrzękiem okolicy odbytu lub nagły silny ból z twardym guzkiem wymagają pilnej oceny lekarskiej. Zadzwoń: +48 510 432 361.',
+  alternates: { canonical: '/proktologia/pilne-objawy' },
 };
 
 const URGENT_SYMPTOMS = [

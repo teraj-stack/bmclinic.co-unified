@@ -8,6 +8,7 @@ export const metadata = {
   title: 'Kontakt i Lokalizacja Kliniki',
   description:
     'Skontaktuj się z BM Clinic — pytania o zabiegi, rezerwacje i płatności. Adres kliniki przy ul. Targowej 44 w Warszawie, mapa dojazdu oraz bezpłatny parking dla pacjentów.',
+  alternates: { canonical: '/kontakt' },
 };
 
 export default function KontaktPage() {

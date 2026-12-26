@@ -413,9 +413,15 @@ export default function FlebologiaPlatformClient({
             <span className="inline-flex items-center gap-2 rounded-full border border-[#c7cdf2] bg-white/95 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#2d3069]">
               BM Clinic · Flebologia · Przewodnik Wywiadu i Edukacji
             </span>
-            <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-semibold leading-tight text-[#19183e]">
-              W czym mogę dziś pomóc?
-            </h1>
+            {embedded ? (
+              <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-semibold leading-tight text-[#19183e]">
+                W czym mogę dziś pomóc?
+              </h2>
+            ) : (
+              <h1 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-5xl font-semibold leading-tight text-[#19183e]">
+                W czym mogę dziś pomóc?
+              </h1>
+            )}
             <p className="text-sm sm:text-base leading-relaxed text-[#32355c]">
               Nie musisz znać rozpoznania ani nazwy zabiegu. Dotknij jednego lub kilku obszarów poniżej — pomożemy uporządkować wywiad, sprawdzić sygnały pilności i spokojnie przygotować rozmowę z lekarzem.
             </p>

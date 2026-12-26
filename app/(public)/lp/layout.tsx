@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 const JOURNEY_LINKS = [
   { href: '/blog', label: 'Blog & Wiedza', desc: 'Artykuły i poradniki' },
   { href: '/strefa-pacjenta', label: 'Strefa Pacjenta', desc: 'Gojenie i przygotowanie' },
-  { href: '/sklep', label: 'Sklep CML', desc: 'Pakiety i preparaty' },
+  { href: '/lekarze', label: 'Zespół lekarski', desc: 'Dr Jan Bujok i specjaliści' },
   { href: '/e-wizyty', label: 'Teleporada telefoniczna', desc: 'Konsultacja na telefon' },
   { href: '/cennik', label: 'Cennik usług', desc: 'Pełna lista zabiegów' },
   { href: '/rezerwacja', label: 'Umów wizytę', desc: 'BM Clinic · Targowa 44' },
