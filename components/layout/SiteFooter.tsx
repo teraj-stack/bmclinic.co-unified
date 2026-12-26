@@ -37,13 +37,13 @@ export default function SiteFooter() {
                 </h3>
                 <ul className="space-y-2.5 text-sm font-light">
                   <li>
-                    <Link href="/uslugi/proktologia" className="site-footer-link flex items-center gap-2 transition">
+                    <Link href="/proktologia" className="site-footer-link flex items-center gap-2 transition">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--metal-gold)]" />
                       Proktologia
                     </Link>
                   </li>
                   <li>
-                    <Link href="/uslugi/zylaki-naczynka" className="site-footer-link flex items-center gap-2 transition">
+                    <Link href="/flebologia" className="site-footer-link flex items-center gap-2 transition">
                       <span className="led-dot-navy h-1.5 w-1.5 rounded-full" />
                       Żylaki i naczynka (Flebologia)
                     </Link>

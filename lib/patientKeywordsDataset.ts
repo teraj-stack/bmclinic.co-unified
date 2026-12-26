@@ -284,7 +284,7 @@ export const PATIENT_KEYWORDS_2026_12_06: PatientKeywordEntry[] = [
     toneType: 'potoczna-objawowa',
     cluster: 'blizny-chirurgia',
     empatheticReframe: 'Gdy kaszak staje się bolesny i obrzęknięty, pilna interwencja chirurgiczna szybko opanowuje stan zapalny i chroni przed rozległą blizną.',
-    targetRoute: '/chirurgia-ogolna',
+    targetRoute: '/uslugi/chirurgia-ogolna',
     coveredByArticleSlug: 'chirurgia-ropien-zastrzal-zakazony-kaszak-pilna-pomoc',
   },
   {
@@ -294,7 +294,7 @@ export const PATIENT_KEYWORDS_2026_12_06: PatientKeywordEntry[] = [
     toneType: 'proceduralna',
     cluster: 'blizny-chirurgia',
     empatheticReframe: 'Usunięcie zmiany podskórnej w całości wraz z torebką w znieczuleniu miejscowym gwarantuje trwały efekt i estetyczny, cienki ślad.',
-    targetRoute: '/chirurgia-ogolna',
+    targetRoute: '/uslugi/chirurgia-ogolna',
     coveredByArticleSlug: 'chirurgia-kaszak-i-tluszczak-guzek-pod-skora-usuwanie',
   },
   {
@@ -314,7 +314,7 @@ export const PATIENT_KEYWORDS_2026_12_06: PatientKeywordEntry[] = [
     toneType: 'proceduralna',
     cluster: 'blizny-chirurgia',
     empatheticReframe: 'Podejrzane lub drażnione znamiona oceniamy dermatoskopowo i możemy bezpiecznie wyciąć z badaniem histopatologicznym już podczas jednej wizyty.',
-    targetRoute: '/chirurgia-ogolna',
+    targetRoute: '/uslugi/chirurgia-ogolna',
     coveredByArticleSlug: 'chirurgia-znamiona-i-zmiany-skorne-dermatoskopia-i-usuniecie',
   },
   {
@@ -324,7 +324,7 @@ export const PATIENT_KEYWORDS_2026_12_06: PatientKeywordEntry[] = [
     toneType: 'proceduralna',
     cluster: 'blizny-chirurgia',
     empatheticReframe: 'Rana, która nie goi się tygodniami, wymaga diagnostyki przyczyny i nowoczesnych opatrunków specjalistycznych pod opieką chirurga oraz aplikacji Bezpieczne gojenie.',
-    targetRoute: '/chirurgia-ogolna',
+    targetRoute: '/uslugi/chirurgia-ogolna',
     coveredByArticleSlug: 'chirurgia-leczenie-ran-ostrych-i-trudno-gojacych-sie',
   },
   {
@@ -334,7 +334,7 @@ export const PATIENT_KEYWORDS_2026_12_06: PatientKeywordEntry[] = [
     toneType: 'potoczna-objawowa',
     cluster: 'blizny-chirurgia',
     empatheticReframe: 'Właściwe zaopatrzenie rany oparzeniowej od pierwszych dni decyduje o komforcie gojenia i minimalizuje ryzyko trwałych blizn przerostowych.',
-    targetRoute: '/chirurgia-ogolna',
+    targetRoute: '/uslugi/chirurgia-ogolna',
     coveredByArticleSlug: 'chirurgia-leczenie-rany-oparzeniowej-prewencja-blizn-i-przykurczow',
   },
   {
@@ -344,7 +344,7 @@ export const PATIENT_KEYWORDS_2026_12_06: PatientKeywordEntry[] = [
     toneType: 'proceduralna',
     cluster: 'blizny-chirurgia',
     empatheticReframe: 'Jasny harmonogram pielęgnacji rany, zdjęcia szwów i omówienia wyniku histopatologicznego zdejmuje stres po każdym drobnym zabiegu chirurgicznym.',
-    targetRoute: '/chirurgia-ogolna',
+    targetRoute: '/uslugi/chirurgia-ogolna',
     coveredByArticleSlug: 'chirurgia-jednego-dnia-znamiona-tluszczaki-paznokiec-szwy',
   },
   {

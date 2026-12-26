@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       { source: '/chirurgia-ogolna', destination: '/uslugi/chirurgia-ogolna', permanent: true },
       { source: '/rezerwacja/chirurgia', destination: '/rezerwacja/chirurgia-ogolna', permanent: true },
       { source: '/uslugi/medycyna-estetyczna', destination: '/medycyna-estetyczna', permanent: true },
+      { source: '/uslugi/proktologia', destination: '/proktologia', permanent: true },
+      { source: '/uslugi/zylaki-naczynka', destination: '/flebologia', permanent: true },
     ];
   },
 

@@ -28,11 +28,19 @@ interface ProktologiaArticle {
 const PROKTOLOGIA_ARTICLES: ProktologiaArticle[] = [
   {
     slug: 'proktologia-hemoroidy-i-proktologia-laserowa-prosty-przewodnik',
-    title: 'Laserowy zabieg LHP na hemoroidy',
+    title: 'Jak leczyć hemoroidy? Laserowy zabieg LHP i metoda Barrona',
     description:
-      'Współczesne leczenie bez skalpela: skąd się biorą objawy hemoroidów, dlaczego laser LHP działa tak dobrze oraz bezpieczne gojenie bez szwów.',
-    readTime: '3 min czytania',
-    badge: '01 · Laser LHP',
+      'Dobór metody do stopnia hemoroidów (I–IV): anoskopia, gumkowanie hemoroidów metodą Barrona, laserowe leczenie hemoroidów LHP bez szwów i bezpieczne gojenie.',
+    readTime: '4 min czytania',
+    badge: '01 · Leczenie hemoroidów',
+  },
+  {
+    slug: 'proktologia-hemoroidy-zewnetrzne-zakrzep-brzezny-leczenie',
+    title: 'Hemoroidy zewnętrzne a zakrzep brzeżny — objawy i leczenie',
+    description:
+      'Czym są hemoroidy zewnętrzne, jak odróżnić bolesny zakrzep brzeżny od fałdu skórnego i kiedy zgłosić się do lekarza od hemoroidów w Warszawie.',
+    readTime: '4 min czytania',
+    badge: '02 · Hemoroidy zewnętrzne',
   },
   {
     slug: 'proktologia-wizyta-bez-stresu-czy-boli-i-lewatywa',
@@ -318,6 +326,115 @@ export default function ProktologiaFullPage({ services }: { services: CatalogSer
               </ul>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SEKCJA 4B: DIAGNOSTYKA (ANOSKOPIA) I LECZENIE HEMOROIDÓW — PYTANIA PACJENTÓW
+         ===================================================================== */}
+      <section
+        className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 border-t border-[#bce2e5]/15 space-y-8"
+        id="leczenie-hemoroidow"
+      >
+        <div className="space-y-2 max-w-3xl">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#b8dfe2]">
+            <ShieldCheck className="h-4 w-4" />
+            04B · Diagnostyka i Leczenie Hemoroidów
+          </div>
+          <h2 className="font-[family-name:var(--font-fraunces)] text-2xl sm:text-4xl font-semibold text-white">
+            Anoskopia, gumkowanie i laserowe leczenie hemoroidów w Warszawie
+          </h2>
+          <p className="text-sm sm:text-base text-[#bddde0]">
+            Krótki przewodnik przed pierwszą wizytą u lekarza od hemoroidów — od delikatnego badania po wybór
+            najbezpieczniejszej metody ambulatoryjnej.
+          </p>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="silk-card-3d rounded-3xl p-6 space-y-3">
+            <h3 className="text-lg font-semibold text-white">
+              Anoskopia — szybka i delikatna diagnostyka bez lewatywy
+            </h3>
+            <p className="text-sm text-[#cde6e8] leading-relaxed">
+              <strong className="text-white">Anoskopia</strong> to krótkie, kilkudziesięciosekundowe wziernikowanie
+              końcowego odcinka odbytu wykonywane w żelu znieczulającym, w komfortowej pozycji bocznej. Pozwala
+              precyzyjnie ocenić stopień hemoroidów, szczelinę odbytu lub stan zapalny śluzówki — bez lewatywy i bez
+              hospitalizacji.
+            </p>
+            <Link
+              href="/uslugi/proktologia/anoskopia"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#bfe4e7] hover:text-white transition"
+            >
+              Anoskopia — przebieg i cena badania
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="silk-card-3d rounded-3xl p-6 space-y-3">
+            <h3 className="text-lg font-semibold text-white">
+              Jak leczyć hemoroidy? Gumkowanie Barrona czy laser LHP
+            </h3>
+            <p className="text-sm text-[#cde6e8] leading-relaxed">
+              Dobór terapii zależy od stopnia zaawansowania (I–IV). W łagodniejszych stadiach skuteczne jest
+              zachowawcze leczenie lub{' '}
+              <strong className="text-white">gumkowanie hemoroidów metodą Barrona</strong> (założenie opaski gumowej w
+              trakcie krótkiej wizyty), a przy większych, nawracających guzkach — małoinwazyjne{' '}
+              <strong className="text-white">laserowe leczenie hemoroidów (LHP)</strong> oszczędzające zwieracze.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-1">
+              <Link
+                href="/uslugi/proktologia/leczenie-hemoroidow-ambulatoryjne"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#bfe4e7] hover:text-white transition"
+              >
+                Gumkowanie hemoroidów (Barron)
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/uslugi/proktologia/laserowe-leczenie-hemoroidow"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#bfe4e7] hover:text-white transition"
+              >
+                Laserowe leczenie LHP
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="silk-card-3d rounded-3xl p-6 space-y-3">
+            <h3 className="text-lg font-semibold text-white">
+              Hemoroidy zewnętrzne i nagły bolesny guzek (zakrzep brzeżny)
+            </h3>
+            <p className="text-sm text-[#cde6e8] leading-relaxed">
+              Nagły, twardy i bolesny guzek na brzegu odbytu — określany przez pacjentów jako{' '}
+              <strong className="text-white">hemoroidy zewnętrzne</strong> — bywa najczęściej zakrzepem brzeżnym. Wymaga
+              innego postępowania niż hemoroidy wewnętrzne (nie zakłada się na niego opasek Barrona), a wczesna
+              konsultacja pozwala szybko zmniejszyć ból.
+            </p>
+            <Link
+              href="/blog/proktologia-hemoroidy-zewnetrzne-zakrzep-brzezny-leczenie"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#bfe4e7] hover:text-white transition"
+            >
+              Czytaj: Hemoroidy zewnętrzne a zakrzep brzeżny
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="silk-card-3d rounded-3xl p-6 space-y-3">
+            <h3 className="text-lg font-semibold text-white">
+              Jaki lekarz zajmuje się hemoroidami? Proktolog w Warszawie
+            </h3>
+            <p className="text-sm text-[#cde6e8] leading-relaxed">
+              <strong className="text-white">Lekarz od hemoroidów</strong> to proktolog lub chirurg proktolog. W BM
+              Clinic przy ul. Targowej 44 konsultacje i zabiegi prowadzi dr Jan Bujok — bez skierowania, z jasnym
+              planem leczenia po pierwszej wizycie i opieką w aplikacji Bezpieczne gojenie.
+            </p>
+            <Link
+              href="/rezerwacja/proktologia"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#bfe4e7] hover:text-white transition"
+            >
+              Umów konsultację proktologiczną online
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -552,7 +552,7 @@ export default function WiedzaMcmlClient() {
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
-                  href="/uslugi/proktologia"
+                  href="/proktologia"
                   className="strefa-cobalt-cta inline-flex rounded-[15px] items-center gap-2 rounded-full px-4 py-2 text-xs font-bold"
                 >
                   <span>Strefa Proktologii</span>

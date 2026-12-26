@@ -75,11 +75,11 @@
       "id": "srv-leczenie-hemoroidow-ambulatoryjne",
       "slug": "leczenie-hemoroidow-ambulatoryjne",
       "categorySlug": "proktologia",
-      "name": "Ambulatoryjne leczenie hemoroidów metodą Barrona (jeden guzek)",
+      "name": "Gumkowanie hemoroidów — metoda Barrona (jeden guzek)",
       "priceGrosze": 80000,
       "durationMin": 30,
-      "seoSummary": "Małoinwazyjne, bezbolesne podwiązanie guzka hemoroidalnego metodą Barrona bez pobytu w szpitalu.",
-      "fullDescription": "Ambulatoryjne założenie opaski gumowej (metoda Barrona) na jeden guzek krwawniczy w trakcie krótkiej wizyty, pozwalające wrócić do codziennych zajęć następnego dnia."
+      "seoSummary": "Gumkowanie hemoroidów metodą Barrona w Warszawie: małoinwazyjne, bezbolesne podwiązanie guzka hemoroidalnego opaską gumową bez pobytu w szpitalu.",
+      "fullDescription": "Ambulatoryjne gumkowanie hemoroidów (metoda Barrona) polega na precyzyjnym założeniu opaski gumowej na jeden guzek krwawniczy w trakcie krótkiej wizyty, pozwalając wrócić do codziennych zajęć następnego dnia."
     },
     {
       "id": "srv-laserowe-leczenie-hemoroidow",
